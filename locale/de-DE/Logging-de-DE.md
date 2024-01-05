@@ -107,7 +107,7 @@ Nehmen wir an, wir mögen das Standardformat `${longdate}|${level:uppercase=true
 
 Wenn Sie ASF jetzt starten, werden Sie feststellen, dass Datum, Level und Logger-Name verschwunden sind – und nur noch ASF-Nachrichten im Format `Function() Message` übrigbleiben.
 
-Wir können die Konfiguration auch so ändern, dass sie mehr als ein Ziel protokolliert. Hier protokollieren wir gleichzeitig `ColoredConsole` und **[File](https://github.com/nlog/nlog/wiki/File-target)**.
+Wir können die Konfiguration auch so ändern, dass sie mehr als ein Ziel protokolliert. Hier protokollieren wir gleichzeitig `ColoredConsole` und **[`File`](https://github.com/nlog/nlog/wiki/File-target)**.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

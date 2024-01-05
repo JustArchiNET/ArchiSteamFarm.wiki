@@ -64,7 +64,7 @@ Die aktuelle Version des Algorithmus lässt ASF `Any`-Bots zuerst priorisieren, 
 
 `MatchActively` berücksichtigt Bots, die Sie vom Handel über den `tbadd` **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** auf die schwarze Liste gesetzt haben und wird nicht versuchen, sie aktiv zu vergleichen. Dies kann verwendet werden, um ASF mitzuteilen, welche Bots nie verglichen werden sollen, auch wenn sie potenzielle Duplikate haben, die wir verwenden können.
 
-ASF wird sein Bestes tun, um sicherzustellen, dass die Handelsangebote erfolgreich sind. Beim nächsten Durchlauf, welcher normalerweise in 6 Stunden dauert, wird ASF ausstehende Handelsangebote annullieren, die bislang nicht angenommen wurden und steamIDs als nicht dringend markieren, die an ihnen teilnehmen, um hoffentlich zuerst aktivere Bots zu bevorzugen. Wenn dennoch die letzten (und einzigen) Bots die benötigten Treffer haben, werden wir trotzdem versuchen, ihnen (erneut) zu entsprechen.
+ASF wird sein Bestes tun, um sicherzustellen, dass die Handelsangebote erfolgreich sind. Beim nächsten Durchlauf, welcher normalerweise in 6 Stunden andauert, wird ASF ausstehende Handelsangebote annullieren, die bislang nicht angenommen wurden und steamIDs als nicht dringend markieren, die an ihnen teilnehmen, um hoffentlich zuerst aktivere Bots zu bevorzugen. Wenn dennoch die letzten (und einzigen) Bots die benötigten Treffer haben, werden wir trotzdem versuchen, ihnen (erneut) zu entsprechen.
 
 ---
 

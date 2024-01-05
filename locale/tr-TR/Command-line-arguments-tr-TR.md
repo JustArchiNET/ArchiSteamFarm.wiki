@@ -46,7 +46,7 @@ Ancak şu ikisi tamamen hatasızdır:
 
 `--cryptkey <key>` veya `--cryptkey=<key>` - ASF'yi `<key>` değerinde verilen özel kriptografik anahtar ile başlatır. Bu seçenek **[güvenliği](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** etkiler ve ASF'nin içine gömülü kriptografik anahtar yerine sizin verdiğiniz özel `<key>` anahtarı kullanılır. Bu değişken varsayılan şifreleme anahtarını (şifreleme için) ve salt değerini (hashing için) değiştirdiği için, sizin sunduğunuz anahtarla şifrelenen/hashlenen her şeyi kullanabilmek için her defasında ASF'ye bu anahtarı vermek zorunda olacağınızı unutmayın.
 
-There is no requirement on `<key>` length or characters, but for security reasons we recommend to pick long enough passphrase made out of e.g. random 32 characters, for example by using `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` command on Linux.
+`<key>` uzunluğu veya karakterlerine ilişkin bir zorunluluk yoktur, ancak güvenlik nedenleriyle örneğin rastgele 32 karakterden oluşan yeterince uzun bir parola seçmenizi tavsiye ederiz. Bu işlemi gerçekleştirmek için Linux üzerinde `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` komutunu kullanabilirsiniz.
 
 Bu ayrıntıyı sağlamanın iki yolu daha olduğunu belirtmek güzel:`--cryptkey-file` and `--input-cryptkey`.
 
@@ -54,7 +54,7 @@ Bu değişkenin doğası gereği, cryptkey'i `ASF_CRYPTKEY` ortam değişkeni il
 
 ---
 
-`--cryptkey-file <path>` ve `--cryptkey-file=<path>` - ASF'yi `<path>` dosyasından okunan özel şifreleme anahtarı ile başlatır. Bu, yukarıda açıklanan `--cryptkey <key>` ile aynı amaca hizmet eder, yalnızca mekanizma farklıdır, çünkü bu özellik bunun yerine `<key>` sağlanandan `<path>` okuyacaktır. If you're using this together with `--path`, consider declaring `--path` first so relative paths can work correctly.
+`--cryptkey-file <path>` ve `--cryptkey-file=<path>` - ASF'yi `<path>` dosyasından okunan özel şifreleme anahtarı ile başlatır. Bu, yukarıda açıklanan `--cryptkey <key>` ile aynı amaca hizmet eder, yalnızca mekanizma farklıdır, çünkü bu özellik bunun yerine `<key>` sağlanandan `<path>` okuyacaktır. Eğer bunu `--path` ile birlikte kullanıyorsanız, önce `--path`'i belirtmeyi düşünün, böylece göreceli yollar doğru çalışabilir.
 
 Bu özelliğin doğası gereği, işlem bağımsız değişkenlerinde hassas ayrıntılardan kaçınmak isteyen kişiler için daha uygun olabilecek `ASF_CRYPTKEY_FILE` ortam değişkeni bildirerek cryptkey dosyasını ayarlamak da mümkündür.
 

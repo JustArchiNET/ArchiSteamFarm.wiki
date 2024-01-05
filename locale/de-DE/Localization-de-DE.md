@@ -72,7 +72,7 @@ Wir unterstützen vier verschiedene Arten von Problemen:
 
 ### Übersetzungsfortschritt
 
-Jede Sprache hat zwei Zustände des Fortschritts – Übersetzung und Korrekturlesen.
+Jede Sprache hat zwei Fortschrittszustände – Übersetzung und Korrekturlesen.
 
 Eine Sprache gilt als **übersetzt⁣, sobald der Übersetzungsfortschritt 100 % erreicht. Zu diesem Zeitpunkt hat jede übersetzbare Zeichenkette, die von ASF verwendet wird, eine entsprechende Bedeutung, was wunderbar ist. Allerdings heißt das nicht, dass kein Raum für Verbesserungen bleibt– das Abstimmen ist durchgehend aktiviert und Sie können immer noch Vorschläge für bessere Übersetzungen einbringen und für existierende Stimmen. Bitte bedenken Sie, dass bereits fertig übersetzte Sprachen immer noch unter 100 % fallen können, wenn wir während der Entwicklung existierende Zeichenketten ändern oder neue hinzufügen. Sie können entsprechende Crowdin-Benachrichtigungen aktivieren, wenn Sie in einem solchen Fall eine E-Mail erhalten wollen.</p>
 
