@@ -38,7 +38,7 @@ In jedem Fall möchten sich die SteamDB-Mitarbeiter im Voraus für Ihre Hilfe be
 
 ## Befehl
 
-Das STD-Plugin verfügt über einen zusätzlichen ASF-Befehl, `!std [Bots]`, mit dem Sie bei Bedarf Aktualisierungen und Einreichungen für ausgewählte Bots auslösen können. Die Verwendung des Befehls erfordert keine aktivierte Konfiguration, was es Ihnen erlaubt, die automatische Sammlung und Einreichung zu überspringen und den Prozess selbst manuell zu steuern. Natürlich kann es auch mit aktivierter Konfiguration ausgeführt werden, was einfach die üblichen Sammel- und Einreichungsverfahren früher als erwartet auslöst.
+Die STD-Erweiterung verfügt über einen zusätzlichen ASF-Befehl, `std [Bots]`, mit dem Sie bei Bedarf Aktualisierungen und Einreichungen für ausgewählte Bots auslösen können. Die Verwendung des Befehls erfordert keine aktivierte Konfiguration, was es Ihnen erlaubt, die automatische Sammlung und Einreichung zu überspringen und den Prozess selbst manuell zu steuern. Natürlich kann es auch mit aktivierter Konfiguration ausgeführt werden, was einfach die üblichen Sammel- und Einreichungsverfahren früher als erwartet auslöst.
 
 Wir empfehlen `!std ASF` um eine Aktualisierung für alle verfügbaren Bots auszulösen. Sie können es aber auch für ausgewählte auslösen, wenn Sie es möchten.
 

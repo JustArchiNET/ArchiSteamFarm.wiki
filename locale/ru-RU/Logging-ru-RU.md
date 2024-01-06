@@ -107,7 +107,7 @@ ASF журналирует дополнительные данные, такие
 
 Если вы теперь запустите ASF, вы заметите что дата, уровень предупреждения и источник сообщения исчезли - оставив вам только сообщения ASF в формате `Function() Message`.
 
-Мы также можем изменить конфигурацию чтобы журналировать в больше чем одну цель. Давайте писать журнал одновременно в `ColoredConsole` и **[File](https://github.com/nlog/nlog/wiki/File-target)**.
+Мы также можем изменить конфигурацию чтобы журналировать в больше чем одну цель. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

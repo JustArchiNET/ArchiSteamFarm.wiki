@@ -112,7 +112,7 @@ Es ist nicht zwingend erforderlich, alle von Ihrer Sprache verwendeten Pluralfor
 
 ## Wiki
 
-Unsere Crowdin-Plattform ermöglicht es Ihren sogar selbst das Wiki zu lokalisieren. Dies ist ein sehr mächtiges Programm, da es Ihren ermöglicht, eine komplette ASF-Dokumentation in Ihrer Muttersprache zu erstellen und so das allerletzte Problem bei der ASF-Lokalisierung effektiv zu lösen. Zusammen mit der Übersetzung des Programms und alle seiner Teile macht dies die Lokalisierung komplett.
+Unsere Crowdin-Plattform ermöglicht es Ihnen sogar selbst das Wiki zu lokalisieren. Dies ist ein sehr mächtiges Programm, da es Ihnen ermöglicht, eine komplette ASF-Dokumentation in Ihrer Muttersprache zu erstellen und so das allerletzte Problem bei der ASF-Lokalisierung effektiv zu lösen. Zusammen mit der Übersetzung des Programms und alle seiner Teile macht dies die Lokalisierung komplett.
 
 Das Wiki ist in dieser Hinsicht etwas Besonderes, da es eine Online-Hilfe ist, bei der man sich nicht zu sehr an den ursprünglichen Satz halten muss. Das bedeutet, dass Sie mit Ihrer Sprache so natürlich wie möglich umgehen und eine originelle Bedeutung und Hilfe liefern sollten – nicht unbedingt mit der ursprünglichen Zeichenkette, den verwendeten Wörtern und der tatsächlichen Interpunktion. Scheu Sie sich nicht die Zeichenkette in etwas viel natürlicheres für Ihre Sprache umzuschreiben, solange Sie die allgemeine Richtung und die im Satz enthaltene Hilfe einhältst.
 
@@ -120,13 +120,13 @@ Das Wiki ist in dieser Hinsicht etwas Besonderes, da es eine Online-Hilfe ist, b
 
 ### Globale Links
 
-Unsere Crowdin-Plattform ermöglicht es Ihren auch, den Originaltext so anzupassen, dass er auf neue (lokalisierte) Standorte verweist.
+Unsere Crowdin-Plattform ermöglicht es Ihnen auch, den Originaltext so anzupassen, dass er auf neue (lokalisierte) Standorte verweist.
 
 ASF enthält Links auf fast jeder Seite zur leichteren Navigation sowie eine Seitenleiste auf der rechten Seite. Die fantastische Tatsache ist, dass Sie all das bearbeiten können, indem Sie Links „fixieren“, um auf richtige lokalisierte Seiten für Ihre Sprache zu verweisen. Es erfordert ein wenig Vorsicht, wenn Sie das tun, aber es ist möglich.
 
 Zum Beispiel enthält die **[Startseite](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE)** von ASF folgenden Text:
 
-> Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihren mit dem Leitfaden zur **[Installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
+> Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihnen mit dem Leitfaden zur **[Installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
 
 Der eigentlich so geschrieben wird:
 
@@ -205,7 +205,7 @@ Von dort aus können Sie den Link zum Verweis auf eine neue Position leicht korr
 
 Im gesamten Wiki finden Sie auch lokale Links die auf einen bestimmten Abschnitt des Dokuments verweisen. Diese Links beinhalten ein `#` Zeichen die dem Webbrowser anzeigen, dass er sich in Richtung dieses Abschnitts des Dokuments bewegen soll.
 
-Dies sind nun Sonderfälle, da diese Links auf den Namen der Abschnitte des aktuellen Dokuments basieren. Während wir für URLs die allgemeine Konvention haben der URL die `-locale` hinzuzufügen (dies funktioniert überall), werden Abschnittsnamen von Ihren und anderen Leuten übersetzt, also musst Sie sicherstellen, dass sie auf den richtigen Ort zeigen.
+Dies sind nun Sonderfälle, da diese Links auf den Namen der Abschnitte des aktuellen Dokuments basieren. Während wir für URLs die allgemeine Konvention haben der URL die `-locale` hinzuzufügen (dies funktioniert überall), werden Abschnittsnamen von Ihnen und anderen Leuten übersetzt, also musst Sie sicherstellen, dass sie auf den richtigen Ort zeigen.
 
 Beispielsweise finden Sie den Link `#introduction` in unserem Abschnitt **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#introduction)**:
 

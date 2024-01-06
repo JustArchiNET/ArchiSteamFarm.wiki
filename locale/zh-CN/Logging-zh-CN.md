@@ -107,7 +107,7 @@ ASF 也会记录额外的信息，例如 `Trace` 日志级别就包含用户的�
 
 如果您现在启动 ASF，就会注意到日期、日志级别和 Logger 名称都已经消失了——只剩下 `Function() Message` 格式的消息内容。
 
-我们还可以修改配置文件，使日志记录到多个目标。 现在我们将日志同时记录到 `ColoredConsole` 和 **[File](https://github.com/nlog/nlog/wiki/File-target)**。
+我们还可以修改配置文件，使日志记录到多个目标。 现在我们将日志同时记录到 `ColoredConsole` 和 **[`File`](https://github.com/nlog/nlog/wiki/File-target)**。
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

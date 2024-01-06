@@ -107,7 +107,7 @@ Ahora digamos que no nos gusta el formato de `${longdate}|${level:uppercase=true
 
 Si inicias ASF ahora, notarás que desapareció la fecha, el nivel y nombre del logger - dejando solo mensajes de ASF en formato `Function() Message`.
 
-También podemos modificar la configuración para registrar a más de un objetivo. Vamos a registrar en `ColoredConsole` y **[File](https://github.com/nlog/nlog/wiki/File-target)** al mismo tiempo.
+También podemos modificar la configuración para registrar a más de un objetivo. Vamos a registrar a `ColoredConsole` y **[`File`](https://github.com/nlog/nlog/wiki/File-target)** al mismo tiempo.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

@@ -75,7 +75,7 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
 
 ---
 
-## Verwendung eines Volumes
+## Verwendung eines Volumes (Laufwerk)
 
 Wenn Sie ASF im Docker-Container verwenden, dann müssen Sie natürlich das Programm selbst konfigurieren. Sie können es auf verschiedene Weise erreichen, aber die empfohlene wäre, das ASF `config` Verzeichnis auf dem lokalen Geräte zu erstellen und es dann als gemeinsames Volume (Laufwerk) im ASF-Docker-Container zu mounten.
 
@@ -85,7 +85,7 @@ Zum Beispiel gehen wir davon aus, dass sich Ihr ASF-Konfigurationsordner im Verz
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Und das war’s! Jetzt verwendet Ihr ASF-Docker-Container das freigegebene Verzeichnis mit Ihrem lokalen Geräte im Lese-/Schreibmodus, was alles ist, was Sie für die Konfiguration von ASF brauchen. Auf ähnliche Weise können Sie andere Volumes einhängen, die Sie mit ASF teilen möchten, etwa `/app/logs` oder `/app/plugins/MyCustomPluginDirectory` (Sie möchten nicht `/app/plugins` selbst überschreiben, da Sie auf diese Weise Erweiterungen entfernen, die standardmäßig mit ASF gebündelt sind).
+Und das war’s! Jetzt verwendet Ihr ASF-Docker-Container das freigegebene Verzeichnis mit Ihrem lokalen Geräte im Lese-/Schreibmodus, was alles ist, was Sie für die Konfiguration von ASF brauchen. Auf ähnliche Weise können Sie andere Volumes (Laufwerke) einhängen, die Sie mit ASF teilen möchten, etwa `/app/logs` oder `/app/plugins/MyCustomPluginDirectory` (Sie möchten nicht `/app/plugins` selbst überschreiben, da Sie auf diese Weise Erweiterungen entfernen, die standardmäßig mit ASF gebündelt sind).
 
 Natürlich ist dies nur ein konkreter Weg, um das zu erreichen, was wir möchten. Nichts hält Sie davon ab, z. B. eine eigene `Dockerfile` zu erstellen, die Ihre Konfigurationsdateien in das Verzeichnis `/app/config` im ASF Docker-Container kopiert. Wir behandeln in diesem Leitfaden nur die grundlegende Anwendung.
 

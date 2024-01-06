@@ -85,7 +85,7 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-就是這樣，現在您的ASF docker容器將在讀寫模式下使用與本地計算機的共享目錄，這是配置ASF所需的一切。 In similar way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins/MyCustomPluginDirectory` (you don't want to override `/app/plugins` itself, since this way you'll remove plugins that ship with ASF by default).
+就是這樣，現在您的ASF docker容器將在讀寫模式下使用與本地計算機的共享目錄，這是配置ASF所需的一切。 In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins/MyCustomPluginDirectory` (you would rather not override `/app/plugins` itself, since this way you'll remove plugins that ship with ASF by default).
 
 Of course, this is just one specific way to achieve what we want, nothing is stopping you from e.g. creating your own `Dockerfile` that will copy your config files into `/app/config` directory inside ASF docker container. 此指南僅涵蓋基本用法。
 

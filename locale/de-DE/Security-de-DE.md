@@ -54,7 +54,7 @@ Denken Sie daran, sicherzustellen, dass die Datei mit dem Passwort nicht von unb
 
 ---
 
-## Empfehlung
+## Verschlüsselungsempfehlungen
 
 Wenn die Kompatibilität für dich kein Problem ist und Sie mit der Funktionsweise der `ProtectedDataForCurrentUser` Methode einverstanden sind, ist diese Option **empfohlen** um das Passwort in ASF zu speichern, da sie die beste Sicherheit bietet. Die Methode `AES` ist eine gute Wahl für Leute, die Ihre Konfigurationen immer noch auf jedem beliebigen Computer verwenden möchten, während `PlainText` die einfachste Art ist das Passwort zu speichern, wenn es Ihren nichts ausmacht, dass jeder danach in der JSON-Konfigurationsdatei suchen kann.
 
@@ -110,6 +110,6 @@ ASF erlaubt es Ihnen, den Schlüssel (**[Salt](https://www.security-insider.de/w
 
 ---
 
-## Empfehlung
+## „Hashing“-Empfehlungen
 
 Wenn Sie eine Hashing-Methode verwenden möchten, um einige Geheimnisse zu speichern, wie `IPCPassword`, empfehlen wir, `SCrypt` mit benutzerdefinierten **[Salt](https://www.security-insider.de/was-ist-ein-salt-a-1052450/) zu verwenden, da es eine ausgezeichnete Sicherheit gegen brute force Attacken bietet. `Pbkdf2` wird nur aus Kompatibilitätsgründen angeboten, vor allem weil wir bereits eine funktionierende (und erforderliche) Implementierung für andere Anwendungsfälle auf der Steam Plattform haben (z. B. Familienansicht-Pin). Es wird immer noch als sicher angesehen, aber im Vergleich zu anderen Möglichkeiten schwach (z. B. `SCrypt`).</p>

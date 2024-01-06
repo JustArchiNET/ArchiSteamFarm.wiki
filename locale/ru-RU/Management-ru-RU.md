@@ -21,7 +21,7 @@ useradd -m asf # Создать учетную запись, в которой �
 
 Во-первых, стоит убедиться в том, что наша папка по-прежнему принадлежит нашему пользователю `asf`, `chown -hR asf:asf /home/asf/ArchiSteamFarm` выполнен, как только это будет сделано. Разрешения могут быть неправильными, например, если вы загрузили и/или распаковали zip-файл в качестве `root`.
 
-Во-вторых, если вы используете generic вариант ASF, вы должны убедиться, что команда `dotnet` распознана и находится в одном из стандартных мест: `/usr/local/bin`, `/usr/bin` или `/bin`. Это необходимо для нашей службы systemd, которая выполняет команду `dotnet /path/to/ArchiSteamFarm.dll`. Проверьте, работает ли `dotnet --info` у вас: если да, введите `command -v dotnet`, чтобы узнать, где она находится. Если вы использовали официальный установщик, то она должна находиться в `/usr/bin/dotnet` или одном из двух других мест, что является правом. Если это находится в пользовательском местоположении, например `/usr/share/dotnet/dotnet`, создайте для него символьную ссылку, используя `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Теперь `command -v dotnet` должна сообщать о `/usr/bin/dotnet`, что также приведет к работе systemd. Если вы используете платформо-специфичный вариант, то вам не нужно ничего делать в этом отношении.
+Во-вторых, если вы используете generic вариант ASF, вы должны убедиться, что команда `dotnet` распознана и находится в одном из стандартных мест: `/usr/local/bin`, `/usr/bin` или `/bin`. Это необходимо для нашей службы systemd, которая выполняет команду `dotnet /path/to/ArchiSteamFarm.dll`. Проверьте, работает ли `dotnet --info` у вас: если да, введите `command -v dotnet`, чтобы узнать, где она находится. Если вы использовали официальный установщик, то она должна находиться в `/usr/bin/dotnet` или одном из двух других мест, что является правом. If it's in custom location such as `/usr/share/dotnet/dotnet`, create a **[symlink](https://wikipedia.org/wiki/Symbolic_link)** for it using `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Теперь `command -v dotnet` должна сообщать о `/usr/bin/dotnet`, что также приведет к работе systemd. Если вы используете платформо-специфичный вариант, то вам не нужно ничего делать в этом отношении.
 
 Далее `cd /etc/systemd/system` и запустите `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service .`, это создаст символическую ссылку на наше служебное объявление и зарегистрирует его в `systemd`. Символьная ссылка позволит ASF автоматически обновлять ваш `systemd` в рамках обновления ASF - в зависимости от вашей ситуации, вы можете использовать этот подход, или просто `cp` файл и управлять им самостоятельно.
 
@@ -105,15 +105,15 @@ Restart=always
 
 И вот теперь ваш юнит действует так же, как если бы она имела только `Restart=always` под `[Service]`.
 
-Конечно, альтернативой `cp` файла и управление им самостоятельно, но это позволяет вам при гибких изменениях, даже если вы решили сохранить оригинальный юнит ASF, например с символьной ссылкой.
+Of course, alternative is to `cp` the file and manage it yourself, but this allows you for flexible changes even if you decided to keep original ASF unit, for example with a **[symlink](https://wikipedia.org/wiki/Symbolic_link)**.
 
 ---
 
 ## Никогда не запускайте ASF от имени администратора!
 
-ASF включает в себя собственную проверку того, запускается ли процесс с правами администратора (`root`) или нет. Запуск с правами суперпользователя **не требуется** для любых операций, выполняемых процессом ASF, при правильной настройке окружения, в которой она работает, и поэтому следует рассматривать как **очень дурную практику**. Это означает, что в Windows, ASF никогда не должен выполняться с настройкой "запустить как администратор", и на Unix ASF должен иметь специальную учетную запись пользователя, или используйте свою собственную в случае настольной системы.
+ASF включает в себя собственную проверку того, запускается ли процесс с правами администратора (`root`) или нет. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
 
-Для дальнейшей проработки *почему* мы не поощряем ASF как root, зайдите на **[Хабр](https://qna.habr.com/q/573998)** или другие ресурсы. Если вы все еще не убедились, спросите себя, что будет с вашей машиной, если ASF процесс выполнит команду `rm -rf /*` сразу после запуска (комментарий переводчика: трындец вашей операционке!).
+For further elaboration on *why* we discourage running ASF as `root`, refer to **[superuser](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** and other resources. Если вы все еще не убедились, спросите себя, что будет с вашей машиной, если ASF процесс выполнит команду `rm -rf /*` сразу после запуска (комментарий переводчика: трындец вашей операционке!).
 
 ### Я запустил ASF через `root` потому что он не может записывать файлы
 

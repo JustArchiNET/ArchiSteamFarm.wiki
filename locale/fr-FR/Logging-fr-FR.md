@@ -107,7 +107,7 @@ Maintenant, disons que nous n'aimons pas le format par défaut de `${longdate}|$
 
 Si vous lancez ASF maintenant, vous remarquerez que la date, le niveau et le nom de l'enregistreur ont disparu - vous laissant uniquement des messages ASF au format `Function() Message`.
 
-Nous pouvons également modifier la configuration pour vous connecter à plusieurs cibles. Connectons-nous à `ColoredConsole` et au **[File](https://github.com/nlog/nlog/wiki/File-target)** en même temps.
+Nous pouvons également modifier la configuration pour vous connecter à plusieurs cibles. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
