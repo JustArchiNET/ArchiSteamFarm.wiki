@@ -31,7 +31,7 @@ In ähnlicher Weise können Sie auch den Gruppen-Chat einer bestimmten Steam-Gru
 
 Bitte bedenken Sie, dass das Senden eines Befehls an den Gruppen-Chat wie ein Relais funktioniert. Wenn Sie `redeem X` zu drei Ihrer Bots senden, die zusammen mit Ihnen im Gruppen-Chat sind, wird es das gleiche Ergebnis haben, wie wenn Sie `redeem X` an jeden einzelnen von Ihnen privat senden würden. In den meisten Fällen ist **dies nicht das, was Sie möchten**, und stattdessen sollten Sie den Befehl `given bot` verwenden, der an **einen einzelnen Bot im privaten Fenster** gesendet wird. ASF unterstützt den Gruppen-Chat, da es in vielen Fällen eine nützliche Quelle für die Kommunikation mit einem einzigen Bot sein kann, aber Sie sollten fast nie einen Befehl im Gruppen-Chat ausführen, wenn dort zwei oder mehr ASF-Bots sitzen, es sei denn, Sie verstehen das hier erläuterte ASF-Verhalten vollständig und Sie möchten tatsächlich den gleichen Befehl an jeden einzelnen Bot weitergeben, der auf Sie hört.
 
-*Sogar in diesem Fall sollten Sie stattdessen den privaten Chat mit der Syntax `[Bots]` benutzen.*
+*Sogar in diesem Fall sollten Sie stattdessen den privaten Chat mit der Syntax `[Bots]` verwenden.*
 
 ---
 
@@ -266,7 +266,7 @@ Der Befehl `redeem^` ermöglicht es Ihnen, die Modi zu optimieren, die für ein 
 | SKMG | SkipKeepMissingGames  | Erzwingt die Deaktivierung der `KeepMissingGames` Einlöse-Präferenz                                           |
 | V    | Validate              | Überprüft die Produktschlüssel auf das richtige Format und überspringt automatisch ungültige Produktschlüssel |
 
-Zum Beispiel möchten wir drei Produktschlüssel auf einem unserer Bots einlösen, der noch keine Spiele besitzt, aber nicht auf unserem `primary` Bot. Um das zu erreichen, können wir Folgendes nutzen:
+Zum Beispiel möchten wir drei Produktschlüssel auf einem unserer Bots einlösen, der noch keine Spiele besitzt, aber nicht auf unserem `primary` Bot. Um das zu erreichen, können wir Folgendes verwenden:
 
 `redeem^ primary FF,SI key1,key2,key3`
 
@@ -294,14 +294,14 @@ Die allgemeine Syntax ist `input [Bots] <Type> <Value>`.
 
 `<Type>` ist Groß-/Kleinschreibung unabhängig und definiert einen von ASF unterstützten Eingabetyp. Derzeit unterstützt ASF folgende Typen:
 
-| Typ                             | Beschreibung                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Login                           | `SteamLogin` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.                     |
-| Password                        | `SteamPassword` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.                  |
-| SteamGuard                      | Auth-Code, der an Ihre E-Mail gesendet wird, falls Sie 2FA nicht nutzen.                                |
-| SteamParentalCode               | ` SteamParentalCode ` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.            |
-| Two-factor Authentication (2FA) | 2FA-Code, der von Ihrem Handy generiert wurde, sofern Sie den Standard-2FA benutzt, aber nicht ASF-2FA. |
-| DeviceConfirmation              | Legt fest, ob das Pop-up zur Bestätigung für die Anmeldung akzeptiert wurde                             |
+| Typ                             | Beschreibung                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Login                           | `SteamLogin` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.                       |
+| Password                        | `SteamPassword` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.                    |
+| SteamGuard                      | Auth-Code, der an Ihre E-Mail gesendet wird, falls Sie 2FA nicht nutzen.                                  |
+| SteamParentalCode               | ` SteamParentalCode ` Bot-Konfigurationseigenschaft, falls diese in der Konfiguration fehlt.              |
+| Two-factor Authentication (2FA) | 2FA-Code, der von Ihrem Handy generiert wurde, sofern Sie den Standard-2FA verwenden, aber nicht ASF-2FA. |
+| DeviceConfirmation              | Legt fest, ob das Pop-up zur Bestätigung für die Anmeldung akzeptiert wurde                               |
 
 `<Value>` ist der Wert, der für einen angegebenen Typ gesetzt werden soll. Derzeit sind alle Werte Zeichenketten.
 

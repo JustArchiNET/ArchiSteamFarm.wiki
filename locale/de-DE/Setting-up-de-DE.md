@@ -4,7 +4,7 @@ Wenn Sie hier zum ersten Mal angekommen sind, herzlich willkommen! Wir freuen un
 
 Wenn Sie immer noch hier sind, heißt das, dass Sie den Text oben überstanden haben, was toll ist. Außer Sie haben ihn übersprungen, was heißt, dass Sie bald **[schlechte Zeiten](https://www.youtube.com/watch?v=WJgt6m6njVw)** vor Ihren haben... Wie auch immer. ASF ist eine Konsolenanwendung, was bedeutet, dass das Programm standardmäßig selber keine Benutzeroberfläche hat, wie Sie es eventuell gewohnt sind. ASF sollte hauptsächlich auf Servern laufen, sodass es als Dienst (Daemon) und nicht als Desktop-App fungiert.
 
-Das bedeutet jedoch nicht, dass Sie es nicht auf Ihrem PC benutzen können oder dass die Benutzung etwas komplizierter ist als sonst, nichts dergleichen. ASF ist ein eigenständiges Programm, das keine Installation benötigt und sofort einsatzbereit ist. Allerdings wird eine Konfiguration erfordert, bevor es nützlich wird. Die Konfiguration sagt ASF, was es nach dem Start tatsächlich tun soll. Wenn Sie ASF ohne Konfiguration starten, dann wird es nichts tun. Ganz einfach.
+Das bedeutet jedoch nicht, dass Sie es nicht auf Ihrem PC verwenden können oder dass die Benutzung etwas komplizierter ist als sonst, nichts dergleichen. ASF ist ein eigenständiges Programm, das keine Installation benötigt und sofort einsatzbereit ist. Allerdings wird eine Konfiguration erfordert, bevor es nützlich wird. Die Konfiguration sagt ASF, was es nach dem Start tatsächlich tun soll. Wenn Sie ASF ohne Konfiguration starten, dann wird es nichts tun. Ganz einfach.
 
 ---
 
@@ -23,7 +23,7 @@ Hört sich einfach an, richtig? Dann lassen Sie uns beginnen.
 
 ### .NET Abhängigkeiten
 
-Der erste Schritt ist sicherzustellen, dass Ihr Betriebssystem ASF überhaupt richtig ausführen kann. ASF ist in C# basierend auf der .NET Plattform programmiert und benötigt eventuell native Bibliotheken, die auf Ihrem System bislang nicht verfügbar sind. Abhängig davon, ob Sie Windows, Linux oder macOS verwenden, haben Sie unterschiedliche Anforderungen, wenngleich alle der **[.NET Voraussetzungsdokumentaion](https://docs.microsoft.com/dotnet/core/install)** aufgelistet sind, der Sie folgen sollten. Dieses ist Referenzmaterial, das verwendet werden sollte, allerdings haben wir im Sinne der Einfachheit auch alle benötigten Pakete unten aufgelistet, damit Sie nicht das gesamte Dokument lesen musst.
+Der erste Schritt ist sicherzustellen, dass Ihr Betriebssystem ASF überhaupt richtig ausführen kann. ASF ist in C# basierend auf der .NET Plattform programmiert und benötigt eventuell native Bibliotheken, die auf Ihrem System bislang nicht verfügbar sind. Abhängig davon, ob Sie Windows, Linux oder macOS verwenden, haben Sie unterschiedliche Anforderungen, wenngleich alle der **[.NET Voraussetzungsdokumentaion](https://docs.microsoft.com/dotnet/core/install)** aufgelistet sind, der Sie folgen sollten. Dieses ist Referenzmaterial, das verwendet werden sollte, allerdings haben wir im Sinne der Einfachheit auch alle benötigten Pakete unten aufgelistet, damit Sie nicht das gesamte Dokument lesen müssen.
 
 Es ist völlig normal, dass manche (oder sogar alle) Abhängigkeiten bereits in Ihrem System existieren, weil sie mit der Software Dritter, welche Sie verwenden, mitinstalliert wurden. Trotzdem sollten Sie sicherstellen, dass dies wirklich der Fall ist indem Sie das entsprechende Installationsprogramm für Ihr Betriebssytem ausführen – Ohne diese Abhängigkeiten wird ASF nicht einmal starten.
 
@@ -89,7 +89,7 @@ In erster Linie gibt es die Seite **[Installation](https://github.com/JustArchiN
 
 Die Konfiguration von ASF kann auf mindestens drei Arten erfolgen – durch unseren Web-Konfigurationseditor, über das ASF-UI oder manuell. Dies wird ausführlich auf der Seite **[Installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)** erläutert, also beziehen Sie sich darauf, wenn Sie detailliertere Informationen benötigen. Wir werden den Web-Konfigurationseditor als Ausgangspunkt verwenden.
 
-Besuche unsere **[Web-Konfigurationsgenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** Seite mit Ihrem Lieblingsbrowser (Sie musst JavaScript aktiviert haben, falls Sie es manuell deaktiviert haben). Wir empfehlen Chrome oder Firefox, aber es sollte mit allen gängigen Browsern funktionieren.
+Besuche unsere **[Web-Konfigurationsgenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** Seite mit Ihrem Lieblingsbrowser (Sie müssen JavaScript aktiviert haben, falls Sie es manuell deaktiviert haben). Wir empfehlen Chrome oder Firefox, aber es sollte mit allen gängigen Browsern funktionieren.
 
 Nach dem Öffnen der Seite klicke auf „Bot“. Sie sollten nun eine ähnliche Seite wie die unten sehen:
 
@@ -105,11 +105,11 @@ Jetzt können Sie sich für zwei Dinge entscheiden:
 - Sie können Ihren Benutzernamen in das Feld `SteamLogin` und Ihr Passwort in das `SteamPassword` Feld eintragen
 - Oder Sie können sie leer lassen
 
-Wenn Sie das erste tun, kann ASF Ihre Konto-Anmeldeinformationen während des Startvorgangs automatisch verwenden, sodass Sie sie nicht jedes Mal manuell eingeben musst, wenn ASF sie benötigt. Sie können sie jedoch auch weglassen. In diesem Fall werden sie nicht gespeichert, sodass ASF nicht ohne Ihre Hilfe automatisch starten kann und Sie sie während der Laufzeit eingeben musst.
+Wenn Sie das erste tun, kann ASF Ihre Konto-Anmeldeinformationen während des Startvorgangs automatisch verwenden, sodass Sie sie nicht jedes Mal manuell eingeben müssen, wenn ASF sie benötigt. Sie können sie jedoch auch weglassen. In diesem Fall werden sie nicht gespeichert, sodass ASF nicht ohne Ihre Hilfe automatisch starten kann und Sie sie während der Laufzeit eingeben müssen.
 
-ASF benötigt Ihre AnmelIhrformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die Sie selbst benutzt um dich anzumelden. Ihre Anmeldeinformationen werden nirgends außer auf Ihrem PC im `config` ASF-Verzeichnis gespeichert. Unser Web-Konfigurationsgenerator ist client-basiert, was bedeutet, dass der Programmcode lokal in Ihrem Browser ausgeführt wird, um gültige ASF-Konfigurationen zu generieren, ohne dass Sie Details eingibst, die Ihren PC überhaupt erst verlassen, sodass Sie sich keine Sorgen über einen möglichen Verlust vertraulicher Daten machen musst. Dennoch, wenn Sie aus irgendeinem Grund Ihre Zugangsdaten dort nicht eingeben möchten, verstehen wir das, und Sie können sie später manuell in generierte Dateien einfügen, oder sie ganz weglassen und sie nur in die ASF-Befehlszeile eingeben. Mehr zu Sicherheitsfragen finden Sie im Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**.
+ASF benötigt Ihre AnmelIhrformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die Sie selbst benutzt um dich anzumelden. Ihre Anmeldeinformationen werden nirgends außer auf Ihrem PC im `config` ASF-Verzeichnis gespeichert. Unser Web-Konfigurationsgenerator ist client-basiert, was bedeutet, dass der Programmcode lokal in Ihrem Browser ausgeführt wird, um gültige ASF-Konfigurationen zu generieren, ohne dass Sie Details eingibst, die Ihren PC überhaupt erst verlassen, sodass Sie sich keine Sorgen über einen möglichen Verlust vertraulicher Daten machen müssen. Dennoch, wenn Sie aus irgendeinem Grund Ihre Zugangsdaten dort nicht eingeben möchten, verstehen wir das, und Sie können sie später manuell in generierte Dateien einfügen, oder sie ganz weglassen und sie nur in die ASF-Befehlszeile eingeben. Mehr zu Sicherheitsfragen finden Sie im Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**.
 
-Sie können auch nur ein Feld leer lassen, z. B. `SteamPassword`. ASF kann dann Ihr Login automatisch verwenden, fragt aber trotzdem nach dem Passwort (ähnlich wie beim Steam Client). Wenn Sie die Steam-Familienansicht benutzt um das Konto freizuschalten musst Sie es in das Feld `SteamParentalCode` eingeben.
+Sie können auch nur ein Feld leer lassen, z. B. `SteamPassword`. ASF kann dann Ihr Login automatisch verwenden, fragt aber trotzdem nach dem Passwort (ähnlich wie beim Steam Client). Wenn Sie die Steam-Familienansicht benutzt um das Konto freizuschalten müssen Sie es in das Feld `SteamParentalCode` eingeben.
 
 Nach der Entscheidung und den optionalen Details wird Ihre Webseite nun ähnlich wie die untenstehende aussehen:
 
@@ -151,7 +151,7 @@ Dies schließt unseren sehr einfachen Einrichtungsleitfaden ab. Sie können nun 
 
 #### Auf mehreren Konten gleichzeitig sammeln
 
-ASF ermöglicht das Sammeln von Karten auf mehreren Konten zeitgleich, was seine Hauptfunktion ist. Sie können weitere Konten zu ASF hinzufügen, indem Sie mehr Bot-Konfigurationsdateien erzeugen, genau so, wie Sie Ihre erste vor wenigen Minuten generiert haben. Sie musst nur zwei Dinge sicherstellen:
+ASF ermöglicht das Sammeln von Karten auf mehreren Konten zeitgleich, was seine Hauptfunktion ist. Sie können weitere Konten zu ASF hinzufügen, indem Sie mehr Bot-Konfigurationsdateien erzeugen, genau so, wie Sie Ihre erste vor wenigen Minuten generiert haben. Sie müssen nur zwei Dinge sicherstellen:
 
 - Eindeutiger Bot-Name, wenn Sie bereits Ihren ersten Bot „Hauptkonto“ genannt haben, können Sie keinen weiteren so nennen.
 - Gültige Anmeldedaten, z. B. `SteamLogin`, `SteamPassword` und `SteamParentalCode` (bei Verwendung der Steam Parental Einstellungen)

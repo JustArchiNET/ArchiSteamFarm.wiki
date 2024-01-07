@@ -59,11 +59,11 @@ Die NLog-spezifische Variable `${logger}` wird immer die Quelle der Nachricht an
 
 ASF versucht, Meldungen entsprechend den von NLog bereitgestellten logging (Protokoll) Warnstufen zu kennzeichnen, was es Ihnen ermöglicht, nur bestimmte Meldungen von bestimmten Protokollebenen, statt von allen zu erhalten. Natürlich kann die Protokollierungsstufe für eine bestimmte Nachricht nicht angepasst werden, da es sich um eine ASF-Festlegung handelt, wie ernst die gegebene Nachricht ist, aber Sie können ASF definitiv die Priorität erhöhen/verringern, wie Sie es für richtig halten.
 
-ASF protokolliert zusätzliche Informationen, z. B. Benutzer-/Chat-Nachrichten auf der `Trace` Protokollierungsebene. Die standardmäßige ASF-Protokollierung schreibt nur die Ebene `Debug` und darüber; weshalb diese Informationen verborgen werden, da sie für die Mehrheit der Benutzer nicht benötigt werden, sowie die Ausgabe mit potenziell wichtigeren Nachrichten „zumüllt“. Sie können diese Informationen jedoch nutzen, indem Sie Logging-Ebene `Trace` wieder aktivieren, insbesondere in Kombination mit dem Protokollierung eines einzigen bestimmten Bots Ihrer Wahl, mit einem bestimmten Event, an dem Sie interessiert sind.
+ASF protokolliert zusätzliche Informationen, z. B. Benutzer-/Chat-Nachrichten auf der `Trace` Protokollierungsebene. Die standardmäßige ASF-Protokollierung schreibt nur die Ebene `Debug` und darüber; weshalb diese Informationen verborgen werden, da sie für die Mehrheit der Benutzer nicht benötigt werden, sowie die Ausgabe mit potenziell wichtigeren Nachrichten „zumüllt“. Sie können diese Informationen jedoch verwenden, indem Sie Logging-Ebene `Trace` wieder aktivieren, insbesondere in Kombination mit dem Protokollierung eines einzigen bestimmten Bots Ihrer Wahl, mit einem bestimmten Event, an dem Sie interessiert sind.
 
 Im Allgemeinen versucht ASF, es Ihnen so einfach und bequem wie möglich zu machen, nur die Nachrichten zu protokollieren, die Sie wünschen, anstatt Sie zu zwingen, diese manuell durch Drittanbieterprogramme wie `grep` (oder ähnliche) zu filtern. Konfigurieren Sie NLog einfach wie unten erläutert und Sie sollten in der Lage sein, auch sehr komplexe Protokollierungsregeln mit benutzerdefinierten Zielen, wie beispielsweise ganze Datenbanken, zu spezifizieren.
 
-In Bezug auf die Versionierung versucht ASF immer die aktuellste Version von NLog zu liefern, die zum Zeitpunkt der ASF-Version unter **[NuGet](https://www.nuget.org/packages/NLog)** verfügbar ist. Es sollte kein Problem sein, alle Funktionen zu verwenden, die Sie im NLog-Wiki über ASF finden – stellen Sie sicher, dass Sie auch die neueste ASF verwenden.
+In Bezug auf die Versionierung versucht ASF immer die aktuellste Version von NLog zu liefern, die zum Zeitpunkt der ASF-Version unter **[NuGet](https://www.nuget.org/packages/NLog)** verfügbar ist. Es sollte kein Problem sein, alle Funktionen in ASF zu verwenden, die Sie im NLog-Wiki finden – stellen Sie sicher, dass Sie auch die neueste ASF verwenden.
 
 Im Rahmen der ASF-Integration bietet ASF auch Unterstützung für zusätzliche ASF-NLog-Protokollierungsziele, die im Folgenden erläutert werden.
 
@@ -71,7 +71,7 @@ Im Rahmen der ASF-Integration bietet ASF auch Unterstützung für zusätzliche A
 
 ## Beispiele
 
-Lassen Sie uns mit etwas Einfachem anfangen. Wir werden nur **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target verwenden. Unsere initiale `NLog.config` wird wie folgt aussehen:
+Lassen Sie uns mit etwas Einfachem anfangen. Wir werden nur das Ziel **[`ColoredConsole`](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** verwenden. Unsere initiale `NLog.config` wird wie folgt aussehen:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -88,7 +88,7 @@ Lassen Sie uns mit etwas Einfachem anfangen. Wir werden nur **[ColoredConsole](h
 
 Die Erklärung der obigen Konfiguration ist ziemlich einfach – wir definieren ein **Protokollziel**, das `ColoredConsole` ist, dann leiten wir **alle „Schreiber“** (`*`) der Ebene `Debug` und höher zum Ziel `ColoredConsole` um, das wir zuvor definiert haben. Das ist alles.
 
-Wenn Sie ASF jetzt mit obiger `NLog.config` starten, wird nur `ColoredConsole` target aktiv sein, und ASF wird nicht in `File` schreiben, unabhängig von der fest programmierten ASF NLog Konfiguration.
+Wenn Sie ASF jetzt mit obiger `NLog.config` starten, wird nur `ColoredConsole` target aktiv sein, und ASF wird nicht in `File` schreiben, unabhängig von der fest programmierten ASF NLog-Konfiguration.
 
 Nehmen wir an, wir mögen das Standardformat `${longdate}|${level:uppercase=true}|${logger}|${message}` nicht und wir möchten nur die Meldung protokollieren. Wir können dies erreichen, indem wir **[Layout](https://github.com/nlog/nlog/wiki/Layouts)** unseres Ziels ändern.
 
@@ -143,7 +143,7 @@ Schließlich verwendet ASF verschiedene Protokollebenen, um es Ihnen leichter zu
 </nlog>
 ```
 
-Das war’s, jetzt zeigt unsere `ColoredConsole` nur noch Warnungen und darüber, während sie immer noch alles in `File` protokolliert. Sie können es weiter optimieren, um z. B. nur `Info` und darunter zu protokollieren, und so weiter.
+Das war’s, jetzt zeigt unsere `ColoredConsole` nur noch Warnungen und darüber an, während sie immer noch alles in `File` protokolliert. Sie können es weiter optimieren, um z. B. nur `Info` und darunter zu protokollieren, und so weiter.
 
 Lassen Sie uns zuletzt etwas weiter fortgeschrittenes tun und alle Nachrichten in einer Datei protokollieren, aber nur von einem Bot namens `LogBot`.
 
@@ -174,7 +174,7 @@ Die obigen Beispiele sind ziemlich einfach und sollen Ihnen zeigen, wie einfach 
 
 ## Einschränkungen
 
-ASF deaktiviert vorübergehend **alle** Regeln, die `ColoredConsole` oder `Console` Targets beinhalten, wenn Benutzereingaben erwartet werden. Wenn Sie also die Protokollierung für andere Ziele beibehalten möchten, auch wenn ASF Benutzereingaben erwartet werden, sollten Sie diese Ziele mit Ihren eigenen Regeln definieren, wie in den obigen Beispielen gezeigt, anstatt die gleiche Regel für viele Ziele in `writeTo` anzuwenden (es sei denn, dies ist Ihr gewünschtes Verhalten). Die vorübergehende Deaktivierung von Konsole-Zielen wird durchgeführt, um die Konsole sauber zu halten, wenn auf Benutzereingaben gewartet wird.
+ASF deaktiviert vorübergehend **alle** Regeln, die `ColoredConsole` oder `Console`-Ziele beinhalten, wenn Benutzereingaben erwartet werden. Wenn Sie also die Protokollierung für andere Ziele beibehalten möchten, auch wenn ASF Benutzereingaben erwartet werden, sollten Sie diese Ziele mit Ihren eigenen Regeln definieren, wie in den obigen Beispielen gezeigt, anstatt die gleiche Regel für viele Ziele in `writeTo` anzuwenden (es sei denn, dies ist Ihr gewünschtes Verhalten). Die vorübergehende Deaktivierung von Konsole-Zielen wird durchgeführt, um die Konsole sauber zu halten, wenn auf Benutzereingaben gewartet wird.
 
 ---
 
@@ -299,7 +299,7 @@ Um alle Nachrichten aus `Debug` Ebene(n und darüber), von dem Bot namens `MyBot
 </nlog>
 ```
 
-**Hinweis:** Unser `SteamTarget` ist ein benutzerdefiniertes Ziel, also sollten Sie sicherstellen, dass Sie es als `type="Steam"`, NICHT `xsi:type="Steam"` deklarieren, da xsi für offizielle, von NLog unterstützte Ziele reserviert ist.
+**Hinweis:** Unser `SteamTarget` ist ein benutzerdefiniertes Ziel, also sollten Sie sicherstellen, dass Sie es als `type="Steam"`, NICHT `xsi:type="Steam"` deklarieren, da „xsi“ für offizielle, von NLog unterstützte Ziele reserviert ist.
 
 Wenn Sie ASF mit `NLog.config` ähnlich wie oben gestartet haben, beginnt `MyBot` damit, dem Steam-Benutzer `76561198006963719` alle üblichen ASF-Protokollmeldungen zu senden. Bedenken Sie, dass `MyBot` verbunden sein muss, um Nachrichten zu senden. Somit werden alle anfänglichen ASF-Nachrichten, die stattfanden, bevor unser Bot sich mit dem Steam-Netzwerk verbinden konnte, nicht weitergeleitet.
 
@@ -315,7 +315,7 @@ Natürlich verfügt `SteamTarget` über alle typischen Funktionen, die von gener
 
 ### HistoryTarget
 
-Dieses Ziel wird intern von ASF verwendet, um eine Protokollhistorie mit fester Größe in `/Api/NLog` Endpunkt von **[ASF-API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE#asf-api)** bereitzustellen, die anschließend von ASF-UI und anderen Programmen verwendet werden kann. Im Allgemeinen sollten Sie dieses Ziel nur dann definieren, wenn Sie bereits eine benutzerdefinierte NLog-Konfiguration für andere Anpassungen verwenden und das Protokoll auch in der ASF-API angezeigt werden soll, z. B. für ASF-UI. Es kann auch angegeben werden, wenn Sie das Standardlayout oder `maxCount` (die maximale Anzahl) der gespeicherten Nachrichten ändern möchten.
+Dieses Ziel wird intern von ASF verwendet, um eine Protokollhistorie mit fester Größe im `/Api/NLog` Endpunkt der **[ASF-API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE#asf-api)** bereitzustellen, die anschließend von ASF-UI und anderen Programmen verwendet werden kann. Im Allgemeinen sollten Sie dieses Ziel nur dann definieren, wenn Sie bereits eine benutzerdefinierte NLog-Konfiguration für andere Anpassungen verwenden und das Protokoll auch in der ASF-API angezeigt werden soll, z. B. für ASF-UI. Es kann auch angegeben werden, wenn Sie das Standardlayout oder `maxCount` (die maximale Anzahl) der gespeicherten Nachrichten ändern möchten.
 
 Wird in allen von ASF verwendeten Umgebungen unterstützt.
 

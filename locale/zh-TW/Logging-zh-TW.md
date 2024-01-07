@@ -107,7 +107,7 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 
 若您現在啟動ASF，就會注意到日期、層級及記錄器名稱都消失了⸺只留下格式為&#8203;`Function() Message`&#8203;的ASF訊息。
 
-我們還可以修改設定以記錄多個目標。 Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+我們還可以修改設定以記錄多個目標。 讓我們同時記錄&#8203;`ColoredConsole`&#8203;及&#8203;**[`File`](https://github.com/nlog/nlog/wiki/File-target)**&#8203;。
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

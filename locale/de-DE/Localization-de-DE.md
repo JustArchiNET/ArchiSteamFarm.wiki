@@ -50,7 +50,7 @@ Wenn Ihre Zeichenkette bereits von jemand anderem übersetzt wurde, können Sie 
 
 Es ist eine gute Idee eine konsistente Übersetzung zu haben, selbst, wenn es möglicherweise die Freiheiten der oben erklärten Community-Rezensierung oder des Stimmprozesses einschränken könnte. Dies ist hauptsächlich darauf zurückzuführen, dass falsche Übersetzungen so viele Stimmen erhalten könnten, dass es nicht möglich ist, eine bessere Übersetzung vorzuschlagen, selbst wenn diese jemand hat.
 
-Wenn Sie bereits in der Vergangenheit Beiträge auf Crowdin oder einer anderen Übersetzungsplattform übersetzt haben, die wir verifizieren und vertrauensvoll nennen können, würden wir uns freuen, Ihren Korrekturleser-Zugriff zu der Sprache zu geben, die Sie übersetzt, damit es Ihren möglich ist, gegebene Übersetzungen zu genehmigen oder konsistenter zu gestalten. Korrekturlesen ist keine einfache Aufgabe, besonders, weil ASF vereinzelt sehr „technisch“ und schwer zu übersetzen sein kann, aber wir verstehen, dass es für eine perfekte Übersetzung oft nötig ist. Wenn Sie uns helfen können eine Sprache Korrektur zu lesen, bitten wir Sie: **[uns zu informieren](https://crowdin.com/messages/create/13177432/240376)**, bedenken Sie aber, dass Sie Ihre Anfrage mit vergangenen Beiträgen, die wir verifizieren können (z. B. bei ASF oder anderen Projekten auf Crowdin zu helfen), stützen müssen. Wir könnten auch fortgeschrittenen Benutzern das initiale Korrekturlesen erlauben, wenn wir sie persönlich kennen und sie mit dem Rest der Community kooperieren können, um ASF in der gegebenen Sprache bestmöglich zu übersetzen.
+Wenn Sie bereits in der Vergangenheit Beiträge auf Crowdin oder einer anderen Übersetzungsplattform übersetzt haben, die wir verifizieren und vertrauensvoll nennen können, würden wir uns freuen, Ihren Korrekturleser-Zugriff zu der Sprache zu geben, die Sie übersetzten, damit es Ihren möglich ist, gegebene Übersetzungen zu genehmigen oder konsistenter zu gestalten. Korrekturlesen ist keine einfache Aufgabe, besonders, weil ASF vereinzelt sehr „technisch“ und schwer zu übersetzen sein kann, aber wir verstehen, dass es für eine perfekte Übersetzung oft nötig ist. Wenn Sie uns helfen können eine Sprache Korrektur zu lesen, bitten wir Sie: **[uns zu informieren](https://crowdin.com/messages/create/13177432/240376)**, bedenken Sie aber, dass Sie Ihre Anfrage mit vergangenen Beiträgen, die wir verifizieren können (z. B. bei ASF oder anderen Projekten auf Crowdin zu helfen), stützen müssen. Wir könnten auch fortgeschrittenen Benutzern das initiale Korrekturlesen erlauben, wenn wir sie persönlich kennen und sie mit dem Rest der Community kooperieren können, um ASF in der gegebenen Sprache bestmöglich zu übersetzen.
 
 Generellen Regeln gelten auch für das Korrekturlesen – nehmen Sie sich Zeit, auf andere Benutzer zu hören, Sie müssen als Projektmanager arbeiten, Probleme lösen und sicherstellen, dass Sie die Dinge besser machen – nicht schlimmer.
 
@@ -112,9 +112,9 @@ Es ist nicht zwingend erforderlich, alle von Ihrer Sprache verwendeten Pluralfor
 
 ## Wiki
 
-Unsere Crowdin-Plattform ermöglicht es Ihnen sogar selbst das Wiki zu lokalisieren. Dies ist ein sehr mächtiges Programm, da es Ihnen ermöglicht, eine komplette ASF-Dokumentation in Ihrer Muttersprache zu erstellen und so das allerletzte Problem bei der ASF-Lokalisierung effektiv zu lösen. Zusammen mit der Übersetzung des Programms und alle seiner Teile macht dies die Lokalisierung komplett.
+Unsere Crowdin-Plattform ermöglicht es Ihnen sogar selbst das Wiki zu lokalisieren. Dies ist ein sehr mächtiges Programm, da es Ihnen ermöglicht, eine komplette ASF-Dokumentation in Ihrer Muttersprache zu erstellen und so das allerletzte Problem bei der ASF-Lokalisierung effektiv zu lösen. Zusammen mit der Übersetzung des Programms und seiner Abschnitte macht dies die Lokalisierung komplett.
 
-Das Wiki ist in dieser Hinsicht etwas Besonderes, da es eine Online-Hilfe ist, bei der man sich nicht zu sehr an den ursprünglichen Satz halten muss. Das bedeutet, dass Sie mit Ihrer Sprache so natürlich wie möglich umgehen und eine originelle Bedeutung und Hilfe liefern sollten – nicht unbedingt mit der ursprünglichen Zeichenkette, den verwendeten Wörtern und der tatsächlichen Interpunktion. Scheu Sie sich nicht die Zeichenkette in etwas viel natürlicheres für Ihre Sprache umzuschreiben, solange Sie die allgemeine Richtung und die im Satz enthaltene Hilfe einhältst.
+Das Wiki ist in dieser Hinsicht etwas Besonderes, da es eine Online-Hilfe ist, die dem ursprünglichen Satz nicht zu sehr entsprechen muss. Das bedeutet, dass Sie mit Ihrer Sprache so natürlich wie möglich umgehen und eine originelle Bedeutung und Hilfe liefern sollten – nicht unbedingt mit der ursprünglichen Zeichenkette, den verwendeten Wörtern und der tatsächlichen Interpunktion. Scheuen Sie sich nicht, die Zeichenkette in etwas viel Natürlicheres für Ihre Sprache umzuschreiben, solange Sie die allgemeine Richtung und die im Satz enthaltene Hilfe einhalten.
 
 ---
 
@@ -122,16 +122,16 @@ Das Wiki ist in dieser Hinsicht etwas Besonderes, da es eine Online-Hilfe ist, b
 
 Unsere Crowdin-Plattform ermöglicht es Ihnen auch, den Originaltext so anzupassen, dass er auf neue (lokalisierte) Standorte verweist.
 
-ASF enthält Links auf fast jeder Seite zur leichteren Navigation sowie eine Seitenleiste auf der rechten Seite. Die fantastische Tatsache ist, dass Sie all das bearbeiten können, indem Sie Links „fixieren“, um auf richtige lokalisierte Seiten für Ihre Sprache zu verweisen. Es erfordert ein wenig Vorsicht, wenn Sie das tun, aber es ist möglich.
+ASF enthält Links auf fast jeder Seite zur leichteren Navigation sowie eine Seitenleiste auf der rechten Seite. Die fantastische Tatsache ist, dass Sie all das bearbeiten können, indem Sie Links „fixieren“, um auf richtige lokalisierte Seiten für Ihre Sprache zu verweisen. Es erfordert ihrerseits ein wenig Vorsicht bei der Umsetzung, aber es ist möglich.
 
 Zum Beispiel enthält die **[Startseite](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE)** von ASF folgenden Text:
 
-> Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihnen mit dem Leitfaden zur **[Installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
+> Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihnen, mit dem Leitfaden zur **[Installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
 
-Der eigentlich so geschrieben wird:
+Welcher eigentlich so geschrieben wird:
 
 ```markdown
-Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihnen mit dem Leitfaden zur **[Installation](https://github.com/JustArchi/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
+Wenn Sie ein neuer Benutzer sind, empfehlen wir Ihnen, mit dem Leitfaden zur **[Installation](https://github.com/JustArchi/ArchiSteamFarm/wiki/Setting-up-de-DE)** anzufangen.
 ```
 
 Auf Crowdin sollten Sie zuerst zu Ihren Editor-Einstellungen gehen und sicherstellen, dass HTML-Tags für Sie auf „Show“ gesetzt sind. Dies ist sehr wichtig, wenn Sie sich dazu entscheiden das Wiki zu übersetzen.
@@ -142,7 +142,7 @@ Auf Crowdin sollten Sie zuerst zu Ihren Editor-Einstellungen gehen und sicherste
 
 ---
 
-Nun, während der Übersetzung auf Crowdin, je nach Formatierung, siehen Sie ASF-Links im Text entweder als:
+Nun, während der Übersetzung auf Crowdin, je nach Formatierung, sehen Sie ASF-Links im Text entweder als:
 
 * Zeichenkette, die zusammen mit HTML-Tags übersetzt werden soll (Überwiegend von Zeichenketten, bei denen nur ein Teil des Satzes ein Link ist)
 * Einzelne zu übersetzende Zeichenkette, mit Link in `Hidden texts` (versteckter Text) -> `Link addresses` (selten, wo die gesamte Zeichenkette ein Link ist, am häufigsten in der Seitenleiste. Leider haben nur Korrekturleser die Möglichkeit diese zu übersetzen)
@@ -165,7 +165,7 @@ Unabhängig vom Fall sollten Sie zuerst den Quelltext kopieren und wie gewohnt �
 
 Wenn es sich bei dem Link um einen generischen Link handelt, der außerhalb des Wikis liegt (z. B. auf die neueste ASF-Version), können Sie ihn so lassen wie er ist, da Sie ihn in diesem Fall nicht bearbeiten sollten. Sie können ihn speichern und weitermachen.
 
-Wenn der Link jedoch weiter **innerhalb** des Wikis zeigt, wie der oben genannte, können Sie ihn tatsächlich korrigieren, um auf einen neuen (lokalisierten) Pfad zu verweisen. Sie erreichen dies, indem Sie `-locale` sorgfältig an die Ziel-URL im `<a>`-Tag anhängen, wie unten erläutert:
+Wenn der Link jedoch weiter **innerhalb** (wie der oben genannte) des Wikis zeigt, können Sie ihn tatsächlich korrigieren, um auf einen neuen (lokalisierten) Pfad zu verweisen. Sie erreichen dies, indem Sie `-locale` sorgfältig an die Ziel-URL im `<a>`-Tag anhängen, wie im Folgenden erläutert:
 
 ---
 
@@ -173,15 +173,15 @@ Wenn der Link jedoch weiter **innerhalb** des Wikis zeigt, wie der oben genannte
 
 ---
 
-Achten Sie darauf, dass Ihre URL tatsächlich existiert, denn wenn Sie einen Fehler machen wird dieser Link nicht mehr funktionieren. Wenn Sie erfolgreich waren, haben Sie jetzt eine voll funktionsfähige Übersetzung mit einem Link, der auf die übersetzte (in unserem Fall `Setting-up-pl-PL`) Seite zeigt.
+Achten Sie darauf, dass Ihre URL tatsächlich existiert, denn wenn Sie einen Fehler machen, wird dieser Link nicht mehr funktionieren. Wenn Sie erfolgreich waren, haben Sie jetzt eine voll funktionsfähige Übersetzung mit einem Link, der auf die übersetzte (in unserem Fall `Setting-up-pl-PL`) Seite zeigt.
 
-Wenn Sie die obigen Schritte ausführen, wird unser HTML-Code korrekt zurück in Markdown übersetzt:
+Nachdem Sie die obigen Schritte ausgeführt haben, wird unser HTML-Code korrekt zurück in Markdown übersetzt … :
 
 ```markdown
 Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-Und schließlich in den Wiki-Text:
+… und schließlich in den Wiki-Text:
 
 > Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
@@ -193,7 +193,7 @@ Wenn kein HTML vorhanden ist (zweiter Fall), ist das noch einfacher, da Sie einf
 
 ---
 
-Von dort aus können Sie den Link zum Verweis auf eine neue Position leicht korrigieren ohne sich überhaupt um HTML kümmern zu müssen:
+Von dort aus können Sie den Link zum Verweis auf eine neue Position leicht korrigieren, ohne sich überhaupt um HTML kümmern zu müssen:
 
 ---
 
@@ -203,11 +203,11 @@ Von dort aus können Sie den Link zum Verweis auf eine neue Position leicht korr
 
 ### Lokale Links
 
-Im gesamten Wiki finden Sie auch lokale Links die auf einen bestimmten Abschnitt des Dokuments verweisen. Diese Links beinhalten ein `#` Zeichen die dem Webbrowser anzeigen, dass er sich in Richtung dieses Abschnitts des Dokuments bewegen soll.
+Im gesamten Wiki finden Sie auch lokale Links die auf einen bestimmten Abschnitt des Dokuments verweisen. Diese Links beinhalten ein `#` Zeichen, die dem Webbrowser anzeigen, dass er sich in Richtung dieses Abschnitts des Dokuments bewegen soll.
 
-Dies sind nun Sonderfälle, da diese Links auf den Namen der Abschnitte des aktuellen Dokuments basieren. Während wir für URLs die allgemeine Konvention haben der URL die `-locale` hinzuzufügen (dies funktioniert überall), werden Abschnittsnamen von Ihnen und anderen Leuten übersetzt, also musst Sie sicherstellen, dass sie auf den richtigen Ort zeigen.
+Dies sind nun Sonderfälle, da diese Links auf den Namen der Abschnitte des aktuellen Dokuments basieren. Während wir für URLs die allgemeine Konvention für das Hinzufügen der `-locale` (dies funktioniert überall) an die URL haben, werden Abschnittsnamen von Ihnen und Anderen übersetz; also müssen Sie sicherstellen, dass sie auf den richtigen Ort zeigen.
 
-Beispielsweise finden Sie den Link `#introduction` in unserem Abschnitt **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#introduction)**:
+Beispielsweise finden Sie den Link `#einleitung` in unserem Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#einleitung)**:
 
 ---
 
@@ -215,7 +215,7 @@ Beispielsweise finden Sie den Link `#introduction` in unserem Abschnitt **[confi
 
 ---
 
-Da wir das Wort „Introduction“ in „Wprowadzenie“ für unsere polnische Sprache übersetzen werden, müssen wir diesen Link korrigieren, da er sonst nicht mehr funktioniert.
+Da wir das Wort „Introduction“ in „Wprowadzenie“ für unsere polnische Sprache übersetzen, müssen wir diesen Link korrigieren, da er sonst nicht mehr funktioniert.
 
 ---
 
@@ -223,13 +223,13 @@ Da wir das Wort „Introduction“ in „Wprowadzenie“ für unsere polnische S
 
 ---
 
-Auf diese Weise funktioniert unser lokaler Link weiterhin, da er nun auf den Namen des Bereichs zeigt den wir verwenden. Sie können Links innerhalb von HTML-Tags auf die gleiche Weise korrigieren.
+Auf diese Weise funktioniert unser lokaler Link weiterhin, da er nun auf den Namen des Bereichs zeigt, den wir verwenden. Sie können Links innerhalb von HTML-Tags auf die gleiche Weise korrigieren.
 
 ---
 
 ### Codeblöcke
 
-Sei äußerst sorgfältig, wenn Sie Sätze mit `<code></code>` Blöcken übersetzt. Der Codeblock zeigt feste ASF-Codenamen oder Begriffe an die nicht übersetzt werden sollten. Zum Beispiel:
+Seien Sie äußerst sorgfältig, wenn Sie Sätze mit `<code></code>` Blöcken übersetzen. Der Codeblock zeigt feste ASF-Codenamen oder Begriffe an, die nicht übersetzt werden sollten. Zum Beispiel:
 
 > Das ist besonders nützlich, wenn Sie eine große Menge an Produktschlüsseln aktivieren möchten und Sie sicherlich den <code>RateLimited</code> Status erreichen, bevor Sie mit Ihrer gesamten Charge fertig sind.
 
@@ -239,9 +239,9 @@ Nur weil diese Wörter nicht übersetzt werden sollten, bedeutet das nicht, dass
 
 > Das ist besonders nützlich, wenn Sie eine große Menge an Produktschlüsseln aktivieren möchten und Sie sicherlich den <code>RateLimited</code> (zu häufiges Aktivieren) Status erreichen, bevor Sie mit Ihrer gesamten Charge fertig sind.
 
-Wie Sie oben sehen können, haben wir neben `RateLimited` „zu häufiges Aktivieren“ hinzugefügt, um diesen Status benutzerfreundlich zu übersetzen, während gleichzeitig das ursprüngliche ASF-Wort beibehalten wird, dass der Benutzer während der Nutzung des Programms eventuell sieht. Auf die gleiche Weise können Sie auch andere ähnliche Fälle von verschiedenen Wörtern und Sätzen übersetzen/erklären.
+Wie Sie oben sehen können, haben wir neben `RateLimited` „zu häufiges Aktivieren“ hinzugefügt, um diesen Status benutzerfreundlich zu übersetzen, während gleichzeitig das ursprüngliche ASF-Wort beibehalten wurde, dass der Benutzer während der Nutzung des Programms eventuell sieht. So können Sie auch andere ähnliche Fälle von verschiedenen Wörtern und Sätzen übersetzen/erklären.
 
-Wenn Sie glauben, dass etwas Unangemessenes in einem Codeblock enthalten ist oder es einen Text gibt der sich nicht in einem Codeblock befindet, sich aber in einem Codeblock befinden sollte, können Sie gerne hier auf Crowdin fragen, indem Sie ein entsprechendes **[Problem](#Probleme)** erstellen. Dies dient auch als praktisches Beispiel für die Nutzung eines lokalen Links.
+Wenn Sie glauben, dass etwas Unangemessenes in einem Codeblock enthalten ist oder es einen Text gibt der sich nicht in einem Codeblock befindet, sich aber in einem Codeblock befinden sollte, können Sie gerne hier auf Crowdin fragen, indem Sie ein entsprechendes **[Problem](#Probleme)** erstellen. (Dies dient ebenfalls als praktisches Beispiel für die Nutzung eines lokalen Links.)
 
 ---
 

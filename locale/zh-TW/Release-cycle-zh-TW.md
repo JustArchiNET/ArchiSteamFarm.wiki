@@ -1,6 +1,6 @@
 # 發布週期
 
-ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&#8203;。 總是會固定特定的版本，並指向它組建的固定原始碼（附隨發布檔案）。 We do not intend to remove any previously-published version, as long as our hosting provider (GitHub) remains fine with preserving them for indefinite future, so you can safely rollback to any of them without a need of making self-copies.
+ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&#8203;。 總是會固定特定的版本，並指向它組建的固定原始碼（附隨發布檔案）。 只要我們的代管服務供應商（GitHub）可以無限期保留它們，我們不打算刪除任何以前發布的版本，因此，您可以安全還原至任一個先前發布的版本，無需自行保留備份。
 
 就一般的ASF版本號碼而言，我們會在最後3個有效數字⸺&#8203;`B.C.D`&#8203;上盡量遵照「&#8203;`主版號.次版號.修訂號`&#8203;」的版本格式&#8203;**[語意化版本](https://semver.org/lang/zh-TW/)**&#8203;。 這三個數字與ASF程式碼直接相關。 最高有效數字&#8203;`A`&#8203;代表改動超出ASF代碼庫本身，通常會直接影響程式的基本架構。
 
@@ -8,7 +8,7 @@ ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&
 
 雖然我們會盡量保證我們的預覽版本也相對穩定，但仍需注意，&#8203;**在任何生產環境中使用預覽版時應謹慎評估**&#8203;。 預覽版本可能含有&#8203;**嚴重錯誤**&#8203;或遭遇功能損毀，這也是我們這樣發布它們的原因：避免穩定版本出現這類情形，以此來提供可靠的軟體。 若您不願接受使用不穩定軟體所帶來的高風險，&#8203;**請不要使用我們的預覽版組建**&#8203;，並始終使用我們的&#8203;**[最新穩定版](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;組建，這才更適合大多數使用者。
 
-依據週期中的更新數量，通常會有一個&#8203;`C`&#8203;版本的變更（從上個穩定版本），且每個預覽版都會依需要使&#8203;`D`&#8203;增加。 However, when introducing changes with far bigger scope, especially breaking changes, the cycle might start from (or switch in the middle to) `B` or even `A` bump - such switch indicates that current release cycle has a potential to be more unstable than usual, and should be tested carefully. 請注意，語意化版本號碼的更改只與前一個發布的穩定版有關，我們不會追蹤同一週期內各個預覽版間的版本號碼，也就是說，版本&#8203;`1.0.1.2`&#8203;可能會擁有版本&#8203;`1.0.1.1`&#8203;中不存在的新功能，只要之前標示的穩定版屬於&#8203;`1.0.0.X`&#8203;系列。 同樣地，特別是當我們仍在決定引入的新功能，或類似功能的最終形式時，在同一週期內的兩個預覽版之間，也可能存在重大的破壞性改動。
+依據週期中的更新數量，通常會有一個&#8203;`C`&#8203;版本的變更（從上個穩定版本），且每個預覽版都會依需要使&#8203;`D`&#8203;增加。 但是，當引入更大範圍的改動，特別是破壞性改動時，發布週期可能會提升至（或轉換到）&#8203;`B`&#8203;甚至是&#8203;`A`&#8203;的更改⸺這種轉換代表當前的發布週期可能比平時更不穩定，應更加仔細地測試。 請注意，語意化版本號碼的更改只與前一個發布的穩定版有關，我們不會追蹤同一週期內各個預覽版間的版本號碼，也就是說，版本&#8203;`1.0.1.2`&#8203;可能會擁有版本&#8203;`1.0.1.1`&#8203;中不存在的新功能，只要之前標示的穩定版屬於&#8203;`1.0.0.X`&#8203;系列。 同樣地，特別是當我們仍在決定引入的新功能，或類似功能的最終形式時，在同一週期內的兩個預覽版之間，也可能存在重大的破壞性改動。
 
 | 版本號碼更改 | 語意化版本 | 更改的範例                                              |
 | ------ | ----- | -------------------------------------------------- |
@@ -21,4 +21,4 @@ ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&
 
 將兩個版本進行比較的詳細更新日誌始終會在GitHub上：透過Commit及程式碼變更。 在發布中，我們傾向於只記錄我們認為上個穩定版與當前版本間的重要改動。 如此簡明的更新日誌不會是完整的，所以若您想查看兩個版本間產生的所有改動（例如升級相依套件），請查看&#8203;**[GitHub紀錄比較](https://github.com/JustArchiNET/ArchiSteamFarm/compare)**&#8203;。
 
-ASF專案由&#8203;**[持續整合程序](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**&#8203;提供支援。 Every build is supposed to be reproducible, so it should not be a problem to grab source (included in the release) of given version and compile yourself receiving the same result as the one available through our precompiled binaries. 只要系統還正常運作，我們通常避免自行編譯發布，已發布的二進制檔案是直接來自於我們的持續整合程序。
+ASF專案由&#8203;**[持續整合程序](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**&#8203;提供支援。 每個組建版本都應該可被重現，因此若您取得指定版本的原始碼（包含於發布頁面），並自行編譯，應會得到與我們編譯完成的二進制檔案的結果相同。 只要系統還正常運作，我們通常避免自行編譯發布，已發布的二進制檔案是直接來自於我們的持續整合程序。
