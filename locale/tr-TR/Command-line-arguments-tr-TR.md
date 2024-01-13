@@ -60,7 +60,7 @@ Bu özelliğin doğası gereği, işlem bağımsız değişkenlerinde hassas ayr
 
 ---
 
-`--ignore-unsupported-environment` - ASF'nin normalde bir hata ve zorunlu çıkışla işaretlenen desteklenmeyen ortamda çalışmayla ilgili sorunları görmezden gelmesine neden olur. Unsupported environment includes for example running `win-x64` OS-specific build on `linux-x64`. Bu bayrak ASF'nin bu tür senaryolarda koşmaya çalışmasına izin verecek olsa da, bunları resmi olarak desteklemediğimizi ve ASF'yi tamamen **kendi sorumluluğunuzda** yapmaya zorladığınızı unutmayın. As of today, **all** of the unsupported environment scenarios can be corrected. Bu argümanı beyan etmek yerine öne çıkan sorunları düzeltmenizi şiddetle tavsiye ederiz.
+`--ignore-unsupported-environment` - ASF'nin normalde bir hata ve zorunlu çıkışla işaretlenen desteklenmeyen ortamda çalışmayla ilgili sorunları görmezden gelmesine neden olur. Desteklenmeyen ortamlar, örneğin `linux-x64` üzerinde `win-x64` OS özel derlemesinin çalıştırılması gibi durumları içerir. Bu bayrak ASF'nin bu tür senaryolarda koşmaya çalışmasına izin verecek olsa da, bunları resmi olarak desteklemediğimizi ve ASF'yi tamamen **kendi sorumluluğunuzda** yapmaya zorladığınızı unutmayın. Bugün itibariyle desteklenmeyen ortam senaryolarının **tümü** düzeltilebilir. Bu argümanı beyan etmek yerine öne çıkan sorunları düzeltmenizi şiddetle tavsiye ederiz.
 
 ---
 
