@@ -75,7 +75,7 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
 
 ---
 
-## Using a volume
+## Utiliser un volume
 
 If you're using ASF in docker container then obviously you need to configure the program itself. You can do it in various different ways, but the recommended one would be to create ASF `config` directory on local machine, then mount it as a shared volume in ASF docker container.
 
@@ -89,7 +89,7 @@ And that's it, now your ASF docker container will use shared directory with your
 
 Of course, this is just one specific way to achieve what we want, nothing is stopping you from e.g. creating your own `Dockerfile` that will copy your config files into `/app/config` directory inside ASF docker container. We're only covering basic usage in this guide.
 
-### Volume permissions
+### Permissions de volume
 
 ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
 
@@ -107,7 +107,7 @@ docker exec -u root asf chown -hR 1001:1001 /app
 
 This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user for ASF process. Also don't forget to change `1001:1001` argument in both commands above to the `uid` and `gid` you actually want to run ASF under.
 
-### Volume with SELinux
+### Volume avec SELinux
 
 If you're using SELinux in enforced state on your OS, which is the default for example on RHEL-based distros, then you should mount the volume appending `:Z` option, which will set correct SELinux context for it.
 
@@ -119,7 +119,7 @@ This will allow ASF to create files targetting the volume while inside docker co
 
 ---
 
-## Multiple instances synchronization
+## Synchronisation de plusieurs instances
 
 ASF includes support for multiple instances synchronization, as stated in **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** section. When running ASF in docker container, you can optionally "opt-in" into the process, in case you're running multiple containers with ASF and you'd like for them to synchronize with each other.
 
@@ -186,7 +186,7 @@ If you set everything properly, `docker run` command above will make **[IPC](htt
 
 ### Exemple complet
 
-Combining whole knowledge above, an example of a complete setup would look like this:
+Combinant toute la connaissance ci-dessus, un exemple de configuration complète ressemblerait à ceci :
 
 ```shell
 docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins/custom --name asf --pull always justarchi/archisteamfarm

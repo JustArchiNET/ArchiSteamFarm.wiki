@@ -6,15 +6,15 @@ ASF includes support for custom plugins that can be loaded during runtime. Plugi
 
 ## Pour les utilisateurs
 
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
+ASF charge les plugins depuis le répertoire `plugins` situé dans votre dossier ASF. Il est recommandé de maintenir un répertoire dédié pour chaque plugin que vous voulez utiliser, qui peut être basé sur son nom, comme `MyPlugin`. Faire cela donnera comme résultat une structure type `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
 
 Usually plugin developers will publish their plugins in form of a `zip` file with already-prepared structure for you, so it's enough to unpack that zip archive into `plugins` directory, which will create the appropriate folder automatically.
 
 If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
 
-You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
+Vous pouvez trouver des plugins en vedette dans notre section **[contenu tiers](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)**.
 
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+**Faites attention les plugins ASF peuvent-être malveillants**. Vous devriez toujours vous assurer que vous utilisez des plugins faits par des développeurs en qui vous pouvez avoir confiance. Les développeurs d'ASF ne peuvent plus vous garantir les avantages habituels d'ASF (tels que l'absence de logiciels malveillants ou l'absence de bans VAC) si vous décidez d'utiliser des plugins personnalisés. Vous devez comprendre que les plugins ont un contrôle total sur le processus ASF une fois chargé, à cause de cela, nous sommes également incapables de prendre en charge les configurations qui utilisent des plugins personnalisés, puisque vous n'utilisez plus de code ASF d'origine.
 
 ---
 

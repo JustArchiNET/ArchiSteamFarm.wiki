@@ -241,7 +241,7 @@ Si ASF 2FA est disponible, ASF l'utilisera pour la confirmation automatique des 
 
 <h2 spaces-before="0">Configuration avancée</h2>
 
-<p spaces-before="0">Si vous êtes un utilisateur expérimenté, vous pouvez également générer manuellement le fichier maFile. This can be used in case you'd want to import authenticator from other sources than the ones we've described above. It should have a <strong x-id="1"><a href="https://jsonlint.com">valid JSON structure</a></strong> of:</p>
+<p spaces-before="0">Si vous êtes un utilisateur expérimenté, vous pouvez également générer manuellement le fichier maFile. Cela peut être utilisé dans le cas où vous vouliez importer un authentificateur depuis d'autres sources que celles que nous avons décrites ci-dessus. Il devrait avoir une <strong x-id="1"><a href="https://jsonlint.com">structure JSON valide</a></strong> de ce type :</p>
 
 <pre><code class="json">{
   "shared_secret": "STRING",
