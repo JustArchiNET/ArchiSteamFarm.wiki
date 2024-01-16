@@ -1,6 +1,6 @@
 # Leistungseffizienz
 
-Das Hauptziel von ASF ist es, so effektiv wie möglich zu sammeln, basierend auf zwei Arten von Daten, mit denen es arbeiten kann – einem kleinen Satz von benutzerdefinierten Daten, die für ASF unmöglich sind selbst zu erraten/kontrollieren, und einem größeren Satz von Daten, der von ASF automatisch überprüft werden kann.
+Das Hauptziel von ASF ist es, so effektiv wie möglich zu sammeln, basierend auf zwei Arten von Daten, mit denen es arbeiten kann – einem kleinen Satz an benutzerorientierten Daten, die ASF unmöglich selbst erraten/kontrollieren kann; und einem größeren Datensatz, der von ASF automatisch überprüfbar ist.
 
 Im Automatikmodus erlaubt ASF Ihnen weder die Spiele auszuwählen, die gesammelt werden sollen – noch den Algorithmus für das Karten sammeln zu ändern. **ASF weiß besser als Sie, was es tun und welche Entscheidungen es treffen sollte, um so schnell wie möglich zu sammeln**. Ihr Ziel ist es, die Konfigurationseigenschaften richtig einzustellen, da ASF sie nicht allein erraten kann, alles andere ist abgedeckt.
 
