@@ -164,7 +164,7 @@ Mit anderen Worten, gehe einfach erneut zur Konfiguration und mache genau das Gl
 
 Sie können bestehende Einstellungen auf die gleiche Weise ändern, indem Sie eine neue Konfigurationsdatei erzeugen. Wenn Sie unseren Web-Konfigurationsgenerator bislang nicht geschlossen haben, klicke auf „Zu den erweiterten Einstellungen umschalten“ und sehen Sie sich an, was Sie entdecken können. Für diese Anleitung werden wir die Einstellung `CustomGamePlayedWhileFarming` ändern, mit der Sie einstellen können, dass der benutzerdefinierte Name angezeigt wird, wenn ASF am Sammeln ist, anstatt das aktuelle Spiel anzuzeigen.
 
-Also lass uns das tun, wenn Sie ASF ausführen und das Sammeln beginnst, werden Sie in den Standardeinstellungen sehen, dass dein Steam-Konto jetzt im Spiel ist:
+Also lassen Sie uns das tun, wenn Sie ASF ausführen und das Sammeln beginnt, werden Sie in den Standardeinstellungen sehen, dass Ihr Steam-Konto sich jetzt im Spiel befindet:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 

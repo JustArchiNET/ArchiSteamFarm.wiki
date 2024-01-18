@@ -1,8 +1,8 @@
 # Drittanbieter
 
-Dieser Abschnitt enthält verschiedene Ergänzungen von Drittanbietern, die ausschließlich (oder hauptsächlich) für die Verwendung zusammen mit ASF geschrieben wurden. Sie reichen von ASF-Erweiterungen über einfache Webanwendungen und interne Bibliotheken zur Integration bis hin zu voll ausgestatteten Bots für andere Plattformen. Wenn Sie etwas zur Liste hinzufügen möchten, lass es uns im Discord oder über unsere Steam-Gruppe wissen.
+Dieser Abschnitt enthält verschiedene Ergänzungen von Drittanbietern, die ausschließlich (oder hauptsächlich) für die Verwendung zusammen mit ASF geschrieben wurden. Sie reichen von ASF-Erweiterungen über einfache Webanwendungen und interne Bibliotheken zur Integration bis hin zu voll ausgestatteten Bots für andere Plattformen. Wenn Sie etwas zur Liste hinzufügen möchten, lassen Sie es uns im Discord oder über unsere Steam-Gruppe wissen.
 
-Bitte beachte, dass die folgenden Programme **nicht** von den ASF-Entwicklern beaufsichtigt werden und **wir daher keine Garantie für sie übernehmen**, insbesondere in Bezug auf die Sicherheit, den Schutz oder die Einhaltung der Steam-Nutzungsbedingungen. Diese Liste wird nur als Referenz gepflegt. Sie sollten immer sicherstellen, dass das Drittanbieter-Programm, das Sie gerade verwenden möchten, sicher ist, da Sie es auf eigene Gefahr verwenden.
+Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwicklern beaufsichtigt werden und **wir daher keine Garantie für diese übernehmen**, insbesondere in Bezug auf die Sicherheit, den Schutz oder die Einhaltung der Steam-Nutzungsbedingungen. Diese Liste wird nur als Referenz gepflegt. Sie sollten immer sicherstellen, dass das Drittanbieter-Programm, das Sie gerade verwenden möchten, sicher ist, da Sie es auf eigene Gefahr verwenden.
 
 ---
 

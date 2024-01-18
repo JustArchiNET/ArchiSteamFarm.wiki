@@ -21,7 +21,7 @@ WELL DO ALL BELOW ACSHUNS AS `root`, SO GIT 2 ITZ SHELL WIF `su` OR `sudo -i`.
 
 FIRSTLY IT BE GUD IDEA 2 ENSURE DAT R FOLDR STILL BELONGS 2 R `asf` USR, `chown -hR asf:asf /home/asf/ArchiSteamFarm` EXECUTD ONCE WILL DO IT. TEH PERMISHUNS CUD BE WRONG E.G. IF UVE DOWNLOADD AN/OR UNPACKD TEH ZIP FILE AS `root`.
 
-SECONDLY, IF URE USIN GENERIC VARIANT OV ASF, U NED 2 ENSURE `dotnet` COMMAND IZ RECOGNIZD AN WITHIN WAN OV TEH STANDARD LOCASHUNS: `/usr/local/bin`, `/usr/bin` OR `/bin`. DIS AR TEH REQUIRD 4 R SISTEMD SERVICE WHICH EXECUTEZ `dotnet /path/to/ArchiSteamFarm.dll`  COMMAND. CHECK IF `dotnet --info` WERKZ 4 U, IF YEZ, TYPE `command -v dotnet` 2 FIND OUT WER IZ LOCATD. IF UVE USD OFFISHUL INSTALLR, IT SHUD BE IN `/usr/bin/dotnet` OR WAN OV TEH 2 OTHR LOCASHUNS, WHICH IZ ALRIGHT. If it's in custom location such as `/usr/share/dotnet/dotnet`, create a **[symlink](https://wikipedia.org/wiki/Symbolic_link)** for it using `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. NAO `command -v dotnet` SHUD REPORT `/usr/bin/dotnet`, WHICH WILL ALSO MAK R SISTEMD UNIT WERK. IF URE USIN OS-SPECIFIC VARIANT, U DOAN NED 2 DO ANYTHIN IN DIS REGARD.
+SECONDLY, IF URE USIN GENERIC VARIANT OV ASF, U NED 2 ENSURE `dotnet` COMMAND IZ RECOGNIZD AN WITHIN WAN OV TEH STANDARD LOCASHUNS: `/usr/local/bin`, `/usr/bin` OR `/bin`. DIS AR TEH REQUIRD 4 R SISTEMD SERVICE WHICH EXECUTEZ `dotnet /path/to/ArchiSteamFarm.dll`  COMMAND. CHECK IF `dotnet --info` WERKZ 4 U, IF YEZ, TYPE `command -v dotnet` 2 FIND OUT WER IZ LOCATD. IF UVE USD OFFISHUL INSTALLR, IT SHUD BE IN `/usr/bin/dotnet` OR WAN OV TEH 2 OTHR LOCASHUNS, WHICH IZ ALRIGHT. IF IZ IN CUSTOM LOCASHUN SUCH AS `/usr/share/dotnet/dotnet`, CREATE A **[SYMLINK](https://wikipedia.org/wiki/Symbolic_link)** 4 IT USIN `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. NAO `command -v dotnet` SHUD REPORT `/usr/bin/dotnet`, WHICH WILL ALSO MAK R SISTEMD UNIT WERK. IF URE USIN OS-SPECIFIC VARIANT, U DOAN NED 2 DO ANYTHIN IN DIS REGARD.
 
 NEXT, `cd /etc/systemd/system` AN EXECUTE `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service .`, DIS WILL CREATE SYMBOLIC LINK 2 R SERVICE DECLARASHUN AN REGISTR IT IN `systemd`. SYMBOLIC LINK WILL ALLOW ASF 2 UPDATE UR `systemd` UNIT AUTOMATICALLY AS PART OV ASF UPDATE - DEPENDIN ON UR SITUASHUN, U CUD WANTS 2 USE DAT APPROACH, OR SIMPLY `cp` TEH FILE AN MANAGE IT YOURSELF HOWEVR UD LIEK.
 
@@ -105,15 +105,15 @@ Restart=always
 
 AN THAZ IT, NAO UR UNIT ACTS TEH SAME AS IF IT HAD ONLY `Restart=always` UNDR `[Service]`.
 
-Of course, alternative is to `cp` the file and manage it yourself, but this allows you for flexible changes even if you decided to keep original ASF unit, for example with a **[symlink](https://wikipedia.org/wiki/Symbolic_link)**.
+OV COURSE, ALTERNATIV IZ 2 `cp` TEH FILE AN MANAGE IT YOURSELF, BUT DIS ALLOWS U 4 FLEXIBLE CHANGEZ EVEN IF U DECIDD 2 KEEP ORIGINAL ASF UNIT, 4 EXAMPLE WIF **[SYMLINK](https://wikipedia.org/wiki/Symbolic_link)**.
 
 ---
 
 ## NEVR RUN ASF AS ADMINISTRATOR!
 
-ASF INCLUDEZ ITZ OWN VALIDASHUN WHETHR TEH PROCES IZ BEAN RUN AS ADMINISTRATOR (`root`) OR NOT. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
+ASF INCLUDEZ ITZ OWN VALIDASHUN WHETHR TEH PROCES IZ BEAN RUN AS ADMINISTRATOR (`root`) OR NOT. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. DIS MEANZ DAT ON WINDOWS, ASF SHUD **NEVR** BE EXECUTD WIF "RUN AS ADMINISTRATOR" SETTIN, AN ON UNIX ASF SHUD HAS **DEDICATD USR AKOWNT** 4 ITSELF, OR RE-USE UR OWN IN CASE OV DESKTOP SISTEM.
 
-For further elaboration on *why* we discourage running ASF as `root`, refer to **[superuser](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** and other resources. IF URE STILL NOT CONVINCD, ASK YOURSELF WUT WUD HAPPEN 2 UR MACHINE IF ASF PROCES EXECUTD `rm -rf /*` COMMAND RITE AFTR ITZ LAUNCH.
+4 FURTHR ELABORASHUN ON *Y* WE DISCOURAGE RUNNIN ASF AS `root`, REFR 2 **[SUPERUSR](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** AN OTHR RESOURCEZ. IF URE STILL NOT CONVINCD, ASK YOURSELF WUT WUD HAPPEN 2 UR MACHINE IF ASF PROCES EXECUTD `rm -rf /*` COMMAND RITE AFTR ITZ LAUNCH.
 
 ### I RUN AS `root` CUZ ASF CANT RITE 2 ITZ FILEZ
 

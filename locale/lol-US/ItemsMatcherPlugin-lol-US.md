@@ -42,7 +42,7 @@ PRIVATE INFO (SELECTD DATA REQUIRD 4 PROVIDIN TEH FUNCSHUNALITY) INCLUDEZ:
 - UR `MatchEverything` SETTIN (4 DISPLAY PURPOSEZ AN MATCHIN)
 - UR `MaxTradeHoldDuration` SETTIN (SO OTHR PEEPS KNOE WHETHR URE WILLIN 2 ACCEPT THEIR TRADEZ)
 
-Your data is stored for a maximum of two weeks since you stop using (announcing on) our listing, and automatically deleted after that period.
+UR DATA IZ STORD 4 MAXIMUM OV 2 WEEKZ SINCE U STOP USIN (ANNOUNCIN ON) R LISTIN, AN AUTOMATICALLY DELETD AFTR DAT PERIOD.
 
 ---
 

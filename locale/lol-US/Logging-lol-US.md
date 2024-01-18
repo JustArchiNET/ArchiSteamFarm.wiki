@@ -107,7 +107,7 @@ NAO LETS SAY DAT WE DOAN LIEK DEFAULT FORMAT OV `${longdate}|${level:uppercase=t
 
 IF U LAUNCH ASF NAO, ULL NOTICE DAT DATE, LEVEL AN LOGGR NAYM DISAPPEARD - LEAVIN U ONLY WIF ASF MESAGEZ IN FORMAT OV `Function() Message`.
 
-WE CAN ALSO MODIFY TEH CONFIG 2 LOG 2 MOAR THAN WAN TARGET. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+WE CAN ALSO MODIFY TEH CONFIG 2 LOG 2 MOAR THAN WAN TARGET. LETS LOG 2 `ColoredConsole` AN **[`File`](https://github.com/nlog/nlog/wiki/File-target)** AT TEH SAME TIEM.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
