@@ -490,7 +490,7 @@ ASF bietet einige spezielle Variablen, die Sie optional in Ihrem Text verwenden 
 
 ### `CustomGamePlayedWhileIdle`
 
-Typ `string` mit einem Standardwert `null`. Ähnlich wie `CustomGamePlayedWhileFarming`, aber für die Situation, in der ASF nichts zu tun hat (da das Konto vollständig gesammelt wurde). Bitte bedenken Sie, dass ASF die tatsächliche Anzeige-Reihenfolge des Steam-Netzwerks nicht garantieren kann, daher ist dies nur ein Vorschlag, der richtig angezeigt werden kann oder auch nicht. Wenn Sie `GamesPlayWhileIdle` zusammen mit dieser Option verwenden, bedenken Sie, dass `GamesPlayWhileIdle` Priorität erhält, daher können Sie nicht mehr als `31` von ihnen angeben da sonst `CustomGamePlayedWhileIdle` nicht in der Lage sein wird, den Slot für den benutzerdefinierten Namen zu besetzen. Der Standardwert `null` deaktiviert dieses Feature.
+Typ `string` mit einem Standardwert `null`. Ähnlich wie `CustomGamePlayedWhileFarming`, aber für die Situation, in der ASF nichts zu tun hat (da das Konto vollständig gesammelt wurde). Bitte bedenken Sie, dass ASF die tatsächliche Anzeige-Reihenfolge des Steam-Netzwerks nicht garantieren kann, daher ist dies nur ein Vorschlag, der richtig angezeigt werden kann oder auch nicht. Wenn Sie `GamesPlayWhileIdle` zusammen mit dieser Option verwenden, bedenken Sie, dass `GamesPlayWhileIdle` Priorität erhält, daher können Sie nicht mehr als `31` von ihnen angeben, da sonst `CustomGamePlayedWhileIdle` nicht in der Lage sein wird, den Slot für den benutzerdefinierten Namen zu besetzen. Der Standardwert `null` deaktiviert dieses Feature.
 
 ---
 

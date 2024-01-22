@@ -168,7 +168,7 @@ Also lassen Sie uns das tun, wenn Sie ASF ausführen und das Sammeln beginnt, we
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Lass uns das jetzt ändern. Aktiviere die erweiterten Einstellungen im Webkonfigurationsgenerator und suche `CustomGamePlayedWhileFarming`. Sobald Sie das getan haben, füge dort Ihren eigenen benutzerdefinierten Text ein, den Sie anzeigen möchten, wie zum Beispiel „Idling cards":
+Lass uns das jetzt ändern. Aktiviere die erweiterten Einstellungen im Webkonfigurationsgenerator und suche `CustomGamePlayedWhileFarming`. Sobald Sie das getan haben, fügen Sie dort Ihren eigenen benutzerdefinierten Text ein, den Sie anzeigen möchten, wie „Idling cards“:
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
