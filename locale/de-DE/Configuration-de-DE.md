@@ -519,8 +519,8 @@ Typ `ImmutableList<byte>` mit einem leeren Standardwert. Diese Eigenschaft defin
 | 0    | Unordered                 | Keine Sortierung, leichte Verbesserung der CPU-Leistung                                                                 |
 | 1    | AppIDsAscending           | Versuche Spiele mit den niedrigsten `AppIDs` zuerst zu sammeln                                                          |
 | 2    | AppIDsDescending          | Versuche Spiele mit den höchsten `AppIDs` zuerst zu sammeln                                                             |
-| 3    | CardDropsAscending        | Versuche Spiele mit der niedrigsten Anzahl an verbleibenden Karten zuerst zu sammeln                                    |
-| 4    | CardDropsDescending       | Versuche Spiele mit der höchsten Anzahl an verbleibenden Karten zuerst zu sammeln                                       |
+| 3    | CardDropsAscending        | Versuchen Sie Spiele mit der niedrigsten Anzahl an verbleibenden Karten zuerst zu sammeln                               |
+| 4    | CardDropsDescending       | Versuchen Sie Spiele mit der höchsten Anzahl an verbleibenden Karten zuerst zu sammeln                                  |
 | 5    | HoursAscending            | Versuche Spiele mit der niedrigsten Anzahl an gespielten Stunden zuerst zu sammeln                                      |
 | 6    | HoursDescending           | Versuche Spiele mit der höchsten Anzahl an gespielten Stunden zuerst zu sammeln                                         |
 | 7    | NamesAscending            | Versuche Spiele in alphabetischer Reihenfolge zu sammeln, beginnend mit A                                               |
