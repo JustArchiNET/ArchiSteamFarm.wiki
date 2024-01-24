@@ -131,13 +131,14 @@ Como você leu acima, um caractere de espaço está sendo usado como um delimita
 
 Alguns comandos também estão disponíveis com pseudônimos, tanto para economizar na digitação ou para diferentes dialetos:
 
-| Comando      | Pseudônimo   |
-| ------------ | ------------ |
-| `addlicense` | `addlicence` |
-| `owns ASF`   | `oa`         |
-| `status ASF` | `sa`         |
-| `redeem`     | `r`          |
-| `redeem^`    | `r^`         |
+| Comando          | Pseudônimo         |
+| ---------------- | ------------------ |
+| `addlicense`     | `al`, `addlicence` |
+| `addlicense ASF` | `ala`              |
+| `owns ASF`       | `oa`               |
+| `status ASF`     | `sa`               |
+| `redeem`         | `r`                |
+| `redeem^`        | `r^`               |
 
 ---
 
