@@ -60,7 +60,7 @@ Linux/macOS：
 
 ---
 
-`--ignore-unsupported-environment`&#8203;⸺使ASF忽略在不支援環境中執行的各種問題。而在原本的情形下，會顯示程式出錯並強制退出。 不支援包含例如在&#8203;`linux-x64`&#8203;上執行適用於&#8203;`win-x64`&#8203;版本的組建等的情形。 雖然此旗標使ASF能夠嘗試在這些情境中執行，但請注意，我們不正式支援此行為。若您強制ASF這樣做，&#8203;**後果自負**&#8203;。 目前，&#8203;**所有**&#8203;不受支援環境的情形皆可被修正。 我們強烈建議從根本上修正問題，而非去使用這個引數。
+`--ignore-unsupported-environment`&#8203;⸺使ASF忽略在不支援環境中執行的各種問題。而在原本的情形下，會顯示程式出錯並強制退出。 不支援包含例如在&#8203;`linux-x64`&#8203;上執行適用於&#8203;`win-x64`&#8203;版本的組建等的情形。 雖然此旗標使ASF能夠嘗試在這些情境中執行，但請注意，我們不正式支援此行為。若您強制ASF這樣做，&#8203;**後果自負**&#8203;。 It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. 我們強烈建議從根本上修正問題，而非去使用這個引數。
 
 ---
 
@@ -78,7 +78,7 @@ Linux/macOS：
 
 ---
 
-`--no-config-migrate`&#8203;⸺在預設情形下，ASF會自動將您的設定檔遷移成最新的語法。 遷移包含：將廢止的屬性轉換成最新的屬性，刪除值為預設的屬性（因為它們沒有意義），以及清理檔案內容（修正縮排等）。 這通常是個好方法，但您可能會遇到特殊情形，以至於希望ASF不會去自動覆蓋設定檔。 舉例來說，您可能想要對設定檔&#8203;`chmod 400`&#8203;（僅擁有者可讀取），或使用&#8203;`chattr +i`&#8203;禁止任何人寫入，來作為安全措施。 一般而言，我們建議保留啟用設定遷移，但如果您有特定的理由停用它，並希望ASF不遷移設定，您可以使用此開關來達成。
+`--no-config-migrate`&#8203;⸺在預設情形下，ASF會自動將您的設定檔遷移成最新的語法。 遷移包含：將廢止的屬性轉換成最新的屬性，刪除值為預設的屬性（因為它們沒有意義），以及清理檔案內容（修正縮排等）。 這通常是個好方法，但您可能會遇到特殊情形，以至於希望ASF不會去自動覆蓋設定檔。 舉例來說，您可能想要對設定檔&#8203;`chmod 400`&#8203;（僅擁有者可讀取），或使用&#8203;`chattr +i`&#8203;禁止任何人寫入，來作為安全措施。 一般而言，我們建議保留啟用設定遷移，但如果您有特定的理由停用它，並希望ASF不遷移設定，您可以使用此開關來達成。 Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
 
 ---
 
@@ -137,4 +137,4 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 `--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 當您在夜間使用桌機或筆電掛卡時，這個功能是相當實用的，因為ASF將會在掛卡期間讓您的系統保持喚醒狀態。一旦ASF完成掛卡，它會像平常一樣自動關閉，使您的系統可以再次進入睡眠模式，以此節省電力消耗。
 
-請注意，要正確地使ASF自動關閉，您還需要其他設定：特別是避免使用&#8203;`--process-required`&#8203;，並確保您的所有Bot都設定了&#8203;`ShutdownOnFarmingFinished`&#8203;。 當然，自動關閉只是這個功能的其中一種用法，因為您還可以配合&#8203;`--process-required`&#8203;使用，讓您的系統在ASF啟動之後永遠地保持喚醒狀態。
+Keep in mind that for proper auto-shutdown of ASF you need other settings - especially avoiding `--process-required` and ensuring that all your bots are following `ShutdownOnFarmingFinished` in their `FarmingPreferences`. 當然，自動關閉只是這個功能的其中一種用法，因為您還可以配合&#8203;`--process-required`&#8203;使用，讓您的系統在ASF啟動之後永遠地保持喚醒狀態。

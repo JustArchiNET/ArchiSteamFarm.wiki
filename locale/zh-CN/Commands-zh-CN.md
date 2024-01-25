@@ -131,14 +131,14 @@ ASF 会将命令末尾超出规定范围的多余参数连接到符合语法规�
 
 一些命令有较短的别名可用，主要用来减少键入的次数或者兼容不同方言的拼写：
 
-| 命令               | 别名                 |
-| ---------------- | ------------------ |
-| `addlicense`     | `al`, `addlicence` |
-| `addlicense ASF` | `ala`              |
-| `owns ASF`       | `oa`               |
-| `status ASF`     | `sa`               |
-| `redeem`         | `r`                |
-| `redeem^`        | `r^`               |
+| 命令               | 别名                |
+| ---------------- | ----------------- |
+| `addlicense`     | `al`、`addlicence` |
+| `addlicense ASF` | `ala`             |
+| `owns ASF`       | `oa`              |
+| `status ASF`     | `sa`              |
+| `redeem`         | `r`               |
+| `redeem^`        | `r^`              |
 
 ---
 

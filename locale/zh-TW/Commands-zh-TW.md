@@ -131,14 +131,14 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 
 部分指令亦有別名可供使用，主要用於節省您輸入的時間，同時也與不同的指令語言相容。
 
-| 指令               | 指令別名               |
-| ---------------- | ------------------ |
-| `addlicense`     | `al`, `addlicence` |
-| `addlicense ASF` | `ala`              |
-| `owns ASF`       | `oa`               |
-| `status ASF`     | `sa`               |
-| `redeem`         | `r`                |
-| `redeem^`        | `r^`               |
+| 指令               | 指令別名                            |
+| ---------------- | ------------------------------- |
+| `addlicense`     | `al`&#8203;、&#8203;`addlicence` |
+| `addlicense ASF` | `ala`                           |
+| `owns ASF`       | `oa`                            |
+| `status ASF`     | `sa`                            |
+| `redeem`         | `r`                             |
+| `redeem^`        | `r^`                            |
 
 ---
 
