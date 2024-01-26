@@ -60,7 +60,7 @@ Linux/macOS：
 
 ---
 
-`--ignore-unsupported-environment`——使 ASF 忽略在不支持环境下运行的各种问题，这些环境在正常情况下会导致报错并强制退出。 不支持环境包括在 `linux-x64` 环境运行 `win-x64` 操作系统构建等情况。 此选项将允许 ASF 尝试在这些情况下运行，请注意我们并不支持这些操作，完全是您自己决定强制 ASF 这样运行，因而**风险由您自己承担**。 It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. 我们强烈建议从根本上解决问题，而不是使用这参数。
+`--ignore-unsupported-environment`——使 ASF 忽略在不支持环境下运行的各种问题，这些环境在正常情况下会导致报错并强制退出。 不支持环境包括在 `linux-x64` 环境运行 `win-x64` 操作系统构建等情况。 此选项将允许 ASF 尝试在这些情况下运行，请注意我们并不支持这些操作，完全是您自己决定强制 ASF 这样运行，因而**风险由您自己承担**。 需要指出，**所有**在不受支持环境运行的情况都**可以被改正**。 我们强烈建议从根本上解决问题，而不是使用这参数。
 
 ---
 
@@ -78,7 +78,7 @@ Linux/macOS：
 
 ---
 
-`--no-config-migrate`——默认情况下，ASF 会自动将您的配置文件迁移到最新语法。 迁移过程包括将已废弃的属性转换成最新版、删除值为默认的属性（因为无需专门定义），以及清理文件格式（修正缩进等等）。 通常这总是最好的做法，但可能您有特殊的情况，需要 ASF 不自动覆盖配置文件。 例如，您可能希望对配置文件 `chmod 400`（仅所有者可读取）或者 `chattr +i`，禁止任何人写入，以此作为一项安全措施。 通常我们建议启用配置文件迁移，但如果您有特定的禁用理由，不希望 ASF 迁移配置，就可以用此开关达成目的。 Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
+`--no-config-migrate`——默认情况下，ASF 会自动将您的配置文件迁移到最新语法。 迁移过程包括将已废弃的属性转换成最新版、删除值为默认的属性（因为无需专门定义），以及清理文件格式（修正缩进等等）。 通常这总是最好的做法，但可能您有特殊的情况，需要 ASF 不自动覆盖配置文件。 例如，您可能希望对配置文件 `chmod 400`（仅所有者可读取）或者 `chattr +i`，禁止任何人写入，以此作为一项安全措施。 通常我们建议启用配置文件迁移，但如果您有特定的禁用理由，不希望 ASF 迁移配置，就可以用此开关达成目的。 但请记住，为 ASF 提供正确的设置现在成为了您自己的新责任，特别是考虑到未来 ASF 版本中的功能弃用和重构。
 
 ---
 
@@ -137,4 +137,4 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或者使用�
 
 `--system-required`——声明这个开关将会导致 ASF 尝试通知操作系统“此进程需要在运行过程中保持系统处于启动状态并正常运行”。 目前，此选项仅对 Windows 设备有效，作用是在 ASF 运行期间阻止系统进入睡眠模式。 当您在夜间使用 PC 或者笔记本电脑挂卡时，这一功能是相当实用的，因为 ASF 将会在挂卡时保持计算机处于唤醒状态，然后，一旦挂卡完成，ASF 就会像平常一样自动退出，使您的操作系统可以随时进入睡眠模式，因此您可以保证挂卡完成时立刻节约电力消耗。
 
-Keep in mind that for proper auto-shutdown of ASF you need other settings - especially avoiding `--process-required` and ensuring that all your bots are following `ShutdownOnFarmingFinished` in their `FarmingPreferences`. 当然，自动退出只是这个参数的用法之一，因为您还可以将此参数配合 `--process-required` 使用，使 ASF 在启动之后无限运行下去。
+请注意，要正确地自动关闭 ASF，您还需要其他设置——特别是避免 `--process-required` 参数，并且确保所有机器人都已在 `FarmingPreferences` 开启 `ShutdownOnFarmingFinished`。 当然，自动退出只是这个参数的用法之一，因为您还可以将此参数配合 `--process-required` 使用，使 ASF 在启动之后无限运行下去。

@@ -191,7 +191,7 @@ Wenn Sie ASF auf dem Server verwenden, sollte diese Option zusammen mit dem `--p
 
 ### `IdleFarmingPeriod`
 
-Typ `byte` mit einem Standardwert `8`. Wenn ASF nichts zu sammeln hat, wird es regelmäßig alle `IdleFarmingPeriod` Stunden überprüfen, ob dem Konto vielleicht einige neue Spiele zum Sammeln zur Verfügung stehen. Dieses Feature ist nicht erforderlich, wenn es sich um neue Spiele handelt, die wir erhalten, da ASF intelligent genug ist, um in diesem Fall automatisch die Abzeichen-Seiten zu überprüfen. `IdleFarmingPeriod` ist hauptsächlich für Situationen wie alte Spiele gedacht, bei denen wir bereits Karten hinzugefügt haben. In diesem Fall gibt es kein Ereignis, weshalb ASF regelmäßig die Abzeichen-Seiten überprüfen muss, wenn wir dies berücksichtigen möchten. Der Wert von `0` deaktiviert dieses Feature. Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+Typ `byte` mit einem Standardwert `8`. Wenn ASF nichts zu sammeln hat, wird es regelmäßig alle `IdleFarmingPeriod` Stunden überprüfen, ob dem Konto vielleicht einige neue Spiele zum Sammeln zur Verfügung stehen. Dieses Feature ist nicht erforderlich, wenn es sich um neue Spiele handelt, die wir erhalten, da ASF intelligent genug ist, um in diesem Fall automatisch die Abzeichen-Seiten zu überprüfen. `IdleFarmingPeriod` ist hauptsächlich für Situationen wie alte Spiele gedacht, bei denen wir bereits Karten hinzugefügt haben. In diesem Fall gibt es kein Ereignis, weshalb ASF regelmäßig die Abzeichen-Seiten überprüfen muss, wenn wir dies berücksichtigen möchten. Der Wert von `0` deaktiviert dieses Feature. Überprüfen Sie auch die Einstellung `ShutdownOnFarmingFinished` in den `FarmingPreferences`.
 
 ---
 
@@ -460,7 +460,7 @@ Momentan werden folgende Gegenstandsarten in dieser Einstellung unterstützt:
 
 Bitte bedenken Sie, dass ASF unabhängig von den obigen Einstellungen nur nach Steam **Community-Gegenständen[](https://steamcommunity.com/my/inventory/#753_6)** (`appID` von 753, `contextID` von 6)-Gegenständen fragt, sodass alle Spiel-Gegenstände /-Geschenke und dergleichen per Definition aus dem Handelsangebot ausgeschlossen sind.
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+Aufgrund der zusätzlichen Mehrbelastung durch Verwendung dieser Option wird es empfohlen, diese Einstellung nur auf Bot-Konten zu verwenden, die eine realistische Chance haben, Sets selbst zu beenden. Es ergibt beispielsweise keinen Sinn, diese Variable zu aktivieren, wenn bereits `SendOnFarmingFinished` in den`FarmingPreferences`, `SendTradePeriod` oder `loot` auf üblicher Basis verwendet wird.
 
 Wenn Sie sich nicht sicher sind, wie Sie diese Option konfigurieren, können Sie den Standardwert belassen.
 
@@ -519,7 +519,7 @@ Es gibt auch eine priorisierte Sammel-Warteschlange, die über die `iq` **[Befeh
 
 ### `FarmingPreferences`
 
-Typ `byte flags` mit dem Standardwert `0`. This property defines ASF behaviour related to farming, and is defined as below:
+Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Sammelverhalten und ist wie folgt definiert:
 
 | Wert | Name                      |
 | ---- | ------------------------- |
@@ -535,9 +535,9 @@ Typ `byte flags` mit dem Standardwert `0`. This property defines ASF behaviour r
 
 Bitte bedenken Sie, dass diese Variable ein Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
-All of the options are described below.
+Alle Optionen sind unten beschrieben.
 
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+`FarmingPausedByDefault` definiert den Ausgangszustand des Moduls `CardsFarmer`. Normalerweise startet der Bot automatisch das Sammeln, sobald er (entweder wegen `Enabled` oder dem `start` Befehl) gestartet wird. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
 `ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. Wenn ein Konto mit dem Sammeln fertig ist, überprüft ASF regelmäßig (jede `IdleFarmingPeriode` Stunden), ob in der Zwischenzeit vielleicht einige neue Spiele mit Steam-Karten hinzugefügt wurden, damit es das Sammeln dieses Kontos fortsetzen kann, ohne den Prozess neu starten zu müssen. Dies ist für die Mehrheit der Menschen nützlich, da ASF bei Bedarf automatisch das Sammeln wieder aufnehmen kann. However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. Wenn aktiviert, fährt ASF mit der Abmeldung fort, wenn das Konto vollständig gesammelt ist, was bedeutet, dass es nicht mehr regelmäßig überprüft oder belegt wird. Sie sollten selbst entscheiden, ob ASF die ganze Zeit an einer bestimmten Bot-Instanz arbeitet, oder sogar stoppen sollte, wenn der Sammelprozess abgeschlossen ist. Wenn alle Konten gestoppt sind und der Prozess nicht im **[Modus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-de-DE)** `--process-required` läuft, wird ASF auch heruntergefahren, wodurch Ihre Maschine in den Ruhemodus geht und Sie andere Aktionen planen können (etwa ein Standby-Modus oder Herunterfahren), sobald die letzte Karte gesammelt wurde.
 

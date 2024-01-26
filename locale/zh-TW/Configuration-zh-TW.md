@@ -191,7 +191,7 @@ ASF包含兩個預設的黑名單：&#8203;`SalesBlacklist`&#8203;硬編碼於AS
 
 ### `IdleFarmingPeriod（掛卡檢查週期）`
 
-`byte`&#8203;型別，預設值為&#8203;`8`&#8203;。 當ASF沒有東西掛卡時，它會每隔&#8203;`IdleFarmingPeriod`&#8203;小時檢查帳號內是否擁有新遊戲可供掛卡。 在我們獲得新遊戲時，並不需要此功能，因為ASF足夠智慧，可以在這種情形中自動檢查徽章頁面。 `IdleFarmingPeriod`&#8203;主要是針對我們在帳號中已有的遊戲新加入了交換卡片功能的情形。 在這種情形下不會產生事件，因此如果我們要知道這件事，ASF就必須定期檢查徽章頁面。 將值設定成&#8203;`0`&#8203;時會停用本功能。 Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+`byte`&#8203;型別，預設值為&#8203;`8`&#8203;。 當ASF沒有東西掛卡時，它會每隔&#8203;`IdleFarmingPeriod`&#8203;小時檢查帳號內是否擁有新遊戲可供掛卡。 在我們獲得新遊戲時，並不需要此功能，因為ASF足夠智慧，可以在這種情形中自動檢查徽章頁面。 `IdleFarmingPeriod`&#8203;主要是針對我們在帳號中已有的遊戲新加入了交換卡片功能的情形。 在這種情形下不會產生事件，因此如果我們要知道這件事，ASF就必須定期檢查徽章頁面。 將值設定成&#8203;`0`&#8203;時會停用本功能。 並請查看：&#8203;`FarmingPreferences`&#8203;中的&#8203;`ShutdownOnFarmingFinished`&#8203;偏好設定。
 
 ---
 
@@ -460,7 +460,7 @@ Bot設定檔具有以下結構：
 
 請注意，不論上述如何設定，ASF都只會處理&#8203;**[Steam社群物品](https://steamcommunity.com/my/inventory/#753_6)**&#8203;（&#8203;`appID`&#8203;為753，&#8203;`contextID`&#8203;為6），因此依據定義所有遊戲物品、禮物等物品都會被排除在交易提案之外。
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+由於使用本選項會造成額外負擔，我們建議您只在有機會收集完成物品的Bot帳號上使用⸺舉例來說，若您平常已在使用&#8203;`FarmingPreferences`&#8203;中的&#8203;`SendOnFarmingFinished`&#8203;偏好設定、&#8203;`SendTradePeriod`&#8203;或&#8203;`loot`&#8203;指令，就沒有必要使用本選項。
 
 若您不確定如何設定本選項，最好保留預設值。
 
@@ -517,39 +517,39 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 ---
 
-### `FarmingPreferences`
+### `FarmingPreferences（掛卡偏好）`
 
-`byte flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 This property defines ASF behaviour related to farming, and is defined as below:
+`byte flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性定義了ASF的掛卡相關行為，定義如下：
 
 | 值   | 名稱                                      |
 | --- | --------------------------------------- |
 | 0   | 無                                       |
-| 1   | FarmingPausedByDefault                  |
+| 1   | FarmingPausedByDefault（使用預設行為暫停）        |
 | 2   | ShutdownOnFarmingFinished（在掛卡完成時關閉）     |
 | 4   | SendOnFarmingFinished（在掛卡完成時自動發送）       |
 | 8   | FarmPriorityQueueOnly（只掛卡優先佇列）          |
 | 16  | SkipRefundableGames（跳過可退款遊戲）            |
-| 32  | SkipUnplayedGames                       |
+| 32  | SkipUnplayedGames（跳過未遊玩過的遊戲）            |
 | 64  | EnableRiskyCardsDiscovery（啟用具風險的卡片檢測方式） |
 | 128 | AutoSteamSaleEvent（自動完成 Steam 特賣活動）     |
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
-All of the options are described below.
+所有選項的解說如下：
 
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+`FarmingPausedByDefault`&#8203;定義了&#8203;`CardsFarmer`&#8203;模組的初始狀態。 通常Bot會在經由&#8203;`Enabled`&#8203;或使用&#8203;`start`&#8203;指令啟動時，自動開始掛卡。 若您希望手動&#8203;`resume`&#8203;自動掛卡程序，可以使用&#8203;`FarmingPausedByDefault`&#8203;。例如您只想使用&#8203;`play`&#8203;，且永遠不會使用自動&#8203;`CardsFarmer`&#8203;模組⸺這將與&#8203;`pause`**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;的作用完全相同。
 
-`ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. 在指定帳號完成掛卡後，ASF會（每隔&#8203;`IdleFarmingPeriod`&#8203;小時）定期檢查，若在該段時間帳號新增了一些帶有Steam交換卡片的遊戲，那麼ASF能夠繼續掛該帳號的卡，而不用重啟整個程序。 這對於大多數人來說應該很有幫助，因為ASF能夠在需要時自動恢復掛卡。 However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. 啟用後，ASF將會在掛卡全數完成後登出帳號，這代表該帳號將不再被定期檢查或佔用。 您應該自行決定，會更希望ASF始終對Bot實例運作，或希望ASF在掛卡程序完成後停止它。 在所有帳號都終止運作，且程序未以&#8203;`--process-required`&#8203;的&#8203;**[模式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-TW)**&#8203;執行時，ASF也會自行關閉，讓您的設備休息，使您能夠安排其他操作，例如在最後一張交換卡片掉落後睡眠或關機。
+`ShutdownOnFarmingFinished`&#8203;使您能夠在掛卡完成時關閉Bot。 通常ASF會在程序執行過程中持續「占用」帳號。 在指定帳號完成掛卡後，ASF會（每隔&#8203;`IdleFarmingPeriod`&#8203;小時）定期檢查，若在該段時間帳號新增了一些帶有Steam交換卡片的遊戲，那麼ASF能夠繼續掛該帳號的卡，而不用重啟整個程序。 這對於大多數人來說應該很有幫助，因為ASF能夠在需要時自動恢復掛卡。 但是，您也可能會希望在指定帳號掛卡完成後停止程序，這就需要設定本屬性。 啟用後，ASF將會在掛卡全數完成後登出帳號，這代表該帳號將不再被定期檢查或佔用。 您應該自行決定，會更希望ASF始終對Bot實例運作，或希望ASF在掛卡程序完成後停止它。 在所有帳號都終止運作，且程序未以&#8203;`--process-required`&#8203;的&#8203;**[模式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-TW)**&#8203;執行時，ASF也會自行關閉，讓您的設備休息，使您能夠安排其他操作，例如在最後一張交換卡片掉落後睡眠或關機。
 
-`SendOnFarmingFinished` allows you to automatically send steam trade containing everything farmed up to this point to user with `Master` permission, which is very convenient if you don't want to bother with trades yourself. 本選項與&#8203;`loot`&#8203;指令作用相同，因此請注意，首先它需要您有帳號的交易合法權限，且使用者具有&#8203;`Master`&#8203;權限，而您可能也要有有效的&#8203;`SteamTradeToken`&#8203;。 在本選項啟用時，ASF除了會在掛卡完成後執行&#8203;`loot`&#8203;外，也會在（未掛卡時）每次收到新物品通知後，及在完成產生新物品的交易後執行&#8203;`loot`&#8203;。 這在您把來自其他人的物品「轉發」到自己的帳號中時特別有用。 通常您會需要同時使用&#8203;**[ASF雙重驗證](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-TW)**&#8203;，但若您傾向於手動確認雙重驗證，則這並不是必需的。
+`SendOnFarmingFinished`&#8203;使您能夠自動將到目前為止所掛出的卡，使用交易提案發送給具有&#8203;`Master`&#8203;權限的使用者，若您不想自行發送交易提案，這個功能會對您有所幫助。 本選項與&#8203;`loot`&#8203;指令作用相同，因此請注意，首先它需要您有帳號的交易合法權限，且使用者具有&#8203;`Master`&#8203;權限，而您可能也要有有效的&#8203;`SteamTradeToken`&#8203;。 在本選項啟用時，ASF除了會在掛卡完成後執行&#8203;`loot`&#8203;外，也會在（未掛卡時）每次收到新物品通知後，及在完成產生新物品的交易後執行&#8203;`loot`&#8203;。 這在您把來自其他人的物品「轉發」到自己的帳號中時特別有用。 通常您會需要同時使用&#8203;**[ASF雙重驗證](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-TW)**&#8203;，但若您傾向於手動確認雙重驗證，則這並不是必需的。
 
-`FarmPriorityQueueOnly` defines if ASF should consider for automatic farming only apps that you added yourself to priority farming queue available with `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 在啟用本選項時，ASF將會跳過所有不在清單中的&#8203;`appIDs`&#8203;，使您能夠挑選您想要ASF自動掛卡的遊戲。 請注意，若您沒有在佇列中加入任何遊戲，ASF會表現得像您帳號中沒有任何遊戲可以掛卡一樣。
+`FarmPriorityQueueOnly`&#8203;定義了ASF是否只自動掛卡您使用&#8203;`fq`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;加入至優先掛卡佇列中的應用程式。 在啟用本選項時，ASF將會跳過所有不在清單中的&#8203;`appIDs`&#8203;，使您能夠挑選您想要ASF自動掛卡的遊戲。 請注意，若您沒有在佇列中加入任何遊戲，ASF會表現得像您帳號中沒有任何遊戲可以掛卡一樣。
 
-`SkipRefundableGames` defines if ASF should skip games that are still refundable from automatic farming. 所謂可退款的遊戲，是您在過去2週內透過Steam商店購買、且遊玩時數不超過2小時的遊戲，如&#8203;**[Steam退款](https://store.steampowered.com/steam_refunds)**&#8203;頁面所述。 By default, ASF ignores Steam refunds policy entirely and farms everything, as most people would expect. However, you can use this flag if you want to ensure that ASF won't farm any of your refundable games too soon, allowing you to evaluate those games yourself and refund if needed without worrying about ASF affecting playtime negatively. 請注意，如果您啟用本選項，會從您在Steam商店購買遊戲的14日內，ASF將不會掛該遊戲，若在此期間您的帳號沒有其他可掛的遊戲，ASF將會顯示為閒置。
+`SkipRefundableGames`&#8203;定義了ASF在自動掛卡時，是否應跳過那些仍可退款的遊戲。 所謂可退款的遊戲，是您在過去2週內透過Steam商店購買、且遊玩時數不超過2小時的遊戲，如&#8203;**[Steam退款](https://store.steampowered.com/steam_refunds)**&#8203;頁面所述。 預設情形下，ASF會完全忽略Steam退款政策，掛所有能掛的遊戲，而這也是大多數人所想要的。 但是，如果您想確保ASF不會過快掛您的可退款遊戲，可以啟用這項旗標，使您能夠自行體驗遊戲，並在需要時退款，避免ASF影響您的遊玩時數。 請注意，如果您啟用本選項，會從您在Steam商店購買遊戲的14日內，ASF將不會掛該遊戲，若在此期間您的帳號沒有其他可掛的遊戲，ASF將會顯示為閒置。
 
-`SkipUnplayedGames` defines if ASF should skip games that you didn't launch yet. Unplayed game in this context means that you have exactly no playtime recorded for it on Steam. If you use this flag, then such games will be skipped until Steam registers any playtime for them. This allows you to control better which games ASF is eligible to farm, skipping those that you didn't have a chance of trying out yet, keeping selected Steam features more useful - such as suggesting unplayed games to play.
+`SkipUnplayedGames`&#8203;定義了ASF是否應跳過您尚未執行過的遊戲。 尚未執行過的遊戲，指的是在您Steam上完全沒有任何遊玩時數的遊戲。 若您啟用這項旗標，那麼這類遊戲將始終被跳過，直到Steam紀錄下任何遊玩時數。 這使您能夠更便於控制ASF能掛哪些遊戲，跳過那些您還未有機會嘗試的遊戲，並讓一些Steam的功能更加實用⸺例如推薦尚未遊玩過的遊戲。
 
-`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. 特別是那些因掉卡數量極大的帳號，可能會有無法再載入徽章頁面的情形（因伺服器負擔過重），而這些帳號也無法專用於掛卡，因為我們無法載入啟動掛卡流程所需的資訊。 For those handful cases, this option allows alternative algorithm to be used, which uses a combination of boosters possible to craft and booster packs the account is eligible for, in order to find potentially available games to idle, then spending excessive amount of resources for verifying and fetching required information, and attempting to start the process of farming on limited amount of data and information in order to eventually reach a situation when badge page loads and we'll be able to use normal approach. 請注意，在使用本後援方式時，ASF只能依有限資料來操作，因此ASF找到比實際數量還少得多的可掉卡片，是完全正常的⸺未被發現的可掉卡片將會依掛卡過程在稍後被逐漸找出。
+`EnableRiskyCardsDiscovery`&#8203;啟用了額外的後援機制，在ASF因無法載入一個或多個徽章頁面，無法找到能掛卡的遊戲時觸發。 特別是那些因掉卡數量極大的帳號，可能會有無法再載入徽章頁面的情形（因伺服器負擔過重），而這些帳號也無法專用於掛卡，因為我們無法載入啟動掛卡流程所需的資訊。 對於這些個例，本選項允許使用替代演算法，也就是利用帳號可合成的擴充包及當前所擁有的擴充包，來找出可能的遊戲來掛卡，並花費大量的資源來驗證並擷取所需資訊，嘗試在資料及資訊有限的情形下開始掛卡，藉此來使徽章頁面能夠恢復正常載入，並回歸使用一般的演算法。 請注意，在使用本後援方式時，ASF只能依有限資料來操作，因此ASF找到比實際數量還少得多的可掉卡片，是完全正常的⸺未被發現的可掉卡片將會依掛卡過程在稍後被逐漸找出。
 
 本選項被稱作「具風險的」是有原因的⸺這個方式非常緩慢，並需要消耗大量資源（包含網路請求）來完成，因此&#8203;**不建議**&#8203;啟用，特別是長期開啟著。 您只應在因認為當前帳號無法載入徽章頁面，而導致ASF失去作用，無法獲得啟動掛卡過程所需資訊時，才使用本選項。 即使我們盡力去最佳化這個過程，本選項仍有可能造成適得其反的結果，例如因為傳送過多請求，對Steam伺服器造成過大的負擔，而被暫時甚至是永久封鎖。 因此，我們在此提前警告您，本選項不提供任何保證，您需自行承擔使用它的風險。
 

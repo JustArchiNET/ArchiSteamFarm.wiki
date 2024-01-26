@@ -191,7 +191,7 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 
 ### `IdleFarmingPeriod`
 
-这是一个默认值为 `8` 的 `byte` 类型属性。 当 ASF 没有游戏可挂卡时，它将每隔 `IdleFarmingPeriod` 小时检查帐户内是否有新游戏可以挂卡。 ASF 足够智能，能够在我们获得新游戏时自动开始检查徽章页面，此时并不需要定期检查功能。 `IdleFarmingPeriod` 主要针对帐户中已有的游戏添加了新卡牌的情况。 这种情况不会产生事件，因此这时 ASF 只能定期检查徽章页面。 将值设置为 `0` 可以禁用此功能。 Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+这是一个默认值为 `8` 的 `byte` 类型属性。 当 ASF 没有游戏可挂卡时，它将每隔 `IdleFarmingPeriod` 小时检查帐户内是否有新游戏可以挂卡。 ASF 足够智能，能够在我们获得新游戏时自动开始检查徽章页面，此时并不需要定期检查功能。 `IdleFarmingPeriod` 主要针对帐户中已有的游戏添加了新卡牌的情况。 这种情况不会产生事件，因此这时 ASF 只能定期检查徽章页面。 将值设置为 `0` 可以禁用此功能。 还需注意：`FarmingPreferences` 中的 `ShutdownOnFarmingFinished` 偏好。
 
 ---
 
@@ -460,7 +460,7 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
 
 请注意，无论如何设置上述选项，ASF 都只会处理 [**Steam 社区物品**](https://steamcommunity.com/my/inventory/#753_6)（`appID` 为 753，`contextID` 为 6），所以所有的游戏物品、礼物等都会被排除在交易报价之外。
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+由于启用此选项会带来额外开销，我们建议您只在确实有机会自行集齐物品的机器人上启用——例如，如果您平时已经使用 `FarmingPreferences` 中的 `SendOnFarmingFinished` 偏好、`SendTradePeriod` 或 `loot` 命令来收集物品，就没有必要使用此选项。
 
 如果您不确定如何配置此选项，最好将其保留为默认值。
 
@@ -519,7 +519,7 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 ### `FarmingPreferences`
 
-这是一个默认值为 `0` 的 `byte flags` 类型属性。 This property defines ASF behaviour related to farming, and is defined as below:
+这是一个默认值为 `0` 的 `byte flags` 类型属性。 该属性定义 ASF 有关挂卡的行为，可选项如下：
 
 | 值   | 名称                        |
 | --- | ------------------------- |
@@ -535,25 +535,25 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 如果您想了解更多，请阅读 **[JSON 映射](#json-映射)**。 不启用任何 Flag 即为 `None` 选项。
 
-All of the options are described below.
+所有选项都在下文解释。
 
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+`FarmingPausedByDefault` 定义了机器人 `CardsFarmer` 模块的初始状态。 通常，机器人会在通过 `Enabled` 或 `start` 命令启动时自动开始挂卡。 如果您希望手动 `resume`（恢复）自动挂卡进程，可以设置 `FarmingPausedByDefault` 选项，例如，您可能只使用 `play` 命令，从来都不用 `CardFarmer`（挂卡）模块——这与发送 `pause` [**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)的效果完全相同。
 
-`ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. 在指定帐户挂卡完成后，ASF 会定期（每隔 `IdleFarmingPeriod` 小时）检查帐户内是否有新游戏含有 Steam 卡牌，以便于在不重启进程的情况下恢复此帐户的挂卡过程。 这应该适合大多数人，因为 ASF 可以在需要时自动恢复挂卡。 However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. 在启用时，ASF 将会在挂卡完成之后注销帐户，这意味着此帐户将不再被定期检查或占用。 您应该自己决定，更希望 ASF 始终处理指定的机器人实例，还是在挂卡结束后停止。 如果所有帐户都停止运行，并且程序没有以 `--process-required` [**模式**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-CN)运行，则 ASF 本身也会关闭，让您的机器休息，您可以在获得最后一张卡牌之后为计算机安排睡眠或者关机等其他操作。
+`ShutdownOnFarmingFinished` 允许您在挂卡完成后停止机器人。 通常，ASF 会在机器人激活期间始终“占用”帐户。 在指定帐户挂卡完成后，ASF 会定期（每隔 `IdleFarmingPeriod` 小时）检查帐户内是否有新游戏含有 Steam 卡牌，以便于在不重启进程的情况下恢复此帐户的挂卡过程。 这应该适合大多数人，因为 ASF 可以在需要时自动恢复挂卡。 但是，您可能希望在指定帐户挂卡完成后停止进程，这就需要设置此选项。 在启用时，ASF 将会在挂卡完成之后注销帐户，这意味着此帐户将不再被定期检查或占用。 您应该自己决定，更希望 ASF 始终处理指定的机器人实例，还是在挂卡结束后停止。 如果所有帐户都停止运行，并且程序没有以 `--process-required` [**模式**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-CN)运行，则 ASF 本身也会关闭，让您的机器休息，您可以在获得最后一张卡牌之后为计算机安排睡眠或者关机等其他操作。
 
-`SendOnFarmingFinished` allows you to automatically send steam trade containing everything farmed up to this point to user with `Master` permission, which is very convenient if you don't want to bother with trades yourself. 此选项的运作方式与 `loot` 命令相同，因此请注意，您需要先正确为用户设置 `Master` 权限，并且设置有效的 `SteamTradeToken`，并且还要保证此帐户原本就能够进行交易。 启用此选项时，除了在挂卡完成之后激发 `loot` 命令，ASF 也会在每次获得新物品时（未挂卡时）以及每次在交易中获得新物品时激发 `loot` 命令。 这可以方便地将来自其他人的物品“转发”到我们的帐户中。 通常您需要同时启用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)** 以更好地使用此功能，但如果您愿意及时手动处理 2FA 交易确认，也可以跳过这一步。
+`SendOnFarmingFinished` 允许您自动将全部挂卡所得通过交易报价发送给拥有 `Master` 权限的用户，免去您手动发送交易报价的麻烦。 此选项的运作方式与 `loot` 命令相同，因此请注意，您需要先正确为用户设置 `Master` 权限，并且设置有效的 `SteamTradeToken`，并且还要保证此帐户原本就能够进行交易。 启用此选项时，除了在挂卡完成之后激发 `loot` 命令，ASF 也会在每次获得新物品时（未挂卡时）以及每次在交易中获得新物品时激发 `loot` 命令。 这可以方便地将来自其他人的物品“转发”到我们的帐户中。 通常您需要同时启用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)** 以更好地使用此功能，但如果您愿意及时手动处理 2FA 交易确认，也可以跳过这一步。
 
-`FarmPriorityQueueOnly` defines if ASF should consider for automatic farming only apps that you added yourself to priority farming queue available with `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 在启用此选项时，ASF 将会跳过所有不在队列中的 `appIDs`，使您可以选择性地忽略 ASF 自动挂卡的游戏。 请记住，如果您没有向队列中添加任何游戏，ASF 就会表现得像您的帐户中没有游戏可以挂卡。
+`FarmPriorityQueueOnly` 定义 ASF 是否应该仅自动挂您通过 `fq` [**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)添加到优先挂卡队列内的应用。 在启用此选项时，ASF 将会跳过所有不在队列中的 `appIDs`，使您可以选择性地忽略 ASF 自动挂卡的游戏。 请记住，如果您没有向队列中添加任何游戏，ASF 就会表现得像您的帐户中没有游戏可以挂卡。
 
-`SkipRefundableGames` defines if ASF should skip games that are still refundable from automatic farming. 可退款游戏指的是您在 2 周内通过 Steam 商店购买的、游戏时间不超过 2 小时的游戏，详见 **[Steam 退款](https://store.steampowered.com/steam_refunds)**。 By default, ASF ignores Steam refunds policy entirely and farms everything, as most people would expect. However, you can use this flag if you want to ensure that ASF won't farm any of your refundable games too soon, allowing you to evaluate those games yourself and refund if needed without worrying about ASF affecting playtime negatively. 请注意，如果您启用此选项，自您在 Steam 商店购买游戏起的 14 天内，ASF 将不会挂这款游戏，如果在此期间，您没有其他可挂卡游戏，ASF 就会表现为闲置。
+`SkipRefundableGames` 定义 ASF 是否应该跳过可退款游戏的自动挂卡。 可退款游戏指的是您在 2 周内通过 Steam 商店购买的、游戏时间不超过 2 小时的游戏，详见 **[Steam 退款](https://store.steampowered.com/steam_refunds)**。 默认情况下，ASF 将会完全忽略 Steam 的退款策略，挂一切可以挂的游戏，这也是大多数用户所需要的。 然而，如果您不希望 ASF 马上开始挂您的可退款游戏，就可以设置该选项，这样您就可以自己体验游戏，并在需要时退款，避免 ASF 影响您的游戏时间。 请注意，如果您启用此选项，自您在 Steam 商店购买游戏起的 14 天内，ASF 将不会挂这款游戏，如果在此期间，您没有其他可挂卡游戏，ASF 就会表现为闲置。
 
-`SkipUnplayedGames` defines if ASF should skip games that you didn't launch yet. Unplayed game in this context means that you have exactly no playtime recorded for it on Steam. If you use this flag, then such games will be skipped until Steam registers any playtime for them. This allows you to control better which games ASF is eligible to farm, skipping those that you didn't have a chance of trying out yet, keeping selected Steam features more useful - such as suggesting unplayed games to play.
+`SkipUnplayedGames` 定义 ASF 是否应该跳过尚未运行过的游戏。 这里提到的“尚未运行过的游戏”指的是您在 Steam 上完全没有游玩时间记录的游戏。 如果设置此选项，那么这种游戏会始终被跳过，直到 Steam 记录下任意游戏时长。 这可以让您更好地控制 ASF 能够挂哪些游戏的卡牌，跳过那些您还没有机会尝试的游戏，让一些 Steam 功能更加实用——例如推荐尚未游玩过的游戏。
 
-`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. 特别是，一些掉落卡片数量极大的帐户可能会遇到根本无法加载徽章页面的情况（由于服务端性能），这些帐户也无法专门用于挂卡，因为我们无法获取要启动挂卡流程所需的信息。 For those handful cases, this option allows alternative algorithm to be used, which uses a combination of boosters possible to craft and booster packs the account is eligible for, in order to find potentially available games to idle, then spending excessive amount of resources for verifying and fetching required information, and attempting to start the process of farming on limited amount of data and information in order to eventually reach a situation when badge page loads and we'll be able to use normal approach. 请注意，激活此回退方法时，ASF 只能基于有限数据操作，因此，如果 ASF 找到的掉落数量比实际低，是完全正常的——其他的掉落数量会在挂卡的后续阶段逐渐被发现。
+`EnableRiskyCardsDiscovery` 启用额外的回退机制，在 ASF 因为无法加载一个或多个徽章页面而无法找到可以挂卡的游戏时激活。 特别是，一些掉落卡片数量极大的帐户可能会遇到根本无法加载徽章页面的情况（由于服务端性能），这些帐户也无法专门用于挂卡，因为我们无法获取要启动挂卡流程所需的信息。 对于这些少数情况，此选项允许使用替代算法，即将可合成的补充包与当前帐户可用的补充包结合起来，以找出潜在的可挂卡游戏，然后消耗大量资源来验证和获取所需信息，并尝试在数据和信息有限的情况下开始挂卡过程，以便最终使徽章页面能够加载，我们也可以回归到正常的算法。 请注意，激活此回退方法时，ASF 只能基于有限数据操作，因此，如果 ASF 找到的掉落数量比实际低，是完全正常的——其他的掉落数量会在挂卡的后续阶段逐渐被发现。
 
 此选项被认为“有风险”是有原因的——它的过程非常缓慢，还需要消耗大量的资源（包括网络请求）才能运作，因此**不推荐**启用，更不推荐长期启用。 您只应该在认为当前的帐户正因为无法加载徽章页面导致 ASF 失效，无法加载挂卡流程所需必要信息的情况下使用此选项。 即使我们尽最大努力优化这一流程，此选项仍然可能会造成预料之外的结果，例如因为发送过多请求、对 Steam 服务器造成性能压力而导致临时甚至永久 Steam 封禁。 因此，我们提前警告过您，并在完全无保证的情况下提供此选项，您需要自行承担风险。
 
-`AutoSteamSaleEvent` allows you to claim additional cards during Steam summer/winter sale events from browsing discovery queue each day. 启用此选项时，ASF 将会每隔 `8` 小时自动检查 Steam 探索队列（从程序启动一小时后开始），并且在需要时浏览完成这些探索队列。 如果您希望自己手动执行这些操作，则不建议使用此选项，通常情况下，该功能仅对纯机器人帐户有意义。 请注意，由于 Valve 经常造成问题或变更，**我们无法保证此功能正常工作**，因此该选项是有可能**完全无效**的。 我们不接受**任何**与此有关的漏洞报告，也不支持关于此选项的请求。 该属性是在完全无保证的情况下提供的，您需要自行承担风险。
+`AutoSteamSaleEvent` 允许您在 Steam 夏季/冬季促销活动期间，通过每天浏览探索队列获取额外的卡牌。 启用此选项时，ASF 将会每隔 `8` 小时自动检查 Steam 探索队列（从程序启动一小时后开始），并且在需要时浏览完成这些探索队列。 如果您希望自己手动执行这些操作，则不建议使用此选项，通常情况下，该功能仅对纯机器人帐户有意义。 请注意，由于 Valve 经常造成问题或变更，**我们无法保证此功能正常工作**，因此该选项是有可能**完全无效**的。 我们不接受**任何**与此有关的漏洞报告，也不支持关于此选项的请求。 该属性是在完全无保证的情况下提供的，您需要自行承担风险。
 
 ---
 
@@ -734,7 +734,7 @@ All of the options are described below.
 
 ### `SendTradePeriod`
 
-这是一个默认值为 `0` 的 `byte` 类型属性。 This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. 如果您希望定期对子帐户发送 `loot` 命令而不是等到挂卡结束，则应该设置此属性。 默认值 `0` 会禁用此功能，如果您希望您的机器人每天发送一次交易报价，就可以设置为 `24`。
+这是一个默认值为 `0` 的 `byte` 类型属性。 该属性的工作方式非常类似于 `FarmingPreferences` 中的 `SendOnFarmingFinished` 偏好，只有一点区别——不是在挂卡完成时发送交易报价，而是每隔 `SendTradePeriod` 小时发送一次，无论是否挂卡完成。 如果您希望定期对子帐户发送 `loot` 命令而不是等到挂卡结束，则应该设置此属性。 默认值 `0` 会禁用此功能，如果您希望您的机器人每天发送一次交易报价，就可以设置为 `24`。
 
 通常您需要同时启用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)** 以更好地使用此功能，但如果您愿意及时手动处理 2FA 交易确认，也可以跳过这一步。 如果您不确定应该如何设置这个属性，请保留默认值 `0`。
 
@@ -787,7 +787,7 @@ All of the options are described below.
 
 简而言之，此属性允许您设定指定用户操作此机器人的权限。 权限主要用于访问 ASF **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**，但也用于启用很多其他 ASF 功能，例如接受交易报价。 例如，您可能希望将自己的帐户设置为 `Master`，然后为您的两三位朋友设置 `Operator` 权限，使他们可以简单地通过 ASF 为您的机器人激活游戏序列号，但又**无法**执行停止机器人等操作。 因此，您可以轻松将权限分配给指定的用户，使他们能够在您设定的限制下操作您的机器人。
 
-我们建议您只设置一名用户为 `Master`，然后设定其他用户为较低权限的 `Operators`。 While it's technically possible to set multiple `Masters` and ASF will work correctly with them, for example by accepting all of their trades sent to the bot, ASF will use only one of them (with lowest steam ID) for every action that requires a single target, for example a `loot` request, so also properties like `SendOnFarmingFinished` preference in `FarmingPreferences` or `SendTradePeriod`. 如果您完全理解这些限制，特别是无论实际执行命令的 `Master` 用户是谁，`loot` 请求总是会将物品发送给 Steam ID 数字最小的那名 `Master` 用户，那么您就可以在这里设置多名 `Master` 权限用户，但仍然建议您选择单 Master 方案。
+我们建议您只设置一名用户为 `Master`，然后设定其他用户为较低权限的 `Operators`。 但从技术上来讲，您可以为机器人设定多名 `Master` 用户，并且 ASF 仍然可以正常工作，接受来自其中每名用户的交易报价，如果操作的目标用户只能有一名，例如 `loot` 请求、`FarmingPreferences` 属性中的 `SendOnFarmingFinished` 偏好或 `SendTradePeriod` 属性，ASF 就会选择这些用户中 Steam ID 数字最小的一个。 如果您完全理解这些限制，特别是无论实际执行命令的 `Master` 用户是谁，`loot` 请求总是会将物品发送给 Steam ID 数字最小的那名 `Master` 用户，那么您就可以在这里设置多名 `Master` 权限用户，但仍然建议您选择单 Master 方案。
 
 值得注意的是，还有一个额外的 `Owner` 权限，此权限由全局配置属性 `SteamOwnerID` 设置。 您无法在这里将 `Owner` 权限授予任何人，因为 `SteamUserPermissions` 属性仅能定义与此机器人实例相关，而非 ASF 进程相关的权限。 对于机器人相关的任务，`SteamOwnerID` 被视为与 `Master` 相同，因此也没有必要在此设置 `SteamOwnerID`。
 
@@ -812,7 +812,7 @@ All of the options are described below.
 | 8  | DontAcceptBotTrades | 不自动接受来自其他机器人的 `loot` 交易                                                                                                                                                       |
 | 16 | MatchActively       | 以主动方式参与 **[STM](https://www.steamtradematcher.com)** 交易。 访问[**物品匹配插件**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-CN#matchactively主动匹配)了解更多信息 |
 
-请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不启用任何 Flag 即为 `None` 选项。
+请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 如果您想了解更多，请阅读 **[JSON 映射](#json-映射)**。 不启用任何 Flag 即为 `None` 选项。
 
 若要了解 ASF 的交易逻辑，以及对于每个 flag 的详细说明，请阅读[**交易**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-zh-CN)章节。
 
