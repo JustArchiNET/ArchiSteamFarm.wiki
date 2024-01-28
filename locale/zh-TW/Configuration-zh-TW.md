@@ -553,7 +553,7 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 本選項被稱作「具風險的」是有原因的⸺這個方式非常緩慢，並需要消耗大量資源（包含網路請求）來完成，因此&#8203;**不建議**&#8203;啟用，特別是長期開啟著。 您只應在因認為當前帳號無法載入徽章頁面，而導致ASF失去作用，無法獲得啟動掛卡過程所需資訊時，才使用本選項。 即使我們盡力去最佳化這個過程，本選項仍有可能造成適得其反的結果，例如因為傳送過多請求，對Steam伺服器造成過大的負擔，而被暫時甚至是永久封鎖。 因此，我們在此提前警告您，本選項不提供任何保證，您需自行承擔使用它的風險。
 
-`AutoSteamSaleEvent` allows you to claim additional cards during Steam summer/winter sale events from browsing discovery queue each day. 啟用本選項時，ASF會每隔&#8203;`8`&#8203;小時自動檢查Steam探索佇列（從程式啟動一小時內開始），並在需要時完成它。 若您想自己執行該行為，則不建議使用本選項，因為在一般情形下本選項只對Bot帳號有意義。 請注意，由於Valve經常產生問題或改動，&#8203;**我們無法保證本功能是否能運作正常**&#8203;，因此本選項是很有可能&#8203;**完全無效**&#8203;的。 我們不接受&#8203;**任何**&#8203;相關的錯誤報告，也不支援關於本選項的請求。 這是在沒有任何保證的情形下所提供的，您需要自行承擔風險。
+`AutoSteamSaleEvent`&#8203;使您能夠在Steam夏季／冬季特賣期間，透過每天瀏覽探索佇列來獲得額外的交換卡片。 啟用本選項時，ASF會每隔&#8203;`8`&#8203;小時自動檢查Steam探索佇列（從程式啟動一小時內開始），並在需要時完成它。 若您想自己執行該行為，則不建議使用本選項，因為在一般情形下本選項只對Bot帳號有意義。 請注意，由於Valve經常產生問題或改動，&#8203;**我們無法保證本功能是否能運作正常**&#8203;，因此本選項是很有可能&#8203;**完全無效**&#8203;的。 我們不接受&#8203;**任何**&#8203;相關的錯誤報告，也不支援關於本選項的請求。 這是在沒有任何保證的情形下所提供的，您需要自行承擔風險。
 
 ---
 
@@ -734,7 +734,7 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 ### `SendTradePeriod（交易發送週期）`
 
-`byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. 如果您想要固定時間&#8203;`loot`&#8203;您的小號，而不是等到掛卡完成，則這會對您很有幫助。 預設值&#8203;`0`&#8203;會停用本功能，若您想要讓您的Bot向您發送交易提案，例如每天一次，那麼您應該將此處設定成&#8203;`24`&#8203;。
+`byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性的運作方式與&#8203;`FarmingPreferences`&#8203;中的&#8203;`SendOnFarmingFinished`&#8203;偏好設定極為相似，只有一處不同⸺不是在掛卡完成時發送交易提案，而是不論我們掛了多少，每隔&#8203;`SendTradePeriod`&#8203;小時就發送一次。 如果您想要固定時間&#8203;`loot`&#8203;您的小號，而不是等到掛卡完成，則這會對您很有幫助。 預設值&#8203;`0`&#8203;會停用本功能，若您想要讓您的Bot向您發送交易提案，例如每天一次，那麼您應該將此處設定成&#8203;`24`&#8203;。
 
 通常您會需要同時使用&#8203;**[ASF雙重驗證](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-TW)**&#8203;，但若您傾向於手動確認雙重驗證，則這並不是必需的。 若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
 
@@ -787,7 +787,7 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 簡而言之，本屬性使您能夠自訂指定使用者的權限。 權限設定很重要，主要用於存取ASF&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;，而且也用於啟用許多ASF功能，例如接受交易提案。 舉例來說，您可能會想將自己的帳號設定成&#8203;`Master`&#8203;，並為您的兩到三位朋友提供&#8203;`Operator`&#8203;權限，使他們能夠使用ASF為您的Bot兌換產品序號，但卻&#8203;**無法**&#8203;終止它。 因此，您可以輕鬆將權限指派給指定的使用者，並讓他們在您規定的範圍內使用您的Bot。
 
-我們建議您只設定一個&#8203;`Master`&#8203;，而&#8203;`Operators`&#8203;及更低階的權限則不限量。 While it's technically possible to set multiple `Masters` and ASF will work correctly with them, for example by accepting all of their trades sent to the bot, ASF will use only one of them (with lowest steam ID) for every action that requires a single target, for example a `loot` request, so also properties like `SendOnFarmingFinished` preference in `FarmingPreferences` or `SendTradePeriod`. 若您完全了解這些限制，特別是&#8203;`loot`&#8203;請求將總是會把物品發送給擁有最小Steam ID的&#8203;`Master`&#8203;，而不會管實際執行該指令的&#8203;`Master`&#8203;是誰，那麼，您可以在這裡定義多個&#8203;`Master`&#8203;權限使用者，但我們仍建議您選擇單一Master的方案。
+我們建議您只設定一個&#8203;`Master`&#8203;，而&#8203;`Operators`&#8203;及更低階的權限則不限量。 雖然以技術層面而言，ASF能設定多個&#8203;`Masters`&#8203;且能正常運作，例如接受發送給那些Bot的所有交易提案；但對於要求為單一目標的每個操作，ASF將只會使用其中一個Bot（擁有最小Steam ID者），例如&#8203;`loot`&#8203;請求，&#8203;`FarmingPreferences`&#8203;中的&#8203;`SendOnFarmingFinished`&#8203;偏好設定或&#8203;`SendTradePeriod`&#8203;屬性等。 若您完全了解這些限制，特別是&#8203;`loot`&#8203;請求將總是會把物品發送給擁有最小Steam ID的&#8203;`Master`&#8203;，而不會管實際執行該指令的&#8203;`Master`&#8203;是誰，那麼，您可以在這裡定義多個&#8203;`Master`&#8203;權限使用者，但我們仍建議您選擇單一Master的方案。
 
 值得一提的是，還有一個&#8203;`Owner`&#8203;權限，是於&#8203;`SteamOwnerID`&#8203;全域設定屬性中宣告。 您無法為這裡的任何人指派&#8203;`Owner`&#8203;權限，因為&#8203;`SteamUserPermissions`&#8203;屬性只定義了與Bot實例的權限，而非整個ASF程序。 對於與Bot相關的工作，&#8203;`SteamOwnerID`&#8203;被視為與&#8203;`Master`&#8203;相同，因此也沒有必要在這裡定義您的&#8203;`SteamOwnerID`&#8203;。
 
@@ -812,7 +812,7 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 | 8  | DontAcceptBotTrades（不接受Bot交易） | 不自動接受來自其他Bot實例的&#8203;`loot`&#8203;交易                                                                                                                                                                           |
 | 16 | MatchActively（積極比對）           | 主動參與&#8203;**[STM](https://www.steamtradematcher.com)**&#8203;交易。 造訪&#8203;**[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#matchactively)**&#8203;以深入了解更多資訊 |
 
-請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何旗標即為&#8203;`None`&#8203;選項。
+請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
 若要進一步了解ASF的交易邏輯，與所有可供使用的旗標的說明，請造訪&#8203;**[交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-zh-TW)**&#8203;章節。
 
@@ -984,12 +984,12 @@ ASF使用了原生的C#型別，具體如下：
 
 舉例來說，給定下列值：
 
-| 值 | 名稱 |
-| - | -- |
-| 0 | 無  |
-| 1 | A  |
-| 2 | B  |
-| 4 | C  |
+| 值 | 名稱   |
+| - | ---- |
+| 0 | None |
+| 1 | A    |
+| 2 | B    |
+| 4 | C    |
 
 使用&#8203;`B + C`&#8203;會產生&#8203;`6`&#8203;的值，&#8203;`A + C`&#8203;會產生&#8203;`5`&#8203;，而使用&#8203;`C`&#8203;會產生&#8203;`4`&#8203;，依此類推。 這使您能夠使用不同的值，來建立任意組合的啟用選項⸺若您決定啟用所有選項，只需計算&#8203;`None + A + B + C`&#8203;，得到&#8203;`7`&#8203;的值。 還須注意，依據定義值為&#8203;`0`&#8203;的旗標會在所有可用組合中啟用，因此這個旗標通常代表不啟用任何功能（例如&#8203;`None`&#8203;）。
 
