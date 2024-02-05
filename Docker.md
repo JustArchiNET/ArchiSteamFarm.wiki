@@ -93,7 +93,7 @@ Of course, this is just one specific way to achieve what we want, nothing is sto
 
 ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
 
-There are two ways you can change the user ASF is running under. The first one, and recommended one, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
 
 You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
 
