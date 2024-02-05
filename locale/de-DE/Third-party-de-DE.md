@@ -10,7 +10,7 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**,  Erweiterung für ASF bietet eine einfach zu bedienende Schnittstelle zur Umwandlung von Edelsteinen in Boosterpacks sowie verschiedene Funktionen zur Verwaltung von Lagerbeständen und Marktlistungen.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, Erweiterung für ASF bietet eine einfach zu bedienende Schnittstelle zur Umwandlung von Edelsteinen in Boosterpacks sowie verschiedene Funktionen zur Verwaltung von Lagerbeständen und Marktlistungen.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, Erweiterung für ASF, mit dem Sie mit Counter Strike 2 über **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interagieren können.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, Erweiterung für ASF, das kostenlose Pakete auf Steam findet und diese zu Ihrem Account hinzufügt.
 
