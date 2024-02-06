@@ -94,7 +94,7 @@ Linux/macOS：
 
 ---
 
-`--path <path>` 或 `--path=<path>`——ASF 在启动时始终会切换到自身所在的文件夹。 通过指定该参数，ASF 会在初始化完成后切换至给定文件夹，让您可以对应用的各个组件设置自定义路径（包括 `config`、`plugins` 和 `www` 文件夹，以及 `NLog.config` 文件），而无需复制一份相同的二进制文件。 如果您想将二进制文件和实际的配置文件分开，这会非常有用。就像 Linux 打包机制一样——这样您就可以使用一个（最新的）二进制文件搭配多个不同的配置。 此路径既可以是基于 ASF 二进制文件所在位置的相对路径，也可以是绝对路径。 请注意，该命令指向新的“ASF 主文件夹”——与原始的 ASF 具有相同结构的文件夹，其中包含 `config` 文件夹，请查看下文的示例了解详情。
+`--path <path>` 或 `--path=<path>`——ASF 在启动时始终会切换到自身所在的文件夹。 By specifying this argument, ASF will navigate to given directory after initialization, which allows you to use custom path for various application parts (including `config`, `logs`, `plugins` and `www` directories, as well as `NLog.config` file), without a need of duplicating binary in the same place. 如果您想将二进制文件和实际的配置文件分开，这会非常有用。就像 Linux 打包机制一样——这样您就可以使用一个（最新的）二进制文件搭配多个不同的配置。 此路径既可以是基于 ASF 二进制文件所在位置的相对路径，也可以是绝对路径。 请注意，该命令指向新的“ASF 主文件夹”——与原始的 ASF 具有相同结构的文件夹，其中包含 `config` 文件夹，请查看下文的示例了解详情。
 
 由于该属性本身的性质，您也可以设置 `ASF_PATH` 环境变量来设置此路径，这更适合想避免在进程参数中暴露敏感信息的用户。
 
