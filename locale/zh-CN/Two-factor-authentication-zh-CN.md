@@ -96,7 +96,7 @@ ASF 2FA 是为 ASF 进程提供 2FA 特性支持的内部模块，包括生成�
 
 **以下说明适用于 Steam 应用 `2.X` 版本，目前只有有限的[**方式**](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2786)从 `3.0` 及以上版本中提取所需的信息。 一旦找到普遍可用的方法，我们会更新本节的信息。 到今天为止，一种可行的临时解决方案是有意地安装旧版 Steam 应用，在其中注册 2FA，然后提取出所需的信息，随后可以更新应用到最新版本——原有的验证器仍能继续工作。**
 
-一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 不同的设备有不同的 root 方法，所以我无法告诉您如何 root 您的设备。 您可以访问 **[XDA](https://www.xda-developers.com/root)** 查找相关的指南，以及关于 root 的一般信息。 如果您找不到适合您设备的指南，可以再尝试在搜索引擎中搜索。
+一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 不同的设备有不同的 root 方法，所以我无法告诉您如何 root 您的设备。 您可以访问 **[XDA](https://xdaforums.com)** 查找相关指南，以及关于 root 的其他信息。 如果您找不到适合您设备的指南，可以再尝试在搜索引擎中搜索。
 
 至少从官方角度来说，没有 root 权限就无法访问受保护的 Steam 文件。 目前唯一正式的无需 root 的提取 Steam 文件的方法是以某种方法制作一份未加密的 `/data` 的备份，然后在 PC 上手动提取所需的文件，但这种功能在很大程度上依赖于您的手机制造商，并且**不属于** Android 标准，因此我们不会在此讨论该方法。 如果您的设备很幸运支持这样的功能，您可以使用它，但大多数用户没有这种东西。
 

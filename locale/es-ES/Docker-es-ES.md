@@ -1,6 +1,6 @@
 # Docker
 
-ASF está disponibles como  **[contenedor docker](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+ASF está disponible como **[contenedor docker](https://www.docker.com/what-container)**. Nuestros paquetes docker están disponibles en **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** así como en **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
 
 Es importante tener en cuenta que ejecutar ASF en un contenedor Docker se considera una **configuración avanzada**, la cual **no es necesaria** para la gran mayoría de los usuarios, y normalmente **no proporciona ninguna ventaja** sobre configuraciones sin contenedor. Si estás considerando Docker como una solución para ejecutar ASF como un servicio, por ejemplo, que se inicie automáticamente con tu sistema operativo, entonces en su lugar deberías considerar leer la sección de **[gestión](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-ES#servicio-systemd-para-linux)** y configurar un servicio `systemd` apropiado lo que **casi siempre** será una mejor idea que ejecutar ASF en un contenedor Docker.
 
@@ -65,7 +65,7 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm
 
 `docker run` crea un nuevo contenedor docker ASF y lo ejecuta en primer plano (`-it`). `--pull always` asegura que una imagen actualizada sea extraída primero, y `--rm` asegura que nuestro contenedor sea purgado una vez que se detenga, ya que solo estamos probando si todo funciona bien por ahora.
 
-Si todo termina exitosamente, después de quitar todas las capas e iniciar el contenedor, deberías notar que ASF inició correctamente e informó que no hay bots definidos, lo que es bueno - hemos verificado que ASF en docker funciona correctamente. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+Si todo termina exitosamente, después de quitar todas las capas e iniciar el contenedor, deberías notar que ASF inició correctamente e informó que no hay bots definidos, lo que es bueno - hemos verificado que ASF en docker funciona correctamente. Presiona `CTRL+C` para terminar el proceso de ASF y por lo tanto también el contenedor.
 
 Si observas más de cerca el comando entonces notarás que no declaramos ninguna etiqueta, que automáticamente está predeterminada a `latest`. Si quieres usar otra etiqueta que no sea `latest`, por ejemplo `released`, entonces debes declararla explícitamente:
 
@@ -85,7 +85,7 @@ Por ejemplo, supongamos que tu carpeta de configuraciones de ASF está en el dir
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Y eso es todo, ahora el contenedor docker ASF usará el directorio compartido con tu máquina local en modo lectura-escritura, que es todo lo que necesitas para configurar ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+Y eso es todo, ahora el contenedor docker ASF usará el directorio compartido con tu máquina local en modo lectura-escritura, que es todo lo que necesitas para configurar ASF. De forma similar puedes montar otros volúmenes que te gustaría compartir con ASF, tal como `/app/logs` o `/app/plugins`.
 
 Por supuesto, esta solo es una forma específica de lograr lo que queremos, nada te impide, por ejemplo, crear tu propio `Dockerfile` que copiará tus archivos de configuración en el directorio `/app/config` dentro del contenedor docker ASF. Solo estamos cubriendo el uso básico en esta guía.
 
@@ -93,27 +93,27 @@ Por supuesto, esta solo es una forma específica de lograr lo que queremos, nada
 
 El contenedor de ASF por defecto se inicia con el usuario `root` predeterminado,  lo que permite manejar los permisos internos y eventualmente cambiar al usuario `asf` (UID `1000`) para la parte restante del proceso principal. Aunque esto debería ser satisfactorio para la gran mayoría de usuarios, afecta al volumen compartido ya que los archivos recién generados normalmente serán propiedad del usuario `asf`, lo que puede no ser la situación deseada si quieres tener otro usuario para tu volumen compartido.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+Hay dos maneras en las que puedes cambiar el usuario bajo el que se ejecuta ASF. La primera, recomendad, es declarar la variable de entorno `ASF_USER` con el UID objetico bajo el que quieres ejecutar. La segunda, como alternativa, es pasar el **[parámetro](https://docs.docker.com/engine/reference/run/#user)** `--user`. que está directamente soportado por docker.
 
-You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
+Puedes comprobar tu `uid` con el comando `id -u`, y luego declararlo como se especificó arriba. Por ejemplo, si tu usuario objetivo tiene un `uid` de 1001:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
+# Alternativamente, si entiendes las limitaciones que se indican más adelante
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+La diferencia entre  `ASF_USER` y `--user` es sutil, pero importante. `ASF_USER` es un mecanismo personalizado soportado por ASF, en este escenario el contenedor docker aún inicia como `root`, y después el script de inicio de ASF comienza el ejecutable principal bajo `ASF_USER`. Al usar el parámetro `--user`, estás iniciando todo el proceso, incluyendo el script de inicio de ASF como un usuario determinado. La primera opción permite al script de inicio de ASF manejar permisos y otras cosas automáticamente, resolviendo algunos problemas comunes que podrías haber causado, por ejemplo, asegura que tus directorios `/app` y `/asf` realmente sean propiedad de `ASF_USER`. En el segundo escenario, ya que no estamos ejecutando como `root`, no podemos hacer eso, y se espera que tú mismo lo hagas con antelación.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
+Si decides usar el parámetro  `--user`, necesitas cambiar la propiedad de todos los archivos de ASF del predeterminado `asf` al tu nuevo usuario personalizado. Puedes hacerlo ejecutando el siguiente comando:
 
 ```shell
-# Execute only if you're not using ASF_USER
+# Ejecutar solamente si no estás usando ASF_USER
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 
-This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
+Esto solo tiene que hacerse una vez después de crear el contenedor con `docker run`, y solo si decidiste usar usuario personalizado a través del parámetro de docker `--user`. Igualmente, no olvides cambiar el argumento `1001` en el comando anterior al `UID` bajo el que realmente quieres ejecutar ASF.
 
 ### Volumen con SELinux
 

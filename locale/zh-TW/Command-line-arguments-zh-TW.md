@@ -94,7 +94,7 @@ Linux/macOS：
 
 ---
 
-`--path <path>`&#8203;或&#8203;`--path=<path>`&#8203;⸺在預設情形下，ASF總是會在啟動後，使用程式本身所在的資料夾。 By specifying this argument, ASF will navigate to given directory after initialization, which allows you to use custom path for various application parts (including `config`, `logs`, `plugins` and `www` directories, as well as `NLog.config` file), without a need of duplicating binary in the same place. 若您想將二進制檔案和實際使用的設定檔分開，這可能會非常有用。就像是Linux的封裝機制一樣：這樣您就可以在多個設定檔間，共用一個（最新的）二進制檔案。 這個路徑既可以是依據ASF二進制檔案所在位置的相對路徑，亦可以是絕對路徑。 請注意，這個指令會指向新的「ASF主資料夾」：與原本的ASF具有相同的資料夾結構，其中包含&#8203;`config`&#8203;資料夾，請參閱下面的說明範例。
+`--path <path>`&#8203;或&#8203;`--path=<path>`&#8203;⸺在預設情形下，ASF總是會在啟動後，使用程式本身所在的資料夾。 透過指定此引數，ASF會在初始化後使用指定的資料夾，讓您能為不同的設定（包含&#8203;`config`&#8203;、&#8203;`logs`&#8203;、&#8203;`plugins`&#8203;及&#8203;`www`&#8203;資料夾，與&#8203;`NLog.config`&#8203;檔案）使用不同的應用程式檔案，而不用複製ASF至不同檔案的資料夾中。 若您想將二進制檔案和實際使用的設定檔分開，這可能會非常有用。就像是Linux的封裝機制一樣：這樣您就可以在多個設定檔間，共用一個（最新的）二進制檔案。 這個路徑既可以是依據ASF二進制檔案所在位置的相對路徑，亦可以是絕對路徑。 請注意，這個指令會指向新的「ASF主資料夾」：與原本的ASF具有相同的資料夾結構，其中包含&#8203;`config`&#8203;資料夾，請參閱下面的說明範例。
 
 由於此屬性的性質，它還能透過宣告&#8203;`ASF_PATH`&#8203;環境變數來設定路徑，這更適合希望在程序引數中，不包含敏感資訊的使用者。
 
