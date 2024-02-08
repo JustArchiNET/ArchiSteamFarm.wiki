@@ -339,7 +339,7 @@ Ja, Sie müssen ihn in der `SteamParentalCode` Bot-Konfigurationseigenschaft set
 
 Ja, wenn Sie ASF nur mit dem pausierten Karten-Sammel-Modul starten möchten, können Sie die Bot-Konfigurationseigenschaft `Paused` auf `true` setzen, um dies zu erreichen. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
 
-Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ausgeführt wird, ohne dass Sie es explizit anders angeben, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche den Sammelprozess komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
+Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ohne Ihre explizite Erlaubnis ausgeführt wird, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche den diesen komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
 
 Wenn das Karten-Sammel-Modul angehalten/deaktiviert ist, können Sie zusätzliche ASF-Funktionen verwenden, z. B. `GamesPlayedWhileIdle`.
 
@@ -460,7 +460,7 @@ Kurz gesagt, das Karten-Symbol im Steam-Shop bedeutet nichts, prüfen Sie ihre *
 
 Das zweite Problem ist weniger offensichtlich. Nämlich sobald Sie sehen, dass ein Spiel tatsächlich auf der Abzeichen-Seite Karten verfügbar sind, aber es dennoch nicht sofort von ASF gesammelt wird. Es sei denn, Sie treffen auf einen anderen Fehler, z. B. ASF, welches nicht in der Lage ist, Abzeichen-Seiten zu überprüfen (siehe unten). Es ist einfach ein Cache-Effekt und seitens ASF meldet Steam immer noch veraltete Abzeichen-Seiten. Dieses Problem sollte sich früher oder später lösen, wenn der Cache ungültig wird. Es gibt auch keine Möglichkeit, dies auf unserer Seite zu beheben.
 
-Selbstverständlich setzt das alles voraus, dass Sie ASF mit standardmäßig unberührten Einstellungen verwenden, da Sie dieses Spiel auch zur schwarzen Liste des Sammelmoduls hinzufügen könnten; indem Sie `FarmingPreferences` wie `FarmPriorityQueueOnly`, `SkipRefundableGames`, etc. verwenden.
+Selbstverständlich setzt das alles voraus, dass Sie ASF mit standardmäßig unberührten Einstellungen verwenden, da Sie dieses Spiel auch zur Sperrliste des Sammelmoduls hinzufügen könnten; indem Sie `FarmingPreferences` wie `FarmPriorityQueueOnly`, `SkipRefundableGames`, etc. verwenden.
 
 ---
 
