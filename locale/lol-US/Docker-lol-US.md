@@ -1,6 +1,6 @@
 # DOCKR
 
-ASF IZ AVAILABLE AS **[DOCKR CONTAINR](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+ASF IZ AVAILABLE AS **[DOCKR CONTAINR](https://www.docker.com/what-container)**. R DOCKR PACKAGEZ R CURRENTLY AVAILABLE ON **[GHCR.IO](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** AS WELL AS **[DOCKR HUB](https://hub.docker.com/r/justarchi/archisteamfarm)**.
 
 IZ IMPORTANT 2 NOWT DAT RUNNIN ASF IN DOCKR CONTAINR IZ CONSIDERD **ADVANCD SETUP**, WHICH IZ **NOT NEEDD** 4 VAST MAJORITY OV USERS, AN TYPICALLY GIVEZ **NO ADVANTAGEZ** OVAR CONTAINR-LES SETUP. IF URE CONSIDERIN DOCKR AS SOLUSHUN 4 RUNNIN ASF AS SERVICE, 4 EXAMPLE MAKIN IT START AUTOMATICALLY WIF UR OS, DEN U SHUD CONSIDR READIN **[MANAGEMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-us#systemd-service-4-linux)** SECSHUN INSTEAD AN SET UP PROPR `systemd` SERVICE WHICH WILL BE **ALMOST ALWAYS** BETTR IDEA THAN RUNNIN ASF IN DOCKR CONTAINR.
 
@@ -65,7 +65,7 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm
 
 `docker run` CREATEZ NEW ASF DOCKR CONTAINR 4 U AN RUNS IT IN DA FOREGROUND (`-it`). `--pull always` ENSUREZ DAT UP-2-DATE IMAGE WILL BE PULLD FURST, AN `--rm` ENSUREZ DAT R CONTAINR WILL BE PURGD ONCE STOPPD, SINCE WERE JUS TESTIN IF EVRYTHIN WERKZ FINE 4 NAO.
 
-IF EVRYTHIN ENDD SUCCESFULLY, AFTR PULLIN ALL LAYERS AN STARTIN CONTAINR, U SHUD NOTICE DAT ASF PROPERLY STARTD AN INFORMD US DAT THAR R NO DEFIND BOTS, WHICH IZ GUD - WE VERIFID DAT ASF IN DOCKR WERKZ PROPERLY. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+IF EVRYTHIN ENDD SUCCESFULLY, AFTR PULLIN ALL LAYERS AN STARTIN CONTAINR, U SHUD NOTICE DAT ASF PROPERLY STARTD AN INFORMD US DAT THAR R NO DEFIND BOTS, WHICH IZ GUD - WE VERIFID DAT ASF IN DOCKR WERKZ PROPERLY. HIT `CTRL+C` 2 TERMINATE TEH ASF PROCES AN THEREFORE ALSO TEH CONTAINR.
 
 IF U TAEK CLOSR LOOK AT TEH COMMAND DEN ULL NOTICE DAT WE DIDNT DECLARE ANY TAG, WHICH AUTOMATICALLY DEFAULTD 2 `latest` WAN. IF U WANTS 2 USE OTHR TAG THAN `latest`, 4 EXAMPLE `released`, DEN U SHUD DECLARE IT EXPLICITLY:
 
@@ -85,7 +85,7 @@ IF URE USIN ASF IN DOCKR CONTAINR DEN OBVIOUSLY U NED 2 CONFIGURE TEH PROGRAM IT
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-AN THAZ IT, NAO UR ASF DOCKR CONTAINR WILL USE SHARD DIRECTORY WIF UR LOCAL MACHINE IN READ-RITE MODE, WHICH IZ EVRYTHIN U NED 4 CONFIGURIN ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+AN THAZ IT, NAO UR ASF DOCKR CONTAINR WILL USE SHARD DIRECTORY WIF UR LOCAL MACHINE IN READ-RITE MODE, WHICH IZ EVRYTHIN U NED 4 CONFIGURIN ASF. IN SIMILAR, WAI U CAN MOUNT OTHR VOLUMEZ DAT UD LIEK 2 SHARE WIF ASF, SUCH AS `/app/logs` OR `/app/plugins`.
 
 OV COURSE, DIS AR TEH JUS WAN SPECIFIC WAI 2 ACHIEVE WUT WE WANTS, NOTHIN IZ STOPPIN U FRUM E.G. CREATIN UR OWN `Dockerfile` DAT WILL COPY UR CONFIG FILEZ INTO `/app/config` DIRECTORY INSIDE ASF DOCKR CONTAINR. WERE ONLY COVERIN BASIC USAGE IN DIS GUIDE.
 
@@ -93,27 +93,27 @@ OV COURSE, DIS AR TEH JUS WAN SPECIFIC WAI 2 ACHIEVE WUT WE WANTS, NOTHIN IZ STO
 
 ASF CONTAINR BY DEFAULT IZ INITIALIZD WIF DEFAULT `root` USR, WHICH ALLOWS IT 2 HANDLE TEH INTERNAL PERMISHUNS STUFF AN DEN EVENTUALLY SWITCH 2 `asf` (UID `1000`) USR 4 DA REMAININ PART OV TEH MAIN PROCES. WHILE DIS SHUD BE SATISFYIN 4 DA VAST MAJORITY OV USERS, IT DOEZ AFFECT TEH SHARD VOLUME AS NEWLY-GENERATD FILEZ WILL BE NORMALLY OWND BY `asf` USR, WHICH CUD NOT BE DESIRD SITUASHUN IF UD LIEK SUM OTHR USR 4 UR SHARD VOLUME.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+THAR R 2 WAYS U CAN CHANGE TEH USR ASF IZ RUNNIN UNDR. TEH FURST WAN, RECOMMENDD, IZ 2 DECLARE `ASF_USER` ENVIRONMENT VARIABLE WIF TARGET UID U WANTS 2 RUN UNDR. SECOND, ALTERNATIV WAN, IZ 2 PAS `--user` **[FLAG](https://docs.docker.com/engine/reference/run/#user)**, WHICH IZ DIRECTLY SUPPORTD BY DOCKR.
 
-You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
+U CAN CHECK UR `uid` 4 EXAMPLE WIF `id -u` COMMAND, DEN DECLARE IT AS SPECIFID ABOOV. 4 EXAMPLE, IF UR TARGET USR HAS `uid` OV 1001:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
+# ALTERNATIVELY, IF U UNDERSTAND TEH LIMITASHUNS BELOW
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+TEH DIFFERENCE TWEEN `ASF_USER` AN `--user` FLAG IZ SUBTLE, BUT IMPORTANT. `ASF_USER` IZ CUSTOM MECHANISM SUPPORTD BY ASF, IN DIS SCENARIO DOCKR CONTAINR STILL STARTS AS `root`, AN DEN ASF STARTUP SCRIPT STARTS MAIN BINARY UNDR `ASF_USER`. WHEN USIN `--user` FLAG, URE STARTIN WHOLE PROCES, INCLUDIN ASF STARTUP SCRIPT AS GIVEN USR. FURST OPSHUN ALLOWS ASF STARTUP SCRIPT 2 HANDLE PERMISHUNS AN OTHR STUFF AUTOMATICALLY 4 U, RESOLVIN SUM COMMON ISSUEZ DAT U MITEVE CAUSD, 4 EXAMPLE IT ENSUREZ DAT UR `/app` AN `/asf` DIRECTORIEZ R AKSHULLY OWND BY `ASF_USER`. IN SECOND SCENARIO, SINCE WERE NOT RUNNIN AS `root`, WE CANT DO DAT, AN URE EXPECTD 2 HANDLE ALL OV DAT YOURSELF IN ADVANCE.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
+IF UVE DECIDD 2 USE `--user` FLAG, U NED 2 CHANGE OWNERSHIP OV ALL ASF FILEZ FRUM DEFAULT `asf` 2 UR NEW CUSTOM USR. U CAN DO SO BY EXECUTIN COMMAND BELOW:
 
 ```shell
-# Execute only if you're not using ASF_USER
+# EXECUTE ONLY IF URE NOT USIN ASF_USER
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 
-This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
+DIS HAS 2 BE DUN ONLY ONCE AFTR U CREATD UR CONTAINR WIF `docker run`, AN ONLY IF U DECIDD 2 USE CUSTOM USR THRU `--user` DOCKR FLAG. ALSO DOAN FORGET 2 CHANGE `1001` ARGUMENT IN COMMAND ABOOV 2 TEH `UID` U AKSHULLY WANTS 2 RUN ASF UNDR.
 
 ### VOLUME WIF SELINUX
 
