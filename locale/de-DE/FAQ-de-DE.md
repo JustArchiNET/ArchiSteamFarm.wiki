@@ -339,7 +339,7 @@ Ja, Sie müssen ihn in der `SteamParentalCode` Bot-Konfigurationseigenschaft set
 
 Ja, wenn Sie ASF nur mit dem pausierten Karten-Sammel-Modul starten möchten, können Sie die Bot-Konfigurationseigenschaft `Paused` auf `true` setzen, um dies zu erreichen. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
 
-Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ohne Ihre explizite Erlaubnis ausgeführt wird, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche den diesen komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
+Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ohne Ihre explizite Erlaubnis ausgeführt wird, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche dieses komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
 
 Wenn das Karten-Sammel-Modul angehalten/deaktiviert ist, können Sie zusätzliche ASF-Funktionen verwenden, z. B. `GamesPlayedWhileIdle`.
 
