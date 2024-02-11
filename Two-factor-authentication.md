@@ -128,13 +128,11 @@ That's all, assuming that you've imported the correct file with valid secrets, e
 
 ### iOS
 
-For iOS you can use **[ios-steamguard-extractor](https://github.com/CaitSith2/ios-steamguard-extractor)**. This is possible thanks to the fact that you can make decrypted backup, put in on your PC and use the tool in order to extract Steam data that is otherwise impossible to get (at least without jailbreak, due to iOS encryption).
+**There are currently very limited resources on iOS extraction**. The only known method as of today, includes jailbreak, and requires from you to downgrade Steam app to version 2.0.16 (or older), then use **[ios-steamguard-extractor](https://github.com/CaitSith2/ios-steamguard-extractor)**. It involves creation of decrypted backup, putting it on your PC and using the tool in order to extract Steam data that is otherwise impossible to get. Steam has blocked this method in newer versions of the app.
 
-Head over to **[latest release](https://github.com/CaitSith2/ios-steamguard-extractor/releases/latest)** in order to download the program. Once you extract the data you can put it e.g. in WinAuth, then from WinAuth to ASF (although you can also simply copy generated json starting from `{` ending on `}` into `BotName.maFile` and proceed like usual). If you ask me, I strongly recommend to import to WinAuth first, then making sure that both generating tokens as well as accepting confirmations work properly, so you can be sure that everything is alright. If your credentials are invalid, ASF 2FA will not work properly, so it's much better to make ASF import step your last one.
+If you manage to extract required details, simply copy whole JSON content (starting from `{` and ending on `}`) into `BotName.maFile` and proceed like usual.
 
 For questions/issues, please visit **[issues](https://github.com/CaitSith2/ios-steamguard-extractor/issues)**.
-
-*Keep in mind that above tool is unofficial, you're using it at your own risk. We do not offer technical support if it doesn't work properly - we got a few signals that it's exporting invalid 2FA credentials - verify that confirmations work in authenticator like WinAuth prior to importing that data to ASF!*
 
 ---
 
