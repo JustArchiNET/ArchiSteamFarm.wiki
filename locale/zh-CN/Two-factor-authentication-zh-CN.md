@@ -81,7 +81,7 @@ ASF 2FA 是为 ASF 进程提供 2FA 特性支持的内部模块，包括生成�
 
 ## 导入
 
-导入过程需要您已拥有且绑定了受 ASF 支持的可用验证器。 ASF currently supports a few different official and unofficial sources of 2FA - Android, SteamDesktopAuthenticator and WinAuth, on top of manual method which allows you to provide required credentials yourself. 如果您还没有任何验证器，就需要选择上述可用的验证器之一，并首先设置好它。 如果您不知道选择哪个更好，我们推荐 WinAuth，但只要您正确按照说明操作，上述的任何一个验证器都可以正常工作。
+导入过程需要您已拥有且绑定了受 ASF 支持的可用验证器。 除了允许您手动提供所需的凭据之外，ASF 还支持导入不同来源的、或官方或非官方的两步验证——Android、SteamDesktopAuthenticator 和 WinAuth。 如果您还没有任何验证器，就需要选择上述可用的验证器之一，并首先设置好它。 如果您不知道选择哪个更好，我们推荐 WinAuth，但只要您正确按照说明操作，上述的任何一个验证器都可以正常工作。
 
 以下所有指南都需要您在指定的工具/应用中已有**正常工作**的验证器。 如果导入了无效数据，ASF 2FA 将无法正常运行，因此在尝试导入之前，请确保您的验证器正常工作。 这包括测试和验证以下验证器功能是否正常工作：
 - 您可以生成令牌，并且 Steam 网络接受这些令牌
@@ -94,19 +94,19 @@ ASF 2FA 是为 ASF 进程提供 2FA 特性支持的内部模块，包括生成�
 
 ### Android 手机
 
-一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
+一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 下面的步骤要求您对 Android 刷机领域有一定程度的了解，我们显然不会详细解释每一步，您可以访问 **[XDA](https://xdaforums.com)** 或其他网站获取更多信息和帮助。
 
-Prerequisites:
-- Install official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** from store, if you haven't yet.
-- Assign authenticator to your account and ensure it works - generates valid tokens and can accept confirmations.
+准备工作：
+- 如果还没有，则在应用商店安装官方 **[Steam 应用](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**。
+- 为您的帐户绑定身份验证器，并确保它能正常工作——可以生成有效的令牌，并能确认交易。
 
-Extraction (requires rooting your device):
-- Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
-- Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Install **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, a **[window with extracted details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** should pop up, click copy.
+提取（需要 root 您的设备）：
+- 安装 **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** 并在设置中启用 Zygisk。
+- 为 Zygisk 安装 **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**，并确保它能正常工作。
+- 安装 **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed 模块，并在 LSPosed 设置中启用。
+- 强制退出 Steam 应用，然后重新打开，此时应该会弹出一个[**包含提取信息的窗口**](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)，点击复制。
 
-Now that you've successfully extracted required details, disable the module to prevent the window from showing each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+现在您已成功提取所需信息，可以禁用模块以免每次都会弹窗，提取您要添加到 ASF 2FA 的帐户信息后，复制该帐户 `shared_secret` 和 `identity_secret` 的值到一个空的文本文件中，其格式为：
 
 ```json
 {
@@ -115,7 +115,7 @@ Now that you've successfully extracted required details, disable the module to p
 }
 ```
 
-Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet. Afterwards, launch ASF - it should notice the `.maFile` and import it.
+用提取出来的对应私钥值替换其中的 `STRING`。 完成这一步之后，将此文件重命名为 `BotName.maFile`，其中 `BotName` 是您需要导入 ASF 2FA 的机器人名称，然后，将它放到 ASF 的`config` 文件夹内。 之后，运行 ASF——它将会发现 `.maFile` 文件并导入。
 
 ```text
 [*] INFO: ImportAuthenticator() <1> 正在将 .maFile 转换为 ASF 格式……
@@ -162,7 +162,7 @@ Replace each `STRING` value with appropriate private key from extracted details.
 
 ## 完成导入
 
-从此，所有的 `2fa` 命令将会像原有的 2FA 设备一样正常工作。 You can use both ASF 2FA and your authenticator of choice (Android, SDA or WinAuth) to generate tokens and accept confirmations.
+从此，所有的 `2fa` 命令将会像原有的 2FA 设备一样正常工作。 您可以用 ASF 2FA 和其他验证器（Android、SDA 或 WinAuth）生成令牌或者接受确认。
 
 如果您的手机上有验证器，也可以选择移除 SteamDesktopAuthenticator 和/或 WinAuth，因为我们不再需要它了。 不过，我建议保留它们以防万一，而且它们比官方的 Steam 验证器更好用。 需要注意的是，ASF 2FA **不是**通用的验证器，它不包括验证器所需的所有数据，而只记录了原始 `maFile` 的部分内容。 无法将 ASF 2FA 转换成原始的验证器，因此请始终确保您在其他地方（如 WinAuth、SDA 或手机）有完整功能的通用验证器或者 `maFile`。
 
@@ -178,7 +178,7 @@ Replace each `STRING` value with appropriate private key from extracted details.
 
 ### 如果我需要一份两步验证令牌该怎么做？
 
-您需要两步验证令牌才能访问受两步验证保护的帐户，这也包括启用了 ASF 2FA 的帐户。 您应该在原有的身份验证器中生成令牌，但您也可以通过聊天向指定机器人发送 `2fa` 命令，生成临时令牌。 您也可以使用 `2fa <BotNames>` 命令为指定的机器人实例生成临时令牌。 This should be enough for you to access bot accounts through e.g. browser, but as noted above - you should use your friendly authenticator (Android, SDA or WinAuth) instead.
+您需要两步验证令牌才能访问受两步验证保护的帐户，这也包括启用了 ASF 2FA 的帐户。 您应该在原有的身份验证器中生成令牌，但您也可以通过聊天向指定机器人发送 `2fa` 命令，生成临时令牌。 您也可以使用 `2fa <BotNames>` 命令为指定的机器人实例生成临时令牌。 在浏览器等环境中访问机器人帐户时，这种方法应该足够用了，但如上文所述——您应该使用更友好的验证器（Android、SDA 或 WinAuth）来代替。
 
 ---
 
@@ -196,13 +196,13 @@ ASF 验证器数据被保存在配置文件文件夹的 `BotName.db` 文件里�
 
 ### 如何移除 ASF 2FA？
 
-只需要关闭 ASF 并移除指定机器人的 `BotName.db` 文件。 此选项将会移除 ASF 与导入的两步验证的关联，但不会解绑您的身份验证器。 If you instead want to delink your authenticator, apart from removing it from ASF (firstly), you should delink it in authenticator of your choice (Android, SDA or WinAuth), or - if you can't for some reason, use revocation code that you received during linking that authenticator, on the Steam website. 您无法通过 ASF 解绑您的验证器，这也是您已拥有的一般用途验证器的目标。
+只需要关闭 ASF 并移除指定机器人的 `BotName.db` 文件。 此选项将会移除 ASF 与导入的两步验证的关联，但不会解绑您的身份验证器。 如果您打算解绑验证器，除了将其从 ASF 删除外，还需要在您原有的验证器设备上（Android、SDA 或 WinAuth）解绑，或者，如果您已无法使用验证器，则应该在 Steam 网站上使用绑定验证器时保存的恢复代码。 您无法通过 ASF 解绑您的验证器，这也是您已拥有的一般用途验证器的目标。
 
 ---
 
 ### 我在 SDA/WinAuth 中启用了验证器，然后将它导入了 ASF。 我现在可以解绑原来的验证器，然后重新绑定我的手机吗？
 
-**不**。 ASF 是为了使用目的**导入**您的验证器数据。 如果您解绑了验证器，无论您是否像上文所述移除了它，ASF 2FA 都会失效。 如果您想在手机和 ASF 上（包括 SDA/WinAuth）同时使用身份验证器，您需要从手机中**导入**验证器，而不是在 SDA/WinAuth 中创建新的验证器。 您只能绑定**一个**验证器，这也是 ASF **导入**您的验证器及其数据的原因——它们是**同一个**验证器，只是在两个不同的位置。 如果您决定解绑您的手机验证器凭据——无论以何种方式，ASF 2FA 都会停止工作，因为之前复制的手机验证器凭据将会失效。 In order to use ASF 2FA together with authenticator on your phone, you must import it from Android, which is described above.
+**不**。 ASF 是为了使用目的**导入**您的验证器数据。 如果您解绑了验证器，无论您是否像上文所述移除了它，ASF 2FA 都会失效。 如果您想在手机和 ASF 上（包括 SDA/WinAuth）同时使用身份验证器，您需要从手机中**导入**验证器，而不是在 SDA/WinAuth 中创建新的验证器。 您只能绑定**一个**验证器，这也是 ASF **导入**您的验证器及其数据的原因——它们是**同一个**验证器，只是在两个不同的位置。 如果您决定解绑您的手机验证器凭据——无论以何种方式，ASF 2FA 都会停止工作，因为之前复制的手机验证器凭据将会失效。 若要同时使用 ASF 2FA 和您手机上的验证器，您必须如上所述从 Android 导入。
 
 ---
 

@@ -81,7 +81,7 @@ ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功�
 
 ## 匯入
 
-匯入過程需要您已經擁有並綁定了受到ASF支援的可用驗證器。 ASF currently supports a few different official and unofficial sources of 2FA - Android, SteamDesktopAuthenticator and WinAuth, on top of manual method which allows you to provide required credentials yourself. 若您還沒有任何驗證器，則需要先選擇一個可用的驗證器應用程式，並進行設定。 如果您不知道該選擇哪個，我們建議您使用WinAuth，但只要您依說明操作，上述任何一個都能正常運作。
+匯入過程需要您已經擁有並綁定了受到ASF支援的可用驗證器。 除了您能自行手動提供所需的憑證外，ASF目前還支援幾種不同的官方或非官方雙重驗證來源：Android、SteamDesktopAuthenticator與WinAuth。 若您還沒有任何驗證器，則需要先選擇一個可用的驗證器應用程式，並進行設定。 如果您不知道該選擇哪個，我們建議您使用WinAuth，但只要您依說明操作，上述任何一個都能正常運作。
 
 以下所有指南都需要您已擁有上述工具／應用程式中**在運作且可供使用的**驗證器。 若您匯入了無效的資料，ASF雙重驗證會無法正常運作，因此在嘗試匯入前，請確認您的驗證器能夠正常運作。 這包含測試並驗證下列驗證器功能是否能正常運作：
 - 您能生成權杖，且Steam網路接受這些權杖
@@ -94,19 +94,19 @@ ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功�
 
 ### Android 手機
 
-在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。 The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
+在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。 下列說明需要您擁有對Android修改的大量知識，我們無法在這邊詳細解釋每個步驟，請造訪&#8203;**[XDA](https://xdaforums.com)**&#8203;或查詢其他網站，以獲得下列說明的額外資訊及幫助。
 
-Prerequisites:
-- Install official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** from store, if you haven't yet.
-- Assign authenticator to your account and ensure it works - generates valid tokens and can accept confirmations.
+請先完成下列步驟：
+- 從應用商店安裝官方的&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;，若您還尚未安裝。
+- 指定驗證器至您的帳號上，並確保可以使用⸺生成有效的權杖，且可以接受驗證。
 
-Extraction (requires rooting your device):
-- Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
-- Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Install **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, a **[window with extracted details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** should pop up, click copy.
+提取資料（您的裝置需有Root權限）：
+- 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
+- 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203; (for Zygisk)，並確保它能夠運作。
+- 安裝&#8203;**[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)**&#8203;的LSPosed模組，並在LSPosed的設定中啟用它。
+- 強制終止Steam應用程式，然後打開它，&#8203;**[一個含有擷取出的詳細資訊的視窗](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)**&#8203;應該會彈出，點擊複製。
 
-Now that you've successfully extracted required details, disable the module to prevent the window from showing each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+現在您已成功擷取出所需的詳細資訊了，可以將模組停用以防之後每次執行時都會顯示提示視窗，然後複製您想要使用ASF雙重驗證帳號的&#8203;`shared_secret`&#8203;及&#8203;`identity_secret`&#8203;的值，並貼到一個擁有下列結構的新的文字檔中：
 
 ```json
 {
@@ -115,7 +115,7 @@ Now that you've successfully extracted required details, disable the module to p
 }
 ```
 
-Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet. Afterwards, launch ASF - it should notice the `.maFile` and import it.
+將&#8203;`STRING`&#8203;值取代成擷取出的詳細資料中的對應私鑰。 完成後，將檔案重新命名成&#8203;`BotName.maFile`&#8203;，且&#8203;`BotName`&#8203;是您要使用ASF雙重驗證的Bot的名稱，然後將這份檔案放進ASF的&#8203;`config`&#8203;資料夾中（若您還未放入）。 最後，開啟ASF⸺它將會偵測到&#8203;`.maFile`&#8203;並將其匯入。
 
 ```text
 [*] INFO: ImportAuthenticator() <1> 正在將 .maFile 轉換成 ASF 格式…
@@ -162,7 +162,7 @@ Replace each `STRING` value with appropriate private key from extracted details.
 
 ## 完成
 
-從此之後，所有&#8203;`2fa`&#8203;指令都會像在原本的雙重驗證設備上一樣運作。 You can use both ASF 2FA and your authenticator of choice (Android, SDA or WinAuth) to generate tokens and accept confirmations.
+從此之後，所有&#8203;`2fa`&#8203;指令都會像在原本的雙重驗證設備上一樣運作。 您可以使用ASF雙重驗證及其他（Android、SDA或WinAuth驗證器）來生成權杖及接受交易確認。
 
 若您的手機上有驗證器，您也可以選擇移除SteamDesktopAuthenticator和／或WinAuth，因為我們不再需要它了。 不過，我建議將它們留下以防萬一，而且它們比普通的Steam驗證器更為好用。 請注意，ASF雙重驗證&#8203;**並不是**&#8203;一個通用驗證器，它沒有含有驗證器應當擁有的所有資料，而只擁有原本&#8203;`maFile`&#8203;的部分資料。 無法將ASF雙重驗證轉換回原本的驗證器，因此請永遠確保您在其他地方擁有完整功能的通用驗證器或&#8203;`maFile`&#8203;，例如WinAuth、SDA或您的手機。
 
@@ -178,7 +178,7 @@ Replace each `STRING` value with appropriate private key from extracted details.
 
 ### 假如我需要雙重驗證權杖？
 
-您需要雙重驗證權杖才能存取受到雙重驗證保護的帳號，這也包含每個使用ASF雙重驗證的帳號。 您應該在用於匯入的驗證器生成權杖，但您也可以透過聊天向指定Bot傳送&#8203;`2fa`&#8203;指令，來生成臨時權杖。 您還可以使用&#8203;`2fa <BotNames>`&#8203;指令來為指定的Bot實例生成臨時權杖。 This should be enough for you to access bot accounts through e.g. browser, but as noted above - you should use your friendly authenticator (Android, SDA or WinAuth) instead.
+您需要雙重驗證權杖才能存取受到雙重驗證保護的帳號，這也包含每個使用ASF雙重驗證的帳號。 您應該在用於匯入的驗證器生成權杖，但您也可以透過聊天向指定Bot傳送&#8203;`2fa`&#8203;指令，來生成臨時權杖。 您還可以使用&#8203;`2fa <BotNames>`&#8203;指令來為指定的Bot實例生成臨時權杖。 在透過瀏覽器等存取Bot帳號時，這方法應該夠用了，但如上所述⸺您應該使用更友善的驗證器（Android、SDA或WinAuth）。
 
 ---
 
@@ -196,13 +196,13 @@ ASF行動驗證器儲存在config資料夾的&#8203;`BotName.db`&#8203;檔案中
 
 ### 如何移除 ASF 雙重驗證？
 
-只需要關閉ASF，並刪除想要移除ASF雙重驗證的Bot的&#8203;`BotName.db`&#8203;檔案。 這個選項會移除ASF與匯入的雙重驗證的關聯，但不會使您的驗證器解除綁定。 If you instead want to delink your authenticator, apart from removing it from ASF (firstly), you should delink it in authenticator of your choice (Android, SDA or WinAuth), or - if you can't for some reason, use revocation code that you received during linking that authenticator, on the Steam website. 您無法使用ASF來取消您的驗證器連結，這就是您為什麼要使用通用驗證器。
+只需要關閉ASF，並刪除想要移除ASF雙重驗證的Bot的&#8203;`BotName.db`&#8203;檔案。 這個選項會移除ASF與匯入的雙重驗證的關聯，但不會使您的驗證器解除綁定。 若您打算將您的驗證器解除綁定，除了首先要把它從ASF刪除外，您還需要在原有的設備上（Android、SDA或WinAuth）解除綁定。若是您因某些原因已無法使用，則應在Steam網站上使用綁定驗證器時收到的恢復代碼。 您無法使用ASF來取消您的驗證器連結，這就是您為什麼要使用通用驗證器。
 
 ---
 
 ### 我將驗證器綁定到 SDA/WinAuth，然後匯入 ASF。 我可以解除綁定，並重新綁定到我的手機上嗎？
 
-**不能**&#8203;。 ASF是為了&#8203;**匯入**&#8203;才使用您的驗證器資料。 若您解除綁定驗證器，不論您是否像上文所述將它移除，都會使ASF雙重驗證失效。 若您想在您的手機及ASF上同時使用驗證器（包含SDA/WinAuth），那麼您需要從手機中&#8203;**匯入**&#8203;您的驗證器，而不是在SDA或WinAuth中建立新的驗證器。 您只能擁有&#8203;**一個**&#8203;綁定的驗證器，這就是為什麼ASF是&#8203;**匯入**&#8203;驗證器及其資料來作為ASF雙重驗證⸺它與原本的驗證器&#8203;**相同**&#8203;，只是存在兩個地方。 若您解除綁定您的行動驗證器憑證⸺不論用何種方法，ASF雙重驗證都會停止運作，因為之前複製的行動驗證器憑證將不再有效。 In order to use ASF 2FA together with authenticator on your phone, you must import it from Android, which is described above.
+**不能**&#8203;。 ASF是為了&#8203;**匯入**&#8203;才使用您的驗證器資料。 若您解除綁定驗證器，不論您是否像上文所述將它移除，都會使ASF雙重驗證失效。 若您想在您的手機及ASF上同時使用驗證器（包含SDA/WinAuth），那麼您需要從手機中&#8203;**匯入**&#8203;您的驗證器，而不是在SDA或WinAuth中建立新的驗證器。 您只能擁有&#8203;**一個**&#8203;綁定的驗證器，這就是為什麼ASF是&#8203;**匯入**&#8203;驗證器及其資料來作為ASF雙重驗證⸺它與原本的驗證器&#8203;**相同**&#8203;，只是存在兩個地方。 若您解除綁定您的行動驗證器憑證⸺不論用何種方法，ASF雙重驗證都會停止運作，因為之前複製的行動驗證器憑證將不再有效。 如上所述，若要同時使用ASF雙重驗證與手機上的驗證器，您必須從Android中匯入它。
 
 ---
 
