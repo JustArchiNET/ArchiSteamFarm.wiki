@@ -682,6 +682,8 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 这是一个默认值为 `0`（`PlainText`）的 `byte` 类型属性。 该属性定义了 `SteamPassword` 的格式，目前支持的选项值详见[**安全性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-CN)章节。 您应该跟随那里的步骤，因为您需要确保 `SteamPassword` 属性的确按照 `PasswordFormat` 指定的格式存储了密码。 换句话说，在您更改 `PasswordFormat` 时，必须确保您的 `SteamPassword` **已经**是您所选择的格式。 除非您明确了解自己在做什么，否则请将其保留为默认值 `0`。
 
+如果您决定为一个至少登录过一次 Steam 网络的机器人更改 `PasswordFormat`，则可能会在下次启动机器人时遇到一次解密错误——这是因为 `PasswordFormat` 也被用于自动加密/解密 `Bot.db` 数据库文件中的机器人敏感属性。 您可以安全地忽略此错误，因为 ASF 能够自行解决此问题。 但如果此情况持续发生，例如在每次重新启动时，则应该进行排查。
+
 ---
 
 ### `RedeemingPreferences`
@@ -835,7 +837,7 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 | 8  | Consumable            | 使用后消失的特殊消耗品               |
 | 9  | ProfileModifier       | 修改 Steam 个人资料外观的特殊物品      |
 | 10 | Sticker               | Steam 聊天中使用的特殊物品（聊天贴纸）    |
-| 11 | ChatEffect            | Steam 聊天中使用的特殊物品（聊天贴纸）    |
+| 11 | ChatEffect            | Steam 聊天中使用的特殊物品（聊天室效果）   |
 | 12 | MiniProfileBackground | Steam 个人资料迷你背景            |
 | 13 | AvatarProfileFrame    | Steam 个人资料头像边框            |
 | 14 | AnimatedAvatar        | Steam 个人资料动画头像            |

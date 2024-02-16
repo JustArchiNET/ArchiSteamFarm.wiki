@@ -682,6 +682,8 @@ Se você não tem certeza de como configurar essa propriedade, é recomendado us
 
 Tipo `byte` com o valor padrão `0` (`PlainText`). Essa propriadade define o formato da propriedade `SteamPassword`, e atualmente suporta os valores especificados na seção **[segurança](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-pt-BR)**. Você deve seguir as instruções especificadas aqui, já que você precisará garantir que a propriedade `SteamPassword` de fato inclua a senha em `PasswordFormat`. Em outras palavras, quando você alterar o `PasswordFormat` então seu `SteamPassword` **já** deve estar nesse formato, não apenas esperando ser mudado posteriormente. A menos que você saiba o que está fazendo, você deve mantê-lo com o valor `0` padrão.
 
+If you decide to change `PasswordFormat` of a bot that has already logged in to Steam network at least once, it's possible that you'll get one-time decrypt error on the next bot's start - this is caused by the fact that `PasswordFormat` is also used in regards to automatic encryption/decryption of sensitive properties in `Bot.db` database file. You can safely ignore that error, as ASF will be able to recover from this situation on its own. If it's happening on constant basis though, e.g. each restart, it should be investigated.
+
 ---
 
 ### `RedeemingPreferences`
