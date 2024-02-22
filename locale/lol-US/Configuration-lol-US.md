@@ -682,7 +682,7 @@ IF URE UNSURE HOW 2 SET UP DIS PROPERTY, IZ RECOMMENDD 2 USE VALUE OV `0` (`Offl
 
 `byte` TYPE WIF DEFAULT VALUE OV `0` (`PlainText`). DIS PROPERTY DEFINEZ TEH FORMAT OV `SteamPassword` PROPERTY, AN CURRENTLY SUPPORTS VALUEZ SPECIFID IN DA **[SECURITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-lol-US)** SECSHUN. U SHUD FOLLOW TEH INSTRUCSHUNS SPECIFID THAR, AS ULL NED 2 ENSURE DAT `SteamPassword` PROPERTY INDED INCLUDEZ PASWORD IN MATCHIN `PasswordFormat`. IN OTHR WERDZ, WHEN U CHANGE `PasswordFormat` DEN UR `SteamPassword` SHUD BE **ALREADY** IN DAT FORMAT, NOT JUS AIMIN 2 BE. UNLES U KNOE WUT URE DOIN, U SHUD KEEP IT WIF DEFAULT VALUE OV `0`.
 
-If you decide to change `PasswordFormat` of a bot that has already logged in to Steam network at least once, it's possible that you'll get one-time decrypt error on the next bot's start - this is caused by the fact that `PasswordFormat` is also used in regards to automatic encryption/decryption of sensitive properties in `Bot.db` database file. You can safely ignore that error, as ASF will be able to recover from this situation on its own. If it's happening on constant basis though, e.g. each restart, it should be investigated.
+IF U DECIDE 2 CHANGE `PasswordFormat` OV BOT DAT HAS ALREADY LOGGD IN 2 STEAM NETWORK AT LEAST ONCE, IZ POSIBLE DAT ULL GIT WAN-TIEM DECRYPT ERROR ON TEH NEXT BOTS START - DIS AR TEH CAUSD BY TEH FACT DAT `PasswordFormat` IZ ALSO USD IN REGARDZ 2 AUTOMATIC ENCRYPSHUN/DECRYPSHUN OV SENSITIV PROPERTIEZ IN `Bot.DB` DATABASE FILE. U CAN SAFELY IGNORE DAT ERROR, AS ASF WILL BE ABLE 2 RECOVR FRUM DIS SITUASHUN ON ITZ OWN. IF IZ HAPPENIN ON CONSTANT BASIS THOUGH, E.G. EACH RESTART, IT SHUD BE INVESTIGATD.
 
 ---
 

@@ -6,7 +6,7 @@ Dieser Ansatz hat enorme Vorteile, da CIL plattformunabhängig ist. Aus diesem G
 
 Das bedeutet auch, dass ASF **keine spezifische Betriebssystem-Anforderung** hat, weil es die funktionierende **Runtime** auf diesem Betriebssystem benötigt und nicht das Betriebssystem selbst. Solange die Laufzeitumgebung den ASF-Code korrekt ausführt, spielt es keine Rolle, ob das Betriebssystem Windows, Linux ist macOS, BSD, Sony Playstation 4, Nintendo Wii oder ein Toaster ist – solange es **[.NET](https://dotnet.microsoft.com/download/dotnet)** dafür gibt, existiert **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** dafür (als `generic` Variante).
 
-Unabhängig davon, wo Sie ASF ausführen, müssen Sie jedoch sicherstellen, dass auf Ihrer Zielplattform **[.NET-Voraussetzungen](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installiert sind. Diese sind Low-Level-Bibliotheken, welche für eine einwandfreie Laufzeitfunktionalität benötigt werden und unerlässlich für die bloße Funktion von ASF sind. Sehr wahrscheinlich haben Sie bereits einige (oder sogar alle) davon installiert.
+Unabhängig davon, wo Sie ASF ausführen, müssen Sie jedoch sicherstellen, dass auf Ihrer Zielplattform **[.NET-Abhängigkeiten](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installiert sind. Diese sind Low-Level-Bibliotheken, welche für eine einwandfreie Laufzeitfunktionalität benötigt werden und unerlässlich für die bloße Funktion von ASF sind. Sehr wahrscheinlich haben Sie bereits einige (oder sogar alle) davon installiert.
 
 ---
 
