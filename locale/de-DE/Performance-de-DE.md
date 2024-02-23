@@ -78,7 +78,7 @@ Nachdem wir erkannt haben, was eine Steam-Panne ist (und die Tatsache, dass Kart
 > 
 > Störung, Schädigung oder Manipulation von Steam
 
-Es spielt keine Rolle, ob Sie in der Lage sind, Steam-Fehler mit anderen Programmen (wie IM) auszulösen, und es spielt auch keine Rolle, ob Sie mit uns einverstanden sind und ein solches Verhalten als DoS-Angriff betrachten oder nicht – es liegt an Valve, dies zu beurteilen, aber wenn wir es als Ausnutzen/Missbrauch nicht beabsichtigten Verhaltens durch übermäßige Steam-Netzwerkanfragen betrachten, dann können Sie ziemlich sicher sein, dass Valve eine ähnliche Ansicht dazu hat.
+Es spielt keine Rolle, ob Sie in der Lage sind, Steam-Fehler mit anderen Programmen (wie IM) auszulösen, und ist auch unwichtig, ob Sie uns zustimmen und ein solches Verhalten als DoS-Angriff betrachten oder nicht; es liegt an Valve, dies zu beurteilen, aber wenn wir es als Ausnutzen/Missbrauch nicht beabsichtigten Verhaltens durch übermäßige Steam-Netzwerkanfragen betrachten, dann können Sie ziemlich sicher sein, dass Valve eine ähnliche Ansicht dazu hat.
 
 ASF wird **nie** Steam-Exploits, Missbräuche, Hacks oder andere mögliche Aktivitäten ausnutzen, die wir als **illegal oder unerwünscht** (entsprechend Steam-AGB, Steam-Online-Verhalten oder einer anderen vertrauenswürdigen Quelle) ansehen, die anzeigen könnte, dass ASF-Aktivität vom Steam-Netzwerk unerwünscht ist, wie im Abschnitt **[Beitragen](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** erläutert.
 

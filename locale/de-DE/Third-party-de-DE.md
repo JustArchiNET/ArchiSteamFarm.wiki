@@ -65,11 +65,11 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 ## Programme
 
-- **[Keys extractor](https://umaim.github.io/SKE)**, ermöglicht es Ihnen Produktschlüssel in verschiedenen Formaten zu kopieren und einzufügen um den Befehl `redeem` für ASF zu erstellen. Für weitere Details schauen Sie sich das **[GitHub Repository](https://github.com/PixvIO/SKE)** an.
+- **[Keys extractor](https://umaim.github.io/SKE)**, ermöglicht es Ihnen Produktschlüssel in verschiedenen Formaten zu kopieren und einzufügen um den Befehl `redeem` für ASF zu erstellen. Weitere Informationen finden Sie im **[GitHub Repository](https://github.com/PixvIO/SKE)**.
 - **[ASF-Stapelkonfigurationsbearbeitung](https://github.com/genesix-eu/ASF_MCE)**, welcher es ermöglicht mehrere ASF-Konfigurationen einfach zu verwalten.
 
 ---
 
 ## Möchten Sie mehr finden?
 
-Für alle Projekte, die mit ASF in Verbindung stehen, empfehlen wir **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)**-Topic auf GitHub.
+Für alle Projekte, die mit ASF in Verbindung stehen, empfehlen wir das Thema **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** auf GitHub.

@@ -107,33 +107,33 @@ Jetzt können Sie sich für zwei Dinge entscheiden:
 
 Wenn Sie das erste tun, kann ASF Ihre Konto-Anmeldeinformationen während des Startvorgangs automatisch verwenden, sodass Sie sie nicht jedes Mal manuell eingeben müssen, wenn ASF sie benötigt. Sie können sie jedoch auch weglassen. In diesem Fall werden sie nicht gespeichert, sodass ASF nicht ohne Ihre Hilfe automatisch starten kann und Sie sie während der Ausführung eingeben müssen.
 
-ASF benötigt Ihre Anmeldeinformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die Sie selbst benutzten, um sich anzumelden. Ihre Anmeldeinformationen werden nirgends außer auf Ihrem PC im `config` ASF-Verzeichnis gespeichert. Unser Web-Konfigurationsgenerator ist client-basiert, was bedeutet, dass der Programmcode lokal in Ihrem Browser ausgeführt wird, um gültige ASF-Konfigurationen zu generieren, ohne dass Sie Details eingibst, die Ihren PC überhaupt erst verlassen, sodass Sie sich keine Sorgen über einen möglichen Verlust vertraulicher Daten machen müssen. Dennoch, wenn Sie aus irgendeinem Grund Ihre Zugangsdaten dort nicht eingeben möchten, verstehen wir das, und Sie können sie später manuell in generierte Dateien einfügen, oder sie ganz weglassen und sie nur in die ASF-Befehlszeile eingeben. Mehr zu Sicherheitsfragen finden Sie im Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**.
+ASF benötigt Ihre Anmeldeinformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die Sie selbst benutzten, um sich anzumelden. Ihre Anmeldeinformationen werden nirgends außer auf Ihrem PC im `config` ASF-Verzeichnis gespeichert. Unser Web-Konfigurationsgenerator ist client-basiert, was bedeutet, dass der Programmcode lokal in Ihrem Browser ausgeführt wird, um gültige ASF-Konfigurationen zu generieren, ohne dass Sie Details eingibst, die Ihren PC überhaupt erst verlassen, sodass Sie sich keine Sorgen über einen möglichen Verlust vertraulicher Daten machen müssen. Dennoch, wenn Sie aus einem Grund Ihre Zugangsdaten dort nicht eingeben möchten, verstehen wir das, und Sie können sie später manuell in generierte Dateien einfügen, oder sie ganz weglassen und sie nur in die ASF-Befehlszeile eingeben. Mehr zu Sicherheitsfragen finden Sie im Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**.
 
-Sie können auch nur ein Feld leer lassen, z. B. `SteamPassword`. ASF kann dann Ihr Login automatisch verwenden, fragt aber trotzdem nach dem Passwort (ähnlich wie beim Steam Client). Wenn Sie die Steam-Familienansicht benutzt um das Konto freizuschalten müssen Sie es in das Feld `SteamParentalCode` eingeben.
+Sie können auch nur ein Feld leer lassen, z. B. `SteamPassword`. ASF kann dann Ihr Login automatisch verwenden, fragt aber trotzdem nach dem Passwort (ähnlich wie beim Steam Client). Wenn Sie die Steam-Familienansicht benutzten, um das Konto freizuschalten, müssen Sie es in das Feld `SteamParentalCode` eingeben.
 
 Nach der Entscheidung und den optionalen Details wird Ihre Webseite nun ähnlich wie die untenstehende aussehen:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
-Sie können jetzt auf den „Download“-Button klicken und unser Web-Konfigurationsgenerator erzeugt eine neue `json` Datei basierend auf Ihrem gewählten Namen. Speichern Sie diese Datei im `config` Verzeichnis, welches sich in dem Ordner befindet, in dem Sie unsere Zip-Datei aus dem vorherigen Schritt extrahiert haben.
+Sie können jetzt auf den „Download“-Button klicken und unser Web-Konfigurationsgenerator erzeugt eine neue `json`-Datei basierend auf Ihrem gewählten Namen. Speichern Sie diese Datei im Verzeichnis `config`, welches sich in dem Ordner befindet, in dem Sie unsere Zip-Datei aus dem vorherigen Schritt extrahiert haben.
 
-Ihr `config` Verzeichnis sieht nun wie folgt aus:
+Ihr `config`-Verzeichnis sieht nun wie folgt aus:
 
 ![Structure 2](https://i.imgur.com/crWdjcp.png)
 
-Glückwunsch! Sie haben gerade die sehr einfache ASF-Bot-Konfiguration abgeschlossen. Wir werden dies in Kürze erweitern, denn jetzt ist dies alles, was Sie brauchen.
+Glückwunsch! Sie haben gerade die sehr einfache ASF-Bot-Konfiguration abgeschlossen. Wir werden dies in Kürze erweitern, denn jetzt ist dies alles, was Sie benötigen.
 
 ---
 
 ### Ausführen von ASF
 
-Sie sind nun bereit, das Programm zum ersten Mal zu starten. Führe einfach einen Doppelklick auf die `ArchiSteamFarm` Binärdatei im ASF-Verzeichnis aus. Alternativ können Sie diese auch von der Konsole aus starten.
+Sie sind nun bereit, das Programm zum ersten Mal zu starten. Führen Sie einfach einen Doppelklick auf die `ArchiSteamFarm`-Binärdatei im ASF-Verzeichnis aus. Alternativ können Sie diese auch von der Konsole aus starten.
 
-Nach diesem Schritt, vorausgesetzt, Sie haben alle erforderlichen Abhängigkeiten im ersten Schritt installiert, sollte ASF richtig starten, Ihren ersten Bot bemerken (wenn Sie nicht vergessen haben, die generierte Konfiguration in das Verzeichnis `config` zu legen) und versuchen, dich anzumelden:
+Nach diesem Schritt, vorausgesetzt, Sie haben alle erforderlichen Abhängigkeiten im ersten Schritt installiert, sollte ASF richtig starten, Ihren ersten Bot bemerken (wenn Sie nicht vergessen haben, die generierte Konfiguration in das Verzeichnis `config` zu legen) und versuchen, sich anzumelden:
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-Wenn Sie `SteamLogin` und `SteamPassword` für ASF angegeben haben, werden Sie nur nach Ihrem SteamGuard-Code gefragt (E-Mail, 2FA oder keine, abhängig von Ihren Steam-Einstellungen). Wenn Sie es nicht getan haben, werden Sie auch nach Ihrem Steam-Login und Passwort gefragt.
+Wenn Sie `SteamLogin` und `SteamPassword` für ASF angegeben, werden Sie nur nach Ihrem SteamGuard-Code gefragt (E-Mail, 2FA oder keine, abhängig von Ihren Steam-Einstellungen). Andernfalls werden Sie auch nach Ihrem Steam-Login und Passwort gefragt.
 
 Jetzt wäre ein guter Zeitpunkt, um unseren Abschnitt **[Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)** zu überprüfen, wenn Sie sich Sorgen darüber machen, dass ASF programmiert ist, inklusive Aktionen, die es in Ihrem Namen erledigen wird, wie in unserer Steam-Gruppe.
 
@@ -143,7 +143,7 @@ Nachdem Sie das anfängliche Anmeldeportal passiert haben, (davon ausgegangen, d
 
 Dies beweist, dass ASF nun erfolgreich seine Arbeit auf Ihrem Konto erledigt, sodass Sie nun das Programm minimieren und etwas anderes tun können. Nach einiger Zeit (je nach **[Performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-de-DE)**) werden Sie sehen, wie Steam-Karten langsam gesammelt werden. Natürlich müssen Sie dafür zulässige Spiele zum Sammeln besitzen, die auf Ihrer **[Abzeichen-Seite](https://steamcommunity.com/my/badges)** Folgendes zeigen: „Sie können noch X weitere Kartenfunde vom Spielen dieses Spiels bekommen“. Wenn es keine Spiele zum Sammeln gibt, dann wird ASF feststellen, dass es nichts zu tun gibt, wie in unserem **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-de-DE#was-ist-asf)** beschrieben.
 
-Dies schließt unseren sehr einfachen Einrichtungsleitfaden ab. Sie können nun entscheiden, ob Sie ASF weiter konfigurieren möchten oder ob Sie es in den Standardeinstellungen seine Arbeit tun lassen möchten. Wir werden noch ein paar grundlegende Details besprechen und Ihnen dann das gesamte Wiki zur Verfügung stellen.
+Dies schließt unseren sehr einfachen Einrichtungsleitfaden ab. Sie können nun entscheiden, ob Sie ASF weiter konfigurieren möchten, oder ob Sie es in den Standardeinstellungen seine Arbeit tun lassen möchten. Wir werden noch ein paar grundlegende Details besprechen und Ihnen dann das gesamte Wiki zur Verfügung stellen.
 
 ---
 
@@ -151,48 +151,48 @@ Dies schließt unseren sehr einfachen Einrichtungsleitfaden ab. Sie können nun 
 
 #### Auf mehreren Konten gleichzeitig sammeln
 
-ASF ermöglicht das Sammeln von Karten auf mehreren Konten zeitgleich, was seine Hauptfunktion ist. Sie können weitere Konten zu ASF hinzufügen, indem Sie mehr Bot-Konfigurationsdateien erzeugen, genau so, wie Sie Ihre erste vor wenigen Minuten generiert haben. Sie müssen nur zwei Dinge sicherstellen:
+ASF ermöglicht das Sammeln von Karten auf mehreren Konten gleichzeitig. Dies ist seine Hauptfunktion. Sie können weitere Konten zu ASF hinzufügen, indem Sie mehr Bot-Konfigurationsdateien erzeugen, genau so, wie Sie Ihre erste vor wenigen Minuten generiert haben. Sie müssen nur zwei Dinge sicherstellen:
 
 - Eindeutiger Bot-Name, wenn Sie bereits Ihren ersten Bot „Hauptkonto“ genannt haben, können Sie keinen weiteren so nennen.
 - Gültige Anmeldedaten, z. B. `SteamLogin`, `SteamPassword` und `SteamParentalCode` (bei Verwendung der Steam Parental Einstellungen)
 
-Mit anderen Worten, gehe einfach erneut zur Konfiguration und mache genau das Gleiche, nur für Ihr zweites oder drittes Konto. Vergiss nicht für alle Ihre Bots eindeutige Namen zu verwenden.
+Mit anderen Worten – gehen Sie einfach erneut zur Konfiguration und machen genau das Gleiche, nur für Ihr zweites oder drittes Konto. Vergessen Sie nicht, für sämtliche Ihrer Bots eindeutige Namen zu verwenden.
 
 ---
 
 #### Einstellungen ändern
 
-Sie können bestehende Einstellungen auf die gleiche Weise ändern, indem Sie eine neue Konfigurationsdatei erzeugen. Wenn Sie unseren Web-Konfigurationsgenerator bislang nicht geschlossen haben, klicke auf „Zu den erweiterten Einstellungen umschalten“ und sehen Sie sich an, was Sie entdecken können. Für diese Anleitung werden wir die Einstellung `CustomGamePlayedWhileFarming` ändern, mit der Sie einstellen können, dass der benutzerdefinierte Name angezeigt wird, wenn ASF am Sammeln ist, anstatt das aktuelle Spiel anzuzeigen.
+Sie können bestehende Einstellungen auf die gleiche Weise ändern, indem Sie eine neue Konfigurationsdatei erzeugen. Wenn Sie unseren Web-Konfigurationsgenerator bislang nicht geschlossen haben, klicken Sie auf „Zu den erweiterten Einstellungen umschalten“ und entdecken Sie Ihre Möglichkeiten. Für diese Anleitung werden wir die Einstellung `CustomGamePlayedWhileFarming` ändern, mit der Sie einstellen können, dass der benutzerdefinierte Name angezeigt wird, während ASF sammelt, anstatt das aktuelle Spiel anzuzeigen.
 
-Also lassen Sie uns das tun, wenn Sie ASF ausführen und das Sammeln beginnt, werden Sie in den Standardeinstellungen sehen, dass Ihr Steam-Konto sich jetzt im Spiel befindet:
+Also lassen Sie uns das tun, wenn Sie ASF ausführen und das Sammeln beginnt, werden Sie standardmäßig sehen, dass Ihr Steam-Konto sich jetzt im Spiel befindet:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Lass uns das jetzt ändern. Aktiviere die erweiterten Einstellungen im Webkonfigurationsgenerator und suche `CustomGamePlayedWhileFarming`. Sobald Sie das getan haben, fügen Sie dort Ihren eigenen benutzerdefinierten Text ein, den Sie anzeigen möchten, wie „Idling cards“:
+Lassen Sie uns das jetzt ändern. Aktivieren Sie die erweiterten Einstellungen im Webkonfigurationsgenerator und suchen Sie `CustomGamePlayedWhileFarming`. Sobald Sie das getan haben, fügen Sie dort Ihren eigenen benutzerdefinierten Text ein, den Sie anzeigen möchten, wie „Idling cards“:
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-Nun können Sie die neue Konfigurationsdatei auf genau die gleiche Weise herunterladen, dann **überschreibe** Ihre alte Konfigurationsdatei mit der neuen. Sie können natürlich auch Ihre alte Konfigurationsdatei löschen und an Ihre Stelle die neue einfügen.
+Nun können Sie die neue Konfigurationsdatei auf genau die gleiche Weise herunterladen, dann **überschreiben** Sie Ihre alte Konfigurationsdatei mit der neuen. Sie können natürlich auch Ihre alte Konfigurationsdatei löschen und an dessen Stelle die neue einfügen.
 
 Sobald Sie das getan haben und ASF erneut starten, werden Sie feststellen, dass ASF nun Ihren benutzerdefinierten Text an der vorherigen Stelle anzeigt:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
-Dies bestätigt, dass Sie Ihre Konfiguration erfolgreich bearbeitet haben. Auf genau die gleiche Weise können Sie globale ASF-Eigenschaften ändern, indem Sie vom Bot-Tab zum »ASF«-Tab wechseln, die generierte `ASF.json` Konfigurationsdatei herunterladen und sie in das `config` Verzeichnis legen.
+Dies bestätigt, dass Sie Ihre Konfiguration erfolgreich bearbeitet haben. Auf genau die gleiche Weise können Sie globale ASF-Eigenschaften ändern, indem Sie vom Bot-Tab zum »ASF«-Tab wechseln, die generierte Konfigurationsdatei `ASF.json` herunterladen und sie in das `config`-Verzeichnis legen.
 
-Das Bearbeiten Ihrer ASF-Konfigurationen kann durch die Verwendung unserer ASF-ui Frontend, die weiter unten erläutert wird, viel einfacher gemacht werden.
+Das Bearbeiten Ihrer ASF-Konfigurationen kann durch die Verwendung unserer ASF-ui Frontend, die weiter unten erläutert wird, wesentlich vereinfacht werden.
 
 ---
 
 #### Verwendung von ASF-UI
 
-ASF ist eine Konsolenanwendung und beinhaltet keine grafische Benutzeroberfläche. Wir arbeiten jedoch aktiv an unserem IPC-Schnittstellen Frontend **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE#asf-ui)**, was eine sehr gute und benutzerfreundliche Möglichkeit sein kann, auf verschiedene ASF-Funktionen zuzugreifen.
+ASF ist eine Konsolenanwendung und beinhaltet keine grafische Benutzeroberfläche. Wir arbeiten jedoch aktiv an unserer IPC-Schnittstellen Frontend **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE#asf-ui)**, was eine hervorragende und benutzerfreundliche Möglichkeit sein kann, auf verschiedene ASF-Funktionen zuzugreifen.
 
-Um ASF-ui verwenden zu können, muss `IPC` aktiviert sein, was die Standardoption ist. Sobald Sie ASF gestartet haben, sollten Sie in der Lage sein zu bestätigen, dass die IPC-Schnittstelle automatisch gestartet wurde:
+Um ASF-ui verwenden zu können, muss `IPC` aktiviert sein, was die Standardoption darstellt. Beim Start von ASF, sollten Sie in der Lage sein zu bestätigen, dass die IPC-Schnittstelle ebenfalls automatisch gestartet wurde:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-Sie können auf die IPC-Schnittstelle von ASF unter **[diesen](http://localhost:1242)** Link zugreifen, solange ASF ausgeführt wird. Sie können ASF-ui für verschiedene Zwecke verwenden, z. B. das Bearbeiten der Konfigurationsdateien vor Ort oder das Senden von **[Befehlen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)**. Wirf einfach einen Blick darauf, um alle Funktionalitäten von ASF-UI kennenzulernen.
+Sie können auf die IPC-Schnittstelle von ASF unter **[diesen](http://localhost:1242)** Link zugreifen, solange ASF ausgeführt wird. Sie können ASF-ui für verschiedene Zwecke verwenden, z. B. das Bearbeiten der Konfigurationsdateien vor Ort oder das Senden von **[Befehlen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)**. Schon Sie einfach einen Blick darauf, um alle Funktionalitäten von ASF-UI kennenzulernen.
 
 ![ASF-UI](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -200,21 +200,21 @@ Sie können auf die IPC-Schnittstelle von ASF unter **[diesen](http://localhost:
 
 ### Zusammenfassung
 
-Sie haben ASF bereits erfolgreich so eingestellt, dass es Ihre Steam-Konten nutzt, und Sie haben es bereits ein wenig nach Ihren Wünschen angepasst. Wenn Sie unserer gesamten Anleitung gefolgt sind, dann ist es Ihnen auch gelungen, ASF über unsere ASF-ui-Schnittstelle zu optimieren und herauszufinden, dass ASF tatsächlich eine Art GUI hat. Jetzt ist ein guter Zeitpunkt, unseren gesamten Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)** zu lesen, um zu erfahren, was all die verschiedenen Einstellungen, die Sie auf der Registerkarte »Erweitert« sahen, tatsächlich bewirken kann und was ASF bietet. Falls Sie über ein Problem stolpern oder eine allgemeine Frage haben, lesen Sie stattdessen das **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-de-DE)**, wo zumindest die meisten Ihrer möglichen Fragen erklärt werden. Wenn Sie alles über ASF erfahren möchten und wie es Ihr Leben einfacher machen kann, dann schaue Sie sich den Rest von **[unserem Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE)** an. Wenn Sie herausgefunden haben, dass unser Programm für Sie nützlich ist und Sie sich großzügig fühlen, können Sie auch in Erwägung ziehen, an unser Projekt zu spenden. Viel Spaß!
+Sie haben ASF bereits erfolgreich so eingerichtet, dass es Ihre Steam-Konten nutzt, und haben es ein wenig nach Ihren Wünschen angepasst. Wenn Sie unserer gesamten Anleitung gefolgt sind, dann ist es Ihnen auch gelungen, ASF über unsere ASF-ui-Schnittstelle zu optimieren und herauszufinden, dass ASF tatsächlich eine Art GUI besitzt. Jetzt ist ein guter Zeitpunkt, unseren gesamten Abschnitt **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)** zu lesen, um zu erfahren, was jene die Einstellungen, die Sie auf der Registerkarte »Erweitert« sahen, tatsächlich bewirken können und was ASF bietet. Falls Sie über ein Problem stolpern oder eine allgemeine Frage haben, lesen Sie stattdessen das **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-de-DE)**, wo zumindest die meisten Ihrer möglichen Fragen erklärt werden. Wenn Sie alles über ASF erfahren möchten und wie es Ihr Leben vereinfachen kann, dann schauen Sie sich den Rest von **[unserem Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE)** an. Wenn Sie herausgefunden haben, dass unser Programm für Sie nützlich ist und Sie sich großzügig fühlen, können Sie auch in Erwägung ziehen, an unser Projekt zu spenden. Viel Spaß!
 
 ---
 
 ## Generisches Setup
 
-Dieses Setup richtet sich an fortgeschrittene Benutzer, die ASF so einrichten möchten, dass es in der Variante **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-de-DE#generic)** ausgeführt wird. Während die Verwendung schwieriger ist als **[OS-spezifische Varianten](#betriebssystemspezifische-einrichtung)**, bieten diese hier auch zusätzliche Vorteile.
+Diese Installation richtet sich an fortgeschrittene Benutzer, die ASF so einrichten möchten, dass es in der Variante **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-de-DE#generic)** ausgeführt wird. Während die Verwendung schwieriger ist als **[OS-spezifische Varianten](#betriebssystemspezifische-einrichtung)**, bieten diese hier auch zusätzliche Vorteile.
 
 Sie wollen die `generic` Variante hauptsächlich in drei Situationen verwenden (kann aber natürlich trotzdem anderweitig verwendet werden):
 - Wenn Sie ein Betriebssystem verwenden, für das wir kein betriebssystemspezifisches Paket erstellen (z. B. 32-Bit Windows)
 - Wenn Sie bereits .NET Runtime/SDK haben, oder eines installieren und verwenden möchten
 - Wenn Sie die ASF-Strukturgröße und den Speicherbedarf selbst minimieren möchten, indem Sie die Laufzeitanforderungen selbst handhaben
-- Wenn Sie ein benutzerdefiniertes **[Plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-de-DE)** verwenden möchten, das eine `generic` Installation von ASF (aufgrund fehlender nativer Abhängigkeiten) benötigt
+- Wenn Sie eine benutzerdefinierte **[Erweiterung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-de-DE)** verwenden möchten, das eine `generic` Installation von ASF (aufgrund fehlender nativer Abhängigkeiten) benötigt
 
-Bedenken Sie jedoch, dass Sie in diesem Fall für die .NET Runtime verantwortlich sind. Das bedeutet, dass ASF nicht funktioniert, wenn Sie Ihre .NET SDK (Runtime) nicht verfügbar, veraltet oder defekt ist. Ebendarum empfehlen wir dieses Setup nicht für Gelegenheitsanwender, da Sie nun sicherstellen müssen, dass Ihr .NET SDK (Runtime) den ASF-Anforderungen entspricht und ASF ausführen kann; anstatt dass **wir** sicherstellen, dass unsere mit ASF gebündelte .NET Runtime dies ermöglicht.
+Bedenken Sie jedoch, dass Sie in diesem Fall für die .NET Runtime verantwortlich sind. Das bedeutet, dass ASF nicht funktioniert, wenn Ihre .NET SDK (Runtime) nicht verfügbar, veraltet oder defekt ist. Ebendarum empfehlen wir diese Einrichtung nicht für Gelegenheitsanwender, da Sie nun sicherstellen müssen, dass Ihr .NET SDK (Runtime) den ASF-Anforderungen entspricht und ASF ausführen kann; anstatt dass **wir** sicherstellen, dass unsere mit ASF gebündelte .NET Runtime dies ermöglicht.
 
 Für das `generic` Paket können Sie dem gesamten betriebssystemspezifischen Leitfaden oben folgen, mit zwei kleinen Abweichungen. Zusätzlich zur Installation der .NET Prerequisites möchten Sie auch das .NET SDK installieren, und anstatt eine betriebssystemspezifische `ArchiSteamFarm(.exe)` ausführbare Datei zu haben, nutzen Sie nun eine generische Binärdatei `ArchiSteamFarm.dll`. Alles andere ist identisch.
 
@@ -224,6 +224,6 @@ Mit zusätzlichen Schritten:
 - Laden Sie die **[neueste ASF-Version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** (latest) der `generic` Variante herunter.
 - Das Archiv an einen neuen Ort entpacken.
 - **[ASF konfigurieren](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**.
-- Starte ASF entweder mit einem Hilfsskript oder führe `dotnet /pfad/zu/ArchiSteamFarm.dll` aus Ihrer Lieblingsshell heraus manuell aus.
+- Starten Sie ASF entweder mit einem Hilfsskript oder führen Sie `dotnet /pfad/zu/ArchiSteamFarm.dll` aus Ihrer Lieblingsshell heraus manuell aus.
 
-Hilfsskripte (z. B. `ArchiSteamFarm.cmd` für Windows und `ArchiSteamFarm.sh` Linux/macOS befinden sich neben der `ArchiSteamFarm.dll` Binärdatei – diese sind lediglich in der `generic` Variante enthalten. Sie können diese verwenden, wenn Sie den Befehl `dotnet` nicht manuell ausführen möchten. Offensichtlich funktionieren Hilfsskripte nicht, wenn Sie .NET SDK nicht installieren und Sie keine `dotnet` ausführbare Datei in Ihrem `PATH` haben. Hilfsskripte sind völlig optional verwendbar, Sie können jederzeit `dotnet /pfad/zu/ArchiSteamFarm.dll` manuell eingeben.
+Hilfsskripte (z. B. `ArchiSteamFarm.cmd` für Windows und `ArchiSteamFarm.sh` Linux/macOS) befinden sich neben der `ArchiSteamFarm.dll` Binärdatei – diese sind lediglich in der `generic` Variante enthalten. Sie können diese verwenden, wenn Sie den Befehl `dotnet` nicht manuell ausführen möchten. Offensichtlich funktionieren Hilfsskripte nicht, wenn Sie .NET SDK nicht installieren und sich keine `dotnet` ausführbare Datei in Ihrem `PATH` befindet. Hilfsskripte sind gänzlich optional verwendbar, Sie können jederzeit `dotnet /pfad/zu/ArchiSteamFarm.dll` manuell eingeben.

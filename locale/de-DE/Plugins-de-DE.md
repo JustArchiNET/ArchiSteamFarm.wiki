@@ -47,8 +47,8 @@ Wenn Sie alles richtig gemacht haben wird Ihre `csproj`-Datei ähnlich wie unten
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
-    <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
+    <!-- Verwenden Sie dies anstelle der <ProjectReference> oben, beim Erstellen mit einer heruntergeladenen DLL Bibliothek -->
+<!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
 ```
