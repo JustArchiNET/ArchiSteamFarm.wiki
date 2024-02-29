@@ -23,7 +23,7 @@ useradd -m asf # 创建您要用来运行 ASF 的用户
 
 然后，如果您正在使用 ASF 的 Generic 版本，您还需要确认 `dotnet` 命令可以被识别到，并且在下列标准路径之一：`/usr/local/bin`、`/usr/bin` 或 `/bin`。 这是我们执行 `dotnet /path/to/ArchiSteamFarm.dll` 命令的 systemd 服务所必需的条件。 您需要检查 `dotnet --info` 是否正常，如果正常，则输入 `command -v dotnet` 命令获取它的位置。 如果您使用的是官方安装器，它应该在 `/usr/bin/dotnet` 或者另外两个位置，这不会有问题。 如果它在自定义位置，例如 `/usr/share/dotnet/dotnet`，则需要使用 `ln -s "$(command -v dotnet)" /usr/bin/dotnet` 命令创建一个[**符号链接**](https://wikipedia.org/wiki/Symbolic_link)。 现在 `command -v dotnet` 命令应该也输出 `/usr/bin/dotnet` 了，这能让我们的 systemd 单元正常工作。 如果您使用的是特定操作系统的版本，则不需要进行本段落的任何操作。
 
-接下来，`cd /etc/systemd/system` 并执行 `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service .`，这会为服务定义文件创建一个符号链接，并将它注册给 `systemd`。 使用符号链接是为了让 ASF 能在更新时自动更新您的 `systemd` 单元——取决于您的情况，您可能希望这样做，如果不希望，也可以直接使用 `cp` 命令复制文件并自行管理。
+接下来，执行 `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@.service`，这会为服务定义文件创建一个符号链接，并将它注册给 `systemd`。 使用符号链接是为了让 ASF 能在更新时自动更新您的 `systemd` 单元——取决于您的情况，您可能希望这样做，如果不希望，也可以直接使用 `cp` 命令复制文件并自行管理。
 
 然后，确保 `systemd` 能够识别我们的服务：
 
