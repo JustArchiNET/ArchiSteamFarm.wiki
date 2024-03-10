@@ -19,30 +19,30 @@ Se você quiser usar o registro padrão do ASF sem quaisquer modificações, voc
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
     <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" concurrentWrites="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
-    <!-- A seguir se torna ativo quando a interface IPC do ASF é iniciada -->
+    <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
   </targets>
 
   <rules>
-    <!-- As entradas a seguir especificam o registro ASP.NET (IPC), as declaramos para que nosso último ponto de verificação (catch-all) de Debug não inclua logs ASP.NET por padrão -->
-    <logger name="Microsoft*" finalMinLevel="Warn" writeTo="ColoredConsole" />
-    <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="ColoredConsole" />
-    <logger name="System*" finalMinLevel="Warn" writeTo="ColoredConsole" />
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
+    <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="ColoredConsole" />
+    <logger name="System.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
 
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
 
-    <!-- As entradas a seguir especificam o registro ASP.NET (IPC), as declaramos para que nosso último ponto de verificação (catch-all) de Debug não inclua logs ASP.NET por padrão -->
-    <logger name="Microsoft*" finalMinLevel="Warn" writeTo="File" />
-    <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="File" />
-    <logger name="System*" finalMinLevel="Warn" writeTo="File" />
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
+    <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="File" />
+    <logger name="System.*" finalMinLevel="Warn" writeTo="File" />
 
     <logger name="*" minlevel="Debug" writeTo="File" />
 
-    <!-- A seguir se torna ativo quando a interface IPC do ASF é habilitada -->
-    <!-- As entradas a seguir especificam o registro ASP.NET (IPC), as declaramos para que nosso último ponto de verificação (catch-all) de Debug não inclua logs ASP.NET por padrão -->
-    <logger name="Microsoft*" finalMinLevel="Warn" writeTo="History" />
-    <logger name="Microsoft.Hosting.Lifetime*" finalMinLevel="Info" writeTo="History" />
-    <logger name="System*" finalMinLevel="Warn" writeTo="History" />
+    <!-- Below becomes active when ASF's IPC interface is enabled -->
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
+    <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="History" />
+    <logger name="System.*" finalMinLevel="Warn" writeTo="History" />
 
     <logger name="*" minlevel="Debug" writeTo="History" />
   </rules>
