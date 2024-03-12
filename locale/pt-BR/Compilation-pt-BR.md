@@ -8,7 +8,7 @@ O ASF pode ser compilado em qualquer plataforma suportada atualmente, desde que 
 
 ## SDK do .NET
 
-Independente da plataforma, você precisa do SDK (kit de desenvolvimento de programa) completo do .NET Core (e não apenas o tempo de execução) em para compilar o ASF. Instruções de instalação podem ser encontradas na **[página de download do .NET](https://dotnet.microsoft.com/download)**. Você precisa instalar a versão apropriada do SDK do .NET Core para seu sistema operacional. Após a instalação bem sucedida, o comando `dotnet` deverá estar funcional e operante. Você pode verificar se ele funciona com: `dotnet --info`. Certifique-se também de que o seu SDK do .NET corresponde aos **[requisitos de tempo de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pt-BR#requisitos-do-tempo-de-execu%C3%A7%C3%A3o)** do ASF.
+Independentemente da plataforma, você precisa do SDK do .NET completo (e não apenas o runtime) para compilar o ASF. Instruções de instalação podem ser encontradas na **[página de download do .NET](https://dotnet.microsoft.com/download)**. Você precisa instalar a versão apropriada do SDK do .NET Core para seu sistema operacional. Após a instalação bem sucedida, o comando `dotnet` deverá estar funcional e operante. Você pode verificar se ele funciona com: `dotnet --info`. Certifique-se também de que o seu SDK do .NET corresponde aos **[requisitos de tempo de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pt-BR#requisitos-do-tempo-de-execu%C3%A7%C3%A3o)** do ASF.
 
 ---
 

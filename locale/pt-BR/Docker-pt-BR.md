@@ -1,6 +1,6 @@
 # Docker
 
-ASF is available as **[docker container](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+ASF está disponível como **[contêiner docker](https://www.docker.com/what-container)**. Nossos pacotes docker estão atualmente disponíveis no **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** bem como em **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
 
 É importante notar que executar o ASF em um contêiner Docker é considerado uma **configuração avançada**, o que **não é necessário** para a grande maioria dos usuários, e normalmente não dá **nenhuma vantagem** sobre a configuração sem contêiner. Se você está considerando o Docker como uma solução para executar o ASF como serviço, por exemplo, fazendo com que ele inicie automaticamente junto com seu sistema operacional, então você deve considerar ler a seção de **[gerenciamento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-pt-BR#systemd-service-for-linux)** e configurar um serviço `systemd` adequado, o que será **quase sempre** uma ideia melhor que rodar o ASF em um contêiner Docker.
 
@@ -25,7 +25,7 @@ Muito semelhante ao anterior, esse marcador sempre aponta para a **[versão](htt
 
 ### `latest`
 
-Esta tag é a única que inclui o recurso de atualizações automáticas e aponta para a última versão **[estável](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** do ASF. O objetivo dessa tag é fornecer um contêiner Docker padrão que é capaz de executar a atualização automática do ASF na versão específica de OS. Por conta disso, a imagem não precisa ser atualizada tão frequentemente, já que a versão inclusa do ASF será capaz de se atualizar automaticamente sempre que preciso. Claro, `UpdatePeriod` pode ser desabilitado sem problemas (definido para `0`), mas neste caso é melhor usar a versão congelada `A.B.C.D`. Da mesma forma, você pode modificar o `UpdateChannel` padrão para o canal de atualização automática `released`.
+Este marcador é a único que inclui o recurso de atualizações automáticas e aponta para a última versão **[estável](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** do ASF. O seu objetivo é fornecer um contêiner Docker padrão que é capaz de executar a atualização automática do ASF na versão específica de OS. Por conta disso, a imagem não precisa ser atualizada tão frequentemente, já que a versão inclusa do ASF será capaz de se atualizar automaticamente sempre que preciso. Claro, `UpdatePeriod` pode ser desabilitado sem problemas (definido para `0`), mas neste caso é melhor usar a versão congelada `A.B.C.D`. Da mesma forma, você pode modificar o `UpdateChannel` padrão para o canal de atualização automática `released`.
 
 Devido ao fato de que a imagem `latest` vem com a capacidade de atualização automática, ela inclui um Sistema Operacional básico com a versão `linux` especifica do ASF, ao contrário das outras tags que incluem a SO com tempo de execução .NET Core principal e versão a `generic` do ASF. Isso acontece porque a versão mais recente do ASF (atualizada) também pode exigir um tempo de execução mais recente do que aquele com que a imagem possivelmente pode ter sido compilada, o que exigiria que a imagem fosse reconstruída do zero, anulando o tipo de uso planejado.
 
@@ -47,7 +47,7 @@ Nós geralmente desencorajamos o uso de compilações `main`, já que essas comp
 
 A imagem docker do ASF é compilada atualmente na plataforma `linux`, disponível em 3 arquiteturas: `x64`, `arm` e `arm64`. Você pode ler mais sobre elas em **[estatísticas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pt-BR)**.
 
-Our tags are using multi-platform manifest, which means that Docker installed on your machine will automatically select the proper image for your platform when pulling the image. Se por acaso você quiser baixar a imagem de alguma plataforma específica que não corresponde à que você está executando atualmente, você pode usar o switch `--platform` nos comandos docker apropriados, tal como `docker run`. Veja a documentação docker em **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** para mais informações.
+Nossas tags estão usando manifesto multi-plataforma, o que significa que o Docker instalado na sua máquina irá selecionar automaticamente a imagem adequada para a sua plataforma ao puxar a imagem. Se por acaso você quiser baixar a imagem de alguma plataforma específica que não corresponde à que você está executando atualmente, você pode usar o switch `--platform` nos comandos docker apropriados, tal como `docker run`. Veja a documentação docker em **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** para mais informações.
 
 ---
 
@@ -65,9 +65,9 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm
 
 `docker run` cria um novo contêiner docker do ASF para você e o executa em primeiro plano (`-it`). `--pull always` garante que a imagem atualizada seja tirada primeiro, e `--rm` garante que nosso contêiner seja excluído assim que parado, já que por enquanto estamos apenas testando se está tudo certo.
 
-Se tudo correu bem, após receber todas as camadas e iniciar o contêiner, você deverá notar que o ASF foi iniciado e nos informou que não há bots definidos, o que é bom; nós acabamos de verificar que o ASF funcionou corretamente no docker. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+Se tudo correu bem, após receber todas as camadas e iniciar o contêiner, você deverá notar que o ASF foi iniciado e nos informou que não há bots definidos, o que é bom; nós acabamos de verificar que o ASF funcionou corretamente no docker. Pressione `CTRL+C` para finalizar o processo do ASF e, portanto, também o contêiner.
 
-Se você olhar para o comando você vai notar que nós não declaramos nenhum marcador, que automaticamente usa o padrão `latest`. Se você quiser usar uma tag que não seja a `latest`, a tag `released` por exemplo, então você deve declarar explicitamente:
+Se você olhar para o comando você vai notar que nós não declaramos nenhum marcador, que automaticamente usa o padrão `latest`. Se você quiser usar um parâmetro que não seja a `latest`, por exemplo, o parâmetro `released`, então você deve declarar explicitamente:
 
 ```shell
 docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
@@ -85,7 +85,7 @@ Por exemplo, assumiremos que sua pasta config do ASF está no diretório `/home/
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-É isso, agora nosso contêiner docker do ASF usará a pasta compartilhada com nosso computador local em modo de leitura e gravação, isso é tudo o que você precisa para configurar o ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+É isso, agora nosso contêiner docker do ASF usará a pasta compartilhada com nosso computador local em modo de leitura e gravação, isso é tudo o que você precisa para configurar o ASF. Da mesma forma, você pode montar outros volumes que você gostaria de compartilhar com o ASF, tais como `/app/logs` ou `/app/plugins`.
 
 Claro, essa é apenas uma forma específica de alcançar o resultado que queremos, nada te impede de, por exemplo, criar seu próprio `Dockerfile` que copie seus arquivos de configuração para a pasta `/app/config` dentro do contêiner docker do ASF. Estamos cobrindo apenas o uso básico nesse guia.
 
@@ -93,18 +93,18 @@ Claro, essa é apenas uma forma específica de alcançar o resultado que queremo
 
 O conteiner do ASF por padrão é inicializado como usuário `root`, que te permite a lidar com as permissões internas e, eventualmente, trocar para o usuário `asf` (UID `1000`) para a parte restante do processo principal. Embora isso deva ser satisfatório para a grande maioria dos usuários, isso afeta o volume compartilhado, já que os arquivos recém-gerados normalmente pertencerão ao usuário `asf`, que pode não ser a situação desejada se você quiser outro usuário para seu volume compartilhado.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+Há duas maneiras de alterar o usuário em que o ASF está sendo executado. A primeira, e recomendada, é declarar a variável de ambiente `ASF_USER` com a UID do destino que você deseja executar abaixo. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
 
 You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
+# Alternativamente, se você entender as limitações abaixo
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+A diferença entre os parâmetros `ASF_USER` e `--user` é sutil, mas importante. `ASF_USER` é um mecanismo personalizado suportado pelo ASF, neste cenário o contêiner docker começa como `root`, e então o script de inicialização do ASF inicia o binário principal sob `ASF_USER`. Ao usar o parâmetro `--user`, você está iniciando todo o processo, incluindo o script de inicialização do ASF como determinado usuário. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
 
 If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
 
@@ -156,7 +156,7 @@ O ASF te permite passar **[argumentos de linha de comando](https://github.com/Ju
 docker run -it -e "ASF_CRYPTKEY=MinhaSenha" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
 ```
 
-Esse comando passará seu argumento `--cryptkey` para o processo do ASF sendo executado dentro do contêiner docker, assim como outros argumentos. Of course, if you're advanced user, then you can also modify `ENTRYPOINT` or add `CMD` and pass your custom arguments yourself.
+Esse comando passará seu argumento `--cryptkey` para o processo do ASF sendo executado dentro do contêiner docker, assim como outros argumentos. Claro, se você for um usuário avançado, então você também pode modificar `ENTRYPOINT` ou adicionar `CMD` e passar você mesmo seus argumentos personalizados.
 
 A menos que você deseje fornecer chaves de criptografia personalizadas ou outras opções avançadas, geralmente você não precisa incluir variáveis de ambiente especiais, pois nossos contêineres docker já estão configurados para serem executados usando as opções padrões `--no-restart` `--process-required` `--system-required`, portanto esses argumentos não precisam ser especificados explicitamente em `ASF_ARGS`.
 
@@ -200,7 +200,7 @@ Combinando todo conhecimento acima, um exemplo de uma configuração completa fi
 docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
 ```
 
-Isso pressupõe que você usará um único contêiner ASF, com todos os arquivos de configuração em `/home/archi/ASF/config`. Você deve modificar o caminho de configuração para aquele que corresponde à sua máquina. It's also possible to provide custom plugins for ASF, which you can put in `/home/archi/ASF/plugins`. Essa configuração também está pronta para o uso opcional do IPC se você decidiu incluir o arquivo `IPC.config` na sua pasta config com o conteúdo abaixo:
+Isso pressupõe que você usará um único contêiner ASF, com todos os arquivos de configuração em `/home/archi/ASF/config`. Você deve modificar o caminho de configuração para aquele que corresponde à sua máquina. Também é possível fornecer plugins personalizados para o ASF, que você pode colocar em `/home/archi/ASF/plugins`. Essa configuração também está pronta para o uso opcional do IPC se você decidiu incluir o arquivo `IPC.config` na sua pasta config com o conteúdo abaixo:
 
 ```json
 {

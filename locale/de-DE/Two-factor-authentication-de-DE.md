@@ -71,7 +71,7 @@ Wenn Sie den identischen Authentifikator sowohl in der ASF, als auch in der offi
 
 ### Nach Abschluss
 
-Angenommen, alles funktionierte richtig, wurde die zuvor generierte Datei `<Bot>.maFile.PENDING` in `<Bot>.maFile.NEW` umbenannt. Dies belegt, dass Ihre 2FA-Anmeldedaten nun gültig und aktiv sind. Wir empfehlen Ihnen, eine Kopie dieser Datei zu erstellen und sie in **an einem geschützten und sicheren Ort** aufzubewahren. Ferner empfehlen wir Ihnen, die Datei in Ihrem bevorzugten Editor zu öffnen und den `revokation_code` aufzuschreiben. Das erlaubt es Ihnen erlauben, den Authentifikator zu widerrufen, falls Sie (den Zugriff auf) ihn verlieren.
+Angenommen, alles funktionierte richtig, wurde die zuvor generierte Datei `<Bot>.maFile.PENDING` in `<Bot>.maFile.NEW` umbenannt. Dies belegt, dass Ihre 2FA-Anmeldedaten nun gültig und aktiv sind. Wir empfehlen Ihnen, eine Kopie dieser Datei zu erstellen und sie in **an einem geschützten und sicheren Ort** aufzubewahren. Ferner empfehlen wir Ihnen, die Datei in Ihrem bevorzugten Editor zu öffnen und den `revocation_code` aufzuschreiben. Das erlaubt es Ihnen erlauben, den Authentifikator zu widerrufen, falls Sie (den Zugriff auf) ihn verlieren.
 
 Im Hinblick auf technische Details umfasst die generierte `maFile` sämtliche Informationen, die wir vom Steam-Server erhalten haben, sowie das Feld `device_id`, welches für andere Authentifikatoren von Bedeutung ist. Die Datei ist vollständig kompatibel mit **[SDA](#steamdesktopauthenticator)** für den Import.
 

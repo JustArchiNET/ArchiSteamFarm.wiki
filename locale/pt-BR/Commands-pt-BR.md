@@ -178,11 +178,11 @@ Enquanto os valores válidos para todas elas são:
 | 2     | `FriendsOnly` |
 | 3     | `Public`      |
 
-Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Privado`. É importante notar a relação entre argumentos filhos e pais especificados acima, uma vez que um filho nunca pode ter permissão mais ampla que o seu pai. Por exemplo, você **não pode** ter jogos `Públicos` se o seu perfil for `privado`.
+Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Private`. É importante notar a relação entre argumentos filhos e pais especificados acima, uma vez que um filho nunca pode ter permissão mais ampla que o seu pai. Por exemplo, você **não pode** ter a configuração de jogos possuídos `Public` enquanto possuí uma configuração de perfil `Private`.
 
 ### Exemplo
 
-Se você deseja definir **todas as** configurações de privacidade do seu bot chamado `Main` para `Privado`, você pode usar qualquer um comandos abaixo:
+Se você deseja definir **todas as** configurações de privacidade do seu bot chamado `Main` para `Private`, você pode usar qualquer um comandos abaixo:
 
 ```text
 privacy Main 1

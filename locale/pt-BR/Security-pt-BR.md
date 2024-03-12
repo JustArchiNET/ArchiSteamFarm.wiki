@@ -54,7 +54,7 @@ Lembre-se de garantir que o arquivo contendo a senha não possa ser lido por usu
 
 ---
 
-## Encryption recommendations
+## Recomendações de criptografia
 
 Se compatibilidade não é um problema para você, e você se sente tranquilo com a forma que o método `ProtectedDataForCurrentUser` funciona, é esse o método **recomendado** para salvar suas senhas no ASF, já que ele fornece a melhor segurança. O método `AES` é uma boa escolha para as pessoas que querem usar suas configurações em mais de um computador, enquanto `PlainText` é a forma mais simples de salvar a senha, se você não se importar que qualquer um pode pegá-la no arquivo JSON.
 
