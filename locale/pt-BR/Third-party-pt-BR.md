@@ -1,6 +1,6 @@
 # Terceiros
 
-Essa seção inclui vários adicionais de terceiros escritos exclusivamente (ou principalmente) para serem usados em conjunto com o ASF. Elas variam desde plugins para o ASF à simples aplicações web e bibliotecas internas para maior integração, terminando com bots cheios de recursos para as outras plataformas. Caso deseje adicionar algo à lista, conte-nos em nosso servidor do Discord ou em nosso Grupo Steam.
+Essa seção inclui vários adicionais de terceiros escritos exclusivamente (ou principalmente) para serem usados em conjunto com o ASF. Eles variam desde plugins para o ASF, passando por aplicativos web simples e bibliotecas internas para integração, até bots totalmente equipados para outras plataformas. Caso deseje adicionar algo à lista, conte-nos em nosso servidor do Discord ou em nosso Grupo Steam.
 
 Por favor, saiba que os programas abaixo **não** são mantidos pelos desenvolvedores do ASF e **nós não nos responsabilizamos por nenhum deles**, especialmente em termos de segurança, confiança ou conformidade com os Termos de Serviço do Steam. Esta lista é mantida apenas para referência. Você deve sempre garantir que o utilitário de terceiros que você está prestes a usar é seguro e legítimo o suficiente para você, você estará usando-os por sua conta e risco.
 
