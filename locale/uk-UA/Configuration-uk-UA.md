@@ -83,6 +83,8 @@ In general we strongly recommend using either our ConfigGenerator or ASF-ui, as 
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
     "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -263,6 +265,27 @@ Unless you want to enable extra ASF functionalities, there is no need for you to
 ### `OptimizationMode`
 
 параметр типу `byte` зі значенням за замовчуванням `0`. Цей параметр визначає режим оптимізації, якого дотримується ASF протягом роботи. Наразі ASF підтримує два режими - `0` під назвою `MaxPerformance` (максимальна продуктивність), та `1` під назвою `MinMemoryUsage` (мінімальне вживання пам'яті). За замовчуванням ASF намагається робити якнайбільше задач паралельно (одночасно), що підвищує продуктивність через балансування навантаження на усіх ядрах ЦП, декількох потоках ЦП, декількох сокетах та декількох задачах пула потоків. For example, ASF will ask for your first badge page when checking for games to farm, and then once request arrived, ASF will read from it how many badge pages you actually have, then request each other one concurrently. Це саме те що вам потрібно **у більшості випадків**, тому що накладні витрати мінімальні а переваги від асинхронного коду ASF помітні навіть на дуже старому обладнанні з єдиним ядром ЦП та обмеженою потужністю. Однак, при роботі багатьох процесів паралельно, ASF має займатися їх підтримкою, тобто, підтримувати відкриті сокети, живі потоки та задачі, що іноді може призвести до збільшення вживання пам'яті, тож якщо ви надзвичайно обмежені обсягом пам'яті у наявності, ви можете змінити значення цього параметра на `1` (`MinMemoryUsage`), щоб змусити ASF використовувати якнайменше задач, і виконувати асинхронний код, який зазвичай виконується паралельно, у синхронний манір. You should consider switching this property only if you previously read **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and you intentionally want to sacrifice gigantic performance boost, for a very small memory overhead decrease. Usually this option is **much worse** than what you can achieve with other possible ways, such as by limiting your ASF usage or tuning runtime's garbage collector, as explained in **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**. Therefore, you should use `MinMemoryUsage` as a **last resort**, right before runtime recompilation, if you couldn't achieve satisfying results with other (much better) options. Unless you have a **strong** reason to edit this property, you should keep it at default.
+
+---
+
+### `PluginsUpdateList`
+
+параметр типу `ImmutableHashSet<string>` з пустим значенням за замовчуванням. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+Якщо у вас немає підстав змінювати цей параметр, вам варто залишити йому значення за замовчуванням.
+
+---
+
+### `PluginsUpdateMode`
+
+параметр типу `byte` зі значенням за замовчуванням `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+Якщо у вас немає підстав змінювати цей параметр, вам варто залишити йому значення за замовчуванням.
 
 ---
 

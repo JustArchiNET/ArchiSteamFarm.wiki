@@ -68,7 +68,7 @@ Do tính chất của thuộc tính này, bạn cũng có thể đặt tệp kho
 
 ---
 
-`--minimized` - sẽ cực tiểu hoá cửa sổ giao diện dòng lệnh của ASF ngay sau khi khởi động. Hữu ích chủ yếu trong các tình huống tự khởi động, nhưng cũng có thể được sử dụng bên ngoài các tình huống đó. Hiện tại, tuỳ chọn dòng lệnh này chỉ có hiệu lực trên các máy Windows.
+`--minimized` - sẽ cực tiểu hoá cửa sổ giao diện dòng lệnh của ASF ngay sau khi khởi động. Hữu ích chủ yếu trong các tình huống tự khởi động, nhưng cũng có thể được sử dụng bên ngoài các tình huống đó. This option requires appropriate environment support - it may not work properly in all possible scenarios.
 
 ---
 

@@ -83,6 +83,8 @@ In general we strongly recommend using either our ConfigGenerator or ASF-ui, as 
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
     "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -263,6 +265,27 @@ Unless you want to enable extra ASF functionalities, there is no need for you to
 ### `OptimizationMode`
 
 這是一個預設值為`0` 的 `byte flags` 類型。 此屬性定義 ASF 在運行時偏好的優化模式。 當前 ASF 支援兩種模式——`0`，即`MaxPerformance`；`1`，即`MinMemoryUsage`。 預設情況下，ASF希望盡可能多地並行（同時）運行，這通過跨所有 CPU 內核、多個 CPU 執行緒、多個通訊端和多個執行緒池任務的負載平衡工作來提高性能。 For example, ASF will ask for your first badge page when checking for games to farm, and then once request arrived, ASF will read from it how many badge pages you actually have, then request each other one concurrently. 這**應該總是**您想想要的，因為它在大多數情況下能使開銷最小化，甚至在單個 CPu 內核和功耗極大的最舊硬體上也能看到異步 ASF 代碼的好處。 但是，由於許多任務是並行處理的，因此 ASF 運行時負責維護它們，例如， 保持套接字打開，線程處於活動狀態並處理正在處理的任務，這可能會不時增加記憶體使用量，如果您受可用記憶體的限制，可能需要將此屬性切換為` 1 ` （` MinMemoryUsage `）以強制 ASF 盡可能少地使用任務，並且通常以同步方式運行可能的並行異步代碼。 You should consider switching this property only if you previously read **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and you intentionally want to sacrifice gigantic performance boost, for a very small memory overhead decrease. Usually this option is **much worse** than what you can achieve with other possible ways, such as by limiting your ASF usage or tuning runtime's garbage collector, as explained in **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**. Therefore, you should use `MinMemoryUsage` as a **last resort**, right before runtime recompilation, if you couldn't achieve satisfying results with other (much better) options. Unless you have a **strong** reason to edit this property, you should keep it at default.
+
+---
+
+### `PluginsUpdateList`
+
+預設值為空的 `ImmutableHashSet<string>` 類型。 This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+除非您有充分的修改理由，否則應保持它為預設值。
+
+---
+
+### `PluginsUpdateMode`
+
+這是一個預設值為`0` 的 `byte flags` 類型。 This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+除非您有充分的修改理由，否則應保持它為預設值。
 
 ---
 

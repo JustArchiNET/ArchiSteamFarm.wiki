@@ -83,6 +83,8 @@ GLOBAL CONFIG IZ LOCATD IN `ASF.json` FILE AN HAS FOLLOWIN STRUCCHUR:
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
     "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -263,6 +265,27 @@ AS SIDE NOWT, DIS VALUE IZ ALSO USD AS LOAD-BALANCIN BUFFR IN ALL ASF-SCHEDULD A
 ### `OptimizationMode`
 
 `byte` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY DEFINEZ OPTIMIZASHUN MODE WHICH ASF WILL PREFR DURIN RUNTIME. CURRENTLY ASF SUPPORTS 2 MODEZ - `0` WHICH IZ CALLD `MaxPerformance`, AN `1` WHICH IZ CALLD `MinMemoryUsage`. BY DEFAULT ASF PREFERS 2 RUN AS LOTZ DA THINGS IN PARALLEL (CONCURRENTLY) AS POSIBLE, WHICH ENHANCEZ PERFORMANCE BY LOAD-BALANCIN WERK ACROS ALL CPU COREZ, MULTIPLE CPU THREADZ, MULTIPLE SOCKETS AN MULTIPLE THREADPOOL TASKZ. 4 EXAMPLE, ASF WILL ASK 4 UR FURST BADGE PAEG WHEN CHECKIN 4 GAMEZ 2 FARM, AN DEN ONCE REQUEST ARRIVD, ASF WILL READ FRUM IT HOW LOTZ DA BADGE PAGEZ U AKSHULLY HAS, DEN REQUEST EACH OTHR WAN CONCURRENTLY. DIS AR TEH WUT U SHUD WANTS **ALMOST ALWAYS**, AS TEH OVERHEAD IN MOST CASEZ IZ MINIMAL AN BENEFITS FRUM ASYNCHRONOUS ASF CODE CAN BE SEEN EVEN ON TEH OLDEST HARDWARE WIF SINGLE CPU CORE AN HEAVILY LIMITD POWR. HOWEVR, WIF LOTZ DA TASKZ BEAN PROCESD IN PARALLEL, ASF RUNTIME IZ RESPONSIBLE 4 THEIR MAINTENANCE, E.G. KEEPIN SOCKETS OPEN, THREADZ ALIV AN TASKZ BEAN PROCESD, WHICH CAN RESULT IN INCREASD MEMS USAGE FRUM TIEM 2 TIEM, AN IF URE EXTREMELY CONSTRAIND BY AVAILABLE MEMS, U CUD WANTS 2 SWITCH DIS PROPERTY 2 `1` (`MinMemoryUsage`) IN ORDR 2 FORCE ASF INTO USIN AS LIL TASKZ AS POSIBLE, AN TYPICALLY RUNNIN POSIBLE-2-PARALLEL ASYNCHRONOUS CODE IN SYNCHRONOUS MANNR. U SHUD CONSIDR SWITCHIN DIS PROPERTY ONLY IF U PREVIOUSLY READ **[LOW-MEMS SETUP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-lol-US)** AN U INTENSHUNALLY WANTS 2 SACRIFICE GIGANTIC PERFORMANCE BOOST, 4 VRY SMALL MEMS OVERHEAD DECREASE. USUALLY DIS OPSHUN IZ **MUTCH WORSE** THAN WUT U CAN ACHIEVE WIF OTHR POSIBLE WAYS, SUCH AS BY LIMITIN UR ASF USAGE OR TUNIN RUNTIMEZ GARBAGE COLLECTOR, AS EXPLAIND IN **[LOW-MEMS SETUP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-lol-US)**. THEREFORE, U SHUD USE `MinMemoryUsage` AS **LAST RESORT**, RITE BEFORE RUNTIME RECOMPILASHUN, IF U COULDNT ACHIEVE SATISFYIN RESULTS WIF OTHR (MUTCH BETTR) OPSHUNS. UNLES U HAS **STRONG** REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
+
+---
+
+### `PluginsUpdateList`
+
+`ImmutableHashSet<string>` TYPE WIF DEFAULT VALUE OV BEAN EMPTY. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
+
+---
+
+### `PluginsUpdateMode`
+
+`byte` TYPE WIF DEFAULT VALUE OV `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
 ---
 

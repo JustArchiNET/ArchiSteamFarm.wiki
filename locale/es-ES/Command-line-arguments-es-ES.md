@@ -68,7 +68,7 @@ Debido a la naturaleza de esta propiedad, también es posible establecer el arch
 
 ---
 
-`--minimized` - causará que la ventana de la consola de ASF se minimice poco después de iniciar. Útil principalmente en escenarios de autoinicio, pero también puede ser usado fuera de ellos. Actualmente esta opción solo tiene efecto en máquinas con Windows.
+`--minimized` - causará que la ventana de la consola de ASF se minimice poco después de iniciar. Útil principalmente en escenarios de autoinicio, pero también puede ser usado fuera de ellos. Esta opción requiere soporte para el entorno apropiado - podría no funcionar adecuadamente en todos los escenarios posibles.
 
 ---
 

@@ -68,7 +68,7 @@ Vzhledem k povaze této vlastnosti je také možné nastavit soubor šifrovacíh
 
 ---
 
-`--minimized` - způsobí, že se okno konzole ASF krátce po spuštění minimalizuje. Toto chování je užitečné hlavně v případě automatického spuštění, ale lze je použít i mimo ně. V současné době má tento příznak vliv pouze na Windows zařízeních.
+`--minimized` - způsobí, že se okno konzole ASF krátce po spuštění minimalizuje. Toto chování je užitečné hlavně v případě automatického spuštění, ale lze je použít i mimo ně. This option requires appropriate environment support - it may not work properly in all possible scenarios.
 
 ---
 

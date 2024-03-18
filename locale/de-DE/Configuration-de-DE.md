@@ -60,38 +60,40 @@ Die globale Konfiguration befindet sich in der Datei `ASF.json` und hat folgende
 
 ```json
 {
-  "AutoRestart": true,
-  "Blacklist": [],
-  "CommandPrefix": "!",
-  "ConfirmationsLimiterDelay": 10,
-  "ConnectionTimeout": 90,
-  "CurrentCulture": null,
-  "Debug": false,
-  "DefaultBot": null,
-  "FarmingDelay": 15,
-  "FilterBadBots": true,
-  "GiftsLimiterDelay": 1,
-  "Headless": false,
-  "IdleFarmingPeriod": 8,
-  "InventoryLimiterDelay": 4,
-  "IPC": true,
-  "IPCPassword": null,
-  "IPCPasswordFormat": 0,
-  "LicenseID": null,
-  "LoginLimiterDelay": 10,
-  "MaxFarmingTime": 10,
-  "MaxTradeHoldDuration": 15,
-  "MinFarmingDelayAfterBlock": 60,
-  "OptimizationMode": 0,
-  "SteamMessagePrefix": "/me ",
-  "SteamOwnerID": 0,
-  "SteamProtocols": 7,
-  "UpdateChannel": 1,
-  "UpdatePeriod": 24,
-  "WebLimiterDelay": 300,
-  "WebProxy": null,
-  "WebProxyPassword": null,
-  "WebProxyUsername": null
+    "AutoRestart": true,
+    "Blacklist": [],
+    "CommandPrefix": "!",
+    "ConfirmationsLimiterDelay": 10,
+    "ConnectionTimeout": 90,
+    "CurrentCulture": null,
+    "Debug": false,
+    "DefaultBot": null,
+    "FarmingDelay": 15,
+    "FilterBadBots": true,
+    "GiftsLimiterDelay": 1,
+    "Headless": false,
+    "IdleFarmingPeriod": 8,
+    "InventoryLimiterDelay": 4,
+    "IPC": true,
+    "IPCPassword": null,
+    "IPCPasswordFormat": 0,
+    "LicenseID": null,
+    "LoginLimiterDelay": 10,
+    "MaxFarmingTime": 10,
+    "MaxTradeHoldDuration": 15,
+    "MinFarmingDelayAfterBlock": 60,
+    "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
+    "SteamMessagePrefix": "/me ",
+    "SteamOwnerID": 0,
+    "SteamProtocols": 7,
+    "UpdateChannel": 1,
+    "UpdatePeriod": 24,
+    "WebLimiterDelay": 300,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -266,6 +268,27 @@ Typ `byte` mit einem Standardwert `0`. Diese Variable definiert den Optimierungs
 
 ---
 
+### `PluginsUpdateList`
+
+`ImmutableHashSet<string>` Typ mit einem leeren Standardwert. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+
+---
+
+### `PluginsUpdateMode`
+
+Typ `byte` mit einem Standardwert `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+
+---
+
 ### `SteamMessagePrefix`
 
 Typ `string` mit einem Standardwert `"/me "`. Diese Variable definiert ein Präfix, das allen Steam-Nachrichten, die von ASF gesendet werden, vorangestellt wird. Standardmäßig verwendet ASF das Präfix `"/me "`, um Bot-Nachrichten leichter zu unterscheiden, da sie im Steam-Chat in verschiedenen Farben angezeigt werden. Eine weitere erwähnenswerte Variable ist das Präfix `"/pre "`, das ein ähnliches Ergebnis mit einer anderen Formatierung erzielt. Sie können diese Variable auch auf eine leere Zeichenkette oder `null` setzen, um die Verwendung des Präfixes vollständig zu deaktivieren und alle Nachrichten von ASF auf traditionelle Weise auszugeben. Es ist gut zu wissen, dass diese Variable nur Steam-Nachrichten betrifft – Antworten, die über andere Kanäle (z. B. IPC) zurückgegeben werden, sind nicht betroffen. Wenn Sie das normale ASF-Verhalten nicht anpassen möchten, ist es eine gute Idee, es bei den Standardeinstellungen zu belassen.
@@ -353,7 +376,7 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 Typ `string` mit einem Standardwert `null`. Diese Variable definiert das Feld (für den Benutzernamen), das bei der Basis-, Digest-, NTLM- und Kerberos-Authentifizierung verwendet wird und von einem `WebProxy`-Rechner (Ziel) mit Proxy-Funktionalität unterstützt wird. Wenn der Proxy keine Benutzer-Anmeldeinformationen benötigt, ist es nicht notwendig, hier etwas einzutragen. Die Verwendung dieser Option ist nur sinnvoll, wenn auch `WebProxy` verwendet wird, da sie sonst keine Wirkung hat.
 
-Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
 
 ---
 
@@ -730,7 +753,7 @@ Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es mögl
 
 Diese Option beinhaltet keine Kommunikation von Drittanbietern, die von ASF angeboten wird, sondern nur solche, die nicht von anderen Einstellungen impliziert werden. Wenn Sie zum Beispiel die automatischen Updates von ASF aktiviert haben, kommuniziert ASF gemäß Ihrer Konfiguration sowohl mit GitHub (für Downloads) , als auch mit unserem Server (zur Prüfsummenüberprüfung). Gleichermaßen die Aktivierung von `MatchActively` in den **[`Handelseinstellungen`](#tradingpreferences)** impliziert Kommunikation mit unserem Server, um gelistete Bots abzurufen, die für diese Funktionalität benötigt wird.
 
-Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)**. Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)**. Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
 
 ---
 
@@ -744,7 +767,7 @@ Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteam
 
 ### `SteamLogin`
 
-Typ `string` mit einem Standardwert `null`. Diese Variable definiert den Steam-Login – mit welchem Sie sich bei Steam anmelden. Zusätzlich zur Definition des Steam-Logins können Sie hier auch den Standardwert `null` beibehalten, wenn Sie den Steam-Login bei jedem ASF-Start eingeben möchten, anstatt es in die Konfiguration einzutragen. Dies kann für Sie nützlich sein, wenn Sie sensible Daten nicht in der Konfigurationsdatei speichern möchten.
+Typ `string` mit dem Standardwert `null`. Diese Variable definiert den Steam-Login – mit welchem Sie sich bei Steam anmelden. Zusätzlich zur Definition des Steam-Logins können Sie hier auch den Standardwert `null` beibehalten, wenn Sie den Steam-Login bei jedem ASF-Start eingeben möchten, anstatt es in die Konfiguration einzutragen. Dies kann für Sie nützlich sein, wenn Sie sensible Daten nicht in der Konfigurationsdatei speichern möchten.
 
 ---
 

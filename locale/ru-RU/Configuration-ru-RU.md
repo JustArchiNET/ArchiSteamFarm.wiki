@@ -83,6 +83,8 @@ ASF использует формат **[JSON](https://ru.wikipedia.org/wiki/JSO
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
     "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -266,6 +268,27 @@ ASF включает в себя два черных списка по умол�
 
 ---
 
+### `PluginsUpdateList`
+
+Параметр типа `ImmutableHashSet<string>` с пустым значением по-умолчанию. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
+
+---
+
+### `PluginsUpdateMode`
+
+Параметр типа `byte` со значением по-умолчанию `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
+
+---
+
 ### `SteamMessagePrefix`
 
 Параметр типа `string` со значением по-умолчанию `/me`. Этот параметр задаёт префикс, который будет добавляться в начало всех сообщений в Steam, отсылаемых ASF. По умолчанию ASF использует префикс `"/me "` чтобы сообщения от бота можно было легко отличить по другому цвету в чате Steam. Другой достойный упоминания префикс - `"/pre "`, который даёт похожий результат но использует другой вид форматирования. Вы также можете сделать этот параметр равным пустой строке или `null` чтобы полностью отключить использование префиксов и отправлять все сообщения ASF в обычном виде. Приятно отметить, что этот параметр влияет только на сообщения в Steam - ответы полученные через другие каналы (такие как IPC) не меняются. Кроме случая, когда вы хотите изменить стандартное поведение ASF, хорошей идеей будет оставить этому параметру значение по-умолчанию.
@@ -321,13 +344,13 @@ ASF включает в себя два черных списка по умол�
 
 В общем случае, уменьшение `WebLimiterDelay` ниже значения по умолчанию **крайне не рекомендуется**, поскольку это может привести к различным блокировкам по IP, некоторые из которых могут оказаться перманентными. Значение по-умолчанию должно хорошо подойдти для одной копии ASF на сервере, а также при использовании ASF параллельно с обычным клиентом Steam. Он должен быть правильным для большинства случаев использования, и его следует только увеличивать (никак не уменьшать). Короче говоря, глобальное число всех запросов с одного IP на один домен Steam никогда не должно превышать 1 запрос в `300` мс.
 
-Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 
 ---
 
 ### `WebProxy`
 
-Параметр типа `string` со значением по умолчанию `null`. Этот параметр задаёт адрес прокси-сервера который будет использоваться для всех внутренних http и https запросов от `HttpClient` ASF, особенно к сервисам таким как `github.com`, `steamcommunity.com` и `store.steampowered.com`. Проксирование запросов ASF в общем случае не имеет достоинств, однако очень полезно для обхода различных брандмауэров, в частности "Великого китайского файрвола".
+Параметр типа `string` со значением по-умолчанию `null`. Этот параметр задаёт адрес прокси-сервера который будет использоваться для всех внутренних http и https запросов от `HttpClient` ASF, особенно к сервисам таким как `github.com`, `steamcommunity.com` и `store.steampowered.com`. Проксирование запросов ASF в общем случае не имеет достоинств, однако очень полезно для обхода различных брандмауэров, в частности "Великого китайского файрвола".
 
 Этот параметр задаётся как строка uri:
 
@@ -343,7 +366,7 @@ ASF включает в себя два черных списка по умол�
 
 ### `WebProxyPassword`
 
-Параметр типа `string` со значением по-умолчанию `null`. Этот параметр задаёт пароль, используемый в базовой, дайджест, NTLM и Kerberos авторизации, которая поддерживается заданным в `WebProxy` прокси-сервером. Если ваш прокси не требует учётных данных пользователя, нет необходимости что-то вводить в этом параметре. Использование этого параметра имеет смысл только если задан `WebProxy`, и не имеет никакого эффекта в противном случае.
+Параметр типа `string` со значением по умолчанию `null`. Этот параметр задаёт пароль, используемый в базовой, дайджест, NTLM и Kerberos авторизации, которая поддерживается заданным в `WebProxy` прокси-сервером. Если ваш прокси не требует учётных данных пользователя, нет необходимости что-то вводить в этом параметре. Использование этого параметра имеет смысл только если задан `WebProxy`, и не имеет никакого эффекта в противном случае.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 

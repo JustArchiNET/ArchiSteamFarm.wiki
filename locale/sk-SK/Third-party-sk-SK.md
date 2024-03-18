@@ -32,7 +32,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin for ASF implementing a command to reset API key for selected bot instances.
 - **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, plugin for ASF allowing proxifying WebSocket connections.
 
-### Other
+### Ostatné
 
 - **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin for ASF enhancing it with various new features, especially commands.
 - **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
@@ -70,6 +70,6 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ---
 
-## Want to find more?
+## Chcete sa dozvedieť viac?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF.
+Doporučujeme **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** tému na GitHube pre všetky projekty, ktoré sa spájajú s ASF.

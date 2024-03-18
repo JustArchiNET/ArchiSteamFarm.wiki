@@ -83,6 +83,8 @@ ASF使用&#8203;**[JSON](https://zh.wikipedia.org/zh-tw/JSON)**&#8203;格式來�
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
     "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -263,6 +265,27 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 ### `OptimizationMode（最佳化模式）`
 
 `byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性定義了ASF在執行期間偏好的最佳化模式。 目前，ASF支援兩種模式：&#8203;`0`&#8203;為&#8203;`MaxPerformance`&#8203;；&#8203;`1`&#8203;為&#8203;`MinMemoryUsage`&#8203;。 預設情形下，ASF會盡可能地平行（並行）執行越多的工作，以跨CPU核心、多個CPU執行緒、多個網路插座及多個執行緒集區工作來增強效能。 舉例來說，ASF會在檢查需要掛卡的時查詢您的第一頁徽章頁面，在請求完成後，ASF會從中讀取您實際的徽章頁數，然後同時向所有剩餘頁面傳送請求。 這&#8203;**基本上**&#8203;就是您所想要的，因為在大多數情形下負擔是最小的，即使在單個CPU核心和非常有限功率的老舊硬體上，也能看到ASF異步程式碼的好處。 但是，由於許多工作是平行處理的，因此ASF需要在執行期間負責維護它們，例如維持網路插座開啟、執行緒處於活動狀態及工作有被處理，這可能會導致記憶體使用量不時增加。若您的可用記憶體嚴重受限，您可能會想要切換本屬性為&#8203;`1`&#8203;（&#8203;`MinMemoryUsage`&#8203;）來強制ASF處理盡可能少的工作，並盡量以同步方式執行可平行處理的異步程式碼。 只有在您已詳閱&#8203;**[低記憶體設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW)**&#8203;後，且決定想要犧牲大量效能以獲得節省極少量的記憶體負擔時，才應考慮開啟此屬性。 通常本選項比您能夠使用的其他方式達成的成效還來得&#8203;**差得多**&#8203;，例如經由限制您的ASF使用，或調整執行環境的垃圾收集器，如&#8203;**[低記憶體設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW)**&#8203;所述。 因此，如果您無法經由其他（更好的）方式獲得滿意的結果，則應將&#8203;`MinMemoryUsage`&#8203;作為重新編譯執行環境前的&#8203;**最後手段**&#8203;。 除非您有&#8203;**充分的**&#8203;理由編輯此屬性，否則您應維持它為預設值。
+
+---
+
+### `PluginsUpdateList`
+
+`ImmutableHashSet<string>`&#8203;型別，預設值為空。 This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
+
+---
+
+### `PluginsUpdateMode`
+
+`byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+
+- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+
+**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
 
 ---
 

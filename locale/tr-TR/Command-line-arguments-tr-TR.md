@@ -68,7 +68,7 @@ Bu özelliğin doğası gereği, işlem bağımsız değişkenlerinde hassas ayr
 
 ---
 
-`--minimized` - ASF konsol penceresinin başlatıldıktan kısa bir süre sonra simge durumuna küçültülmesini sağlar. Esas olarak otomatik başlatma senaryolarında kullanışlıdır, ancak bunların dışında da kullanılabilir. Şu anda bu anahtarın yalnızca Windows makinelerinde etkisi vardır.
+`--minimized` - ASF konsol penceresinin başlatıldıktan kısa bir süre sonra simge durumuna küçültülmesini sağlar. Esas olarak otomatik başlatma senaryolarında kullanışlıdır, ancak bunların dışında da kullanılabilir. This option requires appropriate environment support - it may not work properly in all possible scenarios.
 
 ---
 

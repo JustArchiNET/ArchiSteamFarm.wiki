@@ -68,7 +68,7 @@ Durch die Natur dieser Option ist, es möglich die Umgebungsvariable `ASF_CRYPTK
 
 ---
 
-`--minimized` – minimiert das ASF-Konsolenfenster direkt nach dem Start. Hauptsächlich in Autostart-Szenarien nützlich, kann auch außerhalb dieser genutzt werden. Dieser Schalter funktioniert derzeit ausschließlich auf Windows-Geräten.
+`--minimized` – minimiert das ASF-Konsolenfenster direkt nach dem Start. Hauptsächlich in Autostart-Szenarien nützlich, kann auch außerhalb dieser genutzt werden. Diese Option erfordert eine angemessene Umgebungsunterstützung - sie funktioniert möglicherweise nicht in allen möglichen Szenarien.
 
 ---
 
