@@ -268,7 +268,7 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 ---
 
-### `PluginsUpdateList`
+### `PluginsUpdateList（外掛程式更新清單）`
 
 `ImmutableHashSet<string>`&#8203;型別，預設值為空。 This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
 

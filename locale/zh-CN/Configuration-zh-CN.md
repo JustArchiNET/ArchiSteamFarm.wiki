@@ -270,7 +270,7 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 
 ### `PluginsUpdateList`
 
-这是一个默认值为空的 `ImmutableHashSet<string>` 类型属性。 This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+这是一个默认值为空的 `ImmutableHashSet<string>` 类型属性。 此属性定义一个插件组件名称列表，以作为插件自动更新的黑名单或白名单，具体模式由下文的 `PluginsUpdateMode` 属性指定。
 
 除非您有理由编辑此属性，否则应将其保留为默认值。
 
@@ -278,12 +278,12 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 
 ### `PluginsUpdateMode`
 
-这是一个默认值为 `0` 的 `byte` 类型属性。 This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+这是一个默认值为 `0` 的 `byte` 类型属性。 此属性定义上文 `PluginsUpdateList` 属性所使用的插件更新模式。 通过指定此属性，您可以轻松启用/禁用所有插件的自动更新，但您明确指定的插件除外。
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- 值为 `0`，表示`Whitelist`（白名单），**禁用**所有插件的自动更新，在 `PluginsUpdateList` 属性中定义的除外。
+- 值为 `1`，表示`Blacklist`（黑名单），**启用**所有插件的自动更新，在 `PluginsUpdateList` 属性中定义的除外。
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF 团队提醒您，为了您的安全，您只应该为信任来源启用自动更新。** 请注意，**无论**此处如何设置，恶意插件都可以更新自身或远程执行命令，因此，该设置只适用于 ASF 自带的插件更新功能，并且您仍然应该确保在使用插件之前验证每个插件的安全性。
 
 除非您有理由编辑此属性，否则应将其保留为默认值。
 
