@@ -270,7 +270,7 @@ Tipo `byte` con valor predeterminado de `0`. Esta propiedad define el modo de op
 
 ### `PluginsUpdateList`
 
-Tipo `ImmutableHashSet<string>` con valor predeterminado estando vacío. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+Tipo `ImmutableHashSet<string>` con valor predeterminado estando vacío. Esta propiedad define la lista de plugins que están ya sea bloqueados o permitidos para ser considerados para actualizaciones automáticas, de acuerdo a `PluginsUpdateMode` definido a continuación.
 
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
@@ -278,12 +278,12 @@ A menos que tengas una razón para editar esta propiedad, deberías dejarla en s
 
 ### `PluginsUpdateMode`
 
-Tipo `byte` con valor predeterminado de `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+Tipo `byte` con valor predeterminado de `0`. Esta propiedad define el modo de actualización de plugins que da significado a `PluginsUpdateList` definido arriba. Al especificar esta propiedad puedes habilitar/deshabilitar las actualizaciones automáticas para todos los plugins excepto los declarados.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Valor de `0`, llamado `Whitelist` (lista blanca), **deshabilita** las actualizaciones automáticas para todos los plugins, excepto aquellos definidos en `PluginsUpdateList`.
+- Valor de `1`, llamado `Blacklist` (lista negra), **habilita** las actualizaciones automáticas para todos los plugins, excepto aquellos definidos en `PluginsUpdateList`.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**El equipo de ASF desea recordarte que, por tu propia seguridad, solo deberías habilitar las actualizaciones automáticas de fuentes confiables**. Ten en cuenta que los plugins maliciosos pueden decidir actualizarse o ejecutar comandos remotos **a pesar** de esta configuración, debido a que esta configuración aplica exclusivamente para la función de actualizaciones de los plugins proporcionados por ASF, y aún deberías asegurarte de verificar cada plugin que decidas usar.
 
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 

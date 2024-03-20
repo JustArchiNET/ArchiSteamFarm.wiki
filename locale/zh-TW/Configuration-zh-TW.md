@@ -270,20 +270,20 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 ### `PluginsUpdateList（外掛程式更新清單）`
 
-`ImmutableHashSet<string>`&#8203;型別，預設值為空。 This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+`ImmutableHashSet<string>`&#8203;型別，預設值為空。 本屬性定義了外掛程式組件名稱的清單，作為自動更新的黑名單或白名單，由下文所述的&#8203;`PluginsUpdateMode`&#8203;定義。
 
 除非您有理由編輯此屬性，否則您應維持它為預設值。
 
 ---
 
-### `PluginsUpdateMode`
+### `PluginsUpdateMode（外掛程式更新模式）`
 
-`byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+`byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性定義了上文&#8203;`PluginsUpdateList`&#8203;的外掛程式更新模式。 經由指定本屬性，您能夠簡單地啟用／停用所有未被您指定的外掛程式的自動更新。
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- 值為&#8203;`0`&#8203;時為&#8203;`Whitelist`&#8203;（白名單），會&#8203;**停用**&#8203;未在&#8203;`PluginsUpdateList`&#8203;中定義的所有外掛程式。
+- 值為&#8203;`1`&#8203;時為&#8203;`Blacklist`&#8203;（白名單），會&#8203;**啟用**&#8203;未在&#8203;`PluginsUpdateList`&#8203;中定義的所有外掛程式。
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF團隊提醒您，為了您的安全，您應僅為受信任的內容啟用自動更新**&#8203;。 請注意，&#8203;**不論**&#8203;如何設定本選項，惡意的外掛程式都能自行更新或遠端執行指令。因此，本設定只適用於ASF自帶的外掛程式更新功能，且您仍應在使用前，驗證每個外掛程式的安全性。
 
 除非您有理由編輯此屬性，否則您應維持它為預設值。
 
