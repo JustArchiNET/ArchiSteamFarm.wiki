@@ -105,6 +105,7 @@ Command | Access | Description
 `transfer^ [Bots] <AppID> <ContextID> <TargetBot>` | `Master` | Sends all Steam items from given `AppID` in `ContextID` of given bot instances to target bot instance.
 `unpack [Bots]` | `Master` | Unpacks all booster packs stored in the inventory of given bot instances.
 `update [Channel]` | `Owner` | Checks GitHub for new ASF release and updates to it if available. This is normally done automatically every `UpdatePeriod`. Optional `Channel` argument specifies the `UpdateChannel`, if not provided defaults to the one set in global config. `UpdateChanel` can end with `!` character, which will allow downgrading - force update to given channel even if it's older version.
+`updateplugins <Plugins> [Channel]` | `Owner` | Updates selected plugins. This property ignores **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** found in the config, i.e. allows you to update plugins disabled from automatic updates by default. Optional `Channel` property allows you to pick a different channel for plugin updates, if they support multiple ones.
 `version` | `FamilySharing` | Prints version of ASF.
 
 ---
