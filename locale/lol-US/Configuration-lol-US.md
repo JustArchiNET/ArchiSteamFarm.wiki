@@ -270,7 +270,7 @@ AS SIDE NOWT, DIS VALUE IZ ALSO USD AS LOAD-BALANCIN BUFFR IN ALL ASF-SCHEDULD A
 
 ### `PluginsUpdateList`
 
-`ImmutableHashSet<string>` TYPE WIF DEFAULT VALUE OV BEAN EMPTY. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+`ImmutableHashSet<string>` TYPE WIF DEFAULT VALUE OV BEAN EMPTY. DIS PROPERTY DEFINEZ LIST OV PLUGIN ASSEMBLY NAMEZ DAT R EITHR BLACKLISTD OR WHITELISTD 4 BEAN CONSIDERD 4 AUTOMATIC UPDATEZ, AS PER `PluginsUpdateMode` DEFIND BELOW.
 
 UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
@@ -278,12 +278,14 @@ UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
 ### `PluginsUpdateMode`
 
-`byte` TYPE WIF DEFAULT VALUE OV `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+`byte` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY DEFINEZ PLUGINS UPDATE MODE DAT GIVEZ MEANIN 2 `PluginsUpdateList` DEFIND ABOOV. BY SPECIFYIN DIS PROPERTY U CAN EASILY ENABLE/DISABLE AUTOMATIC UPDATEZ 4 ALL PLUGINS EXCEPT DOSE DECLARD.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- VALUE OV `0`, CALLD `Whitelist`, **DISABLEZ** AUTOMATIC UPDATE OV ALL PLUGINS, EXCEPT DOSE DEFIND IN `PluginsUpdateList`.
+- VALUE OV `1`, CALLD `Blacklist`, **ENABLEZ** AUTOMATIC UPDATE OV ALL PLUGINS, EXCEPT DOSE DEFIND IN `PluginsUpdateList`.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF TEAM WUD LIEK 2 REMIND U DAT, 4 UR OWN SAFETY, U SHUD ENABLE AUTOMATIC UPDATEZ ONLY FRUM TRUSTD PARTIEZ**. KEEP IN MIND DAT MALISHUS PLUGINS CAN DECIDE 2 UPDATE THEMSELVEZ OR EXECUTE REMOTE COMMANDZ **REGARDLES** OV DIS SETTIN, DIS AR TEH Y DIS SETTIN APPLIEZ 2 ASF-PROVIDD PLUGINS UPDATE FUNCSHUNALITY EXCLUSIVELY, AN U SHUD STILL ENSURE DAT UVE APPROPRIATELY VERIFID EVRY PLUGIN DAT UVE DECIDD 2 USE.
+
+Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
 
 UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 

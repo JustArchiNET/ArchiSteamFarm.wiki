@@ -285,6 +285,8 @@ Tipo `byte` con valor predeterminado de `0`. Esta propiedad define el modo de ac
 
 **El equipo de ASF desea recordarte que, por tu propia seguridad, solo deberías habilitar las actualizaciones automáticas de fuentes confiables**. Ten en cuenta que los plugins maliciosos pueden decidir actualizarse o ejecutar comandos remotos **a pesar** de esta configuración, debido a que esta configuración aplica exclusivamente para la función de actualizaciones de los plugins proporcionados por ASF, y aún deberías asegurarte de verificar cada plugin que decidas usar.
 
+Las actualizaciones de plugins se realizan por defecto junto con la rutina de actualización de ASF - **[`UpdateChannel`](#updatechannel)** y **[`UpdatePeriod`](#updateperiod)**. Los mecanismos de actualización estándar, como el comando `update`, también activarán la actualización de los plugins opcionales. Si en cambio deseas actualizar los plugins manualmente sin actualizar la versión de ASF, el comando `updateplugins` ofrece dicha posibilidad.
+
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
 ---
