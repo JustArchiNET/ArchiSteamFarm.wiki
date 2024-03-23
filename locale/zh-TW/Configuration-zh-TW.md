@@ -285,7 +285,7 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 **ASF團隊提醒您，為了您的安全，您應僅為受信任的內容啟用自動更新**&#8203;。 請注意，&#8203;**不論**&#8203;如何設定本選項，惡意的外掛程式都能自行更新或遠端執行指令。因此，本設定只適用於ASF自帶的外掛程式更新功能，且您仍應在使用前，驗證每個外掛程式的安全性。
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
+在預設情形下，外掛程式的更新會與ASF的&#8203;**[`UpdateChannel`](#updatechannel)**&#8203;及&#8203;**[`UpdatePeriod`](#updateperiod)**&#8203;設定一同更新。 標準ASF更新行為如&#8203;`update`&#8203;指令也可以觸發外掛程式的更新。 If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
 
 除非您有理由編輯此屬性，否則您應維持它為預設值。
 
