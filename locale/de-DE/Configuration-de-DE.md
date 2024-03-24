@@ -270,7 +270,7 @@ Typ `byte` mit einem Standardwert `0`. Diese Variable definiert den Optimierungs
 
 ### `PluginsUpdateList`
 
-`ImmutableHashSet<string>` Typ mit einem leeren Standardwert. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+`ImmutableHashSet<string>` Typ mit einem leeren Standardwert. Diese Eigenschaft definiert die Liste der Plugin-Assemblynamen, die entweder auf der Sperrliste oder auf der Whitelist stehen, um für automatische Aktualisierungen in Betracht gezogen zu werden, gemäß den unten definierten `PluginsUpdateMode`.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
@@ -278,14 +278,14 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 ### `PluginsUpdateMode`
 
-Typ `byte` mit einem Standardwert `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft/Variable definiert den Aktualisierungsmodus für Erweiterungen, der `PluginsUpdateList` einen Sinn gibt. Durch Angabe dieser Variable können Sie automatische Aktualisierungen für alle Erweiterungen (mit Ausnahme der deklarierten) aktivieren/deaktivieren.
 
 - Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
 - Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
 
 **ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
+Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF Update-Mechanismen – wie `Update` Befehl wird auch optionale Erweiterungen aktualisieren. Wenn Sie stattdessen Erweiterungen manuell aktualisieren möchten (ohne die gleichzeitige Prüfung der ASF-Version), bietet Ihnen der Befehl `updateplugins` diese Möglichkeit.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
