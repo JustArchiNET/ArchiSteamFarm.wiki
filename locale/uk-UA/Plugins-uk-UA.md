@@ -1,6 +1,6 @@
 # Плаґіни
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF має підтримку для користувацьких плагінів, які можуть бути завантажені протягом роботи. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
 
 ---
 
