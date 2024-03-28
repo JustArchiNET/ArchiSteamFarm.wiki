@@ -68,7 +68,7 @@ Devido à natureza desta propriedade, também é possível definir ao arquivo cr
 
 ---
 
-`--minimized` - fará a janela de console do ASF minimizar logo após a inicialização. Útil principalmente quando o programa iniciar automaticamente, mas também pode ser usado em outras situações. This option requires appropriate environment support - it may not work properly in all possible scenarios.
+`--minimized` - fará a janela de console do ASF minimizar logo após a inicialização. Útil principalmente quando o programa iniciar automaticamente, mas também pode ser usado em outras situações. Essa opção requer suporte de ambiente apropriado - pode não funcionar corretamente em todos os cenários possíveis.
 
 ---
 

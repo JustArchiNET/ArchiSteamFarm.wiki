@@ -280,12 +280,12 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft/Variable definiert den Aktualisierungsmodus für Erweiterungen, der `PluginsUpdateList` einen Sinn gibt. Durch Angabe dieser Variable können Sie automatische Aktualisierungen für alle Erweiterungen (mit Ausnahme der deklarierten) aktivieren/deaktivieren.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Standardwert `0` (entspricht `Whitelist`), **deaktiviert** die automatische Aktualisierung aller Erweiterungen, mit Ausnahme der `PluginsUpdateList`.
+- Standardwert `1` (entspricht `Blacklist`), **aktiviert** die automatische Aktualisierung aller Erweiterungen, mit Ausnahme der `PluginsUpdateList`.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF-Team möchte Sie daran erinnern, dass Sie zu Ihrer eigenen Sicherheit automatische Updates nur von vertrauenswürdigen Anbietern** aktivieren sollten. Beachten Sie, dass böswillige Erweiterungen entscheiden können, sich selbst zu aktualisieren oder entfernte Befehle auszuführen, **unabhängig ** von dieser Einstellung. Dies ist der Grund, warum diese Einstellung ausschließlich für die ASF-bereitgestellte Plugin-Update-Funktionalität gilt; Sie sollten trotzdem sicherstellen, dass Sie jede Erweiterung, dass Sie zu verwenden beschlossen haben, entsprechend überprüfen.
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF Update-Mechanismen – wie `Update` Befehl wird auch optionale Erweiterungen aktualisieren. Wenn Sie stattdessen Erweiterungen manuell aktualisieren möchten (ohne die gleichzeitige Prüfung der ASF-Version), bietet Ihnen der Befehl `updateplugins` diese Möglichkeit.
+Erweiterungsaktualisierungen werden standardmäßig zusammen mit der ASF-Update-Routine **[`UpdateChannel`](#updatechannel)** und **[`UpdatePeriod`](#updateperiod)** durchgeführt. Standard ASF Update-Mechanismen – wie `Update` Befehl wird auch optionale Erweiterungen aktualisieren. Wenn Sie stattdessen Erweiterungen manuell aktualisieren möchten (ohne die gleichzeitige Prüfung der ASF-Version), bietet Ihnen der Befehl `updateplugins` diese Möglichkeit.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
