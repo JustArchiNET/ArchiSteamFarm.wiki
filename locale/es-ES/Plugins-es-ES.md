@@ -6,9 +6,9 @@ ASF incluye soporte para plugins personalizados que pueden ser cargados durante 
 
 ## Para usuarios
 
-ASF carga los plugins desde el directorio `plugins` ubicado en tu carpeta de ASF. Es una práctica recomendada mantener un directorio dedicado para cada plugin que quieras usar, que se puede basar en su nombre, tal como `MyPlugin`. Hacerlo de este modo resultará en la estructura final de `plugins/MyPlugin`. Finalmente, todos los archivos binarios deben ser colocados dentro de esa carpeta dedicada, y ASF descubrirá y utilizará tu plugin después de reiniciar.
+ASF carga los plugins desde el directorio `plugins` ubicado en tu carpeta de ASF. Es una práctica recomendada (que se vuelve obligatoria con las actualizaciones automáticas de los plugins) mantener un directorio dedicado para cada plugin que desees usar, que puede estar basado en su nombre, como `MyPlugin`. Hacerlo de este modo resultará en la estructura final de `plugins/MyPlugin`. Finalmente, todos los archivos binarios deben ser colocados dentro de esa carpeta dedicada, y ASF descubrirá y utilizará tu plugin después de reiniciar.
 
-Generalmente los desarrolladores de plugins los publicarán en forma de archivo `zip` con una estructura ya preparada, por lo que basta con desempaquetar el archivo zip en el directorio `plugins`, lo que creará la carpeta apropiada automáticamente.
+Generalmente los desarrolladores de plugins los publican en forma de archivo `zip` con los binarios dentro, lo que significa que debes descomprimir ese archivo zip en su propio subdirectorio dedicado dentro del directorio `plugins`.
 
 Si el plugin se cargó con éxito, verás su nombre y versión en el registro. Debes consultar al desarrollador de tu plugin en caso de preguntas, problemas o uso relacionados con los plugins que hayas decidido usar.
 

@@ -6,9 +6,9 @@ ASF includes support for custom plugins that can be loaded during runtime. Пл�
 
 ## Для Пользователей
 
-ASF загружает плагины из папки `plugins` расположенной в вашей папке с ASF. Рекомендованной практикой является поддержание отдельной папки для каждого плагина, который вы хотите использовать, она может иметь имя в соответствии с его названием, например `MyPlugin`. Это даст в результате структуру каталогов `plugins/MyPlugin`. Наконец, все двоичные файлы плагина следует положить в эту выделенную папку, и ASF обнаружит и начнёт использовать ваш плагин после перезапуска.
+ASF загружает плагины из папки `plugins` расположенной в вашей папке с ASF. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Это даст в результате структуру каталогов `plugins/MyPlugin`. Наконец, все двоичные файлы плагина следует положить в эту выделенную папку, и ASF обнаружит и начнёт использовать ваш плагин после перезапуска.
 
-Обычно разработчики плагинов будут публиковать плагины в форме `zip`-файла, с уже подготовленной для вас структурой, так что вам будет достаточно распаковать этот zip-архив в папку `plugins`, что создаст необходимую папку автоматически.
+Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
 
 Если плагин успешно загружен - вы увидите его название и версию в журнале ASF. В случае вопросов или проблем, связанных с используемым плагином, вам следует обратиться к разработчикам плагина.
 
