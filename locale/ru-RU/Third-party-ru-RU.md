@@ -10,9 +10,9 @@
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, плагин для ASF, предоставляющий простой в использовании интерфейс для превращения самоцветов в наборы карточек, а также различные функции для управления инвентарем и лотами, размещенными на Торговой площадке.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, плагин для ASF, позволяющий взаимодействовать с Counter-Strike 2 с помощью **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, плагин для ASF, который находит бесплатные пакеты в Steam и добавляет их на ваш аккаунт.
 
 ### **[Rudokhvist](https://github.com/Rudokhvist)**
 
@@ -35,7 +35,7 @@
 ### Другое
 
 - **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, плагин для ASF, дополняющий его различными новыми функциями, особенно командами.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, плагин для ASF, позволяющий автоматически собирать бесплатные steam-игры, выложенные на reddit.
 
 ---
 
