@@ -139,3 +139,24 @@ ASF offers you two interfaces for implementing automatic updates in your plugin:
 
 ### `IGithubPluginUpdates`
 
+The minimum checklist of things that are required for updates to work:
+- You need to declare `RepositoryName`, which defines where the updates are pulled from.
+- You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.
+- `Version` property of the plugin must match tag that it comes from. This means that binary available under tag `1.2.3.4` must present itself as `1.2.3.4`.
+- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files should be available in the root directory within the zipefile.
+
+This will allow the mechanism in ASF to:
+- Resolve current `Version` of your plugin, e.g. `1.0.1`.
+- Use GitHub API to fetch latest `tag` available in `RepositoryName` repo, e.g. `1.0.2`.
+- Determine that `1.0.2` > `1.0.1`, check release of `1.0.2` tag to find `.zip` file with the plugin update.
+- Download that `.zip` file, extract it, and put its content in the directory that included `YourPlugin.dll` before.
+- Restart ASF to load your plugin in `1.0.2` version.
+
+Additional notes:
+- Plugin updates require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
+- Our plugin template already includes everything you need, simply **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** the plugin to proper values, and it'll work out of the box.
+- You can use combination of latest release as well as pre-releases, they'll be used as per `UpdateChannel` the user has defined.
+- There is `CanUpdate` boolean property you can override for disabling/enabling plugins update on your side, for example if you want to skip updates temporarily, or through any other reason.
+- It's possible to have more than one zip file in the release if you want to target different ASF versions. See **[`GetTargetReleaseAsset()`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** remarks, this allows you to have e.g. `MyPlugin-V6.1.zip` as well as `MyPlugin-V6.2.zip` and support both ASF `V6.1.x.x` as well as `V6.2.x.x` at once.
+- If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
+- If your plugin needs to do some extra work before/after update, you can override `OnPluginUpdateProceeding()` and/or `OnPluginUpdateFinished()` methods.
