@@ -52,4 +52,5 @@
 * **[🏗️ Összeállítás](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 Hozzájáruló irányelveket](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licensz](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Kiadási ciklus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

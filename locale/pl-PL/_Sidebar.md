@@ -52,4 +52,5 @@
 * **[🏗️ Kompilacja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-pl-PL)**
 * **[🤝 Zasady współpracy](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licencja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-pl-PL)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Cykl wydań](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-pl-PL)**

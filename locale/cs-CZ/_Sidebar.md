@@ -52,4 +52,5 @@
 * **[🏗️ Kompilace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝Jak přispět](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licence](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Cyklus vydávání](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

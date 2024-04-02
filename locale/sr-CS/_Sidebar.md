@@ -52,4 +52,5 @@
 * **[🏗️ Kompilacija](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 Uputstva za doprinošenje](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licenca](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Ciklus izdavanja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

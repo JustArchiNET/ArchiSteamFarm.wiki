@@ -52,4 +52,5 @@
 * **[🏗️ הידור](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 הנחיות תרומה](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ רישיון](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 מחזור שחרור](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

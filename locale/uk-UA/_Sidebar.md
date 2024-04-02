@@ -52,4 +52,5 @@
 * **[🏗️ Компіляція](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-uk-UA)**
 * **[🤝 Правила участі в розробці](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Ліцензія](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-uk-UA)**
+* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Цикл релізу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-uk-UA)**
