@@ -52,5 +52,5 @@
 * **[🏗️ 编译](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-CN)**
 * **[🤝 贡献指南](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ 许可](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-zh-CN)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 插件开发](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-zh-CN)**
 * **[🏭 发布周期](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-CN)**

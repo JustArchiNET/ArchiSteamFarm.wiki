@@ -2,7 +2,7 @@
 
 ASF 支持在运行时加载自定义插件。 插件允许您自定义 ASF 行为，例如添加自定义命令、自定义交易逻辑或者与其他第三方服务与 API 进行整体集成。
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+此页面从用户视角描述 ASF 插件——解释、用法等等。 如果您要查看开发者视角，请前往[**这里**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-zh-CN)。
 
 ---
 
@@ -22,6 +22,6 @@ ASF 会从 ASF 目录内的 `plugins` 文件夹加载插件。 建议（如果�
 
 ## 兼容性
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+取决于插件的复杂度、作用范围和许多其他因素，有时您必须使用 ASF 的 **[Generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-zh-CN#安装-generic-包)** 包，而不是通常推荐的[**操作系统包**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-zh-CN#安装操作系统包)。 这是因为操作系统包仅自带 ASF 自身所需的核心功能，而插件则可能需要 ASF 功能之外的组件，这会导致插件与经过剪裁的操作系统包不兼容。
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+一般来说，为了兼容性，当使用第三方插件时，我们建议使用 ASF Generic 版本。 但并非所有插件都有这样的需求——请参考插件提供的说明，以确定您是否需要使用 ASF Generic 版本。
