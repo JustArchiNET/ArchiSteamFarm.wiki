@@ -29,10 +29,10 @@ Si la compilación terminó con éxito, podrás encontrar ASF en su variante `so
 Si tienes una necesidad específica también puedes generar un paquete .NET específico para un sistema operativo. En general no deberías hacer eso porque acabas de compilar la variante `generic` que puedes ejecutar con el ya instalado .NET runtime que usaste para la compilación en primer lugar, pero en caso de que lo quieras hacer:
 
 ```shell
-dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64"
+dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Por supuesto, reemplaza `linux-x64` con la arquitectura del sistema operativo que tienes por objetivo, tal como `win-x64`. Esta compilación también tendrá las actualizaciones deshabilitadas.
+Por supuesto, reemplaza `linux-x64` con la arquitectura del sistema operativo que tienes por objetivo, tal como `win-x64`. Esta compilación también tendrá las actualizaciones deshabilitadas. Al compilar `--self-contained` opcionalmente también puedes declarar dos interruptores más: `-p:PublishTrimmed=true` producirá una compilación recortada, y `-p:PublishSingleFile=true` producirá un solo archivo. Añadir ambos resultará en la misma configuración que usamos en nuestras compilaciones.
 
 ### ASF-ui
 
@@ -60,7 +60,9 @@ Alternativamente, puedes compilar solamente ASF-ui, ya sea manualmente o con la 
 
 ## Desarrollo
 
-Si deseas editar el código de ASF, para ello puedes usar cualquier IDE (entorno de desarrollo integrado) compatible con .NET, aunque incluso eso es opcional, ya que también puedes editarlo con un bloc de notas y compilarlo con el comando `dotnet` descrito arriba. Aún así, para Windows recomendamos el **[Visual Studio más reciente](https://visualstudio.microsoft.com/downloads)** (la versión gratuita de la comunidad es más que suficiente).
+Si deseas editar el código de ASF, para ello puedes usar cualquier IDE (entorno de desarrollo integrado) compatible con .NET, aunque incluso eso es opcional, ya que también puedes editarlo con un bloc de notas y compilarlo con el comando `dotnet` descrito arriba.
+
+Para Windows recomendamos el **[último Visual Studio](https://visualstudio.microsoft.com/downloads)** (la versión gratuita Community es más que suficiente). Alternativamente puedes usar **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
 
 Si quieres trabajar con el código de ASF en Linux/macOS, recomendamos el **[Visual Studio Code más reciente](https://code.visualstudio.com/download)**. No es tan rico como Visual Studio clásico, pero es bastante bueno.
 

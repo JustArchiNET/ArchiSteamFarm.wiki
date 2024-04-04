@@ -66,7 +66,7 @@ Por favor, saiba que os programas abaixo **não** são mantidos pelos desenvolve
 ## Ferramentas
 
 - **[Keys extractor](https://umaim.github.io/SKE)**, permite que você possa copiar e colar códigos em diversos formatos diferentes e cria o comando `redeem` para o ASF. Visite o **[repositório do GitHub](https://github.com/PixvIO/SKE)** para mais detalhes.
-- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, facilita o gerenciamente de várias configurações do ASF.
+- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, facilita o gerenciamento de várias configurações do ASF.
 
 ---
 

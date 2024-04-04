@@ -29,10 +29,10 @@ IF COMPILASHUN ENDD SUCCESFULLY, U CAN FIND UR ASF IN `source` FLAVR IN `out/gen
 U CAN ALSO GENERATE OS-SPECIFIC .NET PACKAGE IF U HAS SPECIFIC NED. IN GENERAL U SHOULDNT DO DAT CUZ UVE JUS COMPILD `generic` FLAVR DAT U CAN RUN WIF UR ALREADY-INSTALLD .NET RUNTIME DAT UVE USD 4 DA COMPILASHUN IN DA FURST PLACE, BUT JUS IN CASE U WANTS 2:
 
 ```shell
-dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64"
+dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-OV COURSE, REPLACE `linux-x64` WIF OS-ARCHITECCHUR DAT U WANTS 2 TARGET, SUCH AS `win-x64`. DIS BUILD WILL ALSO HAS UPDATEZ DISABLD.
+OV COURSE, REPLACE `linux-x64` WIF OS-ARCHITECCHUR DAT U WANTS 2 TARGET, SUCH AS `win-x64`. DIS BUILD WILL ALSO HAS UPDATEZ DISABLD. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
 
 ### ASF-UI
 
@@ -60,7 +60,9 @@ ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R R
 
 ## DEVELOPMENT
 
-IF UD LIEK 2 EDIT ASF CODE, U CAN USE ANY .NET COMPATIBLE IDE 4 DAT PURPOSE, ALTHOUGH EVEN DAT IZ OPSHUNAL, SINCE U CAN AS WELL EDIT WIF NOTEPAD AN COMPILE WIF `dotnet` COMMAND DESCRIBD ABOOV. STILL, 4 WINDOWS WE RECOMMEND **[LATEST VISUAL STUDIO](https://visualstudio.microsoft.com/downloads)** (FREE COMMUNITY VERSHUN IZ MOAR THAN ENOUGH).
+IF UD LIEK 2 EDIT ASF CODE, U CAN USE ANY .NET COMPATIBLE IDE 4 DAT PURPOSE, ALTHOUGH EVEN DAT IZ OPSHUNAL, SINCE U CAN AS WELL EDIT WIF NOTEPAD AN COMPILE WIF `dotnet` COMMAND DESCRIBD ABOOV.
+
+For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
 
 IF UD LIEK 2 WERK WIF ASF CODE ON LINUX/MACOS INSTEAD, WE RECOMMEND **[LATEST VISUAL STUDIO CODE](https://code.visualstudio.com/download)**. IZ NOT AS RICH AS CLASIC VISUAL STUDIO, BUT IZ GUD ENOUGH.
 

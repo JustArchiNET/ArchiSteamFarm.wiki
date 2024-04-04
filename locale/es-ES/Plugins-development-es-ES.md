@@ -35,7 +35,7 @@ Si hiciste todo correctamente, tu `csproj` será similar al siguiente:
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- Si estás compulando con un DLL descargado, usa esto en lugar del <ProjectReference> de arriba -->
+    <!-- Si estás compilando con un DLL descargado, usa esto en lugar del <ProjectReference> de arriba -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
