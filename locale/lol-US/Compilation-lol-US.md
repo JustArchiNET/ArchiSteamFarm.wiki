@@ -32,7 +32,7 @@ U CAN ALSO GENERATE OS-SPECIFIC .NET PACKAGE IF U HAS SPECIFIC NED. IN GENERAL U
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-OV COURSE, REPLACE `linux-x64` WIF OS-ARCHITECCHUR DAT U WANTS 2 TARGET, SUCH AS `win-x64`. DIS BUILD WILL ALSO HAS UPDATEZ DISABLD. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+OV COURSE, REPLACE `linux-x64` WIF OS-ARCHITECCHUR DAT U WANTS 2 TARGET, SUCH AS `win-x64`. DIS BUILD WILL ALSO HAS UPDATEZ DISABLD. WHEN BUILDIN `--self-contained` U CAN ALSO OPSHUNALLY DECLARE 2 MOAR SWITCHEZ: `-p:PublishTrimmed=true` WILL PRODUCE TRIMMD BUILD, WHILE `-p:PublishSingleFile=true` WILL PRODUCE SINGLE FILE. ADDIN BOTH WILL RESULT IN DA SAME SETTINGS WE USE 4 R OWN BUILDZ.
 
 ### ASF-UI
 
@@ -62,7 +62,7 @@ ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R R
 
 IF UD LIEK 2 EDIT ASF CODE, U CAN USE ANY .NET COMPATIBLE IDE 4 DAT PURPOSE, ALTHOUGH EVEN DAT IZ OPSHUNAL, SINCE U CAN AS WELL EDIT WIF NOTEPAD AN COMPILE WIF `dotnet` COMMAND DESCRIBD ABOOV.
 
-For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
+4 WINDOWS WE RECOMMEND **[LATEST VISUAL STUDIO](https://visualstudio.microsoft.com/downloads)** (FREE COMMUNITY VERSHUN IZ MOAR THAN ENOUGH). ALTERNATIVELY U CAN USE **[LATEST VISUAL STUDIO CODE](https://code.visualstudio.com/download)**.
 
 IF UD LIEK 2 WERK WIF ASF CODE ON LINUX/MACOS INSTEAD, WE RECOMMEND **[LATEST VISUAL STUDIO CODE](https://code.visualstudio.com/download)**. IZ NOT AS RICH AS CLASIC VISUAL STUDIO, BUT IZ GUD ENOUGH.
 

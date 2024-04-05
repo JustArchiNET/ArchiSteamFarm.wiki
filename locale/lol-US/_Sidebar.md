@@ -52,5 +52,5 @@
 * **[🏗️ COMPILASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-lol-US)**
 * **[🤝 CONTRIBUTIN GUIDELINEZ](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ LICENSE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-lol-US)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 PLUGINS DEVELOPMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-lol-US)**
 * **[🏭 RELEASE CYCLE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-lol-US)**

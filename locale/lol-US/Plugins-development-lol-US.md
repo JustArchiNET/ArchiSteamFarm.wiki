@@ -1,20 +1,20 @@
-# Plugins development
+# PLUGINS DEVELOPMENT
 
 ASF INCLUDEZ SUPPORT 4 CUSTOM PLUGINS DAT CAN BE LOADD DURIN RUNTIME. PLUGINS ALLOW U 2 CUSTOMIZE ASF BEHAVIOUR, 4 EXAMPLE BY ADDIN CUSTOM COMMANDZ, CUSTOM TRADIN LOGIC OR WHOLE INTEGRASHUN WIF THIRD-PARTY SERVICEZ AN APIS.
 
-This page describes ASF plugins from developers perspective - creating, maintaining, publishing and likewise. If you want to view user's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** instead.
+DIS PAEG DESCRIBEZ ASF PLUGINS FRUM DEVELOPERS PERSPECTIV - CREATIN, MAINTAININ, PUBLISHIN AN LIKEWIZE. IF U WANTS 2 VIEW USERS PERSPECTIV, MOOV **[HER](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)** INSTEAD.
 
 ***
 
 ## CORE
 
-Plugins are standard .NET libraries that define a class inheriting from common `IPlugin` interface declared in ASF. You can develop plugins entirely independently of mainline ASF and reuse them in current and future ASF versions, as long as internal ASF API remains compatible. Plugin system used in ASF is based on `System.Composition`, formerly known as **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** which allows ASF to discover and load your libraries during runtime.
+PLUGINS R STANDARD .NET LIBRARIEZ DAT DEFINE CLAS INHERITIN FRUM COMMON `IPlugin` INTERFACE DECLARD IN ASF. U CAN DEVELOP PLUGINS ENTIRELY INDEPENDENTLY OV MAINLINE ASF AN REUSE THEM IN CURRENT AN FUCHUR ASF VERSHUNS, AS LONG AS INTERNAL ASF API REMAINS COMPATIBLE. PLUGIN SISTEM USD IN ASF IZ BASD ON `System.Composition`, FORMERLY KNOWN AS **[MANAGD EXTENSIBILITY FRAMEWORK](https://docs.microsoft.com/dotnet/framework/mef)** WHICH ALLOWS ASF 2 DISCOVR AN LOAD UR LIBRARIEZ DURIN RUNTIME.
 
 ***
 
 ### GETTIN STARTD
 
-We've prepared **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** for you, which you can use as a base for your plugin project. Using the template is **not a requirement** (as you can do everything from scratch), but we heavily recommend to pick it up as it can drastically kickstart your development and cut on time required to get all things right. Simply check out the **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** of the template and it'll guide you further. Regardless, we'll cover the basics below in case you wanted to start from scratch, or get to understand better the concepts used in the plugin template - you don't typically need to do any of that if you've decided to use our plugin template.
+WEVE PREPARD **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** 4 U, WHICH U CAN USE AS BASE 4 UR PLUGIN PROJECT. USIN TEH TEMPLATE IZ **NOT REQUIREMENT** (AS U CAN DO EVRYTHIN FRUM SCRATCH), BUT WE HEAVILY RECOMMEND 2 PICK IT UP AS IT CAN DRASTICALLY KICKSTART UR DEVELOPMENT AN CUT ON TIEM REQUIRD 2 GIT ALL THINGS RITE. SIMPLY CHECK OUT TEH **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** OV TEH TEMPLATE AN ITLL GUIDE U FURTHR. REGARDLES, WELL COVR TEH BASICS BELOW IN CASE U WANTD 2 START FRUM SCRATCH, OR GIT 2 UNDERSTAND BETTR TEH CONCEPTS USD IN DA PLUGIN TEMPLATE - U DOAN TYPICALLY NED 2 DO ANY OV DAT IF UVE DECIDD 2 USE R PLUGIN TEMPLATE.
 
 Your project should be a standard .NET library targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
 

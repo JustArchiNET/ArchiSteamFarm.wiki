@@ -32,7 +32,7 @@ Você também pode gerar um pacote .NET específico para OS se você tiver uma n
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Claro, troque `linux-x64` pela arquitetura de SO que você quer atender, tal como `win-x64`. Essa compilação também terá as atualizações desabilitadas. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Claro, troque `linux-x64` pela arquitetura de SO que você quer atender, tal como `win-x64`. Essa compilação também terá as atualizações desabilitadas. Ao compilar com `--self-contained`, você também pode opcionalmente declarar mais dois switches: `-p:PublishTrimmed=true` produzirá uma compilação reduzida, enquanto `-p:PublishSingleFile=true` produzirá um único arquivo. Adicionar ambos resultará nas mesmas configurações que usamos para nossas próprias compilações.
 
 ### ASF-ui
 
@@ -56,7 +56,7 @@ Como alternativa, você pode simplesmente compilar o ASF-ui, seja manualmente ou
 
 Se você quiser editar o código do ASF, você pode usar qualquer IDE compatível com o .NET, embora até mesmo isso seja opcional, uma vez que você pode editar em um bloco de notas e compilar com o comando `dotnet` descrito acima.
 
-For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
+Para Windows, recomendamos o **[Visual Studio mais recente](https://visualstudio.microsoft.com/downloads)** (a versão gratuita da comunidade é mais do que suficiente). Alternativamente, você pode usar o **[Visual Studio Code mais recente](https://code.visualstudio.com/download)**.
 
 Se, em vez disso, você quiser trabalhar com o código ASF no Linux/macOS, recomendamos o **[Visual Studio Code](https://code.visualstudio.com/download)** mais recente. Ele não é tão rico quanto o Visual Studio clássico, mas é bom o suficiente.
 

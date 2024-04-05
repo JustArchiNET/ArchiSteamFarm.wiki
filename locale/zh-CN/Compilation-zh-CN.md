@@ -32,7 +32,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-当然，您需要将 `linux-x64` 替换成您需要的目标操作系统架构，例如 `win-x64`。 这一构建也将禁用自动更新。 When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+当然，您需要将 `linux-x64` 替换成您需要的目标操作系统架构，例如 `win-x64`。 这一构建也将禁用自动更新。 当以 `--self-contained` 参数构建时，您还可以选择声明另外两个开关：`-p:PublishTrimmed=true` 将会产生裁剪过的构建，`-p:PublishSingleFile=true` 将会产生单文件。 二者都添加则会使用与我们自己的构建相同的设置。
 
 ### ASF-ui
 
@@ -62,7 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或者根据上文
 
 如果您想要编辑 ASF 代码，您可以使用任何兼容 .NET 的 IDE，但这也是可选的，因为您甚至可以用记事本编辑代码并用上述 `dotnet` 命令编译。
 
-For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
+对于 Windows 系统，我们推荐使用[**最新版本的 Visual Studio**](https://visualstudio.microsoft.com/downloads)（免费的社区版即可）。 或者也可以使用[**最新版本的 Visual Studio Code**](https://code.visualstudio.com/download)。
 
 如果您要在 Linux/macOS 上开发 ASF 代码，我们推荐使用[**最新版的 Visual Studio Code**](https://code.visualstudio.com/download)。 它没有经典的 Visual Studio 那么丰富的功能，但是应该足够了。
 

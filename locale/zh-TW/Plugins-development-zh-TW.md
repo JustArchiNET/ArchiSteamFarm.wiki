@@ -1,8 +1,8 @@
-# Plugins development
+# 外掛程式開發
 
 ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能夠自訂ASF的行為，例如加入自訂指令、自訂交易邏輯，或與第三方服務或是API進行整體整合。
 
-This page describes ASF plugins from developers perspective - creating, maintaining, publishing and likewise. If you want to view user's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** instead.
+本頁描述了開發人員視角的ASF外掛程式⸺建立、維護、發布等其他資訊。 若您想從使用者的角度來看，請前往​**[這裡](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**​。
 
 ***
 

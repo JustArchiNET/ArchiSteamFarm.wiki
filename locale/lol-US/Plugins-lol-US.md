@@ -2,7 +2,7 @@
 
 ASF INCLUDEZ SUPPORT 4 CUSTOM PLUGINS DAT CAN BE LOADD DURIN RUNTIME. PLUGINS ALLOW U 2 CUSTOMIZE ASF BEHAVIOUR, 4 EXAMPLE BY ADDIN CUSTOM COMMANDZ, CUSTOM TRADIN LOGIC OR WHOLE INTEGRASHUN WIF THIRD-PARTY SERVICEZ AN APIS.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+DIS PAEG DESCRIBEZ ASF PLUGINS FRUM USERS PERSPECTIV - EXPLANASHUN, USAGE AN LIKEWIZE. IF U WANTS 2 VIEW DEVELOPERS PERSPECTIV, MOOV **[HER](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-lol-US)** INSTEAD.
 
 ---
 
@@ -22,6 +22,6 @@ U CAN FIND SUM FEATURD PLUGINS IN R **[THIRD-PARTY](https://github.com/JustArchi
 
 ## COMPATIBILITY
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+DEPENDIN ON PLUGINS COMPLEXITY, SCOPE AN LOT OV OTHR FACTORS, IZ ENTIRELY POSIBLE DAT ITLL REQUIRE FRUM U 2 USE **[GENERIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US#generic-setup)** ASF VARIANT, INSTEAD OV USUALLY RECOMMENDD  **[OS-SPECIFIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US#os-specific-setup)**. DIS AR TEH CUZ OS-SPECIFIC VARIANT COMEZ ONLY WIF CORE FUNCSHUNALITY REQUIRD 4 ASF ITSELF, AN UR PLUGIN CUD REQUIRE PARTS DAT FALL OUTSIDE OV MAIN ASF SCOPE, IN RESULT BEAN INCOMPATIBLE WIF TRIMMD OS-SPECIFIC BUILDZ.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+IN GENERAL, WHEN USIN THIRD-PARTY PLUGINS, WE RECOMMEND USIN ASF GENERIC VARIANT 4 MAXIMUM COMPATIBILITY. HOWEVR, NOT ALL PLUGINS CUD REQUIRE IT - PLZ REFR 2 UR PLUGINS INFORMASHUN IN ORDR 2 FIND OUT WHETHR U NED 2 USE GENERIC ASF VARIANT OR NOT.

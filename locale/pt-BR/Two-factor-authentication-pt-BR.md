@@ -12,7 +12,7 @@ Independentemente de você usar o ASF 2FA ou não, o ASF inclui uma lógica adeq
 
 # ASF 2FA
 
-O ASF 2FA é um módulo integrado responsável por fornecer recursos de autenticação em duas etapas (2FA) ao processo do ASF, como a geração de tokens e aceitando confirmações. Ele funciona duplicando os detalhes do seu autenticador existente, para que você possa usar seu autenticador atual e o ASF 2FA ao mesmo tempo.
+O ASF 2FA é um módulo integrado responsável por fornecer recursos de autenticação em duas etapas (2FA) ao processo do ASF, como a geração de tokens e aceitar confirmações. Ele funciona duplicando os detalhes do seu autenticador existente, para que você possa usar seu autenticador atual e o ASF 2FA ao mesmo tempo.
 
 Você pode verificar se sua conta bot já usa o ASF 2FA executando o **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR) **`2fa`. A menos que você já tenha importado seu autenticador para o ASF 2FA, todos os comandos padrão de `2fa` não serão executados, o que significa que sua conta não está usando ASF 2FA e, portanto, também não está disponível para recursos avançados do ASF que exigem que o módulo esteja operativo.
 
