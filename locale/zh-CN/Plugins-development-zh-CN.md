@@ -4,13 +4,13 @@ ASF 支持在运行时加载自定义插件。 插件允许您自定义 ASF 行�
 
 此页面从开发者视角描述 ASF 插件——创建、维护、发布等等。 如果您要查看普通用户视角，请前往[**这里**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-CN)。
 
-***
+---
 
 ## 内核
 
 插件是标准的 .NET 库，它定义一个类，继承由 ASF 声明的通用 `IPlugin` 接口。 您可以完全独立于 ASF 主线开发插件，并在当前和未来 ASF 版本中复用它们，只要 ASF 内部 API 仍保持兼容。 ASF 使用的插件系统基于 `System.Composition`，过去它被称为 **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)**，它可以使 ASF 在运行时动态检测并加载库文件。
 
-***
+---
 
 ### 新手指南
 
@@ -81,7 +81,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 如果您更愿意从实际的项目，而非示例插件中学习，我们还开发了几个官方插件，例如 **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**、**[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** 和 **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)**。 此外，还有一些由其他开发者编写的插件，我们已将其列在[**第三方项目**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-zh-CN#asf-插件)章节。
 
-***
+---
 
 ### API 可用性
 
@@ -91,7 +91,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 然而，无论 ASF API 是否可用，没有什么能够阻止您，因为您的插件也可以有自己的依赖项，例如，您的应用可以引用 `Discord.Net` 库，在您的 Discord 机器人与 ASF 命令之间架起桥梁。 可能性是无穷无尽的，我们会尽力为您的插件提供最大的自由与灵活性，所以没有任何人为的限制——您的插件会被加载到 ASF 主进程中，可以实现任何 C# 代码能做到的事情。
 
-***
+---
 
 ### API 兼容性
 
@@ -99,7 +99,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 我们会尽最大努力保持 ASF 的公开部分能够正常、稳定，但如果有足够的理由，我们不会惧怕破坏兼容性，而是遵守[**弃用**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-zh-CN)政策进行变更。 这对于作为 ASF 基础设施的一部分公开给您的内部 ASF 结构来说尤为重要（例如 `ArchiWebHandler`），它们可能会在未来的某个版本中作为 ASF 的增强而被改进（或者说被重写）。 我们会尽全力在更新日志中为您提供适当的说明，并且在运行时显示适当的与过时功能有关的警告。 我们不会故意为了重写而重写，因此您可以确信，下一个次要 ASF 版本不会仅仅因为版本号更高就让插件完全失效，但您最好时刻关注更新日志，并且偶尔实际验证是否一切都正常工作。
 
-***
+---
 
 ### 插件依赖项
 
@@ -113,7 +113,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 如果您对上述句子感到困惑并且难以理解，请查看 `ASF-generic.zip` 包内含有的所有 `dll` 库，并确保您的插件只包含没有出现在这里的库。 对于最简单的插件来说，唯一符合条件的就是 `YourPluginName.dll`。 如果您在运行时遇到某些库出现问题，也请一并打包受到影响的库。 如果一切尝试都失败，您仍然可以自行决定打包哪些内容。
 
-***
+---
 
 ### 本机依赖项
 
@@ -127,7 +127,7 @@ ASF 特定操作系统包已包含运行我们官方插件的最基本功能。 
 
 有时，通过一些替代选项或在插件内重新实现功能，可以“绕过”缺失的特性。 但这不是总能做到且可行，特别是当缺失的特性来自于您为插件引入的第三方依赖项时。 您总是可以尝试在 OS-specific 构建中运行插件，并尝试使它正常工作，但从长远来看，这可能会造成很多麻烦，尤其是当您只是想让代码正常工作，而不是与 ASF 本身对抗时。
 
-***
+---
 
 ## 自动更新
 
@@ -136,7 +136,7 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 - `IGitHubPluginUpdates` 为您提供了基于 GitHub 的简单实现方式，类似 ASF 自身的更新机制
 - `IPluginUpdates` 为您提供了底层功能，允许您在更复杂的场景下自定义更新机制
 
-***
+---
 
 ### **[`IGithubPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)**
 
@@ -165,7 +165,7 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 - 如果上述情况不能满足需求，您需要自定义逻辑来选择正确的 `.zip` 文件，则可以覆盖 `GetTargetReleaseAsset()` 函数，为 ASF 提供所需的文件。
 - 如果您的插件需要在更新之前或之后做一些额外的操作，则可以覆盖 `OnPluginUpdateProceeding()` 和/或 `OnPluginUpdateFinished()` 方法。
 
-***
+---
 
 ### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates)**
 

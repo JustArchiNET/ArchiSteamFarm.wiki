@@ -4,13 +4,13 @@ ASF incluye soporte para plugins personalizados que pueden ser cargados durante 
 
 Esta página describe los plugins de ASF desde la perspectiva de los desarrolladores - creación, mantenimiento, publicación y demás. Si deseas ver la perspectiva del usuario, dirígete **[aquí](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-es-ES)**.
 
-***
+---
 
 ## Principal
 
 Los plugins son bibliotecas .NET estándar que definen una clase heredada de la interfaz común `IPlugin` declarada en ASF. Puedes desarrollar plugins de forma totalmente independiente de la línea principal de ASF y reutilizarlos en la versión actual y futuras de ASF, siempre que la API interna de ASF siga siendo compatible. El sistema de plugins usado en ASF está basado en `System.Composition`, anteriormente conocido como **[Managed Extensibility Framework](https://docs.microsoft.com/es-es/dotnet/framework/mef)** que permite a ASF descubrir y cargar tus bibliotecas durante el tiempo de ejecución.
 
-***
+---
 
 ### Comenzando
 
@@ -81,7 +81,7 @@ Este solo es el escenario más básico para empezar. Tenemos el proyecto **[`Exa
 
 Si en lugar del plugin de ejemplo deseas aprender de proyectos reales, hay varios plugins oficiales desarrollados por nosotros, por ejemplo, **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**, **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** o **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)**. Además, hay varios plugins hechos por otros desarrolladores, en nuestra sección de **[terceros](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-es-ES#plugins-de-asf)**
 
-***
+---
 
 ### Disponibilidad de API
 
@@ -91,7 +91,7 @@ Tenemos una política muy abierta en términos de la disponibilidad de nuestra A
 
 Independientemente de la disponibilidad de la API de ASF, nada te impide, por ejemplo incluir la biblioteca `Discord.Net` en tu aplicación y crear un puente entre tu bot de Discord y los comandos de ASF, ya que tu plugin también puede tener sus propias dependencias. Las posibilidades son infinitas, y hemos hecho todo lo posible para darte tanta libertad y flexibilidad como sea posible dentro de tu plugin, así que no hay límites artificiales - tu plugin está cargado en el proceso principal de ASF y puede hacer cualquier cosa que sea realistamente posible hacer desde el código C#.
 
-***
+---
 
 ### Compatibilidad de API
 
@@ -99,7 +99,7 @@ Es importante destacar que ASF es una aplicación de consumo y no una biblioteca
 
 Haremos todo lo posible para mantener las partes públicas de ASF funcionales y estables, pero no dudaremos en romper la compatibilidad si surgen buenas razones para ello, siguiendo nuestra política de **[obsolescencia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-es-ES)** en el proceso. Esto es especialmente importante en lo que se refiere a las estructuras internas de ASF que están expuestas como parte de su infraestructura, (por ejemplo, `ArchiWebHandler`) que podría ser mejorada (y por lo tanto reescrita) como parte de las mejoras de ASF en una de las versiones futuras. Haremos todo lo posible para informarte adecuadamente en los registros de cambio, e incluir las advertencias apropiadas durante el tiempo de ejecución sobre las características obsoletas. No pretendemos reescribir todo solo por reescribirlo, así que puedes estar bastante seguro de que la siguiente versión menor de ASF simplemente no destruirá tu plugin solo porque tiene un número de versión superior, pero es buena idea estar pendiente de los registros de cambio y verificar ocasionalmente que todo funciona bien.
 
-***
+---
 
 ### Dependencias de plugin
 
@@ -113,7 +113,7 @@ Si sabes que la dependencia que necesitas está incluida en ASF, puedes marcarla
 
 Si estás confundido por la declaración anterior y no tienes una mejor idea, comprueba qué bibliotecas `dll` están incluidas en el paquete `ASF-generic.zip` y asegúrate de que tu plugin incluye solo las que todavía no son parte de él. Esto solo será `YourPluginName.dll` para los plugins más simples. Si tienes algún problema durante el tiempo de ejecución en relación a algunas bibliotecas, incluye también esas bibliotecas afectadas. Si todo lo demás falla, siempre puedes decidir agrupar todo.
 
-***
+---
 
 ### Dependencias nativas
 
@@ -127,7 +127,7 @@ Las compilaciones de ASF para sistemas operativos específicos incluyen el míni
 
 A veces es posible "remediar" las características faltantes ya sea usando opciones alternativas o reimplementándolas en tu plugin. Sin embargo, esto no siempre es posible o viable, especialmente si la característica faltante viene de dependencias de terceros que incluiste como parte de tu plugin. Siempre puedes intentar ejecutar tu plugin en una compilación de sistema operativo específico e intentar que funcione, pero podría llegar a ser muy molesto a largo plazo, especialmente si deseas que tu código simplemente funcione, en lugar de batallar con la superficie de ASF.
 
-***
+---
 
 ## Actualizaciones automáticas
 
@@ -136,7 +136,7 @@ ASF ofrece dos interfaces para implementar actualizaciones automáticas en tu pl
 - `IGitHubPluginUpdates` que proporciona una forma fácil de implementar actualizaciones basadas en GitHub similar al mecanismo de actualizaciones de ASF.
 - `IPluginUpdates` que proporciona funcionalidad de menor nivel que permite un mecanismo de actualizaciones personalizado, en caso de que requieras algo más complejo
 
-***
+---
 
 ### **[`IGithubPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)**
 
@@ -165,7 +165,7 @@ Notas adicionales:
 - Si lo anterior no es suficiente y necesitas una lógica personalizada para elegir el archivo `.zip` correcto, puedes anular la función `GetTargetReleaseAsset()` y proporcionar el artefacto para que use ASF.
 - Si tu plugin necesita hacer algo de trabajo adicional antes/después de la actualización, puedes modificar los métodos `OnPluginUpdateProceeding()` y/o `OnPluginUpdateFinished()`.
 
-***
+---
 
 ### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates)**
 
