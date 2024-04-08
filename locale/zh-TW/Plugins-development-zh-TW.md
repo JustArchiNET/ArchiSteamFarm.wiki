@@ -2,13 +2,13 @@
 
 ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能夠自訂ASF的行為，例如加入自訂指令、自訂交易邏輯，或與第三方服務或是API進行整體整合。
 
-本頁描述了開發人員視角的ASF外掛程式⸺建立、維護、發布等其他資訊。 若您想從使用者的角度來看，請前往​**[這裡](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**​。
+本頁描述了開發人員視角的ASF外掛程式⸺建立、維護、發布等其他資訊。 若您想從使用者的角度來看，請前往\*\*[這裡](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)\*\*。
 
 ---
 
 ## 核心
 
-Plugins are standard .NET libraries that define a class inheriting from common `IPlugin` interface declared in ASF. You can develop plugins entirely independently of mainline ASF and reuse them in current and future ASF versions, as long as internal ASF API remains compatible. Plugin system used in ASF is based on `System.Composition`, formerly known as **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** which allows ASF to discover and load your libraries during runtime.
+外掛程式是標準.NET函式庫，定義了一個由ASF宣告的通用`IPlugin`介面中繼承的類別。 只要ASF的內部API保持相容，您就可以完全獨立於主線ASF來開發外掛程式，並可以在現在及未來的ASF版本中重複使用它們。 ASF使用的外掛程式系統基於`System.Composition`，前稱\*\*[Managed Extensibility Framework](https://learn.microsoft.com/zh-tw/dotnet/framework/mef)\*\*，可以使ASF在執行期間偵測並載入您的程式庫。
 
 ---
 
