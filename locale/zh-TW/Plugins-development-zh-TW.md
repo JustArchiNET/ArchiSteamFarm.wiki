@@ -2,19 +2,19 @@
 
 ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能夠自訂ASF的行為，例如加入自訂指令、自訂交易邏輯，或與第三方服務或是API進行整體整合。
 
-本頁描述了開發人員視角的ASF外掛程式⸺建立、維護、發布等其他資訊。 若您想從使用者的角度來看，請前往\*\*[這裡](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)\*\*。
+本頁描述了開發人員視角的ASF外掛程式⸺建立、維護、發布等其他資訊。 若您想從使用者的角度來看，請前往[**這裡**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)。
 
 ---
 
 ## 核心
 
-外掛程式是標準.NET函式庫，定義了一個由ASF宣告的通用`IPlugin`介面中繼承的類別。 只要ASF的內部API保持相容，您就可以完全獨立於主線ASF來開發外掛程式，並可以在現在及未來的ASF版本中重複使用它們。 ASF使用的外掛程式系統基於`System.Composition`，前稱\*\*[Managed Extensibility Framework](https://learn.microsoft.com/zh-tw/dotnet/framework/mef)\*\*，可以使ASF在執行期間偵測並載入您的程式庫。
+外掛程式是標準.NET函式庫，定義了一個由ASF宣告的通用`IPlugin`介面中繼承的類別。 只要ASF的內部API保持相容，您就可以完全獨立於主線ASF來開發外掛程式，並可以在現在及未來的ASF版本中重複使用它們。 ASF使用的外掛程式系統基於`System.Composition`，前稱[**Managed Extensibility Framework**](https://learn.microsoft.com/zh-tw/dotnet/framework/mef)，可以使ASF在執行期間偵測並載入您的程式庫。
 
 ---
 
 ### 開始使用
 
-We've prepared **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** for you, which you can use as a base for your plugin project. Using the template is **not a requirement** (as you can do everything from scratch), but we heavily recommend to pick it up as it can drastically kickstart your development and cut on time required to get all things right. Simply check out the **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** of the template and it'll guide you further. Regardless, we'll cover the basics below in case you wanted to start from scratch, or get to understand better the concepts used in the plugin template - you don't typically need to do any of that if you've decided to use our plugin template.
+我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 Simply check out the **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** of the template and it'll guide you further. Regardless, we'll cover the basics below in case you wanted to start from scratch, or get to understand better the concepts used in the plugin template - you don't typically need to do any of that if you've decided to use our plugin template.
 
 Your project should be a standard .NET library targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
 
