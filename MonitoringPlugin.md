@@ -17,7 +17,7 @@ Due to technical constraints, this plugin requires `generic` variant of ASF.
 
 ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<yourpassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
 
 ```text
 # TYPE asf_ipc_banned_ips gauge
@@ -48,7 +48,7 @@ scrape_configs:
     metrics_path: /Api/metrics
     params:
       - password:
-          - MySupersecretPassword
+          - YourIPCPassword
     static_configs:
       - targets:
           - 127.0.0.1:1242
