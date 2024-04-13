@@ -9,7 +9,7 @@
 
 ## Requirements
 
-Due to technical constraints, this plugin requires `generic` variant of ASF.
+Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
 
 ---
 
