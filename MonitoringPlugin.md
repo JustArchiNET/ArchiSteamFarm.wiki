@@ -44,12 +44,14 @@ Once you verified the plugin is working correctly, you can add a scrape configur
 
 ```yaml
 scrape_configs:
-  - job_name: 'ArchiSteamFarm'
-    metrics_path: '/Api/metrics'
-	params:
-	  - password: ['MySupersecretPassword']
+  - job_name: ArchiSteamFarm
+    metrics_path: /Api/metrics
+    params:
+      - password:
+          - MySupersecretPassword
     static_configs:
-	  - targets: ['127.0.0.1:1242']
+      - targets:
+          - 127.0.0.1:1242
 ```
 
 Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
