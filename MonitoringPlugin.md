@@ -60,7 +60,7 @@ Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus
 
 ## Grafana dashboard
 
-Once your metrics are gathered by Prometheus, it's possible to use Grafana for visualization. Below you can find example dashboard that you can import into your Grafana instance:
+Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. Below you can find example dashboard that you can import into your Grafana instance:
 
 ```json
 TODO
