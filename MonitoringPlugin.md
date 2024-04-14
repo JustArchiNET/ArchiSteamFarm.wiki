@@ -1,6 +1,6 @@
 # Note
 
-Monitoring plugin is not available ASF just yet, this is a pre-release wiki page.
+Monitoring plugin is not available just yet, this is a pre-release wiki page.
 
 ---
 
