@@ -8,10 +8,14 @@ Monitoring plugin is not available just yet, this is a pre-release wiki page.
 
 `MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
 
-
-![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/b2c8d603-4ae1-44a1-aae5-47092a980dc5)
+![image](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/8100abf6-8909-48e5-91e1-c0d5fe18f1ca)
+![image2](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/5d50371e-eb74-4929-a165-3785ce57c6d4)
+![image3](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ce30a1d3-ee18-4825-b212-7859c912d32e)
+![image4](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/7e9441ef-8c55-43bc-9a84-b7c6ee3efc85)
+![image5](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/31aca8bc-2627-4061-a203-3ef4d0b3e9be)
 
 ---
+
 
 ## Requirements
 
@@ -67,8 +71,4 @@ Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus
 
 ## Grafana dashboard
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. Below you can find example dashboard that you can import into your Grafana instance:
-
-```json
-TODO
-```
+Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can grab the JSON file also from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
