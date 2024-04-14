@@ -2,27 +2,27 @@
 
 Cette section comprend divers ajouts de tierces-parties écrits exclusivement (ou principalement) pour une utilisation avec ASF. Ils vont des plugins ASF, en passant par des applications Web simples et des bibliothèques internes pour l’intégration, jusqu'à des bots complets pour d’autres plates-formes. Si vous souhaitez ajouter un élément à la liste, faites-nous le savoir sur le discord ou sur notre groupe Steam.
 
-Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. Cette liste est est à titre de référence uniquement. You should always ensure that the third-party utility you're about to use is safe and legit enough for you, as you're using all of them at your own risk.
+Veuillez noter que les programmes ci-dessous sont **pas** maintenus par les développeurs ASF et donc **nous ne donnons aucune garantie à leur sujet**, en particulier en termes de sécurité, de sécurité ou de conformité Steam ToS. Cette liste est est à titre de référence uniquement. Vous devriez toujours vous assurer que l'utilitaire tiers que vous êtes sur le point d'utiliser est sûr et qu'il est suffisamment légitime pour vous, car vous les utilisez tous à vos propres risques.
 
 ---
 
 ## ASF plugins
 
-### **[Citrinate](https://github.com/Citrinate)**
+### **[Citriner](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, pour ASF fournissant une interface facile à utiliser pour transformer des gemmes en packs de booster ainsi que diverses fonctionnalités pour gérer les inventaires et les listes de marché.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin pour ASF qui vous permet d'interagir avec Counter-Strike 2 en utilisant **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin pour ASF qui trouve des packages gratuits sur Steam et les ajoute à votre compte.
 
-### **[Rudokhvist](https://github.com/Rudokhvist)**
+### **[Rudokhviste](https://github.com/Rudokhvist)**
 
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, plugin for ASF adding functionality of creating booster packs.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, plugin for ASF to make bot names case-insensitive.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASF Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, plugin pour ASF qui vous permet de gérer les réalisations Steam.
+- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, plugin pour que ASF reçoive des félicitations pour son anniversaire.
+- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, plugin pour l'ajout de fonctionnalités ASF pour la création de packs de booster.
+- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, plugin permettant à ASF de rendre les noms de bot insensibles à la casse.
+- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, plugin pour qu'ASF réimplémente le rachat de clés sans commande.
+- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, plugin pour qu'ASF accepte automatiquement la demande d'échange pour certains types d'éléments.
+- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, plugin pour ASF fournissant la commande `transfert` avancée pour le transfert d'éléments Steam.
 
 ### **[Vita](https://github.com/ezhevita)**
 

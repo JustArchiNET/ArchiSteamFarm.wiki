@@ -4,27 +4,27 @@ Esta página é dedicada a configuração do ASF. Ela serve como uma documentaç
 
 * **[Introdução](#introdução)**
 * **[Gerador de configuração web](#gerador-de-configuração-web)**
-* **[Configuração da Interface do ASF](#configuração-da-interface-do-asf)**
+* **[Configuração do ASF-ui](#configuração-da-interface-do-asf)**
 * **[Configuração manual](#configuração-manual)**
 * **[Configuração global](#configuração-global)**
 * **[Configuração do Bot](#configuração-do-bot)**
 * **[Estrutura de arquivos](#estrutura-de-arquivos)**
 * **[Mapeamento JSON](#mapeamento-json)**
 * **[Mapeamento de compatibilidade](#mapeamento-de-compatibilidade)**
-* **[Configuração de compatibilidade](#configuração-de-compatibilidade)**
-* **[Recarregamento automático](#recarregamento-automático)**
+* **[Compatibilidade de configurações](#configuração-de-compatibilidade)**
+* **[Reinício automático](#recarregamento-automático)**
 
 ---
 
 ## Introdução
 
-A configuração do ASF é dividida em duas partes principais: configuração global (do processo) e configuração individual dos bots. Cada bot tem seu próprio arquivo de configuração chamado `BotName.json` (onde `BotName` é o nome dado ao bot), enquanto as configurações globais (do processo) do ASF estão em um único arquivo chamado `ASF.json`.
+A configuração do ASF é dividida em duas partes principais: configuração global (do processo) e configuração individual dos bots. Cada bot tem seu próprio arquivo de configuração chamado `NomeBot.json` (onde `NomeBot` é o nome dado ao bot), enquanto as configurações globais (do processo) do ASF estão em um único arquivo chamado `ASF.json`.
 
-Chamamos de bot qualquer conta do Steam usada no processo do ASF. Para trabalhar corretamente, o ASF precisa de pelo menos **uma** conta bot definida. Não há limite imposto pelo processo quanto a quantidade, então você pode usar quantos bots (contas Steam) quiser.
+Chamamos de bot qualquer conta Steam usada no processo do ASF. Para funcionar corretamente, o ASF precisa de pelo menos **uma** instância de bot definida. Não há limite de instâncias de bot imposto pelo processo, então você pode usar quantos bots (contas Steam) desejar.
 
-O ASF usa o formato **[JSON](https://pt.wikipedia.org/wiki/JSON)** para armazenar seus arquivos de configuração. Ele é um formato amigável, legível e universal, no qual você pode configurar o programa. Porém não se preocupe, você não precisa saber JSON para configurar o ASF. Apenas mencionei isso para o caso de você desejar criar configurações em massa do ASF com algum tipo de script.
+O ASF está utilizando o formato **[JSON](https://pt.wikipedia.org/wiki/JSON)** para armazenar seus arquivos de configuração. É um formato amigável para humanos, legível e muito universal, no qual você pode configurar o programa. Porém não se preocupe, você não precisa saber JSON para configurar o ASF. Apenas mencionei isso caso você já queira criar em massa as configurações do ASF com algum tipo de script bash.
 
-A configuração pode ser feita de várias formas. Você pode usar nosso **[Gerador de configuração web](https://justarchinet.github.io/ASF-WebConfigGenerator)**, que é um aplicativo local independente do ASF. Você pode usar nosso front-end IPC **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR#asf-ui)** para configurar diretamente no ASF. Ou você sempre pode gerar arquivos de configuração manualmente, já que eles seguem uma estrutura JSON fixa como mostrado abaixo. Explicaremos brevemente as opções disponíveis.
+A configuração pode ser feita de várias formas. Você pode usar nosso **[Gerador de configuração web](https://justarchinet.github.io/ASF-WebConfigGenerator)**, que é um aplicativo local independente do ASF. Você pode usar nossa interface IPC **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR#asf-ui)** para configurar diretamente no ASF. Por último, você sempre pode gerar arquivos de configuração manualmente, pois eles seguem uma estrutura JSON fixa especificada abaixo. Explicaremos brevemente as opções disponíveis.
 
 ---
 
@@ -223,7 +223,7 @@ Tipo `byte` com o valor padrão `0`. Esta propriedade define o formato da propri
 
 ### `LicenseID`
 
-Tipo `Guid?` com o valor padrão `null`. Essa propriedade permite que nossos **[patrocinadores](https://github.com/sponsors/JustArchi)** melhorem o ASF com recursos opcionais pagos. Por enquanto, isso permite que você use o **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** do plugin `ItemsMatcher`.
+Tipo `Guid?` com o valor padrão `null`. Essa propriedade permite que nossos **[patrocinadores](https://github.com/sponsors/JustArchi)** melhorem o ASF com recursos opcionais pagos. Por enquanto, isso permite que você use o **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-pt-BR#matchactively)** do plugin `ItemsMatcher`.
 
 Apesar de recomendarmos que você utilize o GitHubuma vez que ele oferece tanto opções mensais quanto únicas, bem como permite uma automação completa e acesso imediato nós **também** aceitamos todas as outras **[opções de doação](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)** atualmente disponíveis. Veja **[esta postagem](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** para instruções de como doar usando outros métodos e conseguir uma licença manual válida por um determinado período.
 
@@ -598,25 +598,25 @@ Tipo `byte` com o valor padrão `3`. Esta propriedade define se a conta tem rest
 
 Tipo `ImmutableHashSet <byte>` com valor padrão de tipos de itens Steam `1, 3, 5`. Essa propriedade define o comportamento do ASF quando estiver coletando tanto manualmente quanto através de algum **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR)**, ou mesmo automaticamente, atrávés de uma ou mais propriedades de configuração. O ASF garantirá que apenas itens definidos em `LootableTypes` serão incluídos na oferta de troca, portanto, essa propriedade permite que você escolha o que você deseja receber na uma oferta de troca que está sendo enviada a você.
 
-| Valor | Nome                  | Descrição                                                                   |
-| ----- | --------------------- | --------------------------------------------------------------------------- |
-| 0     | Unknown               | Qualquer tipo que não se encaixa em nenhuma das opções abaixo               |
-| 1     | BoosterPack           | Pacote de cartas contendo 3 cartas aleatórias de um jogo                    |
-| 2     | Emoticon              | Emoticons para uso na Conversa Steam                                        |
-| 3     | FoilTradingCard       | Versão brilhante da `Carta Colecionável`                                    |
-| 4     | ProfileBackground     | Fundo de perfil para usar em seu Perfil Steam                               |
-| 5     | TradingCard           | Cartas colecionáveis Steam, usadas para fabricar insígnias (não brilhantes) |
-| 6     | SteamGems             | Gemas Steam usadas para criar pacotes de cartas, incluindo as empacotadas   |
-| 7     | SaleItem              | Itens especiais ganhos durante as promoções Steam                           |
-| 8     | Consumable            | Consumíveis especiais que desaparecem após serem usados                     |
-| 9     | ProfileModifier       | Itens especiais que podem modificar a aparência do Perfil Steam             |
-| 10    | Adesivo               | Itens especiais que podem ser usados na Conversa Steam                      |
-| 11    | ChatEffect            | Itens especiais que podem ser usados na Conversa Steam                      |
-| 12    | MiniProfileBackground | Plano de fundo especial para o Perfil Steam                                 |
-| 13    | AvatarProfileFrame    | Moldura do avatar especial para o Perfil Steam                              |
-| 14    | AnimatedAvatar        | Avatar animado especial para o Perfil Steam                                 |
-| 15    | KeyboardSkin          | Skin especial de teclado para Steam deck                                    |
-| 16    | StartupVideo          | Vídeo de inicialização especial para o Steam deck                           |
+| Valor | Nome                  | Descrição                                                                               |
+| ----- | --------------------- | --------------------------------------------------------------------------------------- |
+| 0     | Unknown               | Qualquer tipo que não se encaixa em nenhuma das opções abaixo                           |
+| 1     | BoosterPack           | Pacote de cartas contendo 3 cartas aleatórias de um jogo                                |
+| 2     | Emoticon              | Emoticons para uso na Conversa Steam                                                    |
+| 3     | FoilTradingCard       | Versão brilhante de `TradingCard`                                                       |
+| 4     | ProfileBackground     | Fundo de perfil para usar em seu Perfil Steam                                           |
+| 5     | TradingCard           | Cartas colecionáveis Steam, usadas para fabricar insígnias (não brilhantes)             |
+| 6     | SteamGems             | Gemas do Steam usadas para criar boosters (pacotes de cartas), incluindo as empacotadas |
+| 7     | SaleItem              | Itens especiais ganhos durante as promoções Steam                                       |
+| 8     | Consumable            | Itens consumíveis especiais que desaparecem após serem usados                           |
+| 9     | ProfileModifier       | Itens especiais que podem modificar a aparência do Perfil Steam                         |
+| 10    | Sticker               | Itens especiais que podem ser usados na Conversa Steam                                  |
+| 11    | ChatEffect            | Itens especiais que podem ser usados na Conversa Steam                                  |
+| 12    | MiniProfileBackground | Plano de fundo especial para o Perfil Steam                                             |
+| 13    | AvatarProfileFrame    | Moldura do avatar especial para o Perfil Steam                                          |
+| 14    | AnimatedAvatar        | Avatar animado especial para o Perfil Steam                                             |
+| 15    | KeyboardSkin          | Skin especial de teclado para Steam Deck                                                |
+| 16    | StartupVideo          | Vídeo de inicialização especial para o Steam Deck                                       |
 
 Observe que, independentemente das configurações acima, o ASF solicitará apenas **[itens da comunidade Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` 753, `contextID` 6), excluindo assim todos os itens de jogos, presentes e similares da proposta de troca por definição.
 
@@ -830,14 +830,14 @@ Tipo `byte` com o valor padrão `60`. Normalmente o ASF lida com ofertas de troc
 
 Tipo `byte flags` com o valor padrão `0`. Essa propriedade define o comportamento do ASF quando estiver trocando, e é definida abaixo:
 
-| Valor | Nome                | Descrição                                                                                                                                                                                                                                      |
-| ----- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | None                | Sem preferências especiais de troca, padrão                                                                                                                                                                                                    |
-| 1     | AcceptDonations     | Aceita trocas em que não estamos perdendo nada                                                                                                                                                                                                 |
-| 2     | SteamTradeMatcher   | Participa passivamente de trocas do tipo **[STM](https://www.steamtradematcher.com)**. Visite a seção **[trocas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-pt-BR#steamtradematcher)** para mais informações                  |
-| 4     | MatchEverything     | Requer que `SteamTradeMatcher` seja definido, e em combinação com ele - também aceita trocas ruins além de boas e neutras                                                                                                                      |
-| 8     | DontAcceptBotTrades | Não aceita automaticamente as trocas `loot` de outras contas bot                                                                                                                                                                               |
-| 16    | MatchActively       | Participa ativamente de trocas do tipo **[STM](https://www.steamtradematcher.com)**. Visite a seção **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** para obter mais informações |
+| Valor | Nome                | Descrição                                                                                                                                                                                                                                            |
+| ----- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | None                | Sem preferências especiais de troca, padrão                                                                                                                                                                                                          |
+| 1     | AcceptDonations     | Aceita trocas em que não estamos perdendo nada                                                                                                                                                                                                       |
+| 2     | SteamTradeMatcher   | Participa passivamente de trocas do tipo **[STM](https://www.steamtradematcher.com)**. Visite a seção **[trocas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-pt-BR#steamtradematcher)** para mais informações                        |
+| 4     | MatchEverything     | Requer que `SteamTradeMatcher` seja definido, e em combinação com ele - também aceita trocas ruins além de boas e neutras                                                                                                                            |
+| 8     | DontAcceptBotTrades | Não aceita automaticamente as trocas `loot` de outras contas bot                                                                                                                                                                                     |
+| 16    | MatchActively       | Participa ativamente de trocas do tipo **[STM](https://www.steamtradematcher.com)**. Visite a seção **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-pt-BR#matchactively)** para obter mais informações |
 
 Por favor note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação de valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Não habilitar nem um flag resultará na opção `None`.
 
