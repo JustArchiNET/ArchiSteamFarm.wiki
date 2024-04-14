@@ -15,11 +15,7 @@ Monitoring plugin is not available just yet, this is a pre-release wiki page.
 <details>
   <summary>Show</summary>
 
-  ![image](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/8100abf6-8909-48e5-91e1-c0d5fe18f1ca)
-  ![image2](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/5d50371e-eb74-4929-a165-3785ce57c6d4)
-  ![image3](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ce30a1d3-ee18-4825-b212-7859c912d32e)
-  ![image4](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/7e9441ef-8c55-43bc-9a84-b7c6ee3efc85)
-  ![image5](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/31aca8bc-2627-4061-a203-3ef4d0b3e9be)
+  ![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/46778d0b-1ee6-4dab-8645-eb179f09468e)
 </details>
 
 ---
