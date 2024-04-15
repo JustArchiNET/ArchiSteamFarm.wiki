@@ -40,6 +40,7 @@
 * **[🌐 Bản dịch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Nhật ký](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Thiết lập bộ nhớ thấp](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Phần bổ trợ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Bảo mật](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

@@ -40,6 +40,7 @@
 * **[🌐 Μετάφραση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Καταγραφή](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Ρύθμιση χαμηλής μνήμης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Πρόσθετα](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Ασφάλεια](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

@@ -40,6 +40,7 @@
 * **[🌐 Yerelleştirme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Günlüğe kaydetme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Düşük bellek kurulumu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Eklentiler](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Güvenlik](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumper Eklentisi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

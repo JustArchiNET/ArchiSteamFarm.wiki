@@ -40,6 +40,7 @@
 * **[🌐 Nyelvek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Naplózás](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Beállítások kevés memóriához](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Pluginok](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Biztonság](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

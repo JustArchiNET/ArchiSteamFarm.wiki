@@ -40,6 +40,7 @@
 * **[🌐 Локалізація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Ведення журналу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Налаштування з низьким споживанням пам'яті](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Плаґіни](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Безпека](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

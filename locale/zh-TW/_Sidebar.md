@@ -40,6 +40,7 @@
 * **[🌐 在地化翻譯](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-zh-TW)**
 * **[📝 紀錄日誌](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-TW)**
 * **[💾 低記憶體設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW)**
+* **[🕵🏼‍♂️ 監控外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**
 * **[🔐 安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**
 * **[🧩 Steam Token 輸出外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-zh-TW)**

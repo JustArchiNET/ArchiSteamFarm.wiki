@@ -14,13 +14,13 @@ ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能�
 
 ### 開始使用
 
-我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 Simply check out the **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** of the template and it'll guide you further. Regardless, we'll cover the basics below in case you wanted to start from scratch, or get to understand better the concepts used in the plugin template - you don't typically need to do any of that if you've decided to use our plugin template.
+我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 查看模板的[**讀我檔案**](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)，它會給您更進一步的指南。 不論如何，如果您想從零開始，或更好地理解外掛程式模板中的概念，我們也會在下面介紹相關基礎⸺但如果您想要使用我們的外掛程式模板，一般而言，就不需要執行這些步驟。
 
-Your project should be a standard .NET library targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
+您的專案應該是一個標準.NET程式庫，並對應目標ASF版本所使用的框架版本，如[**編譯**(https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-TW)章節所述。
 
-The project must reference main `ArchiSteamFarm` assembly, either its prebuilt `ArchiSteamFarm.dll` library that you've downloaded as part of the release, or the source project (e.g. if you decided to add ASF tree as a submodule). This will allow you to access and discover ASF structures, methods and properties, especially core `IPlugin` interface which you'll need to inherit from in the next step. The project must also reference `System.Composition.AttributedModel` at the minimum, which allows you to `[Export]` your `IPlugin` for ASF to use. 除此之外，您可能還希望／需要引用其他公開程式庫，來解譯在某些介面中提供給您的資料結構，但除非您確實需要它們，否則現在這樣就夠了。
+專案必須引用`ArchiSteamFarm`主程式集，或您先前下載的發布中所包含的預組建`ArchiSteamFarm.dll`程式庫，或原始專案（例如您決定將ASF Tree作為子模組）。 這將使您可以存取與檢查ASF的結構、方法及屬性，特別是您接下來將需要繼承的`IPlugin`核心介面。 專案也必須至少引用`System.Composition.AttributedModel`，使您能夠`[Export]`您的`IPlugin`給ASF使用。 除此之外，您可能還希望／需要引用其他公開程式庫，來解譯在某些介面中提供給您的資料結構，但除非您確實需要它們，否則現在這樣就夠了。
 
-If you did everything properly, your `csproj` will be similar to below:
+若您所做一切正確，您的`csproj`應類似於下面：
 
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
@@ -35,13 +35,13 @@ If you did everything properly, your `csproj` will be similar to below:
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
+    <!-- 若使用下載的 DLL 二進制檔案組建，使用下列命令而非上述的 <ProjectReference> -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
 ```
 
-From the code side, your plugin class must inherit from `IPlugin` interface (either explicitly, or implicitly by inheriting from more specialized interface, such as `IASF`) and `[Export(typeof(IPlugin))]` in order to be recognized by ASF during runtime. 達成這一點最簡單的範例如下：
+從程式碼方面來說，您的外掛程式類別必須繼承自`IPlugin`介面（顯式，或透過例如`IASF`等更專門的介面來進行隱式繼承）與`[Export(typeof(IPlugin))]`，使ASF能在執行期間進行辨識。 達成這一點最簡單的範例如下：
 
 ```csharp
 using System;
@@ -75,7 +75,7 @@ dotnet publish -c "Release" -o "out"
 dotnet publish 您外掛程式的名稱 -c "Release" -o "out"
 ```
 
-在這之後，您的外掛程式就已準備好部署。 It's up to you how exactly you want to distribute and publish your plugin, but we recommend creating a zip archive where you'll put your compiled plugin together with its **[dependencies](#plugin-dependencies)**. This way user will simply need to unpack your zip archive into a standalone subdirectory inside their `plugins` directory and do nothing else.
+在這之後，您的外掛程式就已準備好部署。 如何轉發及發布外掛程式完全取決於您自己，但我們建議建立一個.zip壓縮檔，在裡面放入您已編譯好的外掛程式及它的[**相依程式**](#外掛程式相依性)。 這樣，使用者只需要將您的.zip解壓縮至`plugins`資料夾內的獨立子資料夾中即可，而不需要進行其他動作。
 
 這只是讓您入門的最基礎情境。 We have **[`ExamplePlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** project that shows you example interfaces and actions that you can do within your own plugin, including helpful comments. Feel free to take a look if you'd like to learn from a working code, or discover `ArchiSteamFarm.Plugins` namespace yourself and refer to the included documentation for all available options. We'll also further elaborate on some core concepts below to explain them better.
 

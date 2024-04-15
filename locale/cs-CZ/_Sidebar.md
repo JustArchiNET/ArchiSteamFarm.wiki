@@ -40,6 +40,7 @@
 * **[🌐 Lokalizace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Log záznamy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Nastavení pro nízký výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Pluginy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Zabezpečení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

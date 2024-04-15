@@ -40,6 +40,7 @@
 * **[🌐 Lokalisointi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Lokiin kirjaus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾Alhaisen muistilla valmistaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Laajennukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Turvallisuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin -laajennus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**

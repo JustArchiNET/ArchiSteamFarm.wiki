@@ -10,7 +10,7 @@ Não é possível desabilitar nenhuma das comunicações acima, pois é a base f
 
 ## Grupo Steam
 
-O ASF se comunica com o nosso **[grupo Steam](https://steamcommunity.com/groups/archiasf)**. O grupo fornece a você anúncios, especialmente sobre novas versões, problemas críticos, problemas do Steam e outras coisas importantes para manter a comunidade atualizada. Também permite que você use nosso suporte técnico, fazendo perguntas, resolvendo problemas, relatando problemas ou sugerindo melhorias. Por padrão, as contas usadas no ASF entrarão automaticamente no grupo ao fazer login.
+O ASF se comunica com o nosso **[grupo Steam](https://steamcommunity.com/groups/archiasf)**. O grupo fornece a você anúncios, especialmente sobre novas versões, problemas críticos, problemas do Steam e outras coisas importantes para manter a comunidade atualizada. Também permite que você use nosso suporte técnico, fazendo perguntas, resolvendo problemas, relatando problemas ou sugerindo melhorias. Por padrão, as contas usadas no ASF entrarão automaticamente no grupo após iniciar a sessão.
 
 Você pode decidir não participar do grupo desativando a opção `SteamGroup` nas configurações de **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#remotecommunication)** do bot.
 
