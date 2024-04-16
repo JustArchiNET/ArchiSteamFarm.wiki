@@ -145,7 +145,7 @@ La lista de cosas mínimas requeridas para que funcionen las actualizaciones:
 - Necesitas declarar `RepositoryName`, que define de dónde son extraídas las actualizaciones.
 - Necesitas hacer uso de las etiquetas y versiones proporcionadas por GitHub. La etiqueta debe estar en formato que sea analizable a una versión de plugin, por ejemplo `1.0.0.0`.
 - La propiedad `Version` del plugin debe coincidir con la etiqueta de la que proviene. Esto significa que el binario disponible con la etiqueta `1.2.3.4` debe presentarse como `1.2.3.4`.
-- Cada etiqueta debe tener la versión apropiada disponible en GitHub con el recurso de versión en archivo zip que incluya los archivos binarios de tu plugin. Los archivos binarios deben estar disponibles en el directorio raíz dentro del archivo zip.
+- Cada etiqueta debe tener la versión apropiada disponible en GitHub con el recurso de versión en archivo zip que incluya los archivos binarios de tu plugin. Los archivos binarios que incluyen tus clases `IPlugin` deberían estar disponibles en el directorio raíz dentro del archivo zip.
 
 Esto permitirá al mecanismo en ASF:
 
@@ -167,7 +167,7 @@ Notas adicionales:
 
 ---
 
-### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates)**
+### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
 
 Esta interfaz te permite implementar una lógica personalizada para actualizaciones si por alguna razón `IGithubPluginUpdates` no es suficiente para ti, por ejemplo, que tengas etiquetas que no sean analizables a versiones, o porque no estás usando la plataforma de GitHub.
 

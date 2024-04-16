@@ -145,7 +145,7 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 - 您需要声明 `RepositoryName`，它定义了从哪里拉取更新。
 - 您需要使用 GitHub 提供的标签（Tag）和发行版（Release）功能。 标签必须可以被解析为插件的版本，例如 `1.0.0.0`。
 - 插件的 `Version` 属性必须与其来源标签一致。 这意味着标签 `1.2.3.4` 标签下的二进制文件必须是 `1.2.3.4` 版本。
-- 每个标签在 GitHub 上有应该有对应的发行版，资产（Asset）下有包含您插件二进制文件的 zip 文件。 二进制文件应该放置在 zip 文件的根目录。
+- 每个标签在 GitHub 上有应该有对应的发行版，资产（Asset）下有包含您插件二进制文件的 zip 文件。 包含 `IPlugin` 类的二进制文件应该放置在 zip 文件的根目录。
 
 这将允许 ASF 内的机制：
 
@@ -167,7 +167,7 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 
 ---
 
-### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates)**
+### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
 
 如果出于任何原因，`IGithubPluginUpdates` 不能满足您的需求，此接口允许您实现自定义更新逻辑，例如，您的标签可能无法被解析为版本，或者您根本不使用 GitHub 平台。
 

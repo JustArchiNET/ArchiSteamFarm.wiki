@@ -16,7 +16,7 @@ ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能�
 
 我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 查看模板的[**讀我檔案**](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)，它會給您更進一步的指南。 不論如何，如果您想從零開始，或更好地理解外掛程式模板中的概念，我們也會在下面介紹相關基礎⸺但如果您想要使用我們的外掛程式模板，一般而言，就不需要執行這些步驟。
 
-您的專案應該是一個標準.NET程式庫，並對應目標ASF版本所使用的框架版本，如[**編譯**(https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-TW)章節所述。
+您的專案應該是一個標準.NET程式庫，並對應目標ASF版本所使用的框架版本，如[**編譯**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-TW)章節所述。
 
 專案必須引用`ArchiSteamFarm`主程式集，或您先前下載的發布中所包含的預組建`ArchiSteamFarm.dll`程式庫，或原始專案（例如您決定將ASF Tree作為子模組）。 這將使您可以存取與檢查ASF的結構、方法及屬性，特別是您接下來將需要繼承的`IPlugin`核心介面。 專案也必須至少引用`System.Composition.AttributedModel`，使您能夠`[Export]`您的`IPlugin`給ASF使用。 除此之外，您可能還希望／需要引用其他公開程式庫，來解譯在某些介面中提供給您的資料結構，但除非您確實需要它們，否則現在這樣就夠了。
 
@@ -77,53 +77,53 @@ dotnet publish 您外掛程式的名稱 -c "Release" -o "out"
 
 在這之後，您的外掛程式就已準備好部署。 如何轉發及發布外掛程式完全取決於您自己，但我們建議建立一個.zip壓縮檔，在裡面放入您已編譯好的外掛程式及它的[**相依程式**](#外掛程式相依性)。 這樣，使用者只需要將您的.zip解壓縮至`plugins`資料夾內的獨立子資料夾中即可，而不需要進行其他動作。
 
-這只是讓您入門的最基礎情境。 We have **[`ExamplePlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** project that shows you example interfaces and actions that you can do within your own plugin, including helpful comments. Feel free to take a look if you'd like to learn from a working code, or discover `ArchiSteamFarm.Plugins` namespace yourself and refer to the included documentation for all available options. We'll also further elaborate on some core concepts below to explain them better.
+這只是讓您入門的最基礎情境。 我們提供了[**`ExamplePlugin`**](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)專案，向您展示能在您自己的外掛程式中可實作的介面及功能，並在其中撰寫了對您有幫助的註解。 若您想從工作碼中學習，或自行探索`ArchiSteamFarm.Plugins`命名空間，可以隨意閱覽並參考所包含的文件，以了解所有可用的選項。 我們也會在接下來解釋一些核心觀念，使您能夠更進一步地了解它們。
 
-If instead of example plugin you'd want to learn from real projects, there are several official plugins developed by us, e.g. **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**, **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** or **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)**. In addition to that, there are also plugins developed by other developers, in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
+若您更希望從實際的專案中，而不是範例外掛程式中學習，我們還開發了幾個官方外掛程式，例如[**`ItemsMatcher`**](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)、[**`MobileAuthenticator`**](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)、[**`SteamTokenDumper`**](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)。 如此之外，也有一些由其他開發人員所撰寫的外掛程式，在我們的[**第三方工具**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-zh-TW#asf-外掛程式)章節中。
 
 ---
 
 ### API 可用性
 
-除了您可以在介面中存取的內容之外，ASF還向您公開了許多您可以使用的內部API，以便擴展功能。 舉例來說，若您想向Steam網站傳送某種新請求，您不需從頭開始實作所有內容，特別是處理我們先前已處理過的所有問題。 Simply use our `Bot.ArchiWebHandler` which already exposes a lot of `UrlWithSession()` methods for you to use, handling all the lower-level stuff such as authentication, session refresh or web limiting for you. Likewise, for sending web requests outside of Steam platform, you could use standard .NET `HttpClient` class, but it's much better idea to use `Bot.ArchiWebHandler.WebBrowser` that is available for you, which once again offers you a helpful hand, for example in regards to retrying failed requests.
+除了您可以在介面中存取的內容之外，ASF還向您公開了許多您可以使用的內部API，以便擴展功能。 舉例來說，若您想向Steam網站傳送某種新請求，您不需從頭開始實作所有內容，特別是處理我們先前已處理過的所有問題。 只需使用我們的`Bot.ArchiWebHandler`，它已經公開了許多`UrlWithSession()`方法以供您使用，並已為您完成了所有的底層工作，例如身分驗證、連線階段重新整理或處理網路限制等。 同樣地，若要向Steam平台以外傳送Web請求，您可以使用標準的.NET `HttpClient`類別，但最好還是使用我們提供給您的`Bot.ArchiWebHandler.WebBrowser`，它能為您提供許多幫助，例如重試失敗的請求。
 
-We have a very open policy in terms of our API availability, so if you'd like to make use of something that ASF code already includes, simply **[open an issue](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** and explain in it your planned use case of our ASF's internal API. 只要您的範例情境有意義，我們不太可能會反對。 This also includes all suggestions in regards to new `IPlugin` interfaces that could make sense to be added in order to extend existing functionality.
+我們在API可用性的方面採取非常開放的政策，所以若您想使用ASF程式碼中已有的功能，請[**提出一個Issue**](https://github.com/JustArchiNET/ArchiSteamFarm/issues)，在裡面說明您需要使用的ASF內部API，並解釋您計劃使用的範例情境。 只要您的範例情境有意義，我們不太可能會反對。 這也包含關於新的`IPlugin`介面的所有建議，只要用來擴充現有功能時加入它是有意義的。
 
-Regardless of ASF API availability however, nothing is stopping you from e.g. including `Discord.Net` library in your application and creating a bridge between your Discord bot and ASF commands, since your plugin can also have dependencies on its own. The possibilities are endless, and we made our best to give you as much freedom and flexibility as possible within your plugin, so there are no artificial limits on anything - your plugin is loaded into the main ASF process and can do anything that is realistically possible to do from within C# code.
+不論ASF API是否可用，但因您的外掛程式也可以擁有自己的相依程式，所以沒有什麼能夠阻止您。例如您可以在您的應用程式中加入`Discord.Net`程式庫，並在您的Discord Bot及ASF指令間搭起一座橋梁。 能力是無限的，我們會盡量為您的外掛程式提供自由度及靈活性，因此任何行為都沒有人為限制⸺您的外掛程式會被載入至ASF主程序中，可以執行任何C#程式碼能做到的事情。
 
 ---
 
 ### API 相容性
 
-需要特別為您強調，ASF是一個使用者應用程式，而非一個您能無條件依賴、具有穩定API介面的程式庫。 This means that you can't assume that your plugin once compiled will keep working with all future ASF releases regardless, it's simply impossible if we want to keep developing the program further, and being unable to adapt to ever-ongoing Steam changes for the sake of backwards compatibility is just not appropriate for our case. 對您來說這應該合乎邏輯，但強調這一點事實很重要。
+需要特別為您強調，ASF是一個使用者應用程式，而非一個您能無條件依賴、具有穩定API介面的程式庫。 這代表您無法假定您的外掛程式一經編譯，就能夠在未來所有的ASF版本中持續運作。若我們想進一步開發程式，這將是不可能的，我們無法只為了反向相容性，就放棄去適應不斷變化的Steam。 對您來說這應該合乎邏輯，但強調這一點事實很重要。
 
-We'll do our best to keep public parts of ASF working and stable, but we'll not be afraid to break the compatibility if good enough reasons arise, following our **[deprecation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)** policy in the process. This is especially important in regards to internal ASF structures that are exposed to you as part of ASF infrastructure (e.g. `ArchiWebHandler`) which could be improved (and therefore rewritten) as part of ASF enhancements in one of the future versions. 我們將會盡最大努力在更新日誌中適當通知您，並在執行期間適時顯示與過時功能相關的警告。 我們不會故意為了重寫而重寫，因此您可以相信，下一個ASF次版更新不會只因為版本號碼增加，而讓您的外掛程式完全失效。但仍最好留意更新日誌，並偶爾驗證一切是否正常運作。
+我們會盡最大努力，保持ASF公開的部分能夠正常且穩定運作。但如果有足夠的理由，我們不會害怕去破壞相容性，並且在這個過程中，會遵循我們的[**棄用**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-zh-TW)政策。 這對於作為ASF基礎架構的一部份公開給您的內部ASF結構來說特別重要（例如`ArchiWebHandler`），在未來某個版本中，它們可能會作為ASF增強的一部份而被改進（或因此而被重寫）。 我們將會盡最大努力在更新日誌中適當通知您，並在執行期間適時顯示與過時功能相關的警告。 我們不會故意為了重寫而重寫，因此您可以相信，下一個ASF次版更新不會只因為版本號碼增加，而讓您的外掛程式完全失效。但仍最好留意更新日誌，並偶爾驗證一切是否正常運作。
 
 ---
 
 ### 外掛程式相依性
 
-Your plugin will include at least two dependencies by default, `ArchiSteamFarm` reference for internal API (`IPlugin` at the minimum), and `PackageReference` of `System.Composition.AttributedModel` that is required for being recognized as ASF plugin to begin with (`[Export]` clause). In addition to that, it may include more dependencies in regards to what you've decided to do in your plugin (e.g. `Discord.Net` library if you've decided to integrate with Discord).
+預設情形下，您的外掛程式會至少含有兩個相依套件，`ArchiSteamFarm`用於內部API，以及`System.Composition.AttributedModel`的`PackageReference`，這是被辨識成ASF外掛程式所必需的。 除此之外，依據您的外掛程式功能，它可能還需要更多的相依套件（例如若您決定與Discord整合，就需要`Discord.Net`程式庫）。
 
-The output of your build will include your core `YourPluginName.dll` library, as well as all the dependencies that you've referenced. Since you're developing a plugin to already-working program, you don't have to, and even **shouldn't** include dependencies that ASF already includes, for example `ArchiSteamFarm`, `SteamKit2` or `AngleSharp`. 精簡與ASF共用的相依套件並不是外掛程式運作的必要措施，但這樣能使記憶體使用及外掛程式大小顯著減少，同時使效能增加，因為ASF會與您共用它自己的相依套件，並只載入那些它所不知道的程式庫。
+組建的輸出將包含您的`您的外掛程式名稱.dll`核心程式庫，及所有您引用的相依套件。 因為您是為已在運作的程式開發外掛程式，所以您不必，也**不應該**包含ASF已含有的相依套件，例如`ArchiSteamFarm`、`SteamKit2`或`AngleSharp`。 精簡與ASF共用的相依套件並不是外掛程式運作的必要措施，但這樣能使記憶體使用及外掛程式大小顯著減少，同時使效能增加，因為ASF會與您共用它自己的相依套件，並只載入那些它所不知道的程式庫。
 
-在一般情形下，建議是只封裝ASF不包含的，或與ASF包含版本不同／不相容的程式庫。 Examples of those would be obviously `YourPluginName.dll`, but for example also `Discord.Net.dll` if you decided to depend on it, as ASF doesn't include it itself. Bundling libraries that are shared with ASF can still make sense if you want to ensure API compatibility (e.g. being sure that `AngleSharp` which you depend on in your plugin will always be in version `X` and not the one that ASF ships with), but obviously doing that comes for a price of increased memory/size and worse performance, and therefore should be carefully evaluated.
+在一般情形下，建議是只封裝ASF不包含的，或與ASF包含版本不同／不相容的程式庫。 明顯的範例有`您的外掛程式名稱.dll`；另一個範例是`Discord.Net.dll`，若您決定整合Discord，因ASF並不含有它，故您也需要將它封裝在內。 若您想確保API相容性，那麼與ASF共用的附隨程式庫依然有意義（例如確保您外掛程式中相依的`AngleSharp`永遠處於`X`版本，而不是ASF所搭載的版本）。但顯然這樣做的代價是增加了記憶體／檔案大小，並使效能更差，因此應該要仔細評估。
 
-If you know that the dependency which you need is included in ASF, you can mark it with `IncludeAssets="compile"` as we showed you in the example `csproj` above. 這將會告訴編譯器不發布被引用的程式庫，因為ASF已經將它包含在內。 Likewise, notice that we reference the ASF project with `ExcludeAssets="all" Private="false"` which works in a very similar way - telling the compiler to not produce any ASF files (as the user already has them). This applies only when referencing ASF project, since if you reference a `dll` library, then you're not producing ASF files as part of your plugin.
+若您已知您所需的相依套件已經包含在ASF中，您可以使用`IncludeAssets="compile"`標示它，就如上述範例`csproj`所示。 這將會告訴編譯器不發布被引用的程式庫，因為ASF已經將它包含在內。 同樣地，請注意我們使用了`ExcludeAssets="all" Private="false"`來引用ASF專案，其運作原理非常相似⸺告訴編譯器不要產生任何ASF檔案（因為使用者已經擁有它們了）。 這只在引用ASF專案時適用，因為如果您是引用`dll`程式庫，您不會將ASF檔案作為您外掛程式的一部份而產生出來。
 
-If you're confused about above statement and you don't know better, check which `dll` libraries are included in `ASF-generic.zip` package and ensure that your plugin includes only those that are not part of it yet. This will be only `YourPluginName.dll` for the most simple plugins. 若您在執行期間遇到有關某些程式庫的問題，請將那些受影響的程式庫也包含在內。 若一切嘗試都失敗了，您仍可以選擇附隨所有東西。
+若您對上述陳述感到困惑，且您無法理解，請查閱`ASF-generic.zip`套件中含有哪些`dll`程式庫，並確保您的外掛程式只包含那些尚未被包含在內的部分。 對於最簡單的外掛程式來說，這唯一一個會是`您的外掛程式名稱.dll`。 若您在執行期間遇到有關某些程式庫的問題，請將那些受影響的程式庫也包含在內。 若一切嘗試都失敗了，您仍可以選擇附隨所有東西。
 
 ---
 
 ### 本機相依性
 
-原生相依套件是作為特定作業系統組建的一部份生成的，因為主機上沒有可用的.NET執行環境，ASF就需要經由自己的.NET執行環境來執行，該環境附隨於特定作業系統組建的一部份。 為了最小化組建的大小，ASF會修整自己的原生相依性，只包含程式中可能用到的程式碼，這樣就會有效減少執行期間未使用到的部分。 This can create a potential problem for you in regards to your plugin, if suddenly you find out yourself in a situation where your plugin depends on some .NET feature that isn't being used in ASF, and therefore OS-specific builds can't execute it properly, usually throwing `System.MissingMethodException` or `System.Reflection.ReflectionTypeLoadException` in the process. As your plugin grows in size and becomes more and more complex, sooner or later you'll hit the surface that is not covered by our OS-specific build.
+原生相依套件是作為特定作業系統組建的一部份生成的，因為主機上沒有可用的.NET執行環境，ASF就需要經由自己的.NET執行環境來執行，該環境附隨於特定作業系統組建的一部份。 為了最小化組建的大小，ASF會修整自己的原生相依性，只包含程式中可能用到的程式碼，這樣就會有效減少執行期間未使用到的部分。 這可能會給您的外掛程式帶來問題，若您突然發現您的外掛程式相依於ASF中未使用的某些.NET功能，特定作業系統的組建會無法正確執行它，程序通常會擲回`System.MissingMethodException`或`System.Reflection.ReflectionTypeLoadException`。 當您的外掛程式愈趨於龐大且複雜，您遲早會遇到我們適用於特定作業系統的組建版本所無法覆蓋到的範圍。
 
-這對於Generic組建版本而言從來都不是問題，因為它們一開始就不會處理原生相依性（因為它們在主機上擁有完整的執行環境來執行ASF）。 This is why it's a recommended practice to **use your plugin in generic builds exclusively**, but obviously that has its own downside of cutting your plugin from users that are running OS-specific builds of ASF. 若您想知道您遇到的問題是否與原生相依性有關，您也可以使用這個方法來驗證，在ASF Generic組建版本中載入您的外掛程式，並看它是否能夠運作。 如果可以，則說明您的外掛程式已有相依套件，而問題在於原生相依性。
+這對於Generic組建版本而言從來都不是問題，因為它們一開始就不會處理原生相依性（因為它們在主機上擁有完整的執行環境來執行ASF）。 這也是為什麼要**將您的外掛程式只供Generic組建版本使用**，但顯然這具有根本性的缺點，特定作業系統組建的ASF使用者就無法使用您的外掛程式。 若您想知道您遇到的問題是否與原生相依性有關，您也可以使用這個方法來驗證，在ASF Generic組建版本中載入您的外掛程式，並看它是否能夠運作。 如果可以，則說明您的外掛程式已有相依套件，而問題在於原生相依性。
 
-不幸的是，我們不得不做出一個艱難的決定：是將整個執行環境發布成適用於特定作業系統建置的一部分，或是決定刪除其未使用的功能，使得建置檔案比完整版的建置小80 MB以上。 我們選擇了後者，所以您無法讓您的外掛程式直接使用缺少的執行環境功能。 If your project requires access to runtime features that are left out, you have to include full .NET runtime that you depend on, and that means running your plugin in `generic` ASF flavour. 您無法在適用於特定作業系統的組建中執行您的外掛程式，因為那些組建版本缺少您所需的執行環境功能，且.NET執行環境到目前為止還無法支援「合併」您自行提供的原生相依套件。 或許在未來的某一天會有此功能，但目前而言還無法做到。
+不幸的是，我們不得不做出一個艱難的決定：是將整個執行環境發布成適用於特定作業系統建置的一部分，或是決定刪除其未使用的功能，使得建置檔案比完整版的建置小80 MB以上。 我們選擇了後者，所以您無法讓您的外掛程式直接使用缺少的執行環境功能。 若您的專案需要存取被省略的執行環境功能，您就必須包含要相依的完整.NET執行環境，這代表您的外掛程式需要與`Generic` ASF版本一起執行。 您無法在適用於特定作業系統的組建中執行您的外掛程式，因為那些組建版本缺少您所需的執行環境功能，且.NET執行環境到目前為止還無法支援「合併」您自行提供的原生相依套件。 或許在未來的某一天會有此功能，但目前而言還無法做到。
 
-ASF的適用於特定作業系統的組建已含有執行我們官方的外掛程式最基礎的附加功能。 除此之外，這也稍微擴充了大多數基礎外掛程式可以使用的額外相依性。 因此，不是所有外掛程式都需要擔心原生相依性⸺只有那些超出ASF與官方外掛程式的外掛程式才需要去擔憂。 這是額外提供的，因為如果我們不論如何都需要為自己的範例加入額外的本機相依性，我們也可以直接將它們搭載到ASF上，使您能夠更輕易地使用它們。 但很遺憾，這並不總是足夠的。隨著您的外掛程式越來越大也越來越複雜，用到被修整的功能的可能性就會增加。 Therefore, we usually recommend you to run your custom plugins in `generic` ASF flavour exclusively. 您仍然可以手動驗證適用於特定作業系統的ASF組建版本是否具有您的外掛程式功能所需的一切⸺但因為您的外掛程式及我們的ASF都會不斷更新而造成變化，因此維護起來可能會相當困難。
+ASF的適用於特定作業系統的組建已含有執行我們官方的外掛程式最基礎的附加功能。 除此之外，這也稍微擴充了大多數基礎外掛程式可以使用的額外相依性。 因此，不是所有外掛程式都需要擔心原生相依性⸺只有那些超出ASF與官方外掛程式的外掛程式才需要去擔憂。 這是額外提供的，因為如果我們不論如何都需要為自己的範例加入額外的本機相依性，我們也可以直接將它們搭載到ASF上，使您能夠更輕易地使用它們。 但很遺憾，這並不總是足夠的。隨著您的外掛程式越來越大也越來越複雜，用到被修整的功能的可能性就會增加。 因此，我們通常建議您只在`Generic` ASF版本中執行您的自訂外掛程式。 您仍然可以手動驗證適用於特定作業系統的ASF組建版本是否具有您的外掛程式功能所需的一切⸺但因為您的外掛程式及我們的ASF都會不斷更新而造成變化，因此維護起來可能會相當困難。
 
 Sometimes it may be possible to "workaround" missing features by either using alternative options or reimplementing them in your plugin. This is however not always possible or viable, especially if the missing feature comes from third-party dependencies that you include as part of your plugin. You can always try to run your plugin in OS-specific build and attempt to make it work, but it might become too much hassle in the long-run, especially if you want from your code to just work, rather than fight with ASF surface.
 
@@ -145,7 +145,7 @@ The minimum checklist of things that are required for updates to work:
 - You need to declare `RepositoryName`, which defines where the updates are pulled from.
 - You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.
 - `Version` property of the plugin must match tag that it comes from. This means that binary available under tag `1.2.3.4` must present itself as `1.2.3.4`.
-- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files should be available in the root directory within the zip file.
+- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files that include your `IPlugin` classes should be available in the root directory within the zip file.
 
 This will allow the mechanism in ASF to:
 
@@ -167,7 +167,7 @@ Additional notes:
 
 ---
 
-### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates)**
+### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
 
 This interface allows you to implement custom logic for updates if by any reason `IGithubPluginUpdates` is not sufficient to you, for example because you have tags that do not parse to versions, or because you're not using GitHub platform at all.
 

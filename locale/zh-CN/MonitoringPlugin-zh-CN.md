@@ -1,6 +1,6 @@
 # 注意
 
-Monitoring plugin is not available just yet, this is a pre-release wiki page.
+监控插件尚不可用，本页是预览版 Wiki 页面。
 
 ---
 
@@ -13,7 +13,7 @@ Monitoring plugin is not available just yet, this is a pre-release wiki page.
 ## 屏幕截图
 
 <details>
-  <summary>Show</summary>
+  <summary>显示</summary>
 
 ![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/46778d0b-1ee6-4dab-8645-eb179f09468e)
 
@@ -75,4 +75,4 @@ scrape_configs:
 
 ## Grafana 仪表盘
 
-Prometheus 收集到您的统计指标后，您就可以使用 **[Grafana](https://grafana.com)** 来显示数据。 The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can grab the JSON file also from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+Prometheus 收集到您的统计指标后，您就可以使用 **[Grafana](https://grafana.com)** 来显示数据。 此插件自带 `/grafana-dashboard.json` 文件，并通过标准 IPC 机制托管，所以假设您正以默认设置运行 ASF 实例，则可以在[**这里**](http://127.0.0.1:1242/grafana-dashboard.json)下载。 或者，您也可以从我们的[**代码仓库**](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)获取。
