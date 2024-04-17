@@ -54,7 +54,7 @@ Aufgrund der Art dieser Variable, ist es auch möglich einen cryptkey zu setzen,
 
 ---
 
-`--cryptkey-file <path>` oder `--cryptkey-file=<path>` – ASF startet mit dem benutzerdefinierten kryptografischen Schlüssel, der aus der Datei `<path>` gelesen wird. Dies dient dem gleichen Zweck wie `--cryptkey <key>` (oben erklärt) mit dem Unterschied, dass mit dieser Variable der `<key>` aus dem angegebenen `<path>` gelesen wird. Wenn Sie dies zusammen mit `--path` verwenden, sollten Sie zuerst `--path` deklarieren, damit relative Pfade korrekt funktionieren.
+`--cryptkey-file <path>` oder `--cryptkey-file=<path>` – ASF startet mit dem benutzerdefinierten kryptografischen Schlüssel, der aus der Datei `<path>` gelesen wird. Dies dient dem gleichen Zweck wie `--cryptkey <key>` (oben erklärt) mit dem Unterschied, dass mit dieser Variable der `<key>` aus dem angegebenen `<path>` gelesen wird. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
 
 Durch die Natur dieser Option ist, es möglich die Umgebungsvariable `ASF_CRYPTKEY_FILE` für den cryptkey zu bestimmen; welcher für jene angemessen ist, die sensible Details in den Verarbeitungsargumenten vermeiden möchten.
 

@@ -54,7 +54,7 @@ Linux/macOS：
 
 ---
 
-`--cryptkey-file <path>` 或 `--cryptkey-file=<path>`——将从 `<path>` 文件中读取自定义密钥启动 ASF。 这与上文的 `--cryptkey <key>` 效果相同，仅有读取方式不同，此属性的 `<key>` 将会从 `<path>` 文件中读取 。 如果您要与 `--path` 一起使用，请考虑先声明 `--path`，这样相对路径就能正常工作。
+`--cryptkey-file <path>` 或 `--cryptkey-file=<path>`——将从 `<path>` 文件中读取自定义密钥启动 ASF。 这与上文的 `--cryptkey <key>` 效果相同，仅有读取方式不同，此属性的 `<key>` 将会从 `<path>` 文件中读取 。 如果您将此选项与 `--path` 一起使用，则需要考虑到相对路径会根据参数出现的顺序变化，即 `--path` 参数在 `--cryptkey-file` 前后的行为不同。
 
 由于该属性本身的性质，您也可以设置 `ASF_CRYPTKEY_FILE` 环境变量来设置此密钥文件，这更适合想避免在进程参数中暴露敏感信息的用户。
 

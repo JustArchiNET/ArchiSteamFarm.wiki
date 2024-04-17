@@ -1,9 +1,3 @@
-# 注意
-
-監控外掛程式目前無法使用，這是預覽版Wiki頁面。
-
----
-
 # 監控外掛程式
 
 `MonitoringPlugin`是ASF的官方[**外掛程式**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)，它使您能夠透過[**Prometheus**](https://prometheus.io)時間序列資料庫監控ASF程序。

@@ -1,9 +1,3 @@
-# 注意
-
-监控插件尚不可用，本页是预览版 Wiki 页面。
-
----
-
 # 监控插件
 
 `MonitoringPlugin` 是 ASF 官方[**插件**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-CN)，它允许您通过 **[Prometheus](https://prometheus.io)** 时间序列数据库监控 ASF 进程。

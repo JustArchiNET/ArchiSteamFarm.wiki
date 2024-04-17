@@ -1,9 +1,3 @@
-# Note
-
-Monitoring plugin is not available just yet, this is a pre-release wiki page.
-
----
-
 # MonitoringPlugin
 
 `MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
