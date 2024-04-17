@@ -294,7 +294,7 @@ Unless you have a reason to edit this property, you should keep it at default.
 
 ### `ShutdownIfPossible`
 
-`bool` type with default value of `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+`bool` type with default value of `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
 
 Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
