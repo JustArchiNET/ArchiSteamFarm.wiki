@@ -85,6 +85,7 @@ A configuração global esta localizada no arquivo `ASF.json` e tem a seguinte e
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ Tipo `byte` com o valor padrão `0`. Esta propriedade define o modo de atualiza�
 As atualizações dos plugins são realizadas por padrão juntamente com a rotina de atualização do ASF - **[`UpdateChannel`](#updatechannel)** e **[`UpdatePeriod`](#updateperiod)**. Os mecanismos de atualização padrão do ASF, como o comando `update`, também acionarão a atualização opcional dos plugins. Caso, em vez disso, você desejar atualizar os plugins manualmente sem atualizar a versão do ASF ao mesmo tempo, o comando `updateplugins` oferece essa possibilidade.
 
 A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+
+---
+
+### `ShutdownIfPossible`
+
+Tipo `bool` com o valor padrão `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 
@@ -507,7 +516,7 @@ Tipo `string` com o valor padrão `null`. Similar a `CustomGamePlayedWhileFarmin
 
 ### `Enabled`
 
-Tipo `bool` com o valor padrão `false`. Essa propriedade define se o bot está habilitado. Uma conta bot habilitada (`true`) vai ser iniciada automaticamente quado o ASF for iniciado, enquanto uma conta bot desabilitada (`false`) terá que ser iniciada manualmente. Por padrão, todo bot é desabilitado, então provavelmente você vai querer mudar essa propriedade para `true` para todos os bots que devem ser iniciados automaticamente.
+Tipo `bool` com valor padrão `false`. Essa propriedade define se o bot está habilitado. Uma conta bot habilitada (`true`) vai ser iniciada automaticamente quado o ASF for iniciado, enquanto uma conta bot desabilitada (`false`) terá que ser iniciada manualmente. Por padrão, todo bot é desabilitado, então provavelmente você vai querer mudar essa propriedade para `true` para todos os bots que devem ser iniciados automaticamente.
 
 ---
 

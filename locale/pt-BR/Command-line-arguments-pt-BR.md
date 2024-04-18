@@ -125,16 +125,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # O mesmo que a
 
 ---
 
-`--process-required` - declarar este opção desabilitará o comportamento padrão do ASF de desligar quando nenhum bot estiver em execução. O fato dele não se desligar é especialmente útil em combinação com o **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR)**, onde a maioria dos usuários vai querer que os serviços web continuem sendo executados independente da quantidade de bots que estejam habilitados. Se você estiver usando a opção IPC ou precisa que o processo ASF seja executado o tempo todo até que você mesmo o feche, esta é a opção certa.
-
-Se você não pretende usar o IPC, esta opção será um tanto inútil já que você pode simplesmente iniciar o processo novamente quando necessário (ao contrário do servidor web do ASF, onde você precisa que ele esteja sempre preparado para receber comandos).
-
----
-
 `--service` - esta opção é usada principalmente pelo nosso serviço `systemd` e força o `Headless` para `true`. A menos que você tenha uma necessidade específica, você deve marcar a propriedade `Headless` diretamente na sua configuração. Essa opção está aqui para que nosso serviço `systemd` não precise tocar na sua configuração global para adaptá-la ao seu próprio ambiente. Claro, se você tem uma necessidade semelhante, então você também pode fazer uso desta opção (caso contrário é melhor usar a propriedade de configuração global).
 
 ---
 
-`--system-required` - declarar esse opção fará com que o ASF tente sinalizar para o sistema operacional que o processo precisa que o sistema continue rodando o tempo todo. Atualmente essa opção tem efeito apenas no Windows e ele previne que seu sistema entre no modo de suspensão enquanto o processo está sendo executado. Isso pode ser especialmente útil quando você deixar seu PC ou notebook coletando cartas durante a noite, pois o ASF será capaz de manter seu sistema ativo enquanto estiver coletando e, quando o ASF terminar, ele vai se desligar como de costume e permitir que seu sistema entre modo de suspensão novamente, economizando energia imediatamente após o termino da coleta.
-
-Tenha em mente que para o ASF desligar sozinho você precisa de outras configurações — evitando especialmente `--process-required` e garantir que todos os seus bots estejam seguindo `ShutdownOnFarmingFinished` em suas `FarmingPreferences`. Claro, o desligamento automático é apenas uma possibilidade para este recurso e não uma exigência, já que você também pode usar esta opção juntamente com `--process-required` fazendo seu sistema ficar ativo infinitamente após iniciar o ASF.
+`--system-required` - declarar esse opção fará com que o ASF tente sinalizar para o sistema operacional que o processo precisa que o sistema continue rodando o tempo todo. Atualmente essa opção tem efeito apenas no Windows e ele previne que seu sistema entre no modo de suspensão enquanto o processo está sendo executado. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.

@@ -81,13 +81,13 @@ Dank der Flexibilität von `systemd` ist es möglich, einen Teil der ASF-Einheit
 In diesem Beispiel möchten wir das Standardverhalten (nur bei Erfolg neu starten) von ASF in `systemd` ändern, um den Neustart auch bei fatalen Abstürzen zu ermöglichen. Wir überschreiben dazu die Funktion `Restart` des `[Service]` vom Standard (`on-success`) und verwenden stattdessen `always`. Führen Sie einfach `systemctl edit ArchiSteamFarm@asf` aus; natürlich muss `asf` durch den Zielbenutzer Ihres Dienstes ersetzt werden. Fügen Sie dann Ihre Änderungen, wie sie von `systemd` angegeben wurden, in den richtigen Abschnitt ein:
 
 ```sh
-### Bearbeite /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Alles zwischen diesem Kommentar und unten wird zur neuen Datei
+### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
 
 [Service]
 Restart=always
 
-### Zeilen werden verworfen
+### Lines below this comment will be discarded
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
@@ -95,7 +95,7 @@ Restart=always
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --process-required --service --system-required
+# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
 # Restart=on-success
 # RestartSec=1s
 # SyslogIdentifier=asf-%i

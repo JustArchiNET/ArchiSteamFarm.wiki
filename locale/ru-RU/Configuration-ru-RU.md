@@ -85,6 +85,7 @@ ASF использует формат **[JSON](https://ru.wikipedia.org/wiki/JSO
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ ASF включает в себя два черных списка по умол�
 Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
+
+---
+
+### `ShutdownIfPossible`
+
+Параметр типа `bool` со значением по-умолчанию `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 
@@ -507,7 +516,7 @@ ASF предоставляет несколько особых переменн�
 
 ### `Enabled`
 
-Параметр типа `bool` со значением по-умолчанию `false`. Этот параметр определяет, что бот включен. Включенный бот (`true`) будет автоматически запускаться при запуске ASF, а выключенный бот (`false`) необходимо запускать вручную. По умолчанию каждый бот выключен, поэтому вы вероятно захотите переключить этот параметр в `true` на всех ботах, которые должны запускаться автоматически.
+Параметр типа `bool` со значением по умолчанию `false`. Этот параметр определяет, что бот включен. Включенный бот (`true`) будет автоматически запускаться при запуске ASF, а выключенный бот (`false`) необходимо запускать вручную. По умолчанию каждый бот выключен, поэтому вы вероятно захотите переключить этот параметр в `true` на всех ботах, которые должны запускаться автоматически.
 
 ---
 

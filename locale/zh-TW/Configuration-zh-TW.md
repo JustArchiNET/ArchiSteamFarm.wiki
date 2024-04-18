@@ -85,6 +85,7 @@ ASF使用&#8203;**[JSON](https://zh.wikipedia.org/zh-tw/JSON)**&#8203;格式來�
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 在預設情形下，外掛程式的更新會與ASF的&#8203;**[`UpdateChannel`](#updatechannel)**&#8203;及&#8203;**[`UpdatePeriod`](#updateperiod)**&#8203;設定一同更新。 標準ASF更新行為如&#8203;`update`&#8203;指令也可以觸發外掛程式的更新。 若您只想手動更新外掛程式，而不同時更新ASF的版本，可以使用&#8203;`updateplugins`&#8203;指令。
 
 除非您有理由編輯此屬性，否則您應維持它為預設值。
+
+---
+
+### `ShutdownIfPossible`
+
+`bool`&#8203;型別，預設值為&#8203;`false`&#8203;。 When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 

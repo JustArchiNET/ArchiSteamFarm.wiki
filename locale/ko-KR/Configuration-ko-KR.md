@@ -85,6 +85,7 @@ In general we strongly recommend using either our ConfigGenerator or ASF-ui, as 
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ As a side note, this value is also used as load-balancing buffer in all ASF-sche
 Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+
+---
+
+### `ShutdownIfPossible`
+
+`bool` 타입으로 기본값은 `false`입니다. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 

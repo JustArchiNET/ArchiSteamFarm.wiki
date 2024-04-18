@@ -81,13 +81,13 @@ ASF_NETWORK_GROUP="my_network_group"
 В этом примере мы хотели бы изменить поведение юнита `systemd` ASF не только после перезапуска при успешном завершении, а также и при фатальных сбоях. Для этого мы переопределим свойство `Restart` в разделе `[Service]` с `on-success` по умолчанию на `always`. Просто запустите `systemctl edit ArchiSteamFarm@asf`, естественно, заменив `asf` целевым пользователем вашего сервиса. Затем добавьте ваши изменения, как указано `systemd` в нужном разделе:
 
 ```sh
-### Редактирование /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Всё отсюда и до комментария ниже станет новым содержимым файла
+### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
 
 [Service]
 Restart=always
 
-### Строки ниже этого комментария будут удалены
+### Lines below this comment will be discarded
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
@@ -95,7 +95,7 @@ Restart=always
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --process-required --service --system-required
+# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
 # Restart=on-success
 # RestartSec=1s
 # SyslogIdentifier=asf-%i

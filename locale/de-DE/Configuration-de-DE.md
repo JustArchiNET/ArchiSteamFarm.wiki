@@ -85,6 +85,7 @@ Die globale Konfiguration befindet sich in der Datei `ASF.json` und hat folgende
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft/Variable definiert den 
 Erweiterungsaktualisierungen werden standardmäßig zusammen mit der ASF-Update-Routine **[`UpdateChannel`](#updatechannel)** und **[`UpdatePeriod`](#updateperiod)** durchgeführt. Standard ASF Update-Mechanismen – wie `Update` Befehl wird auch optionale Erweiterungen aktualisieren. Wenn Sie stattdessen Erweiterungen manuell aktualisieren möchten (ohne die gleichzeitige Prüfung der ASF-Version), bietet Ihnen der Befehl `updateplugins` diese Möglichkeit.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+
+---
+
+### `ShutdownIfPossible`
+
+Typ `bool` mit dem Standardwert `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 

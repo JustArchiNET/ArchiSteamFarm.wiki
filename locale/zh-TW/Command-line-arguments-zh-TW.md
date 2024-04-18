@@ -125,16 +125,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 ---
 
-`--process-required`&#8203;⸺在預設情形下，ASF會在沒有Bot執行時關閉，使用這個開關會停用此行為。 這項功能與&#8203;**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW)**&#8203;一起使用時特別有用，大多數使用者都會希望他們的Web服務不管在多少個Bot啟用時，都能夠正常執行。 若您正在使用IPC，或需要ASF程序一直執行到您手動關閉它，那麼您就該使用此選項。
-
-若您沒有打算執行IPC，則這個選項對您來說沒有用處，因為您可以在需要時重新啟動程序（與始終監聽來傳送指令的ASF Web伺服器相反）。
-
----
-
 `--service`&#8203;⸺這個開關主要由&#8203;`systemd`&#8203;服務所使用，它會強制將&#8203;`Headless`&#8203;設定成&#8203;`true`&#8203;。 除非您有特殊需求，否則您應該直接在設定中設定&#8203;`Headless`&#8203;屬性。 這個開關使&#8203;`systemd`&#8203;服務不需要修改您的全域設定，來適應它的環境。 當然，如果您有類似需求，您也可以使用此開關（否則您最好使用全域設定屬性）。
 
 ---
 
-`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 當您在夜間使用桌機或筆電掛卡時，這個功能是相當實用的，因為ASF將會在掛卡期間讓您的系統保持喚醒狀態。一旦ASF完成掛卡，它會像平常一樣自動關閉，使您的系統可以再次進入睡眠模式，以此節省電力消耗。
-
-請注意，要正確地使ASF自動關閉，您還需要其他設定：特別是避免使用&#8203;`--process-required`&#8203;，並確保您的所有Bot都在&#8203;`FarmingPreferences`&#8203;中設定了&#8203;`ShutdownOnFarmingFinished`&#8203;。 當然，自動關閉只是這個功能的其中一種用法，因為您還可以配合&#8203;`--process-required`&#8203;使用，讓您的系統在ASF啟動之後永遠地保持喚醒狀態。
+`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.

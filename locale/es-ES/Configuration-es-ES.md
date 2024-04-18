@@ -85,6 +85,7 @@ La configuración global se encuentra en el archivo `ASF.json` y tiene la siguie
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ Tipo `byte` con valor predeterminado de `0`. Esta propiedad define el modo de ac
 Las actualizaciones de plugins se realizan por defecto junto con la rutina de actualización de ASF - **[`UpdateChannel`](#updatechannel)** y **[`UpdatePeriod`](#updateperiod)**. Los mecanismos de actualización estándar, como el comando `update`, también activarán la actualización de los plugins opcionales. Si en cambio deseas actualizar los plugins manualmente sin actualizar la versión de ASF, el comando `updateplugins` ofrece dicha posibilidad.
 
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
+
+---
+
+### `ShutdownIfPossible`
+
+Tipo `bool` con valor predeterminado de `false`. Cuando esta opción se encuentra habilitada, ASF intentará terminar el proceso si es posible, es decir, cuando todos tus bots registrados se detengan. Esto puede ser especialmente útil cuando se combina con `ShutdownOnFarmingFinished` en todas tus instancias de bot, ya que así ASF tendrá permitido cerrarse automáticamente cuando el último de tus bots termine de recolectar.
+
+Ya que la expectativa para la mayoría de usuarios es tener el proceso en ejecución en todo momento, por ejemplo, para usar `IPC`, esta opción está deshabilitada por defecto.
 
 ---
 

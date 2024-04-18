@@ -81,13 +81,13 @@ ASF_NETWORK_GROUP="my_network_group"
 在本範例中，我們要修改ASF預設的&#8203;`systemd`&#8203;單元的行為，從只在成功退出時重新啟動，改成在致命崩潰時也重新啟動。 為此，我們將會複寫&#8203;`[Service]`&#8203;下的&#8203;`Restart`&#8203;屬性，從預設的&#8203;`on-success`&#8203;改成&#8203;`always`&#8203;。 只需執行&#8203;`systemctl edit ArchiSteamFarm@asf`&#8203;，將&#8203;`asf`&#8203;取代成您服務實際使用的目標使用者即可。 然後依&#8203;`systemd`&#8203;中的指示，在正確的段落中加入您的改動：
 
 ```sh
-### 編輯 /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### 本處至下方註解間的所有內容，都會加入至檔案中
+### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
 
 [Service]
 Restart=always
 
-### 本條註解下方的內容將被捨棄
+### Lines below this comment will be discarded
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
@@ -95,7 +95,7 @@ Restart=always
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --process-required --service --system-required
+# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
 # Restart=on-success
 # RestartSec=1s
 # SyslogIdentifier=asf-%i

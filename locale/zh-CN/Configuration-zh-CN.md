@@ -59,42 +59,7 @@ ASF 采用 **[JSON](https://en.wikipedia.org/wiki/JSON)** 格式存储其配置�
 全局配置存放于 `ASF.json` 文件中，其结构如下：
 
 ```json
-{
-    "AutoRestart": true,
-    "Blacklist": [],
-    "CommandPrefix": "!",
-    "ConfirmationsLimiterDelay": 10,
-    "ConnectionTimeout": 90,
-    "CurrentCulture": null,
-    "Debug": false,
-    "DefaultBot": null,
-    "FarmingDelay": 15,
-    "FilterBadBots": true,
-    "GiftsLimiterDelay": 1,
-    "Headless": false,
-    "IdleFarmingPeriod": 8,
-    "InventoryLimiterDelay": 4,
-    "IPC": true,
-    "IPCPassword": null,
-    "IPCPasswordFormat": 0,
-    "LicenseID": null,
-    "LoginLimiterDelay": 10,
-    "MaxFarmingTime": 10,
-    "MaxTradeHoldDuration": 15,
-    "MinFarmingDelayAfterBlock": 60,
-    "OptimizationMode": 0,
-    "PluginsUpdateList": [],
-    "PluginsUpdateMode": 0,
-    "SteamMessagePrefix": "/me ",
-    "SteamOwnerID": 0,
-    "SteamProtocols": 7,
-    "UpdateChannel": 1,
-    "UpdatePeriod": 24,
-    "WebLimiterDelay": 300,
-    "WebProxy": null,
-    "WebProxyPassword": null,
-    "WebProxyUsername": null
-}
+
 ```
 
 ---
@@ -288,6 +253,14 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 默认情况下，根据 **[`UpdateChannel`](#updatechannel)** 和 **[`UpdatePeriod`](#updateperiod)**，插件的更新与 ASF 更新操作一起执行。 标准的 ASF 更新机制，例如 `update` 命令也可以触发插件更新。 如果您只想要手动更新插件，而不同时更新 ASF 版本， 则可以使用 `updateplugins` 命令。
 
 除非您有理由编辑此属性，否则应将其保留为默认值。
+
+---
+
+### `ShutdownIfPossible`
+
+这是一个默认值为 `false` 的 `bool` 类型属性。 启用时，ASF 会在可能的情况下——也就是当所有已注册的机器人停止时——尝试关闭进程。 此选项的主要使用方式是与所有机器人实例的 `ShutdownOnFarmingFinished` 配置相结合，这样，当最后一个机器人完成挂卡时，ASF 将被允许自动关闭。
+
+因为大多数用户都期望进程始终运行，例如在使用 `IPC` 时，所以此选项默认禁用。
 
 ---
 

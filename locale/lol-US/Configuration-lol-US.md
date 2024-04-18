@@ -85,6 +85,7 @@ GLOBAL CONFIG IZ LOCATD IN `ASF.json` FILE AN HAS FOLLOWIN STRUCCHUR:
     "OptimizationMode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -288,6 +289,14 @@ UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 UPDATEZ OV PLUGINS R PERFORMD BY DEFAULT ALONG WIF ASF UPDATE ROUTINE - **[`UpdateChannel`](#updatechannel)** AN **[`UpdatePeriod`](#updateperiod)**. STANDARD ASF UPDATE MECHANISMS SUCH AS `update` COMMAND WILL ALSO TRIGGR OPSHUNAL PLUGINS UPDATE. IF INSTEAD UD LIEK 2 UPDATE PLUGINS MANUALLY WITHOUT UPDATIN ASF VERSHUN AT TEH SAME TIEM, `updateplugins` COMMAND OFFERS SUCH POSIBILITY.
 
 UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
+
+---
+
+### `ShutdownIfPossible`
+
+`bool` TYPE WIF DEFAULT VALUE OV `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+
+Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
 
 ---
 

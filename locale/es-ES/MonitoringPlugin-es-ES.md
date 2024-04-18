@@ -1,13 +1,12 @@
 # MonitoringPlugin
 
-`MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
+`MonitoringPlugin` es un **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-es-ES)** oficial de ASF, que te permite monitorear el proceso de ASF a través de la base de datos de serie temporal **[Prometheus](https://prometheus.io)**.
 
 ---
 
 ## Capturas de pantalla
 
-<details>
-  <summary>Show</summary>
+<details>  <summary>Mostrar</summary>
 
 ![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/46778d0b-1ee6-4dab-8645-eb179f09468e)
 
@@ -15,17 +14,17 @@
 
 ---
 
-## Requirements
+## Requisitos
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Debido a **[restricciones técnicas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, este plugin requiere la variante `generic` de ASF.
 
 ---
 
 ## Habilitando el plugin
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+ASF **no** viene con `MonitoringPlugin` empaquetado por defecto, sin embargo, está incluido como una adición opcional en cada versión de ASF. Descarga el plugin desde la **[publicación](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** oficial que coincida con tu versión de ASF, luego crea un directorio `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` dedicado para el plugin, y finalmente extrae ahí el archivo.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+En la próxima ejecución de ASF, los registros indicarán que el plugin ha sido cargado exitosamente a través del mecanismo de registro estándar de ASF. También puedes verificar esto navegando a la URL `/Api/metrics` en tu interfaz IPC. Si estás usando una contraseña para IPC, necesitarás la autorización adecuada, por ejemplo, añadir `?password=<YourIPCPassword>` a la URL `/Api/metrics`. El contenido que verás debería ser similar al siguiente:
 
 ```text
 # TYPE asf_ipc_banned_ips gauge
@@ -43,13 +42,13 @@ asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="f
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+Las métricas relativas a ASF y los bots tienen le prefijo dedicado `asf_` en su nombre. Otras métricas, por ejemplo, relativas a .NET runtime o el `HttpClient` de ASF son generadas automáticamente con base en las reglas universales del proceso .NET y no llevan dicho prefijo.
 
 ---
 
-## Prometheus config
+## Configuración de Prometheus
 
-Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
+Una vez que hayas verificado que el plugin funciona correctamente, puedes añadir una configuración a tu instancia de **[Prometheus](https://prometheus.io)**, tal como:
 
 ```yaml
 scrape_configs:
@@ -63,10 +62,10 @@ scrape_configs:
           - 127.0.0.1:1242
 ```
 
-Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
+Naturalmente, necesitas asegurarte de que tu instancia de **[Prometheus](https://prometheus.io)** es capaz de conectarse con la interfaz IPC de ASF, adapta `password` y `targets` de acuerdo a tu uso. Si no tienes establecida una contraseña para IPC (lo cual no se recomienda), puedes omitir la adición de la sección `params`. En caso de que ejecutes múltiples instancias de ASF con diferentes contraseñas para IPC, puedes añadir configuraciones adicionales, una por instancia, ya que los parámetros de consulta no pueden establecerse por cada objetivo. De lo contrario, puedes declarar varios `targets` si comparten la misma contraseña.
 
 ---
 
 ## Grafana dashboard
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can grab the JSON file also from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+Una vez que tus métricas sean recolectadas por Prometheus, es posible usar **[Grafana](https://grafana.com)** para su visualización. El plugin viene con el archivo `/grafana-dashboard.json` servido por mecanismos estándar de IPC, asumiendo que estás ejecutando tu instancia de ASF con los ajustes predeterminados, puedes descargarlo **[aquí](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternativamente, también puedes tomar el archivo JSON de nuestro **[repositorio](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)**.

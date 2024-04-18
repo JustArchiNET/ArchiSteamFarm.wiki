@@ -125,16 +125,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 ---
 
-`--process-required` - hvis du erklærer denne switch, deaktiveres standard ASF opførsel ved at lukke ned, når ingen bots kører. Ingen auto-shutdown opførsel er især nyttig i kombination med **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**, hvor flertallet af brugere forventer, at deres webservice kører uanset mængden af bots, der er aktiveret. Hvis du bruger IPC-indstilling eller på anden måde har brug for ASF-processen for at køre hele tiden, indtil du selv lukker den, er dette den rigtige mulighed.
-
-Hvis du ikke har hensigt at køre IPC, vil denne indstilling være temmelig ubrugelig for dig, da du bare kan starte processen igen når det er nødvendigt (i modsætning til ASFs webserver, hvor du har brug for, at den lytter hele tiden for at sende kommandoer).
-
----
-
 `--service` - this switch is mainly used by our `systemd` service and forces `Headless` of `true`. Unless you have a particular need, you should instead configure `Headless` property directly in your config. This switch is here so our `systemd` service won't need to touch your global config in order to adapt it to its own environment. Of course, if you have a similar need then you may also make use of this switch (otherwise you're better with global config property).
 
 ---
 
-`--system-required` - Hvis du erklærer denne switch, vil ASF forsøge at signalere operativsystemet om, at processen kræver, at systemet er i gang i hele sin levetid. I øjeblikket har denne switch kun effekt på Windows-maskiner, hvor det vil forbyde dit system at gå i dvaletilstand, så længe processen kører. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's farming, then, once ASF is done, it'll shutdown itself like usual, making your system allowed to enter into sleep mode again, therefore saving power immediately once farming is finished.
-
-Keep in mind that for proper auto-shutdown of ASF you need other settings - especially avoiding `--process-required` and ensuring that all your bots are following `ShutdownOnFarmingFinished` in their `FarmingPreferences`. Of course, auto-shutdown is only a possibility for this feature, not a requirement, since you can also use this flag together with e.g. `--process-required`, effectively making your system awake infinitely after starting ASF.
+`--system-required` - Hvis du erklærer denne switch, vil ASF forsøge at signalere operativsystemet om, at processen kræver, at systemet er i gang i hele sin levetid. I øjeblikket har denne switch kun effekt på Windows-maskiner, hvor det vil forbyde dit system at gå i dvaletilstand, så længe processen kører. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.

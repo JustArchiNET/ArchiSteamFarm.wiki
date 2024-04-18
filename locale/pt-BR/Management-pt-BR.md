@@ -81,13 +81,13 @@ Graças à flexibilidade do `systemd`, é possível substituir parte da unidade 
 Neste exemplo, gostaríamos de modificar o comportamento unitário padrão do ASF `systemd` de reiniciando apenas no sucesso para reiniciando também em falhas fatais. Para fazer isso, Nós sobrescreveremos a propriedade `Restart` em `[Service]` do padrão `on-success` para `always`. Simplesmente execute `systemctl edit ArchiSteamFarm@asf`, substituindo `asf` pelo usuário de destino do seu serviço. Em seguida, adicione as alterações conforme indicado pelo `systemd` na seção adequada:
 
 ```sh
-### Editando /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Tudo que estiver entre está linha e o comentário abaixo se tornará o novo conteúdo do arquivo
+### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
 
 [Service]
 Restart=always
 
-### Linhas abaixo deste comentário serão descartadas
+### Lines below this comment will be discarded
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
@@ -95,7 +95,7 @@ Restart=always
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --process-required --service --system-required
+# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
 # Restart=on-success
 # RestartSec=1s
 # SyslogIdentifier=asf-%i
