@@ -136,17 +136,17 @@ ASF_PATH=/opt/DossierVoulu dotnet /opt/ASF/ArchiSteamFarm.dll # Pareil qu'avec l
 
 
 ```text
-├── /opt
-│     ├── ASF
+├── 📁 /opt
+│     ├── 📁 ASF
 │     │     ├── ArchiSteamFarm.dll
 │     │     └── ...
-│     └── TargetDirectory
-│           ├── config
-│           ├── logs (généré)
-│           ├── plugins (optionnel)
-│           ├── www (optionnel)
-│           ├── log.txt (généré)
-│           └── NLog.config (optionnel)
+│     └── 📁 TargetDirectory
+│           ├── 📁 config
+│           ├── 📁 logs (generated)
+│           ├── 📁 plugins (optional)
+│           ├── 📁 www (optional)
+│           ├── log.txt (generated)
+│           └── NLog.config (optional)
 └── ...
 ```
 

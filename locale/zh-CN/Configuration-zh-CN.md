@@ -877,7 +877,7 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 ASF 采用这种很简单的文件结构：
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

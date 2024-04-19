@@ -913,7 +913,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 ASF использует достаточно простую файловую структуру.
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

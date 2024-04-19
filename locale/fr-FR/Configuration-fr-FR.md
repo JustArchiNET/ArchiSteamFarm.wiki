@@ -914,7 +914,7 @@ Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeu
 ASF utilise une structure de fichier assez simple.
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

@@ -913,7 +913,7 @@ However, some people could be concerned even about this little detail, therefore
 ASF는 꽤 간단한 파일구조를 사용합니다.
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

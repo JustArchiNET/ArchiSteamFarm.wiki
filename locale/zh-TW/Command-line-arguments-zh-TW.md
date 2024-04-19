@@ -54,7 +54,7 @@ Linux/macOS：
 
 ---
 
-`--cryptkey-file<path>`&#8203;或&#8203;`--cryptkey-file=<path>`&#8203;⸺將使用從&#8203;`<path>`&#8203;檔案中讀取的自訂加密金鑰&#8203;`<path>`&#8203;啟動ASF。 這與上述說明的&#8203;`--cryptkey<key>`&#8203;的目的相同。但機制不同，因為此屬性是從&#8203;`<path>`&#8203;讀取&#8203;`<key>`&#8203;。 If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file<path>`&#8203;或&#8203;`--cryptkey-file=<path>`&#8203;⸺將使用從&#8203;`<path>`&#8203;檔案中讀取的自訂加密金鑰&#8203;`<path>`&#8203;啟動ASF。 這與上述說明的&#8203;`--cryptkey<key>`&#8203;的目的相同。但機制不同，因為此屬性是從&#8203;`<path>`&#8203;讀取&#8203;`<key>`&#8203;。 若您將本選項與&#8203;`--path`&#8203;一起使用，需注意相對路徑會依引數的順序而有所不同，例如，將&#8203;`--path`&#8203;放置在&#8203;`--cryptkey-file`&#8203;的前面或後面行為將會不同。
 
 由於此屬性的性質，它還能透過宣告&#8203;`ASF_CRYPTKEY_FILE`&#8203;環境變數來設定cryptkey檔案，這更適合希望在程序引數中，不包含敏感資訊的使用者。
 
@@ -109,15 +109,15 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 ```
 
 ```text
-├── /opt
-│     ├── ASF
+├── 📁 /opt
+│     ├── 📁 ASF
 │     │     ├── ArchiSteamFarm.dll
 │     │     └── ...
-│     └── TargetDirectory
-│           ├── config
-│           ├── logs（自動產生）
-│           ├── plugins（選擇性）
-│           ├── www（選擇性）
+│     └── 📁 TargetDirectory
+│           ├── 📁 config
+│           ├── 📁 logs（自動產生）
+│           ├── 📁 plugins（選擇性）
+│           ├── 📁 www（選擇性）
 │           ├── log.txt（自動產生）
 │           └── NLog.config（選擇性）
 └── ...
@@ -129,4 +129,4 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 ---
 
-`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 當您在晚上使用PC或筆電掛卡時，這將會特別有用，因為ASF會在執行時維持系統在甦醒狀態。

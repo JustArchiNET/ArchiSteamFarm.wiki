@@ -913,7 +913,7 @@ ASF的預設設定是依據最常見的Bot用法，即只交易擴充包及交�
 ASF使用簡單的檔案結構。
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

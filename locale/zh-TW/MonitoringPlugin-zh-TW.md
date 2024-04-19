@@ -16,7 +16,7 @@
 
 ## 需求
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+由於[**技術限制**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-zh-TW#本機相依性)，這個外掛程式需要使用`generic`變體版本的ASF。
 
 ---
 
@@ -46,7 +46,7 @@ Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. O
 
 ---
 
-## Prometheus config
+## Prometheus 設定
 
 Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
 
@@ -66,6 +66,6 @@ Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus
 
 ---
 
-## Grafana dashboard
+## Grafana 儀表板
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can grab the JSON file also from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+在Prometheus收集到您的各項數據後，您就能使用[**Grafana**](https://grafana.com)來視覺化這些資料。 外掛程式自帶了由標準IPC機制提供的`/grafana-dashboard.json`檔案，因此假設您以預設設定執行您的ASF實例，就可以在[**這裡**](http://127.0.0.1:1242/grafana-dashboard.json)下載。 或者，您也可以從我們的[**儲存庫**](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)中抓取。

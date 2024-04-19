@@ -913,14 +913,14 @@ Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belas
 ASF benutzt eine einfache Dateistruktur.
 
 ```text
-├── config
-│   ├── ASF.json
-│   ├── ASF.db
-│   ├── Bot1.json
-│   ├── Bot1.db
-│   ├── Bot2.json
-│   ├── Bot2.db
-│   └── ...
+├── 📁 config
+│     ├── ASF.json
+│     ├── ASF.db
+│     ├── Bot1.json
+│     ├── Bot1.db
+│     ├── Bot2.json
+│     ├── Bot2.db
+│     └── ...
 ├── ArchiSteamFarm.dll
 ├── log.txt
 └── ...

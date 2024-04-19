@@ -913,7 +913,7 @@ Se você não tem certeza de como definir essa propriedade, deixe-a com o valor 
 O ASF usa uma estrutura de arquivos bem simples.
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

@@ -125,22 +125,22 @@ dotnet publish 您外掛程式的名稱 -c "Release" -o "out"
 
 ASF的適用於特定作業系統的組建已含有執行我們官方的外掛程式最基礎的附加功能。 除此之外，這也稍微擴充了大多數基礎外掛程式可以使用的額外相依性。 因此，不是所有外掛程式都需要擔心原生相依性⸺只有那些超出ASF與官方外掛程式的外掛程式才需要去擔憂。 這是額外提供的，因為如果我們不論如何都需要為自己的範例加入額外的本機相依性，我們也可以直接將它們搭載到ASF上，使您能夠更輕易地使用它們。 但很遺憾，這並不總是足夠的。隨著您的外掛程式越來越大也越來越複雜，用到被修整的功能的可能性就會增加。 因此，我們通常建議您只在`Generic` ASF版本中執行您的自訂外掛程式。 您仍然可以手動驗證適用於特定作業系統的ASF組建版本是否具有您的外掛程式功能所需的一切⸺但因為您的外掛程式及我們的ASF都會不斷更新而造成變化，因此維護起來可能會相當困難。
 
-Sometimes it may be possible to "workaround" missing features by either using alternative options or reimplementing them in your plugin. This is however not always possible or viable, especially if the missing feature comes from third-party dependencies that you include as part of your plugin. You can always try to run your plugin in OS-specific build and attempt to make it work, but it might become too much hassle in the long-run, especially if you want from your code to just work, rather than fight with ASF surface.
+有時，透過使用替代選項或在外掛程式中重新實作，或許是獲得缺失功能的變通方法。 但是，這並不總能達成或可行，特別是當缺失的功能來自於您外掛程式所包含的第三方相依項時。 您總能嘗試在適用於特定作業系統的組建中執行您的外掛程式，並試著讓它運作，但長期來看，這樣可能會造成更多麻煩，特別是您想讓程式碼正常運作，而非與ASF對抗時。
 
 ---
 
-## Automatic updates
+## 自動更新
 
-ASF offers you two interfaces for implementing automatic updates in your plugin:
+ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 
-- `IGitHubPluginUpdates` providing you easy way to implement GitHub-based updates similar to general ASF update mechanism
-- `IPluginUpdates` providing you lower-level functionality that allows for custom update mechanism, if you require something more complex
+- `IGitHubPluginUpdates`提供您基於GitHub的簡易實作方法，與我們ASF的更新機制相似
+- `IPluginUpdates`提供您底層功能，使您能夠在更複雜的情形下自訂更新機制
 
 ---
 
-### **[`IGithubPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)**
+### [**`IGithubPluginUpdates`**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)
 
-The minimum checklist of things that are required for updates to work:
+使更新能夠正常運作的檢查清單如下：
 
 - You need to declare `RepositoryName`, which defines where the updates are pulled from.
 - You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.

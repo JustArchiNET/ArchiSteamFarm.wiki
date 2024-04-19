@@ -913,7 +913,7 @@ ASF 預設基於機器人的最常見用法，僅交易擴充包和交易卡片�
 ASF 使用的檔結構相當簡單。
 
 ```text
-├── config
+├── 📁 config
 │     ├── ASF.json
 │     ├── ASF.db
 │     ├── Bot1.json

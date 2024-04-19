@@ -109,16 +109,16 @@ ASF_PATH=/opt/DirectorDorit dotnet /opt/ASF/ArchiSteamFarm.dll # La fel ca varia
 ```
 
 ```text
-├── /opt
-│     ├── ASF
+├── 📁 /opt
+│     ├── 📁 ASF
 │     │     ├── ArchiSteamFarm.dll
 │     │     └── ...
-│     └── DirectorDorit
-│           ├── config
-│           ├── logs (generat)
-│           ├── plugins (optional)
-│           ├── www (optional)
-│           ├── log.txt (generat)
+│     └── 📁 TargetDirectory
+│           ├── 📁 config
+│           ├── 📁 logs (generated)
+│           ├── 📁 plugins (optional)
+│           ├── 📁 www (optional)
+│           ├── log.txt (generated)
 │           └── NLog.config (optional)
 └── ...
 ```
