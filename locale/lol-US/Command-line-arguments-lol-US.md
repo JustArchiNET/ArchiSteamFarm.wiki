@@ -54,7 +54,7 @@ DUE 2 TEH NACHUR OV DIS PROPERTY, IZ ALSO POSIBLE 2 SET CRYPTKEY BY DECLARIN `AS
 
 ---
 
-`--cryptkey-file <path>` OR `--cryptkey-file=<path>` - WILL START ASF WIF CUSTOM CRYPTOGRAFIC KEY READ FRUM `<path>` FILE. DIS SERVEZ TEH SAME PURPOSE AS `--cryptkey <key>` EXPLAIND ABOOV, ONLY TEH MECHANISM DIFFERS, AS DIS PROPERTY WILL READ `<key>` FRUM PROVIDD `<path>` INSTEAD. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file <path>` OR `--cryptkey-file=<path>` - WILL START ASF WIF CUSTOM CRYPTOGRAFIC KEY READ FRUM `<path>` FILE. DIS SERVEZ TEH SAME PURPOSE AS `--cryptkey <key>` EXPLAIND ABOOV, ONLY TEH MECHANISM DIFFERS, AS DIS PROPERTY WILL READ `<key>` FRUM PROVIDD `<path>` INSTEAD. IF URE USIN DIS TOGETHR WIF `--path`, CONSIDR TEH FACT DAT RELATIV PATH WILL BE DIFFERENT DEPENDIN ON TEH ORDR OV ARGUMENTS, I.E. WHETHR U SWITCH `--path` BEFORE OR AFTR `--cryptkey-file`.
 
 DUE 2 TEH NACHUR OV DIS PROPERTY, IZ ALSO POSIBLE 2 SET CRYPTKEY FILE BY DECLARIN `ASF_CRYPTKEY_FILE` ENVIRONMENT VARIABLE, WHICH CUD BE MOAR APPROPRIATE 4 PEEPS DAT WUD WANTS 2 AVOID SENSITIV DETAILS IN DA PROCES ARGUMENTS.
 
@@ -115,11 +115,11 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
-│           ├── 📁 logs (generated)
-│           ├── 📁 plugins (optional)
-│           ├── 📁 www (optional)
-│           ├── log.txt (generated)
-│           └── NLog.config (optional)
+│           ├── 📁 logs (GENERATD)
+│           ├── 📁 plugins (OPSHUNAL)
+│           ├── 📁 www (OPSHUNAL)
+│           ├── log.txt (GENERATD)
+│           └── NLog.config (OPSHUNAL)
 └── ...
 ```
 
@@ -129,4 +129,4 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 ---
 
-`--system-required` - DECLARIN DIS SWITCH WILL CAUSE ASF 2 TRY SIGNALIZIN TEH OS DAT TEH PROCES REQUIREZ SISTEM 2 BE UP AN RUNNIN 4 ITZ ENTIRE LIFETIME. CURRENTLY DIS SWITCH HAS EFFECT ONLY ON WINDOWS MACHINEZ WER ITLL FORBID UR SISTEM FRUM GOIN INTO SLEEP MODE AS LONG AS TEH PROCES IZ RUNNIN. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required` - DECLARIN DIS SWITCH WILL CAUSE ASF 2 TRY SIGNALIZIN TEH OS DAT TEH PROCES REQUIREZ SISTEM 2 BE UP AN RUNNIN 4 ITZ ENTIRE LIFETIME. CURRENTLY DIS SWITCH HAS EFFECT ONLY ON WINDOWS MACHINEZ WER ITLL FORBID UR SISTEM FRUM GOIN INTO SLEEP MODE AS LONG AS TEH PROCES IZ RUNNIN. DIS CAN BE PROVEN ESPECIALLY USEFUL WHEN FARMIN ON UR PC OR LAPTOP DURIN NITE, AS ASF WILL BE ABLE 2 KEEP UR SISTEM AWAEK WHILE IZ RUNNIN.

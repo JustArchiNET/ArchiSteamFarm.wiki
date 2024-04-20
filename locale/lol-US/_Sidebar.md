@@ -40,7 +40,7 @@
 * **[🌐 LOCALIZASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-lol-US)**
 * **[📝 LOGGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-lol-US)**
 * **[💾 LOW-MEMS SETUP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-lol-US)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[🕵🏼‍♂️ MONITORINGPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-lol-US)**
 * **[🔌 PLUGINS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)**
 * **[🔐 SECURITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-lol-US)**
 * **[🧩 STEAMTOKENDUMPERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-lol-US)**

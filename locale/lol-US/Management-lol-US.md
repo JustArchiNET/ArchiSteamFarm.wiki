@@ -81,13 +81,13 @@ THX 2 TEH FLEXIBILITY OV `systemd`, IZ POSIBLE 2 OVERWRITE PART OV ASF UNIT WHIL
 IN DIS EXAMPLE, WED LIEK 2 MODIFY DEFAULT ASF `systemd` UNIT BEHAVIOUR FRUM RESTARTIN ONLY ON SUCCES, 2 RESTARTIN ALSO ON FATAL CRASHEZ. IN ORDR 2 DO SO, WELL OVERRIDE `Restart` PROPERTY UNDR `[Service]` FRUM DEFAULT OV `on-success` 2 `always`. SIMPLY EXECUTE `systemctl edit ArchiSteamFarm@asf`, NATURALLY REPLACIN `asf` WIF TEH TARGET USR OV UR SERVICE. DEN ADD UR CHANGEZ AS INDICATD BY `systemd` IN PROPR SECSHUN:
 
 ```sh
-### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Anything between here and the comment below will become the new contents of the file
+### EDITING /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
+### ANYTHIN TWEEN HER AN TEH COMMENT BELOW WILL BECOME TEH NEW CONTENTS OV TEH FILE
 
 [Service]
 Restart=always
 
-### Lines below this comment will be discarded
+### LINEZ BELOW DIS COMMENT WILL BE DISCARDD
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
