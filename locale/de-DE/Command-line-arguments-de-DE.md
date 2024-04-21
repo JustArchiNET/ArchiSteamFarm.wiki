@@ -54,7 +54,7 @@ Aufgrund der Art dieser Variable, ist es auch möglich einen cryptkey zu setzen,
 
 ---
 
-`--cryptkey-file <path>` oder `--cryptkey-file=<path>` – ASF startet mit dem benutzerdefinierten kryptografischen Schlüssel, der aus der Datei `<path>` gelesen wird. Dies dient dem gleichen Zweck wie `--cryptkey <key>` (oben erklärt) mit dem Unterschied, dass mit dieser Variable der `<key>` aus dem angegebenen `<path>` gelesen wird. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file <path>` oder `--cryptkey-file=<path>` – ASF startet mit dem benutzerdefinierten kryptografischen Schlüssel, der aus der Datei `<path>` gelesen wird. Dies dient dem gleichen Zweck wie `--cryptkey <key>` (oben erklärt) mit dem Unterschied, dass mit dieser Variable der `<key>` aus dem angegebenen `<path>` gelesen wird. Wenn Sie dies zusammen mit `--path` verwenden, behalten Sie die Tatsache, dass der relative Pfad basierend auf der Reihenfolge der Argumente unterschiedlich sein wird, im Kopf. Beispielsweise je nachdem, ob Sie `--path` vor oder nach `--cryptkey-file` ändern.
 
 Durch die Natur dieser Option ist, es möglich die Umgebungsvariable `ASF_CRYPTKEY_FILE` für den cryptkey zu bestimmen; welcher für jene angemessen ist, die sensible Details in den Verarbeitungsargumenten vermeiden möchten.
 
@@ -129,4 +129,4 @@ ASF_PATH=/opt/Zielverzeichnis dotnet /opt/ASF/ArchiSteamFarm.dll #Identisch mit 
 
 ---
 
-`--system-required` – Die Verwendung dieser Option veranlasst ASF, dem Betriebssystem zu signalisieren, dass das System für die gesamte Lebensdauer des Prozesses betriebsbereit sein muss. Derzeit hat dieser Schalter nur Auswirkungen auf Windows-Geräte, auf denen es Ihrem System untersagt, in den Schlafmodus zu gehen, solange der Prozess läuft. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required` – Die Verwendung dieser Option veranlasst ASF, dem Betriebssystem zu signalisieren, dass das System für die gesamte Lebensdauer des Prozesses betriebsbereit sein muss. Derzeit hat dieser Schalter nur Auswirkungen auf Windows-Geräte, auf denen es Ihrem System untersagt, in den Schlafmodus zu gehen, solange der Prozess läuft. Dies ist besonders nützlich, wenn sie Ihren PC oder Laptop während der Nacht verwenden wollen, da es ASF befähigt den Schlafzustand des Systems zu verhindern, während es läuft.

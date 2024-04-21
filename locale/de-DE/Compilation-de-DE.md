@@ -32,7 +32,7 @@ Sie können auch das betriebssystemspezifische .NET Paket erstellen, falls es ei
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Natürlich sollten Sie `linux-x64` durch eine Betriebssystemarchitektur ersetzen, die Sie anvisieren, z. B. `win-x64`. Auch in diesem Build werden Aktualisierungen deaktiviert sein. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Natürlich sollten Sie `linux-x64` durch eine Betriebssystemarchitektur ersetzen, die Sie anvisieren, z. B. `win-x64`. Auch in diesem Build werden Aktualisierungen deaktiviert sein. Bei der Kompilierung mit `--self-contained` können Sie ebenfalls zwei weitere Optionen verwenden: `-p:PublishTrimmed=true`, was eine beschnittene Datei produzieren wird, während `-p:PublishSingleFile=true` nur eine einzige Datei produzieren wird. Beide Optionen hinzuzufügen, resultiert in denselben Einstellungen die wir für unsere eigene Kompilierung verwenden.
 
 ### ASF-UI
 
@@ -62,7 +62,7 @@ Alternativ können Sie ASF-ui einfach erstellen (entweder manuell oder mit Hilfe
 
 Wenn Sie ASF-Quelltext bearbeiten möchten, können Sie zu diesem Zweck jede .NET kompatible IDE verwenden, obwohl selbst das optional ist. Sie können auch mit einem Notepad arbeiten und mit dem oben beschriebenen `dotnet` Befehl kompilieren.
 
-For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
+Für Windows empfehlen wir das **[aktuellste Visual Studio](https://visualstudio.microsoft.com/downloads)** (die gratis Community-Version ist mehr als genug). Alternativ können Sie die **[aktuellste Visual Studio Code](https://code.visualstudio.com/download)** Version nutzen.
 
 Falls Sie stattdessen den ASF-Quelltext unter Linux/macOS arbeiten möchten, empfehlen wir die **[aktuellste Visual Studio Code Version](https://code.visualstudio.com/download)**. Diese Version ist nicht so umfangreich wie das klassische Visual Studio, aber reicht vollkommen aus.
 

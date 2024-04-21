@@ -129,7 +129,7 @@ Sometimes it may be possible to "workaround" missing features by either using al
 
 ---
 
-## Automatic updates
+## Автоматические обновления
 
 ASF offers you two interfaces for implementing automatic updates in your plugin:
 

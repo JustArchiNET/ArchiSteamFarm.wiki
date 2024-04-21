@@ -42,7 +42,7 @@ asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="f
 (...)
 ```
 
-Las métricas relativas a ASF y los bots tienen le prefijo dedicado `asf_` en su nombre. Otras métricas, por ejemplo, relativas a .NET runtime o el `HttpClient` de ASF son generadas automáticamente con base en las reglas universales del proceso .NET y no llevan dicho prefijo.
+Las métricas relativas a ASF y los bots tienen el prefijo dedicado `asf_` en su nombre. Otras métricas, por ejemplo, relativas a .NET runtime o el `HttpClient` de ASF son generadas automáticamente con base en las reglas universales del proceso .NET y no llevan dicho prefijo.
 
 ---
 

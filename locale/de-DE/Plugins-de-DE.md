@@ -2,7 +2,7 @@
 
 ASF bietet Unterstützung für benutzerdefinierte Plugins, die während der Ausführung geladen werden können. Erweiterungen ermöglichen es Ihnen, das ASF-Verhalten anzupassen, z. B. durch Hinzufügen von benutzerdefinierten Befehlen, einer benutzerdefinierten Handelslogik oder der vollständigen Integration mit Diensten und APIs von Drittanbietern.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Diese Seite beschreibt ASF-Erweiterungen aus einer Nutzerperspektive - Erklärung, Verwendung und Ähnliches. Wenn sie an einer Entwicklerperspektive interessiert sind, folgen sie **[diesem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** link.
 
 ---
 
@@ -22,6 +22,6 @@ Sie finden einige der vorgestellten Erweiterungen in unserem Abschnitt **[Dritta
 
 ## Kompabilität
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Basierend auf der Komplexität der Erweiterung, ihres Umfangs und einer Menge anderer Faktoren, ist es möglich, dass Sie genötigt sind, anstatt der sonst empfohlenen **[betriebssystemspezifischen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**, die **[generische](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)<0> Variante von ASF zu verwenden. Dies ist, weil die betriebssystemspezifischen Varianten nur mit der Kernfunktionalität von ASF selbst kommen und die Erweiterung möglicherweise Teile benötigt, die außerhalb des Hauptfokus fallen, wodurch es inkompatibel mit den beschnittenen betriebssystemspezifischen Applikationen wird.</p>
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Generell, wenn sie Drittparteienerweiterungen verwenden, empfehlen wir die generische ASF Variante für ein Maximum an Kompatibilität. Allerdings wird dies nicht von allen Erweiterungen benötigt - Bitte lesen Sie die Informationen bezüglich Ihrer Erweiterung um herauszufinden, ob sie die generische ASF Variante benötigen oder nicht.
