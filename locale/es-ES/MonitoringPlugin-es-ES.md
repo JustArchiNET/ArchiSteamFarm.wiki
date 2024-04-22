@@ -27,18 +27,13 @@ ASF **no** viene con `MonitoringPlugin` empaquetado por defecto, sin embargo, es
 En la próxima ejecución de ASF, los registros indicarán que el plugin ha sido cargado exitosamente a través del mecanismo de registro estándar de ASF. También puedes verificar esto navegando a la URL `/Api/metrics` en tu interfaz IPC. Si estás usando una contraseña para IPC, necesitarás la autorización adecuada, por ejemplo, añadir `?password=<YourIPCPassword>` a la URL `/Api/metrics`. El contenido que verás debería ser similar al siguiente:
 
 ```text
-# TYPE asf_ipc_banned_ips gauge
-# HELP asf_ipc_banned_ips Number of IP addresses currently banned by ASFs IPC module
-asf_ipc_banned_ips{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 0 1712215803518
-# TYPE asf_active_plugins gauge
-# HELP asf_active_plugins Number of plugins currently loaded in ASF
-asf_active_plugins{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 4 1712215803518
-# TYPE asf_bots gauge
-# HELP asf_bots Number of bots that are currently loaded in ASF
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="configured"} 5 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="online"} 4 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="offline"} 1 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="farming"} 0 1712215803518
+# TYPE asf_build_info gauge
+# HELP asf_build_info Build information about ASF in form of label values
+asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+
+# TYPE asf_runtime_info gauge
+# HELP asf_runtime_info Runtime information about ASF in form of label values
+asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
 (...)
 ```
 

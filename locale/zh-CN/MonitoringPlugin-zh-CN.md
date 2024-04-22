@@ -28,18 +28,13 @@ ASF 默认**不**打包 `MonitoringPlugin`，但它会作为可选组件包含�
 在 ASF 程序下次启动时，此插件会通过标准的 ASF 日志机制通知您插件已成功启用。 您也可以访问 IPC 接口的 `/Api/metrics` URL，来验证这一点。 如果您使用 IPC 密码，则需要提供正确的身份验证信息，例如，在 `/Api/metrics` URL 后面添加 `?password=<密码>`。 您看到的内容应该类似这样：
 
 ```text
-# TYPE asf_ipc_banned_ips gauge
-# HELP asf_ipc_banned_ips Number of IP addresses currently banned by ASFs IPC module
-asf_ipc_banned_ips{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 0 1712215803518
-# TYPE asf_active_plugins gauge
-# HELP asf_active_plugins Number of plugins currently loaded in ASF
-asf_active_plugins{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 4 1712215803518
-# TYPE asf_bots gauge
-# HELP asf_bots Number of bots that are currently loaded in ASF
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="configured"} 5 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="online"} 4 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="offline"} 1 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="farming"} 0 1712215803518
+# TYPE asf_build_info gauge
+# HELP asf_build_info Build information about ASF in form of label values
+asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+
+# TYPE asf_runtime_info gauge
+# HELP asf_runtime_info Runtime information about ASF in form of label values
+asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
 (...)
 ```
 

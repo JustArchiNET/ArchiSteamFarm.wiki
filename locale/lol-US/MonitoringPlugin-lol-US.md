@@ -28,18 +28,13 @@ ASF DOEZ **NOT** COME WIF `MonitoringPlugin` BUNDLD BY DEFAULT, HOWEVR, IZ INCLU
 ON TEH NEXT LAUNCH OV ASF, TEH LOGS WILL INDICATE DAT TEH PLUGIN HAS BEEN SUCCESFULLY LOADD THRU STANDARD ASF LOGGIN MECHANISM. U CAN ALSO VERIFY DIS BY NAVIGATIN 2 `/Api/metrics` URL IN UR IPC INTERFACE. IF U R USIN IPC PASWORD, ULL NED PROPR AUTHORIZASHUN, E.G. APPENDIN `?password=<YourIPCPassword>` 2 TEH `/Api/metrics` URL. TEH CONTENT U C SHUD LOOK SIMILAR 2 BELOW:
 
 ```text
-# TYPE asf_ipc_banned_ips gauge
-# HELP asf_ipc_banned_ips NUMBR OV IP ADDRESEZ CURRENTLY BANND BY ASFS IPC MODULE
-asf_ipc_banned_ips{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 0 1712215803518
-# TYPE asf_active_plugins gauge
-# HELP asf_active_plugins NUMBR OV PLUGINS CURRENTLY LOADD IN ASF
-asf_active_plugins{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21"} 4 1712215803518
-# TYPE asf_bots gauge
-# HELP asf_bots NUMBR OV BOTS DAT R CURRENTLY LOADD IN ASF
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="configured"} 5 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="online"} 4 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="offline"} 1 1712215803518
-asf_bots{otel_scope_name="ArchiSteamFarm",otel_scope_version="6.0.1.21",state="farming"} 0 1712215803518
+# TYPE asf_build_info gauge
+# HELP asf_build_info Build information about ASF in form of label values
+asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+
+# TYPE asf_runtime_info gauge
+# HELP asf_runtime_info Runtime information about ASF in form of label values
+asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
 (...)
 ```
 
