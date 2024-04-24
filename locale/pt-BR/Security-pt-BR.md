@@ -4,31 +4,31 @@
 
 Atualmente o ASF suporta os seguintes métodos de criptografia como definição de `ECryptoMethod`:
 
-| Valor | Nome                             |
-| ----- | -------------------------------- |
-| 0     | PlainText (Texto sem formatação) |
-| 1     | AES                              |
-| 2     | ProtectedDataForCurrentUser      |
-| 3     | EnvironmentVariable              |
-| 4     | Arquivo                          |
+| Valor | Nome                        |
+| ----- | --------------------------- |
+| 0     | PlainText                   |
+| 1     | AES                         |
+| 2     | ProtectedDataForCurrentUser |
+| 3     | EnvironmentVariable         |
+| 4     | File                        |
 
 A descrição e comparação exatas estão disponíveis abaixo.
 
-Para gerar uma senha criptografada, por exemplo, para usar como `SteamPassword` você deve executar o **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `encrypt` com o método de criptografia que você escolheu e sua senha original em texto simples. Depois, coloque a string criptografada que você recebeu na propriedade de configuração `SteamPassword` do bot, e mude o campo `PasswordFormat` para o valor que corresponda ao método de criptografia que você escolheu. Alguns formatos não solicitam o comando `encrypt`, por exemplo, `EnvironmentVariable` ou `File`, apenas coloque o caminho apropriado para eles.
+Para gerar uma senha criptografada, por exemplo, para usar como `SteamPassword` você deve executar o **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR)** `encrypt` com o método de criptografia que você escolheu e sua senha original em texto simples. Depois, coloque a string criptografada que você recebeu na propriedade de configuração `SteamPassword` do bot, e mude o campo `PasswordFormat` para o valor que corresponda ao método de criptografia que você escolheu. Alguns formatos não solicitam o comando `encrypt`, por exemplo, `EnvironmentVariable` ou `File`, apenas coloque o caminho apropriado para eles.
 
 ---
 
-### `PlainText (Texto sem formatação)`
+### `PlainText`
 
-É a forma mais simples e menos segura de salvar uma senha, definido com o valor `0` em `ECryptoMethod`. O ASF vai esperar que a string seja um texto sem formatação - uma senha na sua forma crua. É o método mais fácil de usar, e 100% compatível com todas as configurações, entretanto, sendo a maneira padrão de armazenar segredos, ela é totalmente insegura para um armazenamento seguro.
+É a forma mais simples e menos segura de salvar uma senha, definido com o valor `0` em `ECryptoMethod`. O ASF espera que a string seja um texto simples - uma senha em sua forma direta. É o método mais fácil de usar, e 100% compatível com todas as configurações, entretanto, sendo a maneira padrão de armazenar segredos, ela é totalmente insegura para um armazenamento seguro.
 
 ---
 
 ### `AES`
 
-Considerado seguro pelos padrões de hoje, a forma de armazenamento **[AES](https://pt.wikipedia.org/wiki/Advanced_Encryption_Standard)** é definida como `1` em `ECryptoMethod`. O ASF vai esperar que a string seja uma sequencia de caracteres **[base64-encoded](https://en.wikipedia.org/wiki/Base64)** resultando em um "array byte" criptografado em modelo AES após a tradução, que deve ser posteriormente descriptografado usando o **[vetor de inicialização](https://pt.wikipedia.org/wiki/Vetor_de_inicializa%C3%A7%C3%A3o)** incluso e a chave de descriptografia do ASF.
+Considerado seguro pelos padrões de hoje, a forma de armazenamento **[AES](https://pt.wikipedia.org/wiki/Advanced_Encryption_Standard)** é definida como `1` em `ECryptoMethod`. O ASF espera que a string seja uma sequência de caracteres codificada em **[base64](https://pt.wikipedia.org/wiki/Base64)**, resultando em um array de bytes criptografado com AES após a tradução, que então deve ser descriptografado usando o **[vetor de inicialização](https://pt.wikipedia.org/wiki/Vetor_de_inicializa%C3%A7%C3%A3o)** incluído e a chave de criptografia do ASF.
 
-O método acima garante segurança, desde que, o invasor não conheça a chave de criptografia que o ASF esteja usando para descriptografia e criptografia de senhas. O ASF permite que você especifique a chave através do **[argumento de linha de comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-pt-BR)** `--cryptkey`, que você deve usar para segurança máxima. Se você decidir para omiti-lo, o ASF usará sua própria chave, que é **conhecida** e codificada no aplicativo, ou seja, qualquer um pode reverter a criptografia ASF e obter a senha descriptografada. Isso requer esforço e não é fácil de fazer, mas é possível e é por isso que você deve sempre que possível usar a encriptação `AES` com sua própria `--cryptkey` mantida em segredo. O método AES utilizado pelo ASF fornece segurança suficiente e é um equilíbrio entre a simplicidade do `PlainText` e a complexidade do `ProtectedDataForCurrentUser`, mas é altamente recomendado usá-lo com uma `--cryptkey` personalizada. Se for bem utilizado, garante uma segurança decente para um armazenamento seguro.
+O método acima garante segurança, desde que, o invasor não conheça a chave de criptografia que o ASF esteja usando para descriptografia e criptografia de senhas. O ASF permite que você especifique a chave através do **[argumento de linha de comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-pt-BR)** `--cryptkey`, que você deve usar para segurança máxima. Se você decidir omiti-lo, o ASF usará sua própria chave que é **conhecida** e codificada no aplicativo, o que significa que qualquer pessoa pode reverter a criptografia do ASF e obter a senha descriptografada. Ainda requer algum esforço e não é tão fácil de fazer, mas é possível, por isso você deve quase sempre usar a criptografia `AES` com sua própria `--cryptkey` que é mantida em segredo. O método AES usado no ASF fornece segurança que deve ser satisfatória e é um equilíbrio entre a simplicidade de `PlainText` e a complexidade de `ProtectedDataForCurrentUser`, mas é altamente recomendável usá-lo com um `--cryptkey` personalizado. Caso usado corretamente, garante uma segurança decente para armazenamento seguro.
 
 ---
 
