@@ -50,8 +50,8 @@ scrape_configs:
   - job_name: ArchiSteamFarm
     metrics_path: /Api/metrics
     params:
-      - password:
-          - YourIPCPassword
+      password:
+        - YourIPCPassword
     static_configs:
       - targets:
           - 127.0.0.1:1242
