@@ -142,24 +142,24 @@ ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 
 使更新能夠正常運作的檢查清單如下：
 
-- You need to declare `RepositoryName`, which defines where the updates are pulled from.
-- You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.
-- `Version` property of the plugin must match tag that it comes from. This means that binary available under tag `1.2.3.4` must present itself as `1.2.3.4`.
-- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files that include your `IPlugin` classes should be available in the root directory within the zip file.
+- 您需要宣告`RepositoryName`，定義從哪拉取更新。
+- 您需要使用GitHub提供的標籤及版本功能。 標籤必須是可被剖析的外掛程式版本，例如`1.0.0.0`。
+- 外掛程式的`Version`屬性必須與來源標籤相符。 這代表`1.2.3.4`標籤下的二進制檔案必須將自身標示成`1.2.3.4`。
+- 每個標籤在GitHub上皆擁有對應的版本，且.zip資源檔案中有您外掛程式的二進制檔案。 含有`IPlugin`類別的二進制檔案，應放置於.zip檔的根資料夾中。
 
-This will allow the mechanism in ASF to:
+這會使ASF的機制能夠：
 
-- Resolve current `Version` of your plugin, e.g. `1.0.1`.
-- Use GitHub API to fetch latest `tag` available in `RepositoryName` repo, e.g. `1.0.2`.
-- Determine that `1.0.2` > `1.0.1`, check release of `1.0.2` tag to find `.zip` file with the plugin update.
-- Download that `.zip` file, extract it, and put its content in the directory that included `YourPlugin.dll` before.
-- Restart ASF to load your plugin in `1.0.2` version.
+- 解析您外掛程式的當前`Version`，例如`1.0.1`。
+- 使用GitHub API提取`RepositoryName`儲存庫中可以使用的最新`tag`，例如`1.0.2`。
+- 判斷`1.0.2` > `1.0.1`，檢查帶有`1.0.2`標籤的版本，並找到擁有外掛程式更新的`.zip`檔。
+- 下載該`.zip`檔，解壓縮，並將內容放到先前含有`YourPlugin.dll`的資料夾中。
+- 重新啟動ASF，以載入您的`1.0.2`版本外掛程式。
 
-Additional notes:
+補充說明：
 
-- Plugin updates require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
-- Our plugin template already includes everything you need, simply **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** the plugin to proper values, and it'll work out of the box.
-- You can use combination of latest release as well as pre-releases, they'll be used as per `UpdateChannel` the user has defined.
+- 外掛程式更新需要適當的ASF設定值，即[**`PluginsUpdateMode`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatemode外掛程式更新模式)和／或[**`PluginsUpdateList`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatelist外掛程式更新清單)。
+- 我們的外掛程式模板已包含了您需要的一切，只需將外掛程式[**重新命名**](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)成適當的值就能立即使用。
+- 您可以適切地使用最新版本及預覽版本，它們會依使用者設定的`UpdateChannel`被選擇。
 - There is `CanUpdate` boolean property you can override for disabling/enabling plugins update on your side, for example if you want to skip updates temporarily, or through any other reason.
 - It's possible to have more than one zip file in the release if you want to target different ASF versions. See `GetTargetReleaseAsset()` **[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**, this allows you to have e.g. `MyPlugin-V6.1.zip` as well as `MyPlugin-V6.2.zip` and support both ASF `V6.1.x.x` as well as `V6.2.x.x` at once.
 - If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
