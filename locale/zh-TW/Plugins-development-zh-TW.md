@@ -160,8 +160,8 @@ ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 - 外掛程式更新需要適當的ASF設定值，即[**`PluginsUpdateMode`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatemode外掛程式更新模式)和／或[**`PluginsUpdateList`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatelist外掛程式更新清單)。
 - 我們的外掛程式模板已包含了您需要的一切，只需將外掛程式[**重新命名**](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)成適當的值就能立即使用。
 - 您可以適切地使用最新版本及預覽版本，它們會依使用者設定的`UpdateChannel`被選擇。
-- There is `CanUpdate` boolean property you can override for disabling/enabling plugins update on your side, for example if you want to skip updates temporarily, or through any other reason.
-- It's possible to have more than one zip file in the release if you want to target different ASF versions. See `GetTargetReleaseAsset()` **[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**, this allows you to have e.g. `MyPlugin-V6.1.zip` as well as `MyPlugin-V6.2.zip` and support both ASF `V6.1.x.x` as well as `V6.2.x.x` at once.
+- 您能夠覆寫`CanUpdate`布林屬性來停用／啟用外掛程式更新，例如當您想要暫時跳過更新，或其他任何原因時。
+- 若您想要針對ASF的不同版本，在每個版本中能夠含有多個.zip檔。 查閱`GetTargetReleaseAsset()`[**說明**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)，它使您能夠提供如`MyPlugin-V6.1.zip`或`MyPlugin-V6.2.zip`這樣的檔案，並同時支援ASF`V6.1.x.x`及`V6.2.x.x`。
 - If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
 - If your plugin needs to do some extra work before/after update, you can override `OnPluginUpdateProceeding()` and/or `OnPluginUpdateFinished()` methods.
 

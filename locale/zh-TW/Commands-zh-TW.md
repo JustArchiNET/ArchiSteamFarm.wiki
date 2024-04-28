@@ -251,7 +251,7 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^` 指令中的 Modes 引數
 
-`redeem^`&#8203;指令使您能夠微調使用於兌換單個產品序號情境的模式。 此指令會臨時覆蓋&#8203;`RedeemingPreferences`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#Bot-設定檔)**&#8203;。
+`redeem^`&#8203;指令使您能夠微調使用於兌換單個產品序號情境的模式。 此指令會臨時覆寫&#8203;`RedeemingPreferences`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#Bot-設定檔)**&#8203;。
 
 `<Modes>`&#8203;引數接受多個模式值，通常使用逗號分隔。 可用的模式值如下：
 
@@ -272,7 +272,7 @@ owns ASF app/292030,name/Witcher
 
 `redeem^ primary FF,SI key1,key2,key3`
 
-需要注意的是，進階兌換模式只會替換您&#8203;**在指令中指定**&#8203;的&#8203;`RedeemingPreferences`&#8203;選項。 舉例來說，若您在&#8203;`RedeemingPreferences`&#8203;中啟用了&#8203;`Distributing`&#8203;，那麼無論是否使用&#8203;`FD`&#8203;模式，都不會有任何區別，因為您已經在&#8203;`RedeemingPreferences`&#8203;中啟用了它。 這就是為什麼每個可強制啟用的模式，也會有一個可強制停用的選項。您可以將被停用的選項強制覆蓋成啟用，相反的狀況亦可。
+需要注意的是，進階兌換模式只會覆寫您&#8203;**在指令中指定**&#8203;的&#8203;`RedeemingPreferences`&#8203;選項。 舉例來說，若您在&#8203;`RedeemingPreferences`&#8203;中啟用了&#8203;`Distributing`&#8203;，那麼無論是否使用&#8203;`FD`&#8203;模式，都不會有任何區別，因為您已經在&#8203;`RedeemingPreferences`&#8203;中啟用了它。 這就是為什麼每個可強制啟用的模式，也會有一個可強制停用的選項。您可以將被停用的選項強制覆寫成啟用，相反的狀況亦可。
 
 ---
 
