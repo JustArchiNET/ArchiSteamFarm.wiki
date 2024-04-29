@@ -162,12 +162,12 @@ ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 - 您可以適切地使用最新版本及預覽版本，它們會依使用者設定的`UpdateChannel`被選擇。
 - 您能夠覆寫`CanUpdate`布林屬性來停用／啟用外掛程式更新，例如當您想要暫時跳過更新，或其他任何原因時。
 - 若您想要針對ASF的不同版本，在每個版本中能夠含有多個.zip檔。 查閱`GetTargetReleaseAsset()`[**說明**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)，它使您能夠提供如`MyPlugin-V6.1.zip`或`MyPlugin-V6.2.zip`這樣的檔案，並同時支援ASF`V6.1.x.x`及`V6.2.x.x`。
-- If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
-- If your plugin needs to do some extra work before/after update, you can override `OnPluginUpdateProceeding()` and/or `OnPluginUpdateFinished()` methods.
+- 若上述方式還無法滿足您的需求，且您需要自訂邏輯以選擇正確的`.zip`檔，您能夠覆寫`GetTargetReleaseAsset()`函數並提供所需的檔案給ASF使用。
+- 若您的外掛程式需要在更新前／後做一些額外的行為，您可以覆寫`OnPluginUpdateProceeding()`及／或`OnPluginUpdateFinished()`方法。
 
 ---
 
-### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
+### [**`IPluginUpdates`**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)
 
 This interface allows you to implement custom logic for updates if by any reason `IGithubPluginUpdates` is not sufficient to you, for example because you have tags that do not parse to versions, or because you're not using GitHub platform at all.
 
