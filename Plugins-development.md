@@ -58,7 +58,7 @@ public sealed class YourPluginName : IPlugin {
 	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
 
 	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Meow");
+		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;
 	}
