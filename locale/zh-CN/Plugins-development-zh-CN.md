@@ -58,7 +58,7 @@ public sealed class YourPluginName : IPlugin {
 	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
 
 	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Meow");
+		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;
 	}
@@ -161,7 +161,7 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 - 我们的插件模板已经包含了您需要的一切，只需要把插件[**重命名**](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)为正确的值，就会立即可用。
 - 您可以组合使用最新版本和预发布版本，它们将根据用户设置的 `UpdateChannel` 选择。
 - 您可以覆盖 `CanUpdate` 布尔属性来禁用/启用插件更新，例如，当您需要临时跳过更新，或者因为其他任何原因。
-- 如果您要针对不同 ASF 版本，则一个发行版内可以包含多个 zip 文件。 请查看 `GetTargetReleaseAsset()` **[说明](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**，它允许您提供形如 `MyPlugin-V6.1.zip` 和 `MyPlugin-V6.2.zip` 这样的文件，以同时支持 ASF `V6.1.x.x` 和 `V6.2.x.x`。
+- 如果您要针对不同 ASF 版本，则一个发行版内可以包含多个 zip 文件。 请查看 `GetTargetReleaseAsset()` **[说明](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**。 例如，您可以同时提供 `MyPlugin-V6.0.zip` 和 `MyPlugin.zip` 文件，这会导致 ASF 的 `V6.0.x.x` 版本选择前者，而其他版本则会选择后者。
 - 如果上述情况不能满足需求，您需要自定义逻辑来选择正确的 `.zip` 文件，则可以覆盖 `GetTargetReleaseAsset()` 函数，为 ASF 提供所需的文件。
 - 如果您的插件需要在更新之前或之后做一些额外的操作，则可以覆盖 `OnPluginUpdateProceeding()` 和/或 `OnPluginUpdateFinished()` 方法。
 

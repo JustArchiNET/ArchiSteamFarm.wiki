@@ -58,7 +58,7 @@ public sealed class YourPluginName : IPlugin {
 	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
 
 	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Meow");
+		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;
 	}
@@ -161,7 +161,7 @@ ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 - 我們的外掛程式模板已包含了您需要的一切，只需將外掛程式[**重新命名**](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)成適當的值就能立即使用。
 - 您可以適切地使用最新版本及預覽版本，它們會依使用者設定的`UpdateChannel`被選擇。
 - 您能夠覆寫`CanUpdate`布林屬性來停用／啟用外掛程式更新，例如當您想要暫時跳過更新，或其他任何原因時。
-- 若您想要針對ASF的不同版本，在每個版本中能夠含有多個.zip檔。 查閱`GetTargetReleaseAsset()`[**說明**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)，它使您能夠提供如`MyPlugin-V6.1.zip`或`MyPlugin-V6.2.zip`這樣的檔案，並同時支援ASF`V6.1.x.x`及`V6.2.x.x`。
+- 若您想要針對ASF的不同版本，在每個版本中能夠含有多個.zip檔。 查閱`GetTargetReleaseAsset()`[**說明**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)。 舉例來說，您能夠同時提供`MyPlugin-V6.0.zip`及`MyPlugin.zip`，這能使`V6.0.x.x`版本的ASF選擇前者，而其餘版本的ASF選擇後者。
 - 若上述方式還無法滿足您的需求，且您需要自訂邏輯以選擇正確的`.zip`檔，您能夠覆寫`GetTargetReleaseAsset()`函數並提供所需的檔案給ASF使用。
 - 若您的外掛程式需要在更新前／後做一些額外的行為，您可以覆寫`OnPluginUpdateProceeding()`及／或`OnPluginUpdateFinished()`方法。
 
@@ -169,8 +169,8 @@ ASF提供您兩種介面，可在您的外掛程式實作自動更新：
 
 ### [**`IPluginUpdates`**](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)
 
-This interface allows you to implement custom logic for updates if by any reason `IGithubPluginUpdates` is not sufficient to you, for example because you have tags that do not parse to versions, or because you're not using GitHub platform at all.
+若出於任何原因`IGithubPluginUpdates`無法滿足您的需求，這個介面使您能夠實作自訂更新邏輯，例如您擁有無法被剖析成版本的標籤，或您根本不是在使用GitHub平台時。
 
-There is a single `GetTargetReleaseURL()` function for you to override, which expects from you `Uri?` of target plugin update location. ASF provides you some core variables that relate to the context the function was called with, but other than that, you're responsible to implement everything you need in that function and provide ASF the URL that should be used, or `null` if the update is not available.
+`GetTargetReleaseURL()`函數能夠讓您覆寫，您需要提供目標外掛程式更新位置的`Uri?`。 ASF提供您一些呼叫函數上下文相關的核心變數，但除此之外，您需要自行實作該函數的所有功能，並提供ASF須使用的URL，或在無法使用更新時設定成`null`。
 
-Other than that, it's similar to GitHub updates, where the URL should point to a `.zip` file with the binary files available in the root directory. You also have `OnPluginUpdateProceeding()` and `OnPluginUpdateFinished()` methods available.
+此外，與GitHub更新相似，URL應指向一個在根資料夾中含有二進制檔案的`.zip`檔， 您同樣可以使用`OnPluginUpdateProceeding()`及`OnPluginUpdateFinished()`方法。

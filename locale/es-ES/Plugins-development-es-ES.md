@@ -58,7 +58,7 @@ public sealed class YourPluginName : IPlugin {
 	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
 
 	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Meow");
+		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;
 	}
@@ -161,7 +161,7 @@ Notas adicionales:
 - Nuestra plantilla de plugin ya incluye todo lo que necesitas, simplemente **[renombra](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** el plugin a los valores adecuados, y estará listo para funcionar.
 - Puedes usar una combinación de última versión así como prelanzamientos, serán usados según `UpdateChannel` el canal de actualizaciones que el usuario haya definido.
 - Hay una propiedad booleana `CanUpdate` que puedes modificar para deshabilitar/habilitar las actualizaciones de plugin desde tu lado, por ejemplo si deseas omitir temporalmente las actualizaciones, o por cualquier otra razón.
-- Es posible tener más de un archivo zip en la versión si deseas apuntar a diferentes versiones de ASF. Ve los **[comentarios](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** de `GetTargetReleaseAsset()`, esto te permite tener, por ejemplo, `MyPlugin-V6.1.zip` así como `MyPlugin-V6.2.zip` y dar soporte tanto a ASF `V6.1.x.x` así como `V6.2.x.x` al mismo tiempo.
+- Es posible tener múltiples archivos zip en la versión si deseas apuntar a diferentes versiones de ASF. Ve los **[comentarios](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** `GetTargetReleaseAsset()`. Por ejemplo, puedes tener `MyPlugin-V6.0.zip` así como `MyPlugin.zip`, esto causará que ASF en versión `V6.0.x.x` seleccione el primero, mientras que todas las demás versiones de ASF usarán el segundo.
 - Si lo anterior no es suficiente y necesitas una lógica personalizada para elegir el archivo `.zip` correcto, puedes anular la función `GetTargetReleaseAsset()` y proporcionar el artefacto para que use ASF.
 - Si tu plugin necesita hacer algo de trabajo adicional antes/después de la actualización, puedes modificar los métodos `OnPluginUpdateProceeding()` y/o `OnPluginUpdateFinished()`.
 

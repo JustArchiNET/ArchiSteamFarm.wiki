@@ -58,7 +58,7 @@ public sealed class YourPluginName : IPlugin {
 	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
 
 	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Meow");
+		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;
 	}
@@ -161,7 +161,7 @@ ADDISHUNAL NOTEZ:
 - R PLUGIN TEMPLATE ALREADY INCLUDEZ EVRYTHIN U NED, SIMPLY **[RENAME](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** TEH PLUGIN 2 PROPR VALUEZ, AN ITLL WERK OUT OV TEH BOX.
 - U CAN USE COMBINASHUN OV LATEST RELEASE AS WELL AS PRE-RELEASEZ, THEYLL BE USD AS PER `UpdateChannel` TEH USR HAS DEFIND.
 - THAR IZ `CanUpdate` BOOLEAN PROPERTY U CAN OVERRIDE 4 DISABLIN/ENABLIN PLUGINS UPDATE ON UR SIDE, 4 EXAMPLE IF U WANTS 2 SKIP UPDATEZ TEMPORARILY, OR THRU ANY OTHR REASON.
-- IZ POSIBLE 2 HAS MOAR THAN WAN ZIP FILE IN DA RELEASE IF U WANTS 2 TARGET DIFFERENT ASF VERSHUNS. C `GetTargetReleaseAsset()` **[REMARKZ](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**, DIS ALLOWS U 2 HAS E.G. `MyPlugin-V6.1.zip` AS WELL AS `MyPlugin-V6.2.zip` AN SUPPORT BOTH ASF `V6.1.x.x` AS WELL AS `V6.2.x.x` AT ONCE.
+- It's possible to have multiple zip files in the release if you want to target different ASF versions. See `GetTargetReleaseAsset()` **[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**. For example, you can have `MyPlugin-V6.0.zip` as well as `MyPlugin.zip`, which will cause ASF in version `V6.0.x.x` to pick the first one, while all other ASF versions will use the second one.
 - IF TEH ABOOV IZ NOT SUFFICIENT 2 U AN U REQUIRE CUSTOM LOGIC 4 PICKIN TEH CORRECT `.zip` FILE, U CAN OVERRIDE `GetTargetReleaseAsset()` FUNCSHUN AN PROVIDE TEH ARTIFACT 4 ASF 2 USE.
 - IF UR PLUGIN NEEDZ 2 DO SUM EXTRA WERK BEFORE/AFTR UPDATE, U CAN OVERRIDE `OnPluginUpdateProceeding()` AN/OR `OnPluginUpdateFinished()` METHODZ.
 
