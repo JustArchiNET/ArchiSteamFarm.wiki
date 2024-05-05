@@ -22,9 +22,9 @@
 
 ## 啟用外掛程式
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+預設情形下ASF**不**附隨`MonitoringPlugin`，但它仍作為選擇性的附加元件存在於每個ASF版本中。 從官方[**版本頁面**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)下載符合您ASF版本的外掛程式，然後為該外掛程式建立一個專屬的`plugins/ArchiSteamFarm.OfficialPlugins.Monitoring`資料夾，並將壓縮檔解壓縮至其中。
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+在下次啟動ASF時，外掛程式將會透過標準ASF記錄機制來通知您成功啟用。 您也可以前往IPC介面`/Api/metrics` URL來驗證。 若您使用IPC密碼，您需要提供正確的驗證資訊，例如在`/Api/metrics` URL後面加上`?password=<您的IPC密碼>`。 您看到的內容應該類似下列：
 
 ```text
 # TYPE asf_build_info gauge
@@ -37,13 +37,13 @@ asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixi
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+與ASF及其Bot的指標，會在它們的名稱中含有專屬前綴`asf_`。 其他的指標例如.NET執行環境或ASF的`HttpClient`，是依據通用.NET程序規則自動產生的，並不會帶有此前綴。
 
 ---
 
 ## Prometheus 設定
 
-Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
+在您確認外掛程式正確運作後，可以像這樣在您的[**Prometheus**](https://prometheus.io)實例中新增一個收集設定：
 
 ```yaml
 scrape_configs:
@@ -57,7 +57,7 @@ scrape_configs:
           - 127.0.0.1:1242
 ```
 
-Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
+很明顯您需要確保您代管的[**Prometheus**](https://prometheus.io)實例能夠存取ASF的IPC介面，並依您的實際使用方式填寫`password`及`targets`。 若您並未設定IPC密碼（並不建議這樣做），則能跳過`params`部分。 若您執行多個擁有不同IPC密碼的ASF實例，您可以新增額外的收集設定來對應每個實例，因為無法針對每個實例來設定出查詢參數。 但如果它們使用相同的密碼，您就能直接宣告多個`targets`。
 
 ---
 

@@ -292,11 +292,11 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 ---
 
-### `ShutdownIfPossible`
+### `ShutdownIfPossible（在可能時關閉）`
 
-`bool`&#8203;型別，預設值為&#8203;`false`&#8203;。 When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+`bool`&#8203;型別，預設值為&#8203;`false`&#8203;。 啟用時，ASF將會在能夠的時候，也就是所有登錄的Bot都停止時，嘗試關閉程序。 這在與您所有Bot實例的&#8203;`ShutdownOnFarmingFinished`&#8203;相結合使用時會特別有用，這樣在您的最後一個Bot完成掛卡時，ASF將被允許自動關閉。
 
-Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
+因為大多數使用者都會期望程序始終處於執行狀態，例如在使用&#8203;`IPC`&#8203;時，所以本選項預設為停用。
 
 ---
 
@@ -928,7 +928,7 @@ ASF使用簡單的檔案結構。
 
 若您需要將ASF移動至新的位置，例如其他PC，則只需移動／複製&#8203;`config`&#8203;資料夾就可以了，且這也是「備份ASF」的建議方式，因為您隨時可以從GitHub下載剩餘的（程式）部分，同時也不會有毀壞ASF內部檔案的風險，例如因錯誤備份的方式。
 
-`log.txt`&#8203;檔案儲存著您上一次執行ASF時所產生的紀錄日誌。 本檔案並未包含任何敏感性資訊，在與問題、崩潰相關，或提供上次執行ASF時的資訊時非常有用。 若您遇到的問題或錯誤，我們經常會需要這份檔案。 ASF會自動為您管理這份檔案，但如果您是進階使用者，您也可以進一步調整ASF的&#8203;**[紀錄日誌](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-TW)**&#8203;模組。
+`log.txt`&#8203;檔案儲存著您上一次執行ASF時所產生的紀錄日誌。 本檔案並未包含任何敏感性資訊，在與問題、崩潰相關，或提供上次執行ASF時的資訊時非常有用。 若您遇到了問題或錯誤，我們經常會需要這份檔案。 ASF會自動為您管理這份檔案，但如果您是進階使用者，您也可以進一步調整ASF的&#8203;**[紀錄日誌](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-TW)**&#8203;模組。
 
 `config`&#8203;資料夾是儲存ASF及其他所有Bot的設定檔的地方。
 
