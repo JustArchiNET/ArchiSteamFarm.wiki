@@ -12,7 +12,7 @@ Steam 支持被称作“Escrow”的两步验证系统，在进行各种与帐�
 
 # ASF 两步验证
 
-ASF 2FA 是为 ASF 进程提供 2FA 特性支持的内部模块，包括生成令牌和确认交易。 它的工作原理是复制您已有验证器的密钥，所以您可以同时使用原有验证器和 ASF 2FA。
+ASF 2FA 是为 ASF 进程提供 2FA 特性支持的内部模块，包括生成令牌和确认交易。 It can work in many modes, such as standalone or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
 
 您可以执行 `2fa` [**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)来验证机器人帐户是否已经启用 ASF 2FA。 除非您已经将验证器导入为 ASF 2FA，否则所有标准 `2fa` 命令都是无效的，这意味着您的帐户没有启用 ASF 2FA，因此一些需要此模块的 ASF 高级功能也无法正常运行。
 

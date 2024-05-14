@@ -12,7 +12,7 @@ Neatsižvelgiant į tai, ar naudojate ASF 2FA, ar ne, ASF turi tinkamą logiką 
 
 # ASF 2FA
 
-ASF 2FA yra įtaisytasis modulis, atsakingas už 2FA funkcijų teikimą ASF procesui, pvz., atpažinimo ženklų generavimą ir patvirtinimų priėmimą. Jis veikia dubliuodamas esamą autentifikatoriaus informaciją, kad galėtumėte naudoti esamą autentifikatorių ir ASF 2FA vienu metu.
+ASF 2FA yra įtaisytasis modulis, atsakingas už 2FA funkcijų teikimą ASF procesui, pvz., atpažinimo ženklų generavimą ir patvirtinimų priėmimą. It can work in many modes, such as standalone or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
 
 Galite patikrinti, ar jūsų boto paskyra jau naudoja ASF 2FA, vykdydami `2fa`**[ komandas ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Jei nesate importavę savo autentifikatoriaus kaip ASF 2FA, visos standartinės `2fa` komandos bus neveikiančios, o tai reiškia, kad jūsų paskyra nenaudoja ASF 2FA, todėl jis taip pat negalimas išplėstinėms ASF funkcijoms, kurioms reikalingas modulio veikimas.
 

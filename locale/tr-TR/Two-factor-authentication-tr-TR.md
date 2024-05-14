@@ -12,7 +12,7 @@ ASF iki adımlı doğrulamayı kullanıp kullanmadığınızdan bağımsız olar
 
 # ASF 2AD
 
-ASF 2AD, ASF sürecine 2AD işlevleri sağlamaktan sorumlu yerleşik bir modüldür, örneğin onayların oluşturulması ve onayların kabulü. Mevcut kimlik doğrulayıcı bilgilerinizi çoğaltarak çalışır, böylece mevcut kimlik doğrulayıcınızı ve ASF 2AD'yi aynı anda kullanabilirsiniz.
+ASF 2AD, ASF sürecine 2AD işlevleri sağlamaktan sorumlu yerleşik bir modüldür, örneğin onayların oluşturulması ve onayların kabulü. It can work in many modes, such as standalone or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
 
 Bot hesabınızın ASF 2AD'yi zaten kullandığını `2ad` **[komutlarını](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** yürüterek doğrulayabilirsiniz. Doğrulayıcıyı ASF 2AD olarak içe aktarmadığınız sürece, tüm standart ` 2fa ` komutları geçersizdir; bu, hesabınızda ASF 2AD'nin etkin olmadığı anlamına gelir, bu nedenle bu modülü gerektiren bazı gelişmiş ASF özellikleri çalışmayacaktır.
 
