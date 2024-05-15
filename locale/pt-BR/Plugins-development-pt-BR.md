@@ -1,14 +1,14 @@
-# Plugins development
+# Desenvolvimento de plugins
 
-O ASF inclui suporte para plug-ins personalizados que podem ser carregadas durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando comandos e lógicas de troca personalizados ou mesmo uma completa integração com serviços de terceiros e APIs.
+O ASF inclui suporte para plugins personalizados que podem ser carregados durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando, por exemplo, novos comandos, lógicas de troca personalizadas ou ate mesmo uma integração completa com serviços de terceiros e APIs.
 
-This page describes ASF plugins from developers perspective - creating, maintaining, publishing and likewise. If you want to view user's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** instead.
+Esta pagina descreve plugins ASF na perspectiva de desenvolvedor - criando, mantendo, publicando e assim por diante. Se você deseja observar da perspectiva do usuário, veja **[esta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** página.
 
 ---
 
 ## Principal
 
-Plugins are standard .NET libraries that define a class inheriting from common `IPlugin` interface declared in ASF. You can develop plugins entirely independently of mainline ASF and reuse them in current and future ASF versions, as long as internal ASF API remains compatible. Plugin system used in ASF is based on `System.Composition`, formerly known as **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** which allows ASF to discover and load your libraries during runtime.
+Plugins são bibliotecas padrão .NET que definem uma classe herdada da interface comum do `IPlugin` declarada no ASF. Você pode desenvolver plugins inteiramente independentes da linha principal do ASF e reutilizá-los nas versões atuais e futuras do ASF, enquanto a API interna do ASF permanecer compatível. Plugin system used in ASF is based on `System.Composition`, formerly known as **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** which allows ASF to discover and load your libraries during runtime.
 
 ---
 
