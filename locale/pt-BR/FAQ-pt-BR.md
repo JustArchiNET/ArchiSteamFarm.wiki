@@ -26,6 +26,7 @@ Em resumo, as Cartas Colecionáveis são itens que você obtém ao jogar certos 
 Os pontos principais são apresentados aqui novamente, pois geralmente as pessoas não querem concordar com eles e preferem fingir que eles não existem:
 
 - **Você precisa ter o jogo na sua Biblioteca Steam para ser elegível a ganhar cartas dele. Compartilhamento de biblioteca não conta.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Você não pode coletar de um jogo infinitamente, cada jogo tem um número fixo de cartas. Quando você terminar de coletar todas elas (cerca de metade do conjunto completo), o jogo não dará mais cartas. Não importa se você vendeu, trocou, criou insígnias ou esqueceu o que aconteceu com as cartas que você obteve, assim que acabarem as cartas disponíveis para determinado jogo. ele estará concluído.**
 - **Não é possível coletar cartas de jogos F2P (gratuitos para jogar) sem gastar nenhum dinheiro neles. Isso significa jogos permanentemente gratuitos como Team Fortress 2 ou Dota 2. Possuir jogos F2P não te garante cartas.**
 - **Você não pode coletar cartas em [contas limitadas](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), independentemente dos jogos possuídos. Isso foi possível no passado, mas não é mais o caso.**

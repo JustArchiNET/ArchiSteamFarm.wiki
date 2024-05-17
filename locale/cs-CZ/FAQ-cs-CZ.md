@@ -26,6 +26,7 @@ Ve zkratce, Steam karty jsou sbíratelné položky, které můžete získat při
 Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
 
 - **Musíte být vlastníkem hry, abyste byl způsobilý pro získání karet. Rodinné sdílení se nepočítá.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Nemůžete farmit hru donekonečna, každá hra má pevně stanovený počet karet, který lze získat. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. It doesn't matter whether you've sold, traded, crafted or forgot what happened to those cards you've obtained, once you run out of card drops, the game is finished.**
 - **You can't drop cards from F2P games without spending any money in them. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
 - **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games. It was possible in the past, but it's no longer the case.**

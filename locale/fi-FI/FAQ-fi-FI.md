@@ -26,6 +26,7 @@ Lyhyesti sanottuna, Steamin kortit ovat kerättäviä esineitä, joita voit saad
 Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
 
 - **Jos haluat saada pelin kortteja, sinun tulee omistaa se Steam-tililläsi. Steamin Lainaamoa ei lasketa.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Ei voi farmata peliä loputtomasti, jokaisella pelillä on vain tietty määrä korttien pudotuksia. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. It doesn't matter whether you've sold, traded, crafted or forgot what happened to those cards you've obtained, once you run out of card drops, the game is finished.**
 - **Ilmaispelit eivät pudota kortteja, ellet ensin käytä niihin rahaa. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
 - **[Rajoitetuilla tileillä](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A) ei voi saada korttien pudotuksia, omistetuista peleistä riippumatta. Se oli aiemmin mahdollista, mutta näin ei enää ole.**

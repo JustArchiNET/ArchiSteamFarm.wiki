@@ -26,6 +26,7 @@ En resumen, los cromos de Steam son artículos coleccionables para los que eres 
 Los puntos principales se repiten aquí, porque las personas generalmente no quieren aceptarlos y prefieren pretender que no existen:
 
 - **Necesitas poseer el juego en tu cuenta de Steam para poder obtener cromos de él. El préstamo familiar no cuenta.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **No puedes recolectar el juego infinitamente, cada juego tiene un número fijo de cromos a obtener. Una vez que obtienes todos (alrededor de la mitad del set completo), el juego ya no es candidato para recolección. No importa si has vendido, intercambiado, fabricado u olvidado lo que ocurrió con los cromos que obtuviste, una vez que te quedas sin cromos obtenibles, el juego se acabó.**
 - **No puedes obtener cromos de juegos F2P sin gastar dinero en ellos. Esto significa juegos permanentemente F2P como Team Fortress 2 o Dota 2. Poseer juegos F2P no te otorga cromos obtenibles.**
 - **No puedes obtener cromos en [cuentas limitadas](https://help.steampowered.com/es/faqs/view/71D3-35C2-AD96-AA3A), independientemente de los juegos poseídos. Antes era posible, para ya no es el caso.**

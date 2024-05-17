@@ -26,6 +26,7 @@ Ukratko, Steam kartice su itemi koji se sakupljaju i igricama koje posjedujete i
 Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
 
 - **Morate posjedovati igricu na vašem Steam nalogu da bi mogli da dobijate kartice od istih. Porodično podijeljene igrice se ne računaju.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Ne možete farmati neograničen broj kartica, svaka igrica ima određen broj kartica koje možete dobiti. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. Nema veze da li ste ih prodali, razmijenili, napravili bedž ili zaboravili šta se sa njima desilo, kada dobijete sve kartice nećete dobiti ni jednu više.**
 - **Ne možete dobiti kartice iz F2P (besplatnih) igrica ako niste potrošili određenu količinu novca u njima. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
 - **Ne možete dobiti kartice na [limitiranim nalozima](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), bez obzira što ih posjedujete. To je prije bilo moguće, ali nije više.**

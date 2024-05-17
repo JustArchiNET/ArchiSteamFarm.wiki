@@ -26,6 +26,7 @@ Kısacası Steam kartları, belirli bir oyuna sahip olduğunuzda almaya hak kaza
 Temel noktalar burada bir kez daha belirtilmiştir, çünkü insanlar genel olarak onlarla aynı fikirde olmak istemezler ve bunların sanki yokmuş gibi davranmayı tercih ederler:
 
 - **Herhangi bir kart düşüşüne hak kazanabilmek için Steam hesabınızda oyuna sahip olmanız gerekir. Aile paylaşımı kart hakkı vermez.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Oyuna sonsuz bir çiftçilik yapamazsınız, her oyunda sabit sayıda kart düşüşü vardır. Bütün kartları düşürdüğünüzde (tam setin yaklaşık yarısı), oyuna artık çiftçilik yapamazsınız. Aldığınız kartlara ne olduğunu satıp satmadığınız, takas edip etmediğiniz, üretip üretmediğiniz veya unuttuğunuz önemli değil, kart düşüşleriniz bittiğinde çiftçilik biter.**
 - **F2P oyunlarından hiç para harcamadan kart düşüremezsiniz. (The Descendant hariç). Bu, Team Fortress 2 veya Dota 2 gibi kalıcı olarak F2P oyunları anlamına gelir. F2P oyunlarına sahip olmak size kart düşürme hakkı vermez.**
 - **Sahip olunan oyunlardan bağımsız olarak [sınırlı hesaba](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A) sahipseniz kart düşüremezsiniz. Geçmişte mümkündü, ancak artık mümkün değil.**

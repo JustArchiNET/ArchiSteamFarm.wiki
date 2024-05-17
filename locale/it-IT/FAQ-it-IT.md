@@ -26,6 +26,7 @@ In breve, le carte di Steam sono oggetti raccoglibili che sei idoneo a ricevere 
 Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
 
 - **Devi possedere il gioco sul tuo profilo di Steam per essere idoneo a ricevere ogni carta da esso. La condivisione familiare non conta.**
+- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
 - **Non puoi farmare infinitamente il gioco, ogni gioco ha un numero fisso di carte ottenibili. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. Non importa che tu abbia venduto, scambiato, creato o dimenticato cosa sia successo a quelle carte che hai ottenuto, una volta finite le carte ottenibili, il gioco è finito.**
 - **Non puoi ottenere carte dai giochi F2P senza spendere denaro in essi. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
 - **Non puoi ottenere carte su [profili limitati](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indipendentemente dai giochi posseduti. Era possibile in passato, ma non è più il caso.**
