@@ -87,7 +87,7 @@ In diesem Beispiel möchten wir das Standardverhalten (nur bei Erfolg neu starte
 [Service]
 Restart=always
 
-### Zeilen werden verworfen
+### nachfolgende Zeilen werden verworfen
 
 ### /etc/systemd/system/ArchiSteamFarm@asf.service
 # [Install]
@@ -99,7 +99,7 @@ Restart=always
 # Restart=on-success
 # RestartSec=1s
 # SyslogIdentifier=asf-%i
-# Nutzer=%i
+# User=%i
 # (...)
 ```
 
