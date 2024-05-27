@@ -129,4 +129,4 @@ ASF_PATH=/opt/Zielverzeichnis dotnet /opt/ASF/ArchiSteamFarm.dll #Identisch mit 
 
 ---
 
-`--system-required` – Die Verwendung dieser Option veranlasst ASF, dem Betriebssystem zu signalisieren, dass das System für die gesamte Lebensdauer des Prozesses betriebsbereit sein muss. Derzeit hat dieser Schalter nur Auswirkungen auf Windows-Geräte, auf denen es Ihrem System untersagt, in den Schlafmodus zu gehen, solange der Prozess läuft. Dies ist besonders nützlich, wenn sie Ihren PC oder Laptop während der Nacht verwenden wollen, da es ASF befähigt den Schlafzustand des Systems zu verhindern, während es läuft.
+`--system-required` – Die Verwendung dieser Option veranlasst ASF, dem Betriebssystem zu signalisieren, dass das System für die gesamte Lebensdauer des Prozesses betriebsbereit sein muss. Derzeit hat dieser Schalter nur Auswirkungen auf Windows-Geräte, auf denen es Ihrem System untersagt, in den Schlafmodus zu gehen, solange der Prozess läuft. Dies kann besonders nützlich sein, wenn Sie ASF über Nacht auf Ihrem PC oder Laptop verwenden, da ASF das System davon abhält, in den Ruhemodus zu gelangen.
