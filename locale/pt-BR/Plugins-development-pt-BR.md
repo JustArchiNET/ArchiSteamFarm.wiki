@@ -130,7 +130,7 @@ Sometimes it may be possible to "workaround" missing features by either using al
 
 ---
 
-## Automatic updates
+## Atualizações automáticas
 
 ASF offers you two interfaces for implementing automatic updates in your plugin:
 
@@ -156,7 +156,7 @@ This will allow the mechanism in ASF to:
 - Download that `.zip` file, extract it, and put its content in the directory that included `YourPlugin.dll` before.
 - Restart ASF to load your plugin in `1.0.2` version.
 
-Additional notes:
+Notas adicionais:
 
 - Plugin updates require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
 - Our plugin template already includes everything you need, simply **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** the plugin to proper values, and it'll work out of the box.

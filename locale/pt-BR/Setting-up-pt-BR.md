@@ -27,7 +27,7 @@ O primeiro passo é garantir que seu sistema operacional pode mesmo executar o A
 
 É perfeitamente normal que algumas dependências (ou mesmo todas) já tenham sido instaladas no seu sistema por algum outro software que você use. Ainda assim, você deve garantir executando o instalador apropriado para seu sistema operacional - sem essas dependências o ASF não vai nem iniciar.
 
-Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF.
+Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. Você só precisa dos pre requisitos do .NET(dependencias) para rodar .NET runtime incluido no ASF.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** para Windows 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** para Windows 32-bit)
@@ -127,7 +127,7 @@ Parabéns! Você acabou de terminar a configuração básica de um bot ASF. Nós
 
 ### Executando o ASF
 
-Agora você está pronto para abrir o programa pela primeira vez. Simplesmente clique duas vezes no executável `ArchiSteamFarm` na pasta ASF. You can also start it from the console.
+Agora você está pronto para abrir o programa pela primeira vez. Simplesmente clique duas vezes no executável `ArchiSteamFarm` na pasta ASF. Você tambem pode iniciar-lo pelo console.
 
 Depois disso, supondo que você instalou todas as dependências listadas na primeira etapa, o ASF deve iniciar corretamente, detectar seu primeiro bot (se você não se esqueceu de colocar o arquivo de configuração gerado na pasta `config`) e tentar se conectar:
 
@@ -178,7 +178,7 @@ Assim que fizer isso e abrir o ASF novamente você vai perceber que o Steam agor
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
-This confirms that you've successfully edited your config. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+Isso confirma que você editou sua configuração com êxito. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
 
 A edição das configurações do ASF pode ser feita de uma forma muito fácil usando nosso front-end ASF-ui, que será explicado abaixo.
 
