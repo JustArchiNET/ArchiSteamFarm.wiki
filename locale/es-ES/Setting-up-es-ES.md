@@ -48,7 +48,7 @@ Los nombres de los paquetes dependen de la distribución de Linux que estés usa
 Al menos la mayoría de estas deberían estar disponibles nativamente en tu sistema. La instalación mínima de Debian estable requería solamente `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/es-es/dotnet/core/install/macos)**:
-- Ninguno por ahora, pero debes tener instalada la última versión de macOS, al menos 10.15+
+- Ninguno por ahora, pero debes tener instalada la última versión de macOS, al menos 12.0+
 
 ---
 

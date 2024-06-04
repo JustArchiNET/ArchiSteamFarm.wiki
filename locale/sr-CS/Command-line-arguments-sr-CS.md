@@ -111,15 +111,15 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Isto kao env 
 ```text
 ├── 📁 /opt
 │     ├── 📁 ASF
-│     │     ├── ArchiSteamFarm.dll
+│     │     ├── ⚙️ ArchiSteamFarm.dll
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
 │           ├── 📁 logs (generated)
 │           ├── 📁 plugins (optional)
 │           ├── 📁 www (optional)
-│           ├── log.txt (generated)
-│           └── NLog.config (optional)
+│           ├── 📄 log.txt (generated)
+│           └── 📄 NLog.config (optional)
 └── ...
 ```
 

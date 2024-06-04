@@ -48,7 +48,7 @@
 At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- На даний час додаткових передумов немає, але у вас має бути встановлена остання версія macOS, якнайменше 10.15+
+- На даний час додаткових передумов немає, але у вас має бути встановлена остання версія macOS, якнайменше 12.0+
 
 ---
 

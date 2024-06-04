@@ -111,15 +111,15 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 ```text
 ├── 📁 /opt
 │     ├── 📁 ASF
-│     │     ├── ArchiSteamFarm.dll
+│     │     ├── ⚙️ ArchiSteamFarm.dll
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
-│           ├── 📁 logs (GENERATD)
-│           ├── 📁 plugins (OPSHUNAL)
-│           ├── 📁 www (OPSHUNAL)
-│           ├── log.txt (GENERATD)
-│           └── NLog.config (OPSHUNAL)
+│           ├── 📁 logs (generated)
+│           ├── 📁 plugins (optional)
+│           ├── 📁 www (optional)
+│           ├── 📄 log.txt (generated)
+│           └── 📄 NLog.config (optional)
 └── ...
 ```
 

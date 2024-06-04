@@ -33,8 +33,8 @@ ASF目前擁有以下特定作業系統的變體版本：
 - `linux-arm`&#8203;支援包含glibc 2.23/musl 1.2.2及更新版本的32位元基於ARM（ARMv7+）的GNU/Linux作業系統。 這個變體版本涵蓋了例如Raspberry Pi 2（或更新版本的）平台，&#8203;**並不**&#8203;支援較舊的ARM架構，例如Raspberry Pi 0中的ARMv6 & 1，它也不適用於未實作所需GNU/Linux環境的作業系統（例如Android）。
 - `linux-arm64`&#8203;支援包含glibc 2.23/musl 1.2.2及更新版本的64位元基於ARM（ARMv8）的GNU/Linux作業系統。 這個變體版本涵蓋了例如Raspberry Pi 3（或更新版本的）平台，&#8203;**並不**&#8203;支援未具備所需64位元函式庫的32位元作業系統（例如32位元的Raspberry Pi OS），它也不適用於未實作所需GNU/Linux環境的作業系統（例如Android）。
 - `linux-x64`&#8203;支援包含glibc 2.23/musl 1.2.2及更新版本的64位元的GNU/Linux作業系統。
-- `osx-arm64`&#8203;支援64位元基於ARM（Apple silicon）的macOS 11及更新版本的作業系統。
-- `osx-x64`&#8203;支援64位元的macOS 10.15及更新版本的作業系統。
+- `osx-arm64`&#8203;支援64位元基於ARM（Apple silicon）的macOS 12.0及更新版本的作業系統。
+- `osx-x64`&#8203;支援64位元的macOS 12.0及更新版本的作業系統。
 - `win-arm64`&#8203;支援64位元基於ARM（ARMv8+）的Windows 10、11及更新版本的作業系統。
 - `win-x64`&#8203;支援64位元的Windows 10、11、Server 2012+及更新版本的作業系統。
 

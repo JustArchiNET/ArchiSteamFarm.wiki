@@ -111,15 +111,15 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或者使用�
 ```text
 ├── 📁 /opt
 │     ├── 📁 ASF
-│     │     ├── ArchiSteamFarm.dll
+│     │     ├── ⚙️ ArchiSteamFarm.dll
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
 │           ├── 📁 logs（自动生成）
 │           ├── 📁 plugins（可选）
 │           ├── 📁 www（可选）
-│           ├── log.txt（自动生成）
-│           └── NLog.config（可选）
+│           ├── 📄 log.txt（自动生成）
+│           └── 📄 NLog.config（可选）
 └── ...
 ```
 

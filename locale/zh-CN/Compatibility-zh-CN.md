@@ -33,8 +33,8 @@ ASF 目前提供以下几种 OS-specific 包：
 - `linux-arm`，支持 32 位基于 ARM（ARMv7+）并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 2（或者更新）这类平台，**不**支持更早的 ARM 架构，例如 Raspberry Pi 0 & 1 使用的 ARMv6，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
 - `linux-arm64`，支持 64 位基于 ARM（ARMv8+）并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 3（或者更新）这类平台，**不**支持 32 位操作系统（例如 32 位 Raspberry Pi OS），因为它们缺少所需的 64 位库，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
 - `linux-x64` 支持 64 位并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。
-- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 11 或更新版本的操作系统。
-- `osx-x64` 支持 64 位 macOS 10.15 或更新版本的操作系统。
+- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 12.0 或更新版本的操作系统。
+- `osx-x64` 支持 64 位 macOS 12.0 或更新版本的操作系统。
 - `win-arm64`，支持 64 位 ARM 架构（ARMv8+）的 Windows 10、11 或者更新版本的操作系统。
 - `win-x64`，支持 64 位 Windows 10、11、Server 2012+ 或者更新版本的操作系统。
 
