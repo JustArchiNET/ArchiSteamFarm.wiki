@@ -113,14 +113,7 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 │     ├── 📁 ASF
 │     │     ├── ⚙️ ArchiSteamFarm.dll
 │     │     └── ...
-│     └── 📁 TargetDirectory
-│           ├── 📁 config
-│           ├── 📁 logs (generated)
-│           ├── 📁 plugins (optional)
-│           ├── 📁 www (optional)
-│           ├── 📄 log.txt (generated)
-│           └── 📄 NLog.config (optional)
-└── ...
+├── 📁 /opt │ ├── 📁 ASF │ │ ├── ⚙️ ArchiSteamFarm.dll │ │ └── ...
 ```
 
 ---
