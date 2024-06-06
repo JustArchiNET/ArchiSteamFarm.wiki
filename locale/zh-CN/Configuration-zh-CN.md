@@ -59,7 +59,43 @@ ASF 采用 **[JSON](https://en.wikipedia.org/wiki/JSON)** 格式存储其配置�
 全局配置存放于 `ASF.json` 文件中，其结构如下：
 
 ```json
-
+{
+    "AutoRestart": true,
+    "Blacklist": [],
+    "CommandPrefix": "!",
+    "ConfirmationsLimiterDelay": 10,
+    "ConnectionTimeout": 90,
+    "CurrentCulture": null,
+    "Debug": false,
+    "DefaultBot": null,
+    "FarmingDelay": 15,
+    "FilterBadBots": true,
+    "GiftsLimiterDelay": 1,
+    "Headless": false,
+    "IdleFarmingPeriod": 8,
+    "InventoryLimiterDelay": 4,
+    "IPC": true,
+    "IPCPassword": null,
+    "IPCPasswordFormat": 0,
+    "LicenseID": null,
+    "LoginLimiterDelay": 10,
+    "MaxFarmingTime": 10,
+    "MaxTradeHoldDuration": 15,
+    "MinFarmingDelayAfterBlock": 60,
+    "OptimizationMode": 0,
+    "PluginsUpdateList": [],
+    "PluginsUpdateMode": 0,
+    "ShutdownIfPossible": false,
+    "SteamMessagePrefix": "/me ",
+    "SteamOwnerID": 0,
+    "SteamProtocols": 7,
+    "UpdateChannel": 1,
+    "UpdatePeriod": 24,
+    "WebLimiterDelay": 300,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
+}
 ```
 
 ---
