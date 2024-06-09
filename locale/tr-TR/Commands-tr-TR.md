@@ -15,7 +15,7 @@ Steam sohbeti aracılığıyla yürütülen komutlar, varsayılan olarak `!` ola
 
 ### Etkileşimli konsol
 
-ASF has support for interactive console, as long as you're not running ASF in [**`Headless`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless) mode. Komut modunu etkinleştirmek için `c` tuşuna basıp komutunuzu yazmanız ve enter ile onaylamanız yeterlidir.
+ASF'yi [**`Headless`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless) modunda çalıştırmadığınız sürece ASF, etkileşimli konsol desteğine sahiptir. Komut modunu etkinleştirmek için `c` tuşuna basıp komutunuzu yazmanız ve enter ile onaylamanız yeterlidir.
 
 ![Ekran Görüntüsü](https://i.imgur.com/bH5Gtjq.png)
 
@@ -47,8 +47,8 @@ Komutları çalıştırmanın en gelişmiş ve esnek yolu, kullanıcı etkileşi
 
 | Komut                                                                | Erişim           | Açıklama                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `2fa [Bots]`                                                         | `Master`         | Girilen botlar için geçici **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** kodu oluşturur.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `2fafinalize [Bots] <ActivationCode>`                          | `Master`         | Finalizes process of assigning new **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#creation)** credentials for given bot instances, using SMS/e-mail activation code.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `2fa [Bots]`                                                         | `Master`         | Seçilen botlar için geçici **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** kodu oluşturur.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `2fafinalize [Bots] <ActivationCode>`                          | `Master`         | SMS/e-posta etkinleştirme kodunu kullanarak, seçilen botlar için yeni **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#creation)** giriş bilgileri atama sürecini tamamlar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `2fafinalized [Bots] <ActivationCode>`                         | `Master`         | Imports already-finalized **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#creation)** credentials for given bot instances, using 2FA token for verification.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `2fafinalizedforce [Bots]`                                           | `Master`         | Imports already-finalized **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#creation)** credentials for given bot instances, skipping 2FA token verification.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `2fainit [Bots]`                                                     | `Master`         | Her iki örnek için de yeni **[2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#creation)** kimlik bilgileri atama işlemini başlatır.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -159,15 +159,15 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 `<Settings>` argument accepts **up to 7** different options, separated as usual with standard comma ASF delimiter. Those are, in order:
 
-| Argüman | İsim           | Child of   |
-| ------- | -------------- | ---------- |
-| 1       | Profile        |            |
-| 2       | OwnedGames     | Profile    |
-| 3       | Playtime       | OwnedGames |
-| 4       | FriendsList    | Profile    |
-| 5       | Inventory      | Profile    |
-| 6       | InventoryGifts | Inventory  |
-| 7       | Comments       | Profile    |
+| Argüman | İsim           | Ait Olduğu Üst Grup |
+| ------- | -------------- | ------------------- |
+| 1       | Profile        |                     |
+| 2       | OwnedGames     | Profile             |
+| 3       | Playtime       | OwnedGames          |
+| 4       | FriendsList    | Profile             |
+| 5       | Inventory      | Profile             |
+| 6       | InventoryGifts | Inventory           |
+| 7       | Comments       | Profile             |
 
 For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
@@ -228,20 +228,20 @@ addlicense ASF app/292030,sub/47807
 
 ---
 
-## `owns` games
+## `owns` oyunlar
 
 `owns` command supports several different game types for `<games>` argument that can be used, those are:
 
-| Tip     | Alias | Örnek            | Açıklama                                                                                                                                                                                                                                                                |
-| ------- | ----- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app`   | `a`   | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                  |
-| `sub`   | `s`   | `sub/47807`      | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                 |
-| `regex` | `r`   | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** applying to the game's name, case-sensitive. See the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for complete syntax and more examples. |
-| `name`  | `n`   | `name/Witcher`   | Part of the game's name, case-insensitive.                                                                                                                                                                                                                              |
+| Tip     | Takma Ad | Örnek            | Açıklama                                                                                                                                                                                                                                                                |
+| ------- | -------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app`   | `a`      | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                  |
+| `sub`   | `s`      | `sub/47807`      | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                 |
+| `regex` | `r`      | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** applying to the game's name, case-sensitive. See the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for complete syntax and more examples. |
+| `name`  | `n`      | `name/Witcher`   | Part of the game's name, case-insensitive.                                                                                                                                                                                                                              |
 
 We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you supply invalid type or omit it entirely, ASF will assume that you ask for `app` if your input is a number, and `name` otherwise. You can also query one or more of the games at the same time, using standard ASF `,` delimiter.
 
-Complete command example:
+Tam komut örneği:
 
 ```text
 owns ASF app/292030,name/Witcher
@@ -249,7 +249,7 @@ owns ASF app/292030,name/Witcher
 
 ---
 
-## `redeem^` modes
+## `reedem^` modları
 
 `redeem^` command allows you to fine-tune modes that will be used for one single redeem scenario. This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
@@ -276,13 +276,13 @@ It's important to note that advanced redeem overrides only those `RedeemingPrefe
 
 ---
 
-## `encrypt` command
+## `encrypt` komutu
 
 `encrypt` command allows you to encrypt arbitrary strings using ASF's encryption methods. `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. We recommend to use this command through secure channels (ASF console or IPC interface, which also has a dedicated API endpoint for it), as otherwise sensitive details might get logged by various third-parties (such as chat messages being logged by Steam servers).
 
 ---
 
-## `hash` command
+## `hash` komudu
 
 `hash` command allows you to generate hashes of arbitrary strings using ASF's hashing methods. `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. We recommend to use this command through secure channels (ASF console or IPC interface, which also has a dedicated API endpoint for it), as otherwise sensitive details might get logged by various third-parties (such as chat messages being logged by Steam servers).
 
@@ -311,7 +311,7 @@ General syntax is `input [Bots] <Type> <Value>`.
 
 Let's say that we have a bot that is protected by SteamGuard in non-2FA mode. We want to launch that bot with `Headless` set to `true`.
 
-In order to do that, we need to execute following commands:
+Bunu yapabilmek için aşağıdaki komutları uygulamamız gerekiyor:
 
 `start MySteamGuardBot` -> Bot will attempt to log in, fail due to AuthCode needed, then stop due to running in `Headless` mode. We need this in order to make Steam network send us auth code on our e-mail - if there was no need for that, we'd skip this step entirely.
 
