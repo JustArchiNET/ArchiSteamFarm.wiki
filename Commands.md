@@ -303,7 +303,6 @@ Password | `SteamPassword` bot config property, if missing from config.
 SteamGuard | Auth code sent on your e-mail if you're not using 2FA.
 SteamParentalCode | `SteamParentalCode` bot config property, if missing from config.
 TwoFactorAuthentication | 2FA token generated from your mobile, if you're using 2FA but not ASF 2FA.
-DeviceConfirmation | Determines whether confirmation popup for login was accepted
 
 `<Value>` is value set for given type. Currently all values are strings.
 
