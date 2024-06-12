@@ -303,7 +303,6 @@ owns ASF app/292030,name/Witcher
 | SteamGuard              | 如果您未啟用雙重驗證，驗證碼將以電子郵件的方式發送。                     |
 | SteamParentalCode       | `SteamParentalCode`&#8203; Bot設定屬性，設定檔遺失時使用此值。 |
 | TwoFactorAuthentication | 如果您啟用雙重驗證但並非ASF雙重驗證，雙重驗證權杖將由您的手機生成。            |
-| DeviceConfirmation      | 決定登入確認請求是否已被接受                                 |
 
 `<Value>`&#8203;是要為指定類型設定的值。 目前所有的值都屬於字串。
 

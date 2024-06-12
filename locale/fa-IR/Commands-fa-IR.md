@@ -303,7 +303,6 @@ General syntax is `input [Bots] <Type> <Value>`.
 | SteamGuard              | Auth code sent on your e-mail if you're not using 2FA.                     |
 | SteamParentalCode       | `SteamParentalCode` bot config property, if missing from config.           |
 | TwoFactorAuthentication | 2FA token generated from your mobile, if you're using 2FA but not ASF 2FA. |
-| تایید دستگاه            | تعیین می کند که آیا پنجره تأیید برای ورو پذیرفته شده است یا خیر            |
 
 `<Value>` is value set for given type. Currently all values are strings.
 

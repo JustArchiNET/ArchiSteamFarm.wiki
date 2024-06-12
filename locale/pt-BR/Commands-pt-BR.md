@@ -303,7 +303,6 @@ A sintaxe geral é `input [Bots] <Type> <Value>`.
 | SteamGuard              | Código de autenticação enviado para o seu-email se você não estiver usando o 2FA.            |
 | SteamParentalCode       | Propriedade de configuração do bot `SteamParentalCode`, caso esteja faltando na config.      |
 | TwoFactorAuthentication | Token de 2FA gerado a partir de seu celular, se você estiver usando o 2FA mas não o ASF 2FA. |
-| DeviceConfirmation      | Determina se a janela de confirmação para o login foi aceita                                 |
 
 `<Value>` é o valor definido para o tipo indicado. Atualmente, todos os valores são strings.
 
