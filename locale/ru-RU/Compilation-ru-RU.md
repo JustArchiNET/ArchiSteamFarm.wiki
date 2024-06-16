@@ -32,7 +32,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Разумеется, замените `linux-x64` на нужное вам сочетание ОС и архитектуры, например `win-x64`. Обновления этой сборки также будут отключены. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Разумеется, замените `linux-x64` на нужное вам сочетание ОС и архитектуры, например `win-x64`. Обновления этой сборки также будут отключены. Когда компилируется `--self-conained` вы также можете использовать еще два параметра: `-p:PublishTrimmed=true` в результате даёт сжатый билд, когда `-p:PublishSingleFile=true` в результате даст один файл. Добавление обоих параметров приведет к тем же параметрам, которые мы используем для наших собственных сборок.
 
 ### ASF-ui
 
@@ -62,7 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Или то что
 
 Если вы хотите изменить код ASF, для этой цели вы можете использовать любую совместимую с .NET IDE, хотя даже это необязательно, поскольку вы также можете редактировать код с помощью блокнота и компилировать его командой `dotnet`, как описано выше.
 
-For Windows we recommend **[latest Visual Studio](https://visualstudio.microsoft.com/downloads)** (free community version is more than enough). Alternatively you can use **[latest Visual Studio Code](https://code.visualstudio.com/download)**.
+Для Windows мы рекомендуем **[новейшую Visual Studio](https://visualstudio.microsoft.com/downloads)** (бесплатной community версии будет более чем достаточно). Вы так же можете использовать **[новейший Visual Studio Code](https://code.visualstudio.com/download)**.
 
 Если вы хотите работать с кодом ASF на Linux/macOS, мы рекомендуем **[последнюю версию Visual Studio Code](https://code.visualstudio.com/download)**. Оно не обладает такими возможностями как классическая Visual Studio, но и этого вполне достаточно.
 
