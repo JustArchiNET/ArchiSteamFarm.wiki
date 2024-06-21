@@ -147,9 +147,19 @@ Some commands are also available with their aliases, mostly to save you on typin
 
 `[Bots]` argument is a special variant of plural argument, as in addition to accepting multiple values it also offers extra functionality.
 
-首要的是，您可以使用特殊的關鍵字 `ASF` 來表示「所有機械人」，因此 `status ASF` 命令等同與`status all,your,bots,listed,here` 。 這也可用於輕鬆識別您有權訪問的機械人，因為儘管 `ASF` 關鍵字的目標是所有機械人，但只有您能夠實際發送指令的機械人才會作出響應。
+First and foremost, `[Bots]` argument supports predefined "bot groups", which are defined as below:
 
-`[Bots]` argument supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，如果您有名為 `A, B, C, D, E, F`的機械人，在這種情況下，执行 `status B..E`的效果等於执行 `status B,C,D,E` 。 使用此語法時，ASF將使用字母排序，以决定哪些機械人在指定的範圍內。 Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
+| 名稱            | 描述                                                             |
+| ------------- | -------------------------------------------------------------- |
+| `@all`, `ASF` | All bots defined in the instance                               |
+| `@掛卡`         | Bots that are currently farming                                |
+| `@idle`       | Bots that are currently **not** farming                        |
+| `@離線`         | Bots that are currently **not** connected to the Steam network |
+| `@線上`         | Bots that are currently connected to the Steam network         |
+
+For example, `status ASF` command is equal to `status all,your,bots,listed,here`. 這也可用於輕鬆識別您有權訪問的機械人，因為儘管 `ASF` 關鍵字的目標是所有機械人，但只有您能夠實際發送指令的機械人才會作出響應。 Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
+
+`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，如果您有名為 `A, B, C, D, E, F`的機械人，在這種情況下，执行 `status B..E`的效果等於执行 `status B,C,D,E` 。 使用此語法時，ASF將使用字母排序，以决定哪些機械人在指定的範圍內。 Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
 
 In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. 您可以使用 `r!<Pattern>` 作為機械人名稱來激活正則運算式模式，其中 `r!` 是用於正則運算式匹配的ASF啟動命令，而 `<Pattern>` 是您的正則運算式。 An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). 您可以隨時閱讀這份**[​文檔](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)**，以進一步了解更多可用正則運算式的解釋和示例。
 

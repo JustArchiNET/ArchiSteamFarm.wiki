@@ -147,9 +147,19 @@ SUM COMMANDZ R ALSO AVAILABLE WIF THEIR ALIASEZ, MOSTLY 2 SAVE U ON TYPIN OR AKO
 
 `[Bots]` ARGUMENT IZ SPESHUL VARIANT OV PLURAL ARGUMENT, AS IN ADDISHUN 2 ACCEPTIN MULTIPLE VALUEZ IT ALSO OFFERS EXTRA FUNCSHUNALITY.
 
-FURST AN FOREMOST, THAR IZ SPESHUL `ASF` KEYWORD WHICH ACTS AS "ALL BOTS IN DA PROCES", SO `status ASF` COMMAND IZ EQUAL 2 `status all,your,bots,listed,here`. DIS CAN ALSO BE USD 2 EASILY IDENTIFY TEH BOTS DAT U HAS ACCES 2, AS `ASF` KEYWORD, DESPITE OV TARGETIN ALL BOTS, WILL RESULT IN RESPONSE ONLY FRUM DOSE BOTS DAT U CAN AKSHULLY SEND TEH COMMAND 2.
+First and foremost, `[Bots]` argument supports predefined "bot groups", which are defined as below:
 
-`[Bots]` ARGUMENT SUPPORTS SPESHUL "RANGE" SYNTAX, WHICH ALLOWS U 2 CHOOSE RANGE OV BOTS MOAR EASILY. TEH GENERAL SYNTAX 4 `[Bots]` IN DIS CASE IZ `[FirstBot]..[LastBot]`. AT LEAST WAN OV TEH ARGUMENTS MUST BE DEFIND. WHEN USIN `<FirstBot>..`, ALL BOTS STARTIN FRUM `FirstBot` R AFFECTD. WHEN USIN `..<LastBot>`, ALL BOTS TIL `LastBot` R AFFECTD. WHEN USIN `<FirstBot>..<LastBot>`, ALL BOTS WITHIN RANGE FRUM `FirstBot` TIL `LastBot` R AFFECTD. 4 EXAMPLE, IF U HAS BOTS NAMD `A, B, C, D, E, F`, U CAN EXECUTE `status B..E`, WHICH IZ EQUAL 2 `status B,C,D,E` IN DIS CASE. WHEN USIN DIS SYNTAX, ASF WILL USE ALFABETICAL SORTIN IN ORDR 2 DETERMINE WHICH BOTS R IN UR SPECIFID RANGE. ARGUMENTS MUST BE VALID BOT NAMEZ RECOGNIZD BY ASF, OTHERWIZE RANGE SYNTAX IZ ENTIRELY SKIPPD.
+| NAYM          | DESCRIPSHUN                                                    |
+| ------------- | -------------------------------------------------------------- |
+| `@all`, `ASF` | All bots defined in the instance                               |
+| `@fARMIN`     | Bots that are currently farming                                |
+| `@idle`       | Bots that are currently **not** farming                        |
+| `@offline`    | Bots that are currently **not** connected to the Steam network |
+| `@online`     | Bots that are currently connected to the Steam network         |
+
+For example, `status ASF` command is equal to `status all,your,bots,listed,here`. DIS CAN ALSO BE USD 2 EASILY IDENTIFY TEH BOTS DAT U HAS ACCES 2, AS `ASF` KEYWORD, DESPITE OV TARGETIN ALL BOTS, WILL RESULT IN RESPONSE ONLY FRUM DOSE BOTS DAT U CAN AKSHULLY SEND TEH COMMAND 2. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
+
+`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. TEH GENERAL SYNTAX 4 `[Bots]` IN DIS CASE IZ `[FirstBot]..[LastBot]`. AT LEAST WAN OV TEH ARGUMENTS MUST BE DEFIND. WHEN USIN `<FirstBot>..`, ALL BOTS STARTIN FRUM `FirstBot` R AFFECTD. WHEN USIN `..<LastBot>`, ALL BOTS TIL `LastBot` R AFFECTD. WHEN USIN `<FirstBot>..<LastBot>`, ALL BOTS WITHIN RANGE FRUM `FirstBot` TIL `LastBot` R AFFECTD. 4 EXAMPLE, IF U HAS BOTS NAMD `A, B, C, D, E, F`, U CAN EXECUTE `status B..E`, WHICH IZ EQUAL 2 `status B,C,D,E` IN DIS CASE. WHEN USIN DIS SYNTAX, ASF WILL USE ALFABETICAL SORTIN IN ORDR 2 DETERMINE WHICH BOTS R IN UR SPECIFID RANGE. ARGUMENTS MUST BE VALID BOT NAMEZ RECOGNIZD BY ASF, OTHERWIZE RANGE SYNTAX IZ ENTIRELY SKIPPD.
 
 IN ADDISHUN 2 RANGE SYNTAX ABOOV, `[Bots]` ARGUMENT ALSO SUPPORTS **[REGEX](https://en.wikipedia.org/wiki/Regular_expression)** MATCHIN. U CAN ACTIVATE REGEX PATTERN BY USIN `r!<Pattern>`AS BOT NAYM, WER `r!` IZ ASF ACTIVATOR 4 REGEX MATCHIN, AN `<Pattern>` IZ UR REGEX PATTERN. AN EXAMPLE OV REGEX-BASD BOT COMMAND WUD BE `status r!^\d{3}` WHICH WILL SEND `status` COMMAND 2 BOTS DAT HAS NAYM MADE OUT OV 3 DIGITS (E.G. `123` AN `981`). FEELZ FREE 2 TAEK LOOK AT TEH **[DOCS](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** 4 FURTHR EXPLANASHUN AN MOAR EXAMPLEZ OV AVAILABLE REGEX PATTERNS.
 

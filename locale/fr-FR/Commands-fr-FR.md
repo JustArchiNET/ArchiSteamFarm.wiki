@@ -151,9 +151,19 @@ Some commands are also available with their aliases, mostly to save you on typin
 
 `[Bots]` argument is a special variant of plural argument, as in addition to accepting multiple values it also offers extra functionality.
 
-Tout d’abord, il y a le mot-clé `ASF` spécial qui sert pour « tous les bots dans le processus », donc la commande `status ASF` est égal à `État de tous vos bots répertoriés ici`. Cela peut également être utilisé pour identifier facilement les bots auxquels vous avez accès. En tant que mot clé ` ASF `, malgré le ciblage de tous les bots, seuls les bots auxquels vous pouvez envoyer la commande ne répondent.
+First and foremost, `[Bots]` argument supports predefined "bot groups", which are defined as below:
 
-`[Bots]` argument supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. Par exemple, si vous avez des robots nommés ` A, B, C, D, E, F `, vous pouvez exécuter ` le statut B..E`, ce qui correspond à `. statut B, C, D, E ` dans ce cas. En utilisant cette syntaxe, ASF utilisera un tri alphabétique afin de déterminer les bots qui se trouvent dans la plage spécifiée. Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
+| Nom           | Description                                                    |
+| ------------- | -------------------------------------------------------------- |
+| `@all`, `ASF` | All bots defined in the instance                               |
+| `@farming`    | Bots that are currently farming                                |
+| `@idle`       | Bots that are currently **not** farming                        |
+| `@hors ligne` | Bots that are currently **not** connected to the Steam network |
+| `@en ligne`   | Bots that are currently connected to the Steam network         |
+
+For example, `status ASF` command is equal to `status all,your,bots,listed,here`. Cela peut également être utilisé pour identifier facilement les bots auxquels vous avez accès. En tant que mot clé ` ASF `, malgré le ciblage de tous les bots, seuls les bots auxquels vous pouvez envoyer la commande ne répondent. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
+
+`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. Par exemple, si vous avez des robots nommés ` A, B, C, D, E, F `, vous pouvez exécuter ` le statut B..E`, ce qui correspond à `. statut B, C, D, E ` dans ce cas. En utilisant cette syntaxe, ASF utilisera un tri alphabétique afin de déterminer les bots qui se trouvent dans la plage spécifiée. Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
 
 In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. Vous pouvez activer le motif de regex en utilisant `r!<Pattern>` comme nom de bot, où `r!` est un activateur ASF pour la correspondance de regex et `<Pattern>` votre motif de regex. An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). N’hésitez pas à jeter un oeil à la **[documentation](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** pour plus d’explications et plus d’exemples de modèles regex disponibles.
 
