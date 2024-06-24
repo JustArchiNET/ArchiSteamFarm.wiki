@@ -517,6 +517,12 @@ No caso improvável de você ter armazenado em cache os endereços incorretos do
 
 ---
 
+### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+
+As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+
+---
+
 ### `Não foi possível obter informações das insígnias, tentaremos novamente mais tarde!`
 
 Normalmente isso significa que você está usando o PIN do modo família para acessar sua conta e esqueceu de colocá-lo na configuração do ASF. Você deve fornecer um PIN válido no parâmetro de configuração do bot `SteamParentalCode`, caso contrário o ASF não conseguirá acessar a maioria do conteúdo web e não conseguirá trabalhar corretamente. Vá até **[configuração](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)** para saber mais sobre o `SteamParentalCode`.

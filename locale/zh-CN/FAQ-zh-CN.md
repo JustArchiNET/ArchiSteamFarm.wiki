@@ -519,6 +519,12 @@ ASF 将尽最大努力建立连接，不仅包括拉取最新的服务器列表�
 
 ---
 
+### `无法登录到 Steam：TryAnotherCM/Invalid`、`ServiceUnavailable/Invalid`
+
+如上文所述，但这次您连接的服务器明显不可用。 这通常会在 Steam 维护窗口期间发生，您无法阻止这种情况，ASF 会自动重试其他服务器，直到有一个服务器能接受请求。 它的持续时间最多不应该超过一小时。
+
+---
+
 ### `无法获取徽章信息，将稍后再试 ！`
 
 通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。 您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。 您可以阅读&#8203;**[配置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)**&#8203;进一步了解 `SteamParentalCode`。

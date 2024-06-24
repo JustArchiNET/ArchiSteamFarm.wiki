@@ -517,6 +517,12 @@ IN VRY UNLIKELY SITUASHUN OV HAVIN INCORRECT SERVERS BEAN CACHD, 4 EXAMPLE CUZ O
 
 ---
 
+### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+
+As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+
+---
+
 ### `CUD NOT GIT BADGEZ INFORMASHUN, WE WILL TRY AGAIN LATR!`
 
 USUALLY IT MEANZ DAT URE USIN STEAM PARENTAL PIN 2 ACCES UR AKOWNT, YET U FORGOT 2 PUT IT IN ASF CONFIG. U MUST PUT VALID PIN IN `SteamParentalCode` BOT CONFIG PROPERTY, OTHERWIZE ASF WILL NOT BE ABLE 2 ACCES MOST OV WEB CONTENT, THEREFORE WILL NOT BE ABLE 2 WERK PROPERLY. HEAD OVAR 2 **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** IN ORDR 2 LERN MOAR BOUT `SteamParentalCode`.

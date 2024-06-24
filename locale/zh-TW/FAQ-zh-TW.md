@@ -515,6 +515,12 @@ ASF會盡力去建立連線，這不只包含了嘗試獲取最新的伺服器�
 
 ---
 
+### `無法登入至 Steam：TryAnotherCM/Invalid`&#8203;、&#8203;`ServiceUnavailable/Invalid`
+
+與上述相同，但差在這次您直接得知連線的伺服器無法使用。 這通常發生於Steam維護視窗時，您無法做出任何措施，ASF將會自動重試不同的伺服器，直到有個伺服器能接受請求。 它的持續時間不應該會超過一小時。
+
+---
+
 ### `無法取得徽章頁資訊，我們將稍後再試！`
 
 通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。 您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。 前往&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節來深入了解&#8203;`SteamParentalCode`&#8203;。

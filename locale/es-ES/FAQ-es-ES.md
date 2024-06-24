@@ -517,6 +517,12 @@ En una situación muy improbable de tener los servidores incorrectos en caché, 
 
 ---
 
+### `No se puede iniciar sesión en Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+
+Igual que el anterior, pero esta vez el servidor con el que te has conectado explícitamente no está disponible. Generalmente ocurre durante los lapsos de mantenimiento de Steam, no hay nada que puedas hacer al respecto, ASF automáticamente intentará con un servidor diferente hasta que alguno acepte su solicitud. No debería durar más de una hora como máximo.
+
+---
+
 ### `¡No se pudo obtener información de las insignias, volveremos a intentarlo más tarde!`
 
 Generalmente significa que estás usando un PIN del modo familiar de Steam para acceder a tu cuenta, pero olvidaste ponerlo en tu configuración de ASF. Debes introducir un PIN válido en la propiedad de configuración del bot `SteamParentalCode`, de lo contrario ASF no será capaz de acceder a la mayoría del contenido web, por lo tanto no podrá funcionar correctamente. Dirígete a la **[configuración](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES)** para aprender más sobre `SteamParentalCode`.

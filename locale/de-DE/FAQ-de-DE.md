@@ -517,6 +517,12 @@ In einer sehr unwahrscheinlichen Situation, in der falsche Server zwischengespei
 
 ---
 
+### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+
+As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+
+---
+
 ### `Konnte Abzeicheninformation nicht abfragen, wir versuchen es später erneut!`
 
 Normalerweise bedeutet dies, dass Sie die Steam-Familienansicht-PIN verwenden, um auf das Konto zuzugreifen, aber Sie haben trotzdem vergessen, es in der ASF-Konfiguration anzugeben. Sie müssen eine gültige PIN in die Bot-Konfigurationsvariable `SteamParentalCode` eingeben, sonst kann ASF nicht auf die meisten Webinhalte zugreifen und somit nicht richtig funktionieren. Schauen Sie unter **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)** nach, um mehr über `SteamParentalCode` zu erfahren.

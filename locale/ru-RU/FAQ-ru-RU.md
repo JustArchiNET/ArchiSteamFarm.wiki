@@ -521,6 +521,12 @@ ASF будет прилагать все усилия к установке со
 
 ---
 
+### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+
+As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+
+---
+
 ### `Не удаётся получить информацию о значках, попробуем позже!`
 
 Обычно это означает, что вы используете родительский PIN-код Steam для доступа к своей учетной записи, но забыли указать его в конфигурации ASF. Вы должны указать действующий PIN-код в свойстве конфигурации бота `SteamParentalCode`, иначе ASF не сможет получить доступ к большей части веб-контента и, следовательно, не сможет работать должным образом. Прочтите раздел **[Конфигурация](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** чтобы узнать больше о параметре `SteamParentalCode`.
