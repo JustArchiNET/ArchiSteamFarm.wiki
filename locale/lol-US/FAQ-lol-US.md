@@ -517,9 +517,9 @@ IN VRY UNLIKELY SITUASHUN OV HAVIN INCORRECT SERVERS BEAN CACHD, 4 EXAMPLE CUZ O
 
 ---
 
-### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+### `UNABLE 2 LOGIN 2 STEAM: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
 
-As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+AS PER ABOOV, BUT DIS TIEM TEH SERVR UVE CONNECTD WIF IZ EXPLICITLY UNAVAILABLE. USUALLY HAPPENS DURIN STEAM MAINTENANCE WINDOW, THAR IZ NOTHIN U CAN DO BOUT DIS, ASF WILL AUTOMATICALLY RETRY WIF DIFFERENT SERVR TIL WAN HAPPENS 2 ACCEPT ITZ REQUEST. IT SHUD NOT LAST LONGR THAN AN HOUR MAXIMUM.
 
 ---
 

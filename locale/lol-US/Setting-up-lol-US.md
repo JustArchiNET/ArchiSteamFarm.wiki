@@ -30,8 +30,8 @@ IZ PERFECTLY NORMAL DAT SUM (OR EVEN ALL) DEPENDENCIEZ ALREADY EXIST ON UR SISTE
 KEEP IN MIND DAT U DOAN NED 2 DO ANYTHIN ELSE 4 OS-SPECIFIC BUILDZ, ESPECIALLY INSTALLIN .NET SDK OR EVEN RUNTIME, SINCE OS-SPECIFIC PACKAGE INCLUDEZ ALL OV DAT ALREADY. U NED ONLY .NET PREREQUIZIETS (DEPENDENCIEZ) 2 RUN .NET RUNTIME INCLUDD IN ASF.
 
 #### **[WINDOWS](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[MICROSOFT VISUAL C++ REDISTRIBUTABLE UPDATE](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[X64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** 4 64-BIT WINDOWS, **[X86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** 4 32-BIT WINDOWS)
-- IZ HIGHLY RECOMMENDD 2 ENSURE DAT ALL WINDOWS UPDATEZ R ALREADY INSTALLD. AT TEH VRY LEAST U NED **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**, **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, BUT MOAR UPDATEZ CUD BE NEEDD. ALL OV THEM R ALREADY INSTALLD IF UR WINDOWS IZ UP-2-DATE. ENSURE DAT U MEET DOSE REQUIREMENTS PRIOR 2 INSTALLIN VISUAL C++ PACKAGE.
+- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** 4 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** 4 32-bit OR **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** 4 64-bit ARM)
+- IZ HIGHLY RECOMMENDD 2 ENSURE DAT ALL WINDOWS UPDATEZ R ALREADY INSTALLD. IF U DOAN HAS THEM ENABLD, DEN AT TEH VRY LEAST U NED **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** AN **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, BUT MOAR UPDATEZ CUD BE NEEDD. U DOAN NED 2 INSTALL THEM IF UR WINDOWS IZ UP-2-DATE.
 
 #### **[LINUX](https://docs.microsoft.com/dotnet/core/install/linux)**:
 PACKAGE NAMEZ DEPEND ON TEH LINUX DISTRIBUSHUN DAT URE USIN, WEVE LISTD TEH MOST COMMON ONEZ. U CAN OBTAIN ALL OV THEM WIF NATIV PACKAGE MANAGR 4 UR OS (SUCH AS `apt` 4 DEBIAN OR `yum` 4 SENTOS).
@@ -41,7 +41,7 @@ PACKAGE NAMEZ DEPEND ON TEH LINUX DISTRIBUSHUN DAT URE USIN, WEVE LISTD TEH MOST
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libicu` (`icu-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, 4 EXAMPLE `libicu72`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
-- `libssl1.1` (`libssl`, `openssl-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, AT LEAST `1.1.X`)
+- code>libssl3</code> (`libssl`, `openssl-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, AT LEAST `1.1.X`)
 - `libstdc++6` (`libstdc++`, IN VERSHUN `5.0` OR HIGHR)
 - `zlib1g` (`zlib`)
 
@@ -200,7 +200,7 @@ U CAN ACCES ASFS IPC INTERFACE UNDR **[DIS](http://localhost:1242)** LINK, AS LO
 
 ### SUMMARY
 
-UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. IF U FOLLOWD R ENTIRE GUIDE, DEN U ALSO MANAGD 2 TWEAK ASF THRU R ASF-UI INTERFACE AN FINDZ OUT DAT ASF AKSHULLY HAS GUI OV SUM SORT. NAO IZ GUD TIEM 2 READ R ENTIRE **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN IN ORDR 2 LERN WUT ALL DOSE DIFFERENT SETTINGS UVE SEEN AKSHULLY DO, AN WUT ASF HAS 2 OFFR. IF UVE STUMBLD UPON SUM ISSUE OR U HAS SUM GENERIC QUESHUN, READ R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US)** INSTEAD WHICH SHUD COVR ALL, OR AT LEAST VAST MAJORITY OV QUESHUNS DAT U CUD HAS. IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**. IF U FINDZ OUT R PROGRAM 2 BE USEFUL 4 U AN URE FEELIN GENEROUS, U CAN ALSO CONSIDR DONATIN 2 R PROJECT. IN ANY CASE, HAS FUN!
+UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. IF U FOLLOWD R ENTIRE GUIDE, DEN U ALSO MANAGD 2 TWEAK ASF THRU R ASF-UI INTERFACE AN FINDZ OUT DAT ASF AKSHULLY HAS GUI OV SUM SORT. NAO IZ GUD TIEM 2 READ R ENTIRE **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN IN ORDR 2 LERN WUT ALL DOSE DIFFERENT SETTINGS UVE SEEN AKSHULLY DO, AN WUT ASF HAS 2 OFFR. IF UVE STUMBLD UPON SUM ISSUE OR U HAS SUM GENERIC QUESHUN, READ R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US)** INSTEAD WHICH SHUD COVR ALL, OR AT LEAST VAST MAJORITY OV QUESHUNS DAT U CUD HAS. IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**. IF U FINDZ OUT R PROGRAM 2 BE USEFUL 4 U AN U APPRECIATE TEH MASIF AMOUNT OV WERK DAT WUZ PUT INTO IT, U CAN ALSO CONSIDR **[DONASHUN](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** 2 R CAUSE. IN ANY CASE, HAS FUN!
 
 ---
 

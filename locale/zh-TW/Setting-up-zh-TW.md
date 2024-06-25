@@ -30,8 +30,8 @@
 請注意，您不需要特地為特定作業系統的組建版本做其他任何事情，特別是.NET SDK的安裝或執行環境，因為它們已包含於作業系統套件中。 您只需要安裝必要的.NET相依需求套件，即可執行ASF裡面自帶的.NET執行環境。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**&#8203;：
-- **[Microsoft Visual C++可轉散發套件更新](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)**&#8203;（&#8203;**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**&#8203;適用於64位元Windows；&#8203;**[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**&#8203;適用於32位元Windows）
-- 強烈建議您，務必確保已安裝所有的Windows更新。 您至少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;、&#8203;**[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但仍可能需要更多的更新。 如果您的Windows已更新至最新版，則上述更新補丁皆已安裝。 在安裝Visual C++套件前，請確保滿足上述需求。
+- **[&#8203;Microsoft Visual C++可轉散發套件更新](https://learn.microsoft.com/zh-tw/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)**&#8203;（64位元組使用&#8203;**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**&#8203;、32位元組使用&#8203;**[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**&#8203;、64位元組ARM使用&#8203;**[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**&#8203;）
+- 強烈建議您，務必確保已安裝所有的Windows更新。 若您尚未啟用自動更新，您最少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/zh-tw/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;及&#8203;**[KB2999226](https://support.microsoft.com/zh-tw/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但有可能還需要安裝更多更新。 若您的Windows已擁有最新版的更新，則毋須特別去安裝它們。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**&#8203;：
 套件名稱取決於您使用的Linux發行版本，我們列出了最常見的套件名稱。 您可以使用本機中的套件管理系統，為您的作業系統取得全部套件（例如適用於Debian的&#8203;`apt`&#8203;，或適用於CentOS的&#8203;`yum`&#8203;）。
@@ -41,7 +41,7 @@
 - `libgcc-s1`&#8203;（&#8203;`libgcc1`&#8203;、&#8203;`libgcc`&#8203;）
 - `libicu`&#8203;（&#8203;`icu-libs`&#8203;，您的發行版本的最新版，例如&#8203;`libicu72`&#8203;）
 - `libgssapi-krb5-2`&#8203;（&#8203;`libkrb5-3`&#8203;、&#8203;`krb5-libs`&#8203;）
-- `libssl1.1`&#8203;（&#8203;`libssl`&#8203;、&#8203;`openssl-libs`&#8203;，您的發行版本的最新版，且至少為&#8203;`1.1.X`&#8203;版本）
+- `libssl3`&#8203;（&#8203;`libssl`&#8203;、&#8203;`openssl-libs`&#8203;，您的發行版本的最新版，且至少為&#8203;`1.1.X`&#8203;版本）
 - `libstdc++6`&#8203;（&#8203;`libstdc++`&#8203;，&#8203;`5.0`&#8203;版本或更高）
 - `zlib1g`&#8203;（&#8203;`zlib`&#8203;）
 
@@ -200,7 +200,7 @@ ASF是一個沒有圖形使用者介面的控制台應用程式。 但是，我�
 
 ### 總結
 
-您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 若您按照我們的整個指南進行操作，那麼您應已成功透過ASF-ui介面來調整ASF，並發現ASF實際上也具有某種GUI。 您現在可以閱讀完整的&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節，來了解您之前看到的不同選項有何用途，以及ASF都有哪些功能。 如果您遇到問題或有疑問，請閱讀我們的&#8203;**[常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW)**&#8203;，它應該涵蓋了所有，或至少絕大多數您可能會遇到的問題。 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。 若您認為我們的程式很有用，並且您願意慷慨解囊，您也可以考慮捐款幫助我們的專案。 無論如何，祝您使用愉快！
+您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 若您按照我們的整個指南進行操作，那麼您應已成功透過ASF-ui介面來調整ASF，並發現ASF實際上也具有某種GUI。 您現在可以閱讀完整的&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節，來了解您之前看到的不同選項有何用途，以及ASF都有哪些功能。 如果您遇到問題或有疑問，請閱讀我們的&#8203;**[常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW)**&#8203;，它應該涵蓋了所有，或至少絕大多數您可能會遇到的問題。 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。 若您覺得我們的程式對您有幫助，且感謝我們這份經大量努力的成果，也可以考慮&#8203;**[贊助我們](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)**&#8203;。 無論如何，祝您使用愉快！
 
 ---
 
