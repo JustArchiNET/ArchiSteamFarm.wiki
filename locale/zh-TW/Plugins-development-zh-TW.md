@@ -14,7 +14,7 @@ ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能�
 
 ### 開始使用
 
-我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 查看模板的[**讀我檔案**](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)，它會給您更進一步的指南。 不論如何，如果您想從零開始，或更好地理解外掛程式模板中的概念，我們也會在下面介紹相關基礎⸺但如果您想要使用我們的外掛程式模板，一般而言，就不需要執行這些步驟。
+我們為您準備了[**ASF外掛程式模板**](https://github.com/JustArchiNET/ASF-PluginTemplate)，您可以（也應該）依此作為外掛程式專案的基礎。 使用模板並**非**強制性（因為您可以從頭開始建立），但我們強烈建議使用，因為它能夠極大加速您的開發過程，節省各種事情所需的時間。 查看模板的[**讀我檔案**](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)，它會給您更進一步的指南。 不論如何，如果您想從零開始，或更好地理解外掛程式模板中的概念，我們也會在下面介紹相關基礎⸺但如果您想要使用我們的外掛程式模板，一般而言，就不需要執行這些步驟。
 
 您的專案應該是一個標準.NET程式庫，並對應目標ASF版本所使用的框架版本，如[**編譯**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-TW)章節所述。
 

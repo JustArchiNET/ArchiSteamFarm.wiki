@@ -14,7 +14,7 @@ ASF 支持在运行时加载自定义插件。 插件允许您自定义 ASF 行�
 
 ### 新手指南
 
-我们为您准备了 **[ASF 插件模板](https://github.com/JustArchiNET/ASF-PluginTemplate)**，您可以以此作为插件项目的基础。 使用模板并**不是强制性的**（因为您可以完全从零开始），但我们强烈建议您使用，因为它能够大大加速您的开发，节约各种配置的时间。 您只需要阅读模板的 **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** 文件，它会给您进一步的指导。 无论如何，如果您打算从零开始或者希望更好地理解插件模板中的概念，我们接下来也会介绍相关基础——如果您打算使用我们的插件模板，通常就不需要执行这些步骤。
+我们为您准备了 **[ASF 插件模板](https://github.com/JustArchiNET/ASF-PluginTemplate)**，您可以（也应当）以此作为插件项目的基础。 使用模板并**不是强制性的**（因为您可以完全从零开始），但我们强烈建议您使用，因为它能够大大加速您的开发，节约各种配置的时间。 您只需要阅读模板的 **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** 文件，它会给您进一步的指导。 无论如何，如果您打算从零开始或者希望更好地理解插件模板中的概念，我们接下来也会介绍相关基础——如果您打算使用我们的插件模板，通常就不需要执行这些步骤。
 
 您的项目应该是一个标准 .NET 库，其目标指向对应 ASF 版本所使用框架的版本，如[**编译**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-CN)章节所述。
 
