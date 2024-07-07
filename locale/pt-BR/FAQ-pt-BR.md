@@ -26,7 +26,7 @@ Em resumo, as Cartas Colecionáveis são itens que você obtém ao jogar certos 
 Os pontos principais são apresentados aqui novamente, pois geralmente as pessoas não querem concordar com eles e preferem fingir que eles não existem:
 
 - **Você precisa ter o jogo na sua Biblioteca Steam para ser elegível a ganhar cartas dele. Compartilhamento de biblioteca não conta.**
-- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
+- **Seu jogo não pode estart marcado como [privado](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), o ASF automaticamente ignorará esses jogos durante a coleta de cartas.**
 - **Você não pode coletar de um jogo infinitamente, cada jogo tem um número fixo de cartas. Quando você terminar de coletar todas elas (cerca de metade do conjunto completo), o jogo não dará mais cartas. Não importa se você vendeu, trocou, criou insígnias ou esqueceu o que aconteceu com as cartas que você obteve, assim que acabarem as cartas disponíveis para determinado jogo. ele estará concluído.**
 - **Não é possível coletar cartas de jogos F2P (gratuitos para jogar) sem gastar nenhum dinheiro neles. Isso significa jogos permanentemente gratuitos como Team Fortress 2 ou Dota 2. Possuir jogos F2P não te garante cartas.**
 - **Você não pode coletar cartas em [contas limitadas](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), independentemente dos jogos possuídos. Isso foi possível no passado, mas não é mais o caso.**
@@ -517,9 +517,9 @@ No caso improvável de você ter armazenado em cache os endereços incorretos do
 
 ---
 
-### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+### `Não foi possível iniciar a sessão no Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
 
-As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+Conforme mencionado acima, mas desta vez o servidor com o qual você se conectou está explicitamente indisponível. Geralmente ocorre durante o período de manutenção do Steam, não há nada que você possa fazer sobre isso. O ASF tentará automaticamente com um servidor diferente até que um deles aceite sua solicitação. Não deve durar mais do que uma hora no máximo.
 
 ---
 

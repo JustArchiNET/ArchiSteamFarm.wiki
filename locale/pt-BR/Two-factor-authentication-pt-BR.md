@@ -12,7 +12,7 @@ Independentemente de você usar o ASF 2FA ou não, o ASF inclui uma lógica adeq
 
 # ASF 2FA
 
-O ASF 2FA é um módulo integrado responsável por fornecer recursos de autenticação em duas etapas (2FA) ao processo do ASF, como a geração de tokens e aceitar confirmações. It can work in many modes, such as standalone or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
+O ASF 2FA é um módulo integrado responsável por fornecer recursos de autenticação em duas etapas (2FA) ao processo do ASF, como a geração de tokens e aceitar confirmações. Ele pode funcionar em vários modos, como independente ou duplicando os detalhes do seu autenticador existente (para que você possa usar seu autenticador atual e o ASF 2FA ao mesmo tempo).
 
 Você pode verificar se sua conta bot já usa o ASF 2FA executando o **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR) **`2fa`. A menos que você já tenha importado seu autenticador para o ASF 2FA, todos os comandos padrão de `2fa` não serão executados, o que significa que sua conta não está usando ASF 2FA e, portanto, também não está disponível para recursos avançados do ASF que exigem que o módulo esteja operativo.
 
@@ -22,10 +22,10 @@ Você pode verificar se sua conta bot já usa o ASF 2FA executando o **[comando]
 
 Existem muitas maneiras de tornar o ASF 2FA operativo, aqui incluímos nossas recomendações com base na sua situação atual:
 
-- Se você já está usando o SteamDesktopAuthenticator, WinAuth ou qualquer outro aplicativo de terceiros que permite extrair detalhes do 2FA com facilidade, simplesmente **[importe](#importar)** esses detalhes para o ASF.
-- Se você está usando o aplicativo oficial e não se importa em redefinir suas credenciais de 2FA, a melhor maneira é desativar o 2FA e, em seguida, **[criar](#criação)** novas credenciais de 2FA usando o **[autenticador conjunto](#Autenticador-conjunto)**, o que permitirá que você use o aplicativo oficial e o ASF 2FA. Este método não requer acesso root nem conhecimentos avançados, basta seguir as instruções.
-- Se você está usando o aplicativo oficial e não deseja recriar suas credenciais de 2FA, suas opções são muito limitadas. Geralmente, você precisará de acesso root e realizar procedimentos adicionais para **[importar](#importar)** esses detalhes, e mesmo assim, pode ser impossível.
-- Se você ainda não está usando 2FA e não se importa, você pode usar o ASF 2FA com um **[autenticador independente](#autenticador-independente)**, um aplicativo de terceiros que possa **[duplicar](#importar)** para o ASF (recomendação #1), ou um **[autenticador conjunto](#autenticador-conjunto)** com o aplicativo oficial (recomendação #2).
+- Caso você já esteja usando o SteamDesktopAuthenticator, WinAuth ou qualquer outro aplicativo de terceiros que permite extrair detalhes do 2FA com facilidade, simplesmente **[importe](#importar)** esses detalhes para o ASF.
+- Caso você esteja está usando o aplicativo oficial e não se importa em redefinir suas credenciais de 2FA, a melhor maneira é desativar o 2FA e, em seguida, **[criar](#criação)** novas credenciais de 2FA usando o **[autenticador conjunto](#Autenticador-conjunto)**, o que permitirá que você use o aplicativo oficial e o ASF 2FA. Este método não requer acesso root nem conhecimentos avançados, basta seguir as instruções.
+- Caso você esteja usando o aplicativo oficial e não deseja recriar suas credenciais de 2FA, suas opções são muito limitadas. Geralmente, você precisará de acesso root e realizar procedimentos adicionais para **[importar](#importar)** esses detalhes, e mesmo assim, pode ser impossível.
+- Caso você ainda não esteja usando 2FA e não se importa, você pode usar o ASF 2FA com um **[autenticador independente](#autenticador-independente)**, um aplicativo de terceiros que possa **[duplicar](#importar)** para o ASF (recomendação #1), ou um **[autenticador conjunto](#autenticador-conjunto)** com o aplicativo oficial (recomendação #2).
 
 Abaixo, discutimos todas as opções possíveis e os métodos que conhecemos.
 
@@ -49,13 +49,13 @@ Independentemente de você planejar usar o ASF como seu único autenticador ou d
 Pressupondo que você tenha recebido uma resposta bem-sucedida, as duas seguintes coisas aconteceram:
 
 - Um novo arquivo `<Bot>.maFile.PENDING` foi gerado pelo ASF no seu diretório `config`.
-- Um SMS foi enviado do Steam para o número de telefone que você atribuiu à conta acima. Se você não definiu um número de telefone, então um e-mail será enviado em vez disso para o endereço de e-mail da conta.
+- Um SMS foi enviado do Steam para o número de telefone que você atribuiu à conta acima. Caso você ainda não definiu um número de telefone, então um e-mail será enviado em vez disso para o endereço de e-mail da conta.
 
-Os detalhes do autenticador ainda não estão operacionais, no entanto, você pode revisar o arquivo gerado, se desejar. Se você deseja ter uma camada extra de segurança, você pode, por exemplo, já anotar o código de recuperação. Os próximos passos dependerão do cenário que você selecionou.
+Os detalhes do autenticador ainda não estão operacionais, no entanto, você pode revisar o arquivo gerado, se desejar. Caso você queira estar duplamente seguro, por exemplo, já pode anotar o código de revogação. Os próximos passos dependerão do cenário que você selecionou.
 
 ### Autenticador independente
 
-Se você deseja usar o ASF como seu autenticador principal (ou até mesmo único), agora você precisa seguir a etapa de finalização:
+Caso você queira usar o ASF como seu principal (ou até mesmo único) autenticador, agora você precisa realizar a etapa de finalização:
 
 5. Execute o comando `2fafinalize [Bot] <ActivationCode>`, substituindo `[Bot]` com o seu nome do bot e `<ActivationCode>` com o código que você recebeu através do SMS ou e-mail na etapa anterior.
 
