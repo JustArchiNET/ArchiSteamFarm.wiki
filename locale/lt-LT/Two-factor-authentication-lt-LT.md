@@ -25,7 +25,7 @@ Yra daug būdų, kaip nustatyti ASF 2FA, čia pateikiame rekomendacijas, pagrįs
 - Jei jau naudojate „SteamDesktopAuthenticator“, „WinAuth“ arba bet kurią kitą trečiosios šalies programą, leidžiančią lengvai išskleisti 2FA išsamią informaciją, tiesiog **[ importuoti ](#import)** į ASF.
 - Jei naudojate oficialią programą ir jūs neprieštaraujate iš naujo nustatyti 2FA kredencialus, geriausia išjungti 2FA, tada **[ sukurti ](#creation)** naujus 2FA kredencialus naudojant **[ jungtinį autentifikatorių ](#joint-authenticator)**, kuris leis naudoti oficialią programą ir ASF 2FA. Šiam metodui nereikia bazinių ar išplėstinių žinių, tereikia vadovautis instrukcijomis.
 - Jei naudojate oficialią programėlę ir nenorite iš naujo sukurti 2FA kredencialų, pasirinkimai yra labai riboti, dažniausiai jums reikia gauti aukščiausias teises sistemoje ir atlikti papildomus žingsius kad **[importuoti](#import)** informaciją, net ir tuo atveju tai gali būti neįmanoma.
-- Jei dar nenaudojate 2FA ir jums nesvarbu, galite naudoti ASF 2FA su **[ atskiru autentifikatoriumi ](#standalone-authenticator)**, trečiosios šalies programa **[ dubliuodami ](#import)** su ASF (rekomendacija Nr. 1) arba **[ jungtiniu autentifikatoriumi ](#joint-authenticator)** su oficialia programa (rekomendacija Nr. 2).
+- If you're not using 2FA yet and don't care, you can use ASF 2FA with **[standalone authenticator](#standalone-authenticator)**, third-party app **[duplicating](#import)** to ASF (same as recommendation #1), or **[joint authenticator](#joint-authenticator)** with official app (same as recommendation #2).
 
 Toliau aptarsime visas galimas galimybes ir mums žinomus metodus.
 

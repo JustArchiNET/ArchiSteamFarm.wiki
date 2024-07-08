@@ -25,7 +25,7 @@ ASF 2AD'yi çalışır hale getirmenin birçok yolu vardır, burada mevcut durum
 - SteamDesktopAuthenticator, WinAuth veya 2AD bilgilerinizi kolaylıkla almanızı sağlayan başka bir üçüncü parti uygulama kullanıyorsanız, bunları ASF'nin **[içine aktarmanız](#import)** yeterlidir.
 - Resmi uygulamayı kullanıyorsanız ve 2AD kimlik bilgilerinizi sıfırlamaktan çekinmiyorsanız, en iyi yol 2AD'yi devre dışı bırakmak ve ardından **[ortak kimlik doğrulayıcı](#joint-authenticator)** kullanarak 2AD'yi yeniden **[oluşturmaktır.](#creation)** Böylece hem resmi uygulamayı ASF'nin 2AD özelliğini aynı anda kullanabilirsiniz. Bu yöntem herhangi bir root veya ileri düzey bir bilgi gerektirmez, sadece talimatları takip etmeniz yeterlidir.
 - Resmi uygulamayı kullanıyorsanız ve 2FA kimlik bilgilerinizi yeniden oluşturmak istemiyorsanız, seçenekleriniz çok sınırlıdır, genellikle bu ayrıntıları **[ içe aktarmak ](#import) ** için root ve fazladan uğraşmanız gerekir ve bununla bile imkansız olabilir.
-- Henüz 2FA kullanmıyorsanız ve umursamıyorsanız, ASF 2fa'yı **[standalone authenticator](#standalone-authenticator)**, asf'ye **[duplicating](#import)** üçüncü taraf uygulama (öneri # 1) veya resmi uygulama ile **[joint authenticator](#joint-authenticator)** (öneri # 2) ile kullanabilirsiniz.
+- If you're not using 2FA yet and don't care, you can use ASF 2FA with **[standalone authenticator](#standalone-authenticator)**, third-party app **[duplicating](#import)** to ASF (same as recommendation #1), or **[joint authenticator](#joint-authenticator)** with official app (same as recommendation #2).
 
 Aşağıda tüm olası seçenekleri ve bilinen yöntemleri tartışacağız.
 

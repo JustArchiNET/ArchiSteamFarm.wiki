@@ -64,4 +64,4 @@ scrape_configs:
 
 ## Grafana 仪表盘
 
-Prometheus 收集到您的统计指标后，您就可以使用 **[Grafana](https://grafana.com)** 来显示数据。 此插件自带 `/grafana-dashboard.json` 文件，并通过标准 IPC 机制托管，所以假设您正以默认设置运行 ASF 实例，则可以在[**这里**](http://127.0.0.1:1242/grafana-dashboard.json)下载。 或者，您也可以从我们的[**代码仓库**](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)获取。
+Prometheus 收集到您的统计指标后，您就可以使用 **[Grafana](https://grafana.com)** 来显示数据。 此插件自带 `/grafana-dashboard.json` 文件，并通过标准 IPC 机制托管，所以假设您正以默认设置运行 ASF 实例，则可以在[**这里**](http://127.0.0.1:1242/grafana-dashboard.json)下载。 Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
