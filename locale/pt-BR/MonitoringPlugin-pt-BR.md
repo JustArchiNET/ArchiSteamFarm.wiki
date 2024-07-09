@@ -1,6 +1,6 @@
 # MonitoringPlugin
 
-`MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
+`MonitoringPlugin` é um **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** oficial do ASF, que permite que você monitore o processo do ASF através do **[Prometheus](https://prometheus.io)** que é um banco de dados de cronogramas.
 
 ---
 
@@ -15,17 +15,17 @@
 
 ---
 
-## Requirements
+## Requisitos
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Devido a **[restrições técnicas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, esse plugin requer a variante `generic` do ASF.
 
 ---
 
 ## Ativando o Plugin
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+O ASF **não** vem com o `MonitoringPlugin` agrupado por padrão, no entanto, ele está incluso como adição opcional toda versão do ASF. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+Na próxima inicialização do ASF, os logs indicarão que o plugin foi carregado com sucesso através do mecanismo padrão de logs do ASF. Você também pode verificar isso navegando até a URL `/Api/metrics` na sua interface IPC. Se você está usando a senha IPC, você precisará de autorização adequada, acrescentando `?password=<YourIPCPassword>` à URL `/Api/metrics`. O conteúdo que você vê deve se parecer com o mesmo conteúdo abaixo:
 
 ```text
 # TYPE asf_build_info gauge
@@ -38,11 +38,11 @@ asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixi
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+Métricas do ASF e os bots dedicaram o prefixo `asf_` no seu nome. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
 
 ---
 
-## Prometheus config
+## Configuração do Prometheus
 
 Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
 
@@ -62,6 +62,6 @@ Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus
 
 ---
 
-## Grafana dashboard
+## Painel do Grafana
 
 Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
