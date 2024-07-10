@@ -42,7 +42,7 @@ Indiferent de formatul cu care ați decis să rămâneți, ASF va importa fișie
 
 Odată ce jocurile au fost importate cu succes, acestea sunt adăugate la coadă. ASF trece automat prin coada sa de fundal atâta timp cât bot-ul este conectat la rețeaua Steam, iar coada nu este goală. O cheie care a încercat să fie răscumpărată și nu a rezultat în `RateLimited` a fost eliminată din coadă, cu starea sa scrisă corect într-un fișier în directorul `config` - fie `BotName.keys.used` dacă cheia a fost folosită în proces (de ex. `NoDetail`, `BadActivationCode`, `DuplicateActivationCode`), sau `BotName.keys.unused` în alt caz. ASF folosește în mod intenționat numele jocului furnizat, deoarece cheia nu este garantată pentru a avea un nume semnificativ returnat de rețeaua Steam - în acest fel puteți eticheta cheile folosind chiar nume personalizate, dacă este necesar/dorit.
 
-Dacă în timpul procesului contul nostru lovește starea `RateLimited`, coada de așteptare este suspendată temporar pentru o oră întreagă pentru a aștepta ca procesul de cooldown să dispară. Afterwards, the process continues where it left, until the entire queue is empty or another `RateLimited` occurs.
+Dacă în timpul procesului contul nostru lovește starea `RateLimited`, coada de așteptare este suspendată temporar pentru o oră întreagă pentru a aștepta ca procesul de cooldown să dispară. Ulterior, procesul continuă acolo unde a rămas, până când întreaga coadă este goală sau un alt `RateLimited` se întâmplă.
 
 ---
 
