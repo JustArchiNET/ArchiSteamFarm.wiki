@@ -171,6 +171,6 @@ Notas adicionales:
 
 Esta interfaz te permite implementar una lógica personalizada para actualizaciones si por alguna razón `IGithubPluginUpdates` no es suficiente para ti, por ejemplo, que tengas etiquetas que no sean analizables a versiones, o porque no estás usando la plataforma de GitHub.
 
-Hay una sola función `GetTargetReleaseURL()` que puedes modificar, que espera que introduzcas `Uri?` o ubicación destino para la actualización del plugin. ASF proporciona algunas variables que se relacionan con el contexto con el que se llamó a la función, pero además de eso, eres responsable de implementar todo lo que necesites en esa función y proporcionar a ASF el URL que debe ser usada, o `null` si la actualización no está disponible.
+Hay una sola función `GetTargetReleaseURL()` que puedes modificar, que espera que introduzcas `Uri?` o ubicación destino para la actualización del plugin. ASF proporciona algunas variables que se relacionan con el contexto con el que se llamó a la función, pero además de eso, eres responsable de implementar todo lo que necesites en esa función y proporcionar a ASF la URL que debe ser usada, o `null` si la actualización no está disponible.
 
 Además de eso, es similar a las actualizaciones de GitHub, donde la URL debe apuntar a un archivo `.zip` con los archivos binarios disponibles en el directorio raíz. También tienes disponibles los métodos `OnPluginUpdateProceeding()` y `OnPluginUpdateFinished()`.

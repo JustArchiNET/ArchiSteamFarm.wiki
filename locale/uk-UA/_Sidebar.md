@@ -40,7 +40,7 @@
 * **[🌐 Локалізація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Ведення журналу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Налаштування з низьким споживанням пам'яті](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[🕵🏼‍♂️ Плагін моніторингу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Плаґіни](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Безпека](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
@@ -53,5 +53,5 @@
 * **[🏗️ Компіляція](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-uk-UA)**
 * **[🤝 Правила участі в розробці](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Ліцензія](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-uk-UA)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 Розробка плагінів](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Цикл релізу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-uk-UA)**
