@@ -198,7 +198,7 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 
 ### `InventoryLimiterDelay`
 
-这是一个默认值为 `4` 的 `byte` 类型属性。 ASF will ensure that there will be at least `InventoryLimiterDelay` seconds in between of two consecutive web inventory requests to avoid triggering rate-limit - those are being used for example during marking inventory notifications as read, might also be used by third-party plugins fetching inventory of other users. This property is not used for fetching our own inventory, as ASF is using much more efficient internal network call for that, so it'll not affect commands like `loot` or `transfer` in any way. Default value of `4` was set based on marking inventories of over 100 consecutive bot instances, and should satisfy most (if not all) of the users. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. 如果您有大量机器人，并且发送大量请求，则可能还需要增大此值，不过在这种情况下您可能需要考虑设法限制请求的数量。 除非您有**充分的**理由编辑此属性，否则应将其保留为默认值。
+这是一个默认值为 `4` 的 `byte` 类型属性。 ASF 会确保连续两个 Web 库存请求之间至少间隔 `InventoryLimiterDelay` 秒，以避免触发频率限制——这主要发生在将库存通知标记为已读时，也可能被第三方插件用于拉取其他用户的库存。 此属性不会用于获取我们自己的库存，因为 ASF 为此使用效率更高的内部网络调用，所以此属性完全不会影响 `loot` 或 `transfer` 这种命令。 我们基于连续标记上百个机器人库存的数据设定了默认值 `4`，这个值应该满足绝大多数用户的需求。 如果您的机器人数量很少，可能希望减小这个值甚至更改为 `0`，使 ASF 忽略延迟，更快地标记 Steam 库存。 但请注意，设置过低的值**将会**导致 Steam 临时封禁您的 IP，彻底阻止您在这段时间内继续发送任何请求。 如果您有大量机器人，并且发送大量请求，则可能还需要增大此值，不过在这种情况下您可能需要考虑设法限制请求的数量。 除非您有**充分的**理由编辑此属性，否则应将其保留为默认值。
 
 ---
 
