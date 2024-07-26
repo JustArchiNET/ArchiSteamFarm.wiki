@@ -1,6 +1,6 @@
 # Steam 親友同享
 
-ASF支援Steam親友同享⸺不論是舊版或新版的系統。 In order to understand how ASF works with that, you should firstly read how **[Steam Family Sharing works](https://store.steampowered.com/promotion/familysharing)**, which is available on Steam store. In addition to that, check **[the news](https://store.steampowered.com/news/app/593110/view/4149575031735702628)** for upcoming new Steam Family Sharing system, which ASF is also compatible with.
+ASF支援Steam親友同享⸺不論是舊版或新版的系統。 想要了解ASF是如何支援Steam親友同享的，您應先閱讀Steam商店中提供的&#8203;**[親友同享](https://store.steampowered.com/promotion/familysharing)**&#8203;介紹。 除此之外，ASF也相容於&#8203;**[這篇新聞](https://store.steampowered.com/news/app/593110/view/4149575031735702628)**&#8203;中預告的新Steam親友同享系統。
 
 ---
 
@@ -8,9 +8,9 @@ ASF支援Steam親友同享⸺不論是舊版或新版的系統。 In order to un
 
 ASF對Steam親友同享功能的支援是透明的，這代表它不會引入任何新的Bot／程序設定屬性：它是個額外的內置功能，開箱即用。
 
-ASF含有適當的邏輯，在偵測到收藏庫被親友同享的使用者鎖定時，不會因為啟動遊戲，而將他們「踢出」遊戲連線。 ASF的行為與擁有鎖的主帳號完全相同，因此，若您的Steam用戶端或您的親友同享使用者持有該鎖，ASF將不會嘗試進行掛卡，而是等待帳號解除鎖定。 This is mostly related to the old system - new system allows your family sharing users to play games other than those that ASF is currently farming.
+ASF含有適當的邏輯，在偵測到收藏庫被親友同享的使用者鎖定時，不會因為啟動遊戲，而將他們「踢出」遊戲連線。 ASF的行為與擁有鎖的主帳號完全相同，因此，若您的Steam用戶端或您的親友同享使用者持有該鎖，ASF將不會嘗試進行掛卡，而是等待帳號解除鎖定。 這主要與舊版系統有關：新版系統允許您的親友同享使用者遊玩ASF當前未在掛卡的遊戲。
 
-In addition to above, after logging in, ASF will access your family sharing systems (old and new), from which it'll extract users (Steam IDs) allowed to use your library. Those users are given `FamilySharing` permission to use **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, especially allowing them to use `pause~` command on bot account that is sharing games with them, which allows to pause automatic cards farming module in order to launch a game that can be shared - this also mostly applies to the old system, but might still be used with the new system in case ASF is currently farming game that your users want to play.
+除了上述內容以外，在登入之後，ASF還會存取您的親友同享系統（包含舊版與新版），它將從中提取被允許使用您收藏庫的使用者（Steam ID）。 這些使用者將被授予&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;中的&#8203;`FamilySharing`&#8203;權限，特別是允許他們對與他們共用遊戲的Bot帳號使用&#8203;`pause~`&#8203;指令，暫停Bot的自動掛卡模組，使他們能夠啟動親友同享遊戲⸺這項功能主要適用於舊版系統，但若您的成員想要玩ASF正在掛卡的遊戲，則也適用於新系統。
 
 綜合上述功能，可以讓您的朋友執行&#8203;`pause~`&#8203;來暫停您的掛卡程序，開啟遊戲並玩到天昏地暗。在他們退出遊戲後，ASF將自動恢復掛卡程序。 當然，如果ASF當下沒有在掛卡，則不需要傳送&#8203;`pause~`&#8203;，因為您的朋友可以立即開始遊戲，且上述的邏輯會確保他們不會被踢出連線。
 

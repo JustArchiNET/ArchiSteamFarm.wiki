@@ -1,85 +1,85 @@
 # Performans
 
-The primary objective of ASF is to farm as effectively as possible, based on two types of data it can operate on - small set of user-provided data that is impossible for ASF to guess/check on its own, and larger set of data which can be automatically checked by ASF.
+ASF'nin birincil amacı, ASF'nin kendi başına tahmin etmesi veya kontrol etmesi imkansız olan küçük bir kullanıcı sağladığı veri seti ile otomatik olarak kontrol edilebilen daha büyük bir veri setine dayanarak mümkün olan en verimli şekilde çiftlik yapmak.
 
-In automatic mode, ASF does not allow you to choose the games that should be farmed, neither allows you to change cards farming algorithm. **ASF knows better than you what it should do and what decisions it should make in order to farm as fast as possible**. Your objective is to set config properties properly, as ASF can't guess them on its own, everything else is covered.
-
----
-
-Some time ago Valve changed the algorithm for card drops. From that point onwards, we can categorize steam accounts by two categories: those **with** card drops restricted, and those **without**. The only difference between those two types is the fact that accounts with restricted card drops can't get any card from given game until they play given game for at least `X` hours. It seems that older accounts that never asked for refund have **unrestricted card drops**, while new accounts and those who did ask for refund have **restricted card drops**. This is however only theory, and should not be taken as a rule. That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
+Otomatik modda, ASF, hangi oyunların çiftlik yapılacağını seçmenize veya kart çiftlik algoritmasını değiştirmenize izin vermez. **ASF, ne yapması gerektiğini ve mümkün olan en hızlı şekilde çiftlik yapmak için hangi kararları vermesi gerektiğini sizden daha iyi bilir.** Amacınız, ASF'nin kendi başına tahmin edemediği yapılandırma özelliklerini uygun şekilde ayarlamaktır; diğer her şey kapsanmıştır. Your objective is to set config properties properly, as ASF can't guess them on its own, everything else is covered.
 
 ---
 
-ASF currently includes two farming algorithms:
+Bir süre önce Valve, kart düşüşleri için algoritmayı değiştirdi. Bu noktadan itibaren, Steam hesaplarını iki kategoriye ayırabiliriz: **kart düşüşleri kısıtlı** ve **kart düşüşleri kısıtlı olmayan** hesaplar. Bu iki tür arasındaki tek fark, kart düşüşleri kısıtlı olan hesapların, verilen bir oyundan kart almak için bu oyunu en az `X` saat oynamaları gerektiğidir. Geri ödeme talep etmeyen eski hesapların **kısıtlı olmayan kart düşüşleri** olduğu görünmektedir, yeni hesaplar ve geri ödeme talebinde bulunanlar ise **kısıtlı kart düşüşleri** içerir. Ancak bu yalnızca bir teoridir ve kural olarak alınmamalıdır. Bu nedenle, **açık bir cevap yoktur** ve ASF, hangi durumun hesabınız için uygun olduğunu **sizden** öğrenir.
 
-**`Simple`** algorithm works best for accounts that have unrestricted card drops. This is primary algorithm used by ASF. Bot finds games to farm, and farms them one-by-one until all cards are dropped. This is because card drops rate when farming more than one game is close to zero and totally ineffective.
+---
 
-**`Complex`** is new algorithm that has been implemented to help restricted accounts to maximize their profits as well. ASF will firstly use standard **`Simple`** algorithm on all games that passed `HoursUntilCardDrops` hours of playtime, then, if no games with >= `HoursUntilCardDrops` hours are left, it will farm all games (up to `32` limit) with < `HoursUntilCardDrops` hours left simultaneously, until any of them hits `HoursUntilCardDrops` hours mark, then ASF will continue the loop from beginning (use **`Simple`** on that game, return to simultaneous on < `HoursUntilCardDrops` and so on). We can use multiple games farming in this case for bumping hours of the games we need to farm to appropriate value firstly. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
+ASF'nin şu anda iki çiftlik algoritması bulunmaktadır:
 
-Currently, ASF chooses cards farming algorithm based purely on `HoursUntilCardDrops` config property (which is  set by **you**). If `HoursUntilCardDrops` is set to `0`, **`Simple`** algorithm will be used, otherwise, **`Complex`** algorithm will be used instead - configured to bump playtime in all games to given amount of hours before farming them for card drops.
+**`Basit`** algoritması, kısıtlı olmayan kart düşüşleri olan hesaplar için en iyi şekilde çalışır. Bu, ASF tarafından kullanılan birincil algoritmadır. Bot, çiftlik yapılacak oyunları bulur ve her bir oyundaki tüm kartlar düşene kadar tek tek çiftlik yapar. Bu, birden fazla oyunu çiftlik yaparken kart düşüş oranının sıfıra yakın ve tamamen etkisiz olduğunu gösterir.
+
+**`Karmaşık`** algoritma, kısıtlı hesapların da karlarını maksimize etmelerine yardımcı olmak için uygulanmıştır. ASF, önce `HoursUntilCardDrops` saatlik oynama süresini geçen tüm oyunlar üzerinde standart **`Basit`** algoritmasını kullanır, ardından `HoursUntilCardDrops` saatten daha az kalan oyunlarla (32 sınırına kadar) aynı anda çiftlik yapar, herhangi biri `HoursUntilCardDrops` saat işaretini geçtiğinde, ASF döngüyü baştan başlatır (o oyunda **`Basit`** algoritmasını kullanarak, < `HoursUntilCardDrops` olanlarda aynı anda çiftlik yaparak devam eder). Bu durumda, gereken saatlere oyunları getirmek için çoklu oyun çiftlik kullanabiliriz. Oyun saatleri çiftlik yaparken, ASF **kart çiftliği yapmaz** ve bu süre zarfında herhangi bir kart düşüşünü kontrol etmez (yukarıda belirtilen nedenlerle).
+
+Şu anda, ASF kart çiftlik algoritmasını tamamen `HoursUntilCardDrops` yapılandırma özelliğine (ki bu **siz** tarafından ayarlanır) dayanarak seçmektedir. `HoursUntilCardDrops` `0` olarak ayarlanmışsa, **`Basit`** algoritması kullanılacaktır; aksi takdirde, **`Karmaşık`** algoritması kullanılacaktır - kart düşüşleri için çiftlik yapmadan önce tüm oyunların oynama süresini verilen saat miktarına getirmek için yapılandırılmıştır.
 
 ---
 
 ### **There is no obvious answer which algorithm is better for you**.
 
-This is one of the reasons why you do not choose cards farming algorithm, instead, you tell ASF if account has restricted drops or not. If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. On the other hand, if your account has card drops restricted, **`Complex`** algorithm will be better for you, as there's no point in farming solo if game didn't reach `HoursUntilCardDrops` hours yet - so we'll farm **playtime** first, **then** cards in solo mode.
+Bu, kart çiftlik algoritmasını seçmemenizin nedenlerinden biridir; bunun yerine, ASF'ye hesabınızın kısıtlı düşüşlere sahip olup olmadığını söylersiniz. Hesabınız kısıtlı olmayan kart düşüşlerine sahipse, **`Basit`** algoritması bu hesapta **daha iyi çalışacaktır**, çünkü tüm oyunları `X` saate getirme süresini boşa harcamayacağız - kart düşüş oranı, birden fazla oyun çiftlik yaparken %0'a yakındır. Öte yandan, hesabınızda kart düşüşleri kısıtlıysa, **`Karmaşık`** algoritması sizin için daha iyi olacaktır, çünkü bir oyunun `HoursUntilCardDrops` saatine ulaşmadan solo çiftlik yapmanın anlamı yoktur - bu nedenle önce **oyun süresini çiftlik yapacağız**, **sonra** solo modda kartları çiftlik yapacağız.
 
-Don't blindly set `HoursUntilCardDrops` only because somebody told you to - do tests, compare results, and based on data you get, decide which option should be better for you. If you put some minimal effort into that, you'll ensure that ASF is working with maximum possible efficiency for your account, which is probably what you want, considering that you're reading this wiki page right now. If there was a solution that works for everybody, you'd not be given a choice - ASF would decide itself.
-
----
-
-### What is the best way to find out if your account is restricted?
-
-Make sure you have some games with **no playtime recorded** to farm, preferably 5+, and run ASF with `HoursUntilCardDrops` of `0`. It would be a good idea if you didn't play anything during farming period for more accurate results (best to run ASF during the night). Let ASF farm those 5 games, and after that check out the log for results.
-
-ASF clearly states when a card for given game was dropped. You're interested in fastest card drop achieved by ASF. For example, if your account is unrestricted then a first card drop should happen after around 30 minutes since you started farming. If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
-
-On the other hand, if you notice that **every** game is taking at least `X` amount of hours before it drops its first card, then this is an indicator to you what you should set `HoursUntilCardDrops` to. Majority (if not all) of restricted users require at least `3` hours of playtime for cards to drop, and this is also the default value for `HoursUntilCardDrops` setting.
-
-Remember that games can have different drop rate, this is why you should test if your theory is right with **at least** 3 games, preferably 5+ to ensure that you're not running into false results by a coincidence. A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
-
-It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2`, and this is why ASF had a single `CardDropsRestricted` property that allowed to switch between those two values. With recent changes we noticed that not only majority of users require `3` hours in place of previous `2` now, but also that `HoursUntilCardDrops` is now dynamic and can hit any value on per-account basis.
-
-In the end, of course, decision is up to you.
-
-And to make it even worse - I experienced cases when people switched from restricted to unrestricted state and vice versa - either because of Steam bug (oh yeah, we have many of those), or because of some logic adjustments by Valve. So even if you confirmed that your account is restricted (or not), do not believe that it'll stay like that - in order to switch from unrestricted to restricted it's enough to ask for a refund. If you feel like previously set value is no longer appropriate, you can always do a re-test and update it accordingly.
+Başkasının size söylediği gibi `HoursUntilCardDrops` ayarını körü körüne yapmayın - testler yapın, sonuçları karşılaştırın ve aldığınız verilere dayanarak hangi seçeneğin sizin için daha iyi olduğunu belirleyin. Biraz çaba harcarsanız, ASF'nin hesabınız için maksimum verimlilikte çalışmasını sağlayabilirsiniz ki bu, şu anda bu wiki sayfasını okuduğunuzu göz önünde bulundurursak, muhtemelen istediğiniz şeydir. Herkes için çalışan bir çözüm olsaydı, bir seçim yapmazdınız - ASF kendisi karar verirdi.
 
 ---
 
-By default, ASF assumes that `HoursUntilCardDrops` is `3`, as the negative effect of setting this to `3` when it should be less is smaller than done the other way. This is because, in the worst possible case, we'll waste `3` hours of farming per `32` games, compared to wasting `3` hours of farming per every single game if `HoursUntilCardDrops` was set to `0` by default. However, you should still tune this variable to match your account for maximum efficiency, as this is only a blind guess based on potential drawbacks and majority of users (so we're trying to choose "lesser evil" by default).
+### Hesabınızın kısıtlı olup olmadığını nasıl en iyi şekilde öğrenirsiniz?
 
-At the moment two above algorithms are enough for all currently possible account scenarios, in order to farm as effectively as possible, therefore it's not planned to add any other ones.
+Oynamama sürelerinde en az 5 oyun içeren **oyun kaydı olmayan** bazı oyunlara sahip olduğunuzdan emin olun ve `HoursUntilCardDrops` değerini `0` olarak ayarlayarak ASF'yi çalıştırın. Daha doğru sonuçlar için, çiftlik yapma dönemi boyunca hiçbir şey oynamadığınızdan emin olun (ASF'yi gece boyunca çalıştırmak en iyisidir). It would be a good idea if you didn't play anything during farming period for more accurate results (best to run ASF during the night). ASF'nin bu 5 oyunu çiftlik yapmasına izin verin ve ardından sonuçları kontrol edin.
 
-It's nice to note that ASF also includes manual farming mode that can be activated by `play` command. You can read more about it in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+ASF, belirli bir oyun için bir kartın düştüğünü açıkça belirtir. Hedefiniz, ASF tarafından elde edilen en hızlı kart düşüşüdür. Örneğin, hesabınız kısıtlı değilse, ilk kart düşüşü çiftlik yapmaya başladığınızdan yaklaşık 30 dakika sonra olmalıdır. Bu ilk 30 dakika içinde en az bir oyunda kart düştüğünü fark ederseniz, bu, hesabınızın **kısıtlı olmadığını** ve `HoursUntilCardDrops` değerini `0` olarak ayarlamanız gerektiğini gösterir.
+
+Öte yandan, her oyunun ilk kartını düşürmeden en az `X` saat geçtiğini fark ederseniz, bu, `HoursUntilCardDrops`'ı ayarlamanız gereken bir gösterge olacaktır. Çoğu (belki de tüm) kısıtlı kullanıcılar, kartların düşmesi için en az `3` saat oynama süresine ihtiyaç duyar ve bu da `HoursUntilCardDrops` ayarının varsayılan değeridir.
+
+Oyunların farklı düşüş oranlarına sahip olabileceğini unutmayın, bu yüzden teorinizin doğru olup olmadığını test etmek için **en az 3 oyun, tercihen 5+** oyun kullanmalısınız, böylece tesadüfi yanlış sonuçlarla karşılaşmadığınızdan emin olabilirsiniz. Bir oyunda bir saatten daha kısa sürede bir kart düşüşü, hesabınızın **kısıtlı olmadığını** ve `HoursUntilCardDrops`'ı `0` olarak ayarlamanız gerektiğini doğrular, ancak hesabınızın **kısıtlı** olduğunu doğrulamak için, belirli bir işarete ulaşmadan kart düşürmeyen en az birkaç oyuna ihtiyacınız vardır.
+
+Geçmişte `HoursUntilCardDrops` yalnızca `0` veya `2` olarak ayarlanabiliyordu ve bu nedenle ASF'nin iki değer arasında geçiş yapmak için tek bir `CardDropsRestricted` özelliği vardı. Son değişikliklerle birlikte, çoğu kullanıcının artık önceki `2` yerine `3` saate ihtiyaç duyduğunu ve `HoursUntilCardDrops`'ın artık dinamik olduğunu ve hesap bazında herhangi bir değere ulaşabileceğini fark ettik.
+
+Sonuç olarak, karar tabii ki size bağlıdır.
+
+Ve daha da kötüleştirmek için - bazı kişilerin Steam hataları (evet, birçok böyle var) veya Valve tarafından yapılan bazı mantık ayarlamaları nedeniyle kısıtlı durumdan kısıtlı olmayan duruma geçtiğini yaşadım. Dolayısıyla, hesabınızın kısıtlı olduğunu doğruladıysanız (veya değilse), bunun böyle kalacağını düşünmeyin - kısıtlı olmayan duruma geçmek için geri ödeme talep etmek yeterlidir. Önceden belirlenmiş değerin artık uygun olmadığını düşünüyorsanız, her zaman tekrar test yapabilir ve gerektiği şekilde güncelleyebilirsiniz.
 
 ---
 
-## Steam glitches
+Varsayılan olarak, ASF, `HoursUntilCardDrops`'ı `3` olarak varsayar, çünkü bunun daha küçük olması gerektiğinde `3`'ü ayarlamanın olumsuz etkisi, diğer yoldan yapılmasına göre daha küçüktür. Bunun nedeni, en kötü durumda, her `32` oyun için `3` saat çiftlik yapmayı boşa harcayacağız; ancak `HoursUntilCardDrops` varsayılan olarak `0` olarak ayarlanmış olsaydı, her oyunun çiftlik yapma süresi boşa harcanacaktı. However, you should still tune this variable to match your account for maximum efficiency, as this is only a blind guess based on potential drawbacks and majority of users (so we're trying to choose "lesser evil" by default).
 
-Cards drop algorithm does not always work the way it should, and it's entirely possible for various Steam glitches to happen, such as cards being dropped on restricted accounts, cards being dropped on closing/switching the game, cards not dropping at all when game is being played, and likewise.
+Şu anda iki algoritma, tüm mevcut hesap senaryoları için yeterlidir ve en verimli şekilde çiftlik yapmak için kullanılabilir, bu nedenle başka algoritmalar eklenmesi planlanmamaktadır.
 
-This section is mainly for people that are wondering why ASF doesn't do **X**, such as rapidly switching games to farm cards faster.
+ASF'nin ayrıca `play` komutu aracılığıyla etkinleştirilebilen manuel çiftlik yapma modu da içerdiğini belirtmek güzel. **[Komutlar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** hakkında daha fazla bilgi edinebilirsiniz.
 
-What is a **Steam glitch** - a specific action triggering **undefined** behaviour, which is **not intended, undocumented, and considered as a logic flaw**. It's **unreliable by definition**, which means that it can't be reproduced reliably with clean testing environment, and therefore, coded without resorting to hacks that are supposed to guess when glitch is happening and how to fight with it / abuse it. Typically it's temporary until developers fix the logic flaw, although some misc glitches can go unnoticed for a very long period of time.
+---
 
-A good example of what is considered as a **Steam glitch** is not that uncommon situation of dropping a card when game is being closed, which can be abused to some degree with idle master's game skip function.
+## Steam Hataları
 
-- **Undefined behaviour** - you can't say if there will be 0 or 1 cards being dropped when you trigger the glitch.
+Kart düşüşleri algoritması her zaman olması gerektiği gibi çalışmayabilir ve çeşitli Steam hatalarının meydana gelmesi tamamen mümkündür, örneğin kartların kısıtlı hesaplarda düşmesi, kartların oyun kapandığında/değiştirildiğinde düşmesi, kartların hiç düşmemesi gibi.
+
+Bu bölüm, ASF'nin neden **X**'i yapmadığını merak edenler içindir, örneğin kartları daha hızlı çiftlik yapmak için oyunları hızlı bir şekilde değiştirmek.
+
+Bir **Steam hatası** nedir - belirli bir eylemin **belirsiz** bir davranışı tetiklemesi, **niyet edilmemiş, belgelenmemiş ve mantık hatası olarak kabul edilen** bir durumdur. **Tanımsızdır**, bu, temiz bir test ortamında güvenilir bir şekilde yeniden üretilemeyeceği anlamına gelir ve bu nedenle, hatanın meydana gelip gelmediğini ve bunun nasıl aşılacağını tahmin etmeye çalışan hacklere başvurulmadan kodlanmıştır. Genellikle geliştiriciler mantık hatasını düzeltene kadar geçici olarak devam eder, ancak bazı küçük hatalar uzun süre fark edilmeden kalabilir.
+
+Bir **Steam hatası** olarak kabul edilen iyi bir örnek, oyun kapatıldığında kart düşürülme durumu olup, bu durum, bir dereceye kadar Idle Master'ın oyun atlama fonksiyonu ile kullanılabilir.
+
+- **Tanımsız Davranış** - Hatanın tetiklenmesi durumunda 0 veya 1 kart düşüp düşmeyeceğini söyleyemezsiniz.
 - **Not intended** - based on past experience and behaviour of Steam network that doesn't result in same behaviour when sending a single request.
-- **Undocumented** - it's clearly documented on Steam website how cards are being obtained, and **in every single place** it's clearly stated that it's obtained through **playing**, NOT closing games, getting achievements, games switching or launching 32 games concurrently.
-- **Considered as a logic flaw** - closing game(s) or switching them should have no outcome on cards being dropped which are clearly stated to be obtained through **gaining playtime**.
-- **Unreliable by definition, can't be reproduced reliably** - it doesn't work for everybody, and even if it did work for you once, it could no longer work for the second time.
+- **Belgelenmemiş** - Steam web sitesinde kartların nasıl elde edileceği açıkça belgelenmiştir ve **her yerde** kartların **oynayarak** elde edildiği belirtilmiştir.
+- **Mantık Hatası Olarak Kabul Edilmiştir** - Oyunları kapatma veya değiştirme, kartların düşmesi üzerinde herhangi bir etkiye sahip olmamalıdır, çünkü kartların **oynama süresi** ile elde edileceği belirtilmiştir.
+- **Tanımsızdır, Güvenilir Olarak Yeniden Üretilemez** - Herkes için çalışmaz ve bir kez işe yaramış olsa bile, ikinci kez işe yaramayabilir.
 
-Now once we realized what Steam glitch is, and the fact that cards being dropped when game gets closed **is** one, we can move on to the second point - **ASF is not abusing Steam network in any way by definition, and it's doing its best to comply with Steam ToS, its protocols and what is generally accepted**. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
+Artık Steam hatasının ne olduğunu ve kartların oyun kapatıldığında düşmesinin **bir hata** olduğunu fark ettiğimizde, ikinci noktaya geçebiliriz - **ASF tanımı gereği Steam ağını kötüye kullanmaz ve Steam ToS, protokoller ve genel olarak kabul edilenlerle uyum sağlamaya çalışır.** Steam ağını sürekli oyun açma/kapatma talepleriyle spam yapmak, **[DoS saldırısı](https://en.wikipedia.org/wiki/Denial-of-service_attack)** olarak değerlendirilebilir ve **[Steam Çevrimiçi Davranış](https://store.steampowered.com/online_conduct/?l=english)** kurallarını doğrudan ihlal eder. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
 
-> As a Steam subscriber you agree to abide by the following conduct rules.
+> Bir Steam abonesi olarak, aşağıdaki davranış kurallarına uymayı kabul edersiniz.
 > 
-> You will not:
+> Şunları yapmayacaksınız:
 > 
-> Institute attacks upon a Steam server or otherwise disrupt Steam.
+> Bir Steam sunucusuna saldırmak veya Steam'i başka şekilde bozmak.
 
-It doesn't matter whether you're able to trigger Steam glitch with other programs (such as IM), and it also doesn't matter if you agree with us and consider such behaviour as DoS attack, or not - it's up to Valve to judge this, but if we consider it as exploiting/abusing non-intended behaviour through excessive Steam network requests, then you can be pretty sure that Valve will have similar view on this.
+Steam hatasını diğer programlarla (örneğin IM) tetikleyip tetiklemediğiniz veya bizimle aynı fikirde olup olmadığınız, böyle bir davranışın DoS saldırısı olarak değerlendirilip değerlendirilmediği, Valve'ın kararına bağlıdır, ancak bu durumu kötüye kullanmak/kötüye kullanmak için çok sayıda Steam ağ talepleri göndermek, Valve'ın da benzer bir görüşe sahip olacağına emin olabilirsiniz.
 
-ASF is **never** going to take advantage of Steam exploits, abuses, hacks or any other activity that we see as **illegal or unwanted** according to Steam ToS, Steam Online Conduct or any other trusted source that could indicate that ASF activity is unwanted by Steam network, as stated in **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** section.
+ASF **asla** Steam hatalarından, kötüye kullanımlardan, hacklerden veya Steam ağında istenmeyen olarak gördüğümüz herhangi bir illegal veya istenmeyen etkinlikten yararlanmayacaktır, bu da **[katkıda bulunma](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** bölümünde belirtilmiştir.
 
-If you want at all cost to risk your Steam account for farming a few cent cards faster than usual, then sadly ASF will never offer something like this in automatic mode, although you still have `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** that can be used as a tool for doing whatever you want in terms of Steam network interaction. We do not recommend taking advantage of Steam glitches and exploiting them for your own gain - not only with ASF, but with any other tool as well. In the end however, it's your account, and your choice what you want to do with it - just keep in mind that we warned you.
+Birkaç kuruş kartı daha hızlı elde etmek için Steam hesabınızı riske atmak istiyorsanız, üzülerek belirtmeliyim ki ASF otomatik modda bu tür bir işlev sunmayacaktır, ancak **[komut](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** aracılığıyla istediğiniz her şeyi yapabilirsiniz. Steam hatalarını ve bunları kendi yararınıza kullanmayı tavsiye etmiyoruz - ASF ile veya başka bir araçla olsun. Sonuçta, hesabınız ve bununla ne yapmak istediğiniz size bağlıdır - sadece sizi uyardık.

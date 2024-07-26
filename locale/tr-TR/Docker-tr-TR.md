@@ -1,71 +1,71 @@
 # Docker
 
-ASF is available as **[docker container](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+ASF, **[docker konteyneri](https://www.docker.com/what-container)** olarak mevcuttur. Docker paketlerimiz şu anda hem **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** hem de **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)** üzerinde bulunmaktadır.
 
-It's important to note that running ASF in Docker container is considered **advanced setup**, which is **not needed** for vast majority of users, and typically gives **no advantages** over container-less setup. If you're considering Docker as a solution for running ASF as a service, for example making it start automatically with your OS, then you should consider reading **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** section instead and set up a proper `systemd` service which will be **almost always** a better idea than running ASF in a Docker container.
+ASF'yi Docker konteynerinde çalıştırmanın **gelişmiş bir kurulum** olduğunu ve çoğu kullanıcı için **gerekli olmadığını** ve genellikle konteynersiz kurulumlara göre **hiçbir avantaj sağlamadığını** belirtmek önemlidir. ASF'yi bir hizmet olarak çalıştırmak için Docker'ı (örneğin, işletim sisteminizle otomatik olarak başlatmak) çözüm olarak düşünüyorsanız, **[yönetim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** bölümünü okuyup uygun bir `systemd` servisi kurmayı düşünmelisiniz; bu genellikle Docker konteynerinde ASF çalıştırmaktan **hemen hemen her zaman** daha iyi bir fikirdir.
 
-Running ASF in Docker container usually involves **several new problems and issues** that you'll have to face and resolve yourself. This is why we **strongly** recommend you to avoid it unless you already have Docker knowledge and don't need help understanding its internals, about which we won't elaborate here on ASF wiki. This section is mostly for valid use cases of very complex setups, for example in regards to advanced networking or security beyond standard sandboxing that ASF comes with in `systemd` service (which already ensures superior process isolation through very advanced security mechanics). For those handful amount of people, here we explain better ASF concepts in regards to its Docker compatibility, and only that, you're assumed to have adequate Docker knowledge yourself if you decide to use it together with ASF.
+ASF'yi Docker konteynerinde çalıştırmak genellikle **bir dizi yeni sorun ve mesele** ile karşılaşmanıza neden olur ve bunları kendiniz çözmek zorunda kalırsınız. Bu nedenle, Docker hakkında bilginiz yoksa ve iç işleyişini anlamada yardıma ihtiyacınız varsa, Docker kullanımını şiddetle öneririz. Bu bölüm, genellikle çok karmaşık kurulumların geçerli kullanım senaryoları içindir; örneğin, ileri düzey ağ kurulumları veya ASF'nin `systemd` servisiyle birlikte sağladığı standart sanal kutulama ötesindeki güvenlik için. Bu kadar az sayıda insan için, Docker uyumluluğu ile ilgili ASF kavramlarını burada daha iyi açıkladık; eğer ASF ile birlikte Docker kullanmaya karar verirseniz, Docker hakkında yeterli bilginiz olduğunu varsayıyoruz.
 
 ---
 
 ## Etiketler
 
-ASF is available through 4 main types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF, 4 ana tür **[etiket](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** ile mevcuttur:
 
 
 ### `main`
 
-This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Typically you should avoid this tag, as it's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). It's here for us to mark current state of ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. This tag should not be used in any production environment.
+Bu etiket her zaman `main` dalındaki en son commit ile derlenen ASF'yi işaret eder ve bu, en son ürünü doğrudan **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline'ımızdan almanıza eşdeğerdir. Genellikle bu etiketi kullanmaktan kaçınmalısınız çünkü bu etiket, geliştiriciler ve ileri düzey kullanıcılar için yazılımın en hatalı seviyesidir ve genellikle kararlı veya test edilmiş olduğuna dair bir garanti yoktur. `main` GitHub dalındaki her commit ile güncellenir, bu yüzden sık sık güncellemeler (ve bazı şeylerin bozulması) bekleyebilirsiniz. Bu etiket, ASF projesinin mevcut durumunu işaret etmek için buradadır, bu da daima kararlı veya test edilmiş olduğu anlamına gelmez. Bu etiket, herhangi bir üretim ortamında kullanılmamalıdır.
 
 
 ### `released`
 
-Very similar to the above, this tag always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, this image is being updated each time a new GitHub tag is pushed. Dedicated to advanced/power users that love to live on the edge of what can be considered stable and fresh at the same time. This is what we'd recommend if you don't want to use `latest` tag. In practice, it works the same as rolling tag pointing to the most recent `A.B.C.D` release at the time of pulling. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Bu etiket yukarıdakilere çok benzer şekilde, en son **[yayınlanmış](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF sürümüne işaret eder, ön sürümler de dahil. `main` etiketine kıyasla, bu imaj, yeni bir GitHub etiketi itildiğinde güncellenir. Stabil ve taze olan arasında denge kurmayı seven ileri düzey/kapsamlı kullanıcılar için tasarlanmıştır. `latest` etiketini kullanmak istemiyorsanız bu etiketi öneririz. Pratikte, bu etiket, çekme zamanı itibariyle en son `A.B.C.D` sürümüne işaret eden sürülen etiketle aynı şekilde çalışır. Bu etiketin kullanılması, **[ön sürümler](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** ile eşdeğerdir.
 
 
 ### `latest`
 
-This tag in comparison with others, is the only one that includes ASF auto-updates feature and points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. The objective of this tag is to provide a sane default Docker container that is capable of running self-updating, OS-specific build of ASF. Because of that, the image doesn't have to be updated as often as possible, as included ASF version will always be capable of updating itself if needed. Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. Likewise, you can modify default `UpdateChannel` in order to make auto-updating `released` tag instead.
+Diğer etiketlerin aksine, bu etiket ASF'nin otomatik güncellemeler özelliğini içerir ve en son **[kararlı](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF sürümüne işaret eder. Bu etiketin amacı, kendini güncelleyebilen, işletim sistemine özgü ASF sürümünü çalıştırabilen mantıklı bir varsayılan Docker konteyneri sağlamaktır. Bu nedenle, imajın mümkün olduğunca sık güncellenmesi gerekmez çünkü dahili ASF sürümü her zaman kendini güncelleyebilir. Elbette, `UpdatePeriod` güvenle kapatılabilir (0 olarak ayarlanabilir), ancak bu durumda muhtemelen dondurulmuş `A.B.C.D` sürümünü kullanmanız gerekir. Benzer şekilde, otomatik güncellemeyi `released` etiketi ile yapmak için varsayılan `UpdateChannel`'ı değiştirebilirsiniz.
 
-Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. This is because newer (updated) ASF version might also require newer runtime than the one the image could possibly be built with, which would otherwise require image to be re-built from scratch, nullifying the planned use-case.
+`latest` imajı otomatik güncellemeler özelliği ile geldiğinden, yalnızca `linux` ASF sürümünü içeren bare OS ile gelir; diğer tüm etiketler ise OS ile birlikte .NET çalışma zamanı ve `generic` ASF sürümü içerir. Bunun nedeni, daha yeni (güncellenmiş) ASF sürümünün, imajın oluşturulduğu çalışma zamanından daha yeni bir çalışma zamanı gerektirebilmesidir; bu da imajın baştan yeniden oluşturulmasını gerektirir, bu da planlanan kullanım senaryosunu geçersiz kılar.
 
 ### `A.B.C.D`
 
-In comparison with above tags, this tag is completely frozen, which means that the image won't be updated once published. This works similar to our GitHub releases that are never touched after the initial release, which guarantees you stable and frozen environment. Typically you should use this tag when you want to use some specific ASF release and you don't want to use any kind of auto-updates (e.g. those offered in `latest` tag).
+Yukarıdaki etiketlerle karşılaştırıldığında, bu etiket tamamen dondurulmuştur, yani yayımlandıktan sonra imaj güncellenmeyecektir. Bu, GitHub'daki ilk sürümden sonra hiçbir zaman dokunulmayan sürümlerimiz gibi çalışır ve size kararlı ve dondurulmuş bir ortam garanti eder. Genellikle, belirli bir ASF sürümünü kullanmak ve herhangi bir otomatik güncelleme istememek istiyorsanız bu etiketi kullanmalısınız (örneğin `latest` etiketi ile sunulan güncellemeler gibi).
 
 ---
 
-## Which tag is the best for me?
+## Hangi etiket benim için en iyisi?
 
-That depends on what you're looking for. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. People that are rebuilding their images quite often and would instead prefer full control with ASF version tied to given release are welcome to use `released` tag. If you instead want to use some specific frozen ASF version that will never change without your clear intention, `A.B.C.D` releases are available for you as fixed ASF milestones you can always fall back to.
+Bu, ne aradığınıza bağlıdır. Çoğu kullanıcı için, `latest` etiketi en iyi seçim olmalıdır çünkü tam olarak masaüstü ASF'nin yaptığı şeyi sağlar, sadece özel bir Docker konteyneri olarak hizmet eder. Kapsamlı kontrol ve belirli bir sürüme bağlı ASF sürümünü tercih edenler için `released` etiketi önerilir. Belirli bir dondurulmuş ASF sürümünü kullanmak ve bunun değişmesini istemiyorsanız, `A.B.C.D` sürümleri size her zaman geri dönebilmeniz için sabit ASF kilometre taşları olarak sunulmuştur.
 
-We generally discourage trying `main` builds, as those are here for us to mark current state of ASF project. Nothing guarantees that such state will work properly, but of course you're more than welcome to give them a try if you're interested in ASF development.
+Genel olarak `main` yapılarını denemeyi teşvik etmiyoruz, çünkü bunlar ASF projesinin mevcut durumunu işaret etmek için buradadır. Bu durumun düzgün çalışacağını garanti eden hiçbir şey yoktur, ancak ASF'nin geliştirilmesiyle ilgileniyorsanız denemenizden memnuniyet duyarız.
 
 ---
 
 ## Mimari
 
-ASF docker image is currently built on `linux` platform targetting 3 architectures - `x64`, `arm` and `arm64`. You can read more about them in **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section.
+ASF Docker imajı şu anda `linux` platformunda, `x64`, `arm` ve `arm64` olmak üzere 3 mimari hedef alarak inşa edilmektedir. Daha fazlasını **[uyumluluk](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** bölümünde okuyabilirsiniz.
 
-Our tags are using multi-platform manifest, which means that Docker installed on your machine will automatically select the proper image for your platform when pulling the image. If by any chance you'd like to pull a specific platform image which doesn't match the one you're currently running, you can do that through `--platform` switch in appropriate docker commands, such as `docker run`. See docker documentation on **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** for more info.
+Etiketlerimiz çoklu platform manifesti kullanır, bu da Docker'ın makinenizde doğru imajı otomatik olarak seçeceği anlamına gelir. Eğer şu anda çalıştığınız platformla eşleşmeyen belirli bir platform imajını çekmek isterseniz, bunu uygun docker komutlarında `--platform` anahtarı ile yapabilirsiniz, örneğin `docker run`. Daha fazla bilgi için Docker dokümantasyonuna **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** göz atabilirsiniz.
 
 ---
 
 ## Kullanım
 
-For complete reference you should use **[official docker documentation](https://docs.docker.com/engine/reference/commandline/docker)**, we'll cover only basic usage in this guide, you're more than welcome to dig deeper.
+Tam referans için **[resmi docker dokümantasyonunu](https://docs.docker.com/engine/reference/commandline/docker)** kullanmalısınız, bu kılavuzda sadece temel kullanımı ele alacağız, daha derinlemesine araştırmaya açıksınız.
 
 ### Merhaba ASF!
 
-Firstly we should verify if our docker is even working correctly, this will serve as our ASF "hello world":
+Öncelikle docker'ımızın düzgün çalışıp çalışmadığını doğrulamalıyız, bu bizim ASF'nin "merhaba dünya"sı olacaktır:
 
 ```shell
 docker run -it --name asf --pull always --rm justarchi/archisteamfarm
 ```
 
-`docker run` creates a new ASF docker container for you and runs it in the foreground (`-it`). `--pull always` ensures that up-to-date image will be pulled first, and `--rm` ensures that our container will be purged once stopped, since we're just testing if everything works fine for now.
+`docker run`, sizin için yeni bir ASF Docker konteyneri oluşturur ve bunu ön planda çalıştırır (`-it`). `--pull always`, güncel imajın önce çekilmesini sağlar ve `--rm`, konteyner durduğunda temizlenmesini garanti eder, çünkü şu anda her şeyin düzgün çalışıp çalışmadığını test ediyoruz.
 
-If everything ended successfully, after pulling all layers and starting container, you should notice that ASF properly started and informed us that there are no defined bots, which is good - we verified that ASF in docker works properly. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+Her şey başarılı bir şekilde tamamlandığında, tüm katmanları çekip konteyneri başlattıktan sonra, ASF'nin düzgün şekilde başlatıldığını ve tanımlanmış Hit `CTRL+C` to terminate the ASF process and therefore also the container.
 
 If you take a closer look at the command then you'll notice that we didn't declare any tag, which automatically defaulted to `latest` one. If you want to use other tag than `latest`, for example `released`, then you should declare it explicitly:
 
@@ -77,45 +77,45 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
 
 ## Using a volume
 
-If you're using ASF in docker container then obviously you need to configure the program itself. You can do it in various different ways, but the recommended one would be to create ASF `config` directory on local machine, then mount it as a shared volume in ASF docker container.
+ASF'yi bir docker konteynerinde kullanıyorsanız, programı kendisi yapılandırmanız gerekmektedir. Bunun için çeşitli farklı yöntemler kullanabilirsiniz, ancak önerilen yöntem, ASF `config` dizinini yerel makinede oluşturmak ve ardından ASF docker konteynerinde paylaşılan bir birim olarak bağlamaktır.
 
-For example, we'll assume that your ASF config folder is in `/home/archi/ASF/config` directory. This directory contains core `ASF.json` as well as bots that we want to run. Now all we need to do is simply attaching that directory as shared volume in our docker container, where ASF expects its config directory (`/app/config`).
+Örneğin, ASF yapılandırma klasörünüzün `/home/archi/ASF/config` dizininde olduğunu varsayalım. Bu dizin, çalıştırmak istediğimiz temel `ASF.json` dosyasını ve botları içerir. Şimdi yapmamız gereken tek şey, bu dizini ASF docker konteynerinde paylaşılan bir birim olarak bağlamaktır. ASF, yapılandırma dizinini (`/app/config`) beklemektedir.
 
 ```shell
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-And that's it, now your ASF docker container will use shared directory with your local machine in read-write mode, which is everything you need for configuring ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+Ve bu kadar, şimdi ASF docker konteyneriniz, yerel makinenizle paylaşılan bir dizini okuma-yazma modunda kullanacak, bu da ASF'yi yapılandırmak için ihtiyacınız olan her şeydir. Benzer şekilde, `/app/logs` veya `/app/plugins` gibi ASF ile paylaşmak istediğiniz diğer birimleri de bağlayabilirsiniz.
 
-Of course, this is just one specific way to achieve what we want, nothing is stopping you from e.g. creating your own `Dockerfile` that will copy your config files into `/app/config` directory inside ASF docker container. We're only covering basic usage in this guide.
+Tabii ki, istediğimizi elde etmek için sadece belirli bir yol, başka bir yol oluşturmanızı engelleyen hiçbir şey yoktur. Örneğin, kendi `Dockerfile`'ınızı oluşturarak, yapılandırma dosyalarınızı ASF docker konteyneri içindeki `/app/config` dizinine kopyalayan bir yol oluşturabilirsiniz. Bu kılavuzda sadece temel kullanımı ele alıyoruz.
 
 ### Volume permissions
 
-ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
+ASF konteyneri varsayılan olarak varsayılan `root` kullanıcısıyla başlatılır, bu da dahili izin işlemlerini halletmesine ve ardından ana işlemin geri kalan kısmı için `asf` (UID `1000`) kullanıcısına geçmesine izin verir. Bu, çoğu kullanıcı için tatmin edici olmalıdır, ancak paylaşılan bir birimdeki yeni oluşturulan dosyaların normalde `asf` kullanıcısı tarafından sahiplenileceği anlamına gelir, bu da paylaşılan birim için başka bir kullanıcı istenmeyen bir durum olabilir.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+ASF'nin hangi kullanıcı altında çalıştığı iki şekilde değiştirebilirsiniz. İlk önerilen yöntem, hedef UID ile `ASF_USER` ortam değişkenini bildirmektir. İkinci, alternatif yöntem ise, doğrudan docker tarafından desteklenen `--user` **[bayrağı](https://docs.docker.com/engine/reference/run/#user)** geçmektir.
 
-You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
+Örneğin, `uid`'nizi `id -u` komutuyla kontrol edebilir ve yukarıda belirtildiği gibi bildirebilirsiniz. Örneğin, hedef kullanıcınızın `uid`'si 1001 ise:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
+# Alternatif olarak, aşağıdaki sınırlamaları anlıyorsanız
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+`ASF_USER` ve `--user` bayrağı arasındaki fark ince, ancak önemlidir. `ASF_USER`, ASF tarafından desteklenen özel bir mekanizmadır, bu senaryoda docker konteyneri hala `root` olarak başlar ve ardından ASF başlatma komut dosyası ana ikiliyi `ASF_USER` altında başlatır. `--user` bayrağını kullanırken, verilen kullanıcı olarak ASF başlatma komut dosyası dahil olmak üzere tüm süreci başlatıyorsunuz. İlk seçenek, ASF başlatma komut dosyasının izinleri ve diğer şeyleri otomatik olarak sizin için ele almasına izin verir, örneğin `/app` ve `/asf` dizinlerinizin gerçekten `ASF_USER` tarafından sahiplenildiğini sağlar. İkinci senaryoda, `root` olarak çalışmadığımız için bunu yapamayız ve bunun hepsini önceden kendiniz halletmeniz beklenir.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
+`--user` bayrağını kullanmaya karar verdiyseniz, tüm ASF dosyalarının varsayılan `asf` kullanıcısından yeni özel kullanıcınıza sahip olacak şekilde sahipliğini değiştirmeniz gerekmektedir. Bunun için aşağıdaki komutu çalıştırabilirsiniz:
 
 ```shell
-# Execute only if you're not using ASF_USER
+# ASF_USER kullanmıyorsanız yalnızca çalıştırın
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 
-This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
+Bu, `docker run` ile konteynerinizi oluşturduktan sonra yalnızca bir kez yapılmalı ve `--user` docker bayrağı aracılığıyla özel kullanıcıyı kullanmayı tercih ettiyseniz yapılmalıdır. Ayrıca, yukarıdaki komutta `1001` argümanını gerçekten ASF'yi çalıştırmak istediğiniz `UID`'ye değiştirmeyi unutmayın.
 
-### Volume with SELinux
+### SELinux ile birim
 
 If you're using SELinux in enforced state on your OS, which is the default for example on RHEL-based distros, then you should mount the volume appending `:Z` option, which will set correct SELinux context for it.
 
@@ -123,50 +123,50 @@ If you're using SELinux in enforced state on your OS, which is the default for e
 docker run -it -v /home/archi/ASF/config:/app/config:Z --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will allow ASF to create files targetting the volume while inside docker container.
+Bu, ASF'nin docker konteyneri içindeyken birime hedeflenen dosyaları oluşturmasına izin verecektir.
 
 ---
 
-## Multiple instances synchronization
+## Birden fazla örneğin senkronizasyonu
 
-ASF includes support for multiple instances synchronization, as stated in **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** section. When running ASF in docker container, you can optionally "opt-in" into the process, in case you're running multiple containers with ASF and you'd like for them to synchronize with each other.
+ASF, **[yönetim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** bölümünde belirtildiği gibi birden fazla örneğin senkronizasyonunu desteklemektedir. ASF'yi bir docker konteynerinde çalıştırırken, ASF'yi birden fazla konteyner ile çalıştırıyorsanız ve bunların birbirleriyle senkronize olmasını istiyorsanız, bu sürece "katılmanız" isteğe bağlıdır.
 
-By default, each ASF running inside a docker container is standalone, which means that no synchronization takes place. In order to enable synchronization between them, you must bind `/tmp/ASF` path in every ASF container that you want to synchronize, to one, shared path on your docker host, in read-write mode. This is achieved exactly the same as binding a volume which was described above, just with different paths:
+Varsayılan olarak, her bir docker konteynerinde çalışan ASF bağımsızdır, yani senkronizasyon gerçekleşmez. Bunları birbirleriyle senkronize etmek için, senkronize etmek istediğiniz her ASF konteynerinde `/tmp/ASF` yolunu, docker ana bilgisayarınızdaki bir paylaşılan yola, okuma-yazma modunda bağlamalısınız. Bu, yukarıda açıklanan bir birimi bağlama ile aynı şekilde gerçekleştirilir, sadece farklı yollarla:
 
 ```shell
 mkdir -p /tmp/ASF-g1
 docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/archi/ASF/config:/app/config --name asf1 --pull always justarchi/archisteamfarm
 docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/john/ASF/config:/app/config --name asf2 --pull always justarchi/archisteamfarm
-# And so on, all ASF containers are now synchronized with each other
+# Ve böyle devam eder, tüm ASF konteynerleri şimdi birbirleriyle senkronize edilir
 ```
 
-We recommend to bind ASF's `/tmp/ASF` directory also to a temporary `/tmp` directory on your machine, but of course you're free to choose any other one that satisfies your usage. Each ASF container that is expected to be synchronized should have its `/tmp/ASF` directory shared with other containers that are taking part in the same synchronization process.
+ASF'nin `/tmp/ASF` dizinini de geçici bir `/tmp` dizinine bağlamanızı öneririz, ancak tabii ki kullanımınıza uygun başka bir dizin seçebilirsiniz. Aynı senkronizasyon sürecine katılan diğer konteynerlarla paylaşılan her ASF konteynerinin `/tmp/ASF` dizini paylaşılmalıdır.
 
 As you've probably guessed from example above, it's also possible to create two or more "synchronization groups", by binding different docker host paths into ASF's `/tmp/ASF`.
 
-Mounting `/tmp/ASF` is completely optional and actually not recommended, unless you explicitly want to synchronize two or more ASF containers. We do not recommend mounting `/tmp/ASF` for single-container usage, as it brings absolutely no benefits if you expect to run just one ASF container, and it might actually cause issues that could otherwise be avoided.
+Yukarıdaki örnekte tahmin ettiğiniz gibi, ASF'nin `/tmp/ASF`'yi bağlamak, tamamen isteğe bağlıdır ve aslında önerilmez, yalnızca iki veya daha fazla ASF konteynerini senkronize etmek istiyorsanız. Tek konteyner kullanımı için `/tmp/ASF`'yi bağlamayı önermiyoruz, çünkü yalnızca bir ASF konteyneri çalıştırmayı bekliyorsanız hiçbir fayda sağlamaz ve aksine kaçınılabilir sorunlara neden olabilir.
 
 ---
 
 ## Komut satırı değişkenleri
 
-ASF allows you to pass **[command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** in docker container through environment variables. You should use specific environment variables for supported switches, and `ASF_ARGS` for the rest. This can be achieved with `-e` switch added to `docker run`, for example:
+ASF, docker konteyneri içinden **[komut satırı argümanları](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** geçirmenize olanak tanır. Desteklenen anahtarlar için belirli bir ortam değişkeni kullanmalı ve geri kalanı için `ASF_ARGS` kullanmalısınız. Bunun için `docker run` komutuna eklenen `-e` anahtarını kullanabilirsiniz, örneğin:
 
 ```shell
 docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will properly pass your `--cryptkey` argument to ASF process being run inside docker container, as well as other args. Of course, if you're advanced user, then you can also modify `ENTRYPOINT` or add `CMD` and pass your custom arguments yourself.
+Bu, `--cryptkey` argümanını docker konteyneri içinde çalışan ASF işlemine doğru bir şekilde iletecek ve diğer argümanları da iletecektir. Tabii ki, gelişmiş bir kullanıcıysanız, `ENTRYPOINT`'i değiştirebilir veya `CMD` ekleyebilir ve özel argümanları kendiniz iletebilirsiniz.
 
-Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default options of `--no-restart` `--system-required`, so those flags do not need to be specified explicitly in `ASF_ARGS`.
+Özel şifreleme anahtarı veya diğer gelişmiş seçenekleri sağlamak istemediğiniz sürece, genellikle özel bir ortam değişkeni eklemenize gerek yoktur, çünkü docker konteynerlerimiz zaten `--no-restart` `--system-required` gibi beklenen varsayılan seçeneklerle çalışacak şekilde yapılandırılmıştır, bu nedenle bu bayraklar `ASF_ARGS` içinde açıkça belirtilmesi gerekmez.
 
 ---
 
 ## IPC
 
-Assuming you didn't change the default value for `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's already enabled. However, you must do two additional things for IPC to work in Docker container. Firstly, you must use `IPCPassword` or modify default `KnownNetworks` in custom `IPC.config` to allow you to connect from the outside without using one. Unless you really know what you're doing, just use `IPCPassword`. Secondly, you have to modify default listening address of `localhost`, as docker can't route outside traffic to loopback interface. An example of a setting that will listen on all interfaces would be `http://*:1242`. Of course, you can also use more restrictive bindings, such as local LAN or VPN network only, but it has to be a route accessible from the outside - `localhost` won't do, as the route is entirely within guest machine.
+Varsayılan `IPC` **[genel yapılandırma özelliği](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)** için değeri değiştirmediyseniz, zaten etkin durumdadır. Ancak, Docker konteynerinde IPC'nin çalışması için iki ek adım yapmanız gerekmektedir. İlk olarak, dışarıdan bağlanmanıza izin vermek için `IPCPassword` kullanmalı veya özel `IPC.config` dosyasında varsayılan `KnownNetworks`'ü değiştirmelisiniz. Gerçekten ne yaptığınızı biliyorsanız, sadece `IPCPassword` kullanın. İkinci olarak, docker dış trafiği loopback arayüzüne yönlendiremediği için varsayılan dinleme adresini `localhost` olarak değiştirmeniz gerekmektedir. Tüm arabirimlere dinleyecek bir ayar örneği `http://*:1242` olabilir. Tabii ki, yerel LAN veya VPN ağı gibi daha kısıtlayıcı bağlantılar da kullanabilirsiniz, ancak bu, dışarıdan erişilebilen bir rota olmalıdır - `localhost` bunu yapmaz, çünkü rota tamamen konuk makine içindedir.
 
-For doing the above you should use **[custom IPC config](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** such as the one below:
+Yukarıdakileri yapmak için aşağıdaki gibi **[özel IPC yapılandırması](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** kullanmalısınız:
 
 ```json
 {
@@ -180,27 +180,27 @@ For doing the above you should use **[custom IPC config](https://github.com/Just
 }
 ```
 
-Once we set up IPC on non-loopback interface, we need to tell docker to map ASF's `1242/tcp` port either with `-P` or `-p` switch.
+Loopback dışı arabirimde IPC'yi ayarladıktan sonra, ASF'nin `1242/tcp` bağlantı noktasını `docker run` komutuna `-P` veya `-p` anahtarını kullanarak eşlemesi gerekmektedir.
 
-For example, this command would expose ASF IPC interface to host machine (only):
+Örneğin, aşağıdaki komut ASF IPC arabirimini yalnızca ana makineye açacaktır:
 
 ```shell
 docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull always justarchi/archisteamfarm
 ```
 
-If you set everything properly, `docker run` command above will make **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface work from your host machine, on standard `localhost:1242` route that is now properly redirected to your guest machine. It's also nice to note that we do not expose this route further, so connection can be done only within docker host, and therefore keeping it secure. Of course, you can expose the route further if you know what you're doing and ensure appropriate security measures.
+Her şeyi düzgün bir şekilde ayarladıysanız, yukarıdaki `docker run` komutu, artık doğru bir şekilde konuk makinenize yönlendirilen standart `localhost:1242` rotasından ana makineden **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** arabirimini çalıştıracaktır. Ayrıca, bu rotayı daha ileriye açmıyoruz, bu nedenle bağlantı yalnızca docker ana bilgisayarı içinde yapılabilir ve bu nedenle güvenli kalır. Tabii ki, ne yaptığınızı biliyorsanız ve uygun güvenlik önlemlerini sağladıysanız rotayı daha ileriye açabilirsiniz.
 
 ---
 
-### Complete example
+### Tam örnek
 
-Combining whole knowledge above, an example of a complete setup would look like this:
+Yukarıdaki tüm bilgileri birleştirerek, tam bir kurulum örneği aşağıdaki gibi görünecektir:
 
 ```shell
 docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
 ```
 
-This assumes that you'll use a single ASF container, with all ASF config files in `/home/archi/ASF/config`. You should modify the config path to the one that matches your machine. It's also possible to provide custom plugins for ASF, which you can put in `/home/archi/ASF/plugins`. This setup is also ready for optional IPC usage if you've decided to include `IPC.config` in your config directory with a content like below:
+Bu, `/home/archi/ASF/config` dizinindeki tüm ASF yapılandırma dosyalarını içeren tek bir ASF konteyneri kullanacağınızı varsayar. Makinenize uygun yapılandırma yolunu değiştirmelisiniz. Bu kurulum, isteğe bağlı IPC kullanımı için de hazırdır, eğer `IPC.config`'i yapılandırma dizininize aşağıdaki gibi bir içerikle eklemeye karar verdiyseniz: ASF için özel eklentiler de sağlayabilirsiniz, bunları `/home/archi/ASF/plugins` dizinine koyabilirsiniz.
 
 ```json
 {
@@ -216,10 +216,10 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 
 ---
 
-## Pro tips
+## İpuçları
 
-When you already have your ASF docker container ready, you don't have to use `docker run` every time. You can easily stop/start ASF docker container with `docker stop asf` and `docker start asf`. Keep in mind that if you're not using `latest` tag then using up-to-date ASF will still require from you to `docker stop`, `docker rm` and `docker run` again. This is because you must rebuild your container from fresh ASF docker image every time you want to use ASF version included in that image. In `latest` tag, ASF has included capability to auto-update itself, so rebuilding the image is not necessary for using up-to-date ASF (but it's still a good idea to do it from time to time in order to use fresh .NET runtime dependencies and the underlying OS, which might be needed when jumping across major ASF version updates).
+ASF docker konteyneriniz hazır olduğunda her seferinde `docker run` komutunu kullanmanız gerekmez. ASF docker konteynerini `docker stop asf` ve `docker start asf` komutlarıyla kolayca durdurabilir ve başlatabilirsiniz. Unutmayın, `latest` etiketini kullanmıyorsanız, güncel ASF kullanmak hala `docker stop`, `docker rm` ve `docker run` yapmanızı gerektirir. Bunun nedeni, ASF sürümünü kullanmak için her seferinde taze ASF docker görüntüsünden konteynerinizi yeniden oluşturmanız gerekmektedir. `latest` etiketinde, ASF kendini otomatik olarak güncelleme yeteneği dahil edilmiştir, bu nedenle güncel ASF kullanmak için görüntüyü yeniden oluşturmanız gerekmez (ancak büyük ASF sürüm güncellemeleri arasında geçiş yaparken taze .NET çalışma zamanı bağımlılıklarını ve temel işletim sistemini kullanmak için zaman zaman bunu yapmanız iyi bir fikir olabilir).
 
-As hinted by above, ASF in tag other than `latest` won't automatically update itself, which means that **you** are in charge of using up-to-date `justarchi/archisteamfarm` repo. This has many advantages as typically the app should not touch its own code when being run, but we also understand convenience that comes from not having to worry about ASF version in your docker container. If you care about good practices and proper docker usage, `released` tag is what we'd suggest instead of `latest`, but if you can't be bothered with it and you just want to make ASF both work and auto-update itself, then `latest` will do.
+Yukarıda belirtildiği gibi, `latest` dışındaki etikete sahip ASF otomatik olarak güncellenmez, bu da **siz**'in güncel `justarchi/archisteamfarm` deposunu kullanmakla sorumlu olduğunuz anlamına gelir. Bu, uygulamanın çalışırken kendi koduna dokunmaması gerektiği için birçok avantaja sahiptir, ancak docker konteynerinizde ASF sürümü hakkında endişelenmek zorunda kalmamanın getirdiği kolaylığı da anlıyoruz. İyi uygulamalara ve doğru docker kullanımına önem veriyorsanız, `latest` yerine `released` etiketini öneririz, ancak eğer bununla uğraşmak istemiyorsanız ve ASF'nin hem çalışmasını hem de kendini otomatik olarak güncellemesini istiyorsanız, o zaman `latest` kullanabilirsiniz.
 
-You should typically run ASF in docker container with `Headless: true` global setting. This will clearly tell ASF that you're not here to provide missing details and it should not ask for those. Of course, for initial setup you should consider leaving that option at `false` so you can easily set up things, but in long-run you're typically not attached to ASF console, therefore it'd make sense to inform ASF about that and use `input` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** if need arises. This way ASF won't have to wait infinitely for user input that will not happen (and waste resources while doing so). It will also allow ASF to run in non-interactive mode inside container, which is crucial e.g. in regards to forwarding signals, making it possible for ASF to gracefully close on `docker stop asf` request.
+ASF'yi genellikle `Headless: true` global ayarıyla docker konteynerinde çalıştırmalısınız. Bu, ASF'ye eksik ayrıntıları sağlamak için burada olmadığınızı açıkça belirtecek ve bunları sormaması gerektiğini söyleyecektir. Tabii ki, başlangıç ​​kurulumu için bu seçeneği `false` olarak bırakmayı düşünmelisiniz, böylece kolayca ayarları yapabilirsiniz, ancak uzun vadede genellikle ASF konsoluna bağlı değilsinizdir, bu nedenle ASF'ye bunu bildirmek ve gerektiğinde `input` **[komutunu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** kullanmak mantıklı olacaktır. Böylece ASF, gerçekleşmeyecek kullanıcı girişi için sonsuz süre beklemek zorunda kalmaz (ve bunu yaparken kaynakları boşa harcamaz). Ayrıca, ASF'nin, örneğin sinyalleri yönlendirmek için önemli olan, `docker stop asf` isteğinde ASF'nin zarif bir şekilde kapanmasını mümkün kılan, konteyner içinde etkileşimli olmayan bir modda çalışmasına izin verir.
