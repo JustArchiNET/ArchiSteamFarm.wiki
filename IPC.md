@@ -221,7 +221,6 @@ server {
 		proxy_set_header X-Forwarded-Host $host:$server_port;
 		proxy_set_header X-Forwarded-Proto $scheme;
 		proxy_set_header X-Forwarded-Server $host;
-		proxy_set_header X-Real-IP $remote_addr;
 
 		# We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
 		proxy_http_version 1.1;
@@ -244,7 +243,6 @@ server {
 		proxy_set_header X-Forwarded-Host $host:$server_port;
 		proxy_set_header X-Forwarded-Proto $scheme;
 		proxy_set_header X-Forwarded-Server $host;
-		proxy_set_header X-Real-IP $remote_addr;
 	}
 }
 ```
