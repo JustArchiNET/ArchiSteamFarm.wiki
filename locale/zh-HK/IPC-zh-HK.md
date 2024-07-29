@@ -1,6 +1,6 @@
 # IPC
 
-ASF 包含自己獨特的 IPC 接口，可用於與流程進一步交互。 IPC意為** [進程間通信](https://en.wikipedia.org/wiki/Inter-process_communication) **，最簡單的定義是基於** [ Kestrel HTTP伺服器](https://github.com/aspnet/KestrelHttpServer) **的“ASF網頁界面“，可用於與流程進一步集成，是最終用戶的前端（ASF-ui），亦是第三方工具集成的後端（ASF API）。
+ASF 包含自己獨特的 IPC 接口，可用於與流程進一步交互。 IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
 
 根據您的需求和技能，IPC 可用於諸多不同的事情。 例如，您可以使用它來獲取 ASF 和所有機械人的狀態，發送 ASF 命令，獲取和編輯全域/機械人配置，添加新機械人，刪除現有機械人，提交** <a href =“https：/ /github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer">BGR </a> **或訪問 ASF 的日誌檔案。 所有這些操作都由我們的 API 公開，這意味著您可以編輯自己的工具和腳本，以其與 ASF 通信並在運行時對其產生影響。 除此之外，我們的 ASF-ui 還實現了選定的操作（例如發送命令），您可以通過友好的 Web 界面輕鬆訪問它們。
 
