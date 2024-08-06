@@ -1,6 +1,6 @@
 # MonitoringPlugin
 
-`MonitoringPlugin` é um **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** oficial do ASF, que permite que você monitore o processo do ASF através do **[Prometheus](https://prometheus.io)** que é um banco de dados de cronogramas.
+`MonitoringPlugin` é um **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-pt-BR)** oficial do ASF, que permite que você monitore o processo do ASF através do **[Prometheus](https://prometheus.io)** que é um banco de dados de cronogramas.
 
 ---
 
@@ -17,7 +17,7 @@
 
 ## Requisitos
 
-Devido a **[restrições técnicas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, esse plugin requer a variante `generic` do ASF.
+Devido a **[restrições técnicas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-pt-BR#dependências-nativas)**, este plugin requer a variante `generic` do ASF.
 
 ---
 

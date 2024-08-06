@@ -1,4 +1,4 @@
-# Kommandos
+# Befehle
 
 ASF unterstützt eine Vielzahl von Befehlen, mit denen das Verhalten der Prozess- und Bot-Instanzen gesteuert werden kann.
 
@@ -147,19 +147,19 @@ Einige Befehle sind auch mit Ihrem jeweiligen Alias verfügbar, hauptsächlich u
 
 `[Bots]` Argument ist eine spezielle Variante des Plural Arguments, da es neben der Annahme mehrerer Werte auch zusätzliche Funktionalität bietet.
 
-First and foremost, `[Bots]` argument supports predefined "bot groups", which are defined as below:
+Das `[Bots]`-Argument unterstützt vordefinierte "Botgruppen", die folgendermaßen definiert sind:
 
-| Name          | Beschreibung                                                   |
-| ------------- | -------------------------------------------------------------- |
-| `@all`, `ASF` | All bots defined in the instance                               |
-| `@sammeln`    | Bots that are currently farming                                |
-| `@idle`       | Bots that are currently **not** farming                        |
-| `@offline`    | Bots that are currently **not** connected to the Steam network |
-| `@online`     | Bots that are currently connected to the Steam network         |
+| Name          | Beschreibung                               |
+| ------------- | ------------------------------------------ |
+| `@all`, `ASF` | Alle in der Instanz definierten Bots       |
+| `@sammeln`    | Bots die aktuell Karten sammeln            |
+| `@idle`       | Bots die aktuell **nicht** Karten sammeln  |
+| `@offline`    | Bots die aktuell **nicht** eingeloggt sind |
+| `@online`     | Bots die aktuell eingeloggt sind           |
 
-For example, `status ASF` command is equal to `status all,your,bots,listed,here`. Dies kann auch verwendet werden, um die Bots zu identifizieren, auf die Sie Zugriff haben, da das `ASF`-Schlüsselwort, trotz der Ausrichtung auf alle Bots, nur von den Bots eine Antwort generiert, an die Sie den Befehl tatsächlich senden können. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
+Beispielsweise ist der Befehl `status ASF` gleichbedeutend mit ` status all,deine,bots,hier,aufgelistet`. Dies kann auch verwendet werden, um die Bots zu identifizieren, auf die Sie Zugriff haben, da das `ASF`-Schlüsselwort, trotz der Ausrichtung auf alle Bots, nur von den Bots eine Antwort generiert, an die Sie den Befehl tatsächlich senden können. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
 
-`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. Die allgemeine Syntax für `[Bots]` in diesem Fall ist `[FirstBot]..[LastBot]`. Mindestens eines der Argumente muss definiert werden. Mit `<FirstBot>..`sind alle Bots beginnend von `FirstBot` betroffen. Bei der Verwendung von `..<LastBot>`sind alle Bots bis `LastBot` betroffen. Nutzen Sie stattdessen `<FirstBot>..<LastBot>`, sind alle Bots im Bereich von `FirstBot` bis `LastBot` betroffen. Wenn Sie zum Beispiel Bots mit den Namen `A, B, C, D, E, F` haben, können Sie `status B..E` ausführen, was in diesem Fall gleich `status B,C,D,E` bedeutet. Bei Verwendung dieser Syntax verwendet ASF die alphabetische Sortierung, um festzustellen, welche Bots sich in dem von Ihnen angegebenen Bereich befinden. Argumente müssen gültige Bot-Namen sein, die von ASF erkannt werden, sonst wird die Bereichssyntax komplett übersprungen.
+Das `[Bots]`-Argument unterstützt außerdem eine spezielle "Reichweiten"-Syntax, die es dir vereinfacht, eine Reihe an spezifischen Bots zu selektieren. Die allgemeine Syntax für `[Bots]` in diesem Fall ist `[FirstBot]..[LastBot]`. Mindestens eines der Argumente muss definiert werden. Mit `<FirstBot>..`sind alle Bots beginnend von `FirstBot` betroffen. Bei der Verwendung von `..<LastBot>`sind alle Bots bis `LastBot` betroffen. Nutzen Sie stattdessen `<FirstBot>..<LastBot>`, sind alle Bots im Bereich von `FirstBot` bis `LastBot` betroffen. Wenn Sie zum Beispiel Bots mit den Namen `A, B, C, D, E, F` haben, können Sie `status B..E` ausführen, was in diesem Fall gleich `status B,C,D,E` bedeutet. Bei Verwendung dieser Syntax verwendet ASF die alphabetische Sortierung, um festzustellen, welche Bots sich in dem von Ihnen angegebenen Bereich befinden. Argumente müssen gültige Bot-Namen sein, die von ASF erkannt werden, sonst wird die Bereichssyntax komplett übersprungen.
 
 Zusätzlich zum obigen range-syntax unterstützt das `[Bots]` Argument auch **[regex](https://de.wikipedia.org/wiki/Regul%C3%A4rer_Ausdruck)** Übereinstimmung. Sie können Regex Muster aktivieren, indem Sie `r!<Pattern>` als Bot-Namen verwenden, wobei `r!` der ASF-Aktivator für den Regex Abgleich ist, und `<Pattern>` Ihr Regex-Muster darstellt. Ein Beispiel für einen regex-basierten Bot-Befehl wäre `Status r! \d{3}`, der den `Status` an Bots sendet, die einen Namen bestehend aus 3 Ziffern (z. B. `123` und `981`) haben. Zögern Sie nicht einen Blick auf die **[Dokumentation](https://docs.microsoft.com/de-de/dotnet/standard/base-types/regular-expression-language-quick-reference)** zu werfen, um weitere Erklärungen und Beispiele für verfügbare Regex-Muster zu erhalten.
 

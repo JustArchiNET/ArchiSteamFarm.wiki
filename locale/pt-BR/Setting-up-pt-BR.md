@@ -27,11 +27,11 @@ O primeiro passo é garantir que seu sistema operacional pode mesmo executar o A
 
 É perfeitamente normal que algumas dependências (ou mesmo todas) já tenham sido instaladas no seu sistema por algum outro software que você use. Ainda assim, você deve garantir executando o instalador apropriado para seu sistema operacional - sem essas dependências o ASF não vai nem iniciar.
 
-Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. Você só precisa dos pre requisitos do .NET(dependencias) para rodar .NET runtime incluido no ASF.
+Lembre-se de que você não precisa fazer mais nada para builds específicos do sistema operacional, especialmente instalar o .NET SDK ou mesmo o runtime, pois o pacote específico do sistema operacional já inclui tudo isso. Você só precisa dos pre requisitos do .NET(dependencias) para rodar .NET runtime incluido no ASF.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Atualização Redistributável do Microsoft Visual C ++](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** para 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** para 32-bit ou **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** para 64 bits de ARM)
-- É altamente recomendado garantir que todas as atualizações do Windows estejam instaladas. If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. Você não precisa instalá-los se o seu Windows estiver atualizado.
+- É altamente recomendado garantir que todas as atualizações do Windows estejam instaladas. Caso você não os tiver habilitados, então, pelo menos, você precisa das atualizações **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** e **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, mas outras atualizações podem ser necessárias. Você não precisa instalá-los se o seu Windows estiver atualizado.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
 Os nomes dos pacotes dependem da distribuição do Linux que você esteja usando, nós listamos as mais comuns. Você pode obter todas elas com o gerenciador de pacotes nativo do seu SO (como `apt` para Debian ou `yum` por CentOS).
@@ -135,7 +135,7 @@ Depois disso, supondo que você instalou todas as dependências listadas na prim
 
 Se você definiu o `SteamLogin` e o `SteamPassword` no arquivo de configuração, será solicitado apenas o seu token do SteamGuard (e-mail, 2FA ou nenhum, dependendo das configurações do Steam). Caso contrário o ASF também pedirá seu login e senha do Steam.
 
-Agora seria uma boa hora para rever nossa seção **[comunicação remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** se você estiver preocupado com coisas que o ASF é programado para fazer, incluindo ações que serão tomadas em seu nome, como entrar no nosso grupo Steam.
+Agora seria um bom momento para revisar a nossa seção de **[comunicação remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-pt-BR)** caso você estiver preocupado com o que o ASF está programado para fazer, incluindo ações que ele realizará em seu nome, como entrar em nosso grupo Steam.
 
 Após a etapa de conexão, supondo que seus dados estejam corretos, você vai entrar com êxito no Steam e o ASF começará a coleta automática, usando as configurações padrão que você ainda não alterou:
 
@@ -162,9 +162,9 @@ Em outras palavras, simplesmente volte a configuração e faça exatamente a mes
 
 #### Alterando configurações
 
-Você pode alterar as configurações existentes exatamente da mesma forma: gerando um novo arquivo de configuração. Se você não fechou o nosso gerador de configuração web ainda, clique em "Alternar configurações avançadas" e veja o que há para descobrir. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+Você pode alterar as configurações existentes exatamente da mesma forma: gerando um novo arquivo de configuração. Se você não fechou o nosso gerador de configuração web ainda, clique em "Alternar configurações avançadas" e veja o que há para descobrir. Neste tutorial, vamos alterar a configuração `CustomGamePlayedWhileFarming`, que permite definir um nome personalizado para ser exibido enquanto o ASF está coletando, em vez de mostrar o jogo real.
 
-So let's do that, if you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+Então, vamos fazer isso, caso você iniciar o ASF e a coleta de cartas for iniciada, nas configurações padrão você verá que sua conta Steam está no jogo agora:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
@@ -178,7 +178,7 @@ Assim que fizer isso e abrir o ASF novamente você vai perceber que o Steam agor
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
-Isso confirma que você editou sua configuração com êxito. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+Isso confirma que você editou sua configuração com êxito. Da mesma forma que você pode alterar as propriedades globais do ASF, mudando da aba de bots para a aba "ASF", baixando o arquivo de configuração gerado `ASF.json` e colocando-o no diretório `config`.
 
 A edição das configurações do ASF pode ser feita de uma forma muito fácil usando nosso front-end ASF-ui, que será explicado abaixo.
 
@@ -188,7 +188,7 @@ A edição das configurações do ASF pode ser feita de uma forma muito fácil u
 
 O ASF é um aplicativo de console e não inclui uma interface gráfica de usuário (GUI). No entanto, estamos trabalhando ativamente em nossa interface IPC, o **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR#asf-ui)** que pode ser uma forma muito boa e amigável de acessar vários recursos do ASF.
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
+Para usar o ASF-ui, você precisa ter o `IPC` habilitado, que é a opção padrão. Assim que você iniciar o ASF, deverá ser capaz de confirmar que a interface IPC foi iniciada automaticamente corretamente:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
@@ -200,23 +200,23 @@ Você pode acessar a interface IPC do ASF por **[esse](http://localhost:1242)** 
 
 ### Resumo
 
-Você já configurou com sucesso o ASF para que ele use suas contas Steam e você já o customizou um pouco a seu gosto. Se você seguiu o guia inteiro, então você também conseguiu ajustar o ASF através da nossa interface ASF-ui e descobriu que o ASF, na verdade, tem um tipo de interface gráfica. Agora é uma boa hora para ler a seção completa de **[configuração](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)** para aprender sobre todos os outros parâmetros que você viu na guia de configuração avançada e ver o que o ASF pode oferecer. Se você de deparou com algum problema ou você tem alguma pergunta genérica, leia a seção de **[perguntas frequentes (FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-pt-BR)** que deve cobrir tudo, ou pelo pelo menos a grande maioria das perguntas que você possa ter. Se você quer aprender tudo sobre o ASF e como le pode tornar sua vida mais fácil, visite o resto da nossa **[wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. De qualquer forma, divirta-se!
+Você já configurou com sucesso o ASF para que ele use suas contas Steam e você já o customizou um pouco a seu gosto. Se você seguiu o guia inteiro, então você também conseguiu ajustar o ASF através da nossa interface ASF-ui e descobriu que o ASF, na verdade, tem um tipo de interface gráfica. Agora é uma boa hora para ler a seção completa de **[configuração](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)** para aprender sobre todos os outros parâmetros que você viu na guia de configuração avançada e ver o que o ASF pode oferecer. Se você de deparou com algum problema ou você tem alguma pergunta genérica, leia a seção de **[perguntas frequentes (FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-pt-BR)** que deve cobrir tudo, ou pelo pelo menos a grande maioria das perguntas que você possa ter. Se você quer aprender tudo sobre o ASF e como le pode tornar sua vida mais fácil, visite o resto da nossa **[wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR)**. Se você achou nosso programa útil e aprecia o grande trabalho que foi feito, você também pode considerar uma **[doação](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** para a nossa causa. De qualquer forma, divirta-se!
 
 ---
 
 ## Configuração genérica
 
-Esta configuração é para usuários avançados que desejam configurar a versão **[genérica](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** do ASF. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, they also come with additional benefits.
+Esta configuração é para usuários avançados que desejam configurar a versão **[genérica](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** do ASF. Embora sejam mais complicados de usar do que as **[versões específicas do sistema operacional](#instalador-para-sistemas-operacionais-específicos)**, eles também oferecem benefícios adicionais.
 
 Você deve preferir usar a variante `generic` (genérica) nessas situações (mas é claro você pode usá-la independentemente disso):
 - Quando você estiver usando um sistema operacional para o qual não temos um pacote específico (como o Windows 32-bit, por exemplo)
-- When you already have .NET Runtime/SDK, or want to install and use one
-- When you want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
+- Quando você já tem o .NET Runtime/SDK ou deseja instalar e usar um
+- Quando você deseja minimizar o tamanho da estrutura do ASF e o uso de memória, gerenciando os requisitos de runtime por conta própria
 - Quando você deseja usar um **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** personalizado que requer uma configuração `generic` do ASF para ser executado corretamente (devido à falta de dependências nativas)
 
-However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, ASF won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+No entanto, lembre-se de que, nesse caso, você é responsável pelo runtime do .NET. Isso significa que, se o seu .NET SDK (runtime) estiver indisponível, desatualizado ou corrompido, o ASF não funcionará. Por isso, não recomendamos essa configuração para usuários casuais, já que agora você precisa garantir que o seu .NET SDK (runtime) atenda aos requisitos do ASF e consiga executá-lo, ao contrário de **nós** assegurarmos que o nosso runtime do .NET incluído com o ASF possa fazê-lo.
 
-Para o pacote `generic` você pode acompanhar o guia de instalação para sistemas operacionais inteiro acima, com duas pequenas alterações. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Todo o resto permanece igual.
+Para o pacote `generic` você pode acompanhar o guia de instalação para sistemas operacionais inteiro acima, com duas pequenas alterações. Além de instalar os pré-requisitos do .NET, você também deve instalar o .NET SDK, e, em vez de ter um arquivo executável `ArchiSteamFarm(.exe)` específico para o sistema operacional, você terá apenas um binário genérico `ArchiSteamFarm.dll`. Todo o resto permanece igual.
 
 Com etapas extras:
 - Instalar os **[pré-requisitos do .NET](#net-prerequisites)**.
