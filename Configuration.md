@@ -412,6 +412,7 @@ The bot config has following structure:
 	"LootableTypes": [1, 3, 5],
 	"MatchableTypes": [5],
 	"OnlineFlags": 0,
+	"OnlinePreferences": 0,
 	"OnlineStatus": 1,
 	"PasswordFormat": 0,
 	"RedeemingPreferences": 0,
@@ -680,6 +681,21 @@ Value | Name | Description
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+If you're not sure how to set this property, leave it with default value of `0`.
+
+---
+
+### `OnlinePreferences`
+
+`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+Value | Name | Description
+--- | --- | ---
+0 | None | No special online preferences, default
+1 | IsSteamDeck | Present itself as Steam Deck
+
+Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 If you're not sure how to set this property, leave it with default value of `0`.
 
