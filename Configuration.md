@@ -904,9 +904,9 @@ Value | Name | Description
 `1` | Tenfoot | Big picture mode
 `2` | Mobile | Steam mobile app
 `3` | Web | Web browser session
-`4` | ClientUI
+`4` | ClientUI |
 `5` | MobileChat | Steam mobile chat app
-`6` | EmbeddedClient
+`6` | EmbeddedClient |
 
 Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
 
