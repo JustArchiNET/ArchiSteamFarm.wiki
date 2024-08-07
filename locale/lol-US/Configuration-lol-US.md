@@ -412,6 +412,7 @@ TEH BOT CONFIG HAS FOLLOWIN STRUCCHUR:
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
 
 ---
 
+### `OnlinePreferences`
+
+`byte flags` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY CAN ENABLE SUM ADDISHUNAL ONLINE FEATUREZ ON TEH STEAM PLATFORM, AN IZ DEFIND AS BELOW:
+
+| VALUE | NAYM        | DESCRIPSHUN                            |
+| ----- | ----------- | -------------------------------------- |
+| 0     | None        | NO SPESHUL ONLINE PREFERENCEZ, DEFAULT |
+| 1     | IsSteamDeck | PRESENT ITSELF AS STEAM DECK           |
+
+PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
+
+IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
+
+---
+
 ### `OnlineStatus`
 
 `byte` TYPE WIF DEFAULT VALUE OV `1`. DIS PROPERTY SPECIFIEZ STEAM COMMUNITY STATUS DAT TEH BOT WILL BE ANNOUNCD WIF AFTR LOGGIN IN 2 STEAM NETWORK. CURRENTLY U CAN CHOOSE WAN OV BELOW STATUSEZ:
@@ -760,7 +776,7 @@ ALSO KEEP IN MIND DAT U CANT FWD OR DISTRIBUTE KEYS 2 BOTS DAT U DO NOT HAS ACCE
 | 1     | SteamGroup    | ALLOWS COMMUNICASHUN WIF **[ASF'S STEAM GROUP](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                              |
 | 2     | PublicListing | ALLOWS COMMUNICASHUN WIF **[ASF'S STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** IN ORDR 2 BEAN LISTD, IF USR HAS ALSO ENABLD `SteamTradeMatcher` IN **[`TradingPreferences`](#tradingpreferences)** |
 
-PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
+PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](##json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
 DIS OPSHUN DOESNT INCLUDE EVRY THIRD-PARTY COMMUNICASHUN OFFERD BY ASF, ONLY DOSE DAT R NOT IMPLID BY OTHR SETTINGS. 4 EXAMPLE, IF UVE ENABLD ASF'S AUTO-UPDATEZ, ASF WILL SPEEK WIF BOTH GITHUB (4 DOWNLOADZ) AN R SERVR (4 CHECKSUM VERIFICASHUN), AS PER UR CONFIGURASHUN. LIKEWIZE, ENABLIN `MatchActively` IN **[`TradingPreferences`](#tradingpreferences)** IMPLIEZ COMMUNICASHUN WIF R SERVR 2 FETCH LISTD BOTS, WHICH IZ REQUIRD 4 DAT FUNCSHUNALITY.
 
@@ -841,7 +857,7 @@ IZ NICE 2 NOWT DAT THAR IZ WAN MOAR EXTRA `Owner` PERMISHUN, WHICH IZ DECLARD AS
 
 | VALUE | NAYM                | DESCRIPSHUN                                                                                                                                                                                                                |
 | ----- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | None                | NO SPESHUL TRADIN PREFERENCEZ, DEFAULT                                                                                                                                                                                     |
+| 0     | NONE                | NO SPESHUL TRADIN PREFERENCEZ, DEFAULT                                                                                                                                                                                     |
 | 1     | AcceptDonations     | ACCEPTS TRADEZ IN WHICH WERE NOT LOSIN ANYTHIN                                                                                                                                                                             |
 | 2     | SteamTradeMatcher   | PASIVELY PARTICIPATEZ IN **[STM](https://www.steamtradematcher.com)**-LIEK TRADEZ. VISIT **[TRADIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-lol-US#steamtradematcher)** 4 MOAR INFO                    |
 | 4     | MatchEverything     | REQUIREZ `SteamTradeMatcher` 2 BE SET, AN IN COMBINASHUN WIF IT - ALSO ACCEPTS BAD TRADEZ IN ADDISHUN 2 GUD AN NEUTRAL ONEZ                                                                                                |
@@ -896,15 +912,19 @@ HOWEVR, SUM PEEPS CUD BE CONCERND EVEN BOUT DIS LIL DETAIL, THEREFORE DIS OPSHUN
 
 ### `UserInterfaceMode`
 
-`byte` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY SPECIFIEZ USR INTERFACE MODE DAT TEH BOT WILL BE ANNOUNCD WIF AFTR LOGGIN IN 2 STEAM NETWORK. CURRENTLY U CAN CHOOSE WAN OV BELOW MODEZ:
+`byte` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY SPECIFIEZ USR INTERFACE MODE DAT TEH BOT WILL BE ANNOUNCD WIF AFTR LOGGIN IN 2 TEH STEAM NETWORK. IT MITE INFLUENCE HOW TEH AKOWNT IZ VISIBLE E.G. ON TEH STEAM CHAT, IF UR PRESENCE ALLOWS DAT THRU `OnlineStatus`. CURRENTLY U CAN CHOOSE WAN OV BELOW MODEZ:
 
-| VALUE | NAYM       |
-| ----- | ---------- |
-| `0`   | Default    |
-| `1`   | BigPicture |
-| `2`   | Mobile     |
+| VALUE | NAYM           | DESCRIPSHUN               |
+| ----- | -------------- | ------------------------- |
+| `0`   | VGUI           | DEFAULT STEAM CLIENT MODE |
+| `1`   | Tenfoot        | HOOJ PICCHUR MODE         |
+| `2`   | Mobile         | STEAM MOBILE APP          |
+| `3`   | Web            | WEB BROWSR SESHUN         |
+| `4`   | ClientUI       |                           |
+| `5`   | MobileChat     | STEAM MOBILE CHAT APP     |
+| `6`   | EmbeddedClient |                           |
 
-IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
+NOT ALL MODEZ MITE HAS AN EFFECT. ALSO, U MITE BE INTERESTD IN CHECKIN `OnlinePreferences`, SINCE SUM ADDISHUNAL FEATUREZ R ENABLD THAR. IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
 
 ---
 

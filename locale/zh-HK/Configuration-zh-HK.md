@@ -412,6 +412,7 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ The underlying `EPersonaStateFlag` type that this property is based on includes 
 
 ---
 
+### `OnlinePreferences`
+
+這是一個預設值為`0` 的 `byte flags` 屬性。 This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| 值 | 名稱          | 描述                                     |
+| - | ----------- | -------------------------------------- |
+| 0 | None        | No special online preferences, default |
+| 1 | IsSteamDeck | Present itself as Steam Deck           |
+
+Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項。
+
+如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
+
+---
+
 ### `OnlineStatus`
 
 這是一個預設值為`1` 的 `byte flags` 類型屬性。 此屬性定義機械人在登錄Steam網絡後將顯示的Steam社區狀態。 當前您可以選擇以下狀態之一：
@@ -841,7 +857,7 @@ In limited circumstances, ASF is also able to generate a valid Steam parental co
 
 | 值  | 名稱                  | 描述                                                                                                                                                                                      |
 | -- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0  | None                | 預設值，無特殊交易偏好                                                                                                                                                                             |
+| 0  | 無                   | 預設值，無特殊交易偏好                                                                                                                                                                             |
 | 1  | AcceptDonations     | 接受對我們無任何損失的交易                                                                                                                                                                           |
 | 2  | SteamTradeMatcher   | 被動參與 **[STM](https://www.steamtradematcher.com)**交易。 訪問 **[交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** 了解更多資訊                                  |
 | 4  | 匹配所有物品              | 需要設置 `SteamTradeMatcher`, 並與其同時使用--除了對我們有利的和無損的交易外, 還接受不利交易                                                                                                                             |
@@ -896,15 +912,19 @@ ASF 預設基於機器人的最常見用法，僅交易擴充包和交易卡片�
 
 ### `UserInterfaceMode`
 
-這是一個預設值為`0` 的 `byte flags` 類型。 This property specifies user interface mode that the bot will be announced with after logging in to Steam network. Currently you can choose one of below modes:
+這是一個預設值為`0` 的 `byte flags` 類型。 This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| 值   | 名稱         |
-| --- | ---------- |
-| `0` | Default    |
-| `1` | BigPicture |
-| `2` | Mobile     |
+| 值   | 名稱             | 描述                        |
+| --- | -------------- | ------------------------- |
+| `0` | VGUI           | Default Steam client mode |
+| `1` | Tenfoot        | Big picture mode          |
+| `2` | Mobile         | Steam mobile app          |
+| `3` | Web            | Web browser session       |
+| `4` | ClientUI       |                           |
+| `5` | MobileChat     | Steam mobile chat app     |
+| `6` | EmbeddedClient |                           |
 
-如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. 如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
 
 ---
 

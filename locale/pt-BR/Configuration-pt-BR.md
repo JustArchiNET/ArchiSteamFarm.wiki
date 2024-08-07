@@ -412,6 +412,7 @@ A configuração do bot tem a seguinte estrutura:
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ Se você não tem certeza de como definir essa propriedade, deixe-a com o valor 
 
 ---
 
+### `OnlinePreferences`
+
+Tipo `byte flags` com o valor padrão `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Valor | Nome        | Descrição                              |
+| ----- | ----------- | -------------------------------------- |
+| 0     | Nenhum      | No special online preferences, default |
+| 1     | IsSteamDeck | Present itself as Steam Deck           |
+
+Por favor note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação de valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Não habilitar nem um flag resultará na opção `None`.
+
+Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
+
+---
+
 ### `OnlineStatus`
 
 Tipo `byte` com o valor padrão `1`. Esta propriedade especifica o status na comunidade Steam no qual o bot será anunciado após efetuar login na rede Steam. Atualmente você pode escolher um dos status abaixo:
@@ -726,7 +742,7 @@ Tipo `byte flags` com o valor padrão `0`. Essa propriedade define o comportamen
 
 | Valor | Nome                               | Descrição                                                                                                                   |
 | ----- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Nenhum                             | Sem preferências especiais de resgate, padrão                                                                               |
+| 0     | None                               | Sem preferências especiais de resgate, padrão                                                                               |
 | 1     | Forwarding                         | Encaminha keys indisponíveis para serem resgatadas por outros bots                                                          |
 | 2     | Distributing                       | Distribui todas as keys entre si e os outros bots                                                                           |
 | 4     | KeepMissingGames                   | Guarda as keys de jogos que (possivelmente) não estejam em sua conta, deixando-as sem uso                                   |
@@ -896,15 +912,19 @@ No entanto, algumas pessoas podem ficar preocupadas até mesmo com esse pequeno 
 
 ### `UserInterfaceMode`
 
-Tipo `byte` com o valor padrão `0`. Esta propriedade especifica o modo de interface de usuário com o qual o bot será anunciado após acessar a Rede Steam. Atualmente você pode escolher um dos modos abaixo:
+Tipo `byte` com o valor padrão `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Atualmente você pode escolher um dos modos abaixo:
 
-| Valor | Nome       |
-| ----- | ---------- |
-| `0`   | Default    |
-| `1`   | BigPicture |
-| `2`   | Mobile     |
+| Valor | Nome           | Descrição                 |
+| ----- | -------------- | ------------------------- |
+| `0`   | VGUI           | Default Steam client mode |
+| `1`   | Tenfoot        | Big picture mode          |
+| `2`   | Mobile         | Steam mobile app          |
+| `3`   | Web            | Web browser session       |
+| `4`   | ClientUI       |                           |
+| `5`   | MobileChat     | Steam mobile chat app     |
+| `6`   | EmbeddedClient |                           |
 
-Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
 
 ---
 

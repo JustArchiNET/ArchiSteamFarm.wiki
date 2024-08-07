@@ -413,6 +413,7 @@ La configuration du bot a la structure suivante :
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -686,6 +687,21 @@ Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeu
 
 ---
 
+### `OnlinePreferences`
+
+`chaîne` avec la valeur par défaut `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Valeur  | Nom         | Description                            |
+| ------- | ----------- | -------------------------------------- |
+| 0       | None        | No special online preferences, default |
+| 1       | IsSteamDeck | Present itself as Steam Deck           |
+
+Veuillez noter que cette  fonction est le champ `flags`, il est donc possible de choisir n’importe quelle combinaison de valeurs disponibles. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Si aucun indicateur n’est activé, l’option `None` est activée.
+
+Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
+
+---
+
 ### `OnlineStatus`
 
 `byte` avec la valeur par défaut `1`. This property specifies Steam community status that the bot will be announced with after logging in to Steam network. Currently you can choose one of below statuses:
@@ -727,7 +743,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 | Valeur  | Nom                                | Description                                                                                                                     |
 | ------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0       | None                               | No special redeeming preferences, default                                                                                       |
+| 0       | Aucune                             | No special redeeming preferences, default                                                                                       |
 | 1       | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
 | 2       | Distributing                       | Distribute all keys among itself and other bots                                                                                 |
 | 4       | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
@@ -757,7 +773,7 @@ Also keep in mind that you can't forward or distribute keys to bots that you do 
 
 | Valeur  | Nom           | Description                                                                                                                                                                                                                                                       |
 | ------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0       | Aucune        | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
+| 0       | None          | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
 | 1       | SteamGroup    | Allows communication with **[ASF's Steam group](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                     |
 | 2       | PublicListing | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
 
@@ -897,15 +913,19 @@ However, some people could be concerned even about this little detail, therefore
 
 ### `UserInterfaceMode`
 
-`byte` avec la valeur par défaut `0`. This property specifies user interface mode that the bot will be announced with after logging in to Steam network. Currently you can choose one of below modes:
+`byte` avec la valeur par défaut `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| Valeur  | Nom        |
-| ------- | ---------- |
-| `0`     | Default    |
-| `1`     | BigPicture |
-| `2`     | Mobile     |
+| Valeur  | Nom            | Description               |
+| ------- | -------------- | ------------------------- |
+| `0`     | VGUI           | Default Steam client mode |
+| `1`     | Tenfoot        | Big picture mode          |
+| `2`     | Mobile         | Steam mobile app          |
+| `3`     | Web            | Web browser session       |
+| `4`     | ClientUI       |                           |
+| `5`     | MobileChat     | Steam mobile chat app     |
+| `6`     | EmbeddedClient |                           |
 
-Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
 
 ---
 

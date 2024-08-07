@@ -412,6 +412,7 @@ The bot config has following structure:
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ If you're not sure how to set this property, leave it with default value of `0`.
 
 ---
 
+### `OnlinePreferences`
+
+`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Vrijednost | Ime         | Opis                                   |
+| ---------- | ----------- | -------------------------------------- |
+| 0          | None        | No special online preferences, default |
+| 1          | IsSteamDeck | Present itself as Steam Deck           |
+
+Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+
+If you're not sure how to set this property, leave it with default value of `0`.
+
+---
+
 ### `OnlineStatus`
 
 `byte` type with default value of `1`. This property specifies Steam community status that the bot will be announced with after logging in to Steam network. Currently you can choose one of below statuses:
@@ -841,7 +857,7 @@ It's nice to note that there is one more extra `Owner` permission, which is decl
 
 | Vrijednost | Ime                 | Opis                                                                                                                                                                                                                  |
 | ---------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0          | None                | No special trading preferences, default                                                                                                                                                                               |
+| 0          | Nijedno             | No special trading preferences, default                                                                                                                                                                               |
 | 1          | AcceptDonations     | Accepts trades in which we're not losing anything                                                                                                                                                                     |
 | 2          | SteamTradeMatcher   | Passively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** for more info                  |
 | 4          | MatchEverything     | Requires `SteamTradeMatcher` to be set, and in combination with it - also accepts bad trades in addition to good and neutral ones                                                                                     |
@@ -896,15 +912,19 @@ However, some people could be concerned even about this little detail, therefore
 
 ### `UserInterfaceMode`
 
-`byte` type with default value of `0`. This property specifies user interface mode that the bot will be announced with after logging in to Steam network. Currently you can choose one of below modes:
+`byte` type with default value of `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| Vrijednost | Ime        |
-| ---------- | ---------- |
-| `0`        | Default    |
-| `1`        | BigPicture |
-| `2`        | Mobile     |
+| Vrijednost | Ime            | Opis                      |
+| ---------- | -------------- | ------------------------- |
+| `0`        | VGUI           | Default Steam client mode |
+| `1`        | Tenfoot        | Big picture mode          |
+| `2`        | Mobile         | Steam mobile app          |
+| `3`        | Web            | Web browser session       |
+| `4`        | ClientUI       |                           |
+| `5`        | MobileChat     | Steam mobile chat app     |
+| `6`        | EmbeddedClient |                           |
 
-If you're not sure how to set this property, leave it with default value of `0`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
 
 ---
 

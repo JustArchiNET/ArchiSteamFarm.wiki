@@ -412,6 +412,7 @@ La configuración del bot tiene la siguiente estructura:
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ Si no estás seguro de cómo establecer esta propiedad, déjala con su valor pre
 
 ---
 
+### `OnlinePreferences`
+
+Tipo `byte flags` con valor predeterminado de `0`. Esta propiedad puede habilitar algunas características en línea adicionales en la plataforma de Steam, y se define a continuación:
+
+| Valor | Nombre      | Descripción                                       |
+| ----- | ----------- | ------------------------------------------------- |
+| 0     | None        | Sin preferencias en línea especiales, por defecto |
+| 1     | IsSteamDeck | Se presenta como Steam Deck                       |
+
+Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
+
+Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
+
+---
+
 ### `OnlineStatus`
 
 Tipo `byte` con valor predeterminado de `1`. Esta propiedad especifica el estatus de la comunidad de Steam con el cual será mostrado el bot después de iniciar sesión en la red de Steam. Actualmente puedes elegir uno de los siguientes estatus:
@@ -760,7 +776,7 @@ Tipo `byte flags` con valor predeterminado de `3`. Esta propiedad define el comp
 | 1     | SteamGroup    | Permite la comunicación con el **[grupo de ASF en Steam](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                          |
 | 2     | PublicListing | Permite la comunicación con la **[lista STM de ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-es-ES#publiclisting)** para poder ser listado, si el usuario también habilitó `SteamTradeMatcher` en **[`TradingPreferences`](#tradingpreferences)** |
 
-Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
+Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Echa un vistazo a **[mapeo JSON](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
 Esta opción no incluye todas las comunicaciones de terceros ofrecidas por ASF, solo aquellas que no están implícitas en otros ajustes. Por ejemplo, si habilitaste las actualizaciones automáticas, ASF se comunicará con GitHub (para descargas) y con nuestro servidor (para la suma de verificación), según tu configuración. Del mismo modo, habilitar `MatchActively` en **[`TradingPreferences`](#tradingpreferences)** implica la comunicación con nuestro servidor para obtener los bots listados, lo que es necesario para dicha funcionalidad.
 
@@ -896,15 +912,19 @@ Sin embargo, algunas personas podrían preocuparse incluso por este pequeño det
 
 ### `UserInterfaceMode`
 
-Tipo `byte` con valor predeterminado de `0`. Esta propiedad especifica el modo de interfaz de usuario con el cual el bot será anunciado después de iniciar sesión en la red de Steam. Actualmente puedes elegir uno de los siguientes modos:
+Tipo `byte` con valor predeterminado de `0`. Esta propiedad especifica el modo de interfaz de usuario con el cual el bot será anunciado después de iniciar sesión en la red de Steam. Podría influir en cómo la cuenta es visible, por ejemplo, en el chat de Steam, si tu presencia lo permite a través de `OnlineStatus`. Actualmente puedes elegir uno de los siguientes modos:
 
-| Valor | Nombre     |
-| ----- | ---------- |
-| `0`   | Default    |
-| `1`   | BigPicture |
-| `2`   | Mobile     |
+| Valor | Nombre         | Descripción                        |
+| ----- | -------------- | ---------------------------------- |
+| `0`   | VGUI           | Modo cliente de Steam por defecto  |
+| `1`   | Tenfoot        | Modo Big Picture                   |
+| `2`   | Mobile         | Aplicación móvil de Steam          |
+| `3`   | Web            | Sesión en navegador web            |
+| `4`   | ClientUI       |                                    |
+| `5`   | MobileChat     | Aplicación móvil del chat de Steam |
+| `6`   | EmbeddedClient |                                    |
 
-Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
+No todos los modos podrían tener un efecto. Además, podría interesarte revisar `OnlinePreferences`, ya que algunas características adicionales se habilitan ahí. Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
 
 ---
 

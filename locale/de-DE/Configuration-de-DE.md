@@ -412,6 +412,7 @@ Die Bot-Konfiguration hat folgende Struktur:
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie dies
 
 ---
 
+### `OnlinePreferences`
+
+Typ `byte flags` mit dem Standardwert `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Wert | Name        | Beschreibung                           |
+| ---- | ----------- | -------------------------------------- |
+| 0    | None        | No special online preferences, default |
+| 1    | IsSteamDeck | Present itself as Steam Deck           |
+
+Bitte bedenken Sie, dass diese Variable das Feld `flags` ist; daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
+
+Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie diese Eigenschaft einstellen sollen.
+
+---
+
 ### `OnlineStatus`
 
 Typ `byte` mit einem Standardwert `1`. Diese Variable gibt den Status der Steam-Community an, mit dem der Bot nach der Anmeldung im Steam-Netzwerk angekündigt wird. Derzeit können Sie einen der folgenden Status wählen:
@@ -732,7 +748,7 @@ Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Verh
 | 4    | KeepMissingGames                   | Bewahre Produktschlüssel für (potenziell) fehlende Spiele beim Weiterleiten auf und lassen Sie ungenutzt                                             |
 | 8    | AssumeWalletKeyOnBadActivationCode | Versucht Keys als Guthaben-Codes einzulösen, da angenommen wird, dass `BadActivationCode`-Schlüssel mit `CannotRedeemCodeFromClient` identisch sind. |
 
-Bitte bedenken Sie, dass diese Variable das Feld `flags` ist; daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
+Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
 `Forwarding` veranlasst den Bot, einen Produktschlüssel, der nicht eingelöst werden konnte, an einen anderen verbundenen und angemeldeten Bot weiterzuleiten, dem dieses bestimmte Spiel fehlt (wenn es möglich ist, dies zu überprüfen). Die häufigste Situation ist die Weiterleitung von `AlreadyPurchased` Spiel an einen anderen Bot, dem dieses Spiel fehlt, aber diese Option deckt auch andere Szenarien ab, etwa `DoesNotOwnRequiredApp`, `RateLimited` oder `RestrictedCountry`.
 
@@ -760,7 +776,7 @@ Typ `byte flags` mit einem Standardwert `3`. Diese Eigenschaft definiert das ASF
 | 1    | SteamGroup    | Ermöglicht die Kommunikation mit **[ASFs Steam-Gruppe](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                                       |
 | 2    | PublicListing | Ermöglicht die Kommunikation mit **[ASFs STM Auflistung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-#publiclisting)**, um aufgelistet zu werden wenn der Benutzer auch `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** aktiviert hat |
 
-Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
+Bitte bedenken Sie, dass diese Variable ein Feld (`flags`) ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, greift die Option `None`.
 
 Diese Option beinhaltet keine Kommunikation von Drittanbietern, die von ASF angeboten wird, sondern nur solche, die nicht von anderen Einstellungen impliziert werden. Wenn Sie zum Beispiel die automatischen Updates von ASF aktiviert haben, kommuniziert ASF gemäß Ihrer Konfiguration sowohl mit GitHub (für Downloads) , als auch mit unserem Server (zur Prüfsummenüberprüfung). Gleichermaßen die Aktivierung von `MatchActively` in den **[`Handelseinstellungen`](#tradingpreferences)** impliziert Kommunikation mit unserem Server, um gelistete Bots abzurufen, die für diese Funktionalität benötigt wird.
 
@@ -772,7 +788,7 @@ Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikat
 
 Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft funktioniert fast identisch wie die Einstellung `SendOnFarmingFinished` in den `FarmingPreferences`, mit einem Unterschied. Anstatt Handelsangebote zu senden, wenn das Sammeln abgeschlossen ist, können wir sie auch alle `SendTradePeriod` Stunden senden, unabhängig davon, wie viel wir noch zu sammeln haben. Dies ist nützlich, wenn Sie den normalen `loot` Befehl auf Alternativ-Konten ausführen möchten, anstatt darauf zu warten, dass das Sammeln beenden wird. Der Standardwert von `0` deaktiviert diese Funktion. Wenn Sie möchten, dass ein Bot Ihnen z. B. jeden Tag Handelsangebote sendet, sollten Sie hier `24` eintragen.
 
-Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** zusammen mit dieser Funktion verwenden; obwohl es keine Voraussetzung ist, wenn Sie beabsichtigen, die 2FA Bestätigung manuell und rechtzeitig durchzuführen. Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie diese Eigenschaft einstellen sollen.
+Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** zusammen mit dieser Funktion verwenden; obwohl es keine Voraussetzung ist, wenn Sie beabsichtigen, die 2FA Bestätigung manuell und rechtzeitig durchzuführen. Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belassen Sie diese bei dem Standardwert `0`.
 
 ---
 
@@ -837,7 +853,7 @@ Typ `byte` mit dem Standardwert `60`. Normalerweise verarbeitet ASF eingehende H
 
 ### `TradingPreferences`
 
-Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Verhalten beim Handeln und ist wie folgt definiert:
+`byte flags` Typ mit Standardwert von `0`. Diese Variable definiert das ASF-Verhalten beim Handeln und ist wie folgt definiert:
 
 | Wert | Name                | Beschreibung                                                                                                                                                                                                                                     |
 | ---- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -848,7 +864,7 @@ Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Verh
 | 8    | DontAcceptBotTrades | Akzeptiert keine automatischen `loot` Handelsangebote von anderen Bot-Instanzen                                                                                                                                                                  |
 | 16   | MatchActively       | Nimmt aktiv an **[STM](https://www.steamtradematcher.com)**-artigen Handelsangeboten teil. Besuchen Sie **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** für weitere Informationen |
 
-Bitte bedenken Sie, dass diese Variable ein Feld (`flags`) ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, greift die Option `None`.
+Bitte bedenken Sie, dass diese Eigenschaft das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
 Für weitere Erläuterungen zur ASF-Handelslogik und zur Beschreibung jedes verfügbaren Flags besuchen Sie bitte den Abschnitt **[Handeln](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-de-DE)**.
 
@@ -896,15 +912,19 @@ Einige Leute sind jedoch vielleicht sogar über dieses kleine Detail besorgt, de
 
 ### `UserInterfaceMode`
 
-Typ `byte` mit einem Standardwert `0`. Diese Variable spezifiziert die Bedienoberfläche, mit dem der Bot nach der Anmeldung im Steam-Netzwerk angekündigt wird. Derzeit können Sie einen der folgenden Optionen wählen:
+Typ `byte` mit einem Standardwert `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Derzeit können Sie einen der folgenden Optionen wählen:
 
-| Wert | Name       |
-| ---- | ---------- |
-| `0`  | Default    |
-| `1`  | BigPicture |
-| `2`  | Mobile     |
+| Wert | Name           | Beschreibung              |
+| ---- | -------------- | ------------------------- |
+| `0`  | VGUI           | Default Steam client mode |
+| `1`  | Tenfoot        | Big picture mode          |
+| `2`  | Mobile         | Steam mobile app          |
+| `3`  | Web            | Web browser session       |
+| `4`  | ClientUI       |                           |
+| `5`  | MobileChat     | Steam mobile chat app     |
+| `6`  | EmbeddedClient |                           |
 
-Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belassen Sie diese bei dem Standardwert `0`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `0`.
 
 ---
 

@@ -412,6 +412,7 @@ In general, lowering `WebLimiterDelay` under default value is **strongly discour
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,6 +686,21 @@ The underlying `EPersonaStateFlag` type that this property is based on includes 
 
 ---
 
+### `OnlinePreferences`
+
+`byte flags` 타입으로 기본값은 `0`입니다. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| 값 | 이름          | 설명                                     |
+| - | ----------- | -------------------------------------- |
+| 0 | 없음(None)    | No special online preferences, default |
+| 1 | IsSteamDeck | Present itself as Steam Deck           |
+
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+
+이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
+
+---
+
 ### `OnlineStatus`
 
 `byte` 타입으로 기본값은 `1`입니다. 이 속성값은 스팀 네트워크에 로그인 후 스팀 네트워크에 알려줄 활동 상태를 지정합니다. 현재 선택할 수 있는 활동 상태는 다음과 같습니다.
@@ -896,15 +912,19 @@ However, some people could be concerned even about this little detail, therefore
 
 ### `UserInterfaceMode`
 
-`byte` 타입으로 기본값은 `0`입니다. This property specifies user interface mode that the bot will be announced with after logging in to Steam network. Currently you can choose one of below modes:
+`byte` 타입으로 기본값은 `0`입니다. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| 값   | 이름         |
-| --- | ---------- |
-| `0` | Default    |
-| `1` | BigPicture |
-| `2` | Mobile     |
+| 값   | 이름             | 설명                        |
+| --- | -------------- | ------------------------- |
+| `0` | VGUI           | Default Steam client mode |
+| `1` | Tenfoot        | Big picture mode          |
+| `2` | Mobile         | Steam mobile app          |
+| `3` | Web            | Web browser session       |
+| `4` | ClientUI       |                           |
+| `5` | MobileChat     | Steam mobile chat app     |
+| `6` | EmbeddedClient |                           |
 
-이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
 
 ---
 

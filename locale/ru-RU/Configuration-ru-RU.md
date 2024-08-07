@@ -412,6 +412,7 @@ Since the expectation of majority of the users is to have the process running at
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
+    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -685,20 +686,35 @@ This option makes the most sense to be combined with `ShutdownIfPossible`, so wh
 
 ---
 
+### `OnlinePreferences`
+
+Параметр типа `byte flags` со значением по-умолчанию `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Значение | Имя         | Описание                               |
+| -------- | ----------- | -------------------------------------- |
+| 0        | None        | No special online preferences, default |
+| 1        | IsSteamDeck | Present itself as Steam Deck           |
+
+Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
+
+Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
+
+---
+
 ### `OnlineStatus`
 
 Параметр типа `byte` со значением по-умолчанию `1`. Этот параметр задаёт статус в сообществе Steam, который будет указывать бот при входе в сеть Steam. На данный момент вы можете выбрать один из нижеприведенных статусов:
 
-| Значение | Имя            |
-| -------- | -------------- |
-| 0        | Offline        |
-| 1        | Online         |
-| 2        | Busy           |
-| 3        | Away           |
-| 4        | Snooze         |
-| 5        | LookingToTrade |
-| 6        | LookingToPlay  |
-| 7        | Invisible      |
+| Имя | Имя            |
+| --- | -------------- |
+| 0   | Offline        |
+| 1   | Online         |
+| 2   | Busy           |
+| 3   | Away           |
+| 4   | Snooze         |
+| 5   | LookingToTrade |
+| 6   | LookingToPlay  |
+| 7   | Invisible      |
 
 Статус `Offline` чрезвычайно полезен для основных аккаунтов. Как вы уже должны знать, фарм игры отображает ваш статус в Steam как "В игре: XXX", что может ввести в заблуждение ваших друзей, которые подумают что вы играете в игру, которую вы просто фармите. Использование статуса `Offline` решает этот проблему - ваш аккаунт никогда не будет отображаться как "в игре", когда вы фармите карточки в ASF. Это возможно благодаря тому, что ASF может не входить в сообщество Steam но при этом продолжать работу, поэтому он запускает игры, подключившись к сети Steam но вообще не оповещая его о том, что мы онлайн. Помните, что игры запущенные в со статусом `Offline` всё равно учитываются в наигранное время, и отображаются в разделе "Недавняя активность" на странице вашего профиля.
 
@@ -760,7 +776,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 | 1   | SteamGroup    | Позволяет взаимодействовать с **[группой ASF в Steam](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                        |
 | 2   | PublicListing | Позволяет общаться с **[листингом ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ru-RU#publiclisting)** для того, чтобы попасть в список, если пользователь включил `SteamTradeMatcher` в **[`TradingPreferences`](#tradingpreferences)** |
 
-Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
+Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
 Этот параметр включает не все сторонние коммуникации, предлагаемые ASF, а только те, которые не управляются другими настройками. Например, если вы включили автообновления ASF, ASF будет связываться как с GitHub (для загрузки), так и с нашим сервером (для проверки контрольной суммы), в соответствии с вашей конфигурацией. Аналогично, включение `MatchActively` в **[`TradingPreferences`](#tradingpreferences)** предполагает связь с нашим сервером для получения списка ботов, которые необходимы для этой функции.
 
@@ -848,7 +864,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 | 8   | DontAcceptBotTrades | Не принимаются автоматически предложения обмена, отправленные по команде `loot` другими ботами                                                                                                                                                                                |
 | 16  | MatchActively       | Активно участвует в предложениях обменов по правилам **[STM](https://www.steamtradematcher.com)**. Ознакомьтесь с разделом **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ru-RU#matchactively)** для дополнительной информации |
 
-Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Если вы не включите никаких флагов, будет использоваться вариант `None`.
+Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
 Дальнейшее объяснение логики работы ASF с предложениями обмена, и описание всех доступных флагов вы найдёте в разделе "**[Обмены](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ru-RU)**".
 
@@ -896,15 +912,19 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 ### `UserInterfaceMode`
 
-Параметр типа `byte` со значением по-умолчанию `0`. Это свойство определяет режим пользовательского интерфейса, который будет объявлен ботом после входа в сеть Steam. В настоящее время вы можете выбрать один из режимов ниже:
+Параметр типа `byte` со значением по-умолчанию `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. В настоящее время вы можете выбрать один из режимов ниже:
 
-| Имя | Имя          |
-| --- | ------------ |
-| `0` | По умолчанию |
-| `1` | BigPicture   |
-| `2` | Мобильный    |
+| Имя | Имя            | Описание                  |
+| --- | -------------- | ------------------------- |
+| `0` | VGUI           | Default Steam client mode |
+| `1` | Tenfoot        | Big picture mode          |
+| `2` | Мобильный      | Steam mobile app          |
+| `3` | Web            | Web browser session       |
+| `4` | ClientUI       |                           |
+| `5` | MobileChat     | Steam mobile chat app     |
+| `6` | EmbeddedClient |                           |
 
-Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
 
 ---
 
