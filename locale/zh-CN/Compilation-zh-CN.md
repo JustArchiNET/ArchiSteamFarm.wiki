@@ -62,11 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或者根据上文
 
 如果您想要编辑 ASF 代码，您可以使用任何兼容 .NET 的 IDE，但这也是可选的，因为您甚至可以用记事本编辑代码并用上述 `dotnet` 命令编译。
 
-对于 Windows 系统，我们推荐使用[**最新版本的 Visual Studio**](https://visualstudio.microsoft.com/downloads)（免费的社区版即可）。 或者也可以使用[**最新版本的 Visual Studio Code**](https://code.visualstudio.com/download)。
-
-如果您要在 Linux/macOS 上开发 ASF 代码，我们推荐使用[**最新版的 Visual Studio Code**](https://code.visualstudio.com/download)。 它没有经典的 Visual Studio 那么丰富的功能，但是应该足够了。
-
-当然，以上的所有建议都仅仅是建议，您可以使用您想用的任何工具，最后您都要使用 `dotnet build` 命令进行构建。 我们使用 **[JetBrains Rider](https://www.jetbrains.com/rider)** 进行 ASF 的开发，尽管这个解决方案并不是免费的。
+如果您没有更好的选择，我们可以推荐[**最新版本的 Visual Studio Code**](https://code.visualstudio.com/download)，它足以满足最基本甚至较高级的需求。 当然您可以使用任何喜欢的开发工具，例如，我们使用 **[JetBrains Rider](https://www.jetbrains.com/rider)** 进行 ASF 的开发，尽管这个解决方案并不是免费的。
 
 ---
 

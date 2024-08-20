@@ -62,11 +62,7 @@ ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R R
 
 IF UD LIEK 2 EDIT ASF CODE, U CAN USE ANY .NET COMPATIBLE IDE 4 DAT PURPOSE, ALTHOUGH EVEN DAT IZ OPSHUNAL, SINCE U CAN AS WELL EDIT WIF NOTEPAD AN COMPILE WIF `dotnet` COMMAND DESCRIBD ABOOV.
 
-4 WINDOWS WE RECOMMEND **[LATEST VISUAL STUDIO](https://visualstudio.microsoft.com/downloads)** (FREE COMMUNITY VERSHUN IZ MOAR THAN ENOUGH). ALTERNATIVELY U CAN USE **[LATEST VISUAL STUDIO CODE](https://code.visualstudio.com/download)**.
-
-IF UD LIEK 2 WERK WIF ASF CODE ON LINUX/MACOS INSTEAD, WE RECOMMEND **[LATEST VISUAL STUDIO CODE](https://code.visualstudio.com/download)**. IZ NOT AS RICH AS CLASIC VISUAL STUDIO, BUT IZ GUD ENOUGH.
-
-OV COURSE ALL SUGGESHUNS ABOOV R ONLY RECOMMENDASHUNS, U CAN USE WHATEVR U WANTS 2, IT COMEZ DOWN 2 `dotnet build` COMMAND ANYWAY. WE USE **[JETBRAINS RIDR](https://www.jetbrains.com/rider)** 4 ASF DEVELOPMENT, ALTHOUGH IZ NOT FREE SOLUSHUN.
+If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
 
 ---
 

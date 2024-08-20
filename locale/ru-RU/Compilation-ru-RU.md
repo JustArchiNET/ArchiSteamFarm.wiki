@@ -62,11 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Или то что
 
 Если вы хотите изменить код ASF, для этой цели вы можете использовать любую совместимую с .NET IDE, хотя даже это необязательно, поскольку вы также можете редактировать код с помощью блокнота и компилировать его командой `dotnet`, как описано выше.
 
-Для Windows мы рекомендуем **[новейшую Visual Studio](https://visualstudio.microsoft.com/downloads)** (бесплатной community версии будет более чем достаточно). Вы так же можете использовать **[новейший Visual Studio Code](https://code.visualstudio.com/download)**.
-
-Если вы хотите работать с кодом ASF на Linux/macOS, мы рекомендуем **[последнюю версию Visual Studio Code](https://code.visualstudio.com/download)**. Оно не обладает такими возможностями как классическая Visual Studio, но и этого вполне достаточно.
-
-Разумеется, всё предложенное выше это только наши рекоммендации, вы можете использовать что угодно, всё равно это в конце концов сводится к команде `dotnet build`. Мы используем **[JetBrains Rider](https://www.jetbrains.com/rider)** для разработки ASF, хотя это не бесплатное решение.
+If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
 
 ---
 
