@@ -60,9 +60,9 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或依據上文選
 
 ## 開發
 
-若您想編輯ASF程式碼，您可以使用任何與.NET相容的IDE，但也可以選擇不要用，因為您也可以使用記事本來編輯，並使用上述的&#8203;`dotnet`&#8203;命令來編譯。
+若您想編輯ASF程式碼，您可以使用任何與.NET相容的IDE，但也可以選擇不用，因為您也可以使用記事本來編輯，並使用上述的&#8203;`dotnet`&#8203;命令來編譯。
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+若您沒有更好的選擇，我們建議使用&#8203;**[最新版本的Visual Studio Code](https://code.visualstudio.com/download)**&#8203;，它有著基本功能，甚至能滿足您較進階的需求。 當然您可以自由選擇您想使用的工具，例如我們使用&#8203;**[JetBrains Rider](https://www.jetbrains.com/rider)**&#8203;來開發ASF，但這並非免費的。
 
 ---
 
