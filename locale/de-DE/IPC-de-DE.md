@@ -191,7 +191,7 @@ Ja, dafür wurde die ASF-API entwickelt und Sie können alles verwenden, was fä
 
 ### Kann ich aus der Ferne auf die IPC-Schnittstelle von ASF zugreifen, z. B. von einem anderen Gerät aus?
 
-Ja, wir empfehlen dafür einen Reverse-Proxy zu verwenden. Auf diese Weise können Sie wie gewohnt auf Ihren Webserver zugreifen, der dann auf dem gleichen Gerät auf die IPC-Schnittstelle von ASF zugreift. Andernfalls, wenn Sie nicht mit einem Reverse-Proxy arbeiten möchten, können Sie die **[benutzerdefinierte Konfiguration](#benutzerdefinierte-konfiguration)** mit einer entsprechenden URL verwenden. Wenn sich Ihr Gerät beispielsweise in einem VPN mit der Adresse `10.8.0.1` befindet, dann können Sie als Abhör-URL `http://10.8.0.1:1242` in der IPC-Konfiguration einstellen, was den IPC-Zugriff von Ihrem privaten VPN aus ermöglichen würde, aber nicht von irgendwo anders.
+Ja, wir empfehlen dafür einen Reverse-Proxy zu verwenden. Auf diese Weise können Sie wie gewohnt auf Ihren Webserver zugreifen, der dann auf dem gleichen Gerät auf die IPC-Schnittstelle von ASF zugreift. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. Wenn sich Ihr Gerät beispielsweise in einem VPN mit der Adresse `10.8.0.1` befindet, dann können Sie als Abhör-URL `http://10.8.0.1:1242` in der IPC-Konfiguration einstellen, was den IPC-Zugriff von Ihrem privaten VPN aus ermöglichen würde, aber nicht von irgendwo anders.
 
 ### Kann ich die IPC-Schnittstelle von ASF hinter einem Reverse-Proxy wie Apache oder Nginx verwenden?
 

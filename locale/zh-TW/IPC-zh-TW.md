@@ -191,7 +191,7 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 
 ### 我可以遠端存取 ASF 的 IPC 嗎？例如從另一台設備上？
 
-可以，我們建議您為此使用反向代理。 這樣您就可以使用標準的方式存取您的Web伺服器，然後存取同一台設備上ASF的IPC。 或者，假如您不想使用反向代理來執行，您也可以使用&#8203;**[自訂組態](#自訂組態)**&#8203;中適合的URL。 舉例來說，若您的設備使用VPN且位址為&#8203;`10.8.0.1`&#8203;，那麼您可以在IPC設定中設定監聽URL為&#8203;`http://10.8.0.1:1242`&#8203;，這將會允許您從您的私人VPN啟用IPC存取，且無法從其他地方存取。
+可以，我們建議您為此使用反向代理。 這樣您就可以使用標準的方式存取您的Web伺服器，然後存取同一台設備上ASF的IPC。 Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. 舉例來說，若您的設備使用VPN且位址為&#8203;`10.8.0.1`&#8203;，那麼您可以在IPC設定中設定監聽URL為&#8203;`http://10.8.0.1:1242`&#8203;，這將會允許您從您的私人VPN啟用IPC存取，且無法從其他地方存取。
 
 ### 我可以在 Apache 或 Nginx 等反向代理後使用 ASF 的 IPC 嗎？
 
