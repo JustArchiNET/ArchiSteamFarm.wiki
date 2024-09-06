@@ -191,7 +191,7 @@ ASF 默认只会监听 `localhost` 地址，这意味着从本机以外的设备
 
 ### 我可以远程访问 ASF 的 IPC 吗，例如从另一台电脑访问？
 
-是的，我们建议您为此设置反向代理。 通过反向代理，您访问的是 Web 服务器，然后借此作为跳板访问服务器上的 ASF IPC。 Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. 例如，如果您的设备处于一个 VPN 网络中，地址为 `10.8.0.1`，您就可以在 IPC 配置中设置监听地址为 `http://10.8.0.1:1242`，这将会且仅会在您的这个私有 VPN 网络中启用 IPC。
+是的，我们建议您为此设置反向代理。 通过反向代理，您访问的是 Web 服务器，然后借此作为跳板访问服务器上的 ASF IPC。 或者，如果您不打算运行反向代理，您可以将[**自定义配置**](#允许任何-ip-访问)中的 URL 修改为合适的地址。 例如，如果您的设备处于一个 VPN 网络中，地址为 `10.8.0.1`，您就可以在 IPC 配置中设置监听地址为 `http://10.8.0.1:1242`，这将会且仅会在您的这个私有 VPN 网络中启用 IPC。
 
 ### 我可以将 ASF 的 IPC 部署在 Apache 或者 Nginx 的反向代理后吗？
 
