@@ -191,7 +191,7 @@ Sí, para eso fue diseñada la API de ASF y puedes usar cualquier cosa capaz de 
 
 ### ¿Puedo acceder remotamente a la IPC de ASF, por ejemplo, desde otra máquina?
 
-Sí, recomendamos usar un proxy inverso para eso. De esta manera puedes acceder a tu servidor web de forma usual, que luego accederá a la IPC de ASF en la misma máquina. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. Por ejemplo, si tu máquina está en una VPN con la dirección `10.8.0.1`, puedes establecer la URL `http://10.8.0.1:1242` en la configuración IPC, lo que permitiría el acceso IPC desde tu VPN privada, pero no desde cualquier otro lugar.
+Sí, recomendamos usar un proxy inverso para eso. De esta manera puedes acceder a tu servidor web de forma usual, que luego accederá a la IPC de ASF en la misma máquina. Alternativamente, si no deseas ejecutar un proxy inverso, puedes usar una **[configuración personalizada](#habilitar-el-acceso-desde-todas-las-ip)** con la URL apropiada para ello. Por ejemplo, si tu máquina está en una VPN con la dirección `10.8.0.1`, puedes establecer la URL `http://10.8.0.1:1242` en la configuración IPC, lo que permitiría el acceso IPC desde tu VPN privada, pero no desde cualquier otro lugar.
 
 ### ¿Puedo usar la IPC de ASF tras un proxy inverso como Apache o Nginx?
 
