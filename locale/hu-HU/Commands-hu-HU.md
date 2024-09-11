@@ -116,7 +116,9 @@ All commands are case-insensitive, but their arguments (such as bot names) are u
 
 Arguments follow UNIX philosophy, square brackets `[Optional]` indicate that given argument is optional, while angle brackets `<Mandatory>` indicate that given argument is mandatory. You should replace the arguments that you want to declare, such as `[Bots]` or `<Nickname>` with actual values that you want to issue the command with, omitting the braces.
 
-`[Bots]` argument, as indicated by the brackets, is optional in all commands. When specified, command is executed on given bots. When omitted, command is executed on current bot that receives the command. In other words, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. This can also be used for sending commands to bots that are unavailable otherwise, for example starting stopped bots, or executing actions on your main account (that you're using for executing the commands).
+`[Bots]` argument, as indicated by the brackets, is optional in all commands. When specified, command is executed on given bots. When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
+
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. This can also be used for sending commands to bots that are unavailable otherwise, for example starting stopped bots, or executing actions on your main account (that you're using for executing the commands).
 
 **Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
 
@@ -179,7 +181,7 @@ A `<Settings>` argumentum **akár 7** különböző opciót is elfogad, a szoká
 | 6          | InventoryGifts | Inventory  |
 | 7          | Comments       | Profile    |
 
-Ha szeretnél egy leírást a fentebbi mezőkről, akkor kérlek látogasd meg a **[Steam privacy beállításokat](https://steamcommunity.com/my/edit/settings)**.
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 A következő értékeket vehetik fel:
 
@@ -314,7 +316,7 @@ A `<Type>` kis- és nagybetű érzékeny és meghatározza az input típust, ami
 | SteamParentalCode       | `SteamParentalCode` bot konfigurációs beállítás, ha hiányozna a konfigurációból. |
 | TwoFactorAuthentication | 2FA token, amit a telefonod generált, ha használod a 2FA-t, de nem az ASF 2FA-t. |
 
-A `<Value>` a megadott típushoz lesz beállítva. Jelenleg minden érték string.
+`<Value>` is value set for given type. Jelenleg minden érték string.
 
 ### Példa
 

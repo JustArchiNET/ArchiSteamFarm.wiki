@@ -116,9 +116,11 @@ Ningún comando es sensible a mayúsculas y minúsculas, pero sus argumentos (co
 
 Los argumentos siguen la filosofía UNIX, los corchetes `[Optional]` indican que un argumento determinado es opcional, mientras que los corchetes angulares `<Mandatory>` indican que el argumento es obligatorio. Debes reemplazar los argumentos que quieres declarar, tal como `[Bots]` o `<Nickname>` con los valores reales con los que quieres enviar el comando, omitiendo los corchetes.
 
-El argumento `[Bots]`, como indican los corchetes, es opcional en todos los comandos. Cuando se especifica, el comando se ejecuta en los bots indicados. Cuando se omite, el comando se ejecuta en el bot actual que reciba el comando. En otras palabras, `status A` enviado al bot `B` es lo mismo que enviar `status` al bot `A`, pero el bot `B` en este caso actúa solo como un proxy. Esto también se puede usar para enviar comandos a bots que de otro modo no están disponibles, por ejemplo, iniciar bots detenidos, o ejecutar acciones en tu cuenta principal (que estás usando para ejecutar comandos).
+El argumento `[Bots]`, como indican los corchetes, es opcional en todos los comandos. Cuando se especifica, el comando se ejecuta en los bots indicados. Cuando se omite, el comando se ejecuta en el bot actual que recibe el comando (chat de Steam), o de acuerdo a la propiedad **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#defaultbot)** previamente configurada (IPC y consola interactiva).
 
-El **acceso** del comando define el `EPermission` permiso **mínimo** de `SteamUserPermissions` que se requiere para usar el comando, con la excepción de `Owner` propietario que se define en `SteamOwnerID` en el archivo de configuración global (y que es el permiso más alto disponible).
+Como ejemplo, `status A` enviado al bot `B` es lo mismo que enviar `status` al bot `A`, en este caso el bot `B` solo actúa como intermediario. Esto también se puede usar para enviar comandos a bots que de otro modo no están disponibles, por ejemplo, iniciar bots detenidos, o ejecutar acciones en tu cuenta principal (que estás usando para ejecutar comandos).
+
+El **acceso** del comando define el `EPermission` permiso **mínimo** de `SteamUserPermissions` que se requiere para usar el comando, con la excepción de `Owner` (propietario) que se define en `SteamOwnerID` en el archivo de configuración global (y que es el permiso más alto disponible).
 
 Los argumentos plurales, como `[Bots]`, `<Keys>` o `<AppIDs>` significan que el comando soporta múltiples argumentos de un tipo dado, separados por una coma. Por ejemplo, `status [Bots]` puede ser usado como `status MyBot,MyOtherBot,Primary`. Esto causará que el comando se ejecute en **todos los bots objetivo** de la misma forma que si enviaras `status` a cada bot en una ventana de chat separada. Por favor, ten en cuenta que no hay espacio después de la coma `,`.
 
@@ -159,9 +161,9 @@ Primero que nada, el argumento `[Bots]` soporta "grupos de bots" predefinidos, d
 
 Por ejemplo, el comando `status ASF` equivale a `status todos,tus,bots,listados,aquí`. Esto también puede utilizarse para identificar fácilmente los bots a los que tienes acceso, ya que la palabra clave `ASF`, a pesar de dirigirse a todos los bots, solo tendrá respuesta de aquellos bots a los que realmente puedes enviar el comando. Otros grupos también están disponibles para ejecutar más fácilmente un comando determinado en bots específicos que cumplan la condición.
 
-El argumento `[Bots]` también soporta una sintaxis de "rango", que permite elegir un rango de bots más fácilmente. La sintaxis general para `[Bots]` en este caso es `[FirstBot]..[LastBot]` (PrimerBot..ÚltimoBot). Al menos uno de los argumentos debe ser definido. Al usar `<FirstBot>..`, todos los bots empezando por `FirstBot` se ven afectados. Al usar `..<LastBot>`, todos los bots hasta `LastBot` se ven afectados. Al usar `<FirstBot>..<LastBot>`, todos los bots en el rango desde `FirstBot` hasta `LastBot` son afectados. Por ejemplo, si tienes bots llamados `A, B, C, D, E, F`, puedes ejecutar `status B..E`, lo que es igual a `status B,C,D,E` en este caso. Al usar esta sintaxis, ASF usará el orden alfabético para determinar qué bots están en tu rango especificado. Los argumentos deben ser nombres de bots válidos reconocidos por ASF, de lo contrario la sintaxis de rango es omitida.
+El argumento `[Bots]` también soporta una sintaxis de "rango", que permite elegir un rango de bots más fácilmente. La sintaxis general para `[Bots]` en este caso es `[FirstBot]..[LastBot]` (PrimerBot..ÚltimoBot). Al menos uno de los argumentos debe ser definido. Al usar `<FirstBot>..`, todos los bots empezando desde `FirstBot` se ven afectados. Al usar `..<LastBot>`, todos los bots hasta `LastBot` se ven afectados. Al usar `<FirstBot>..<LastBot>` todos los bots dentro del rango desde `FirstBot` hasta `LastBot` se ven afectados. Por ejemplo, si tienes bots llamados `A, B, C, D, E, F`, puedes ejecutar `status B..E`, lo que es igual a `status B,C,D,E` en este caso. Al usar esta sintaxis, ASF usará el orden alfabético para determinar qué bots están en tu rango especificado. Los argumentos deben ser nombres de bots válidos reconocidos por ASF, de lo contrario la sintaxis de rango es omitida.
 
-Además de la sintaxis de rango, el argumento `[Bots]` también soporta la coincidencia de **[expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular)**. Puedes activar el patrón de expresión regular usando `r!<Pattern>` como nombre de bot, donde `r!` es el activador de ASF para la coincidencia de expresión regular, y `<Pattern>` es tu patrón de expresión regular. Un ejemplo de comando basado en expresión regular sería `status r!^\d{3}` que enviará el comando `status` a los bots que tengan un nombre formado por 3 dígitos (por ejemplo `123` y `981`). No dudes en echar un vistazo a la **[documentación](https://docs.microsoft.com/es-es/dotnet/standard/base-types/regular-expression-language-quick-reference)** para mayor información y más ejemplos de patrones de expresión regular disponibles.
+Además de la sintaxis de rango anterior, el argumento `[Bots]` también soporta coincidencias de **[expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular)**. Puedes activar el patrón de expresión regular usando `r!<Pattern>` como nombre de bot, donde `r!` es el activador de ASF para la coincidencia de expresión regular, y `<Pattern>` es tu patrón de expresión regular. Un ejemplo de comando basado en expresión regular sería `status r!^\d{3}` que enviará el comando `status` a los bots que tengan un nombre formado por 3 dígitos (por ejemplo `123` y `981`). Siéntete libre de revisar la **[documentación](https://learn.microsoft.com/es-es/dotnet/standard/base-types/regular-expression-language-quick-reference)** para mayor explicación y más ejemplos de los patrones de expresión regular disponibles.
 
 ---
 
@@ -179,7 +181,7 @@ Los argumentos `<Settings>` aceptan **hasta 7** opciones diferentes, separadas c
 | 6         | InventarioDeRegalos | Inventario     |
 | 7         | Comentarios         | Perfil         |
 
-Para la descripción de los campos anteriores, por favor, visita la **[configuración de privacidad de Steam](https://steamcommunity.com/my/edit/settings)**.
+Para una descripción de los campos anteriores, visita los **[ajustes de privacidad de Steam](https://steamcommunity.com/my/edit/settings)**.
 
 Mientras que los valores válidos para todos ellos son:
 
@@ -249,7 +251,7 @@ El comando `owns` soporta varios tipos de juegos diferentes para el argumento `<
 | `regex` | `r`   | `regex/^\d{4}:` | **[Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular)** aplicada al nombre del juego, distingue mayúsculas y minúsculas. Ve la **[documentación](https://docs.microsoft.com/es-es/dotnet/standard/base-types/regular-expression-language-quick-reference)** para la sintaxis completa y más ejemplos. |
 | `name`  | `n`   | `name/Witcher`   | Parte del nombre del juego, no distingue mayúsculas y minúsculas.                                                                                                                                                                                                                                                           |
 
-Recomendamos definir explícitamente el tipo de cada entrada para evitar resultados ambiguos, pero para la retrocompatibilidad, si proporcionas un tipo no válido o lo omites por completo, ASF asumirá que estás solicitando `app` si ingresas un número, y `name` de lo contrario. También puedes consultar uno o más de los juegos al mismo tiempo, usando la coma `,` que es el el delimitador estándar de ASF.
+Recomendamos definir explícitamente el tipo de cada entrada para evitar resultados ambiguos, pero para la retrocompatibilidad, si proporcionas un tipo no válido o lo omites por completo, ASF asumirá que estás solicitando `app` si ingresas un número, y `name` de lo contrario. También puedes consultar uno o más de los juegos al mismo tiempo, usando la coma `,` que es el delimitador estándar de ASF.
 
 Ejemplo de comando completo:
 
@@ -263,7 +265,7 @@ owns ASF app/292030,name/Witcher
 
 El comando `redeem^` te permite ajustar los modos que serán utilizados para un escenario de activación. Esto funciona como una anulación temporal de la **[propiedad de configuración del bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#configuraci%C3%B3n-de-bot)** `RedeemingPreferences`.
 
-El argumento `<Modes>` acepta múltiples valores de modo, separados como es usual por una coma. Los valores de modo disponibles se especifican a continuación:
+El argumento `<Modes>` acepta múltiples valores de modo, separados como es usual por una coma. Los valores de los modos disponibles se especifican a continuación:
 
 | Valor | Nombre                | Descripción                                                                                     |
 | ----- | --------------------- | ----------------------------------------------------------------------------------------------- |
@@ -282,27 +284,27 @@ Por ejemplo, si quisiéramos activar 3 claves en cualquiera de nuestros bots que
 
 `redeem^ primary FF,SI clave1,clave2,clave3`
 
-Es importante notar que la activación avanzada solo anula las `RedeemingPreferences` que **especifiques en el comando**. Por ejemplo, si tienes habilitado `Distributing` en tus `RedeemingPreferences` entonces no habrá diferencia si usas o no el modo `FD`, porque la distribución ya estará activa, debido a las `RedeemingPreferences` que usas. Por eso cada anulación para habilitar a la fuerza también tiene una para deshabilitar a la fuerza, puedes decidir si prefieres anular deshabilitada con habilitada, o viceversa.
+Es importante notar que la activación avanzada solo anula las `RedeemingPreferences` preferencias de activación que **especifiques en el comando**. Por ejemplo, si tienes habilitado `Distributing` en `RedeemingPreferences` entonces no habrá diferencia si usas o no el modo `FD`, porque la distribución ya estará activa, debido a las `RedeemingPreferences` que usas. Por eso cada anulación para habilitar a la fuerza también tiene una para deshabilitar a la fuerza, puedes decidir si prefieres anular deshabilitada con habilitada, o viceversa.
 
 ---
 
 ## Comando `encrypt`
 
-El comando `encrypt` te permite cifrar cadenas de caracteres usando los métodos de cifrado de ASF. `<encryptionMethod>` debe ser uno de los métodos de cifrado especificados y explicados en la sección **[seguridad](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-es-ES)**. Recomendamos usar este comando a través de canales seguros (consola de ASF o la interfaz IPC, que también tienen un API endpoint dedicado para ello), ya que de lo contrario los detalles confidenciales podrían ser registrados por terceros (tal como mensajes de chat registrados por los servidores de Steam).
+El comando `encrypt` te permite cifrar cadenas de caracteres usando los métodos de cifrado de ASF. `<encryptionMethod>` debe ser uno de los métodos de encriptación especificados y explicados en la sección de **[seguridad](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-es-ES)**. Recomendamos usar este comando a través de canales seguros (consola de ASF o la interfaz IPC, que también tienen un API endpoint dedicado para ello), ya que de lo contrario los detalles confidenciales podrían ser registrados por terceros (tal como mensajes de chat registrados por los servidores de Steam).
 
 ---
 
 ## Comando `hash`
 
-El comando `hash` te permite generar hashes de cadenas arbitrarias usando los métodos de hash de ASF. `<hashingMethod>` debe ser uno de los métodos de hash especificados y explicados en la sección **[seguridad](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-es-ES)**. Recomendamos usar este comando a través de canales seguros (consola de ASF o la interfaz IPC, que también tienen un API endpoint dedicado para ello), ya que de lo contrario los detalles confidenciales podrían ser registrados por terceros (tal como mensajes de chat registrados por los servidores de Steam).
+El comando `hash` te permite generar hashes de cadenas arbitrarias usando los métodos de hash de ASF. `<hashingMethod>` debe ser uno de los métodos de hash especificados y explicados en la sección de **[seguridad](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-es-ES)**. Recomendamos usar este comando a través de canales seguros (consola de ASF o la interfaz IPC, que también tienen un API endpoint dedicado para ello), ya que de lo contrario los detalles confidenciales podrían ser registrados por terceros (tal como mensajes de chat registrados por los servidores de Steam).
 
 ---
 
 ## Comando `input`
 
-El comando `input` solo puede usarse en modo `Headless`, para introducir determinados datos a través de **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-es-ES)** o del chat de Steam cuando ASF se está ejecutando sin soporte para interacción del usuario.
+El comando `input` solo puede ser usado en modo `Headless`, para ingresar datos a través de **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-es-ES)** o del chat de Steam cuando ASF se está ejecutando sin soporte para interacción del usuario.
 
-La sintaxis general es `input [Bots] <Type> <Value>`.
+La sitaxis general es `input [Bots] <Type> <Value>`.
 
 `<Type>` no distingue mayúsculas y minúsculas y define el tipo de entrada reconocido por ASF. Actualmente ASF reconoce los siguientes tipos:
 

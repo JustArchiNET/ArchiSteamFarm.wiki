@@ -116,17 +116,19 @@ ASF支援互動式控制台。只要您沒有讓ASF在&#8203;[**`Headless`**](ht
 
 引數遵循著Unix哲學，方括號&#8203;`[Optional]`&#8203;代表給定的引數是選擇性的；而角括號&#8203;`<Mandatory>`&#8203;代表給定的引數是強制性的。 您應將要宣告的引數取代成您執行指令所需的實際值，例如&#8203;`[Bots]`&#8203;或&#8203;`<Nickname>`&#8203;，並一併省略括號。
 
-`[Bots]`&#8203;引數，如括號所代表的，在所有指令中皆為選擇性的引數。 當指定該引數時，指令會在指定的Bot上執行。 但省略時，指令會在當前接收到指令的所有Bot上執行。 也就是說，向Bot &#8203;`B`&#8203;傳送&#8203;`status A`&#8203;，等於直接向Bot &#8203;`A`&#8203;傳送&#8203;`status`&#8203;指令。在這種情形下，Bot &#8203;`B`&#8203;只被作為一個代理Bot。 這也可用於向無法使用的Bot傳送指令，例如啟動已終止的Bot，或者在（您用於執行指令的）主要帳號上執行動作。
+`[Bots]`&#8203;引數，如括號所代表的，在所有指令中皆為選擇性的引數。 當指定該引數時，指令會在指定的Bot上執行。 When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
 
-指令的&#8203;**存取權限**&#8203;定義了執行此指令所需的&#8203;**最低**&#8203;權限，即&#8203;`SteamUserPermissions`&#8203;中定義的&#8203;`EPermission`&#8203;。但有個例外，&#8203;`Owner`&#8203;是指全域設定檔中定義的&#8203;`SteamOwnerID`&#8203;使用者（擁有最高權限）。
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. 這也可用於向無法使用的Bot傳送指令，例如啟動已終止的Bot，或者在（您用於執行指令的）主要帳號上執行動作。
 
-複數引數，例如&#8203;`[Bots]`&#8203;、&#8203;`<Keys>`&#8203;或&#8203;`<AppIDs>`&#8203;，代表該引數支援多個由逗號分隔的相同類型數值。 舉例來說，&#8203;`status [Bots]`&#8203;可以輸入成&#8203;`status MyBot,MyOtherBot,Primary`&#8203;。 這樣，該指令會在&#8203;**所有的目標Bot**&#8203;上執行，效果等同於向所有的Bot分別傳送&#8203;`status`&#8203;指令。 需要注意的是，「&#8203;`,`&#8203;」後面不能有空格。
+**Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
+
+Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. 舉例來說，&#8203;`status [Bots]`&#8203;可以輸入成&#8203;`status MyBot,MyOtherBot,Primary`&#8203;。 這樣，該指令會在&#8203;**所有的目標Bot**&#8203;上執行，效果等同於向所有的Bot分別傳送&#8203;`status`&#8203;指令。 需要注意的是，「&#8203;`,`&#8203;」後面不能有空格。
 
 ASF使用所有的空白字元作為指令的定界符，例如空格和換行字元。 這代表您不僅可以使用空格來分隔引數，還可以使用任何其他空白字元（例如Tab及換行）。
 
 ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後一個複數引數上。 這代表對於&#8203;`redeem [Bots] <Keys>`&#8203;指令而言，&#8203;`redeem bot key1 key2 key3`&#8203;與&#8203;`redeem bot key1,key2,key3`&#8203;的作用完全相同。 再加上您可以使用換行作為指令定界符，這樣您就可以先輸入&#8203;`redeem bot`&#8203;，然後再貼上產品序號清單，其中的每一項可以由任意空白字元（例如換行字元）或者ASF的標準&#8203;`,`&#8203;作為定界。 請注意，若要使用這一技巧，您必須採用該指令引數數量最多的形式（因此在這種情形下，您就必須指定&#8203;`[Bots]`&#8203;引數）。
 
-如上所述，空白字元被用於分隔指令參數，所以參數內部無法再使用空白字元。 但同樣如上所述，ASF可以連接超出範圍的引數。這代表您可以在指令的最後一個引數中，使用空白字元。 舉例來說，&#8203;`nickname bob Great Bob`&#8203;指令能夠將Bot &#8203;`bob`&#8203;的暱稱正確設定成「Great Bob」。 同理，您也可以使用&#8203;`owns`&#8203;指令來檢查帶有空格的名稱。
+如上所述，空白字元被用於指令引數的定界符，所以引數內部無法再使用空白字元。 但同樣如上所述，ASF可以連接超出範圍的引數。這代表您可以在指令的最後一個引數中，使用空白字元。 舉例來說，&#8203;`nickname bob Great Bob`&#8203;指令能夠將Bot &#8203;`bob`&#8203;的暱稱正確設定成「Great Bob」。 同理，您也可以使用&#8203;`owns`&#8203;指令來檢查帶有空格的名稱。
 
 ---
 
@@ -159,15 +161,15 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 
 舉例來說，&#8203;`status ASF`&#8203;指令等同於&#8203;`status 您,所有,的,Bot`&#8203; 這也可以方便地辨識您有權操作哪些Bot，因為儘管關鍵字&#8203;`ASF`&#8203;的目標是所有Bot，但只有您實際能夠傳送指令到的Bot才會作出回應。 這些群組能讓您更輕鬆地在滿足特定條件的Bot上執行所需的指令。
 
-`[Bots]`&#8203;引數也支援特殊的「範圍」語法，這可以讓您更容易選擇特定範圍的Bot。 在這種情形下，&#8203;`[Bots]`&#8203;的一般語法是&#8203;`[FirstBot]..[LastBot]`&#8203;。 須至少定義一個引數。 使用&#8203;`<FirstBot>..`&#8203;時，從&#8203;`FirstBot`&#8203;開始，直到最後一個的所有Bot都會受到影響。 使用&#8203;`..<LastBot>`&#8203;時，從第一個開始，直到&#8203;`LastBot`&#8203;的所有Bot都會受到影響。 使用&#8203;`<FirstBot>..<LastBot>`&#8203;時，所有在&#8203;`FirstBot`&#8203;與&#8203;`LastBot`&#8203;間的Bot會受影響。 舉例來說，假設您有名為&#8203;`A, B, C, D, E, F`&#8203;的Bot，若您執行&#8203;`status B..E`&#8203;，等同於執行&#8203;`status B,C,D,E`&#8203;。 在使用此語法時，ASF將會以字母排序來決定哪些Bot在指定範圍內。 引數必須是ASF能夠辨識的有效Bot名稱，否則範圍與法將被不會生效。
+`[Bots]`&#8203;引數也支援特殊的「範圍」語法，這可以讓您更容易選擇特定範圍的Bot。 在這種情形下，&#8203;`[Bots]`&#8203;的一般語法是&#8203;`[FirstBot]..[LastBot]`&#8203;。 須至少定義一個引數。 When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 舉例來說，假設您有名為&#8203;`A, B, C, D, E, F`&#8203;的Bot，若您執行&#8203;`status B..E`&#8203;，等同於執行&#8203;`status B,C,D,E`&#8203;。 在使用此語法時，ASF將會以字母排序來決定哪些Bot在指定範圍內。 引數必須是ASF能夠辨識的有效Bot名稱，否則範圍與法將被不會生效。
 
-除了上述的範圍語法，&#8203;`[Bots]`&#8203;引數還支援&#8203;**[正規表示式](https://zh.wikipedia.org/wiki/正则表达式)**&#8203;的檢索符合規則。 您可以使用&#8203;`r!<Pattern>`&#8203;作為Bot的名稱，來使用正規表示式。其中&#8203;`r!`&#8203;是ASF用於進入正規表示式檢索行為的啟動指令，而&#8203;`<Pattern>`&#8203;是您的正規表示式。 一個正規表示式的Bot指令範例：&#8203;`status r!^\d{3}`&#8203;，它會向所有名稱為3位數字的Bot（例如&#8203;`123`&#8203;及&#8203;`981`&#8203;）傳送&#8203;`status`&#8203;指令。 您可以閱讀這份&#8203;**[檔案說明](https://docs.microsoft.com/zh-tw/dotnet/standard/base-types/regular-expression-language-quick-reference)**&#8203;，來深入了解更多說明及範例。
+In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. 一個正規表示式的Bot指令範例：&#8203;`status r!^\d{3}`&#8203;，它會向所有名稱為3位數字的Bot（例如&#8203;`123`&#8203;及&#8203;`981`&#8203;）傳送&#8203;`status`&#8203;指令。 Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
 ---
 
 ## `privacy` 指令中的 Setting 引數
 
-`<Settings>`&#8203;引數接受&#8203;**最多7個**&#8203;不同的選項，它使用了ASF的標準逗號定界格式。 這些選項分別是：
+`<Settings>` 參數接受**最多 7 個**不同的選項，使用 ASF 標準的逗號分隔格式。 這些選項分別是：
 
 | 引數 | 名稱                      | 為…的子選項     |
 | -- | ----------------------- | ---------- |
@@ -179,7 +181,7 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 | 6  | InventoryGifts（Steam禮物） | Inventory  |
 | 7  | Comments（能在我的個人檔案發表留言）  | Profile    |
 
-關於上述選項的說明，請造訪&#8203;**[Steam隱私設定](https://steamcommunity.com/my/edit/settings)**&#8203;。
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 每個選項的有效值可以是：
 
@@ -189,7 +191,7 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 | 2 | `FriendsOnly（僅限好友）` |
 | 3 | `Public（公開）`        |
 
-您可以使用它們的名稱（不區分大小寫）或數值。 未賦值的引數將會被設為預設值&#8203;`Private`&#8203;。 特別注意，上述引數的從屬關係非常重要，因為子選項無法擁有比父選項還高的權限。 舉例來說，您&#8203;**無法**&#8203;在個人檔案設定成&#8203;`Private`&#8203;時，將遊戲資料設定成&#8203;`Public`&#8203;。
+您可以使用它們的名稱（不區分大小寫）或數值。 未賦值的引數將會被設為預設值&#8203;`Private`&#8203;。 特別注意，上述引數的從屬關係非常重要，因為子選項無法擁有比父選項還高的權限。 For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### 範例
 
@@ -261,7 +263,7 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^` 指令中的 Modes 引數
 
-`redeem^`&#8203;指令使您能夠微調使用於兌換單個產品序號情境的模式。 此指令會臨時覆寫&#8203;`RedeemingPreferences`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#Bot-設定檔)**&#8203;。
+`redeem^`&#8203;指令使您能夠微調使用於兌換單個產品序號情境的模式。 This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 `<Modes>`&#8203;引數接受多個模式值，通常使用逗號分隔。 可用的模式值如下：
 
@@ -288,21 +290,21 @@ owns ASF app/292030,name/Witcher
 
 ## `encrypt` 指令
 
-`encrypt`&#8203;指令使您能夠使用ASF的加密方式加密任意字串。 加密方式&#8203;`<encryptionMethod>`&#8203;必須是&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;章節所述方式之一。 我們建議透過安全的通道（ASF控制台、ASF-ui或IPC提供的專用API端點）使用本指令，否則敏感性資訊可能會被第三方記錄（例如聊天訊息會被Steam伺服器記錄）。
+`encrypt`&#8203;指令使您能夠使用ASF的加密方式加密任意字串。 `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. 我們建議透過安全的通道（ASF控制台、ASF-ui或IPC提供的專用API端點）使用此指令，否則敏感資訊可能會被第三方記錄（例如聊天訊息會被Steam伺服器記錄）。
 
 ---
 
 ## `hash` 指令
 
-`hash`&#8203;指令使您能夠使用ASF的雜湊方式，產生任意字串的雜湊值。 雜湊方式&#8203;`<hashingMethod>`&#8203;必須是&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;章節所述方式之一。 我們建議透過安全的通道（ASF控制台、ASF-ui或IPC提供的專用API端點）使用此指令，否則敏感資訊可能會被第三方記錄（例如聊天訊息會被Steam伺服器記錄）。
+`hash`&#8203;指令使您能夠使用ASF的雜湊方式，產生任意字串的雜湊值。 `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. 我們建議透過安全的通道（ASF控制台、ASF-ui或IPC提供的專用API端點）使用本指令，否則敏感性資訊可能會被第三方記錄（例如聊天訊息會被Steam伺服器記錄）。
 
 ---
 
 ## `input` 指令
 
-`input`&#8203;指令僅可在&#8203;`Headless`&#8203;模式下使用。在ASF無法接受使用者輸入的情形下，透過&#8203;**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW)**&#8203;或Steam聊天來輸入資料。
+`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
 
-基本語法為&#8203;`input [Bots] <Type> <Value>`&#8203;。
+General syntax is `input [Bots] <Type> <Value>`.
 
 `<Type>`&#8203;不區分大小寫，定義ASF可識別的輸入類型。 目前ASF可識別以下類型：
 
@@ -314,7 +316,7 @@ owns ASF app/292030,name/Witcher
 | SteamParentalCode       | `SteamParentalCode`&#8203; Bot設定屬性，設定檔遺失時使用此值。 |
 | TwoFactorAuthentication | 如果您啟用雙重驗證但並非ASF雙重驗證，雙重驗證權杖將由您的手機生成。            |
 
-`<Value>`&#8203;是要為指定類型設定的值。 目前所有的值都屬於字串。
+`<Value>` is value set for given type. 目前所有的值都屬於字串。
 
 ### 範例
 

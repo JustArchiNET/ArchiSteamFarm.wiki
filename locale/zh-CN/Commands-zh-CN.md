@@ -116,11 +116,13 @@ ASF 支持交互式控制台，只要您没有让 ASF 在 [**`Headless`**](https
 
 参数遵循 UNIX 哲学，方括号包围的选项 `[Optional]` 表示这个参数是可选的，尖括号包围的选项 `<Mandatory>` 表示这个参数是必须的。 执行命令时，您应该用实际要操作的值替换所需的参数，例如 `[Bots]` 或 `<Nickname>`，同时省略括号。
 
-在所有命令中，由其方括号可知，`[Bots]` 参数都是可选的。 当指定该参数时，命令会在指定的机器人上执行。 但省略时，命令会在接收命令的机器人上执行。 换句话说，向机器人 `B` 发送 `status A` 命令等价于向机器人 `A` 发送 `status` 命令，此时机器人 `B` 仅仅充当一个代理人的角色。 这也可以用于向无法使用的机器人发送命令，例如启动已停止的机器人，或者在主帐户（您发送命令的帐户）上执行操作。
+在所有命令中，由其方括号可知，`[Bots]` 参数都是可选的。 当指定该参数时，命令会在指定的机器人上执行。 When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
 
-命令的**权限**定义了需要执行此命令所需的**最低**权限，即 `SteamUserPermissions` 中定义的 `EPermission`，例外情况是 `Owner` 指全局配置文件中定义的 `SteamOwnerID` 用户（拥有最高权限）。
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. 这也可以用于向无法使用的机器人发送命令，例如启动已停止的机器人，或者在主帐户（您发送命令的帐户）上执行操作。
 
-复数参数，例如 `[Bots]`、`<Keys>` 或 `<AppIDs>`，意味着该参数支持接受多个由逗号分隔的值。 例如，`status [Bots]` 命令支持 `status MyBot,MyOtherBot,Primary` 形式的用法。 这样，该命令会在**所有目标机器人**上执行，效果与分别向所有机器人发送 `status` 命令是相同的。 需要注意的是逗号 `,` 后面不能有空格。
+**Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
+
+Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. 例如，`status [Bots]` 命令支持 `status MyBot,MyOtherBot,Primary` 形式的用法。 这样，该命令会在**所有目标机器人**上执行，效果与分别向所有机器人发送 `status` 命令是相同的。 需要注意的是逗号 `,` 后面不能有空格。
 
 ASF 使用所有空白字符作为命令的分隔符，例如空格和换行符。 这意味着您不仅可以使用空格来分隔参数，还可以使用任何其他空白字符（如制表符和换行符）。
 
@@ -159,9 +161,9 @@ ASF 会将命令末尾超出规定范围的多余参数连接到符合语法规�
 
 例如，`status ASF` 命令等价于列出所有机器人名称 `status status all,your,bots,listed,here`。 这也可以方便地识别您有权操作哪些机器人，因为尽管 `ASF` 关键字的目标是所有机器人，但只有您能够实际发送命令的机器人才会作出响应。 也可以使用其他分组，以便仅在满足条件的特定机器人执行给定命令。
 
-`[Bots]` 参数也支持范围语法，您可以很容易地选择一定范围的机器人。 这种情况下，`[Bots]` 的一般语法为 `[FirstBot]..[LastBot]`。 必须至少定义一个参数。 当使用 `<FirstBot>..` 时，自 `FirstBot` 起的所有机器人都会受影响。 当使用 `..<LastBot>` 时，到 `LastBot` 为止的所有机器人都会受影响。 当使用 `<FirstBot>..<LastBot>` 时，在范围从 `FirstBot` 到 `LastBot` 之内的所有机器人都会受影响。 例如，假设您有机器人 `A, B, C, D, E, F`，如果您执行 `status B..E`，效果与执行 `status B,C,D,E` 是相同的。 在使用此语法时，ASF 将会以字母顺序为机器人排序，以决定哪些机器人在指定范围内。 参数必须是 ASF 能够识别的有效机器人名称，否则范围语法将不会生效。
+`[Bots]` 参数也支持范围语法，您可以很容易地选择一定范围的机器人。 这种情况下，`[Bots]` 的一般语法为 `[FirstBot]..[LastBot]`。 必须至少定义一个参数。 When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，假设您有机器人 `A, B, C, D, E, F`，如果您执行 `status B..E`，效果与执行 `status B,C,D,E` 是相同的。 在使用此语法时，ASF 将会以字母顺序为机器人排序，以决定哪些机器人在指定范围内。 参数必须是 ASF 能够识别的有效机器人名称，否则范围语法将不会生效。
 
-除了上述的范围语法，`[Bots]` 参数还支持[**正则表达式**](https://en.wikipedia.org/wiki/Regular_expression)匹配。 您可以使用 `r!<Pattern>` 作为机器人名称，其中 `r!` 告诉 ASF 使用正则表达式匹配，而 `<Pattern>` 则是正则表达式。 一个使用正则表达式的例子为 `status r!^\d{3}` 命令，它会向所有名称为 3 个数字的机器人（例如 `123` 和 `981`）发送 `status` 命令。 您可以阅读这份[**文档**](https://docs.microsoft.com/zh-cn/dotnet/standard/base-types/regular-expression-language-quick-reference)，进一步了解正则表达式的解释和示例。
+In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. 一个使用正则表达式的例子为 `status r!^\d{3}` 命令，它会向所有名称为 3 个数字的机器人（例如 `123` 和 `981`）发送 `status` 命令。 Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
 ---
 
@@ -179,7 +181,7 @@ ASF 会将命令末尾超出规定范围的多余参数连接到符合语法规�
 | 6  | InventoryGifts（库存礼物） | Inventory  |
 | 7  | Comments（留言）         | Profile    |
 
-关于上述选项的说明，请访问 **[Steam 隐私设置](https://steamcommunity.com/my/edit/settings)**。
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 每个选项的有效值可以是：
 
@@ -189,7 +191,7 @@ ASF 会将命令末尾超出规定范围的多余参数连接到符合语法规�
 | 2 | `FriendsOnly（仅限好友）` |
 | 3 | `Public（公开）`        |
 
-您可以使用它们的名称（不区分大小写）或者数字值。 被省略的参数将会被设置为默认值 `Private`。 上述参数的从属关系是非常重要的，因为子选项无法拥有比父选项更高的权限。 例如，如果您将个人资料设置为 `Private`，就**无法**再将游戏详情设置为 `Public`。
+您可以使用它们的名称（不区分大小写）或者数字值。 被省略的参数将会被设置为默认值 `Private`。 上述参数的从属关系是非常重要的，因为子选项无法拥有比父选项更高的权限。 For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### 范例
 
@@ -228,7 +230,7 @@ privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 
 二者的区别很重要，因为 ASF 需要向 Steam 网络激活 App，向 Steam 商店激活 Sub。 二者互不兼容，通常您会为周末免费或永久免费游戏使用 App，为其他情况使用 Sub。
 
-我们建议您明确指定每一项的类型，以避免模糊不清的结果，但为了与之前的行为兼容，如果您提供的类型无效或者完全没有提供类型，ASF 会将您输入的数字视为 sub 类型。 您也可以同时激活多条许可，即使用标准的 ASF 逗号分隔符（`,`）。
+我们建议您明确指定每一项的类型，以避免模糊不清的结果，但为了与之前的行为兼容，如果您提供的类型无效或者完全没有提供类型，ASF 会将您输入的数字视为 `sub` 类型。 您也可以同时激活多条许可，即使用标准的 ASF 逗号分隔符（`,`）。
 
 一个完整命令的示例：
 
@@ -261,7 +263,7 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^` 模式
 
-`redeem^` 命令使您能够单独调整某个激活场景下采取的激活模式。 此命令会临时覆盖 `RedeemingPreferences` **[机器人配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)**。
+`redeem^` 命令使您能够单独调整某个激活场景下采取的激活模式。 This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 `<Modes>` 接受由逗号分隔的多个模式代码。 可用的模式代码有：
 
@@ -288,21 +290,21 @@ owns ASF app/292030,name/Witcher
 
 ## `encrypt` 命令
 
-`encrypt` 命令使您能够使用 ASF 的加密方式加密任意字符串。 加密方式 `<encryptionMethod>` 必须是[**安全性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-CN)章节所述方式之一。 我们建议通过安全的渠道（ASF 控制台、ASF-ui 或 IPC 提供的专用 API 端点）使用此命令，否则可能有敏感信息被第三方记录（例如 Steam 服务器的聊天记录）。
+`encrypt` 命令使您能够使用 ASF 的加密方式加密任意字符串。 `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. 我们建议通过安全的渠道（ASF 控制台、ASF-ui 或 IPC 提供的专用 API 端点）使用此命令，否则可能有敏感信息被第三方记录（例如 Steam 服务器的聊天记录）。
 
 ---
 
 ## `hash` 命令
 
-`hash` 命令使您能够使用 ASF 的哈希方式生成任意字符串的哈希值。 哈希方式 `<hashingMethod>` 必须是[**安全性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-CN)章节所述方式之一。 我们建议通过安全的渠道（ASF 控制台、ASF-ui 或 IPC 提供的专用 API 端点）使用此命令，否则可能有敏感信息被第三方记录（例如 Steam 服务器的聊天记录）。
+`hash` 命令使您能够使用 ASF 的哈希方式生成任意字符串的哈希值。 `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. 我们建议通过安全的渠道（ASF 控制台、ASF-ui 或 IPC 提供的专用 API 端点）使用此命令，否则可能有敏感信息被第三方记录（例如 Steam 服务器的聊天记录）。
 
 ---
 
 ## `input` 命令
 
-`input` 命令仅可用于 `Headless` 模式，用来在 ASF 无法接受用户输入的情况下，通过 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-CN)** 或者 Steam 聊天输入一些数据。
+`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
 
-基本的语法是 `input [Bots] <Type> <Value>`。
+General syntax is `input [Bots] <Type> <Value>`.
 
 `<Type>` 不区分大小写，定义 ASF 接受的输入类型。 目前 ASF 支持以下类型：
 
@@ -314,7 +316,7 @@ owns ASF app/292030,name/Witcher
 | SteamParentalCode       | `SteamParentalCode` 机器人配置属性，在配置文件缺少这个值时使用。 |
 | TwoFactorAuthentication | 手机生成的 2FA 令牌，在您启用 2FA 但未启用 ASF 2FA 时使用。    |
 
-`<Value>` 是要为指定类型设置的值。 目前所有的值都是字符串。
+`<Value>` is value set for given type. 目前所有的值都是字符串。
 
 ### 示例
 

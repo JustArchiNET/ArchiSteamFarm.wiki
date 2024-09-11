@@ -2,7 +2,7 @@
 
 ASF bietet Unterstützung für benutzerdefinierte Plugins, die während der Ausführung geladen werden können. Erweiterungen ermöglichen es Ihnen, das ASF-Verhalten anzupassen, z. B. durch Hinzufügen von benutzerdefinierten Befehlen, einer benutzerdefinierten Handelslogik oder der vollständigen Integration mit Diensten und APIs von Drittanbietern.
 
-Diese Seite beschreibt ASF-Erweiterungen aus einer Nutzerperspektive - Erklärung, Verwendung und Ähnliches. Wenn sie an einer Entwicklerperspektive interessiert sind, folgen sie **[diesem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** link.
+Diese Seite beschreibt ASF-Erweiterungen aus der Nutzerperspektive - Erklärung, Verwendung und Ähnliches. Wenn Sie an einer Entwicklerperspektive interessiert sind, folgen sie **[diesem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** link.
 
 ---
 

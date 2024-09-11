@@ -32,7 +32,7 @@ Sie können auch das betriebssystemspezifische .NET Paket erstellen, falls es ei
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Natürlich sollten Sie `linux-x64` durch eine Betriebssystemarchitektur ersetzen, die Sie anvisieren, z. B. `win-x64`. Auch in diesem Build werden Aktualisierungen deaktiviert sein. Bei der Kompilierung mit `--self-contained` können Sie ebenfalls zwei weitere Optionen verwenden: `-p:PublishTrimmed=true`, was eine beschnittene Datei produzieren wird, während `-p:PublishSingleFile=true` nur eine einzige Datei produzieren wird. Beide Optionen hinzuzufügen, resultiert in denselben Einstellungen die wir für unsere eigene Kompilierung verwenden.
+Natürlich sollten Sie `linux-x64` durch eine Betriebssystemarchitektur ersetzen, die Sie anvisieren, z. B. `win-x64`. Auch in diesem Build werden Aktualisierungen deaktiviert sein. Bei der Kompilierung mit `--self-contained` können Sie ebenfalls zwei weitere Optionen verwenden: `-p:PublishTrimmed=true`, was eine beschnittene Datei ausgibt, während `-p:PublishSingleFile=true` nur eine einzige Datei produziert. Beide Optionen hinzuzufügen, resultiert in denselben Einstellungen, die wir für unsere eigene Kompilierung verwenden.
 
 ### ASF-UI
 

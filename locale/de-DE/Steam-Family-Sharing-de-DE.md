@@ -1,6 +1,6 @@
 # Steam Familienbibliothek
 
-ASF supports Steam Family Sharing - the old as well as the new system. In order to understand how ASF works with that, you should firstly read how **[Steam Family Sharing works](https://store.steampowered.com/promotion/familysharing)**, which is available on Steam store. In addition to that, check **[the news](https://store.steampowered.com/news/app/593110/view/4149575031735702628)** for upcoming new Steam Family Sharing system, which ASF is also compatible with.
+ASF unterstützt sowohl die alte, als auch die neue Steam Familienbibliothek. Um zu verstehen, wie ASF damit umgeht, sollten Sie zunächst lesen, wie die **[Steam-Familienbibliothek funktioniert](https://store.steampowered.com/promotion/familysharing)**, welche der Steam-Shop bereitstellt. Überprüfen Sie zusätzlich **[die Nachrichten](https://store.steampowered.com/news/app/593110/view/4149575031735702628)** für bevorstehende Änderungen am System der neuen Steam Familienbibliothek, mit dem ASF auch kompatibel ist.
 
 ---
 

@@ -116,11 +116,13 @@ ASF поддерживает интерактивную консоль, если
 
 Аргументы следуют принципам UNIX, квадратные скобки `[Optional]` означают, что данный аргумент является необязательным, в то время как угловые скобки `<Mandatory>` указывают на то, что данный аргумент является обязательным. Необходимо заменить нужные аргументы (например `[Bots]` или `<Nickname>`) фактическими значениями, с которыми вы хотите выполнить команду, исключая скобки.
 
-Аргумент `[Bots]`, следуя логике скобок, является опциональным во всех командах. Если он указан - команда будет исполнена на указанных ботах. Если этот параметр пропущен, команда исполняется на боте, получившем команду. Другими словами, команда `status A` отправленная боту `B` это то же самое что команда `status`, отправленная боту `A`, бот `B` в этом случае лишь промежуточное звено. Это также можно использовать чтобы отправить команды ботам, к которым нет иного доступа, например ботам которые остановлены, или выполнение действий на основном аккаунте (который вы используете для отправки команд).
+Аргумент `[Bots]`, следуя логике скобок, является опциональным во всех командах. Если он указан - команда будет исполнена на указанных ботах. When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
 
-**Доступ** к команде означет **минимальное** `EPermission` в параметре `SteamUserPermissions`, которое необходимо для использования этой команды, за исключением `Owner`, которое соответствует `SteamOwnerID` заданному в файле глобальной конфигурации (и являющееся максимальным уровнем доступа).
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. Это также можно использовать чтобы отправить команды ботам, к которым нет иного доступа, например ботам которые остановлены, или выполнение действий на основном аккаунте (который вы используете для отправки команд).
 
-Параметры во множественном числе, такие как `[Bots]`, `<Keys>` или `<AppIDs>` означают что команда поддерживает несколько аргументов данного типа, разделённых запятыми. Например, команда `status [Bots]` может быть использована в виде `status MyBot,MyOtherBot,Primary`. Это приведёт к исполнению команды на **всех заданных ботах**, как есл и бы вы послали `status` каждому боту в отдельном окне чата. Обратите внимание, что после запятой (`,`) нет пробела.
+**Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
+
+Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. Например, команда `status [Bots]` может быть использована в виде `status MyBot,MyOtherBot,Primary`. Это приведёт к исполнению команды на **всех заданных ботах**, как есл и бы вы послали `status` каждому боту в отдельном окне чата. Обратите внимание, что после запятой (`,`) нет пробела.
 
 ASF использует все пробельные символы как возможные разделители команд, такие как пробел или перевод строки. Это означает, что вам не обязательно использовать пробел для разделения параметров, вы можете использовать любой пробельный символ (такой как табуляция или перевод строки).
 
@@ -159,9 +161,9 @@ First and foremost, `[Bots]` argument supports predefined "bot groups", which ar
 
 For example, `status ASF` command is equal to `status all,your,bots,listed,here`. Это может быть использовано чтобы легко определить к каким ботам у вас есть доступ, поскольку ключевое слово `ASF`, хотя и подразумевает всех ботов, на выходе даст ответ только от тех ботов, которым вам разрешено отдавать команды. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
 
-`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. Общий синтаксис для `[Bots]` в данном случае таков: `[FirstBot]...[LastBot]`. Хотя бы один из аргументов должен быть определён. При использовании `<FirstBot>..` затрагиваются все боты, начиная с `FirstBot`. При использовании `..<LastBot>` воздействие оказывается на всех ботов до `LastBot`. При использовании `<FirstBot>..<LastBot>` будут затронуты все боты, от `FirstBot` до `LastBot`. Например, если у вас есть боты с именами `A, B, C, D, E, F`, вы можете запустить команду `status B..E`, которая будет в этом случае эквивалентна `status B,C,D,E`. При использовании этого синтаксиса, ASF пользуется алфавитным порядком, чтобы определить какие боты попадают в указанный диапазон. Аргументы должны быть корректными именами ботов, распознаваемыми ASF, в противном случае синтаксис диапазона полностью пропускается.
+`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. Общий синтаксис для `[Bots]` в данном случае таков: `[FirstBot]...[LastBot]`. Хотя бы один из аргументов должен быть определён. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. Например, если у вас есть боты с именами `A, B, C, D, E, F`, вы можете запустить команду `status B..E`, которая будет в этом случае эквивалентна `status B,C,D,E`. При использовании этого синтаксиса, ASF пользуется алфавитным порядком, чтобы определить какие боты попадают в указанный диапазон. Аргументы должны быть корректными именами ботов, распознаваемыми ASF, в противном случае синтаксис диапазона полностью пропускается.
 
-В дополнение к синтаксису для интервалов, описанному выше, параметр `[Bots]` также поддерживает **[регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F)**. Вы можете использовать регулярные выражения, написав вместо имени бота `r!<Pattern>`, где `r!` указывает ASF что далее следует регулярное выражение, а `<Pattern>` это собственно ваше регулярное выражение. Пример команды с использованием регулярных выражений - `status r!^\d{3}`, которая отправит команду `status` ботам, у которых имя состоит из 3 цифр (например, `123` и `981`). Вы всегда можете ознакомиться с **[документацией](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** если вам нужны дальнейшие объяснения или дополнительные примеры доступных регулярных выражений.
+In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. Пример команды с использованием регулярных выражений - `status r!^\d{3}`, которая отправит команду `status` ботам, у которых имя состоит из 3 цифр (например, `123` и `981`). Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
 ---
 
@@ -179,7 +181,7 @@ For example, `status ASF` command is equal to `status all,your,bots,listed,here`
 | 6        | Инвентарь подарков | Инвентарь          |
 | 7        | Комментарии        | Профиль            |
 
-Для описания этих параметров, посетите пожалуйста страницу "**[Мои настройки приватности](https://steamcommunity.com/my/edit/settings)**" в Steam.
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 Допустимые значения для этих параметров:
 
@@ -189,7 +191,7 @@ For example, `status ASF` command is equal to `status all,your,bots,listed,here`
 | 2   | `FriendsOnly` |
 | 3   | `Public`      |
 
-Вы можете вводить либо регистронезависимое имя, или цифровое значение. Не заданные параметры будут по умолчанию заданы как `Private`. Важно помнить о наследовании одних параметров от других, как указано выше, поскольку параметр-наследник не может иметь более открытые настройки приватности чем его параметр-родитель. Например, вы **не можете** иметь настройку `Public` для списка игр, если у вас есть настройка `Private` профиля.
+Вы можете вводить либо регистронезависимое имя, или цифровое значение. Не заданные параметры будут по-умолчанию заданы как `Private`. Важно помнить о наследовании одних параметров от других, как указано выше, поскольку параметр-наследник не может иметь более открытые настройки приватности чем его параметр-родитель. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### Пример
 
@@ -261,7 +263,7 @@ owns ASF app/292030,name/Witcher
 
 ## значения `redeem^`
 
-Команда `redeem^` позволяет производить тонкую настройку активации ключей для разового использования. Это позволяет временно переопределить настройки заданные в **[параметре конфигурации бота](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ru-RU#Конфигурация-бота)** `RedeemingPreferences`.
+Команда `redeem^` позволяет производить тонкую настройку активации ключей для разового использования. This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 `<Modes>` этот аргумент позволяет использовать несколько значений, разделенных запятой. Доступные значения указаны ниже:
 
@@ -288,21 +290,21 @@ owns ASF app/292030,name/Witcher
 
 ## Команда `encrypt`
 
-команда `encrypt` позволяет зашифровать произвольную строку используя методы шифрования ASF. `<encryptionMethod>` должен быть одним из методов шифрования, указанных и описанных в разделе **["Безопасность"](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ru-RU)**. Мы рекомендуем использовать эту команду через безопасные каналы (консоль ASF или интерфейс IPC, в котором также есть для этого специальная конечная точка API), поскольку иначе конфиденциальные данные могут быть сохранены в истории сообщений третьих сторон (например, история сообщений чата на серверах Steam).
+команда `encrypt` позволяет зашифровать произвольную строку используя методы шифрования ASF. `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. Мы рекомендуем использовать эту команду через безопасные каналы (консоль ASF или интерфейс IPC, в котором также есть для этого специальная конечная точка API), поскольку иначе конфиденциальные данные могут быть сохранены в истории сообщений третьих сторон (например, история сообщений чата на серверах Steam).
 
 ---
 
 ## Команда `hash`
 
-команда `hash` позволяет сгенерировать хеш произвольной строки используя методы хеширования ASF. `<hashingMethod>` должен быть одним из методов хеширования, указанных и описанных в разделе **["Безопасность"](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ru-RU)**. Мы рекомендуем использовать эту команду через безопасные каналы (консоль ASF или интерфейс IPC, в котором также есть для этого специальная конечная точка API), поскольку иначе конфиденциальные данные могут быть сохранены в истории сообщений третьих сторон (например, история сообщений чата на серверах Steam).
+команда `hash` позволяет сгенерировать хеш произвольной строки используя методы хеширования ASF. `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. Мы рекомендуем использовать эту команду через безопасные каналы (консоль ASF или интерфейс IPC, в котором также есть для этого специальная конечная точка API), поскольку иначе конфиденциальные данные могут быть сохранены в истории сообщений третьих сторон (например, история сообщений чата на серверах Steam).
 
 ---
 
 ## команда `input`
 
-Команда `input` может использоваться только в безынтерфейсном режиме `Headless`, для ввода данных с помощью **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ru-RU)** или чата Steam, в случае когда ASF работает без возможности взаимодействия с пользователем.
+`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
 
-Синтаксис команды в общем случае `input [Bots] <Type> <Value>`.
+General syntax is `input [Bots] <Type> <Value>`.
 
 `<Type>` это регистрозависимый параметр который задаёт тип, поддерживаемый ASF. На данный момент ASF поддерживает следующие типы данных:
 
@@ -314,7 +316,7 @@ owns ASF app/292030,name/Witcher
 | SteamParentalCode       | ПИН для семейного просмотра, замена параметра `SteamParentalCode` в случае когда он не указан в файле конфигурации. |
 | TwoFactorAuthentication | Код 2ФА, генерируемый на вашем мобильном устройстве, если вы пользуетесь 2ФА но не импортировали его в 2ФА ASF.     |
 
-`<Value>` - это значение выбранного типа. На данный момент все значения представляют собой строки.
+`<Value>` is value set for given type. На данный момент все значения представляют собой строки.
 
 ### Пример
 

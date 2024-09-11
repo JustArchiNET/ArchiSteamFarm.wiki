@@ -116,15 +116,17 @@ Todos os comandos não diferenciam maiúsculas de minúsculas, mas seus argument
 
 Os argumentos seguem a filosofia UNIX, colchetes `[Optional]` indicam que o argumento é opcional, enquanto chevrons `<Mandatory>` indicam que o argumento é obrigatório. Você deve substituir os argumentos que deseja declarar, como `[Bots]` ou `<Nickname>` com valores reais com os quais você quer emitir o comando, omitindo os sinais.
 
-O argumento `[Bots]`, conforme indicado pelos colchetes, é opcional em todos os comandos. Quando especificado, o comando é executado no bot indicado. Quando omitido, o comando é executado no bot que recebe o comando. Em outras palavras, `status A` enviado para o bot `B` é o mesmo que enviar `status` para o bot `A`, nesse caso o bot `B` funciona apenas como um proxy. Isso também pode ser usado para enviar comandos para bots que estejam indisponíveis de outra forma, por exempo, para iniciar bots parados, ou executar ações na sua conta principal (que você está utilizando para executar os comandos).
+O argumento `[Bots]`, conforme indicado pelos colchetes, é opcional em todos os comandos. Quando especificado, o comando é executado no bot indicado. When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
 
-O **acesso** aos comandos se define com, no **mínimo**, `EPermission` em `SteamUserPermissions`, com exceção do `Owner` que tem a `SteamOwnerID` definida no arquivo de configuração global (e é a maior permissão possível).
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. Isso também pode ser usado para enviar comandos para bots que estejam indisponíveis de outra forma, por exempo, para iniciar bots parados, ou executar ações na sua conta principal (que você está utilizando para executar os comandos).
 
-Múltiplos argumentos, tais como `[Bots]`, `<Keys>` ou `<AppIDs>` significam que o comando suporta diversos argumentos do tipo indicado, separados por vírgula. Por exemplo, `status [Bots]` pode ser usado da seguinte forma: `status MyBot,MyOtherBot,Primary`. Isso fará com que o comando seja executado em **todos os bots de destino** da mesma forma que seria caso você mandasse o comando `status` para cada bot em uma janela separada. Note que não há espaço após a `,` (vírgula).
+**Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
+
+Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. Por exemplo, `status [Bots]` pode ser usado da seguinte forma: `status MyBot,MyOtherBot,Primary`. Isso fará com que o comando seja executado em **todos os bots de destino** da mesma forma que seria caso você mandasse o comando `status` para cada bot em uma janela separada. Note que não há espaço após a `,` (vírgula).
 
 O ASF usa todos os caracteres em branco, como espaço e quebras de linha, como possíveis delimitadores para um comando. Isto significa que você não precisa usar o espaço para delimitar seus argumentos, você pode usar qualquer outro caractere de espaço em branco (tal como tab ou quebra de linha).
 
-O ASF "combina" os argumentos extras como sendo do tipo múltiplo do último argumento válido. Isso significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exatamente da mesma forma que `redeem bot key1,key2,key3`. Junto com o fato de aceitar a quebra de linha como comando delimitador, isso torna possível que você escreva `redeem bot` e então cole uma lista de códigos de protudos separados por qualquer caractere delimitador aceitável (tal qual a quebra de linha), ou o delimitador padrão do ASF `,`. Tenha em mente que esse truque só pode ser usado nas variantes de comando que usam um grande número de argumentos (então especificar os `[Bots]` é obrigatório nesse caso).
+O ASF "combina" os argumentos extras como sendo do tipo múltiplo do último argumento válido. Isso significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exatamente da mesma forma que `redeem bot key1,key2,key3`. Junto com o fato de aceitar a quebra de linha como comando delimitador, isso torna possível que você escreva `redeem bot` e então cole uma lista de keys separadas por qualquer caractere delimitador aceitável (tal qual a quebra de linha), ou o delimitador padrão do ASF `,`. Tenha em mente que esse truque só pode ser usado nas variantes de comando que usam um grande número de argumentos (então especificar os `[Bots]` é obrigatório nesse caso).
 
 Como você leu acima, um caractere de espaço está sendo usado como um delimitador para um comando, portanto não pode ser usado nos argumentos. No entanto, também como mencionado acima, o ASF pode combinar parâmetros redundantes, o que significa que você pode usar um espaço nos últimos parâmetros definidos para esse comando. Por exemplo, `nickname bob Great Bob` irá definir corretamente o apelido do bot `bob` como "Great Bob". De forma semelhante, você pode verificar nomes que contenham espaços no comando `owns`.
 
@@ -159,9 +161,9 @@ Primeiramente, o argumento `[Bots]` suporta 'grupos de bots' predefinidos, os qu
 
 Por exemplo, o comando `status ASF` é igual a `status all,seus,bots,aqui,listados`. Isso também pode ser usado para identificar facilmente os bots que você tem acesso, já que a palavra-chave `ASF`, apesar de se dirigir a todos os bots, resultará em resposta apenas daqueles bots para os quais você pode, de fato, enviar comandos. Outros grupos também estão disponíveis para facilitar a execução de comandos específicos apenas em bots que atendem à condição.
 
-O argumento `[Bots]` também suporta uma sintaxe de 'classe' especial, que permite escolher uma série de bots de forma mais fácil. A sintaxe geral para `[Bots]` nesse caso é `[PrimeiroBot]..[ÚltimoBot]`. Pelo menos um dos argumentos deve ser definido. Ao usar `PrimeiroBot..`, todos os bots a partir de `PrimeiroBot` são afetados. Ao usar `..[ÚltimoBot]`, todos os bots até o `ÚltimoBot` são afetados. Ao usar `[PrimeiroBot]..[ÚltimoBot]`, todos os bots dentro do intervalo do `PrimeiroBot` até o `ÚltimoBot` são afetados. Por exemplo, se você tem bots chamados `A, B, C, D, E, F`, você pode executar `status B..E`, que é igual a `status B, C, D, E`, neste caso. Ao usar essa sintaxe, o ASF usará a ordem alfabética a fim de determinar quais bots estão na classe especificada. Os argumentos devem ser nomes de bots válidos reconhecidos pelo ASF, caso contrário, a sintaxe de intervalo é completamente ignorada.
+O argumento `[Bots]` também suporta uma sintaxe de 'classe' especial, que permite escolher uma série de bots de forma mais fácil. A sintaxe geral para `[Bots]` nesse caso é `[PrimeiroBot]..[ÚltimoBot]`. Pelo menos um dos argumentos deve ser definido. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. Por exemplo, se você tem bots chamados `A, B, C, D, E, F`, você pode executar `status B..E`, que é igual a `status B, C, D, E`, neste caso. Ao usar essa sintaxe, o ASF usará a ordem alfabética a fim de determinar quais bots estão na classe especificada. Os argumentos devem ser nomes de bots válidos reconhecidos pelo ASF, caso contrário, a sintaxe de intervalo é completamente ignorada.
 
-Além de sintaxe de classe descrita acima, o argumento `[Bots]` também suporta correspondência de **[expressão regular](https://pt.wikipedia.org/wiki/Express%C3%A3o_regular)**. Você pode ativar o padrão de expressão regular usando `r!<Pattern>` como um nome de bot, onde `r!` é o ativador ASF para correspondência de expressão regular e `<Pattern>` é o seu padrão de expressão regular. Um exemplo de comando de bot baseado em expressão regular seria `status r! \d{3}` que enviará o comando `status` para bots que tenham o nome composto por 3 dígitos (por exemplo: `123` e `981`). Sinta-se a vontade para dar uma olhada nos **[documentos](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** para mais explicações e mais exemplos de padrões de expressão regular disponíveis.
+In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. Um exemplo de comando de bot baseado em expressão regular seria `status r! \d{3}` que enviará o comando `status` para bots que tenham o nome composto por 3 dígitos (por exemplo: `123` e `981`). Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
 ---
 
@@ -179,7 +181,7 @@ Além de sintaxe de classe descrita acima, o argumento `[Bots]` também suporta 
 | 6         | InventoryGifts | Inventory  |
 | 7         | Comments       | Profile    |
 
-Para a descrição dos campos acima, visite as **[configurações de privacidade do Steam](https://steamcommunity.com/my/edit/settings)**.
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 Enquanto os valores válidos para todas elas são:
 
@@ -189,7 +191,7 @@ Enquanto os valores válidos para todas elas são:
 | 2     | `FriendsOnly` |
 | 3     | `Public`      |
 
-Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Private`. É importante notar a relação entre argumentos filhos e pais especificados acima, uma vez que um filho nunca pode ter permissão mais ampla que o seu pai. Por exemplo, você **não pode** ter a configuração de jogos possuídos `Public` enquanto possuí uma configuração de perfil `Private`.
+Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Privado`. É importante notar a relação entre argumentos filhos e pais especificados acima, uma vez que um filho nunca pode ter permissão mais ampla que o seu pai. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### Exemplo
 
@@ -261,7 +263,7 @@ owns ASF app/292030,name/Witcher
 
 ## Métodos `redeem^`
 
-O comando `redeem^`permite que você ajuste os métodos que serão usados em um cenário individual de resgate. Ele funciona como uma substituição temporária do **[parâmetro de configuração do bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#configura%C3%A7%C3%A3o-do-bot)** `RedeemingPreferences`.
+O comando `redeem^`permite que você ajuste os métodos que serão usados em um cenário individual de resgate. This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 O argumento `<Modes>` aceita vários valores de métodos, como de costume separados por uma vírgula. Valores disponíveis de métodos são especificados abaixo:
 
@@ -288,21 +290,21 @@ Por exemplo, gostaríamos de resgatar 3 chaves em qualquer um dos nossos bots qu
 
 ## Comando `encrypt`
 
-O comando `encrypt` permite que você criptografe sequências arbitrárias osando os métodos	 de criptografia do ASF. O `<encryptionMethod>` deve ser um dos métodos de criptografia especificados e explicados na seção **[segurança](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-pt-BR)**. Recomendamos usar esse comando através de canais seguros (como o console do ASF ou a interface IPC, que também tem uma API endpoint dedicada a isso), uma vez que detalhes sensíveis podem, de outra forma, serem registrados por vários terceiros (como as mensagens de conversa registradas pelos servidores Steam).
+O comando `encrypt` permite que você criptografe sequências arbitrárias osando os métodos	 de criptografia do ASF. `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. Recomendamos usar esse comando através de canais seguros (como o console do ASF ou a interface IPC, que também tem uma API endpoint dedicada a isso), uma vez que detalhes sensíveis podem, de outra forma, serem registrados por vários terceiros (como as mensagens de conversa registradas pelos servidores Steam).
 
 ---
 
 ## comando `hash`
 
-o comando `hash` permite que você gere hashes de sequências arbitrárias usando os métodos de hashing do ASF. O `<hashingMethod>` deve ser um dos métodos de hash especificados e explicados na seção **[segurança](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-pt-BR)**. Recomendamos usar esse comando através de canais seguros (como o console do ASF ou a interface IPC, que também tem uma API endpoint dedicada a isso), uma vez que detalhes sensíveis podem, de outra forma, serem registrados por vários terceiros (como as mensagens de conversa registradas pelos servidores Steam).
+o comando `hash` permite que você gere hashes de sequências arbitrárias usando os métodos de hashing do ASF. `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. Recomendamos usar esse comando através de canais seguros (como o console do ASF ou a interface IPC, que também tem uma API endpoint dedicada a isso), uma vez que detalhes sensíveis podem, de outra forma, serem registrados por vários terceiros (como as mensagens de conversa registradas pelos servidores Steam).
 
 ---
 
 ## Comando `input`
 
-O comando `input` só pode ser usado no modo `Headless` (não-interativo) para enviar os dados indicados via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR)** ou chat Steam quando o ASF estiver rodando sem suporte para interação do usuário.
+`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
 
-A sintaxe geral é `input [Bots] <Type> <Value>`.
+General syntax is `input [Bots] <Type> <Value>`.
 
 `<Type>` diferencia maiúsculas de minúsculas e define o tipo de entrada reconhecida pelo ASF. Atualmente, o ASF reconhece os seguintes tipos:
 
@@ -314,7 +316,7 @@ A sintaxe geral é `input [Bots] <Type> <Value>`.
 | SteamParentalCode       | Propriedade de configuração do bot `SteamParentalCode`, caso esteja faltando na config.      |
 | TwoFactorAuthentication | Token de 2FA gerado a partir de seu celular, se você estiver usando o 2FA mas não o ASF 2FA. |
 
-`<Value>` é o valor definido para o tipo indicado. Atualmente, todos os valores são strings.
+`<Value>` is value set for given type. Atualmente, todos os valores são strings.
 
 ### Exemplo
 
@@ -322,7 +324,7 @@ Digamos que temos um bot que é protegido pelo SteamGuard no modo não-2FA. Nós
 
 Para fazer isso, precisamos executar o seguintes comandos:
 
-`start MySteamGuardBot`-> O bot irá tentar logar, falhar devido a necessidade do AuthCode, e, em seguida, parar devido à execução em modo `Headless`. Precisamos disso para fazer a Rede Steam nos enviar o código de autenticação no e-mail - se não houvesse necessidade disso, pularíamos essa etapa inteiramente.
+`start MySteamGuardBot`-> O bot irá tentar logar, falhar devido a necessidade do AuthCode, e, em seguida, parar devido à execução em modo `Headless`. Precisamos disso para fazer a rede Steam nos enviar o código de autenticação no e-mail - se não houvesse necessidade disso, pularíamos essa etapa inteiramente.
 
 `input MySteamGuardBot SteamGuard ABCDE` -> Definimos a entrada `SteamGuard` do bot `MySteamGuardBot` para `ABCDE`. Claro, `ABCDE` neste caso é o código de autenticação que recebemos no nosso e-mail.
 

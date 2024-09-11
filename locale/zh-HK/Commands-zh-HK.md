@@ -116,9 +116,11 @@ ASF has support for interactive console, as long as you're not running ASF in [*
 
 Arguments follow UNIX philosophy, square brackets `[Optional]` indicate that given argument is optional, while angle brackets `<Mandatory>` indicate that given argument is mandatory. You should replace the arguments that you want to declare, such as `[Bots]` or `<Nickname>` with actual values that you want to issue the command with, omitting the braces.
 
-`[Bots]` argument, as indicated by the brackets, is optional in all commands. 當指定該參數時，指令會在指定的機械人上執行。 但省略時，指令會在當前接收指令的機械人上執行。 換句話說，發送到機械人 ` B `的` status A `，其結果與將` status `發送到機械人 ` A `相同，在這種情況下，機械人` B `僅作為代理。 This can also be used for sending commands to bots that are unavailable otherwise, for example starting stopped bots, or executing actions on your main account (that you're using for executing the commands).
+`[Bots]` argument, as indicated by the brackets, is optional in all commands. 當指定該參數時，指令會在指定的機械人上執行。 When omitted, command is executed on current bot that receives the command (Steam chat), or in according to **[`DefaultBot`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#defaultbot)** configured property (IPC and interactive console).
 
-命令的**Access**定義了需要執行此命令所需的**最低**許可權，即 `SteamUserPermissions `中定義的 `EPermission`，例外情況是 `Owner` 指全域配置檔案中的 `SteamOwnerID` 用戶（擁有最高許可權）。
+As an example, `status A` sent to bot `B` is the same as sending `status` to bot `A`, bot `B` in this case acts only as a proxy. This can also be used for sending commands to bots that are unavailable otherwise, for example starting stopped bots, or executing actions on your main account (that you're using for executing the commands).
+
+**Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
 
 Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. For example, `status [Bots]` can be used as `status MyBot,MyOtherBot,Primary`. 這樣，該命令會在**所有目標機械人**上執行，效果等同分別向所有機械人單獨發送 `status`命令。 需要注意的是`，`後面不能有空格。
 
@@ -161,7 +163,7 @@ For example, `status ASF` command is equal to `status all,your,bots,listed,here`
 
 `[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，如果您有名為 `A, B, C, D, E, F`的機械人，在這種情況下，执行 `status B..E`的效果等於执行 `status B,C,D,E` 。 使用此語法時，ASF將使用字母排序，以决定哪些機械人在指定的範圍內。 Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
 
-In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. 您可以使用 `r!<Pattern>` 作為機械人名稱來激活正則運算式模式，其中 `r!` 是用於正則運算式匹配的ASF啟動命令，而 `<Pattern>` 是您的正則運算式。 An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). 您可以隨時閱讀這份**[​文檔](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)**，以進一步了解更多可用正則運算式的解釋和示例。
+In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
 ---
 
@@ -179,7 +181,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 | 6  | InventoryGifts | Inventory  |
 | 7  | Comments       | Profile    |
 
-有關上述字段的說明，請訪問 **[Steam 隱私設置](https://steamcommunity.com/my/edit/settings)**。
+For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
 
 每個選項的有效值可以是：
 
@@ -261,7 +263,7 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^`模式
 
-`redeem^` 命令允許您微調用於單個兌換場景的模式。 此命令會臨時覆蓋 `RedeemingPreferences`**[ 機械人配置屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**。
+`redeem^` 命令允許您微調用於單個兌換場景的模式。 This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 `<Modes>` 參數接受多個模式值，通常用逗號分隔。 可用的模式值如下所示：
 
@@ -314,7 +316,7 @@ General syntax is `input [Bots] <Type> <Value>`.
 | SteamParentalCode       | `SteamParentalCode` 機械人配置屬性，在設定檔缺失這個值時使用。 |
 | TwoFactorAuthentication | 如果您使用的是2FA, 但未使用 ASF 2FA, 則從您的手機生成2FA代碼 。 |
 
-`<Value>` 是為給定類型設置的值。 當前，所有值都是字串。
+`<Value>` is value set for given type. 當前，所有值都是字串。
 
 ### 範例
 

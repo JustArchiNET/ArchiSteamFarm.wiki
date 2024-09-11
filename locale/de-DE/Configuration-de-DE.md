@@ -546,7 +546,7 @@ Da es sich bei dieser Variable um ein Array (Anordnung) (Anordnung) handelt, kö
 
 Beachten Sie, dass das Wort „versuchen“ in allen obigen Beschreibungen vorkommt – die tatsächliche ASF-Reihenfolge wird stark vom ausgewählten **[Sammelkarten-Algorithmus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-de-DE)** beeinflusst und die Sortierung wirkt sich nur auf Ergebnisse aus, die ASF leistungsmäßig als gleichrangig betrachtet. Beispielsweise ist beim Algorithmus `Simple` die ausgewählte `FarmingOrders` in der aktuellen Sammel-Sitzung vollständig zu berücksichtigen, da jedes Spiel den gleichen Leistungswert hat; während der Algorythmus `Complex` die tatsächliche Reihenfolge zuerst nach Stunden beeinflusst und erst dann nach der gewählten `FarmingOrders` sortiert. Dies führt zu unterschiedlichen Ergebnissen, da Spiele mit vorhandener Spielzeit eine Priorität gegenüber anderen haben, sodass ASF effektiv Spiele bevorzugt, die bereits die erforderlichen `HoursUntilCardDrops` durchlaufen haben. Erst dann werden diese Spiele nach der gewählten `FarmingOrders` weiter sortiert. Genauso wenn ASF keine bereits angestoßenen Spiele mehr hat, wird die verbleibende Warteschlange zuerst nach Stunden sortiert (da dies die Zeit, die für das Anstoßen eines der verbleibenden Titel benötigt wird, auf `HoursUntilCardDrops` verringert). Daher ist diese Konfigurationseigenschaft nur eine **Empfehlung**, die ASF zu respektieren versucht, solange dies die Leistung nicht negativ beeinflusst (in diesem Fall wird ASF immer die Sammel-Leistung gegenüber `FarmingOrders` bevorzugen).
 
-Es gibt auch eine priorisierte Sammel-Warteschlange, die über die `iq` **[Befehle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-De)** erreichbar ist. Wenn es verwendet wird, wird die tatsächliche Sammel-Reihenfolge zuerst nach Leistung, dann nach Sammel-Warteschlange und schließlich nach der eingestellten `FarmingOrders` sortiert.
+Es gibt auch eine priorisierte Sammel-Warteschlange, die über die `iq` **[Befehle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-De)** erreichbar ist. Bei Anwendung wird die tatsächliche Sammel-Reihenfolge zuerst nach Leistung, dann nach der Sammel-Warteschlange und schließlich gemäß Ihrer definierten `FarmingOrders` sortiert.
 
 ---
 
@@ -970,7 +970,7 @@ Neben den Konfigurationsdateien verwendet ASF auch das Verzeichnis `config` zum 
 
 ## JSON-Strukturierung
 
-Jede Konfigurationseigenschaft hat Ihren Typ. Der Typ der Variable definiert Werte, die für sie gültig sind. Sie können nur Werte verwenden, die für einen bestimmten Typ gültig sind – wenn Sie einen ungültigen Wert verwenden, dann kann ASF die Konfiguration nicht auslesen.
+Jede Konfigurationseigenschaft hat einen Datentyp. Der Typ der Variable definiert Werte, die für sie gültig sind. Sie können nur Werte verwenden, die für einen bestimmten Typ gültig sind – wenn Sie einen ungültigen Wert verwenden, dann kann ASF die Konfiguration nicht auslesen.
 
 **Wir empfehlen dringend, den ConfigGenerator für die Generierung von Konfigurationen** zu verwenden. Dieser handhabt den größten Teil der Low-Level-Aufgaben (z. B. die Typ-Validierung) für Sie, sodass Sie nur die richtigen Werte eingeben und auch die unten angegebenen Variablentypen nicht verstehen müssen. Dieser Abschnitt ist hauptsächlich für Personen gedacht, die Konfigurationen manuell erstellen/bearbeiten, damit sie wissen, welche Werte sie verwenden können.
 
@@ -978,25 +978,25 @@ Die von ASF verwendeten Typen sind native C#-Typen, die im Folgenden aufgeführt
 
 ---
 
-`bool` – Boolean-Typ der nur die Werte `true` und `false` akzeptiert.
+`bool` - Boolescher Typ, der nur die Werte` true` und `false` akzeptiert.
 
 Beispiel: `"Enabled": true`
 
 ---
 
-`byte` – Unsignierter Byte-Typ der nur ganze Zahlen von `0` bis `255` (einschließlich) akzeptiert.
+`byte` – Unsignierter Byte-Typ, der nur ganze Zahlen von `0` bis `255` (einschließlich) akzeptiert.
 
 Beispiel: `"ConnectionTimeout": 90`
 
 ---
 
-`ushort` – Unsignierter Short-Typ der nur ganze Zahlen von `0` bis (einschließlich) `65535` akzeptiert.
+`ushort` – Unsignierter Short-Typ, der nur ganze Zahlen von `0` bis (einschließlich) `65535` akzeptiert.
 
 Beispiel: `"WebLimiterDelay": 300`
 
 ---
 
-`uint` – Unsignierter Ganzzahl-Typ (integer), der nur ganze Zahlen von `0` bis (einschließlich) `4294967295` akzeptiert.
+`uint` – Unsignierter Ganzzahl-Typ, (integer), der nur ganze Zahlen von `0` bis (einschließlich) `4294967295` akzeptiert.
 
 ---
 
@@ -1006,7 +1006,7 @@ Beispiel: `"SteamMasterClanID": 103582791440160998`
 
 ---
 
-`string` – Zeichenketten-Typ, der jede beliebige Zeichenfolge akzeptiert, einschließlich der leeren Folge `""` und `null`. Leere Sequenz und `null` Wert werden von ASF gleich behandelt, sodass Sie es sich aussuchen können, welche Sie verwenden möchten (wir bleiben bei `null`).
+`string` – Zeichenketten-Typ, der jede beliebige Zeichenfolge akzeptiert, einschließlich der leeren Folge `""` und `null`. Leere Sequenzen und `null` Werte werden von ASF gleich behandelt, sodass Sie es sich aussuchen können, welche Sie verwenden möchten (wir bleiben bei `null`).
 
 Beispiele: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MeinLogin"`
 
