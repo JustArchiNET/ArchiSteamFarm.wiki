@@ -53,7 +53,7 @@ There are two possible scenarios for adding a two-factor authenticator with the 
 
 Данные аутентификатора пока не используются, однако при желании можно просмотреть сгенерированный файл. Если вы хотите обезопасить себя вдвойне, то можете, например, уже сейчас записать код восстановления. Дальнейшие действия будут зависеть от выбранного сценария.
 
-### Standalone authenticator
+### Автономный аутентификатор
 
 If you want to use ASF as your main (or even only) authenticator, now you need to do the finalization step:
 
@@ -96,11 +96,11 @@ ASF automatically imports your authenticator once the procedure is done, and the
 
 В общем случае для импорта аутентификатора с телефона Android вам потребуется **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**доступ. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
-Prerequisites:
-- Install official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** from store, if you haven't yet.
+Предварительные требования:
+- Установите официальное **[приложение Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** если вы не сделали это раньше.
 - Assign authenticator to your account and ensure it works - generates valid tokens and can accept confirmations.
 
-Extraction (requires rooting your device):
+Извлечение (необходимо рутирование устройства):
 - Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
 - Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
 - Install **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
