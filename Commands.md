@@ -337,3 +337,18 @@ In order to do that, we need to execute following commands:
 `start MySteamGuardBot` -> We start our (stopped) bot again, this time it automatically uses auth code that we set in previous command, properly logging in, then clearing it.
 
 In the same way we can access 2FA-protected bots (if they're not using ASF 2FA), as well as setting other required properties during runtime.
+
+---
+
+## Recognized rarities
+
+ASF recognizes following rarities:
+
+Command | Alias
+--- | ---
+`addlicense` | `al`, `addlicence`
+`addlicense ASF` | `ala`
+`owns ASF` | `oa`
+`status ASF` | `sa`
+`redeem` | `r`
+`redeem^` | `r^`
