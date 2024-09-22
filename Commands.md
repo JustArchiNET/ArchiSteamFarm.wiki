@@ -353,4 +353,4 @@ Rarity | Alias
 `Arcana` | 
 `Unusual` | 
 
-Not recognized by ASF rarities will be defined as `Unknown`.
+Not recognized by ASF rarities (other than defined above) will be defined as `Unknown`.
