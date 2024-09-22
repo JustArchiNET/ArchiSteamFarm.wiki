@@ -352,3 +352,5 @@ Rarity | Alias
 `Immortal` | `Contraband`
 `Arcana` | 
 `Unusual` | 
+
+Not recognized by ASF rarities will be defined as `Unknown`.
