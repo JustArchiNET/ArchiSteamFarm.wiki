@@ -74,7 +74,7 @@ ASF支援互動式控制台。只要您沒有讓ASF在&#8203;[**`Headless`**](ht
 | `loot@ [Bots] <AppIDs>`                                                             | `Master`        | 將指定Bot實例中，所有符合&#8203;`AppIDs`&#8203;及&#8203;`LootableTypes`&#8203;類型的Steam社群物品，交易給其&#8203;`SteamUserPermissions`&#8203;屬性中設定的&#8203;`Master`&#8203;使用者（如有多個，則取steamID最小者）。 這是與&#8203;`loot%`&#8203;相反的指令。                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `loot% [Bots] <AppIDs>`                                                             | `Master`        | 將指定Bot實例中，除符合&#8203;`AppIDs`&#8203;以外的所有&#8203;`LootableTypes`&#8203;類型的Steam社群物品，交易給其&#8203;`SteamUserPermissions`&#8203;屬性中設定的&#8203;`Master`&#8203;使用者（如有多個，則取steamID最小者）。 這是與&#8203;`loot@`&#8203;相反的指令。                                                                                                                                                                                                                                                                                                                                                                                               |
 | `loot^ [Bots] <AppID> <ContextID>`                                            | `Master`        | 將指定Bot實例的&#8203;`ContextID`&#8203;物品庫分類中，所有符合給定&#8203;`AppID`&#8203;及&#8203;`LootableTypes`&#8203;類型的Steam社群物品，交易給其&#8203;`SteamUserPermissions`&#8203;屬性中設定的&#8203;`Master`&#8203;使用者（如有多個，則取steamID最小者）。                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `loot& [Bots] <AppID> <ContextID> <Rarities>`                       | `Master`        | Sends all Steam items from given `AppID` in `ContextID` matching given **[`Rarities`](#recognized-rarities)** of given bot instances to `Master` user defined in their `SteamUserPermissions` (with lowest steamID if more than one).                                                                                                                                                                                                                                                                                                                                                                      |
+| `loot& [Bots] <AppID> <ContextID> <Rarities>`                       | `Master`        | 將指定Bot實例的&#8203;`ContextID`&#8203;物品庫分類中，所有符合給定&#8203;**[`Rarities`](#可辨識的稀有度)**&#8203;及&#8203;`LootableTypes`&#8203;類型的Steam社群物品，交易給其&#8203;`SteamUserPermissions`&#8203;屬性中設定的&#8203;`Master`&#8203;使用者（如有多個，則取steamID最小者）。                                                                                                                                                                                                                                                                                                                                                                              |
 | `mab [Bots]`                                                                              | `Master`        | 列出&#8203;**[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#matchactively)**&#8203;中的應用程式自動交易黑名單。                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `mabadd [Bots] <AppIDs>`                                                            | `Master`        | 將給定的&#8203;`AppIDs`&#8203;加入至&#8203;**[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#matchactively)**&#8203;的應用程式自動交易黑名單中。                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `mabrm [Bots] <AppIDs>`                                                             | `Master`        | 將給定的&#8203;`AppIDs`&#8203;從&#8203;**[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#matchactively)**&#8203;的應用程式自動交易黑名單中移除。                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -104,8 +104,8 @@ ASF支援互動式控制台。只要您沒有讓ASF在&#8203;[**`Headless`**](ht
 | `transfer@ [Bots] <AppIDs> <TargetBot>`                                       | `Master`        | 將指定Bot實例中，所有符合&#8203;`AppIDs`&#8203;及&#8203;`TransferableTypes`&#8203;類型的Steam社群物品，交易給目標Bot實例。 這是與&#8203;`transfer%`&#8203;相反的指令。                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `transfer% [Bots] <AppIDs> <TargetBot>`                                       | `Master`        | 將指定Bot實例中，除符合&#8203;`AppIDs`&#8203;以外的所有&#8203;`TransferableTypes`&#8203;類型的Steam社群物品，交易給目標Bot實例。 這是與&#8203;`transfer@`&#8203;相反的指令。                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `transfer^ [Bots] <AppID> <ContextID> <TargetBot>`                      | `Master`        | 將指定Bot實例的&#8203;`ContextID`&#8203;中，符合&#8203;`AppID`&#8203;的Steam物品交易給目標Bot實例。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `transfer& [Bots] <AppID> <ContextID> <TargetBot> <Rarities>` | `Master（擁有者）`   | Sends all Steam items from given `AppID` in `ContextID` matching given **[`Rarities`](#recognized-rarities)** of given bot instances to target bot instance.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `unpack [Bots]`                                                                           | `Master（擁有者）`   | 拆開指定Bot實例物品庫中的所有擴充包。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `transfer& [Bots] <AppID> <ContextID> <TargetBot> <Rarities>` | `Master`        | 將指定Bot實例的&#8203;`ContextID`&#8203;中，符合&#8203;**[`Rarities`](#可辨識的稀有度)**&#8203;的Steam物品交易給目標Bot實例。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `unpack [Bots]`                                                                           | `Master`        | 拆開指定Bot實例物品庫中的所有擴充包。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `update [Channel]`                                                                        | `Owner`         | 檢查GitHub上是否有新的ASF版本，如果有則更新。 這通常每隔&#8203;`UpdatePeriod`&#8203;便會自動執行一次。 選擇性的&#8203;`Channel`&#8203;引數指定&#8203;`UpdateChannel`&#8203;，如未提供，預設使用全域設定中的值。 `Channel`&#8203;可以以&#8203;`!`&#8203;字元結尾，這將強制在指定的頻道中更新⸺包含降級等行為。                                                                                                                                                                                                                                                                                                                                                                                      |
 | `updateplugins [Channel] [Plugins]`                                                       | `Owner`         | 更新指定的外掛程式。 若外掛程式支援多個更新頻道，選擇性的&#8203;`Channel`&#8203;屬性使您能夠選擇不同的頻道為外掛程式更新。 `Channel`&#8203;可以以&#8203;`!`&#8203;字元結尾，這將強制在指定的頻道中更新⸺包含降級等行為，但確切的功能將取決於該外掛程式。 不提供&#8203;`Plugins`&#8203;時，所有符合&#8203;**[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatelist外掛程式更新清單)**&#8203;及&#8203;**[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#pluginsupdatemode外掛程式更新模式)**&#8203;自動更新的外掛程式皆會被更新。 若您想自動更新某個外掛程式，特別是已預設成停用自動更新的，您會需要同時提供&#8203;`Channel`&#8203;及&#8203;`Plugins`&#8203;，ASF就會忽略它們的自動更新設定而更新它們。 |
 | `version`                                                                                 | `FamilySharing` | 顯示ASF的版本號碼。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -173,15 +173,15 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 
 `<Settings>`&#8203;引數接受&#8203;**最多7個**&#8203;不同的選項，它使用了ASF的標準逗號定界格式。 這些選項分別是：
 
-| 引數 | 名稱                      | 為…的子選項          |
-| -- | ----------------------- | --------------- |
-| 1  | Profile（我的個人檔案）         |                 |
-| 2  | OwnedGames（遊戲資料）        | Profile         |
-| 3  | Playtime（遊玩時數）          | OwnedGames      |
-| 4  | FriendsList（好友名單）       | Profile（我的個人檔案） |
-| 5  | Inventory（物品庫）          | Profile         |
-| 6  | InventoryGifts（Steam禮物） | Inventory       |
-| 7  | Comments（能在我的個人檔案發表留言）  | Profile（我的個人檔案） |
+| 引數 | 名稱                      | 為…的子選項     |
+| -- | ----------------------- | ---------- |
+| 1  | Profile（我的個人檔案）         |            |
+| 2  | OwnedGames（遊戲資料）        | Profile    |
+| 3  | Playtime（遊玩時數）          | OwnedGames |
+| 4  | FriendsList（好友名單）       | Profile    |
+| 5  | Inventory（物品庫）          | Profile    |
+| 6  | InventoryGifts（Steam禮物） | Inventory  |
+| 7  | Comments（能在我的個人檔案發表留言）  | Profile    |
 
 關於上述選項的說明，請造訪&#8203;**[Steam隱私設定](https://steamcommunity.com/my/edit/settings)**&#8203;。
 
@@ -336,21 +336,21 @@ owns ASF app/292030,name/Witcher
 
 ---
 
-## Recognized rarities
+## 可辨識的稀有度
 
-ASF recognizes following rarities:
+ASF可辨識下列稀有度：
 
-| Rarity        | 別名              |
-| ------------- | --------------- |
-| `Unknown（未知）` |                 |
-| `Common`      |                 |
-| `Uncommon`    |                 |
-| `Rare`        |                 |
-| `Mythical`    | `Epic`          |
-| `Legendary`   | `Exotic`        |
-| `Ancient`     | `Extraordinary` |
-| `Immortal`    | `Contraband`    |
-| `Arcana`      |                 |
-| `Unusual`     |                 |
+| 稀有度             | 別名                  |
+| --------------- | ------------------- |
+| `Unknown（未知）`   |                     |
+| `Common（普通）`    |                     |
+| `Uncommon（罕見）`  |                     |
+| `Rare（稀有）`      |                     |
+| `Mythical（神話）`  | `Epic（史詩）`          |
+| `Legendary（傳說）` | `Exotic（奇異）`        |
+| `Ancient（遠古）`   | `Extraordinary（非凡）` |
+| `Immortal（不朽）`  | `Contraband（違禁）`    |
+| `Arcana（秘儀）`    |                     |
+| `Unusual（非凡）`   |                     |
 
-Not recognized by ASF rarities (other than defined above) will be defined as `Unknown`.
+ASF無法辨識的稀有度（未於上述定義）將會被歸類成&#8203;`Unknown`&#8203;。

@@ -1,14 +1,14 @@
 # Darījumi
 
-ASF includes support for Steam non-interactive (offline) trades. Both receiving (accepting/declining) as well as sending trades is available right away and doesn't require special configuration, but obviously requires unrestricted Steam account (the one that spent 5$ in the store already). Only limited trading functionality is available for restricted accounts.
+ASF ietver atbalstu Steam neinteraktīvajiem (bezsaistes) darījumiem. Gan darījumu saņemšana (apstiprināšana/noraidīšana), gan darījumu nosūtīšana ir pieejama uzreiz un nav nepieciešama īpaša konfigurācija, bet ir nepieciešams neierobežots Steam konts (tāds, kurš ir iztērējis veikalā 5$). Ierobežotiem kontiem ir pieejama tikai ierobežota tirgošanās.
 
 ---
 
-## Logic
+## Loģika
 
-ASF will always accept all trades, regardless of items, sent from user with `Master` (or higher) access to the bot. This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
+ASF vienmēr pieņems visus darījumus, neatkarīgi no priekšmetiem, kas sūtīti no lietotāja ar `Saimnieks` (vai augstāku) piekļuvi botam. Tas ļauj ne tikai viegli paņemt Steam kārtis, kas savāktas ar bota instanci, bet ļauj arī viegli pārvaldīt Steam priekšmetus, kurus bots noglabā krājumos - ieskaitot tos no citām spēlēm (piemēram, CS:GO).
 
-ASF will reject trade offer, regardless of content, from any (non-master) user that is blacklisted from trading module. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. This should work as an alternative to standard user block offered by Steam - use with caution.
+ASF atteiks tirgošanās piedāvājumus, neatkarīgi no satura, no jebkura (ne-saimnieka) lietotāja, kas ir iekļauts tirgošanās moduļa melnajā sarakstā. Melnais saraksts tiek saglabāts standarta `BotName.db` datubāzē, un ir pārvaldīts ar `tb`,`tbadd` un `tbrm` **[ komandām](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Tam vajadzētu darboties kā alternatīvai standarta lietotāju bloķēšanai, ko piedāvā Steam - izmanto piesardzīgi.
 
 ASF will accept all `loot`-like trades being sent across bots, unless `DontAcceptBotTrades` is specified in `TradingPreferences`. In short, default `TradingPreferences` of `None` will cause ASF to automatically accept trades from user with `Master` access to the bot (explained above), as well as all donation trades from other bots that are taking part in ASF process. If you want to disable donation trades from other bots, then that's what `DontAcceptBotTrades` in your `TradingPreferences` is for.
 
