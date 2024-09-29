@@ -233,7 +233,7 @@ Seien Sie äußerst sorgfältig, wenn Sie Sätze mit `<code></code>` Blöcken ü
 
 > Das ist besonders nützlich, wenn Sie eine große Menge an Produktschlüsseln aktivieren möchten und Sie sicherlich den <code>RateLimited</code> Status erreichen, bevor Sie mit Ihrer gesamten Charge fertig sind.
 
-Wie Sie sehen können, befindet sich das Wort `RateLimited` hier in einem Codeblock und zeigt den internen ASF-Code-Status an, der nicht übersetzt werden sollte. Ebenso sollten Sie keine anderen Codeblöcke übersetzen, z. B. Namen von Konfigurationseigenschaften (z. B. `TradingPreferences`), Enum-Mitglieder (z. B. `Stable` und `Experimental` Optionen von `UpdateChannel`) und ähnliches.
+Wie Sie sehen können, befindet sich das Wort `RateLimited` hier in einem Codeblock und zeigt den internen ASF-Code-Status an, der nicht übersetzt werden sollte. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
 
 Nur weil diese Wörter nicht übersetzt werden sollten, bedeutet das nicht, dass Sie ihnen keine entsprechende Übersetzung hinzufügen können, zum Beispiel in Klammern.
 

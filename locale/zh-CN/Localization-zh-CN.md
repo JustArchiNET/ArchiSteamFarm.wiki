@@ -233,7 +233,7 @@ Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[p
 
 > This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
 
-如您所见，`RateLimited` 一词被包含在一个代码块中，表示一个 ASF 内部使用的状态代码，不应该被翻译。 同样地，您不应该翻译其他代码块，例如配置文件的属性名称（例如 `TradingPreferences`）、枚举成员（例如 `UpdateChannel` 中的 `Stable` 和 `Experimental`）等。
+如您所见，`RateLimited` 一词被包含在一个代码块中，表示一个 ASF 内部使用的状态代码，不应该被翻译。 同样地，您不应该翻译其他代码块，例如配置文件的属性名称（例如 `TradingPreferences`）、枚举成员（例如 `UpdateChannel` 中的 `Stable` 和 `PreRelease`）等。
 
 然而，这仅仅意味着这些单词本身不能被翻译，您仍然可以在它们旁边添加合适的翻译，例如写在括号中。
 

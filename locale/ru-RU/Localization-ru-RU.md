@@ -233,7 +233,7 @@ Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[p
 
 > This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
 
-Как видите, слово `RateLimited` заключено здесь в блок кода, и описывает внутреннее состояние в коде ASF - его не нужно переводить. Точно так же, вам не следует переводить другие блоки кода, такие как имена конфигурационных параметров (например, `TradingPreferences`), члены перечислений (например опции `Stable` и `Experimental` параметра `UpdateChannel`) и тому подобное.
+Как видите, слово `RateLimited` заключено здесь в блок кода, и описывает внутреннее состояние в коде ASF - его не нужно переводить. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
 
 Однако то, что что эти слова не нужно переводить, не означает что вы не можете добавить соответствующий перевод рядом с ними, например в скобках.
 

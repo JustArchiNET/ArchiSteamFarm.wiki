@@ -233,7 +233,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 > This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
 
-Як бачите, слово `RateLimited` взяте у блок коду і відображує внутрішній статус ASF, який не треба перекладати. Так само, не потрібно перекладати і інші блокі коду, такі як назви параметрів конфігурації (наприклад `TradingPreferences`), члени переліків enum (наприклад опції `Stable` та `Experimental` у параметрі `UpdateChannel`) і таке інше.
+Як бачите, слово `RateLimited` взяте у блок коду і відображує внутрішній статус ASF, який не треба перекладати. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
 
 Однак, тільки через те що ці слова не треба перекладати, не означає що ви не можете додати до них відповідний переклад, наприклад у дужках.
 
