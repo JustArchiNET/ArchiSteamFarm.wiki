@@ -1,13 +1,16 @@
 # ホーム
 
-ASF Wiki へようこそ。 Wiki は、よく寄せられる質問、考えられる問題、使用方法、設定方法など、さまざまな分野のオンラインヘルプです。 ASF がどのように機能するのか、特にインストール、構成、および使用方法を知りたい方にはぜひ読んでいただきたいです。
+ASF Wiki へようこそ。 You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-アクセスするページの URL の末尾に`-locale`文字列を追加することで Wiki の言語を変更できます。 例えば、利用できる場合、原文ページ **[Home](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** にアクセスする代わりに和訳されたページ **[Home-ja-JP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ja-JP)** にアクセスできます。 コミュニティにローカライズされ、進捗が 90% 以上の言語はWikiサイドバー（右側）から簡単にアクセスできます。
+ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
 
-すべてのwikiページは、（「V2」のように）特に明記されていない限り、常に&#8203;**[最新のASFリリース](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**&#8203;のみに適用されます。 もし、ある時点での wiki ページを見たい場合（例えば、少し古い ASF リリースの場合）、各ページの上部にある **[revisions](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/_history)**（履歴）を使用して、ご利用のASFのリリース日に適した日付を選択してください。 すべてのページは、現在のものだけでなく、以前の主要なASFのバージョンも利用できるようにしています。
+While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
+- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
+- Unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
 
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide. 他の関連する Wiki ページは、画面右側のサイドバーにあります。 上から始めることをお勧めしますが、興味のあるものから読み進んで頂いても構いません。
+There are a lot more ASF functionalities to discover. If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide. You can find all other relevant wiki pages on our sidebar.
 
 さらにヘルプが必要な場合は、あらゆる質問や技術的な困難に対応できる&#8203;**[サポートチャンネル](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**&#8203;をチェックしてみてください。
-
-GitHub の **[issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** ページは ASF の開発、特にバグや機能強化のために使用されています。 GitHub は開発専用のチャンネルであり、一般向けにサポートを提供する場&#8203;**ではない**&#8203;。一般的な問題は&#8203;**[サポートチャンネル](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**&#8203;をご利用下さい。 問題が ASF の開発に関連しているかどうかわからない場合でも、サポートチャンネルを利用することをお勧めします。 これに関しては非常に厳しいポリシーがあり、無効な GitHub の問題は直ちにクローズされ、回答は得られません。

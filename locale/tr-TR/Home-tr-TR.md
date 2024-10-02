@@ -1,13 +1,16 @@
 # Ana Sayfa
 
-ASF Wiki'ye hoş geldiniz. Wiki sıkça sorulan sorular, olası sorunlar, kullanım, kurulum ve çok daha fazlası gibi birçok farklı konuyu kapsayan çevrimiçi bir yardım aracıdır. Eğer ASF'nin nasıl çalıştığını, özellikle nasıl kurulacağını, yapılandıracağını ve kullanacağını öğrenmek istiyorsanız, takip etmeniz gereken şey budur.
+ASF Wiki'ye hoş geldiniz. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-Ziyaret ettiğiniz Wiki sayfasının dilini değiştirmek için `-locale` komutunu yazabilirsiniz. Örneğin,  **[Home](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**u ziyaret etmek yerine, Rusçaya çevrilmiş ana sayfa olan **[Home-ru-RU](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ru-RU)**yu ziyaret edebilirsiniz (eğer mevcutsa). Topluluk tarafından %90 veya daha üzeri seviyede çevrilen diller ayrıca kolay erişim için wiki yan çubuğunda da (sağ taraf) mevcut olacak.
+ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
 
-Aksi belirtilmedikçe (mesela "V2" gibi), bütün Wiki sayfaları daima **[en son ASF sürümü](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**ne atfedilmiştir. Belirli bir zamandaki bir Wiki sayfasını görmek isterseniz (örneğin biraz eski bir ASF sürümü için), her sayfanın üst kısmında bulunan **[düzeltmeler](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/_history)** kısmını kullanın ve görmek istediğiniz ASF sürümünüz için uygun bir tarih seçin. Mevcut sürüm için olan tüm sayfaları tuttuğumuz gibi, önceki büyük ASF sürümlerinikileri de tutuyoruz.
+While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
+- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
+- Unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
 
-Eğer yeni bir kullanıcıysanız, **[kurulum](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** rehberi ile başlamanızı tavsiye ederiz. Diğer tüm ilgili viki sayfalarını, ekranın sağ tarafında bulunan kenar çubuğumuzdan bulabilirsiniz. En baştan başlamanızı öneririz, ancak size az da olsa ilginç görünen herhangi bir şeyi okumaktan çekinmeyin, ASF bilgisi konusunda sınır yoktur.
+There are a lot more ASF functionalities to discover. Eğer yeni bir kullanıcıysanız, **[kurulum](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** rehberi ile başlamanızı tavsiye ederiz. You can find all other relevant wiki pages on our sidebar.
 
 Daha fazla yardıma ihtiyacınız varsa, tüm sorular ve teknik sorunlar için lütfen **[destek kanalları](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** mıza bakınız.
-
-GitHub **[sorunlar](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** sayfası ASF geliştirilmesi için kullanılıyor. Özellikle hatalar ve yeni özellikler konusunda. Bununla ilgili çok katı bir politikamız var, çünkü GitHub genel bir destek kanalı **değil**, yalnızca ASF'NİN geliştirilmesine adanmıştır ve bunun için uygun **[destek kanallarımız](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** olduğu için oradaki yaygın ASF konularına cevap vermiyoruz. Sorununuzun ASF geliştirme ile ilgili olup olmadığından emin değilseniz, bunun yerine bir destek kanalı kullanmanızı öneririz. Geçersiz GitHub sorunları derhal kapatılacak ve yanıtlanmayacaktır.

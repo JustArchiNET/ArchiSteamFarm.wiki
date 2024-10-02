@@ -329,7 +329,7 @@ Por padrão o ASF vai usar todos os protocolos Steam disponíveis como medida pa
 
 ### `UpdateChannel`
 
-Tipo `byte` com o valor padrão `1`. Essa propriedade define o canal de atualização que está sendo usado, tanto para atualizações automáticas (se `UpdatePeriod` for maior que `0`), ou (caso contrário) para atualizar notificações. Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. O canal `Estável` é o canal de lançamento padrão, que deve ser usado pela maioria dos usuários. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. Se você não se considera um usuário avançado, por favor, mantenha o canal de atualização padrão `1` (`Estável`). `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. Confira o **[ciclo de lançamento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-pt-BR)** do ASF se você quiser aprender mais. Você também pode definir `UpdateChannel` como `0` (`Nenhum`), se você quiser remover completamente todas as verificações de versão. Definir `UpdateChannel` como `0` desativará inteiramente toda funcionalidade relacionada às atualizações, incluindo o comando `update`. Usando o canal `Nenhum` é **fortemente desencorajado** devido ao fato de te expor a todo tipo de problemas (mencionados na descrição de `UpdatePeriod` abaixo).
+Tipo `byte` com o valor padrão `1`. Essa propriedade define o canal de atualização que está sendo usado, tanto para atualizações automáticas (se `UpdatePeriod` for maior que `0`), ou (caso contrário) para atualizar notificações. Atualmente, o ASF suporta três canais de atualização: `0`, chamado de `None`, `1`, chamado de `Stable`, e `2`, chamado de `PreRelease`. O canal `Estável` é o canal de lançamento padrão, que deve ser usado pela maioria dos usuários. O canal `PreRelease`, além das versões `Stable`, também inclui **pré-lançamentos** dedicados a usuários avançados e outros desenvolvedores para testar novas funcionalidades, confirmar correções de bugs ou dar feedback sobre melhorias planejadas. **As versões PreRelease frequentemente contêm bugs não corrigidos, funcionalidades em desenvolvimento ou implementações reescritas**. Se você não se considera um usuário avançado, por favor, mantenha o canal de atualização padrão `1` (`Estável`). O canal `PreRelease` é dedicado a usuários que sabem como relatar bugs, lidar com problemas e fornecer feedback – nenhum suporte técnico será oferecido. Confira o **[ciclo de lançamento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-pt-BR)** do ASF se você quiser aprender mais. Você também pode definir `UpdateChannel` como `0` (`Nenhum`), se você quiser remover completamente todas as verificações de versão. Definir `UpdateChannel` como `0` desativará inteiramente toda funcionalidade relacionada às atualizações, incluindo o comando `update`. Usando o canal `Nenhum` é **fortemente desencorajado** devido ao fato de te expor a todo tipo de problemas (mencionados na descrição de `UpdatePeriod` abaixo).
 
 **A não ser que você saiba o que está fazendo**, nós recomendamos **fortemente** que você mantenha o valor padrão.
 
@@ -688,12 +688,12 @@ Se você não tem certeza de como definir essa propriedade, deixe-a com o valor 
 
 ### `OnlinePreferences`
 
-Tipo `byte flags` com o valor padrão `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+Tipo `byte flags` com o valor padrão `0`. Esta propriedade pode habilitar alguns recursos online adicionais na plataforma Steam e é definida como abaixo:
 
-| Valor | Nome        | Descrição                              |
-| ----- | ----------- | -------------------------------------- |
-| 0     | Nenhum      | No special online preferences, default |
-| 1     | IsSteamDeck | Present itself as Steam Deck           |
+| Valor | Nome        | Descrição                                 |
+| ----- | ----------- | ----------------------------------------- |
+| 0     | None        | Sem preferências especiais online, padrão |
+| 1     | IsSteamDeck | Apresente-se como Steam Deck              |
 
 Por favor note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação de valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Não habilitar nem um flag resultará na opção `None`.
 
@@ -912,19 +912,19 @@ No entanto, algumas pessoas podem ficar preocupadas até mesmo com esse pequeno 
 
 ### `UserInterfaceMode`
 
-Tipo `byte` com o valor padrão `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Atualmente você pode escolher um dos modos abaixo:
+Tipo `byte` com o valor padrão `0`. Esta propriedade especifica o modo de interface do usuário com o qual o bot será anunciado após fazer login na rede Steam. Isso pode influenciar como a conta é visível, por exemplo, no chat do Steam, se a sua presença permitir isso através de `OnlineStatus`. Atualmente você pode escolher um dos modos abaixo:
 
-| Valor | Nome           | Descrição                 |
-| ----- | -------------- | ------------------------- |
-| `0`   | VGUI           | Default Steam client mode |
-| `1`   | Tenfoot        | Big picture mode          |
-| `2`   | Mobile         | Steam mobile app          |
-| `3`   | Web            | Web browser session       |
-| `4`   | ClientUI       |                           |
-| `5`   | MobileChat     | Steam mobile chat app     |
-| `6`   | EmbeddedClient |                           |
+| Valor | Nome           | Descrição                      |
+| ----- | -------------- | ------------------------------ |
+| `0`   | VGUI           | Modo cliente Steam padrão      |
+| `1`   | Tenfoot        | Modo Big Picture               |
+| `2`   | Mobile         | Aplicativo móvel Steam         |
+| `3`   | Web            | Sessão do navegador da Web     |
+| `4`   | ClientUI       |                                |
+| `5`   | MobileChat     | Aplicativo de chat móvel Steam |
+| `6`   | EmbeddedClient |                                |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Caso você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
+Nem todos os modos podem ter algum efeito. Além disso, você pode se interessar em verificar `OnlinePreferences`, já que alguns recursos adicionais são habilitados lá. Caso você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
 
 ---
 

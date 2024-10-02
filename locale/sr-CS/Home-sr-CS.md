@@ -1,13 +1,16 @@
 # Početna
 
-Dobro došli na ASF wiki-u. Wiki je online pomoćnik koji pokriva razne teme kao što su najčešće postavljena pitanja, mogući problemi, način korišćenja, podešavanje, i mnogo ostalog. Ovo je ono što trebate pratiti ako želite da naučite kako ASF radi, posebno kako da ga instalirate, podesite i koristite.
+Dobro došli na ASF wiki-u. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-Možete promijeniti jezik wiki-e ako promijenite `-locale` dio bilo koje posjećene stranice. Npr. umjesto da posjetite **[Home](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** stranicu, možete dodati **[Home-ru-RU](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ru-RU)** da bi posjetili početnu stranicu na ruskom(ako je prevedena). Jezici koji su prevedeni više od 90% biće dodati u listi pored (desno) za lakši pristup.
+ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
 
-Sve wiki stranice odnose se samo na **[poslednje ASF izdanje](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**, osim ako je napomenuto drugačije (npr. "V2"). Ako želite da vidite stariju stranicu (za neko starije ASF izdanje), upotrebite **[revizije](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/_history)**, koje su dostupne na vrhu svake stranice, i izaberite datum koji je približan vašem ASF izdanju. Mi čuvamo sve stranice za trenutno, kao i za sva veća prethodna ASF izdanja.
+While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
+- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
+- Unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
 
-Ako ste novi korisnik, predlažemo vam da počnete sa vodičom za **[podešavanje](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**. Možete pronaći sve relevantne wiki stranice pored, na desnoj strani. Predlažemo da počnete s vrha, ali vi možete čitati sve što vam izgleda zanimljivo, ne postoje limit ASF znanja.
+There are a lot more ASF functionalities to discover. Ako ste novi korisnik, predlažemo vam da počnete sa vodičom za **[podešavanje](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**. You can find all other relevant wiki pages on our sidebar.
 
 Ako vam je potrebna dalja pomoć, posjetite naše **[kanale za pomoć](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, koje možete koristiti za sva pitanja i tehničke poteškoće.
-
-GitHub **[issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** stranica se koristi za ASF developovanje, posebno za bugove i nova dodavanja. Mi imamo veoma strogu politiku u vezi toga, GitHub **nije** kanal za pomoć, on je sam za developovanje ASF-a i tu ne odgovaramo na česta ASF pitanja, zato što imamo posebne **[kanale za pomoć](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** radi toga. Ako niste sigurni gdje da se obratite, predlažemo da postavite pitanje u ASF kanalima za pomoć. Nepravilna GitHub pitanja biće odmah zatvorena i neće biti odgovorena.

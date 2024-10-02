@@ -56,7 +56,7 @@ Como alternativa, você pode simplesmente compilar o ASF-ui, seja manualmente ou
 
 Se você quiser editar o código do ASF, você pode usar qualquer IDE compatível com o .NET, embora até mesmo isso seja opcional, uma vez que você pode editar em um bloco de notas e compilar com o comando `dotnet` descrito acima.
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+Caso você não tenha uma opção melhor, podemos recomendar o **[Visual Studio Code mais recente](https://code.visualstudio.com/download)**, que é suficiente até mesmo para necessidades mais avançadas. Claro, você pode usar o que quiser. Para referência, nós usamos o **[JetBrains Rider](https://www.jetbrains.com/rider)** para o desenvolvimento do ASF, embora não seja uma solução gratuita.
 
 ---
 

@@ -53,5 +53,5 @@
 * **[🏗️ Biên dịch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 Hướng dẫn đóng góp](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Giấy phép](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[Phát triển phần bổ sung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Chu kỳ phát hành](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

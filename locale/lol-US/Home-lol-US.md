@@ -1,13 +1,16 @@
 # HOME
 
-WELCOM 2 ASF WIKI. WIKI IZ AN ONLINE HALP DAT COVERS LOTZ DA DIFFERENT SUBJECTS SUCH AS FREQUENTLY ASKD QUESHUNS, POSIBLE ISSUEZ, USAGE, SETTIN UP, AN LOTZ DA MOAR. DIS AR TEH WUT U SHUD FOLLOW IF U WANTS 2 LERN HOW ASF WERKZ, ESPECIALLY HOW 2 INSTALL, CONFIGURE, AN USE IT.
+WELCOM 2 ASF WIKI. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-U CAN CHANGE WIKI LANGUAGE BY ADDIN `-locale` STRIN 2 ANY VISIETD PAEG. 4 EXAMPLE, INSTEAD OV VISITIN **[HOME](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**, U CAN VISIT **[HOME-RU-RU](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ru-RU)** DAT CONTAINS HOME PAEG TRANZLATD INTO RUSIAN (IF AVAILABLE). LANGUAGEZ DAT R LOCALIZD BY R COMMUNITY IN 90% OR MOAR WILL ALSO BE AVAILABLE ON R WIKI SIDEBAR (ON TEH RITE) 4 EASY ACCES.
+ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
 
-ALL WIKI PAGEZ ALWAYS APPLY 2 **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ONLY, UNLES STATD OTHERWIZE (LIEK "V2"). IF UD LIEK 2 C WIKI PAEG IN GIVEN FIXD POINT OV TIEM (4 EXAMPLE 4 BIT OLDR ASF RELEASE), USE **[REVISHUNS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/_history)** DAT R AVAILABLE ON TOP OV EACH PAEG AN PICK DATE DAT IZ APPROPRIATE 4 DA DATE OV UR ASF RELEASE. WE KEEP ALL PAGEZ AVAILABLE 4 CURRENT, AS WELL AS PREVIOUS MAJOR ASF VERSHUN.
+While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
+- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
+- Unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
 
-IF URE NEW USR, WE RECOMMEND STARTIN WIF **[SETTIN UP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US)** GUIDE. U CAN FIND ALL OTHR RELEVANT WIKI PAGEZ ON R SIDEBAR, ON TEH RITE SIDE OV TEH SCREEN. WE SUGGEST 2 START FRUM TEH TOP, ALTHOUGH FEELZ FREE 2 READ ANYTHIN DAT SEEMS REMOTELY INTERESTIN 2 U, THAR R NO LIMITS ON ASF KNOWLEDGE.
+There are a lot more ASF functionalities to discover. IF URE NEW USR, WE RECOMMEND STARTIN WIF **[SETTIN UP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US)** GUIDE. You can find all other relevant wiki pages on our sidebar.
 
 IF U NED FURTHR HALP, PLZ CHECK OUT R **[SUPPORT CHANNELS](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, WHICH U CAN USE 4 ALL TEH QUESHUNS AN TECHNICAL DIFFICULTIEZ.
-
-GITHUB **[ISSUEZ](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** PAEG IZ BEAN USD 4 ASF DEVELOPMENT, ESPECIALLY IN REGARDZ 2 BUGS AN ENHANCEMENTS. WE HAS VRY STRICT POLICY REGARDIN DAT, AS GITHUB IZ **NOT** GENERAL SUPPORT CHANNEL, IZ DEDICATD EXCLUSIVELY 2 ASF DEVELOPMENT AN WERE NOT ANZWERIN COMMON ASF MATTERS THAR, AS WE HAS APPROPRIATE **[SUPPORT CHANNELS](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** 4 DAT. IF URE NOT SURE WHETHR UR MATTR RELATEZ 2 ASF DEVELOPMENT OR NOT, WE RECOMMEND 2 USE SUPPORT CHANNEL INSTEAD. INVALID GITHUB ISSUEZ WILL BE CLOSD IMMEDIATELY AN WONT BE ANZWERD.

@@ -2,7 +2,7 @@
 
 O ASF inclui suporte para plugins personalizados que podem ser carregados durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando, por exemplo, novos comandos, lógicas de troca personalizadas ou ate mesmo uma integração completa com serviços de terceiros e APIs.
 
-Esta pagina descreve plugins ASF na perspectiva de desenvolvedor - criando, mantendo, publicando e assim por diante. Se você deseja observar da perspectiva do usuário, veja **[esta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** página.
+Esta pagina descreve plugins ASF na perspectiva de desenvolvedor - criando, mantendo, publicando e assim por diante. Caso você quiser ver pela perspectiva do usuário, vá **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-pt-BR)** em vez disso.
 
 ---
 
