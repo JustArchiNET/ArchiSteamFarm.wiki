@@ -37,7 +37,7 @@
 * **[🤔 Câu hỏi thường gặp Mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
 * **[🚀 Thiết lập hiệu suất cao](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
 * **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Bản dịch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
+* **[🌐 Bản địa hóa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Nhật ký](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Thiết lập bộ nhớ thấp](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
 * **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**

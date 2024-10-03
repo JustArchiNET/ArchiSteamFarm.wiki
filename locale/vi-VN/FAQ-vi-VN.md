@@ -1,42 +1,42 @@
 # CÂU HỎI THƯỜNG GẶP
 
-Our basic FAQ covers standard questions and answers that you may have. Đối với một vấn đề ít phổ biến hơn, vui lòng truy cập **[Câu hỏi thường gặp mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)** của chúng tôi.
+Câu hỏi thường gặp cơ bản của chúng tôi bao gồm các câu hỏi và câu trả lời chuẩn mà bạn có thể có. Đối với một vấn đề ít phổ biến hơn, vui lòng truy cập **[Câu hỏi thường gặp mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)** của chúng tôi.
 
 # Nội dung
 
 * [Tổng quát](#general)
 * [So sánh với các công cụ tương tự](#comparison-with-similar-tools)
-* [An ninh / Bảo mật / VAC / Ban / ToS](#security--privacy--vac--bans--tos)
-* [Linh tinh](#misc)
+* [An ninh / Bảo mật / VAC / Chặn / Điều khoản dịch vụ](#security--privacy--vac--bans--tos)
+* [Những thứ khác](#misc)
 * [Các vấn đề](#issues)
 
 ---
 
 ## Tổng quát
 
-### What is ASF?
-### Why does the program claim that there is nothing to farm on my account?
-### Why ASF doesn't detect all of my games?
-### Why is my account limited?
+### ASF là gì?
+### Vì sao phần mềm khẳng định rằng không có gì để cày trên tài khoản của tôi?
+### Vì sao ASF không nhận diện được tất cả trò chơi của tôi?
+### Vì sao tài khoản tôi bị giới hạn?
 
-Before trying to understand what ASF is, you should make sure that you understand what Steam cards are, and how to obtain them, which is nicely described in official FAQ **[here](https://steamcommunity.com/tradingcards/faq)**.
+Trước khi cố gắng hiểu ASF là cái gì, bạn nên chắc chắn rằng bạn hiểu thẻ Steam là gì, và làm thế nào để có chúng, việc đã được mô tả kĩ càng trong FAQ chính thức **[ở đây](https://steamcommunity.com/tradingcards/faq)**.
 
-Tóm tắt, thẻ Steam là vật dụng thu thập khi có đủ điều kiện mà bạn sở hữu một trò chơi nhất định, và có thể sử dụng chúng để tạo huy hiệu, bán trên chợ Steam hoặc cho bất kỳ mục đích khác mà bạn muốn.
+Nói ngắn gọn, thẻ Steam là vật dụng thu thập được khi bạn đủ điều kiện mà bạn sở hữu một trò chơi nhất định, và có thể sử dụng chúng để tạo huy hiệu, bán trên chợ Steam hoặc cho bất kỳ mục đích khác mà bạn muốn.
 
-Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
+Những điểm chính lại được nhắc lại ở đây, vì mọi người nói chung không muốn đồng ý với chúng và thích coi chúng như không có tồn tại:
 
-- **You need to own the game on your Steam account in order to be eligible for any card drops from it. Chế độ Family sharing sẽ không tính.**
-- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
-- **You can't farm the game infinitely, every game has fixed number of card drops. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. It doesn't matter whether you've sold, traded, crafted or forgot what happened to those cards you've obtained, once you run out of card drops, the game is finished.**
-- **You can't drop cards from F2P games without spending any money in them. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
-- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games. Việc này có khả thi trong quá khứ, nó không còn nữa.**
-- **Paid games that you've obtained for free during a promotion can't be farmed for card drops, regardless of what is displayed on the store page. Việc này có khả thi trong quá khứ, nó không còn nữa.**
+- **Bạn cần sở hữu trò chơi trên tài khoản Steam của bạn để có điều kiện cho thẻ bất kỳ nào rớt từ nó. Chế độ Chia sẻ gia đình sẽ không tính.**
+- **Trò chơi của bạn không thể được đánh dấu là [riêng tư](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF sẽ tự động bỏ qua trò chơi đã đánh dấu như vậy trong khi cày.**
+- **Bạn không thể cày trò chơi một cách vô tận được, mọi trò chơi đều có một số lượng thẻ rơi nhất định. Một khi bạn đã làm rớt hết tất cả thẻ (khoảng một nửa số thẻ của bộ thẻ đầy đủ), trò chơi sẽ không nằm trong phần khả năng có thể cày được nữa. Không quan trọng việc bạn đã bán, đổi, chế tạo hoặc quên mất chuyện gì đã xảy ra với những thẻ bạn đã nhận được, khi bạn đã hết lần rớt thẻ rồi, thì trò chơi đã được cày hết.**
+- **Bạn không thể làm rơi thẻ từ trò chơi F2P (miễn phí để chơi) mà không tiêu tiền vào chúng. Đây có nghĩa là những trò chơi miễn phí vĩnh viễn như Team Fortress 2 hay Dota 2. Sỡ hữu trò chơi miễn phí sẽ không cho bạn lần rớt thẻ nào cả.**
+- **Bạn không thể làm rơi thẻ trên [tài khoản bị giới hạn](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), dù bất kể trò chơi nào bạn sở hữu đi chăng nữa. Việc này có khả thi trước đó, nhưng giờ nó không còn có thể làm được nữa.**
+- **Trò chơi trả phí mà bạn đã nhận được miên phí trong khi có khuyến mãi không thể cày để rơi thẻ được, dù bất kể những thứ gì được hiển thị trên trang cửa hàng đi chăng nữa. Việc này có khả thi trước đó, nhưng giờ nó không còn có thể làm được nữa.**
 
-So as you can see, Steam cards are awarded to you for playing a game that you bought, or F2P game that you've put money into. If you play such game long enough, all cards for that game will eventually drop to your inventory, making it possible for you to complete a badge (after obtaining the remaining half of the set), sell them, or do whatever else you want.
+Vậy như bạn thấy đấy, thẻ Steam được thưởng cho bạn khi bạn chơi trò chơi mà bạn đã mua, hoặc trò chơi miễn phí mà bạn đã bỏ tiền vào chúng. If you play such game long enough, all cards for that game will eventually drop to your inventory, making it possible for you to complete a badge (after obtaining the remaining half of the set), sell them, or do whatever else you want.
 
 Now that we've explained the basics of Steam, we can explain ASF. The program itself is quite complex to understand fully, so instead of digging into all the technical details, we'll offer a very simplified explanation below.
 
-ASF logs into your Steam account through our built-in, custom Steam client implementation using your provided credentials. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). Sau khi phân tích tất cả các trang và xây dựng danh sách cuối cùng của các trò chơi có sẵn, ASF chọn thuật toán farm hiệu quả nhất và bắt đầu quá trình. The process depends upon chosen **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** but usually it consists of playing eligible game and periodically (plus on each item drop) checking if game is fully farmed already - if yes, ASF can proceed with the next title, using the same procedure, until all games are fully farmed.
+ASF logs into your Steam account through our built-in, custom Steam client implementation using your provided credentials. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). Sau khi phân tích tất cả các trang và xây dựng danh sách cuối cùng của các trò chơi có sẵn, ASF sẽ chọn thuật toán cày hiệu quả nhất và bắt đầu quá trình cày. The process depends upon chosen **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** but usually it consists of playing eligible game and periodically (plus on each item drop) checking if game is fully farmed already - if yes, ASF can proceed with the next title, using the same procedure, until all games are fully farmed.
 
 Keep in mind that explanation above is simplified and doesn't describe dozen of extra features and functions that ASF offers. Visit the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)** if you want to know every ASF detail. I tried to make it simple enough to understand for everybody, without bringing in technical details - advanced users are encouraged to dig deeper.
 
@@ -48,33 +48,33 @@ So to sum up - ASF is a program that helps you drop those cards you're eligible 
 
 ---
 
-### Tôi có cần phải nhập thông tin tài khoản?
+### Tôi có cần phải nhập thông tin tài khoản không?
 
-**Yes**. ASF requires your account credentials in the same way as official Steam client does, as it's using the same method for Steam network interaction. This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with `null`/empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). This way your details are not saved anywhere, but of course ASF can't autostart without your help. ASF also offers several other ways of increasing your **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**, so feel free to read that part of the wiki if you're advanced user. If you're not, and you don't want to put your account credentials in ASF configs, then simply don't do that, and instead input them as-needed when ASF asks for them.
+**Có**. ASF requires your account credentials in the same way as official Steam client does, as it's using the same method for Steam network interaction. This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with `null`/empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). This way your details are not saved anywhere, but of course ASF can't autostart without your help. ASF also offers several other ways of increasing your **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**, so feel free to read that part of the wiki if you're advanced user. If you're not, and you don't want to put your account credentials in ASF configs, then simply don't do that, and instead input them as-needed when ASF asks for them.
 
-Keep in mind that ASF tool is for your personal use and your credentials are never leaving your computer. You're also not sharing them with anybody, which fulfills **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** - a very important thing that many people forget about. You're not sending your details to our servers or some third-party, only directly to Steam servers operated by Valve. We don't know your credentials and we're also unable to recover them for you, regardless if you put them in your configs or not.
-
----
-
-### Tôi phải chờ bao lâu để các thẻ rớt?
-
-**As long as it takes** - seriously. Every game has different farming difficulty set by developer/publisher, and it's totally up to them how fast cards are being dropped. Majority of the games follow 1 drop per 30 minutes of playing, but there are also games requiring from you to play even several hours before dropping a card. In addition to that, your account could be restricted from receiving card drops from games you didn't play for enough time yet, as stated in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section. Do not attempt to make guesses how long ASF should farm given title - it's not up to you, neither ASF to decide. There is nothing you can do to make it faster, and there is no "bug" related to cards not being dropped in timely fashion - you do not control cards dropping process, neither does ASF. In the best case, you'll receive average of 1 drop per 30 minutes. In the worst case, you won't receive any card even for 4 hours since starting ASF. Both of those situations are normal and covered in our **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section.
+Hãy lưu ý rằng công cụ ASF là cho việc sử dụng cá nhân của bạn và thông tin cá nhân của bạn sẽ không bao giờ rời khỏi máy tính bạn. Bạn cũng không đang chia sẻ với ai khác cả, thỏa mãn **[ĐKDV của Steam](https://store.steampowered.com/subscriber_agreement)** - một thứ rất quan trọng mà nhiều người đều quên mất. Bạn cũng không đang gửi thông tin chi tiết của bạn tới máy chủ của chúng tôi hay của bên thứ ba nào cả, chỉ gửi trực tiếp tới máy chủ Steam được Valve điều hành. Chúng tôi không biết thông tin cá nhân của bạn và chúng tôi cũng không thể khôi phục lại chúng cho bạn, cho dù bạn có bỏ chúng vào phần cấu hình của bạn đi chăng nữa.
 
 ---
 
-### Farm quá lâu, làm thế nào để tăng tốc nó?
+### Tôi phải chờ bao lâu để các thẻ được rớt ra?
+
+**Dài nhất có thể** - nghiêm túc đấy. Mọi trò chơi có độ khó cày thẻ khác nhau được đặt bởi nhà phát triển/nhà phát hành, và việc thẻ rơi nhanh hay không là tùy theo họ. Phần lớn trò chơi sẽ rơi thẻ sau khoảng 30 phút chơi, nhưng cũng sẽ có các trò chơi yêu cầu bạn phải chơi nhiều tiếng hơn trước khi rơi thẻ. In addition to that, your account could be restricted from receiving card drops from games you didn't play for enough time yet, as stated in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section. Do not attempt to make guesses how long ASF should farm given title - it's not up to you, neither ASF to decide. There is nothing you can do to make it faster, and there is no "bug" related to cards not being dropped in timely fashion - you do not control cards dropping process, neither does ASF. In the best case, you'll receive average of 1 drop per 30 minutes. In the worst case, you won't receive any card even for 4 hours since starting ASF. Both of those situations are normal and covered in our **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section.
+
+---
+
+### Cày thẻ tốn quá lâu thật, làm thế nào để tăng tốc nó đây?
 
 The only thing which heavily affects speed of farming is selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** for your bot instance. Everything else has negligible effect and will not make farming faster, while some actions such as launching ASF process several times will even **make it worse**. If you really have an urge of making every single second from farming process, then ASF allows you to fine-tune some core farming variables such as `FarmingDelay` - all of them are explained in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. However, as I said, the effect is negligible, and choosing proper cards farming algorithm for given account is one and the only crucial choice that can heavily affect speed of farming, everything else is pure cosmetic. Instead of worrying about farming speed, just launch ASF and let it do its job - I can assure you that it's doing it in the most effective way I could come up with. The less you care, the more you will be satisfied.
 
 ---
 
-### Nhưng ASF nói farm sẽ tốn khoảng X thời gian!
+### Nhưng ASF nói rằng cày sẽ tốn khoảng X thời gian mà!
 
 ASF gives you rough approximation based on number of cards you need to drop, and your chosen algorithm - this is nowhere close to the actual time that you will spend on farming, which is usually longer than this, as ASF assumes best case only, and ignores all Steam Network quirks, internet disconnections, overload of Steam servers and likewise. It should be seen only as a general indicator how long you can expect ASF to be farming, very often in best case, as actual time will differ, even significantly in some cases. Like pointed out above, do not try to guess how long given game will be farmed, it's not up to you, neither ASF to decide.
 
 ---
 
-### ASF có thể hoạt động trên điện thoại không?
+### ASF có thể hoạt động trên điện thoại/thiết bị Android của tôi không?
 
 ASF is a C# program that requires working implementation of .NET. Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making ASF happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. Even though there isn't a native option available, there are proper and working builds for GNU/Linux on ARM architecture, so it's totally possible to use something like **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** for installing Linux, then using ASF in such Linux chroot as usual.
 
@@ -82,13 +82,13 @@ When/If all ASF requirements are satisfied, we'll consider releasing an official
 
 ---
 
-### Can ASF farm items from Steam games, such as CS:GO or Unturned?
+### ASF có thể cày các vật phẩm từ các trò chơi trên Steam, như CS:GO hay Unturned không?
 
-**No**, this is against **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and Valve clearly stated that with last wave of community bans for farming TF2 items. ASF is a Steam cards farming program, not game items farmer - it doesn't have any capability of farming game items, and it's not planned to add such feature in the future, ever, mainly because of violating Steam terms of use. Please do not ask about this - the best you can get is a report from some salty user and you having problems. The same goes for all other types of farming, such as farming drops from CS:GO broadcasts. ASF is focusing on Steam trading cards exclusively.
+**Không**, việc này là đi ngược lại **[ĐKDV của Steam](https://store.steampowered.com/subscriber_agreement)** và Valve đã nhắc việc này rất rõ ràng với làn sóng chặn cộng đồng trước đó vì đã cày đồ từ TF2. ASF là một phần mềm cày thẻ Steam, không phải là phần mềm cày vật phẩm trò chơi - nó không có khả năng nào để cày vật phẩm trò chơi, và không có kế hoạch để thêm chức năng như thế này trong tương lai và mãi mãi luôn, vì phần lớn là sẽ vi phạm điều khoản sử dụng của Steam. Làm ơn không được hỏi về chuyện này, vì chuyện tốt nhất bạn sẽ bị là báo cáo từ những người dùng khó chịu và bạn sẽ dính vào rắc rối đấy. Việc này cũng tương tự với các loại cày khác, như cày đồ rớt từ các đợt phát sóng CS:GO. ASF is focusing on Steam trading cards exclusively.
 
 ---
 
-### Can I choose which games should be farmed?
+### Tôi có thể chọn trò chơi nào đó để được cày không?
 
 **Yes**, through several different ways. If you want to alter the default order of farming queue, then that's what `FarmingOrders` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** can be used for. If you want to manually blacklist given games from being farmed automatically, you can use idle blacklist which is available with `fb` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you'd like to farm everything but give some apps priority over everything else, that is what idle priority queue available with `fq` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** can be used for. And finally, if you want to farm specific games of your choice only, then you can declare `FarmPriorityQueueOnly` in bot's **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** in order to achieve this, together with adding your selected apps to idle priority queue.
 
@@ -96,9 +96,9 @@ In addition to managing automatic cards farming module which was described above
 
 ---
 
-### I'm not interested in card drops, I'd like to farm hours played instead, is that possible?
+### Tôi không hứng thú với việc rơi thẻ, thay vào đó tôi muốn cày giờ chơi, có thể làm vậy không?
 
-Yes, ASF allows you to do that through at least several ways.
+Có, ASF cho phép bạn làm vậy theo ít nhất nhiều cách.
 
 The best way to achieve that is to make use of **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** configuration property, which will play your chosen appIDs when ASF has no cards to farm. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
 
@@ -106,7 +106,7 @@ Alternatively, you can make use of the **[`play`](https://github.com/JustArchiNE
 
 ---
 
-### I'm Linux / macOS user, will ASF farm games that are not available for my OS? Will ASF farm 64-bit games when I'm running it on 32-bit OS?
+### Tôi là người dùng Linux / macOS, vậy ASF có thể cày trò chơi không có sẵn trên hệ điều hành của tôi không? Liệu ASF có thể cày các trò chơi chạy 64-bit khi tôi đang chạy hệ điều hành 32-bit không?
 
 Yes, ASF is not even bothering with downloading actual game files, so it will work with all your licenses tied to your Steam account, regardless of any platform or technical requirements. It should also work for games tied to specific region (region-locked games) even when you're not in the matching region, although we don't guarantee that (it worked last time we tried).
 
@@ -116,7 +116,7 @@ Yes, ASF is not even bothering with downloading actual game files, so it will wo
 
 ---
 
-### ASF có tương tự Idle Master?
+### ASF có tương tự Idle Master không?
 
 The only similarity is the general purpose of both programs, which is farming Steam games in order to receive card drops. Everything else, including the actual farming method, program structure, functionality, compatibility, used algorithms, especially the source code itself, is entirely different and those two programs have nothing common with each other, even the core foundation - IM is running on .NET Framework, ASF on .NET (Core). ASF was created to solve IM issues that were not possible to solve with a simple code edit - this is why ASF was written from scratch, without using a single code line or even general idea from IM, because that code and those ideas were entirely flawed to begin with. IM and ASF are like Windows and Linux - both are operating systems and both can be installed on your PC, but they share almost nothing with each other, apart from serving the similar purpose.
 
@@ -124,9 +124,9 @@ This is also why you shouldn't compare ASF to IM based on IM expectations. You s
 
 ---
 
-### Có đáng để dùng ASF, khi mà tôi đang sử dụng Idle Master và nó hoạt động tốt?
+### Có đáng để dùng ASF không, khi mà tôi đang sử dụng Idle Master và nó hoạt động tốt với tôi?
 
-**Yes**. ASF is much more reliable and includes many built-in functions that are **crucial** regardless of the way how you farm, that IM simply doesn't offer.
+**Có**. ASF is much more reliable and includes many built-in functions that are **crucial** regardless of the way how you farm, that IM simply doesn't offer.
 
 ASF has proper logic for **unreleased games** - IM will attempt to farm games that have cards added already, even if they weren't released yet. Of course, it's not possible to farm those games until release date, so your farming process will be stuck. This will require you to either add it to the blacklist, wait for release, or skip manually. Neither of those solutions is good, and all of them require your attention - ASF automatically skips farming of unreleased games (temporarily), and returns back to them later when they are, completely avoiding the problem and dealing with it efficiently.
 
@@ -140,7 +140,7 @@ In addition to that, IM is officially discontinued and can break completely in t
 
 ---
 
-### Những tính năng hấp dẫn nào ASF có mà Idle Master không?
+### Những tính năng hấp dẫn nào ASF mang lại mà Idle Master không có?
 
 It depends what you consider "interesting" for you. If you plan to farm more accounts than one then the answer is already obvious since ASF allows you to farm all of them with one superior solution, saving resources, hassle, and compatibility issues. However, if you're asking that question then most likely you don't have this particular need, so let's evaluate other benefits that apply to one single account used in ASF.
 
@@ -166,9 +166,9 @@ We could now go on and on with entire **[ASF wiki](https://github.com/JustArchiN
 
 ---
 
-### ASF có nhanh hơn Idle Master?
+### ASF có nhanh hơn Idle Master không?
 
-**Yes**, although the explanation is rather complicated.
+**Có**, nhưng mà phần giải thích thì có hơi phức tạp.
 
 On each new process spawned and terminated on your system, steam client automatically sends a request containing all of your games that you're currently playing - this way steam network can calculate hours and make cards drop. However, steam network counts your time played in 1-second intervals, and sending new request resets the current status. In other words, if you did spawn/kill new process every 0.5 second, you'd never drop any card because every 0.5 second steam client would send a new request and steam network would never count even 1 second of play time. Moreover, because of how operating system works, it's actually quite common to see new processes being spawned/terminated without you even doing anything, so even if you're doing nothing on your PC - there are many processes still working in the background, spawning/terminating other processes all the time. Idle master is based on steam client, so this mechanism affects you if you're using it.
 
@@ -176,27 +176,27 @@ ASF is not based on steam client, it has its own steam client implementation. Th
 
 ---
 
-### But is the difference really noticeable?
+### Nhưng liệu sự khác biệt có rõ ràng thế không?
 
-No. The interrupts that are happening with normal steam client and idle master have negligible effect on the card drops, so it's not any noticeable difference that would make ASF superior.
+Không. The interrupts that are happening with normal steam client and idle master have negligible effect on the card drops, so it's not any noticeable difference that would make ASF superior.
 
 However, there **is** a difference, and you can clearly notice that, as depending on how busy your OS is, cards **will** drop faster, from a few seconds to even a few minutes, if you're extremely unlucky. Although I wouldn't consider using ASF only because it drops cards faster, as both ASF and Idle Master are affected by how steam web works, ASF just interacts with steam web more effectively, while Idle Master can't control what steam client is actually doing (so it's not Idle Master's fault, but steam client's itself).
 
 ---
 
-### Can ASF farm multiple games at once?
+### ASF có thể cày nhiều trò chơi cùng một lúc không?
 
 **Yes**, although ASF knows better when to use that feature, based on selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Card drops rate when farming multiple games is close to zero, this is why ASF is using multiple games farming exclusively for hours in order to overcome `HoursUntilCardDrops` faster, for up to `32` games at once. This is also why you should focus on configuration part of the ASF, and let algorithms decide what is the best way to achieve the goal - what you think is right, is not necessarily right in reality, farming multiple games at once will not provide you with any card drops.
 
 ---
 
-### ASF có thể bỏ qua trò chơi nhanh chóng không?
+### ASF có thể bỏ qua trò chơi một cách nhanh chóng không?
 
 **No**, ASF doesn't support, neither encourages usage of **[Steam glitches](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance#steam-glitches)**.
 
 ---
 
-### Can ASF automatically play each game for X hours before cards are added?
+### ASF có thể tự động chơi từng trò chơi trong vòng X giờ trước khi thẻ được thêm vào không?
 
 **No**, the whole point of Steam cards system change was to fight with false statistics and ghost players. ASF won't contribute towards that more than necessary, adding such feature is not planned and won't happen. If your game receives card drops in usual way, ASF will farm them as soon as possible.
 
@@ -210,17 +210,17 @@ Keep in mind that cards drop rate when playing multiple games is close to 0 anyw
 
 ---
 
-## An ninh / Bảo mật / VAC / Ban / ToS
+## An ninh / Bảo mật / VAC / Chặn / Điều khoản dịch vụ
 
 ---
 
-### Tôi có thể bị VAC ban khi sử dụng không?
+### Tôi có thể bị VAC chặn khi sử dụng không?
 
 No, it's not possible because ASF (unlike Idle Master or SAM) does not interfere in any way with steam client nor its processes. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF is the only farming program that can currently guarantee being VAC-free.
 
 ---
 
-### ASF có thể ngăn tôi không chơi trên các máy chủ được bảo mật VAC, như được nêu **[ở đây](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)** không?
+### Liệu dùng ASF có thể ngăn tôi không chơi trên các máy chủ được bảo mật VAC, như được nêu **[ở đây](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)** không?
 
 ASF does not require Steam client being running or even installed at all. According to this concept, it should **not** cause any VAC-related issues, because ASF guarantees lack of interfering with Steam client and all its processes - this is the main point when talking about VAC-free guarantee that ASF offers.
 
@@ -240,7 +240,7 @@ In the end however, it's always a matter of trust to the developer(s) of your ap
 
 ---
 
-### Tôi có thể bị ban không?
+### Tôi có thể bị chặn do cái này không?
 
 In order to answer that question, we should take a closer look at **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam doesn't prohibit using of multiple accounts, in fact, **[it allows it](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** implying that you can use same mobile authenticator on more than one account. What it however doesn't allow is sharing accounts with other people, but we're not doing that here.
 
@@ -274,7 +274,7 @@ You're using this software at your own risk. It's very unlikely that you can get
 
 ---
 
-### Có ai bị ban chưa?
+### Có ai đó đã bị chặn vì cái này chưa?
 
 **Yes**, we had at least a few incidents so far that resulted in some kind of Steam suspension. Whether ASF itself was the root cause or not is entirely different story that we'll probably never get to know.
 
@@ -314,11 +314,11 @@ You can find detailed explanation in **[remote communication](https://github.com
 
 ---
 
-## Linh tinh
+## Những thứ khác
 
 ---
 
-### I'm using unsupported OS such as 32-bit Windows, can I still use the latest version of ASF?
+### Tôi đang dùng hệ điều hành không được hỗ trợ như là Windows 32-bit, liệu tôi có thể sử dụng được phiên bản mới nhất của ASF không?
 
 Yes, and that version is not unsupported in any way, just not officially built. Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF doesn't have any strong dependency upon the OS, and it can work anywhere where you can get a working .NET runtime, which includes 32-bit Windows, even if there is no `win-x86` OS-specific package from us.
 
@@ -364,9 +364,9 @@ Yes, through several different ways. Check out **[commands](https://github.com/J
 
 ---
 
-### I'd like to help with ASF translation, what do I need to do?
+### Tôi muốn giúp đỡ phần dịch thuật ASF, tôi cần phải làm gì đây?
 
-Thank you for your interest! You can find all details in our **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** section.
+Cảm ơn vì bạn đã quan tâm việc này! Bạn có thể thấy mọi chi tiết ở phần **[bản địa hóa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** của chúng tôi.
 
 ---
 
@@ -410,7 +410,7 @@ Of course, there are still valid use cases for multiple ASF instances on the sam
 
 Status indicates how given redeem attempt turned out. There are many different statuses possible, most common ones include:
 
-| Status                  | Mô tả                                                                                                                                                                                                                          |
+| Trạng thái              | Mô tả                                                                                                                                                                                                                          |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | NoDetail                | "OK" status indicating success - the key was successfully redemeed.                                                                                                                                                            |
 | Timeout                 | Steam network didn't respond in given time, we don't know if the key was redeemed, or not (most likely was, but you can try again).                                                                                            |
@@ -552,7 +552,7 @@ InternalRequest() HEAD https://steamcommunity.com/my/edit/settings
 InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 ```
 
-See that `Forbidden` code? This means that you got temporarily banned for excessive amount of requests, because you didn't tweak `WebLimiterDelay` properly yet (assuming you get the same error code for all other requests as well). There could be other reasons listed there, such as `InternalServerError`, `ServiceUnavailable` and timeouts that indicate Steam maintenance/issues. You can always try to visit the link mentioned by ASF yourself and check if it works - if it doesn't, then you know why ASF can't access that either. If it does, and the same error doesn't go away after a day or two, it may be worth investigating and reporting.
+Bạn thấy phần mã `Forbidden` đó không? This means that you got temporarily banned for excessive amount of requests, because you didn't tweak `WebLimiterDelay` properly yet (assuming you get the same error code for all other requests as well). There could be other reasons listed there, such as `InternalServerError`, `ServiceUnavailable` and timeouts that indicate Steam maintenance/issues. You can always try to visit the link mentioned by ASF yourself and check if it works - if it doesn't, then you know why ASF can't access that either. If it does, and the same error doesn't go away after a day or two, it may be worth investigating and reporting.
 
 Before doing that you should **make sure that the error is worth reporting in the first place**. If it's mentioned in this FAQ, such as trading-related issue, then that's out. If it's temporary issue that happened once or twice, especially when your network was unstable or Steam was down - that's out. However, if you were able to reproduce your issue several times in a row, across 2 days, restarted ASF as well as your machine in the process and made sure that there is no FAQ entry here to help resolve it, then this may be worth asking about.
 

@@ -1,8 +1,8 @@
 # Giấy phép
 
-Trừ khi được quy định khác, ASF được cấp phép dưới **[Giấy phép Apache 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. Cho một cái nhìn tổng quan về những điều có thể và không thể làm, bạn có thể tham khảo **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
+Trừ khi được quy định khác, ASF được cấp phép dưới **[Giấy phép Apache 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. Để có cái nhìn tổng quan về những điều bạn có thể và không thể làm, bạn có thể tham khảo **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
 
-Giấy phép ASF rất dễ dãi và bạn được phép làm nhiều thứ hơn so với giấy phép chuẩn GPL, bao gồm sử dụng ASF trong các dự án thương mại mà không cần làm mã nguồn mở. Ngắn gọn, như đã nêu bởi tl;dr Legal:
+Giấy phép ASF rất dễ dãi và bạn được phép làm nhiều thứ hơn so với giấy phép chuẩn GPL, bao gồm sử dụng ASF trong các dự án thương mại mà không yêu cầu làm mã nguồn mở. Ngắn gọn, như đã nêu bởi tl;dr Legal:
 
 > Bạn có thể làm bất kì điều gì bạn thích với phần mềm, miễn là bạn bao gồm các thông báo yêu cầu. Giấy phép dễ dãi này chứa một giấy phép bằng sáng chế từ những người đóng góp cho mã nguồn.
 
@@ -28,6 +28,6 @@ Bạn **không thể**:
 - Khẳng định rằng phần mềm/dịch vụ của bạn **là** ASF
 - Nhắc tới phần mềm/dịch vụ của bạn như là **ASF**
 - Khẳng định rằng phần mềm/dịch vụ của bạn được cung cấp bởi ASF, nếu bạn **đã** thực hiện bất kỳ thay đổi nào tới mã nguồn
-- Sử dụng quảng cáo sai, chẳng hạn như khẳng định rằng ASF hoặc các nhà phát triển của nó được liên kết thẳng với phần mềm/dịch vụ của bạn
+- Sử dụng quảng cáo sai sự thật, chẳng hạn như khẳng định rằng ASF hoặc các nhà phát triển của nó được liên kết thẳng với phần mềm/dịch vụ của bạn
 
 Nếu vẫn còn đắn đo, vui lòng liên hệ với chúng tôi, chúng tôi sẽ sẵn lòng trả lời các câu hỏi pháp lý/cấp phép của bạn.
