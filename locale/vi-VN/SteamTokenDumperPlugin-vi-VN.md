@@ -1,12 +1,12 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin` (Phần mở rộng Xuất token Steam) là một **[phần mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** chính thức cho ASF được phát triển bởi chúng tôi, cho phép bạn đóng góp với dự án **[SteamDB](https://steamdb.info)** bằng cách chia sẻ token gói, token ứng dụng và khóa depot mà tài khoản Steam của bạn có quyền truy cập vào. Thông tin thêm về những dữ liệu được thu thập và vì sao SteamDB lại cần chúng có thể tìm thấy ở trên trang **[Token Dumper](https://steamdb.info/tokendumper)** (Trình xuất Token) của SteamDB. Phần dữ liệu đã được gửi đi không bao gồm các thông tin có thể nhạy cảm nào, và không gây ra rủi ro bảo mật/riêng tư nào, như đã được nhắc đến ở phần mô tả ở trên.
 
 ---
 
-## Enabling the plugin
+## Kích hoạt phần mở rộng
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF đã mang kèm sẵn `SteamTokenDumperPlugin` trong gói phát hành, nhưng mặc định thì phần mở rộng này không được kích hoạt. Bạn có thể kích hoạt phần mở rộng bằng cách chỉnh tùy chọn `SteamTokenDumperPluginEnabled` (Kích hoạt STDP) trong thuộc tính tùy chỉnh chung của ASF thành `true` (đúng), theo cú pháp JSON sau đây:
 
 ```json
 {
@@ -18,7 +18,7 @@ On the launch of the ASF program, the plugin will let you know whether it was en
 
 ---
 
-## Technical details
+## Thông tin kỹ thuật
 
 Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
 
@@ -28,7 +28,7 @@ The plugin uses a persistent cache database saved in `config/SteamTokenDumper.ca
 
 ---
 
-## Data
+## Dữ liệu
 
 ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
 
@@ -44,11 +44,11 @@ We recommend `!std ASF` in order to trigger refresh for all available bots. Howe
 
 ---
 
-## Advanced config
+## Tùy chỉnh nâng cao
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Phần mở rộng của chúng tôi hỗ trợ tùy chỉnh nâng cao, có thể giúp ích cho những người muốn chỉnh sửa thông số trong phần mở rộng này theo ý muốn của họ.
 
-The advanced config has the following structure located within `ASF.json`:
+Phần tùy chỉnh nâng cao có cấu trúc sau đây được nằm trong tệp tin `ASF.json`:
 
 ```json
 {
@@ -62,7 +62,7 @@ The advanced config has the following structure located within `ASF.json`:
 }
 ```
 
-All options are explained below:
+Mọi tùy chọn đều được giải thích dưới đây:
 
 ### `Enabled`
 
@@ -94,7 +94,7 @@ All options are explained below:
 
 ---
 
-## Further explanation
+## Giải thích thêm
 
 At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
 

@@ -3,8 +3,8 @@
 Trang này dành riêng cho cấu hình ASF. Nó được xem như một tài liệu hoàn chỉnh về `cấu hình`, cho phép bạn điều chỉnh ASF theo nhu cầu của bạn.
 
 * **[Giới thiệu](#introduction)**
-* **[Web-based ConfigGenerator](#web-based-configgenerator)**
-* **[ASF-ui configuration](#asf-ui-configuration)**
+* **[Trình tạo cấu hình ](#web-based-configgenerator)**
+* **[Cấu hình ASF-ui](#asf-ui-configuration)**
 * **[Cấu hình thủ công](#manual-configuration)**
 * **[Cấu hình chung](#global-config)**
 * **[Cấu hình bot](#bot-config)**
@@ -38,7 +38,7 @@ The usage is quite simple - select whether you want to generate `ASF` or `Bot` c
 
 ---
 
-## ASF-ui configuration
+## Cấu hình ASF-ui
 
 Our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC interface allows you to configure ASF as well, and is superior solution for reconfiguring ASF after generating the initial configs due to the fact that it can edit the configs in-place, as opposed to Web-based ConfigGenerator which generates them statically.
 
@@ -100,7 +100,7 @@ Global config is located in `ASF.json` file and has following structure:
 
 ---
 
-All options are explained below:
+Mọi tùy chọn đều được giải thích dưới đây:
 
 ### `AutoRestart`
 
@@ -228,7 +228,7 @@ While we recommend you to utilize GitHub since it offers monthly and one-time ti
 
 Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User/Status)**. You'll need to sign in with GitHub for confirming your identity, we ask only for read-only public information, which is your username. `LicenseID` is made out of 32 hexadecimal characters, such as `f6a0529813f74d119982eb4fe43a9a24`.
 
-**Ensure that you do not share your `LicenseID` with other people**. Since it's issued on personal basis, it might get revoked if it's leaked. If by any chance this happened to you accidentally, you can generate a new one from the same place.
+**Đảm bảo rằng bạn không chia sẻ `LicenseID` của bạn với những người khác**. Since it's issued on personal basis, it might get revoked if it's leaked. If by any chance this happened to you accidentally, you can generate a new one from the same place.
 
 Unless you want to enable extra ASF functionalities, there is no need for you to provide the license.
 
@@ -271,7 +271,7 @@ As a side note, this value is also used as load-balancing buffer in all ASF-sche
 
 `ImmutableHashSet<string>` type with default value of being empty. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -286,7 +286,7 @@ Unless you have a reason to edit this property, you should keep it at default.
 
 Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -314,16 +314,16 @@ Since the expectation of majority of the users is to have the process running at
 
 `byte flags` type with default value of `7`. This property defines Steam protocols that ASF will use when connecting to Steam servers, which are defined as below:
 
-| Value | Tên       | Mô tả                                                                                            |
-| ----- | --------- | ------------------------------------------------------------------------------------------------ |
-| 0     | Trống     | No protocol                                                                                      |
-| 1     | TCP       | **[Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)** |
-| 2     | UDP       | **[User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**               |
-| 4     | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                         |
+| Giá trị | Tên       | Mô tả                                                                                            |
+| ------- | --------- | ------------------------------------------------------------------------------------------------ |
+| 0       | Trống     | No protocol                                                                                      |
+| 1       | TCP       | **[Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)** |
+| 2       | UDP       | **[User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**               |
+| 4       | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                         |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option, and that option is invalid by itself.
 
-By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. Such measure could be needed if you're e.g. enabling only TCP traffic on your firewall and you do not want ASF to try connecting via UDP. However, unless you're debugging particular problem or issue, you almost always want to ensure that ASF is free to use any protocol that is currently supported and not just one or two. Unless you have a **strong** reason to edit this property, you should keep it at default.
+By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. Such measure could be needed if you're e.g. enabling only TCP traffic on your firewall and you do not want ASF to try connecting via UDP. However, unless you're debugging particular problem or issue, you almost always want to ensure that ASF is free to use any protocol that is currently supported and not just one or two. Trừ khi bạn có lý do **chắc chắn** để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -331,7 +331,7 @@ By default ASF will use all available Steam protocols as a measure for fighting 
 
 `byte` type with default value of `1`. This property defines update channel which is being used, either for auto-updates (if `UpdatePeriod` is greater than `0`), or update notifications (otherwise). Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. `Stable` channel is the default release channel, which should be used by majority of users. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. If you don't consider yourself advanced user, please stay with default `1` (`Stable`) update channel. `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. Check out ASF **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** if you'd like to learn more. You can also set `UpdateChannel` to `0` (`None`), if you want to completely remove all version checks. Setting `UpdateChannel` to `0` will entirely disable entire functionality related to updates, including `update` command. Using `None` channel is **strongly discouraged** due to exposing yourself to all sort of problems (mentioned in `UpdatePeriod` description below).
 
-**Unless you know what you're doing**, we **strongly** recommend to keep it at default.
+**Trừ khi bạn biết bạn đang làm gì**, chúng tôi **cực kì** khuyên bạn để nó theo giá trị mặc định.
 
 ---
 
@@ -341,7 +341,7 @@ By default ASF will use all available Steam protocols as a measure for fighting 
 
 Update process of ASF involves update of entire folder structure that ASF is using, but without touching your own configs or databases located in `config` directory - this means that any extra files unrelated to ASF in its directory can be lost during update. Default value of `24` is a good balance between unnecessary checks, and ASF that is fresh enough.
 
-Unless you have a **strong** reason to disable this feature, you should keep auto-updates enabled within reasonable `UpdatePeriod` **for your own good**. This is not only because we don't support anything but latest stable ASF release, but also because **we give our security guarantee only for latest version**. If you're using outdated ASF version then you're intentionally exposing yourself to all kind of issues, from small bugs, through broken functionality, ending with **[permanent Steam account suspensions](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#did-somebody-get-banned-for-it)**, so we **strongly recommend**, for your own good, to always ensure that your ASF version is up to date. Auto-updates allow us to react quickly to all kind of issues by disabling or patching problematic code before it can escalate - if you opt out of it, you lose all of our security guarantees and risk consequences from running code that could be potentially harmful, not only to Steam network, but also (by definition) to your own Steam account.
+Trừ khi bạn có lý do **chắc chắn** để tắt đi chức năng này, bạn nên để tùy chỉnh cập nhật tự động được bật trong `UpdatePeriod` (khoảng thời gian cập nhật) có lý **vì lợi ích của bạn**. This is not only because we don't support anything but latest stable ASF release, but also because **we give our security guarantee only for latest version**. If you're using outdated ASF version then you're intentionally exposing yourself to all kind of issues, from small bugs, through broken functionality, ending with **[permanent Steam account suspensions](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#did-somebody-get-banned-for-it)**, so we **strongly recommend**, for your own good, to always ensure that your ASF version is up to date. Auto-updates allow us to react quickly to all kind of issues by disabling or patching problematic code before it can escalate - if you opt out of it, you lose all of our security guarantees and risk consequences from running code that could be potentially harmful, not only to Steam network, but also (by definition) to your own Steam account.
 
 ---
 
@@ -353,7 +353,7 @@ Default value was set based on assumption that ASF is the only tool accessing St
 
 In general, lowering `WebLimiterDelay` under default value is **strongly discouraged** as it could lead to various IP-related blocks, some of which are possible to be permanent. Default value is good enough for running a single ASF instance on the server, as well as using ASF in normal scenario along with original Steam client. It should be correct for majority of usages, and you should only increase it (never lower it). In short, global number of all requests sent from a single IP to a single Steam domain should never exceed more than 1 request per `300` ms.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -369,7 +369,7 @@ If your proxy requires user authentication, you will also need to set up `WebPro
 
 Right now ASF uses web proxy only for `http` and `https` requests, which **do not** include internal Steam network communication done within ASF's internal Steam client. There are currently no plans for supporting that, mainly due to missing **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)** functionality. If you need/want it to happen, I'd suggest starting from there.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -377,7 +377,7 @@ Unless you have a reason to edit this property, you should keep it at default.
 
 `string` type with default value of `null`. This property defines password field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -385,7 +385,7 @@ Unless you have a reason to edit this property, you should keep it at default.
 
 `string` type with default value of `null`. This property defines username field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -395,7 +395,7 @@ As you should know already, every bot should have its own config based on exampl
 
 **Notice:** Bot can't be named `ASF` (as that keyword is reserved for global config), ASF will also ignore all configuration files starting with a dot.
 
-The bot config has following structure:
+Cấu hình bot có cấu trúc sau đây:
 
 ```json
 {
@@ -448,15 +448,15 @@ This option is recommended only for alt accounts, as it's very likely that you d
 
 `byte flags` type with default value of `0`. This property defines ASF bot-like behaviour during various events, and is defined as below:
 
-| Value | Tên                           | Mô tả                                                                                                    |
-| ----- | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 0     | Trống                         | No special bot behaviour, the least invasive mode, default                                               |
-| 1     | RejectInvalidFriendInvites    | Will cause ASF to reject (instead of ignoring) invalid friend invites                                    |
-| 2     | RejectInvalidTrades           | Will cause ASF to reject (instead of ignoring) invalid trade offers                                      |
-| 4     | RejectInvalidGroupInvites     | Will cause ASF to reject (instead of ignoring) invalid group invites                                     |
-| 8     | DismissInventoryNotifications | Will cause ASF to automatically dismiss all inventory notifications                                      |
-| 16    | MarkReceivedMessagesAsRead    | Will cause ASF to automatically mark all received messages as read                                       |
-| 32    | MarkBotMessagesAsRead         | Will cause ASF to automatically mark messages from other ASF bots (running in the same instance) as read |
+| Giá trị | Tên                           | Mô tả                                                                                                    |
+| ------- | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 0       | Trống                         | Không hành vi bot đặc biệt nào, chế độ ít xâm lấn nhất, mặc định                                         |
+| 1       | RejectInvalidFriendInvites    | Will cause ASF to reject (instead of ignoring) invalid friend invites                                    |
+| 2       | RejectInvalidTrades           | Will cause ASF to reject (instead of ignoring) invalid trade offers                                      |
+| 4       | RejectInvalidGroupInvites     | Will cause ASF to reject (instead of ignoring) invalid group invites                                     |
+| 4       | DismissInventoryNotifications | Will cause ASF to automatically dismiss all inventory notifications                                      |
+| 16      | MarkReceivedMessagesAsRead    | Will cause ASF to automatically mark all received messages as read                                       |
+| 32      | MarkBotMessagesAsRead         | Will cause ASF to automatically mark messages from other ASF bots (running in the same instance) as read |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
@@ -476,7 +476,7 @@ Invalid group invite is an invite that doesn't come from `SteamMasterClanID` gro
 
 `MarkBotMessagesAsRead` works in a similar manner by marking only bot messages as read. However, keep in mind that when using that option on group chats with your bots and other people, Steam implementation of acknowledging chat message **also** acknowledges all messages that happened **before** the one you decided to mark, so if by any chance you don't want to miss unrelated message that happened in-between, you typically want to avoid using this feature. Obviously, it's also risky when you have multiple primary accounts (e.g. from different users) running in the same ASF instance, as you can also miss their normal out-of-ASF messages.
 
-If you're unsure how to configure this option, it's best to leave it at default.
+Nếu bạn không rõ cách chỉnh tùy chọn này, tốt nhất nên để nó theo giá trị mặc định.
 
 ---
 
@@ -486,10 +486,10 @@ If you're unsure how to configure this option, it's best to leave it at default.
 
 As of today, the following item types are supported in this setting:
 
-| Value | Tên             | Mô tả                                                         |
-| ----- | --------------- | ------------------------------------------------------------- |
-| 3     | FoilTradingCard | Foil variant of `TradingCard`                                 |
-| 5     | TradingCard     | Steam trading card, being used for crafting badges (non-foil) |
+| Giá trị | Tên             | Mô tả                                                         |
+| ------- | --------------- | ------------------------------------------------------------- |
+| 3       | FoilTradingCard | Foil variant of `TradingCard`                                 |
+| 5       | TradingCard     | Steam trading card, being used for crafting badges (non-foil) |
 
 Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
 
@@ -501,7 +501,7 @@ If you're unsure how to configure this option, it's best to leave it at default.
 
 ### `CustomGamePlayedWhileFarming`
 
-`string` type with default value of `null`. When ASF is farming, it can display itself as "Playing non-steam game: `CustomGamePlayedWhileFarming`" instead of currently farmed game. This can be useful if you would like to let your friends know that you're farming, yet you don't want to use `OnlineStatus` of `Offline`. Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. In particular, custom name will not display in `Complex` farming algorithm if ASF fills all `32` slots with games requiring hours to be bumped. Default value of `null` disables this feature.
+`string` type with default value of `null`. When ASF is farming, it can display itself as "Playing non-steam game: `CustomGamePlayedWhileFarming`" instead of currently farmed game. This can be useful if you would like to let your friends know that you're farming, yet you don't want to use `OnlineStatus` of `Offline`. Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. In particular, custom name will not display in `Complex` farming algorithm if ASF fills all `32` slots with games requiring hours to be bumped. Giá trị mặc định là `null` sẽ tắt chức năng này.
 
 ASF provides a few special variables that you can optionally use in your text. `{0}` will be replaced by ASF with `AppID` of currently farmed game(s), while `{1}` will be replaced by ASF with `GameName` of currently farmed game(s).
 
@@ -509,7 +509,7 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 ### `CustomGamePlayedWhileIdle`
 
-`string` type with default value of `null`. Similar to `CustomGamePlayedWhileFarming`, but for the situation when ASF has nothing to do (as account is fully farmed). Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. If you're using `GamesPlayedWhileIdle` together with this option, then keep in mind that `GamesPlayedWhileIdle` get priority, therefore you can't declare more than `31` of them, as otherwise `CustomGamePlayedWhileIdle` will not be able to occupy the slot for custom name. Default value of `null` disables this feature.
+`string` type with default value of `null`. Similar to `CustomGamePlayedWhileFarming`, but for the situation when ASF has nothing to do (as account is fully farmed). Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. If you're using `GamesPlayedWhileIdle` together with this option, then keep in mind that `GamesPlayedWhileIdle` get priority, therefore you can't declare more than `31` of them, as otherwise `CustomGamePlayedWhileIdle` will not be able to occupy the slot for custom name. Giá trị mặc định là `null` sẽ tắt chức năng này.
 
 ---
 
@@ -523,24 +523,24 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableList<byte>` type with default value of being empty. This property defines the **preferred** farming order used by ASF for given bot account. Currently there are following farming orders available:
 
-| Value | Tên                       | Mô tả                                                                            |
-| ----- | ------------------------- | -------------------------------------------------------------------------------- |
-| 0     | Unordered                 | No sorting, slightly improving CPU performance                                   |
-| 1     | AppIDsAscending           | Try to farm games with lowest `appIDs` first                                     |
-| 2     | AppIDsDescending          | Try to farm games with highest `appIDs` first                                    |
-| 3     | CardDropsAscending        | Try to farm games with lowest number of card drops remaining first               |
-| 4     | CardDropsDescending       | Try to farm games with highest number of card drops remaining first              |
-| 5     | HoursAscending            | Try to farm games with lowest number of hours played first                       |
-| 6     | HoursDescending           | Try to farm games with highest number of hours played first                      |
-| 7     | NamesAscending            | Try to farm games in alphabetical order, starting from A                         |
-| 8     | NamesDescending           | Try to farm games in reverse alphabetical order, starting from Z                 |
-| 9     | Random                    | Try to farm games in totally random order (different on each run of the program) |
-| 10    | BadgeLevelsAscending      | Try to farm games with lowest badge levels first                                 |
-| 11    | BadgeLevelsDescending     | Try to farm games with highest badge levels first                                |
-| 12    | RedeemDateTimesAscending  | Try to farm oldest games on our account first                                    |
-| 13    | RedeemDateTimesDescending | Try to farm newest games on our account first                                    |
-| 14    | MarketableAscending       | Try to farm games with unmarketable card drops first                             |
-| 15    | MarketableDescending      | Try to farm games with marketable card drops first                               |
+| Giá trị | Tên                       | Mô tả                                                                                       |
+| ------- | ------------------------- | ------------------------------------------------------------------------------------------- |
+| 0       | Unordered                 | Không sắp xếp gì, cải thiện hiệu suất CPU một chút                                          |
+| 1       | AppIDsAscending           | Cố cày trò chơi với giá trị `appIDs` thấp nhất trước                                        |
+| 2       | AppIDsDescending          | Cố cày trò chơi với giá trị `appIDs` cao nhất trước                                         |
+| 3       | CardDropsAscending        | Cố cày trò chơi với số lần rớt thẻ thấp nhất trước                                          |
+| 4       | CardDropsDescending       | Cố cày trò chơi với số lần rớt thẻ cao nhất trước                                           |
+| 5       | HoursAscending            | Cố cày trò chơi với số giờ chơi thấp nhất trước                                             |
+| 6       | HoursDescending           | Cố cày trò chơi với số giờ chơi cao nhất trước                                              |
+| 7       | NamesAscending            | Cố cày trò chơi theo thứ tự bảng chữ cái, bắt đầu từ A                                      |
+| 8       | NamesDescending           | Cố cày trò chơi theo thứ tự bảng chữ cái ngược, bắt đầu từ Z                                |
+| 9       | Random                    | Cố cày trò chơi theo thứ tự hoàn toàn ngẫu nhiên (khác biệt theo mỗi lần chạy của phần mềm) |
+| 10      | BadgeLevelsAscending      | Cố cày trò chơi với cấp độ huy hiệu thấp nhất trước                                         |
+| 11      | BadgeLevelsDescending     | Cố cày trò chơi với cấp độ huy hiệu cao nhất trước                                          |
+| 12      | RedeemDateTimesAscending  | Cố cày trò chơi cũ nhất trên tài khoản của chúng ta trước                                   |
+| 13      | RedeemDateTimesDescending | Cố cày trò chơi mới nhất trên tài khoản của chúng ta trước                                  |
+| 14      | MarketableAscending       | Cố cày trò chơi với với thẻ rớt không thể bán được trước                                    |
+| 15      | MarketableDescending      | Cố cày trò chơi với với thẻ rớt có thể bán được trước                                       |
 
 Since this property is an array, it allows you to use several different settings in your fixed order. For example, you can include values of `15`, `11` and `7` in order to sort by marketable games first, then by those with highest badge level, and finally alphabetically. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). Majority of people will probably use just one order out of all of them, but in case you want to, you can also sort further by extra parameters.
 
@@ -554,21 +554,21 @@ There is also farming priority queue that is accessible through `fq` **[commands
 
 `byte flags` type with default value of `0`. This property defines ASF behaviour related to farming, and is defined as below:
 
-| Value | Tên                       |
-| ----- | ------------------------- |
-| 0     | Trống                     |
-| 1     | FarmingPausedByDefault    |
-| 2     | ShutdownOnFarmingFinished |
-| 4     | SendOnFarmingFinished     |
-| 8     | FarmPriorityQueueOnly     |
-| 16    | SkipRefundableGames       |
-| 32    | SkipUnplayedGames         |
-| 64    | EnableRiskyCardsDiscovery |
-| 128   | AutoSteamSaleEvent        |
+| Giá trị | Tên                       |
+| ------- | ------------------------- |
+| 0       | Trống                     |
+| 1       | FarmingPausedByDefault    |
+| 2       | ShutdownOnFarmingFinished |
+| 4       | SendOnFarmingFinished     |
+| 8       | FarmPriorityQueueOnly     |
+| 16      | SkipRefundableGames       |
+| 32      | SkipUnplayedGames         |
+| 64      | EnableRiskyCardsDiscovery |
+| 128     | AutoSteamSaleEvent        |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
-All of the options are described below.
+Mọi tùy chọn đã được mô tả ở dưới.
 
 `FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
@@ -588,7 +588,7 @@ This option makes the most sense to be combined with `ShutdownIfPossible`, so wh
 
 This option is called "risky" for a very good reason - it's extremely slow and requires significant amount of resources (including network requests) for operation, therefore it's **not recommended** to be enabled, and especially in long-term. You should use this option only if you previously determined that your account suffers from being unable to load badge pages and ASF can't operate on it, always failing to load necessary information to start the process. Even if we made our best to optimize the process as much as possible, it's still possible for this option to backfire, and it might cause unwanted outcomes, such as temporary and maybe even permanent bans from Steam side for sending too many requests and otherwise causing overhead on Steam servers. Therefore, we warn you in advance and we're offering this option with absolutely no guarantees, you're using it at your own risk.
 
-`AutoSteamSaleEvent` allows you to claim additional cards during Steam summer/winter sale events from browsing discovery queue each day. When this option is enabled, ASF will automatically check Steam discovery queue each `8` hours (starting in one hour since program start), and clear it if needed. This option is not recommended if you want to do that action yourself, and typically it should make sense only on bot accounts. Please note that due to constant Valve issues, changes and problems, **we give no guarantee whether this function will work properly**, therefore it's entirely possible that this option **will not work at all**. We do not accept **any** bug reports, neither support requests for this option. It's offered with absolutely no guarantees, you're using it at your own risk.
+`AutoSteamSaleEvent` allows you to claim additional cards during Steam summer/winter sale events from browsing discovery queue each day. When this option is enabled, ASF will automatically check Steam discovery queue each `8` hours (starting in one hour since program start), and clear it if needed. This option is not recommended if you want to do that action yourself, and typically it should make sense only on bot accounts. Please note that due to constant Valve issues, changes and problems, **we give no guarantee whether this function will work properly**, therefore it's entirely possible that this option **will not work at all**. Chúng tôi sẽ không chấp nhận báo cáo lỗi, hoặc yêu cầu trợ giúp **bất kì** cho tùy chọn này. It's offered with absolutely no guarantees, you're using it at your own risk.
 
 ---
 
@@ -608,25 +608,25 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 `ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam item types. This property defines ASF behaviour when looting - both manual, using a **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, as well as automatic one, through one or more configuration properties. ASF will ensure that only items from `LootableTypes` will be included in a trade offer, therefore this property allows you to choose what you want to receive in a trade offer that is being sent to you.
 
-| Value | Tên                   | Mô tả                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
+| Giá trị | Tên                   | Mô tả                                                         |
+| ------- | --------------------- | ------------------------------------------------------------- |
+| 0       | Unknown               | Every type that doesn't fit in any of the below               |
+| 1       | BoosterPack           | Booster pack containing 3 random cards from a game            |
+| 2       | Emoticon              | Emoticon to use in Steam Chat                                 |
+| 3       | FoilTradingCard       | Foil variant of `TradingCard`                                 |
+| 4       | ProfileBackground     | Profile background to use on your Steam profile               |
+| 5       | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
+| 6       | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
+| 7       | SaleItem              | Special items awarded during Steam sales                      |
+| 8       | Consumable            | Special consumable items that disappear after being used      |
+| 9       | ProfileModifier       | Special items that can modify Steam profile appearance        |
+| 10      | Sticker               | Special items that can be used on Steam chat                  |
+| 11      | ChatEffect            | Special items that can be used on Steam chat                  |
+| 12      | MiniProfileBackground | Special background for Steam profile                          |
+| 13      | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
+| 14      | AnimatedAvatar        | Special animated avatar for Steam profile                     |
+| 15      | KeyboardSkin          | Special keyboard skin for Steam deck                          |
+| 16      | StartupVideo          | Special startup video for Steam deck                          |
 
 Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
 
@@ -638,31 +638,31 @@ Default ASF setting is based on the most common usage of the bot, with looting o
 
 `ImmutableHashSet<byte>` type with default value of `5` Steam item types. This property defines which Steam item types are permitted to be matched when `SteamTradeMatcher` option in `TradingPreferences` is enabled. Types are defined as below:
 
-| Value | Tên                   | Mô tả                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
+| Giá trị | Tên                   | Mô tả                                                         |
+| ------- | --------------------- | ------------------------------------------------------------- |
+| 0       | Unknown               | Every type that doesn't fit in any of the below               |
+| 1       | BoosterPack           | Booster pack containing 3 random cards from a game            |
+| 2       | Emoticon              | Emoticon to use in Steam Chat                                 |
+| 3       | FoilTradingCard       | Foil variant of `TradingCard`                                 |
+| 4       | ProfileBackground     | Profile background to use on your Steam profile               |
+| 5       | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
+| 6       | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
+| 7       | SaleItem              | Special items awarded during Steam sales                      |
+| 8       | Consumable            | Special consumable items that disappear after being used      |
+| 9       | ProfileModifier       | Special items that can modify Steam profile appearance        |
+| 10      | Sticker               | Special items that can be used on Steam chat                  |
+| 11      | ChatEffect            | Special items that can be used on Steam chat                  |
+| 12      | MiniProfileBackground | Special background for Steam profile                          |
+| 13      | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
+| 14      | AnimatedAvatar        | Special animated avatar for Steam profile                     |
+| 15      | KeyboardSkin          | Special keyboard skin for Steam deck                          |
+| 16      | StartupVideo          | Special startup video for Steam deck                          |
 
 Of course, types that you should use for this property typically include only `2`, `3`, `4` and `5`, as only those types are supported by STM. ASF includes proper logic for discovering rarity of the items, therefore it's also safe to match emoticons or backgrounds, as ASF will properly consider fair only those items from the same game and type, that also share the same rarity.
 
 Please note that **ASF is not a trading bot** and **will NOT care about the market price**. If you don't consider items of the same rarity from the same set to be the same price-wise, then this option is NOT for you. Please evaluate twice if you understand and agree with this statement before you decide to change this setting.
 
-Unless you know what you're doing, you should keep it with default value of `5`.
+Trừ khi bạn biết bạn đang làm gì, bạn nên để nó theo giá trị mặc định là `5`.
 
 ---
 
@@ -682,7 +682,7 @@ Please notice that this property is `flags` field, therefore it's possible to ch
 
 The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
 
-If you're not sure how to set this property, leave it with default value of `0`.
+Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
 ---
 
@@ -697,7 +697,7 @@ If you're not sure how to set this property, leave it with default value of `0`.
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
-If you're not sure how to set this property, leave it with default value of `0`.
+Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
 ---
 
@@ -705,18 +705,18 @@ If you're not sure how to set this property, leave it with default value of `0`.
 
 `byte` type with default value of `1`. This property specifies Steam community status that the bot will be announced with after logging in to Steam network. Currently you can choose one of below statuses:
 
-| Value | Tên            |
-| ----- | -------------- |
-| 0     | Offline        |
-| 1     | Online         |
-| 2     | Busy           |
-| 3     | Away           |
-| 4     | Snooze         |
-| 5     | LookingToTrade |
-| 6     | LookingToPlay  |
-| 7     | Invisible      |
+| Giá trị | Tên                 |
+| ------- | ------------------- |
+| 0       | Offline (Rời mạng)  |
+| 1       | Online (Trên mạng)  |
+| 2       | Busy                |
+| 3       | Away (Rời máy)      |
+| 4       | Snooze              |
+| 5       | LookingToTrade      |
+| 6       | LookingToPlay       |
+| 7       | Invisible (Vô hình) |
 
-`Offline` status is extremely useful for primary accounts. As you should know, farming a game actually shows your steam status as "Playing game: XXX", which can be misleading to your friends, confusing them that you're playing a game while actually you're only farming it. Using `Offline` status solves that issue - your account will never be shown as "in-game" when you're farming steam cards with ASF. This is possible thanks to the fact that ASF does not have to sign in into Steam Community in order to work properly, so we're in fact playing those games, connected to Steam network, but without announcing our online presence at all. Keep in mind that played games using offline status will still count towards your playtime, and show as "recently played" on your profile.
+Trạng thái`Rời mạng` cực kì hữu ích cho tài khoản chính. As you should know, farming a game actually shows your steam status as "Playing game: XXX", which can be misleading to your friends, confusing them that you're playing a game while actually you're only farming it. Using `Offline` status solves that issue - your account will never be shown as "in-game" when you're farming steam cards with ASF. This is possible thanks to the fact that ASF does not have to sign in into Steam Community in order to work properly, so we're in fact playing those games, connected to Steam network, but without announcing our online presence at all. Keep in mind that played games using offline status will still count towards your playtime, and show as "recently played" on your profile.
 
 In addition to that, this feature is also important if you want to receive notifications and unread messages when ASF is running, while not keeping Steam client open at the same time. This is because ASF acts as a Steam client itself, and whether ASF would like it or not, Steam broadcasts all those messages and other events to it. This is not a problem if you have both ASF and your own Steam client running, as both clients receive exactly the same events. However, if just ASF is running, Steam network could mark certain events and messages as "delivered", despite of your traditional Steam client not receiving it due to not being present. Offline status also solves this problem, as ASF is never considered for any community events in this case, so all unread messages and other events will be properly marked as unread when you come back.
 
@@ -724,7 +724,7 @@ It's important to note that ASF running on `Offline` mode will **not** be able t
 
 However, there is one catch with `Invisible` mode - it doesn't go well with primary accounts. This is because **any** Steam session that is currently online **exposes** the status, even if ASF itself does not. This is caused by the current limitation/bug of the Steam network that isn't possible to be fixed on ASF side, so if you want to use `Invisible` mode you will also need to ensure that **all** other sessions to the same account use `Invisible` mode as well. This will be the case on alt accounts where ASF is hopefully the only active session, but on primary accounts you'll almost always prefer to show as `Online` to your friends, hiding only ASF activity, and in this case `Invisible` mode will be entirely useless for you (we recommend to use `Offline` mode instead). Hopefully this limitation/bug will be eventually solved in the future by Valve, but I wouldn't expect that to happen anytime soon...
 
-If you're unsure how to set up this property, it's recommended to use a value of `0` (`Offline`) for primary accounts, and default `1` (`Online`) otherwise.
+Nếu bạn không chắc về cách đặt thuộc tính này, chúng tôi đề xuất đặt giá trị `0` (`Rời mạng`) cho tài khoản chính, và nếu không thì đặt mặc định là `1` (`Trên mạng`).
 
 ---
 
@@ -740,13 +740,13 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 `byte flags` type with default value of `0`. This property defines ASF behaviour when redeeming cd-keys, and is defined as below:
 
-| Value | Tên                                | Mô tả                                                                                                                           |
-| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Trống                              | No special redeeming preferences, default                                                                                       |
-| 1     | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
-| 2     | Distributing                       | Distribute all keys among itself and other bots                                                                                 |
-| 4     | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
-| 8     | AssumeWalletKeyOnBadActivationCode | Assume that `BadActivationCode` keys are equal to `CannotRedeemCodeFromClient`, and therefore try to redeem them as wallet keys |
+| Giá trị | Tên                                | Mô tả                                                                                                                           |
+| ------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | None (Không có)                    | No special redeeming preferences, default                                                                                       |
+| 1       | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
+| 2       | Distributing                       | Phân phối tất cả mã kích hoạt với chính nó và các bot khác                                                                      |
+| 4       | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
+| 8       | AssumeWalletKeyOnBadActivationCode | Assume that `BadActivationCode` keys are equal to `CannotRedeemCodeFromClient`, and therefore try to redeem them as wallet keys |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
@@ -770,17 +770,17 @@ Also keep in mind that you can't forward or distribute keys to bots that you do 
 
 `byte flags` type with default value of `3`. This property defines per-bot ASF behaviour when it comes to communication with remote, third-party services, and is defined as below:
 
-| Value | Tên           | Mô tả                                                                                                                                                                                                                                                             |
-| ----- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Trống         | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
-| 1     | SteamGroup    | Allows communication with **[ASF's Steam group](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                     |
-| 2     | PublicListing | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
+| Giá trị | Tên                     | Mô tả                                                                                                                                                                                                                                                             |
+| ------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Trống                   | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
+| 1       | SteamGroup (Nhóm Steam) | Cho phép giao tiếp với **[nhóm Steam của ASF](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                       |
+| 2       | PublicListing           | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 This option doesn't include every third-party communication offered by ASF, only those that are not implied by other settings. For example, if you've enabled ASF's auto-updates, ASF will communicate with both GitHub (for downloads) and our server (for checksum verification), as per your configuration. Likewise, enabling `MatchActively` in **[`TradingPreferences`](#tradingpreferences)** implies communication with our server to fetch listed bots, which is required for that functionality.
 
-Further explanation on this subject is available in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. Unless you have a reason to edit this property, you should keep it at default.
+Further explanation on this subject is available in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. Trừ khi bạn có lý do để chỉnh sửa thuộc tính này, bạn nên để nó theo giá trị mặc định.
 
 ---
 
@@ -830,12 +830,12 @@ In order to find your token, as logged in user with `Master` permission, navigat
 
 `ImmutableDictionary<ulong, byte>` type with default value of being empty. This property is a dictionary property which maps given Steam user identified by his 64-bit steam ID, to `byte` number that specifies his permission in ASF instance. Currently available bot permissions in ASF are defined as:
 
-| Value | Tên           | Mô tả                                                                                                                                                                                              |
-| ----- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Trống         | No special permission, this is mainly a reference value that is assigned to steam IDs missing in this dictionary - there is no need to define anybody with this permission                         |
-| 1     | FamilySharing | Provides minimum access for family sharing users. Once again, this is mainly a reference value since ASF is capable of automatically discovering steam IDs that we permitted for using our library |
-| 2     | Operator      | Provides basic access to given bot instances, mainly adding licenses and redeeming keys                                                                                                            |
-| 3     | Master        | Provides full access to given bot instance                                                                                                                                                         |
+| Giá trị | Tên           | Mô tả                                                                                                                                                                                              |
+| ------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Trống         | No special permission, this is mainly a reference value that is assigned to steam IDs missing in this dictionary - there is no need to define anybody with this permission                         |
+| 1       | FamilySharing | Provides minimum access for family sharing users. Once again, this is mainly a reference value since ASF is capable of automatically discovering steam IDs that we permitted for using our library |
+| 2       | Operator      | Provides basic access to given bot instances, mainly adding licenses and redeeming keys                                                                                                            |
+| 3       | Master        | Provides full access to given bot instance                                                                                                                                                         |
 
 In short, this property allows you to handle permissions for given users. Permissions are important mainly for access to ASF **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, but also for enabling many ASF features, such as accepting trades. For example you may want to set your own account as `Master`, and give `Operator` access to 2-3 of your friends so they can easily redeem keys for your bot with ASF, while **not** being eligible e.g. for stopping it. Thanks to that you can easily assign permissions to given users and let them use your bot to some specified by you degree.
 
@@ -855,14 +855,14 @@ It's nice to note that there is one more extra `Owner` permission, which is decl
 
 `byte flags` type with default value of `0`. This property defines ASF behaviour when in trading, and is defined as below:
 
-| Value | Tên                 | Mô tả                                                                                                                                                                                                                 |
-| ----- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Trống               | No special trading preferences, default                                                                                                                                                                               |
-| 1     | AcceptDonations     | Accepts trades in which we're not losing anything                                                                                                                                                                     |
-| 2     | SteamTradeMatcher   | Passively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** for more info                  |
-| 4     | MatchEverything     | Requires `SteamTradeMatcher` to be set, and in combination with it - also accepts bad trades in addition to good and neutral ones                                                                                     |
-| 8     | DontAcceptBotTrades | Doesn't automatically accept `loot` trades from other bot instances                                                                                                                                                   |
-| 16    | MatchActively       | Actively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** for more info |
+| Giá trị | Tên                 | Mô tả                                                                                                                                                                                                                 |
+| ------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Trống               | No special trading preferences, default                                                                                                                                                                               |
+| 1       | AcceptDonations     | Accepts trades in which we're not losing anything                                                                                                                                                                     |
+| 2       | SteamTradeMatcher   | Passively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** for more info                  |
+| 4       | MatchEverything     | Requires `SteamTradeMatcher` to be set, and in combination with it - also accepts bad trades in addition to good and neutral ones                                                                                     |
+| 8       | DontAcceptBotTrades | Doesn't automatically accept `loot` trades from other bot instances                                                                                                                                                   |
+| 16      | MatchActively       | Actively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** for more info |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
@@ -874,25 +874,25 @@ For further explanation of ASF trading logic, and description of every available
 
 `ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam item types. This property defines which Steam item types will be considered for transfering between bots, during `transfer` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. ASF will ensure that only items from `TransferableTypes` will be included in a trade offer, therefore this property allows you to choose what you want to receive in a trade offer that is being sent to one of your bots.
 
-| Value | Tên                   | Mô tả                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
+| Giá trị | Tên                   | Mô tả                                                         |
+| ------- | --------------------- | ------------------------------------------------------------- |
+| 0       | Unknown               | Every type that doesn't fit in any of the below               |
+| 1       | BoosterPack           | Booster pack containing 3 random cards from a game            |
+| 2       | Emoticon              | Emoticon to use in Steam Chat                                 |
+| 3       | FoilTradingCard       | Foil variant of `TradingCard`                                 |
+| 4       | ProfileBackground     | Profile background to use on your Steam profile               |
+| 5       | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
+| 6       | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
+| 7       | SaleItem              | Special items awarded during Steam sales                      |
+| 8       | Consumable            | Special consumable items that disappear after being used      |
+| 9       | ProfileModifier       | Special items that can modify Steam profile appearance        |
+| 10      | Sticker               | Special items that can be used on Steam chat                  |
+| 11      | ChatEffect            | Special items that can be used on Steam chat                  |
+| 12      | MiniProfileBackground | Special background for Steam profile                          |
+| 13      | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
+| 14      | AnimatedAvatar        | Special animated avatar for Steam profile                     |
+| 15      | KeyboardSkin          | Special keyboard skin for Steam deck                          |
+| 16      | StartupVideo          | Special startup video for Steam deck                          |
 
 Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
 
@@ -906,7 +906,7 @@ Default ASF setting is based on the most common usage of the bot, with transferi
 
 Login keys are used by default for your convenience, so you don't need to input `SteamPassword`, SteamGuard or 2FA code (when not using **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**) on each login. It's also superior alternative since login key can be used only for a single time and does not reveal your original password in any way. Exactly the same method is being used by your original Steam client, which saves your account name and login key for your next logon attempt, effectively being the same as using `SteamLogin` with `UseLoginKeys` and empty `SteamPassword` in ASF.
 
-However, some people could be concerned even about this little detail, therefore this option is available here for you if you'd like to ensure that ASF won't store any kind of token that would allow resuming previous session after being closed, which will result in full authentication being mandatory on each login attempt. Disabling this option will work exactly the same as not checking "remember me" in official Steam client. Unless you know what you're doing, you should keep it with default value of `true`.
+However, some people could be concerned even about this little detail, therefore this option is available here for you if you'd like to ensure that ASF won't store any kind of token that would allow resuming previous session after being closed, which will result in full authentication being mandatory on each login attempt. Disabling this option will work exactly the same as not checking "remember me" in official Steam client. Trừ khi bạn biết bạn đang làm gì, bạn nên để nó theo giá trị mặc định là `true`.
 
 ---
 
@@ -924,7 +924,7 @@ However, some people could be concerned even about this little detail, therefore
 | `5`   | MobileChat     | Steam mobile chat app     |
 | `6`   | EmbeddedClient |                           |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
+Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
 ---
 
@@ -980,19 +980,19 @@ Types used by ASF are native C# types, which are specified below:
 
 `bool` - Boolean type accepting only `true` and `false` values.
 
-Example: `"Enabled": true`
+Ví dụ: `"Enabled": true`
 
 ---
 
 `byte` - Unsigned byte type, accepting only integers from `0` to `255` (inclusive).
 
-Example: `"ConnectionTimeout": 90`
+Ví dụ: `"ConnectionTimeout": 90`
 
 ---
 
 `ushort` - Unsigned short type, accepting only integers from `0` to `65535` (inclusive).
 
-Example: `"WebLimiterDelay": 300`
+Ví dụ: `"WebLimiterDelay": 300`
 
 ---
 
@@ -1002,37 +1002,37 @@ Example: `"WebLimiterDelay": 300`
 
 `ulong` - Unsigned long integer type, accepting only integers from `0` to `18446744073709551615` (inclusive).
 
-Example: `"SteamMasterClanID": 103582791440160998`
+Ví dụ: `"SteamMasterClanID": 103582791440160998`
 
 ---
 
 `string` - String type, accepting any sequence of characters, including empty sequence `""` and `null`. Empty sequence and `null` value are treated the same by ASF, so it's up to your preference which one you want to use (we stick with `null`).
 
-Examples: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountName"`
+Ví dụ: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountName"`
 
 ---
 
 `Guid?` - Nullable UUID type, in JSON encoded as string. UUID is made out of 32 hexadecimal characters, in range from `0` to `9` and `a` to `f`. ASF accepts variety of valid formats - lowercase, uppercase, with and without dashes. In addition to valid UUID, since this property is nullable, a special value of `null` is accepted to indicate lack of UUID to provide.
 
-Examples: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
+Ví dụ: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
 
 ---
 
 `ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. In JSON, it's defined as array of elements in given `valueType`. ASF uses `List` to indicate that given property supports multiple values and that their order might be relevant.
 
-Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Ví dụ ccho `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
 `ImmutableHashSet<valueType>` - Immutable collection (set) of unique values in given `valueType`. In JSON, it's defined as array of elements in given `valueType`. ASF uses `HashSet` to indicate that given property makes sense only for unique values and that their order doesn't matter, therefore it'll intentionally ignore any potential duplicates during parsing (if you happened to supply them anyway).
 
-Example for `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
+Ví dụ cho `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
 `ImmutableDictionary<keyType, valueType>` - Immutable dictionary (map) that maps a unique key specified in its `keyType`, to value specified in its `valueType`. In JSON, it's defined as an object with key-value pairs. Keep in mind that `keyType` is always quoted in this case, even if it's value type such as `ulong`. There is also a strict requirement of the key being unique across the map, this time enforced by JSON as well.
 
-Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
+Ví dụ cho `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
 ---
 
@@ -1040,12 +1040,12 @@ Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7656
 
 For example, given following values:
 
-| Value | Tên   |
-| ----- | ----- |
-| 0     | Trống |
-| 1     | A     |
-| 2     | B     |
-| 4     | C     |
+| Giá trị | Tên   |
+| ------- | ----- |
+| 0       | Trống |
+| 1       | A     |
+| 2       | B     |
+| 4       | C     |
 
 Using `B + C` would result in value of `6`, using `A + C` would result in value of `5`, using `C` would result in value of `4` and so on. This allows you to create any possible combination of enabled values - if you decided to enable all of them, making `None + A + B + C`, you'd get value of `7`. Also notice that flag with value of `0` is enabled by definition in all other available combinations, therefore very often it's a flag that doesn't enable anything specifically (such as `None`).
 

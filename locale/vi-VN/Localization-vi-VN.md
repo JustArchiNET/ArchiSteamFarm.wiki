@@ -1,26 +1,26 @@
 # Bản địa hóa
 
-ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. For more detailed explanation how Crowdin works, please check out **[Crowdin introduction](https://support.crowdin.com/crowdin-intro)**.
+ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. Để biết thêm thông tin chi tiết về cách Crowdin hoạt động, xin hãy truy cập phần **[giới thiệu về Crowdin](https://support.crowdin.com/crowdin-intro)**.
 
 If you're interested in what is currently going on, you can check **[ASF Crowdin activity](https://crowdin.com/project/archisteamfarm/activity_stream)**.
 
 ---
 
-## Scope
+## Phạm vi
 
-Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. All of that is possible to translate through convenient crowdin interface.
+Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. Mọi việc đó đều có thể dịch được thông qua giao diện tiện lợi của Crowdin.
 
 ---
 
-## Signing up
+## Đăng ký
 
 If you'd like to help with ASF, either by translating, reviewing or approving translations, please sign up on our **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registration is easy and absolutely free! After logging in you can pick languages that you'd like to get assigned to, then proceed to ASF strings and help the rest of the community with translating ASF into all most popular languages!
 
 ---
 
-### Translating
+### Dịch thuật
 
-If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. This is especially important in RTL languages, such as Hebrew.
+If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. Điều này đặc biệt quan trọng đối với các ngôn ngữ RTL (Phải sang trái) như tiếng Hebrew (Do Thái).
 
 For example, you could have a string like:
 
@@ -38,7 +38,7 @@ The flexibility is provided specially for you, so you can slightly reword ASF se
 
 ---
 
-### Reviewing
+### Xem xét
 
 If your string was already translated by somebody else, you can vote for it. Voting makes it possible to choose the best variant of the translation, instead of sticking with initial suggestion - this enhances overall translation quality even further. You can vote on already available suggestions, or suggest your own translation, which will go through the same process. Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
 
@@ -46,13 +46,13 @@ If your string was already translated by somebody else, you can vote for it. Vot
 
 ---
 
-### Proof-reading
+### Đọc kiểm
 
 It's a good idea to have a consistent translation, even if it could potentially take freedom from community review/voting process explained above. This is mainly because incorrect translations that are not necessarily bad may get so many upvotes that it's no longer possible to suggest any better translation, even if somebody has such.
 
 If you have past history of contributions on Crowdin or any other localization platform/service that we can verify and assume trustworthy, we're happy to give you a proof-reader access to given language you're contributing to, so you'll be able to approve given translation and make it consistent. Proof-reading is not an easy task, especially because ASF can be very "technical" from time to time and really difficult to translate, but we understand that it's often needed for a perfect translation. Therefore if you can help by proof-reading given language, **[let us know](https://crowdin.com/messages/create/13177432/240376)**, but keep in mind that you'll need to back up your request with past localization contributions that we can verify (e.g. working with ASF localization on Crowdin, or with any other project). We may also allow more advanced users to pick up initial proof-reading, if we know them personally and they're capable of cooperating with the rest of the community in order to localize ASF in that language best.
 
-General rules apply for proof-reading - do not rush, listen to your users, work as a project manager, resolve issues, ensure that you're making things better and not worse.
+Những luật thường thấy cũng áp dụng với việc đọc kiểm - đừng trở nên vội vàng, hãy lắng nghe người dùng của bạn, hãy làm việc như một người quản lý dự án, giải quyết các vấn đề, bảo đảm rằng bạn đang làm mọi thứ tốt hơn và không làm nó xấu đi.
 
 ---
 
@@ -62,7 +62,7 @@ If you have a problem with particular translation, e.g. you do not know how to t
 
 **Please avoid using issue mark if you do not need technical/development explanation or admin action**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
 
-There are currently 4 supported type of issues:
+Hiện có 4 loại vấn đề được hỗ trợ:
 - General question - for everything else that doesn't fit any issue below. In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. Still, this option is available here for all other cases.
 - Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
 - Lack of contextual information  - this is what you should use if you're not sure what part of ASF you're translating, what is the context of given string, or its purpose. This type should be used for ASF development only, it means you need technical assistance as you're not sure how you should translate given string.
@@ -70,11 +70,11 @@ There are currently 4 supported type of issues:
 
 ---
 
-### Translation progress
+### Tiến độ dịch thuật
 
-Every language has two states of completion - translation, and proof-reading.
+Mọi ngôn ngữ đều có 2 trạng thái hoàn thành là dịch thuật và đọc kiểm.
 
-Language is considered **translated** when its translation progress reaches 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
+Ngôn ngữ được xét là **đã dịch thuật** khi quá trình dịch thuật của nó đạt 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
 
 Selected languages may have appropriate proof-readers that validate translations and approve final versions. This is final pass after translation takes place and allows to further improve localization.
 
@@ -82,7 +82,7 @@ ASF will include given language **as soon as possible**, which means that it doe
 
 ---
 
-## Missing languages
+## Ngôn ngữ bị thiếu
 
 By default ASF project has open translation only for top 30 languages that are spoken worldwide. If you'd like to add another one (or a local dialect to already available one), please **[let us know](https://crowdin.com/messages/create/13177432/240376)** and we'll add it ASAP. We don't want to open several hundred different languages if nobody is going to translate them, that's why we limited it to some fair number. Please don't hesitate to contact us if you'd like to translate some not-listed language, it's very easy for us to add another one. Just make sure that you have actual willings and determination to translate ASF into your language, before you decide to contact with us.
 
@@ -118,7 +118,7 @@ Wiki is a bit special in this regard, since it's online help where you don't nee
 
 ---
 
-### Global links
+### Liên kết toàn cầu
 
 Our crowdin platform also allows you to adapt the original text in order to make it point to new (localized) locations.
 
@@ -134,7 +134,7 @@ Which is originally written as:
 If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
 ```
 
-On the crowdin, first thing you should do is going to your editor settings and ensuring that HTML tags are set to "Show" for you. This is very important if you decide to localize the wiki.
+Trên Crowdin, điều đầu tiên bạn phải làm là vào cài đặt của trình chỉnh sửa của bạn và đảm bảo thẻ HTML được đặt là "Show" (Hiển thị) cho bạn. This is very important if you decide to localize the wiki.
 
 ---
 
@@ -181,7 +181,7 @@ Doing the steps above will properly translate our HTML back to markdown:
 Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-And finally into wiki text:
+Và cuối cùng thành dạng từ wiki:
 
 > Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
@@ -193,7 +193,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ---
 
-From there you can easily correct the link to point to new location, without even bothering with HTML at all:
+Từ đó bạn có thể dễ chỉnh đúng liên kết để chỉ đến địa điểm mới, mà không cần phải quan tâm đến HTML:
 
 ---
 
@@ -201,13 +201,13 @@ From there you can easily correct the link to point to new location, without eve
 
 ---
 
-### Local links
+### Liên kết địa phương
 
 Across the wiki you will also find local links that point to particular section of the document. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
 
 Now those are special cases, since those links are based on names of the sections of current document. While for URLs we have general convention of adding `-locale` to the URL, and it works everywhere, section names will be translated by you and other people, so you need to ensure that they point to proper location.
 
-For example you can find `#introduction` link in our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** section:
+Ví dụ như bạn có thể tìm thấy liên kết `#introduction` (giới thiệu) ở trong phần **[cấu hình](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)**:
 
 ---
 
@@ -215,7 +215,7 @@ For example you can find `#introduction` link in our **[configuration](https://g
 
 ---
 
-Since we're going to translate "Introduction" word into "Wprowadzenie" for our Polish language, we'll need to correct this link since it'll stop functioning the moment we do this.
+Vì chúng ta sẽ dịch từ "Introduction" thành "Wprowadzenie" cho ngôn ngữ Ba Lan, chúng ta cần phải sửa đúng liên kết này vì nó sẽ ngừng hoạt động vào lúc chúng ta làm thế này.
 
 ---
 
@@ -227,37 +227,37 @@ This way our local link will keep working, since it'll now point to name of the 
 
 ---
 
-### Code blocks
+### Khối mã
 
-Be extremely careful when you translate sentences with `<code></code>` blocks inside. Code block indicates fixed ASF code names or terms that should not be translated. For example:
+Hãy cực kì cẩn thận khi bạn dịch câu với khối `<code></code>` nằm ở trong. Khối mã biểu hiện các tên mã ASF cố định hoặc thuật ngữ không nên được dịch ra. Một ví dụ là:
 
-> This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
+> Đây là điều rất hữu dụng khi bạn có rất nhiều mã để kích hoạt và bạn sẽ đảm bảo trúng tình trạng <code>RateLimited</code> trước khi bạn xong hết lô mã của bạn.
 
-As you can see, `RateLimited` word here is inside a code block and indicates internal ASF code status that should not be translated. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Như bạn đã thấy đấy, cụm từ `RateLimited` đây đang nằm trong một khối mã và biểu hiện mã trạng thái nội bộ của ASF không nên được dịch ra. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
 
-However, just because those words should not be translated, doesn't mean that you can't add appropriate translation next to them, for example in brackets.
+Dù những từ đó không nên được dịch ra, không có nghĩa là bạn không thể thêm phần dịch hợp lệ đứng sau nó, ví dụ như nằm trong ngoặc đơn.
 
 > Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+Như bạn đã thấy ở trên, chúng ta đã thêm câu "zbyt częstej aktywacji", có nghĩa là "kích hoạt quá thường xuyên" bên cạnh dòng `RateLimited` để có thể dịch từ trạng thái đó một cách thân thiện hơn, trong khi vẫn giữ nghĩa gốc ASF mà người dùng có thể thấy trong khi sử dụng phần mềm. In the same way you can translate/explain other, similar cases of various words and sentences.
 
 If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. This also serves as a practical example of using a local link.
 
 ---
 
-## Hall of fame
+## Bảng danh dự
 
-We'd like to show our eternal gratitude to people that have spent a significant amount of their time and willings to make ASF localization better. Their effort is incredible, and you can enjoy complete translations, including the wiki, mostly thanks to them. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+Chúng tôi muốn thể hiện sự biết ơn vô tận với những người đã dành một lượng thời gian và mong muốn rất lớn của họ để làm cho việc bản địa hóa ASF trở nên tốt hơn. Sự cố gắng của họ rất là kinh ngạc, và bạn có thể tận hưởng bản dịch thuật đầy đủ của nó, bao gồm cả wiki, phần lớn nhờ ơn của họ. Như một món quà biết ơn, tất cả các người được liệt kê tại đây đều được quyền truy cập miễn phí vào chức năng **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** khi họ **[yêu cầu](https://crowdin.com/messages/create/13177432/240376)**.
 
-| Contributor                                                | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish    |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German     |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| Người đóng góp                                             | Ngôn ngữ                        |
+| ---------------------------------------------------------- | ------------------------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | Tiếng LOLCAT, Tiếng Tây Ban Nha |
+| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Tiếng Bồ Đào Nha (Brazil)       |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Tiếng Trung (Đại lục)           |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Tiếng Trung (Đài Loan)          |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | Tiếng Đức                       |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Tiếng Nga, Tiếng Ukraina        |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | Tiếng LOLCAT, Tiếng Đức         |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Tiếng Trung (Hồng Kông)         |
 
-Thank you all for improving our ASF localization quality!
+Cảm ơn tất cả vì đã cải thiện chất lượng dịch thuật ASF của chúng tôi!

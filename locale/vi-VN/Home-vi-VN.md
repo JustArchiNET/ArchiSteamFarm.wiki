@@ -1,11 +1,11 @@
 # Trang chủ
 
-Chào mừng đến với ASF wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+Chào mừng đến với wiki của ASF. Bạn có thể thay đổi ngôn ngữ wiki bằng cách nhấp vào icon lá cờ tương ứng hoặc thêm vào chuỗi `-locale` vào bất kì trang đã thăm. Ví dụ, **[hãy xem trang này trong tiếng Tây Ban Nha](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+ASF là một công cụ mạnh mẽ cho Steam, cho phép bạn tự động hóa các hoạt động nhất định và quản lý nhiều tài khoản Steam của bạn cùng một lúc.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
-- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+Trong khi mục đích chính của nó chính và luôn là cày Thẻ trao đổi Steam, giờ nó có thể làm nhiều thứ hơn cho bạn, chẳng hạn là:
+- Nhận các giấy phép và vật phẩm Cửa hàng điểm Steam miễn phí, thông qua **[câu lệnh](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `addlicense` và `redeempoints`.
 - Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
 - Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
 - Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.

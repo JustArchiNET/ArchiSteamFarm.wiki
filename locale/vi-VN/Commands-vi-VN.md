@@ -9,13 +9,13 @@ Các lệnh có thể được gửi đến bot thông qua nhiều cách khác n
 
 Hãy nhớ rằng tương tác ASF yêu cầu bạn phải đủ điều kiện nhận lệnh theo quyền ASF. Đọc qua `SteamUserPermissions` và `SteamOwnerID` để biết thêm.
 
-Các lệnh được thực thi thông qua trò chuyện trên Steam bị ảnh hưởng bởi `CommandPrefix` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)**, đó là `!` theo mặc định. Điều này có nghĩa là để thực thi, ví dụ: Lệnh `status`, bạn phải viết `!Status` (hoặc tùy chỉnh `CommandPrefix` mà bạn chọn thay thế). `CommandPrefix` không bắt buộc khi sử dụng bảng điều khiển hoặc IPC và có thể được bỏ qua.
+Các lệnh được thực thi thông qua trò chuyện trên Steam bị ảnh hưởng bởi **[thuộc tính tùy chỉnh toàn cầu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)** `CommandPrefix`, với giá trị mặc định là `!`. Điều này có nghĩa là để thực thi, ví dụ: Lệnh `status`, bạn phải viết `!Status` (hoặc tùy chỉnh `CommandPrefix` mà bạn chọn thay thế). `CommandPrefix` không bắt buộc khi sử dụng bảng điều khiển hoặc IPC và có thể được bỏ qua.
 
 ---
 
 ### Bảng điều khiển
 
-ASF has support for interactive console, as long as you're not running ASF in [**`Headless`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless) mode. Simply press `c` button in order to enable command mode, type your command and confirm with enter.
+ASF có hỗ trợ giao diện console tương tác được, miễn là bạn đang không chạy ASF bằng chế độ [**`Headless`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless). Đơn giản là chỉ cần nhấn phím `c` để bật chế độ lệnh, nhập lệnh của bạn và xác nhận bằng enter.
 
 ![Screenshot](https://i.imgur.com/bH5Gtjq.png)
 
@@ -65,8 +65,8 @@ Một phương pháp khác nâng cao và linh động hơn để thực thi lệ
 | `fbadd [Bots] <AppIDs>`                                                             | `Master`        | Adds given `appIDs` to apps blacklisted from automatic farming of given bot instances.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `fbrm [Bots] <0>`                                                                      | `Master`        | Removes given `appIDs` from apps blacklisted from automatic farming of given bot instances.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `fq [Bots]`                                                                               | `Master`        | Lists priority farming queue of given bot instances.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `fqadd [Bots] <AppIDs>`                                                             | `Master`        | Adds given `appIDs` to priority farming queue of given bot instances.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `fqrm [Bots] <AppIDs>`                                                              | `Master`        | Removes given `appIDs` from farming queue of given bot instances.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `fqadd [Bots] <AppIDs>`                                                             | `Master`        | Thêm `appIDs` đã cung cấp vào hàng chờ cày của bot đã chọn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `fqrm [Bots] <AppIDs>`                                                              | `Master`        | Loại bỏ `appIDs` đã cung cấp khỏi hàng chờ cày của bot đã chọn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `hash <hashingMethod> <stringToHash>`                                         | `Owner`         | Tạo hàm băm của chuỗi bằng phương thức mã hóa được cung cấp - được giải thích thêm **[dưới đây](#hash-command)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `help`                                                                                    | `FamilySharing` | Hiển thị trợ giúp (đường dẫn tới trang này).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `input [Bots] <Type> <Value>`                                                 | `Master`        | Đặt loại đầu vào đã cho để đưa ra giá trị cho các bot đã cấp, chỉ hoạt động ở chế độ `Headless` - được giải thích thêm **[dưới đây](#input-command)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -80,7 +80,7 @@ Một phương pháp khác nâng cao và linh động hơn để thực thi lệ
 | `mabadd [Bots] <AppIDs>`                                                            | `Master`        | Adds given `appIDs` to apps blacklisted from automatic trading in **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `mabrm [Bots] <AppIDs>`                                                             | `Master`        | Removes given `appIDs` from apps blacklisted from automatic trading in **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `match [Bots]`                                                                            | `Master`        | Special command for **[`ItemsMatcherPlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** which triggers `MatchActively` routine immediately.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `nickname [Bots] <Nickname>`                                                        | `Master`        | Changes Steam nickname of given bot instances to given `nickname`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `nickname [Bots] <Nickname>`                                                        | `Master`        | Thay đổi biệt danh Steam của bot đã chọn thành `nickname` đã cung cấp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `owns [Bots] <Games>`                                                               | `Operator`      | Checks if given bot instances already own given `games`, explained **[below](#owns-games)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `pause [Bots]`                                                                            | `Operator`      | Permanently pauses automatic cards farming module of given bot instances. ASF will not attempt to farm current account in this session, unless you manually `resume` it, or restart the process.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `pause~ [Bots]`                                                                           | `FamilySharing` | Temporarily pauses automatic cards farming module of given bot instances. Farming will be automatically resumed on the next playing event, or bot disconnect. You can `resume` farming to unpause it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -138,7 +138,7 @@ As you've read above, a space character is being used as a delimiter for a comma
 
 Some commands are also available with their aliases, mostly to save you on typing or account for different dialects:
 
-| Lệnh             | Alias              |
+| Lệnh             | Tên khác           |
 | ---------------- | ------------------ |
 | `addlicense`     | `al`, `addlicence` |
 | `addlicense ASF` | `ala`              |
@@ -156,13 +156,13 @@ Some commands are also available with their aliases, mostly to save you on typin
 
 First and foremost, `[Bots]` argument supports predefined "bot groups", which are defined as below:
 
-| Tên           | Mô tả                                                          |
-| ------------- | -------------------------------------------------------------- |
-| `@all`, `ASF` | All bots defined in the instance                               |
-| `@farming`    | Bots that are currently farming                                |
-| `@idle`       | Bots that are currently **not** farming                        |
-| `@offline`    | Bots that are currently **not** connected to the Steam network |
-| `@online`     | Bots that are currently connected to the Steam network         |
+| Tên           | Mô tả                                                        |
+| ------------- | ------------------------------------------------------------ |
+| `@all`, `ASF` | Mọi bot được xác định trong trường hợp hiện tại              |
+| `@farming`    | Bot hiện tại đang trong quá trình cày                        |
+| `@idle`       | Bot hiện tại đang **không** trong quá trình cày              |
+| `@offline`    | Bot hiện tại đang **không** được kết nối với mạng lưới Steam |
+| `@online`     | Bot hiện tại đang được kết nối với mạng lưới Steam           |
 
 For example, `status ASF` command is equal to `status all,your,bots,listed,here`. This can also be used to easily identify the bots that you have access to, as `ASF` keyword, despite of targeting all bots, will result in response only from those bots that you can actually send the command to. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
 
@@ -226,18 +226,18 @@ The above will set profile to public, owned games to friends only, playtime to p
 
 ## `addlicense` licenses
 
-`addlicense` command supports two different license types, those are:
+Lệnh `addlicense` hỗ trợ hai loại giấy phép khác nhau, chúng là:
 
-| Type  | Alias | Ví dụ        | Mô tả                                                                   |
-| ----- | ----- | ------------ | ----------------------------------------------------------------------- |
-| `app` | `a`   | `app/292030` | Game determined by its unique `appID`.                                  |
-| `sub` | `s`   | `sub/47807`  | Package containing one or more games, determined by its unique `subID`. |
+| Loại  | Tên khác | Ví dụ        | Mô tả                                                                   |
+| ----- | -------- | ------------ | ----------------------------------------------------------------------- |
+| `app` | `a`      | `app/292030` | Game determined by its unique `appID`.                                  |
+| `sub` | `s`      | `sub/47807`  | Package containing one or more games, determined by its unique `subID`. |
 
 The distinction is important, as ASF will use Steam network activation for apps, and Steam store activation for packages. Those two are not compatible with each other, typically you'll use apps for free weekends and permanently F2P games, and packages otherwise.
 
 We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you supply invalid type or omit it entirely, ASF will assume that you ask for `sub` in this case. You can also query one or more of the licenses at the same time, using standard ASF `,` delimiter.
 
-Complete command example:
+Ví dụ của dòng lệnh đầy đủ:
 
 ```text
 addlicense ASF app/292030,sub/47807
@@ -249,16 +249,16 @@ addlicense ASF app/292030,sub/47807
 
 `owns` command supports several different game types for `<games>` argument that can be used, those are:
 
-| Type    | Alias | Ví dụ            | Mô tả                                                                                                                                                                                                                                                                   |
-| ------- | ----- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app`   | `a`   | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                  |
-| `sub`   | `s`   | `sub/47807`      | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                 |
-| `regex` | `r`   | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** applying to the game's name, case-sensitive. See the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for complete syntax and more examples. |
-| `name`  | `n`   | `name/Witcher`   | Part of the game's name, case-insensitive.                                                                                                                                                                                                                              |
+| Loại    | Tên khác | Ví dụ            | Mô tả                                                                                                                                                                                                                                                                   |
+| ------- | -------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app`   | `a`      | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                  |
+| `sub`   | `s`      | `sub/47807`      | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                 |
+| `regex` | `r`      | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** applying to the game's name, case-sensitive. See the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for complete syntax and more examples. |
+| `name`  | `n`      | `name/Witcher`   | Part of the game's name, case-insensitive.                                                                                                                                                                                                                              |
 
 We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you supply invalid type or omit it entirely, ASF will assume that you ask for `app` if your input is a number, and `name` otherwise. You can also query one or more of the games at the same time, using standard ASF `,` delimiter.
 
-Complete command example:
+Ví dụ của dòng lệnh đầy đủ:
 
 ```text
 owns ASF app/292030,name/Witcher
@@ -272,20 +272,20 @@ owns ASF app/292030,name/Witcher
 
 `<Modes>` argument accepts multiple mode values, separated as usual by a comma. Available mode values are specified below:
 
-| Value | Tên                   | Mô tả                                                                           |
-| ----- | --------------------- | ------------------------------------------------------------------------------- |
-| FAWK  | ForceAssumeWalletKey  | Forces `AssumeWalletKeyOnBadActivationCode` redeeming preference to be enabled  |
-| FD    | ForceDistributing     | Forces `Distributing` redeeming preference to be enabled                        |
-| FF    | ForceForwarding       | Forces `Forwarding` redeeming preference to be enabled                          |
-| FKMG  | ForceKeepMissingGames | Forces `KeepMissingGames` redeeming preference to be enabled                    |
-| SAWK  | SkipAssumeWalletKey   | Forces `AssumeWalletKeyOnBadActivationCode` redeeming preference to be disabled |
-| SD    | SkipDistributing      | Forces `Distributing` redeeming preference to be disabled                       |
-| SF    | SkipForwarding        | Forces `Forwarding` redeeming preference to be disabled                         |
-| SI    | SkipInitial           | Skips key redemption on initial bot                                             |
-| SKMG  | SkipKeepMissingGames  | Forces `KeepMissingGames` redeeming preference to be disabled                   |
-| V     | Validate              | Validates keys for proper format and automatically skips invalid ones           |
+| Giá trị | Tên                   | Mô tả                                                                           |
+| ------- | --------------------- | ------------------------------------------------------------------------------- |
+| FAWK    | ForceAssumeWalletKey  | Forces `AssumeWalletKeyOnBadActivationCode` redeeming preference to be enabled  |
+| FD      | ForceDistributing     | Forces `Distributing` redeeming preference to be enabled                        |
+| FF      | ForceForwarding       | Forces `Forwarding` redeeming preference to be enabled                          |
+| FKMG    | ForceKeepMissingGames | Forces `KeepMissingGames` redeeming preference to be enabled                    |
+| SAWK    | SkipAssumeWalletKey   | Forces `AssumeWalletKeyOnBadActivationCode` redeeming preference to be disabled |
+| SD      | SkipDistributing      | Forces `Distributing` redeeming preference to be disabled                       |
+| SF      | SkipForwarding        | Forces `Forwarding` redeeming preference to be disabled                         |
+| SI      | SkipInitial           | Skips key redemption on initial bot                                             |
+| SKMG    | SkipKeepMissingGames  | Forces `KeepMissingGames` redeeming preference to be disabled                   |
+| V       | Validate              | Validates keys for proper format and automatically skips invalid ones           |
 
-For example, we'd like to redeem 3 keys on any of our bots that don't own games yet, but not our `primary` bot. For achieving that we can use:
+Ví dụ, chúng ta muốn nhận 3 mã cho những bot bất kì mà chưa sở hữu trò chơi nào của chúng ta, nhưng mà không phải bot `chính` của chúng ta. Để làm được vậy chúng ta có thể sử dụng:
 
 `redeem^ primary FF,SI key1,key2,key3`
 
@@ -313,15 +313,15 @@ General syntax is `input [Bots] <Type> <Value>`.
 
 `<Type>` is case-insensitive and defines input type recognized by ASF. Currently ASF recognizes following types:
 
-| Loại                    | Mô tả                                                                      |
-| ----------------------- | -------------------------------------------------------------------------- |
-| Login                   | `SteamLogin` bot config property, if missing from config.                  |
-| Password                | `SteamPassword` bot config property, if missing from config.               |
-| SteamGuard              | Auth code sent on your e-mail if you're not using 2FA.                     |
-| SteamParentalCode       | `SteamParentalCode` bot config property, if missing from config.           |
-| TwoFactorAuthentication | 2FA token generated from your mobile, if you're using 2FA but not ASF 2FA. |
+| Loại                    | Mô tả                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| Login                   | `SteamLogin` bot config property, if missing from config.                                         |
+| Password                | `SteamPassword` bot config property, if missing from config.                                      |
+| SteamGuard              | Auth code sent on your e-mail if you're not using 2FA.                                            |
+| SteamParentalCode       | `SteamParentalCode` bot config property, if missing from config.                                  |
+| TwoFactorAuthentication | Token 2FA được khởi tạo từ điện thoại của bạn, nếu bạn đang dùng 2FA đó mà không dùng 2FA từ ASF. |
 
-`<Value>` is value set for given type. Currently all values are strings.
+`<Value>` là giá trị được đặt cho loại đã chọn. Hiện tại mọi giá trị đều là chuỗi.
 
 ### Ví dụ
 
@@ -343,7 +343,7 @@ In the same way we can access 2FA-protected bots (if they're not using ASF 2FA),
 
 ASF nhận diện ra những độ hiếm sau đây:
 
-| Rarity      | Alias           |
+| Độ hiếm     | Tên khác        |
 | ----------- | --------------- |
 | `Unknown`   |                 |
 | `Common`    |                 |
