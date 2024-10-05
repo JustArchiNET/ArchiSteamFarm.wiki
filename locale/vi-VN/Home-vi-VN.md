@@ -6,11 +6,11 @@ ASF là một công cụ mạnh mẽ cho Steam, cho phép bạn tự động hó
 
 Trong khi mục đích chính của nó chính và luôn là cày Thẻ trao đổi Steam, giờ nó có thể làm nhiều thứ hơn cho bạn, chẳng hạn là:
 - Nhận các giấy phép và vật phẩm Cửa hàng điểm Steam miễn phí, thông qua **[câu lệnh](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `addlicense` và `redeempoints`.
-- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
-- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+- Tự động quét qua hàng khám phá thông qua thuộc tính tùy chỉnh **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**.
+- Chấp thuận xác nhận 2FA (Xác nhận 2 bước) và khởi tạo mã, thông qua môdun **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
+- Chủ động hoặc bị động tham gia vào việc trao đổi STM 1:1 để có thể hoàn thiện bộ (huy hiệu) Steam của bạn, thông qua thuộc tính tùy chỉnh **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** và **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)**.
+- Tận dụng hệ thống **[phần mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** độc đáo, giúp cho các nhà phát triển khác có thể cường hóa ASF với vô hạn siêu sức mạnh.
 
-There are a lot more ASF functionalities to discover. Nếu bạn là người dùng mới, chúng tôi khuyên bạn nên bắt đầu với hướng dẫn **[thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**. You can find all other relevant wiki pages on our sidebar.
+Có rất nhiều chức năng nữa của ASF để khám phá. Nếu bạn là người dùng mới, chúng tôi khuyên bạn nên bắt đầu với hướng dẫn **[thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**. Bạn có thể tìm thấy các trang wiki khác liên quan ở thanh bên của chúng tôi.
 
 Nếu bạn cần thêm sự giúp đỡ, vui lòng hãy xem qua **[các kênh hỗ trợ](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, nơi dành cho tất cả các câu hỏi và khó khăn về kỹ thuật.
