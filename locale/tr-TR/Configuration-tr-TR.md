@@ -565,6 +565,7 @@ Varsayılan değeri `0` olan `byte flags` türündedir. Bu özellik, ASF'nin tar
 | 32    | SkipUnplayedGames         |
 | 64    | EnableRiskyCardsDiscovery |
 | 128   | AutoSteamSaleEvent        |
+| 256   | AutoUnpackBoosterPacks    |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
@@ -589,6 +590,8 @@ Bu seçenek, `ShutdownIfPossible` ile birleştirildiğinde en anlamlı olur, bö
 Bu seçenek "riskli" olarak adlandırılmasının çok iyi bir nedeni vardır - çok yavaş ve operasyon için önemli miktarda kaynak (ağ istekleri dahil) gerektirir, bu nedenle uzun vadede etkinleştirilmesi **önerilmez**. Bu seçeneği yalnızca hesabınızın rozet sayfalarını yükleyemediğini ve ASF'nin sürekli olarak gerekli bilgileri yükleyemediğini belirlediğiniz durumlarda kullanmalısınız. Bu süreci mümkün olduğunca optimize etmek için elimizden geleni yapsak da, bu seçeneğin ters tepebileceği ve çok sayıda istek göndermek ve Steam sunucularında yük oluşturmak gibi istenmeyen sonuçlara neden olabileceği, hatta geçici veya kalıcı yasaklamalara neden olabileceği mümkündür. Bu nedenle, önceden uyarıyoruz ve bu seçeneği hiçbir garanti vermeden sunuyoruz, kullanımı tamamen sizin sorumluluğunuzdadır.
 
 `AutoSteamSaleEvent`, Steam yaz/kış indirim etkinlikleri sırasında keşif kuyruğunu her gün tarayarak ek kartlar talep etmenizi sağlar. Bu seçenek etkinleştirildiğinde, ASF her `8` saatte bir (programın başlangıcından bir saat sonra başlayarak) Steam keşif kuyruğunu otomatik olarak kontrol eder ve gerekiyorsa temizler. Bu seçeneği kendiniz yapmak istiyorsanız önerilmez ve tipik olarak sadece bot hesaplarında anlamlıdır. Valve'in sürekli yaşadığı sorunlar, değişiklikler ve problemler nedeniyle, **bu işlevin düzgün çalışıp çalışmayacağı konusunda hiçbir garanti vermiyoruz**, bu nedenle bu seçeneğin **hiç çalışmayabileceği** tamamen mümkündür. Bu seçenek için **hiçbir** hata raporu veya destek talebi kabul etmiyoruz. It's offered with absolutely no guarantees, you're using it at your own risk.
+
+`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
 
 ---
 

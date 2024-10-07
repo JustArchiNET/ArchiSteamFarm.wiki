@@ -565,6 +565,7 @@ Tipo `byte flags` con valor predeterminado de `0`. Esta propiedad define el comp
 | 32    | SkipUnplayedGames         |
 | 64    | EnableRiskyCardsDiscovery |
 | 128   | AutoSteamSaleEvent        |
+| 256   | AutoUnpackBoosterPacks    |
 
 Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
@@ -589,6 +590,8 @@ Esta opción tiene más sentido al combinarse con `ShutdownIfPossible`, así cua
 Esta opción se llama "riesgosa" (risky) por una buena razón - es extremadamente lenta y requiere una cantidad significativa de recursos (incluyendo solicitudes de red), por lo tanto **no se recomienda** habilitarla, especialmente a largo plazo. Deberías usar esta opción solo si previamente has determinado que tu cuenta es afectada por no poder cargar las páginas de insignias y ASF no puede funcionar así, siempre fallando la carga necesaria de información para iniciar el proceso. Incluso si hiciéramos todo lo posible para optimizar el proceso, todavía es posible que esta opción sea contraproducente, y podría causar resultados no deseados, tal como bloqueos temporales o incluso permanentes de Steam por enviar demasiadas solicitudes y causando sobrecarga a los servidores de Steam. Por lo tanto, te advertimos de antemano y ofrecemos esta opción sin ninguna garantía, la usas bajo tu propio riesgo.
 
 `AutoSteamSaleEvent` te permite reclamar cromos adicionales durante los eventos de ofertas de verano/invierno al explorar la lista de descubrimientos cada día. Cuando esta opción está habilitada, ASF automáticamente comprobará la lista de descubrimientos de Steam cada `8` horas (empezando una hora después de haber iniciado el programa), y la completará si es necesario. No se recomienda usar esta opción si deseas realizar esa acción tú mismo, y normalmente solo tiene sentido en cuentas bot. Ten en cuenta que debido a los constantes problemas y cambios de Valve, **no garantizamos que esta característica funcione correctamente**, por lo tanto, es totalmente posible que esta opción **no funcione en absoluto**. No aceptamos **ningún** reporte de bugs, ni solicitudes de soporte para esta opción. Se ofrece absolutamente sin ninguna garantía, la usas bajo tu propio riesgo.
+
+`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
 
 ---
 

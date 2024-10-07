@@ -329,7 +329,7 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 ### `UpdateChannel（更新通道）`
 
-`byte`&#8203;型別，預設值為&#8203;`1`&#8203;。 本屬性定義了ASF使用的更新通道，用於自動更新（如果&#8203;`UpdatePeriod`&#8203;大於&#8203;`0`&#8203;時），或更新通知（&#8203;`UpdatePeriod`&#8203;為&#8203;`0`&#8203;時）。 Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. `Stable`&#8203;通道是預設的發布通道，這適合大多數的使用者。 `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. 若您並非進階使用者，請保留預設值&#8203;`1`&#8203;（&#8203;`Stable`&#8203;）更新通道。 `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. 若您想深入了解更多資訊，請參閱&#8203;**[發布週期](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-TW)**&#8203;。 若您想完全停用所有版本檢查，您也可以將&#8203;`UpdateChannel`&#8203;設定成&#8203;`0`&#8203;（&#8203;`None`&#8203;）。 將&#8203;`UpdateChannel`&#8203;設定成&#8203;`0`&#8203;會完全停用與更新相關的功能，包含&#8203;`update`&#8203;指令。 **強烈反對**&#8203;您使用&#8203;`None`&#8203;通道，因為這會使您自己面臨各種問題（在下文&#8203;`UpdatePeriod`&#8203;的說明中有提到）。
+`byte`&#8203;型別，預設值為&#8203;`1`&#8203;。 本屬性定義了ASF使用的更新通道，用於自動更新（如果&#8203;`UpdatePeriod`&#8203;大於&#8203;`0`&#8203;時），或更新通知（&#8203;`UpdatePeriod`&#8203;為&#8203;`0`&#8203;時）。 目前ASF支援三個更新通道：&#8203;`0`&#8203;為&#8203;`None`&#8203;；&#8203;`1`&#8203;為&#8203;`Stable`&#8203;；而&#8203;`2`&#8203;為&#8203;`PreRelease`&#8203;。 `Stable`&#8203;通道是預設的發布通道，這適合大多數的使用者。 `PreRelease`&#8203;除了&#8203;`Stable`&#8203;版本以外，也包含了專門提供進階使用者及其他開發人員測試新功能、確認錯誤修復或提供相關增強計畫回饋的&#8203;**預覽版本**&#8203;。 **預覽版本通常包含了尚未修補的錯誤、未完成或重寫的功能**&#8203;。 若您並非進階使用者，請保留預設值&#8203;`1`&#8203;（&#8203;`Stable`&#8203;）更新通道。 `PreRelease`&#8203;通道是專門提供給知道如何回報錯誤、處理問題並給予回饋的使用者所使用⸺我們不會提供任何技術支援。 若您想深入了解更多資訊，請參閱&#8203;**[發布週期](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-TW)**&#8203;。 若您想完全停用所有版本檢查，您也可以將&#8203;`UpdateChannel`&#8203;設定成&#8203;`0`&#8203;（&#8203;`None`&#8203;）。 將&#8203;`UpdateChannel`&#8203;設定成&#8203;`0`&#8203;會完全停用與更新相關的功能，包含&#8203;`update`&#8203;指令。 **強烈反對**&#8203;您使用&#8203;`None`&#8203;通道，因為這會使您自己面臨各種問題（在下文&#8203;`UpdatePeriod`&#8203;的說明中有提到）。
 
 **除非您知道您在做什麼**，否則我們&#8203;**強烈**&#8203;建議維持它為預設值。
 
@@ -565,6 +565,7 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 | 32  | SkipUnplayedGames（跳過未遊玩過的遊戲）            |
 | 64  | EnableRiskyCardsDiscovery（啟用具風險的卡片檢測方式） |
 | 128 | AutoSteamSaleEvent（自動完成 Steam 特賣活動）     |
+| 256 | AutoUnpackBoosterPacks（自動打開擴充包）         |
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
@@ -589,6 +590,8 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 本選項被稱作「具風險的」是有原因的⸺這個方式非常緩慢，並需要消耗大量資源（包含網路請求）來完成，因此&#8203;**不建議**&#8203;啟用，特別是長期開啟著。 您只應在因認為當前帳號無法載入徽章頁面，而導致ASF失去作用，無法獲得啟動掛卡過程所需資訊時，才使用本選項。 即使我們盡力去最佳化這個過程，本選項仍有可能造成適得其反的結果，例如因為傳送過多請求，對Steam伺服器造成過大的負擔，而被暫時甚至是永久封鎖。 因此，我們在此提前警告您，本選項不提供任何保證，您需自行承擔使用它的風險。
 
 `AutoSteamSaleEvent`&#8203;使您能夠在Steam夏季／冬季特賣期間，透過每天瀏覽探索佇列來獲得額外的交換卡片。 啟用本選項時，ASF會每隔&#8203;`8`&#8203;小時自動檢查Steam探索佇列（從程式啟動一小時內開始），並在需要時完成它。 若您想自己執行該行為，則不建議使用本選項，因為在一般情形下本選項只對Bot帳號有意義。 請注意，由於Valve經常產生問題或改動，&#8203;**我們無法保證本功能是否能運作正常**&#8203;，因此本選項是很有可能&#8203;**完全無效**&#8203;的。 我們不接受&#8203;**任何**&#8203;相關的錯誤報告，也不支援關於本選項的請求。 這是在沒有任何保證的情形下所提供的，您需要自行承擔風險。
+
+`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
 
 ---
 
