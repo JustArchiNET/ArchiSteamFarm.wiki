@@ -591,7 +591,7 @@ Esta opción se llama "riesgosa" (risky) por una buena razón - es extremadament
 
 `AutoSteamSaleEvent` te permite reclamar cromos adicionales durante los eventos de ofertas de verano/invierno al explorar la lista de descubrimientos cada día. Cuando esta opción está habilitada, ASF automáticamente comprobará la lista de descubrimientos de Steam cada `8` horas (empezando una hora después de haber iniciado el programa), y la completará si es necesario. No se recomienda usar esta opción si deseas realizar esa acción tú mismo, y normalmente solo tiene sentido en cuentas bot. Ten en cuenta que debido a los constantes problemas y cambios de Valve, **no garantizamos que esta característica funcione correctamente**, por lo tanto, es totalmente posible que esta opción **no funcione en absoluto**. No aceptamos **ningún** reporte de bugs, ni solicitudes de soporte para esta opción. Se ofrece absolutamente sin ninguna garantía, la usas bajo tu propio riesgo.
 
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`AutoUnpackBoosterPacks` abrirá automáticamente todos los packs de refuerzo al recibir un notificación de nuevos artículos. Esto te permitirá adquirir cromos adicionales inmediatamente, lo que podría ser un escenario deseado especialmente en combinación con otras opciones (por ejemplo, `SteamTradeMatcher` o `CompleteTypesToSend`).
 
 ---
 

@@ -591,7 +591,7 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 `AutoSteamSaleEvent` 允许您在 Steam 夏季/冬季促销活动期间，通过每天浏览探索队列获取额外的卡牌。 启用此选项时，ASF 将会每隔 `8` 小时自动检查 Steam 探索队列（从程序启动一小时后开始），并且在需要时浏览完成这些探索队列。 如果您希望自己手动执行这些操作，则不建议使用此选项，通常情况下，该功能仅对纯机器人帐户有意义。 请注意，由于 Valve 经常造成问题或变更，**我们无法保证此功能正常工作**，因此该选项是有可能**完全无效**的。 我们不接受**任何**与此有关的漏洞报告，也不支持关于此选项的请求。 该属性是在完全无保证的情况下提供的，您需要自行承担风险。
 
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`AutoUnpackBoosterPacks` 将会在收到新物品通知时自动拆开所有补充包。 这会让您立刻获得额外的卡牌掉落，这可能正是您所需要的，特别是在与其他选项（例如 `SteamTradeMatcher` 或 `CompleteTypesToSend`）组合的情况下。
 
 ---
 
