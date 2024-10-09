@@ -2,15 +2,15 @@
 
 O ASF inclui suporte para plug-ins personalizados que podem ser carregadas durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando comandos e lógicas de troca personalizados ou mesmo uma completa integração com serviços de terceiros e APIs.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Esta página descreve os plugins do ASF da perspectiva dos usuários – explicação, uso e afins. Caso você queira ver a perspectiva do desenvolvedor, vá para **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-pt-BR)**.
 
 ---
 
 ## Uso
 
-O ASF carrega os plugins localizados na pasta `plugins`, dentro da pasta do ASF. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. A estrutura então será `plugins/MyPlugin`. Todos os arquivos binários do plugin devem ser colocados dentro dessa pasta, o ASF vai carregar e usar seu plugin corretamente após reiniciar.
+O ASF carrega os plugins localizados na pasta `plugins`, dentro da pasta do ASF. É uma prática recomendada (que se torna obrigatória com as atualizações automáticas de plugins) manter um diretório dedicado para cada plugin que você deseja usar, que pode ser baseado no nome do plugin, como `MeuPlugin`. A estrutura então será `plugins/MeuPlugin`. Todos os arquivos binários do plugin devem ser colocados dentro dessa pasta, o ASF vai carregar e usar seu plugin corretamente após reiniciar.
 
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
+Normalmente, os desenvolvedores de plugins publicam seus plugins em formato de arquivo `zip` com binários dentro, o que significa que você deve descompactar esse arquivo zip em seu próprio subdiretório dedicado dentro do diretório `plugins`.
 
 Se o plugin foi carregado com êxito, você verá seu nome e versão no log. Você deve consultar os desenvolvedores dos plugins em caso de dúvidas, problemas ou forma de uso relacionado com os plugins que você decidiu usar.
 
@@ -22,6 +22,6 @@ Você pode encontrar alguns plugins em destaque na seção **[terceiros](https:/
 
 ## Compatibilidade
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Dependendo da complexidade, escopo e vários outros fatores do plugin, é totalmente possível que ele exija que você use a variante **[genérica](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pt-BR#configuração-genérica)** do ASF, em vez da normalmente recomendada variante **[específica para o Sistema Operacional](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pt-BR#instalador-para-sistemas-operacionais-específicos)**. Isso acontece porque a variante específica para o Sistema Operacional vem apenas com a funcionalidade principal necessária para o próprio ASF, e seu plugin pode exigir partes que estão fora do escopo principal do ASF, resultando em incompatibilidade com as versões reduzidas específicas para o Sistema Operacional.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Em geral, ao usar plugins de terceiros, recomendamos o uso da variante genérica do ASF para garantir a máxima compatibilidade. No entanto, nem todos os plugins podem exigir isso – consulte as informações do seu plugin para descobrir se é necessário usar a variante genérica do ASF ou não.
