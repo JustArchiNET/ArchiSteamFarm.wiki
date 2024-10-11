@@ -1,29 +1,29 @@
 # Thiết lập
 
-If you arrived here for the first time, welcome! We're very happy to see yet another traveler that is interested in our project, although bear in mind that with great power comes great responsibility - ASF is capable of doing a lot of different Steam-related things, but only as long as you **care enough to learn how to use it**. There is a steep learning curve involved here, and we expect from you to read the wiki in this regard, which explains in detail how everything operates.
+Nếu đây là lần đầu bạn tới đây, thì chào mừng bạn! Chúng tôi rất vui khi thấy thêm một du khách có hứng thú với dự án của chúng tôi, cơ mà hãy lưu ý rằng với sức mạnh lớn thì đi kèm đó là trách nhiệm lớn - ASF có thể làm rất nhiều thứ liên quan đến Steam, nhưng chỉ khi bạn **đủ sự quan tâm để học cách sử dụng nó**. Quá trình học cách dùng nó sẽ rất khó khăn, và chúng tôi mong bạn sẽ đọc wiki về vấn đề này, trong đó sẽ giải thích chi tiết cách mọi thứ hoạt động.
 
-If you're still here then it means that you endured our text above, which is nice. Unless you skipped over it, then you're going to have a **[bad time](https://www.youtube.com/watch?v=WJgt6m6njVw)** soon enough... Anyway, ASF is a console app, which means that the program itself doesn't have a friendly GUI that you're in general used to, at least out of the box. ASF was mainly supposed to be run on servers, so it acts as a service (daemon) and not a desktop app.
+Nếu bạn vẫn còn ở đây tức nghĩa là bạn đã sẵn sàng để học rồi, điều đó thật tuyệt. Trừ khi bạn bỏ qua chuyện này, thì bạn sẽ có khoảng **[thời gian tệ hại](https://www.youtube.com/watch?v=WJgt6m6njVw)** sớm thôi... Dù sao thì ASF là một ứng dụng console, tức nghĩa là phần mềm này không có giao diện đồ họa người dùng thân thiện mà bạn thường đã quen dùng, ít nhất là khi ban đầu mới cài đặt thôi. ASF thường được dùng chính trong việc chạy trên các máy chủ, nên nó hoạt động như một dịch vụ (trình nền/daemon) và không phải dạng phần mềm máy tính để bàn.
 
-This however doesn't mean that you can't use it on your PC or using it is in some way more complicated than usual, nothing like that. ASF is a standalone program that doesn't need installation, and works out of the box right away, but requires configuration prior to becoming useful. Configuration is telling ASF what it should in fact do after you launch it. If you launch it without configuration, then ASF won't do anything, simple.
-
----
-
-## OS-specific setup
-
-In general, here is what we'll do in the next few minutes:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
-- Extract the archive into new location.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Launch ASF and see the magic.
-
-Sounds simple enough, right? So let's get through it.
+Nhưng đây không có nghĩa là bạn không thể dùng nó trên máy tính cá nhân của bạn hoặc là dùng nó sẽ phức tạp hơn cách dùng thông thường. ASF là một phần mềm độc lập không cần cài đặt và có thể hoạt động ngay và luôn, nhưng cần quá trình cấu hình trước đó để nó có thể sử dụng được. Cấu hình là cách bảo cho ASF là nó nên làm gì sau khi bạn khởi động nó. Nếu bạn khởi động nó mà không cài cấu hình, thì đơn giản là ASF sẽ không làm gì cả đâu.
 
 ---
 
-### .NET prerequisites
+## Cài đặt tùy theo hệ điều hành
 
-First step is ensuring that your OS can even launch ASF properly. ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Depending on whether you use Windows, Linux or macOS, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. This is our reference material that should be used, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read the full document.
+Thông thường, đây sẽ là những việc chúng ta sẽ làm trong vài phút tiếp theo:
+- Cài đặt **[phần phụ thuộc .NET](#net-prerequisites)**.
+- Tải về **[phiên bản ASF mới nhất](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** theo dạng hệ điều hành tương ứng.
+- Giải nén tập tin lưu trữ vào một vị trí mới.
+- **[Tùy chỉnh cấu hình ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- Khởi động ASF và nhìn thấy sự kì diệu của nó.
+
+Nghe cũng đơn giản lắm phải không? Vậy thì cùng bắt đầu thôi nào.
+
+---
+
+### Phần phụ thuộc .NET
+
+Bước đầu tiên là đảm bảo hệ điều hành của bạn ít nhất có thể khởi động ASF đúng cách. ASF được viết bằng ngôn ngữ C#, dựa trên nền tảng .NET và có thể yêu cầu các thư viện gốc không có sẵn trên nền tảng của bạn. Depending on whether you use Windows, Linux or macOS, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. This is our reference material that should be used, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read the full document.
 
 It's perfectly normal that some (or even all) dependencies already exist on your system due to being installed by third-party software that you're using. Still, you should ensure that it's truly the case by running appropriate installer for your OS - without those dependencies ASF won't launch at all.
 
@@ -48,11 +48,11 @@ Package names depend on the Linux distribution that you're using, we've listed t
 At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- None for now, but you should have latest version of macOS installed, at least 12.0+
+- Hiện không cần gì cả, nhưng bạn phải cài đặt phiên bản macOS mới nhất, ít nhất bản 12.0 trở lên.
 
 ---
 
-### Downloading
+### Tải về
 
 Since we have all required dependencies already, the next step is downloading **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF is available in many variants, but you're interested in package that matches your operating system and architecture. For example, if you're using `64`-bit `Win`dows, then you want `ASF-win-x64` package. For more information about available variants, visit **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section. ASF is also able to run on OSes that we're not building OS-specific package for, such as **32-bit Windows**, head over to **[generic setup](#generic-setup)** for that.
 
@@ -62,16 +62,16 @@ After download, start from extracting the zip file into its own folder. If you r
 
 Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - ASF's auto-updates feature will delete all old and unrelated files when upgrading, which may lead to you losing anything unrelated you put in ASF directory. If you have any extra scripts or files that you want to use with ASF, put them in one folder above.
 
-An example structure would look like this:
+Cấu trúc ví dụ sẽ nhìn như thế này:
 
 ```text
-C:\ASF (where you put your own things)
-    ├── ASF shortcut.lnk (optional)
-    ├── Config shortcut.lnk (optional)
-    ├── Commands.txt (optional)
-    ├── MyExtraScript.bat (optional)
-    ├── (...) (any other files of your choice, optional)
-    └── Core (dedicated to ASF only, where you extract the archive)
+C:\ASF (nơi bạn để đồ riêng của bạn)
+    ├── ASF shortcut.lnk (tùy ý)
+    ├── Config shortcut.lnk (tùy ý)
+    ├── Commands.txt (tùy ý)
+    ├── MyExtraScript.bat (tùy ý)
+    ├── (...) (những tệp tin khác theo ý bạn, tùy ý)
+    └── Core (dành riêng cho ASF, nơi bạn giải tệp tin nén ra)
          ├── ArchiSteamFarm(.exe)
          ├── config
          ├── logs
@@ -121,13 +121,13 @@ Your `config` directory will now look like this:
 
 ![Structure 2](https://i.imgur.com/crWdjcp.png)
 
-Congratulations! You've just finished the very basic ASF bot configuration. We'll extend this shortly, for now this is everything that you need.
+Xin chúc mừng! Bạn vừa mới hoàn thành việc cấu hình bot ASF cơ bản. Chúng ta sẽ mở rộng vấn đề này sau, hiện giờ đây là mọi thứ bạn cần rồi đấy.
 
 ---
 
-### Running ASF
+### Khởi động ASF
 
-You're now ready to launch the program for the first time. Simply double-click `ArchiSteamFarm` binary in ASF directory. You can also start it from the console.
+Bây giờ bạn đã sẵn sàng để khởi động phần mềm lần đầu tiên. Simply double-click `ArchiSteamFarm` binary in ASF directory. Bạn cũng có thể khởi động nó thông qua console.
 
 After doing so, assuming you installed all required dependencies in the first step, ASF should launch properly, notice your first bot (if you didn't forget to put generated config in `config` directory), and attempt to log in:
 
@@ -147,9 +147,9 @@ This concludes our very basic setting up guide. You can now decide whether you w
 
 ---
 
-### Extended configuration
+### Thiết lập mở rộng
 
-#### Farming several accounts at once
+#### Cày nhiều tài khoản cùng một lúc
 
 ASF supports farming more than one account at a time, which is its primary function. You can add more accounts to ASF by generating more bot config files, in exactly the same way as you've generated your first one just a few minutes ago. You need to ensure only two things:
 
@@ -160,7 +160,7 @@ In other words, simply jump to configuration again and do exactly the same, just
 
 ---
 
-#### Changing settings
+#### Thay đổi cài đặt
 
 You change existing settings in exactly the same way - by generating a new config file. If you didn't close our web config generator yet, click on "toggle advanced settings" and see what is there for you to discover. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
 
@@ -168,7 +168,7 @@ So let's do that, if you run ASF and start farming, in default settings you'll s
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Let's change that then. Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. Once you do that, put your own custom text there that you want to display, such as "Idling cards":
+Vậy ta cùng thay đổi nó nào. Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. Once you do that, put your own custom text there that you want to display, such as "Idling cards":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
@@ -184,27 +184,27 @@ Editing your ASF configs can be done much easier by using our ASF-ui frontend, w
 
 ---
 
-#### Using ASF-ui
+#### Sử dụng ASF-ui
 
-ASF is a console app and doesn't include a graphical user interface. However, we're actively working on **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend to our IPC interface, which can be a very decent and user-friendly way to access various ASF features.
+ASF là một ứng dụng console và không bao gồm một giao diện đồ họa người dùng. However, we're actively working on **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend to our IPC interface, which can be a very decent and user-friendly way to access various ASF features.
 
 In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-You can access ASF's IPC interface under **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. You can use ASF-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Feel free to take a look around in order to find out all ASF-ui functionalities.
+Bạn có thể truy cập giao diện IPC thông qua liên kết **[này](http://localhost:1242)**, miễn là ASF đang chạy ngay trên máy tính đó. You can use ASF-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Feel free to take a look around in order to find out all ASF-ui functionalities.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
 ---
 
-### Summary
+### Tóm tắt lại
 
-You've successfully set up ASF to use your Steam accounts and you've already customized it to your liking a little. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. If you want to learn everything about ASF and how it can make your life easier, head over to the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. In any case, have fun!
+You've successfully set up ASF to use your Steam accounts and you've already customized it to your liking a little. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. If you want to learn everything about ASF and how it can make your life easier, head over to the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. Dù sao chăng nữa, thì chúc vui vẻ nhé!
 
 ---
 
-## Generic setup
+## Cài đặt phiên bản chung (Generic)
 
 This setup is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, they also come with additional benefits.
 
@@ -216,9 +216,9 @@ You want to use `generic` variant mainly in those situations (but of course you 
 
 However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, ASF won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
 
-For `generic` package, you can follow entire OS-specific guide above, with two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Everything else is exactly the same.
+Với gói `generic`, bạn có thể làm theo hướng dẫn riêng cho hệ điều hành đã ghi ở trên, với 2 thay đổi nhỏ. Ngoài việc cài đặt phần phụ thuộc .NET, bạn còn phải cài đặt SDK (Bộ công cụ phát triển phần mềm) .NET, và thay vì bạn có tệp tin thực thi `ArchiSteamFarm(.exe)` dựa theo hệ điều hành, bạn giờ chỉ có tệp tin nhị phân chung `ArchiSteamFarm.dll` thôi. Mọi thứ khác đều giống nhau hoàn toàn.
 
-With extra steps:
+Với các bước thêm sau đây:
 - Install **[.NET prerequisites](#net-prerequisites)**.
 - Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core runtime) appropriate for your OS. You most likely want to use an installer. Refer to **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** if you're not sure which version to install.
 - Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in `generic` variant.

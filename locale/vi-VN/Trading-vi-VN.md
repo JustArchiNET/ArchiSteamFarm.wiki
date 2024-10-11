@@ -16,33 +16,33 @@ Khi bạn chọn tùy chỉnh `AcceptDonations` (Chấp nhận trao đổi đón
 
 Cũng phải lưu ý rằng `AcceptDonations` không yêu cầu **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** (Xác nhận 2 bước bằng ASF), vì không cần thiết có xác nhận nếu chúng ta không mất đi vật phẩm nào.
 
-You can also further customize ASF trading capabilities by modifying `TradingPreferences` accordingly. One of the main `TradingPreferences` features is `SteamTradeMatcher` option which will cause ASF to use built-in logic for accepting trades that help you complete missing badges, which is especially useful in cooperation with public listing of **[SteamTradeMatcher](https://www.steamtradematcher.com)**, but can also work without it. Nó sẽ được giải thích thêm ở dưới.
+Bạn cũng có thể tùy chỉnh thêm về khả năng trao đổi của ASF bằng cách thay đổi thông số `TradingPreferences` theo ý muốn. Một trong những chức năng chính của `TradingPreferences` là tùy chọn `SteamTradeMatcher` khiến cho ASF sử dụng logic có sẵn để chấp nhận các yêu cầu trao đổi giúp bạn hoàn thành các huy hiệu đang thiếu, rất hữu dụng khi dùng chung với danh sách lệnh mua bán công khai của **[SteamTradeMatcher](https://www.steamtradematcher.com)**, nhưng cũng có thể hoạt động nếu không có nó. Nó sẽ được giải thích thêm ở dưới.
 
 ---
 
 ## `SteamTradeMatcher`
 
-When `SteamTradeMatcher` is active, ASF will use quite complex algorithm of checking if trade passes STM rules and is at least neutral towards us. The actual logic is following:
+Khi `SteamTradeMatcher` được kích hoạt, ASF sẽ dùng một thuật toán khá phức tạp để kiểm tra nếu yêu cầu trao đổi tuân thủ các quy tắc của STM và ít nhất có sự cân bằng với chúng ta hay không. Logic cụ thể ở đây là:
 
-- Reject the trade if we're losing anything but item types specified in our `MatchableTypes`.
-- Reject the trade if we're not receiving at least the same number of items on per-game, per-type and per-rarity basis.
-- Reject the trade if user asks for special Steam summer/winter sale cards, and has a trade hold.
-- Reject the trade if trade hold duration exceeds `MaxTradeHoldDuration` global config property.
-- Reject the trade if we don't have `MatchEverything` set, and it's worse than neutral for us.
-- Accept the trade if we didn't reject it through any of the points above.
+- Từ chối yêu cầu trao đổi nếu chúng ta mất vật phẩm nào đó không được được liệt kê trong danh sách `MatchableTypes`.
+- Từ chối yêu cầu trao đổi nếu chúng ta không nhận ít nhất cùng số lượng vật phẩm căn cứ theo trò chơi, theo loại vật phẩm và theo độ hiếm.
+- Từ chối yêu cầu trao đổi nếu người dùng yêu cầu thẻ trao đổi Steam thuộc sự kiện Ưu đãi mùa Hè/Đông, và đang có một yêu cầu trao đổi khác đang chờ.
+- Từ chối yêu cầu trao đổi nếu số lượng yêu cầu trao đổi đang chờ vượt mức thuộc tính tùy chỉnh chung `MaxTradeHoldDuration` (Thời lượng yêu cầu trao đổi đang chờ tối đa).
+- Từ chối yêu cầu trao đổi nếu chúng ta không đặt tùy chỉnh `MatchEverything` (chấp nhận mọi giao dịch trùng khớp), và khi yêu cầu xấu hơn tiêu chí cân bằng cho chúng ta.
+- Chấp nhận yêu cầu trao đổi nếu chúng ta không từ chối nó theo những yêu cầu ở trên.
 
-It's nice to note that ASF also supports overpaying - the logic will work properly when user is adding something extra to the trade, as long as all above conditions are met.
+Thật tốt để lưu ý là ASF cũng hỗ trợ việc trao đổi vượt mức - logic vẫn sẽ hoạt động đúng cách khi người dùng thêm nhiều vật phẩm hơn trong yêu cầu trao đổi, miễn là vẫn đáp ứng các yêu cầu ở trên.
 
-First 4 reject predicates should be obvious for everyone. The final one includes actual dupes logic which checks current state of our inventory and decides what is the status of the trade.
+4 tiêu chí từ chối đầu tiên chắc cũng đã rõ nghĩa cho mọi người rồi. Tiêu chí cuối cùng bao gồm logic trùng lặp thực tế với việc kiểm tra tình trạng hiện tại của kho đồ và quyết định trạng thái của yêu cầu trao đổi là gì.
 
-- Trade is **good** if our progress towards set completion advances. Example: A A (before) -> A B (after)
-- Trade is **neutral** if our progress towards set completion stays in-tact. Example: A B (before) -> A C (after)
-- Trade is **bad** if our progress towards set completion declines. Example: A C (before) -> A A (after)
+- Yêu cầu trao đổi được xét là **tốt** khi tiến trình tiến tới hoàn thành bộ thẻ được tăng lên. Ví dụ: A A (trước khi đổi) -> A B (sau khi đổi)
+- Yêu cầu trao đổi được xét là **cân bằng** khi tiến trình tiến tới hoàn thành bộ thẻ không bị thay đổi. Ví dụ: A B (trước khi đổi) -> A C (sau khi đổi)
+- Yêu cầu trao đổi được xét là **xấu** khi tiến trình tiến tới hoàn thành bộ thẻ bị giảm đi. Ví dụ: A C (trước khi đổi) -> A A (sau khi đổi)
 
-STM operates only on good trades, which means that user using STM for dupes matching should always suggest only good trades for us. However, ASF is liberal, and it also accepts neutral trades, because in those trades we're not actually losing anything, so there is no real reason to decline them. This is especially useful for your friends, since they can swap your excessive cards without using STM at all, as long as you're not losing any set progress.
+STM chỉ xử lý các yêu cầu trao đổi tốt, tức nghĩa là các người dùng sử dụng STM để khớp thẻ trùng lặp chỉ có thể đề xuất các yêu cầu trao đổi tốt cho chúng ta. Tuy nhiên ASF có sự khoan dung hơn, và nó cũng sẽ chấp nhận các yêu cầu trao đổi cân bằng, bởi vì trong đó chúng ta không thật sự mất gì, nên không có lý do thực tế nào để từ chối chúng. Điều này rất hữu dụng cho những người bạn bè của bạn, bởi vì họ có thể hoán đổi các thẻ dư thừa của bạn mà không cần sử dụng STM, miễn là bạn không bị mất tiến trình nào cả.
 
-Theo mặc định ASF sẽ từ chối các trao đổi xấu - là điều mà bạn là người dùng gần như luôn luôn muốn. However, you can optionally enable `MatchEverything` in your `TradingPreferences` in order to make ASF accept all dupe trades, including **bad ones**. This is useful only if you want to run a 1:1 trade bot under your account, as you understand that **ASF will no longer help you progress towards badge completion, and make you prone to losing entire finished set for N dupes of the same card**. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
+Theo mặc định ASF sẽ từ chối các trao đổi xấu - là điều mà bạn là người dùng gần như luôn luôn muốn. Nhưng mà bạn cũng có thể tự kích hoạt tùy chỉnh `MatchEverything` trong phần `TradingPreferences` của bạn để khiến ASF chấp nhận mọi yêu cầu trao đổi trùng lặp, ngay cả các **trao đổi loại xấu**. Việc này chỉ hữu dụng nếu bạn muốn chạy một bot trao đổi 1:1 trong tài khoản của bạn, vì bạn hiểu rằng **ASF sẽ không giúp đỡ bạn tiến triển việc hoàn thành huy hiệu nữa, và khiến bạn có thể mất hoàn toàn bộ thẻ hoàn thiện vì số lượng N thẻ trùng lặp của một thẻ nào đó**. Nếu bạn muốn cố tình chạy bot trao đổi **không bao giờ** có ý định hoàn thành bộ thẻ nào, và sẵn sàng cung cấp kho đồ của nó cho mọi người dùng có hứng thú với việc trao đổi, thì bạn có thể mở tùy chọn đó.
 
-Regardless of your chosen `TradingPreferences`, a trade being rejected by ASF doesn't mean that you can't accept it yourself. If you kept default value of `BotBehaviour`, which doesn't include `RejectInvalidTrades`, ASF will just ignore those trades - allowing you to decide yourself if you're interested in them or not. Same goes for trades with items outside of `MatchableTypes`, as well as everything else - the module is supposed to help you automate STM trades, not decide what is a good trade and what is not. The only exception from this rule is when talking about users that you blacklisted from trading module using `tbadd` command - trades from those users are immediately rejected regardless of `BotBehaviour` settings.
+Dù bất kể tùy theo `TradingPreferences` mà bạn đã đặt như thế nào, thì yêu cầu trao đổi bị ASF từ chối không có nghĩa là bạn không thể tự chấp nhận nó. Nếu bạn để giá trị `BotBehaviour` theo mặc định, với việc không bao gồm `RejectInvalidTrades` (Từ chối yêu cầu trao đổi không giá trị), ASF sẽ chỉ bỏ qua những yêu cầu trao đổi này - cho phép bạn quyết định xem nếu bạn có hứng thú với chúng không. Tương tự với các yêu cầu trao đổi với vật phẩm ngoài danh sách `MatchableTypes`, và cũng như là mọi thứ khác - môđun này chỉ được dùng để giúp bạn tự động hóa các yêu cầu trao đổi STM, chứ không quyết định được yêu cầu trao đổi nào là tốt và không tốt với bạn. Ngoại lệ duy nhất khỏi quy luật này là khi nói về các người dùng mà bạn đã cho vào danh sách đen của môđun trao đổi bằng cách dùng lệnh `tbadd` - yêu cầu trao đổi từ những người dùng đó sẽ bị từ chối tức thì dù bạn đặt tùy chỉnh `BotBehaviour` ra sao đi chăng nữa.
 
 Chúng tôi khuyến khích sử dụng **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** khi bạn mở tùy chọn này, vì chức năng này sẽ mất đi khả năng của nó nếu bạn quyết định xác nhận tất cả yêu cầu trao đổi một cách thủ công. `SteamTradeMatcher` sẽ hoạt động bình thường dù không có khả năng xác nhận yêu cầu trao đổi, nhưng nó có thể tạo ra rất nhiều yêu cầu xác nhận tồn đọng nếu bạn không chấp nhận chúng kịp lúc.
