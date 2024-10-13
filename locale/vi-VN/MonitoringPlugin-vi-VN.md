@@ -4,7 +4,7 @@
 
 ---
 
-## Screenshots
+## Ảnh chụp màn hình
 
 <details>
   <summary>Show</summary>
@@ -15,13 +15,13 @@
 
 ---
 
-## Requirements
+## Yêu cầu
 
 Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
 
 ---
 
-## Enabling the plugin
+## Kích hoạt phần mở rộng
 
 ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
 
@@ -42,7 +42,7 @@ Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. O
 
 ---
 
-## Prometheus config
+## Tùy chỉnh Prometheus
 
 Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
 
