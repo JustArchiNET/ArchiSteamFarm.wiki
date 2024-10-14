@@ -233,7 +233,7 @@ Tenha muito cuidado quando você traduzir frases que contenham blocos `<code></c
 
 > This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
 
-Como você pode ver, a palavra `RateLimited` está entre blocos de código e indicam um código de estado interno do ASF que não deve ser traduzido. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Como você pode ver, a palavra `RateLimited` está entre blocos de código e indicam um código de estado interno do ASF que não deve ser traduzido. Da mesma forma, você não deve traduzir outros blocos de código, como nomes de propriedades de configuração (por exemplo, `TradingPreferences`), membros de enumeração (por exemplo, as opções `Stable` e `PreRelease` de `UpdateChannel`) e similares.
 
 No entanto, não é porque essas palavras não devem ser traduzidas que você não pode adicionar uma tradução ao lado delas, entre parênteses por exemplo.
 
