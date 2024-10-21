@@ -1,26 +1,26 @@
 # Desenvolvimento de plugins
 
-O ASF inclui suporte para plugins personalizados que podem ser carregados durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando, por exemplo, novos comandos, lógicas de troca personalizadas ou ate mesmo uma integração completa com serviços de terceiros e APIs.
+O ASF inclui suporte para plugins personalizados que podem ser carregados durante a execução. Os plugins permitem que você personalize o comportamento do ASF, adicionando comandos e lógicas de troca personalizados ou mesmo uma integração completa com serviços de terceiros e APIs.
 
-Esta pagina descreve plugins ASF na perspectiva de desenvolvedor - criando, mantendo, publicando e assim por diante. Caso você quiser ver pela perspectiva do usuário, vá **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-pt-BR)** em vez disso.
-
----
-
-## Principal
-
-Plugins são bibliotecas padrão .NET que definem uma classe herdada da interface comum do `IPlugin` declarada no ASF. Você pode desenvolver plugins inteiramente independentes da linha principal do ASF e reutilizá-los nas versões atuais e futuras do ASF, enquanto a API interna do ASF permanecer compatível. O sistema de plugin usado no ASF é baseado no `System.Composition`, anteriormente conhecido como **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)**, que permite ao ASF descobrir e carregar suas bibliotecas durante o tempo de execução.
+Esta página descreve os plugins do ASF sob a perspectiva dos desenvolvedores — criação, manutenção, publicação e afins. Caso você quiser ver pela perspectiva do usuário, vá **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-pt-BR)** em vez disso.
 
 ---
 
-### Como começar
+## Base
+
+Plugins são bibliotecas padrão .NET que definem uma classe que herda da interface comum `IPlugin`, declarada no ASF. Você pode desenvolver plugins de forma completamente independente da linha principal do ASF e reutilizá-los nas versões atuais e futuras do ASF, desde que a API interna do ASF permaneça compatível. O sistema de plugins utilizado no ASF é baseado no `System.Composition`, anteriormente conhecido como **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)**, que permite ao ASF descobrir e carregar suas bibliotecas durante a execução.
+
+---
+
+### Primeiros passos
 
 Nós preparamos o **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** para você, que pode (e deve) usar como base para o seu projeto de plugin. Usar o modelo **não é obrigatório** (pois você pode fazer tudo do zero), mas nós altamente recomendamos que você o utilize, pois pode agilizar drasticamente seu desenvolvimento e reduzir o tempo necessário para acertar todos os detalhes. Simplesmente confira o **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** do modelo e ele irá te guiar adiante. De qualquer forma, cobriremos os conceitos básicos abaixo caso você queira começar do zero ou entender melhor os conceitos utilizados no modelo de plugin - geralmente, você não precisa fazer nada disso se decidir usar nosso modelo de plugin.
 
-Your project should be a standard .NET library targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
+Seu projeto deve ser uma biblioteca padrão .NET voltada para o framework apropriado da versão alvo do ASF, conforme especificado na seção de **[compilação](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-pt-BR)**.
 
-The project must reference main `ArchiSteamFarm` assembly, either its prebuilt `ArchiSteamFarm.dll` library that you've downloaded as part of the release, or the source project (e.g. if you decided to add ASF tree as a submodule). This will allow you to access and discover ASF structures, methods and properties, especially core `IPlugin` interface which you'll need to inherit from in the next step. The project must also reference `System.Composition.AttributedModel` at the minimum, which allows you to `[Export]` your `IPlugin` for ASF to use. Além disso, você pode querer/precisar fazer referência a outras bibliotecas comuns a fim de interpretar as estruturas de dados que são dadas a você em algumas interfaces, mas a menos que você realmente precise delas, isso é suficiente por enquanto.
+O projeto deve referenciar o assembly principal `ArchiSteamFarm`, seja pela biblioteca pré-compilada `ArchiSteamFarm.dll` que você baixou como parte do lançamento, ou pelo projeto de código-fonte (por exemplo, se você decidiu adicionar a árvore do ASF como um submódulo). Isso permitirá que você acesse e descubra as estruturas, métodos e propriedades do ASF, especialmente a interface principal `IPlugin`, da qual você precisará herdar no próximo passo. O projeto também deve referenciar, no mínimo, o `System.Composition.AttributedModel`, que permite a você usar o atributo `[Export]` para que seu `IPlugin` seja utilizado pelo ASF. Além disso, você pode querer/precisar fazer referência a outras bibliotecas comuns a fim de interpretar as estruturas de dados que são dadas a você em algumas interfaces, mas a menos que você realmente precise delas, isso é suficiente por enquanto.
 
-If you did everything properly, your `csproj` will be similar to below:
+Se você fez tudo certo, seu `csproj` será semelhante ao exemplo abaixo:
 
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
@@ -41,7 +41,7 @@ If you did everything properly, your `csproj` will be similar to below:
 </Project>
 ```
 
-From the code side, your plugin class must inherit from `IPlugin` interface (either explicitly, or implicitly by inheriting from more specialized interface, such as `IASF`) and `[Export(typeof(IPlugin))]` in order to be recognized by ASF during runtime. E exemplo mais puro disso seria:
+Do lado do código, a classe do seu plugin deve herdar da interface `IPlugin` (seja explicitamente ou implicitamente, herdando de uma interface mais especializada, como `IASF`) e incluir o atributo `[Export(typeof(IPlugin))]` para ser reconhecida pelo ASF durante a execução. O exemplo mais simples que alcança isso seria o seguinte:
 
 ```csharp
 using System;
@@ -65,7 +65,7 @@ public sealed class YourPluginName : IPlugin {
 }
 ```
 
-Para utilizar seu plugin você deve primeiro compila-lo. Você pode fazer isso pela sua IDE, ou de dentro da pasta raiz do seu projeto através do comando:
+Para utilizar o seu plugin, você deve primeiro compilá-lo. Você pode fazer isso tanto a partir do seu IDE quanto dentro do diretório raiz do seu projeto através do seguinte comando:
 
 ```shell
 # Se o seu projeto for independente (não é preciso definir um nome já que ele será único)

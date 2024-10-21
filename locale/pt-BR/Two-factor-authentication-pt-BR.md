@@ -81,9 +81,9 @@ O ASF importa automaticamente o seu autenticador assim que o procedimento é con
 
 O processo de importação requer um autenticador já vinculado e operacional que seja suportado pelo ASF. Temos instruções para algumas fontes oficiais e não oficiais de 2FA, além de um método manual que permite que você forneça as credenciais necessárias por conta própria. Observe que essas instruções devem ser usadas **somente** caso você já estiver utilizando a solução mencionada — como o processo envolve aplicativos e ferramentas de terceiros, **não recomendamos o uso delas**, e estamos mencionando isso exclusivamente para pessoas que já decidiram usá-las e gostariam de importar os detalhes gerados para o ASF 2FA.
 
-Todos os guias a seguir exigem que você já tenha um autenticador **funcionando e operacional** sendo usado com dada ferramenta/aplicativo. ASF 2FA não funcionará corretamente se você importar dados inválidos, portanto, tenha certeza de que seu autenticador funciona corretamente antes de tentar importá-lo. Isso inclui testar e verificar que as seguintes funções de autenticador funcionam corretamente:
+Todos os guias a seguir exigem que você já tenha um autenticador **funcionando e operacional** sendo usado com dada ferramenta/aplicativo. O ASF 2FA não funcionará corretamente se você importar dados inválidos, portanto, certifique-se de que seu autenticador esteja funcionando corretamente antes de tentar importá-lo. Isso inclui testar e verificar que as seguintes funções de autenticador funcionam corretamente:
 - Você consegue gerar tokens e esses tokens são aceitos pelo Steam
-- Você pode solicitar confirmações e elas estão chegando no seu autenticador móvel
+- Você pode buscar confirmações e elas estão chegando no seu autenticador móvel
 - Você pode reagir a essas confirmações, e elas são devidamente reconhecidas pela rede Steam como confirmadas ou rejeitadas
 
 Certifique-se de que o seu autenticador está funcionando verificando se as ações mencionadas acima funcionam — se não funcionarem, elas também não funcionarão no ASF.
@@ -99,7 +99,7 @@ Assumindo que você tem o aplicativo oficial do **[Steam](https://play.google.co
 - Instale o **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** e ative o Zygisk nas configurações.
 - Instale o **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (para o Zygisk) e certifique-se que funciona.
 - Instale o módulo do LSPosed **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** e ative-o nas configurações do LSPosed.
-- Force o encerramento do aplicativo Steam, em seguida, abra-o novamente; uma **[janela com os detalhes extraídos](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** deve aparecer, clique em copiar.
+- Force o encerramento do aplicativo Steam e, em seguida, abra-o. Uma **[janela com os detalhes extraídos](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** deve aparecer, e você deve clicar em copiar.
 
 Agora que você extraiu com sucesso os detalhes necessários, desative o módulo para evitar que a janela apareça toda vez. Em seguida, copie os valores de `shared_secret` e `identity_secret` da conta que você pretende adicionar ao ASF 2FA para um novo arquivo de texto com a seguinte estrutura:
 

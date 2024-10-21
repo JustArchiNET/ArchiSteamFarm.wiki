@@ -78,13 +78,13 @@ Tipo `ImmutableHashSet<uint>` com valor padrão vazio. Esta propriedade específ
 
 ### `SecretDepotIDs`
 
-Tipo `ImmutableHashSet<uint>` com valor padrão vazio. Esta propriedade específica os `depotIDs` que o plug-in não resolverá e se já estiverem resolvidos, não enviará a chave. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+Tipo `ImmutableHashSet<uint>` com valor padrão vazio. Esta propriedade específica os `depotIDs` que o plug-in não resolverá e se já estiverem resolvidos, não enviará a chave. Esta propriedade pode ser útil para pessoas com acesso a informações potencialmente sensíveis sobre itens não publicados, especialmente os desenvolvedores, editores ou testadores de betas fechados.
 
 ---
 
 ### `SecretPackageIDs`
 
-Tipo `ImmutableHashSet<uint>` com valor padrão vazio. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+Tipo `ImmutableHashSet<uint>` com valor padrão vazio. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. Esta propriedade pode ser útil para pessoas com acesso a informações potencialmente sensíveis sobre itens não publicados, especialmente os desenvolvedores, editores ou testadores de betas fechados.
 
 ---
 
