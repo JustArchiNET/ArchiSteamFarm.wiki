@@ -6,15 +6,15 @@ Steam含有雙重驗證系統，在執行與帳號相關的行為時，需要確
 
 # ASF 邏輯
 
-不論您是否使用ASF雙重驗證，ASF都包含正確的邏輯，且完全了解受Steam雙重驗證保護的帳號。 它會在需要時，向您請求所需的詳細資訊（例如在登入期間）。 While you can manually provide that information, certain ASF functionalities (such as `MatchActively`) require ASF 2FA to be operative on your bot account, which can automatically respond to 2FA prompts, automatically, whenever required by ASF.
+不論您是否使用ASF雙重驗證，ASF都包含正確的邏輯，且完全了解受Steam雙重驗證保護的帳號。 它會在需要時，向您請求所需的詳細資訊（例如在登入期間）。 雖然您能夠手動提供這些資訊，但某些ASF的功能（例如&#8203;`MatchActively`&#8203;）會需要ASF雙重驗證才能在您的Bot帳號上操作，因為它們必須在ASF需要時自動回應雙重驗證的行為。
 
 ---
 
 # ASF 雙重驗證
 
-ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功能，例如生成權杖及接受交易確認。 It can work either in standalone mode, or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
+ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功能，例如生成權杖及接受交易確認。 它有多種運作方式，可以是獨立運作，或是複製您現有驗證器內的詳細資訊（使您能夠同時使用原有的驗證器與ASF雙重驗證）。
 
-您可以執行&#8203;`2fa`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;來驗證您的Bot帳號是否已啟用ASF雙重驗證。 Without setting up ASF 2FA, all standard `2fa` commands will be non-operative, which means that your bot is unavailable for advanced ASF features that require the module to be operative.
+您可以執行&#8203;`2fa`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;來驗證您的Bot帳號是否已啟用ASF雙重驗證。 除非您已設定了ASF雙重驗證，否則所有標準&#8203;`2fa`&#8203;指令都沒有作用，也就是說，對於需要此模組的進階功能也無法運作。
 
 ---
 
@@ -22,10 +22,10 @@ ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功�
 
 有很多方式能讓ASF雙重驗證發揮作用，在這裡，我們依據了您的當前情形來提供一些建議：
 
-- If you're already using unofficial third-party app that allows you to extract 2FA details with ease, just **[import](#import)** those to ASF.
-- 若您當前使用的是官方應用程式，且您也不在意重置您的雙重驗證憑證，最好的方式就是停用雙重驗證，然後再透過&#8203;**[聯合驗證器](#聯合驗證器)**&#8203;來&#8203;**[建立](#建立)**&#8203;一個新的雙重驗證憑證，這會使您能夠同時使用官方應用程式及ASF雙重驗證。 This method doesn't require root or advanced knowledge, barely following instructions written here, and is arguably superior for this scenario.
+- 若您當前使用的是使您能夠輕易地匯出雙重驗證詳細資料的非官方的第三方應用程式，則只需將它們&#8203;**[匯入](#匯入)**&#8203;至ASF中即可。
+- 若您當前使用的是官方應用程式，且您也不在意重置您的雙重驗證憑證，最好的方式就是停用雙重驗證，然後再透過&#8203;**[聯合驗證器](#聯合驗證器)**&#8203;來&#8203;**[建立](#建立)**&#8203;一個新的雙重驗證憑證，這會使您能夠同時使用官方應用程式及ASF雙重驗證。 這個方法是最好的方式，不需要Root或進階知識，只需要依此處的指示操作即可。
 - 若您當前使用的是官方應用程式，但您並不想要重置您的雙重驗證憑證，那麼您的選擇並不多。通常，您會需要Root並執行一些額外操作來&#8203;**[匯入](#匯入)**&#8203;資訊，甚至也有可能會完全無法使用。
-- If you're not using 2FA yet and don't care, we recommend you to use ASF 2FA with **[standalone authenticator](#standalone-authenticator)** or **[joint authenticator](#joint-authenticator)** with official app (same as above).
+- 若您當前尚未使用雙重驗證，且您並不在意使用何種程式管理，我們建議您使用&#8203;**[獨立驗證器](#獨立驗證器)**&#8203;來管理ASF雙重驗證；或是結合官方應用程式來使用&#8203;**[​聯合驗證器](#​聯合驗證器)**&#8203;（與上述建議相同）。
 
 我們將在下方討論所有可供使用的方式，及已知方法。
 
@@ -33,15 +33,15 @@ ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功�
 
 ## 建立
 
-ASF comes with an official `MobileAuthenticator` **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that further extends ASF 2FA, allowing you to link a completely new 2FA authenticator. 若您無法或不願意使用其他工具，且不介意將ASF雙重驗證做為主要（也可能是唯一）的驗證器，這可能會對您很有幫助。 Creation process is also used in joint-authenticator method, naturally in this scenario your authenticator can co-exist in two places at once - both will generate the same codes and both will be able to confirm the same confirmations.
+ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**&#8203;，進一步擴充ASF雙重驗證的功能，使您可以完全重新開始連結一個新的雙重驗證驗證器。 若您無法或不願意使用其他工具，且不介意將ASF雙重驗證做為主要（也可能是唯一）的驗證器，這可能會對您很有幫助。 建立的過程也適用於聯合驗證器，在這種情形中，您的驗證器會在兩處共存⸺兩者皆會生成相同的驗證碼，也能進行相同的確認。
 
 ### 所有情境下的通用步驟
 
-No matter if you plan to use ASF as the standalone or joint authenticator, you need to do those initialization steps:
+不論您是否打算將ASF用作獨立或聯合驗證器，您都必須進行這些初始化的步驟：
 
 1. 為目標帳號建立ASF Bot，啟動，並登入它，您可能已經先完成了。
-2. Assign a working and operational phone number to the account **[here](https://store.steampowered.com/phone/manage)** to be used by the bot. This will allow you to receive SMS code and allow recovery if needed. This step is not mandatory in all scenarios, however, we recommend it unless you know what you're doing.
-3. 確保您的帳號現在並未啟用著雙重驗證，如果有，請先停用它。 This **will** put your account on temporary trade-hold, there is no way around it, only **[import](#import)** process can skip it.
+2. 在&#8203;**[這裡](https://store.steampowered.com/phone/manage)**&#8203;將能夠正常使用的手機號碼，綁定至給Bot使用的帳號上。 這將使您能夠在需要時收到簡訊代碼並恢復帳號，但這並非強制措施。 這個步驟在任何情形下皆非必要，但，我們建議您這麼做，除非您知道自己在做什麼。
+3. 確保您的帳號現在並未啟用著雙重驗證，如果有，請先停用它。 這&#8203;**將**&#8203;會讓您的帳號進入暫時性的交易代管，且無法被跳過，只有&#8203;**[匯入](#匯入)**&#8203;過程時才能跳過。
 4. 執行&#8203;`2fainit [Bot]`&#8203;指令，將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱。
 
 假設您得到成功的回應，就會發生下列兩件事：
@@ -53,15 +53,15 @@ No matter if you plan to use ASF as the standalone or joint authenticator, you n
 
 ### 獨立驗證器
 
-If you want to use ASF as your main (or even only) authenticator, now you need to do the final finalization step:
+若您想要使用ASF做為您主要的（或甚至是唯一的）驗證器，您現在就必須執行下列最後的收尾步驟：
 
 5. 執行&#8203;`2fafinalize [Bot] <ActivationCode>`&#8203;指令，將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱；&#8203;`<ActivationCode>`&#8203;取代成您在上個步驟中，經由簡訊或電子郵件所收到的驗證碼。
 
 ### 聯合驗證器
 
-If you want to have the same authenticator in both ASF and the official Steam mobile app, now you need to do the next, more tricky steps:
+若您想要在ASF及官方的Steam行動裝置應用程式中使用相同的驗證器，那麼您現在需要執行下列更複雜的步驟：
 
-5. Ignore the SMS or e-mail code that you've received in the previous step.
+5. 忽略您在前一個步驟中所收到的簡訊或電子郵件。
 6. 若您還未安裝Steam行動裝置應用程式，請安裝，然後打開它。 前往Steam Guard頁面，並遵循應用程式的指示，建立一個新的驗證器。
 7. 在您於行動裝置應用程式中建立驗證器，並確認能夠使用後，回到ASF。 Now, instead of finalization, we only need to inform ASF that mobile app already activated our previously-generated details:
  - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app. If the code generated by ASF and the code you provided are equal, ASF will assume that an authenticator was added correctly and proceed with importing your newly created authenticator.
