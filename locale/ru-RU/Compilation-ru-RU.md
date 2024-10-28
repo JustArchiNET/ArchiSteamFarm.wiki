@@ -62,7 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Или то что
 
 Если вы хотите изменить код ASF, для этой цели вы можете использовать любую совместимую с .NET IDE, хотя даже это необязательно, поскольку вы также можете редактировать код с помощью блокнота и компилировать его командой `dotnet`, как описано выше.
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+Если у вас нет другого предпочтения, мы можем рекомендовать **[последнюю версию Visual Studio Code](https://code.visualstudio.com/download)**, которая подходит даже для более сложных задач. Разумеется, вы можете использовать любой инструмент по своему выбору, но для справки: мы используем **[JetBrains Rider](https://www.jetbrains.com/rider)** для разработки ASF, хотя это платное решение.
 
 ---
 
@@ -74,6 +74,6 @@ If you don't have a better pick, we can recommend **[latest Visual Studio Code](
 
 ## Официальные версии
 
-Official ASF releases are compiled by **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, with latest .NET SDK that matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. После успешного прохождения тестов, все пакеты загружаются в виде готового выпуска, также на GitHub. Это гарантирует прозрачность, поскольку GitHub всегда использует официальный публичный исходный код для всех сборок, и вы можете сравнить контрольные суммы артефактов GitHub с файлами выпуска на GitHub. Разработчики ASF не компилируют и не публикуют сборки самостоятельно, за исключением индивидуального процесса разработки и отладки.
+Официальные релизы ASF собираются с помощью **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** с использованием последней версии .NET SDK, которая соответствует **[системным требованиям](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** ASF. После успешного прохождения тестов, все пакеты загружаются в виде готового выпуска, также на GitHub. Это гарантирует прозрачность, поскольку GitHub всегда использует официальный публичный исходный код для всех сборок, и вы можете сравнить контрольные суммы артефактов GitHub с файлами выпуска на GitHub. Разработчики ASF не компилируют и не публикуют сборки самостоятельно, за исключением индивидуального процесса разработки и отладки.
 
 In addition to the above, ASF maintainers manually validate and publish build checksums on independent from GitHub, remote ASF server, as additional security measure. Этот шаг является обязательным для ASF, чтобы считать выпуск как допустимого кандидата для функции автоматического обновления.
