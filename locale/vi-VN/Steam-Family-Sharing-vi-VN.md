@@ -1,6 +1,6 @@
-# Steam Family Sharing
+# Chia sẻ Gia đình Steam
 
-ASF supports Steam Family Sharing - the old as well as the new system. In order to understand how ASF works with that, you should firstly read how **[Steam Family Sharing works](https://store.steampowered.com/promotion/familysharing)**, which is available on Steam store. In addition to that, check **[the news](https://store.steampowered.com/news/app/593110/view/4149575031735702628)** for upcoming new Steam Family Sharing system, which ASF is also compatible with.
+ASF hỗ trợ hệ thống Chia sẻ Gia đình Steam - cả hệ thống cũ lẫn hệ thống mới. Để hiểu tại sao ASF lại hoạt động được với hệ thống Chia sẻ Gia đình, bạn nên đọc giới thiệu về **[Chia sẻ Gia đình Steam](https://store.steampowered.com/promotion/familysharing)** đã được cung cấp trên cửa hàng Steam. Ngoài ra, hãy kiểm tra **[các tin tức](https://store.steampowered.com/news/app/593110/view/4149575031735702628)** cho hệ thống Chia sẻ Gia đình Steam mới mà ASF cũng đã tương thích.
 
 ---
 
@@ -16,6 +16,6 @@ Connecting both functionalities described above allows your friends to `pause~` 
 
 ---
 
-## Limitations
+## Giới hạn
 
 Steam network loves to mislead ASF by broadcasting false status updates, which may lead to ASF believing it's fine to resume process, and in result kick your friend too soon. This is exactly the same issue as the one already explained by us in **[this FAQ entry](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)**. We recommend exactly the same solutions, mainly promoting your friends to `Operator` permission (or above) and telling them to make use of `pause` and `resume` commands.
