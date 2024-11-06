@@ -1,13 +1,13 @@
 # Startseite
 
-Willkommen im ASF-Wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+Willkommen im ASF-Wiki. Sie können die Sprache des Wikis ändern, indem Sie die entsprechende Flagge anklicken oder `-Sprache` an jede besuchte URL innerhalb des ASF anhängen. Z.B. wie bei dieser Seite auf **[Spanisch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+ASF ist ein mächtiges Tool für Steam, welches es Ihnen erlaubt, gewisse Aktivitäten zu automatisieren und zugleich viele Ihrer Steam-Konten an einem Ort verwalten.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
-- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+Während der hauptsächliche Zweck war und ist, Sammelkarten auf Steam zu sammeln, kann es mittlerweile viel mehr für Sie übernehmen, dazu zählen Dinge wie:
+- Das Abholen kostenloser Lizenzen und Steampunkteshop-Gegenständen mit den **[Befehlen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-De)** `addlicense` and `redeempoints`.
+- Das automatische Durchsuchen der Entdeckungsliste mit der **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-De#farmingpreferences)** Konfigurationsvariable.
+- Das Akzeptieren von Zwei-Faktor-Authentifizierungsanfragen und Codes generieren mit dem **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-De)** Modul.
 - Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
 - Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
 
