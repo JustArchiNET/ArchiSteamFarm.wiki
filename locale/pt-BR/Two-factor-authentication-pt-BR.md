@@ -69,7 +69,7 @@ Caso você queira ter o mesmo autenticador tanto no ASF quanto no aplicativo mó
 
 ### Após a finalização
 
-Assumindo que tudo funcionou corretamente, o arquivo `<Bot>.maFile.PENDING` gerado anteriormente foi renomeado para `<Bot>.maFile.NEW`. Isso indica que suas credenciais de 2FA agora estão válidas e ativas. Recomendamos que você crie uma cópia desse arquivo e o mantenha em **um local seguro**. Além disso, caso tenha decidido usar o autenticador autônomo, recomendamos que você abra o arquivo no editor de sua preferência e anote o `revocation_code`, que permitirá revogar o autenticador, como o nome sugere, caso você o perca. No método de autenticador conjunto, você já deve ter feito isso no aplicativo móvel do Steam, mas sinta-se à vontade para fazer o mesmo, caso precise.
+Assumindo que tudo funcionou corretamente, o arquivo `<Bot>.maFile.PENDING` gerado anteriormente foi renomeado para `<Bot>.maFile.NEW`. Isso indica que suas credenciais de 2FA agora estão válidas e ativas. We recommend that you move that file to **a secure and safe location**. Além disso, caso tenha decidido usar o autenticador autônomo, recomendamos que você abra o arquivo no editor de sua preferência e anote o `revocation_code`, que permitirá revogar o autenticador, como o nome sugere, caso você o perca. No método de autenticador conjunto, você já deve ter feito isso no aplicativo móvel do Steam, mas sinta-se à vontade para fazer o mesmo, caso precise.
 
 Em relação aos detalhes técnicos, o `maFile` gerado inclui todas as informações que recebemos do servidor Steam durante a vinculação do autenticador, além do campo `device_id`, que pode ser necessário para outros autenticadores (de terceiros), caso você decida importar esse `maFile` para eles.
 

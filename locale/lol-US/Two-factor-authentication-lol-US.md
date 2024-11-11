@@ -69,7 +69,7 @@ If you want to have the same authenticator in both ASF and the official Steam mo
 
 ### AFTR FINALIZASHUN
 
-ASSUMIN EVRYTHIN WERKD PROPERLY, TEH PREVIOUSLY GENERATD `<Bot>.maFile.PENDING` FILE WUZ RENAMD 2 `<Bot>.maFile.NEW`. DIS INDICATEZ DAT UR 2FA CREDENTIALS R NAO VALID AN ACTIV. WE RECOMMEND DAT U CREATE COPY OV DAT FILE AN KEEP IT IN **A SECURE AN SAFE LOCASHUN**. In addition to that, if you've decided to use standalone authenticator, then we recommend you to open the file in your editor of choice and write down the `revocation_code`, which will allow you to, as the name implies, revoke the authenticator in case you lose it. In joint-authenticator method, you should've already done that in Steam mobile app, but feel free to do the same in case you need to.
+ASSUMIN EVRYTHIN WERKD PROPERLY, TEH PREVIOUSLY GENERATD `<Bot>.maFile.PENDING` FILE WUZ RENAMD 2 `<Bot>.maFile.NEW`. DIS INDICATEZ DAT UR 2FA CREDENTIALS R NAO VALID AN ACTIV. We recommend that you move that file to **a secure and safe location**. In addition to that, if you've decided to use standalone authenticator, then we recommend you to open the file in your editor of choice and write down the `revocation_code`, which will allow you to, as the name implies, revoke the authenticator in case you lose it. In joint-authenticator method, you should've already done that in Steam mobile app, but feel free to do the same in case you need to.
 
 In regards to technical details, the generated `maFile` includes all details that we've received from the Steam server during linking the authenticator, and in addition to that, the `device_id` field, which may be needed for other (third-party) authenticators, if you ever decide to import that `maFile` into them.
 
