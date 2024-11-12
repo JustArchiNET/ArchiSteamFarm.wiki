@@ -69,7 +69,7 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 
 ### 完成之后
 
-假设一切都正常工作，之前生成的 `<Bot>.maFile.PENDING` 会被重命名为 `<Bot>.maFile.NEW`。 这表示您的 2FA 凭据现在是有效并正常工作的。 We recommend that you move that file to **a secure and safe location**. 除此之外，如果您决定使用独立验证器，则我们还建议您用文本编辑器打开它，并记下其中的 `revocation_code`（恢复码），顾名思义，如果您丢失了验证器，可以通过此代码移除。 在联合验证器方式中，您应该已经在 Steam 手机应用中做了这件事，但如果您需要的话，可以再记录一次。
+假设一切都正常工作，之前生成的 `<Bot>.maFile.PENDING` 会被重命名为 `<Bot>.maFile.NEW`。 这表示您的 2FA 凭据现在是有效并正常工作的。 我们建议您将此文件移动到**安全的位置**。 除此之外，如果您决定使用独立验证器，则我们还建议您用文本编辑器打开它，并记下其中的 `revocation_code`（恢复码），顾名思义，如果您丢失了验证器，可以通过此代码移除。 在联合验证器方式中，您应该已经在 Steam 手机应用中做了这件事，但如果您需要的话，可以再记录一次。
 
 至于其中的技术细节，生成的 `maFile` 包含了我们绑定验证器时从 Steam 服务器获取到的所有信息，包括其他（第三方）验证器可能需要的 `device_id` 字段，以防您决定将 `maFile` 导入这些工具。
 

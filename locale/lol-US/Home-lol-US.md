@@ -1,16 +1,16 @@
 # HOME
 
-WELCOM 2 ASF WIKI. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+WELCOM 2 ASF WIKI. U CAN CHANGE TEH WIKI LANGUAGE BY CLICKIN TEH APPROPRIATE FLAG ICON OR APPENDIN `-locale` STRIN 2 ANY VISIETD PAEG. 4 EXAMPLE, **[C DIS PAEG IN SPANISH](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+ASF IZ STEAM POWR TOOL, WHICH ALLOWS U 2 AUTOMATE CERTAIN ACTIVITIEZ AN OTHERWIZE MANAGE LOTZ DA OV UR STEAM ACCOUNTS AT TEH SAME TIEM.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
-- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
-- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+WHILE IZ PRIMARY PURPOSE WUZ AN REMAINS FARMIN STEAM TRADIN CARDZ, NOWADAIS IT CAN DO MUTCH MOAR 4 U, SUCH AS:
+- CLAIMIN FREE LICENSEZ AN STEAM POINTS SHOP ITEMS, THRU `addlicense` AN `redeempoints` **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**.
+- AUTOMATICALLY BROWSIN DISCOVERY KEW THRU **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#farmingpreferences)** CONFIGURASHUN PROPERTY.
+- ACCEPTIN 2FA CONFIRMASHUNS AN GENERATIN CODEZ, THRU **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-lol-US)** MODULE.
+- PASIVELY OR ACTIVELY TAKIN PART IN 1:1 STM TRADIN IN ORDR 2 FINISH UR STEAM SETS (BADGEZ), THRU **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** AN **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** CONFIGURASHUN PROPERTIEZ.
+- MAKIN USE OV UNIQUE **[PLUGINS SISTEM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)**, WHICH ALLOWS OTHR DEVELOPERS 2 ENHANCE ASF WIF INFINITE SUPERPOWERS.
 
-There are a lot more ASF functionalities to discover. IF URE NEW USR, WE RECOMMEND STARTIN WIF **[SETTIN UP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US)** GUIDE. You can find all other relevant wiki pages on our sidebar.
+THAR R LOT MOAR ASF FUNCSHUNALITIEZ 2 DISCOVR. IF URE NEW USR, WE RECOMMEND STARTIN WIF **[SETTIN UP](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US)** GUIDE. U CAN FIND ALL OTHR RELEVANT WIKI PAGEZ ON R SIDEBAR.
 
 IF U NED FURTHR HALP, PLZ CHECK OUT R **[SUPPORT CHANNELS](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, WHICH U CAN USE 4 ALL TEH QUESHUNS AN TECHNICAL DIFFICULTIEZ.
