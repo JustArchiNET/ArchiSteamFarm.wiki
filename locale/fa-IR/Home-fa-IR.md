@@ -1,16 +1,16 @@
-# Home
+# خانه
 
-Welcome to ASF wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+به ویکی(راهنما) ASF خوش آمدید. شما می توانید زبان ویکی را با کلیک بر روی پرچم مورد نظر یا با استفاده از `-locale` به هر صفحه ای تغییر دهید. برای مثال، **[این صفحه را در زبان اسپانیایی ببینید](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+برنامه ی ASF یک ابزار قدرتی برای استیم است که به شما اجاره می دهد کار های مختلفی را به صورت اتومات انجام دهید و تعداد بالایی از اکانت های استیم خود را همزمان مدیریت کنید.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
-- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Automatically browsing discovery queue through **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** configuration property.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
-- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+با این حال که هدف اصلی برنامه فارم کردن تریدینگ کارت های استیم بوده و خواهد بود، امروزه می تواند کار های بیشتری برای شما انجام دهد، مانند:
+- کلیم کردن لایسنس ها و ایتم های پوینت شاپ رایگان در استیم از طریق `addlicense` و `redeempoints` به صورت **[دستورات](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- به صورت خودکار discovery queue استیم را از طریق مقدار کانفیگ **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** انجام دهید.
+- قبول کردن تأیید های دومرحله ای و تولید کردن کد ها از طریق ماژول **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
+- منفعلانه یا فعالانه در مبادله ی تریدینگ کارت ها برای کامل کردن ست ها(بج ها)ی استیم شما، از طریق **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** و **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** به صورت مقادیر قابل تنظیم.
+- استفاده کردن از سیستم **[افزونه(پلاگین)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** منحصر به فرد که به بقیه توسعه دهندگان اجازه می دهد تا ASF را بهبود ببخشند با ابرقدرت های بی نهایت.
 
-There are a lot more ASF functionalities to discover. If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide. You can find all other relevant wiki pages on our sidebar.
+کارایی های بسیار بیشتری از ASF برای پوشش دادن وجود دارد. اگر کاربر جدید هستید، ما پیشنهاد میکنیم که از راهنمای **[راه اندازی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** استفاده کنید. شما می توانید بقیه ی صفحات مربوط ویکی را در نوار جانبی پیدا کنید.
 
-If you need further help, please check out our **[support channels](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, which you can use for all the questions and technical difficulties.
+اگر کمک بیشتری لازم داشتید، لطفاً **[کانال های پشتیبانی](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** را نگاه کنید، که می توانید برای پرسیدن سوال و حل مشکلات فنی استفاده کنید.

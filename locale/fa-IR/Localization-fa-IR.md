@@ -110,7 +110,7 @@ It's not mandatory to define all plural forms used by your language. If missing,
 
 ---
 
-## ویکی پدیا
+## ویکی(راهنما)
 
 Our crowdin platform also allows you to localize even the wiki itself. This is a very powerful tool, since it allows you to create a whole ASF documentation in your native language, effectively solving the very last issue when it comes to ASF localization. Together with translation of the program and all its parts, this makes localization complete.
 
