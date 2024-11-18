@@ -30,17 +30,17 @@ Generic 包是一个与平台无关的版本，所以它不包含特定于计算
 
 ASF 目前提供以下几种 OS-specific 包：
 
-- `linux-arm`，支持 32 位基于 ARM（ARMv7+）并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 2（或者更新）这类平台，**不**支持更早的 ARM 架构，例如 Raspberry Pi 0 & 1 使用的 ARMv6，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
+- `linux-arm`，支持 32 位基于 ARM（ARMv7+）并包含 glibc 2.35 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 2（或者更新）这类平台，**不**支持更早的 ARM 架构，例如 Raspberry Pi 0 & 1 使用的 ARMv6，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
 - `linux-arm64`，支持 64 位基于 ARM（ARMv8+）并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 3（或者更新）这类平台，**不**支持 32 位操作系统（例如 32 位 Raspberry Pi OS），因为它们缺少所需的 64 位库，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
 - `linux-x64` 支持 64 位并包含 glibc 2.23 / musl 1.2.2 或更新版本的 GNU/Linux 操作系统。
-- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 12.0 或更新版本的操作系统。
-- `osx-x64` 支持 64 位 macOS 12.0 或更新版本的操作系统。
+- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 13 或更新版本的操作系统。
+- `osx-x64` 支持 64 位 macOS 13 或更新版本的操作系统。
 - `win-arm64`，支持 64 位 ARM 架构（ARMv8+）的 Windows 10、11 或者更新版本的操作系统。
 - `win-x64`，支持 64 位 Windows 10、11、Server 2012+ 或者更新版本的操作系统。
 
 当然，即使没有适合您操作系统及架构的 OS-specific 包，您也可以手动安装适当的 .NET 运行时环境并运行 Generic ASF 包，这也是这个包存在的主要原因。 Generic ASF 包与平台无关，可在任何具有可用 .NET 运行时环境的平台上运行。 需要注意——ASF 需要的是 .NET 运行时环境，而不是特定的操作系统或架构。 例如，如果您使用的是 32 位 Windows，但 ASF 没有 `win-x86` 版本，您仍然可以安装 `win-x86` 版本的 .NET SDK，然后运行 Generic 版本的 ASF。 我们无法为所有操作系统和架构组合都生成一份可执行文件，所以我们为此画下一道分隔线。 x86 就是这条线之一，因为这种架构自 2004 年开始就过时了。
 
-您可以访问[**发行说明**](https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md)查看完整的 .NET 8.0 支持的平台与操作系统列表。
+For a complete list of all supported platforms and OSes by .NET 9.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ ASF 目前提供以下几种 OS-specific 包：
 
 但如果您使用 **Generic** 包，则必须保证已安装 ASF 所需的对应平台的 .NET 运行时环境。
 
-ASF 目前指向的构建目标是 **.NET 8.0**（`net8.0`），但在未来可能会指向更高版本。 `net8.0` 自 8.0.100 SDK（8.0.0 运行时环境）以来就受到支持，但 ASF 也许更偏向于**编译时最新版本的运行时环境**，所以您应该确保您的机器上有[**最新版 SDK**](https://dotnet.microsoft.com/download)（或至少有运行时环境）。 如果您的运行时环境版本低于编译时的最低支持版本，Generic ASF 包将会拒绝启动。
+ASF as a program is targeting **.NET 9.0** (`net9.0`) right now, but it may target newer platform in the future. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. 如果您的运行时环境版本低于编译时的最低支持版本，Generic ASF 包将会拒绝启动。
 
 如有疑问，您可以访问我们用于编译并在 GitHub 上部署新版本的 **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**。 您可以在每个构建中看到 `dotnet --info` 的输出，用于验证 .NET。

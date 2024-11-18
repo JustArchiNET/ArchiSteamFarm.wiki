@@ -30,17 +30,17 @@ ASF поставляется в 2 основных вариациях - унив
 
 ASF на данный момент доступно для следующих вариантов ОС:
 
-- `linux-arm` works on 32-bit ARM-based (ARMv7+) GNU/Linux OSes with glibc 2.23/musl 1.2.2 and newer. Этот вариант охватывает такие платформы, как Raspberry Pi 2 (и более новые), он **не** будет работать с более старыми архитектурами ARM, такими как ARMv6 в Raspberry Pi 0 & 1, он также не будет работать с ОС, не реализующими необходимое окружение GNU/Linux (например, Android).
+- `linux-arm` works on 32-bit ARM-based (ARMv7+) GNU/Linux OSes with glibc 2.35/musl 1.2.2 and newer. Этот вариант охватывает такие платформы, как Raspberry Pi 2 (и более новые), он **не** будет работать с более старыми архитектурами ARM, такими как ARMv6 в Raspberry Pi 0 & 1, он также не будет работать с ОС, не реализующими необходимое окружение GNU/Linux (например, Android).
 - `linux-arm64` работает на 64-битных операционных системах GNU/Linux на базе ARM (ARMv8+) с glibc 2.23/musl 1.2.2 и новее. Этот вариант охватывает такие платформы, как Raspberry Pi 3 (и новее), он **не** будет работать с 32-битными ОС, в которых отсутствуют необходимые 64-битные библиотеки (например, 32-битная Raspberry Pi OS), он также не будет работать с ОС, в которых не реализовано необходимое окружение GNU/Linux (например, Android).
 - `linux-x64` работает на 64-битных ОС GNU/Linux с glibc 2.23/musl 1.2.2 и новее.
-- `osx-arm64` работает на 64-разрядных операционных системах macOS на базе ARM (кремний Apple) версии 12.0 и новее.
-- `osx-x64` работает на 64-битных ОС macOS в версии 12.0 и новее.
+- `osx-arm64` работает на 64-разрядных операционных системах macOS на базе ARM (кремний Apple) версии 13 и новее.
+- `osx-x64` работает на 64-битных ОС macOS в версии 13 и новее.
 - `win-arm64` работает на 64-разрядных операционных системах Windows на базе ARM (ARMv8+) в версиях 10, 11 и новее.
 - `win-x64` работает на 64-битных ОС Windows версий 10, 11, Server 2012+ и новее.
 
 Разумеется, даже если под ваше сочетание ОС и архитектуры отсутствует готовый пакет, вы всегда можете самостоятельно установить подходящую среду выполнения .NET Core и запустить универсальный пакет ASF (`generic`), это и есть основная причина, почему он существует. Универсальный пакет ASF не зависим от платформы и будет работать на любой, на которой есть работоспособная среда выполнения .NET Core. Важно отметить - ASF требуется среда выполнения .NET Core, а не конкретная ОС или архитектура. К примеру, если вы пользуетесь 32-разрядной версией Windows, то несмотря на то, что нет отдельной версии ASF `win-x86`, вы всё равно можете установить .NET Core SDK версии `win-x86` и без проблем запустить универсальный ASF. Мы просто не можем создать пакеты под все возможно используемые сочетания ОС-архитектура, поэтому приходится чем-то ограничиваться. x86 не попадает в это ограничение, поскольку это устаревшая архитектура как минимум с 2004 года.
 
-Для просмотра полного списка поддерживаемых .NET Core 8.0 платформ и ОС, посетите раздел "**[release notes](https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md)**" в репозитории .NET Core.
+For a complete list of all supported platforms and OSes by .NET 9.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ ASF на данный момент доступно для следующих в
 
 Однако, если вы пытаетесь запустить **универсальный (generic)** пакет ASF - вам следует убедиться, что среда .NET Core поддерживает необходимую ASF платформу.
 
-ASF as a program is targeting **.NET 8.0** (`net8.0`) right now, but it may target newer platform in the future. `net8.0` is supported since 8.0.100 SDK (8.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Generic ASF-вариант может отказаться запускаться, если при компиляции время выполнения старше указанного минимально поддерживаемого.
+ASF as a program is targeting **.NET 9.0** (`net9.0`) right now, but it may target newer platform in the future. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Generic ASF-вариант может отказаться запускаться, если при компиляции время выполнения старше указанного минимально поддерживаемого.
 
 Если есть сомнения - проверьте, что использует наша **[система непрерывной интеграции](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** для компиляции и развертывания сборок ASF на GitHub. Вы можете найти вывод `dotnet --info` в каждой сборке как часть этапа проверки .NET.
