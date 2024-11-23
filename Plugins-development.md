@@ -29,6 +29,7 @@ If you did everything properly, your `csproj` will be similar to below:
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Since you're loading plugin into the ASF process, which already includes this dependency, IncludeAssets="compile" will not emit it in the plugin output -->
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
   </ItemGroup>
 
