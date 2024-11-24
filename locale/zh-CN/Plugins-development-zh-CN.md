@@ -29,13 +29,14 @@ ASF 支持在运行时加载自定义插件。 插件允许您自定义 ASF 行�
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Since you're loading plugin into the ASF process, which already includes this dependency, IncludeAssets="compile" allows you to omit it from the final output -->
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- 如果要使用下载的 DLL 二进制文件构建，使用此设置代替上面的 <ProjectReference> 标签 -->
+    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
@@ -157,11 +158,11 @@ ASF 为您提供了两个接口，以在您的插件中实现自动更新：
 
 额外说明：
 
-- 插件更新需要合适的 ASF 配置，即 **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#pluginsupdatemode)** 和/或 **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#pluginsupdatelist)**。
+- Plugin updates may require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
 - 我们的插件模板已经包含了您需要的一切，只需要把插件[**重命名**](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)为正确的值，就会立即可用。
 - 您可以组合使用最新版本和预发布版本，它们将根据用户设置的 `UpdateChannel` 选择。
 - 您可以覆盖 `CanUpdate` 布尔属性来禁用/启用插件更新，例如，当您需要临时跳过更新，或者因为其他任何原因。
-- 如果您要针对不同 ASF 版本，则一个发行版内可以包含多个 zip 文件。 请查看 `GetTargetReleaseAsset()` **[说明](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**。 例如，您可以同时提供 `MyPlugin-V6.0.zip` 和 `MyPlugin.zip` 文件，这会导致 ASF 的 `V6.0.x.x` 版本选择前者，而其他版本则会选择后者。
+- 如果您要针对不同 ASF 版本，则一个发行版内可以包含多个 zip 文件。 请查看 `GetTargetReleaseAsset()` **[说明](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**。 For example, you can have `MyPlugin-V6-0.zip` as well as `MyPlugin.zip`, which will cause ASF in version `V6.0.x.x` to pick the first one, while all other ASF versions will use the second one.
 - 如果上述情况不能满足需求，您需要自定义逻辑来选择正确的 `.zip` 文件，则可以覆盖 `GetTargetReleaseAsset()` 函数，为 ASF 提供所需的文件。
 - 如果您的插件需要在更新之前或之后做一些额外的操作，则可以覆盖 `OnPluginUpdateProceeding()` 和/或 `OnPluginUpdateFinished()` 方法。
 

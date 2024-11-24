@@ -29,13 +29,14 @@ Si hiciste todo correctamente, tu `csproj` será similar al siguiente:
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Since you're loading plugin into the ASF process, which already includes this dependency, IncludeAssets="compile" allows you to omit it from the final output -->
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- Si estás compilando con un DLL descargado, usa esto en lugar del <ProjectReference> de arriba -->
+    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
@@ -157,11 +158,11 @@ Esto permitirá al mecanismo en ASF:
 
 Notas adicionales:
 
-- Las actualizaciones de plugins requieren los valores de configuración de ASF apropiados, es decir **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#pluginsupdatemode)** y/o **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#pluginsupdatelist)**.
+- Plugin updates may require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
 - Nuestra plantilla de plugin ya incluye todo lo que necesitas, simplemente **[renombra](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** el plugin a los valores adecuados, y estará listo para funcionar.
 - Puedes usar una combinación de última versión así como prelanzamientos, serán usados según `UpdateChannel` el canal de actualizaciones que el usuario haya definido.
 - Hay una propiedad booleana `CanUpdate` que puedes modificar para deshabilitar/habilitar las actualizaciones de plugin desde tu lado, por ejemplo si deseas omitir temporalmente las actualizaciones, o por cualquier otra razón.
-- Es posible tener múltiples archivos zip en la versión si deseas apuntar a diferentes versiones de ASF. Ve los **[comentarios](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** `GetTargetReleaseAsset()`. Por ejemplo, puedes tener `MyPlugin-V6.0.zip` así como `MyPlugin.zip`, esto causará que ASF en versión `V6.0.x.x` seleccione el primero, mientras que todas las demás versiones de ASF usarán el segundo.
+- Es posible tener múltiples archivos zip en la versión si deseas apuntar a diferentes versiones de ASF. Ve los **[comentarios](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** `GetTargetReleaseAsset()`. For example, you can have `MyPlugin-V6-0.zip` as well as `MyPlugin.zip`, which will cause ASF in version `V6.0.x.x` to pick the first one, while all other ASF versions will use the second one.
 - Si lo anterior no es suficiente y necesitas una lógica personalizada para elegir el archivo `.zip` correcto, puedes anular la función `GetTargetReleaseAsset()` y proporcionar el artefacto para que use ASF.
 - Si tu plugin necesita hacer algo de trabajo adicional antes/después de la actualización, puedes modificar los métodos `OnPluginUpdateProceeding()` y/o `OnPluginUpdateFinished()`.
 
