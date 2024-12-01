@@ -591,7 +591,7 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 `AutoSteamSaleEvent`&#8203;使您能夠在Steam夏季／冬季特賣期間，透過每天瀏覽探索佇列來獲得額外的交換卡片。 若啟用本選項，ASF會每&#8203; `8`&#8203;個小時自動檢查Steam探索佇列（從啟動程式一小時後開始計算），並在需要時清除它們⸺就是指經由該行為能獲得額外卡片掉落的時候。 若您想自己執行該行為，則不建議使用本選項，因為在一般情形下本選項只對Bot帳號有意義。 請注意，由於Valve經常產生問題或改動，&#8203;**我們無法保證本功能是否能運作正常**&#8203;，因此本選項是很有可能&#8203;**完全無效**&#8203;的。 我們不接受&#8203;**任何**&#8203;相關的錯誤報告，也不支援關於本選項的請求。 這是在沒有任何保證的情形下所提供的，您需要自行承擔風險。
 
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`AutoUnpackBoosterPacks`&#8203;會在收到新物品通知時，自動拆開所有擴充包。 這使您能夠立即獲得額外的卡片掉落，而這可能正是您所需的，特別是在與其他選項（例如&#8203;`SteamTradeMatcher`&#8203;或&#8203;`CompleteTypesToSend`&#8203;）結合使用的情形下。
 
 ---
 
