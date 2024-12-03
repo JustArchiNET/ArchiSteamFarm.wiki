@@ -220,7 +220,7 @@ Para o pacote `generic` você pode acompanhar o guia de instalação para sistem
 
 Com etapas extras:
 - Instalar os **[pré-requisitos do .NET](#net-prerequisites)**.
-- Instalar o **[.NET SDK](https://www.microsoft.com/net/download)** (ou pelo menos o ASP.NET Core runtime) apropriado para seu SO. Você provavelmente vai desejar usar um instalador. Confira os **[requisitos de tempo de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** se você não tiver certeza de qual versão instalar.
+- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core and .NET runtimes) appropriate for your OS. Você provavelmente vai desejar usar um instalador. Confira os **[requisitos de tempo de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** se você não tiver certeza de qual versão instalar.
 - Baixar a **[última versão do ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** na versão `generic`.
 - Extrair o arquivo para um novo local.
 - **[Configurar o ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)**.
