@@ -220,7 +220,7 @@ HOWEVR, KEEP IN MIND DAT URE IN CHARGE OV .NET RUNTIME IN DIS CASE. DIS MEANZ DA
 
 WIF EXTRA STEPS:
 - INSTALL **[.NET PREREQUIZIETS](#net-prerequiziets)**.
-- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core and .NET runtimes) appropriate for your OS. U MOST LIKELY WANTS 2 USE AN INSTALLR. REFR 2 **[RUNTIME REQUIREMENTS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#runtime-requirements)** IF URE NOT SURE WHICH VERSHUN 2 INSTALL.
+- INSTALL **[.NET SDK](https://www.microsoft.com/net/download)** (OR AT LEAST ASP.NET CORE AN .NET RUNTIMEZ) APPROPRIATE 4 UR OS. U MOST LIKELY WANTS 2 USE AN INSTALLR. REFR 2 **[RUNTIME REQUIREMENTS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#runtime-requirements)** IF URE NOT SURE WHICH VERSHUN 2 INSTALL.
 - DOWNLOAD **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** IN `generic` VARIANT.
 - EXTRACT TEH ARCHIV INTO NEW LOCASHUN.
 - **[CONFIGURE ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**.
