@@ -131,10 +131,10 @@ For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wi
 Which is originally written as:
 
 ```markdown
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+Nếu bạn là người dùng mới, chúng tôi khuyên bạn nên bắt đầu với hướng dẫn **[thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
 ```
 
-Trên Crowdin, điều đầu tiên bạn phải làm là vào cài đặt của trình chỉnh sửa của bạn và đảm bảo thẻ HTML được đặt là "Show" (Hiển thị) cho bạn. This is very important if you decide to localize the wiki.
+Trên Crowdin, điều đầu tiên bạn phải làm là vào cài đặt của trình chỉnh sửa của bạn và đảm bảo thẻ HTML được đặt là "Show" (Hiển thị) cho bạn. Đây là việc rất quan trọng nếu bạn quyết định bản địa hóa wiki.
 
 ---
 
