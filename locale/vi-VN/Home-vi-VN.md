@@ -6,7 +6,6 @@ ASF là một công cụ mạnh mẽ cho Steam, cho phép bạn tự động hó
 
 Trong khi mục đích chính của nó chính và luôn là cày Thẻ trao đổi Steam, giờ nó có thể làm nhiều thứ hơn cho bạn, chẳng hạn như:
 - Nhận các giấy phép và vật phẩm Cửa hàng điểm Steam miễn phí, thông qua **[câu lệnh](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `addlicense` và `redeempoints`.
-- Tự động quét qua hàng khám phá thông qua thuộc tính tùy chỉnh **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**.
 - Chấp thuận xác nhận 2FA (Xác nhận 2 bước) và khởi tạo mã, thông qua môđun **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
 - Chủ động hoặc bị động tham gia vào việc trao đổi STM 1:1 để có thể hoàn thiện bộ (huy hiệu) Steam của bạn, thông qua thuộc tính tùy chỉnh **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** và **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)**.
 - Tận dụng hệ thống **[phần mở rộng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** độc đáo, giúp cho các nhà phát triển khác có thể cường hóa ASF với vô hạn siêu sức mạnh.

@@ -6,7 +6,6 @@ ASF IZ STEAM POWR TOOL, WHICH ALLOWS U 2 AUTOMATE CERTAIN ACTIVITIEZ AN OTHERWIZ
 
 WHILE IZ PRIMARY PURPOSE WUZ AN REMAINS FARMIN STEAM TRADIN CARDZ, NOWADAIS IT CAN DO MUTCH MOAR 4 U, SUCH AS:
 - CLAIMIN FREE LICENSEZ AN STEAM POINTS SHOP ITEMS, THRU `addlicense` AN `redeempoints` **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**.
-- AUTOMATICALLY BROWSIN DISCOVERY KEW THRU **[`AutoSteamSaleEvent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#farmingpreferences)** CONFIGURASHUN PROPERTY.
 - ACCEPTIN 2FA CONFIRMASHUNS AN GENERATIN CODEZ, THRU **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-lol-US)** MODULE.
 - PASIVELY OR ACTIVELY TAKIN PART IN 1:1 STM TRADIN IN ORDR 2 FINISH UR STEAM SETS (BADGEZ), THRU **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** AN **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** CONFIGURASHUN PROPERTIEZ.
 - MAKIN USE OV UNIQUE **[PLUGINS SISTEM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)**, WHICH ALLOWS OTHR DEVELOPERS 2 ENHANCE ASF WIF INFINITE SUPERPOWERS.
