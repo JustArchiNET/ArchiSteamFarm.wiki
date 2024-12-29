@@ -42,7 +42,7 @@ Udover brugen af nøglefiler som nævnt ovenfor, kan ASF også bruge `GamesToRed
 
 Når spil er succesfuldt importeret, er de tilføjet til køen. ASF går automatisk igennem dens baggrunds kø så længe at botten er tilsluttet til Steam netværket, og køen ikke er tom. En nøgle, der blev forsøgt at blive indløst og ikke resulterede i `RateLimited` fjernes fra køen, med dens status bliver skrevet ordentligt til en fil i `config` biblioteket - eller `BotName.keys.used` hvis nøglen blev brugt i processen (f.eks. `NoDetail`, `BadActivationCode`, `DuplicateActivationCode`) eller <0 >BotName.keys.unused</code> ellers. ASF bruger med vilje det angivne spillets navn, da nøglen ikke garanteres at få et meningsfuldt navn returneret af Steam-netværket - på denne måde kan du tagge dine nøgler ved hjælp af endda tilpassede navne, hvis det er nødvendigt / ønsket.
 
-Hvis vores konto rammer `RateLimited` -status under processen, standses køen midlertidigt i en hel time for at vente på, at cooldown forsvinder. Afterwards, the process continues where it left, until the entire queue is empty or another `RateLimited` occurs.
+Hvis vores konto rammer `RateLimited` -status under processen, standses køen midlertidigt i en hel time for at vente på, at cooldown forsvinder. Bagefter fortsætter processen, hvor den kom til, indtil hele køen er tom eller en anden `RateLimited` forekommer.
 
 ---
 
