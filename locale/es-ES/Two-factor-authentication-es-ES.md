@@ -73,7 +73,7 @@ Suponiendo que todo funcionó correctamente, el archivo `<Bot>.maFile.PENDING` p
 
 En cuanto a los detalles técnicos, el archivo `maFile` generado incluye todos los detalles que hemos recibido del servidor de Steam durante la vinculación del autenticador, además del campo `device_id`, que podría ser necesario para otros autenticadores (de terceros), si alguna vez decides importar a ellos el archivo `maFile`.
 
-ASF importa automáticamente tu autenticador una vez terminado el procedimiento, por lo tanto `2fa` y otros comandos relacionados ahora deberían ser operativos para la cuenta bot a la que vinculaste el autenticador. Te recomendamos que lo verifiques.
+ASF importa automáticamente tu autenticador una vez terminado el procedimiento, por lo tanto `2FA` y otros comandos relacionados ahora deberían ser operativos para la cuenta bot a la que vinculaste el autenticador. Te recomendamos que lo verifiques.
 
 ---
 
@@ -92,7 +92,7 @@ Asegúrate de que tu autenticador funciona comprobando si las acciones anteriore
 
 ### Teléfono Android
 
-Normalmente, para importar el autenticador de tu teléfono Android necesitarás acceso **[root](https://es.wikipedia.org/wiki/Root_(Android))**. Las instrucciones siguientes requieren que tengas un conocimiento decente en el mundo de "modding" de Android, definitivamente no vamos a explicar todos los pasos, visita **[XDA](https://xdaforums.com)** y otras fuentes para información adicional o ayuda con lo siguiente.
+Normalmente, para importar el autenticador de tu teléfono Android necesitarás acceso **[root](https://es.wikipedia.org/wiki/Root_(Android))**. Las instrucciones siguientes requieren que tengas un conocimiento decente en el mundo del "modding" de Android, definitivamente no vamos a explicar todos los pasos, visita **[XDA](https://xdaforums.com)** y otras fuentes para información adicional o ayuda con lo siguiente.
 
 Asumiendo que tienes la  **[aplicación de Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** oficial funcionando y operativa (requiere rootear tu dispositivo):
 

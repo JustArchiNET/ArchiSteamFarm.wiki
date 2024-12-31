@@ -46,7 +46,7 @@ Para una lista completa de las plataformas y sistemas operativos soportados por 
 
 ## Requisitos de runtime
 
-Si estás usando un paquete de sistema operativo específico entonces no necesitas preocuparte por los requisitos de runtime, porque ASF siempre se publica con el runtime requerido y actualizado que funcionará correctamente siempre que tengas los **[prerrequisitos de .NET](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** instalados y actualizados. En otras palabras, **no necesitas instalar .NET runtime o SDK**, ya que las compilaciones de sistema operativo específico solo requieren las dependencias nativas del sistema operativo (prerrequisitos) y nada más.
+Si estás usando un paquete de sistema operativo específico entonces no necesitas preocuparte por los requisitos del runtime, porque ASF siempre se publica con el runtime requerido y actualizado que funcionará correctamente siempre que tengas los **[prerrequisitos de .NET](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** instalados y actualizados. En otras palabras, **no necesitas instalar .NET runtime o SDK**, ya que las compilaciones de sistema operativo específico solo requieren las dependencias nativas del sistema operativo (prerrequisitos) y nada más.
 
 Sin embargo, si estás intentando ejecutar un paquete **genérico** de ASF entonces debes asegurarte de que tu .NET runtime soporta la plataforma requerida por ASF.
 
