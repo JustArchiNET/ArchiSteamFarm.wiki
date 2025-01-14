@@ -16,7 +16,7 @@ Eğer eklenti başarılı bir şekilde yüklendi ise, çıktıda ismini ve versi
 
 Öne çıkan bazı eklentileri **[üçüncü-taraf](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** bölümümüzde bulabilirsiniz.
 
-**Lütfen ASF eklentilerinin kötü amaçlı olabileceğini unutmayın**. Her zaman güvenebileceğiniz geliştiriciler tarafından yapılan eklentileri kullandığınızdan emin olmalısınız. Herhangi bir özel eklenti kullanmaya karar verirseniz, ASF geliştiricileri artık size normal ASF avantajlarını (kötü amaçlı yazılımın olmaması veya VAC yasaklaması ile karşılaşmama gibi şeyleri) garanti edemez. Eklentilerin yüklendikten sonra ASF süreci üzerinde tam kontrole sahip olduğunu anlamalısınız. Buna ek olarak artık ASF kodu değiştirilmiş olacağından eklentili kurulumları destekleyemiyoruz.
+**Lütfen ASF eklentilerinin kötü amaçlı olabileceğini unutmayın**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. Herhangi bir özel eklenti kullanmaya karar verirseniz, ASF geliştiricileri artık size normal ASF avantajlarını (kötü amaçlı yazılımın olmaması veya VAC yasaklaması ile karşılaşmama gibi şeyleri) garanti edemez. Eklentilerin yüklendikten sonra ASF süreci üzerinde tam kontrole sahip olduğunu anlamalısınız. Buna ek olarak artık ASF kodu değiştirilmiş olacağından eklentili kurulumları destekleyemiyoruz.
 
 ---
 

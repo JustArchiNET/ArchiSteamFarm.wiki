@@ -60,6 +60,7 @@
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**，使您能方便地在 macOS 上安装 ASF。
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**，使您在支持 Nix 的发行版上安装 ASF 更容易。
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**，使您可以在 NixOS 上配置和安装 ASF。
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**，使您能在 Windows 上轻松安装 ASF。
 
 ---
 
