@@ -16,7 +16,7 @@ ASF會從您的ASF資料夾中的&#8203;`plugins`&#8203;資料夾載入外掛程
 
 您可以在我們的&#8203;**[第三方工具](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-zh-TW#asf-外掛程式)**&#8203;章節中找到一些精選的外掛程式。
 
-**請注意，ASF外掛程式可能包含惡意功能**&#8203;。 You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. 若您決定使用任何自訂外掛程式，ASF開發人員將不再保證您正常的ASF權益（例如無惡意程式或不被VAC）。 您需要了解，只要載入了外掛程式，它就能完全控制ASF程序。因此，我們無法向您支援使用了自訂外掛程式的設定，因為您已不再執行原版的ASF程式碼。
+**請注意，ASF外掛程式可能包含惡意功能**&#8203;。 您應始終確保您使用的外掛程式來自於能被您信任的開發人員，即使是上述第三方工具章節中的外掛程式。 若您決定使用任何自訂外掛程式，ASF開發人員將不再保證您正常的ASF權益（例如無惡意程式或不被VAC）。 您需要了解，只要載入了外掛程式，它就能完全控制ASF程序。因此，我們無法向您支援使用了自訂外掛程式的設定，因為您已不再執行原版的ASF程式碼。
 
 ---
 

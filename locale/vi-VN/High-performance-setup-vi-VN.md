@@ -8,7 +8,7 @@ ASF already tries to prefer performance when it comes to general balanced tuning
 
 ---
 
-## Runtime tuning (advanced)
+## Tùy chỉnh thời điểm chạy (nâng cao)
 
 Below tricks **involve serious memory and startup time increase** and should therefore be used with caution.
 

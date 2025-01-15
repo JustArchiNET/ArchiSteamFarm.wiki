@@ -46,7 +46,7 @@ Tuy nhiên, hai cái đó hoàn toàn ổn:
 
 `--cryptkey <key>` hoặc `--cryptkey=<key>` - sẽ khởi động ASF bằng khoá mật mã tuỳ chỉnh có giá trị `<key>`. Tuỳ chọn này ảnh hưởng đến **[bảo mật](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** và sẽ khiến ASF sử dụng khoá `<key>` tùy chỉnh do bạn cung cấp thay vì khoả mặc định được code cứng trong tệp thực thi. Vì thuộc tính này ảnh hưởng đến khoá mã hoá mặc định (cho mục đích mã hoá) cũng như salt (cho mục đích băm), hãy nhớ rằng mọi thứ được mã hoá/băm bằng khoá này sẽ yêu cầu nó được truyền qua mỗi lần chạy ASF.
 
-There is no requirement on `<key>` length or characters, but for security reasons we recommend to pick long enough passphrase made out of e.g. random 32 characters, for example by using `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` command on Linux.
+Không có yêu cầu về độ dài hay ký tự của `<key>`, nhưng vì lý do bảo mật, chúng tôi khuyên bạn chọn một mật khẩu dài với 32 ký tự ngẫu nhiên, chẳng hạn như sử dụng lệnh  `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` trên Linux.
 
 Thật tuyệt khi đề cập rằng cũng có hai cách khác để cung cấp thông tin chi tiết này: `--cryptkey-file` và `--input-cryptkey`.
 
@@ -54,13 +54,13 @@ Do tính chất của thuộc tính này, bạn cũng có thể đặt khoá mã
 
 ---
 
-`--cryptkey-file <path>` hoặc `--cryptkey-file=<path>` - sẽ khởi động ASF bằng khoá mật mã tuỳ chỉnh được đọc từ tập tin `<path>`. Điều này phục vụ cùng một mục đích như `--cryptkey <key>` đã giải thích ở trên, chỉ có cơ chế là khác, vì thuộc tính này sẽ đọc `<key>` từ `<path>` được cung cấp để thay thế. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file <path>` hoặc `--cryptkey-file=<path>` - sẽ khởi động ASF bằng khoá mật mã tuỳ chỉnh được đọc từ tập tin `<path>`. Điều này phục vụ cùng một mục đích như `--cryptkey <key>` đã giải thích ở trên, chỉ có cơ chế là khác, vì thuộc tính này sẽ đọc `<key>` từ `<path>` được cung cấp để thay thế. Nếu bạn sử dụng cái này cùng với `--path`, hãy xem kĩ lại vì đường dẫn tương đối sẽ khác nhau tùy thuộc vào thứ tự của các đối số, ví dụ như bạn thay đổi vị trí của `--path` trước hay sau `--cryptkey-file`.
 
 Do tính chất của thuộc tính này, bạn cũng có thể đặt tệp khoá mã hoá bằng cách khai báo biến môi trường `ASF_CRYPTKEY_FILE`, điều này có thể phù hợp hơn cho những người muốn tránh các khía cạnh nhạy cảm trong các đối số của tiến trình.
 
 ---
 
-`--ignore-unsupported-environment` - sẽ khiến ASF bỏ qua các sự cố liên quan đến việc chạy trong môi trường không được hỗ trợ, thường được báo hiệu bằng lỗi và buộc phải thoát. Unsupported environment includes for example running `win-x64` OS-specific build on `linux-x64`. Mặc dù cờ này sẽ cho phép ASF thử chạy trong các tình huống như vậy, nhưng xin lưu ý rằng chúng tôi không hỗ trợ chính thức những trường hợp đó và bạn đang buộc ASF thực hiện điều đó hoàn toàn **tự chịu rủi ro**. It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. Chúng tôi thực sự khuyên bạn nên khắc phục các sự cố còn tồn tại thay vì sử dụng đối số này.
+`--ignore-unsupported-environment` - sẽ khiến ASF bỏ qua các sự cố liên quan đến việc chạy trong môi trường không được hỗ trợ, thường được báo hiệu bằng lỗi và buộc phải thoát. Các môi trường không được hỗ trợ bao gồm như chạy bản dựng của `win-x64` trên `linux-x64`. Mặc dù cờ này sẽ cho phép ASF thử chạy trong các tình huống như vậy, nhưng xin lưu ý rằng chúng tôi không hỗ trợ chính thức những trường hợp đó và bạn đang buộc ASF thực hiện điều đó hoàn toàn **tự chịu rủi ro**. Quan trọng nữa là **tất cả** các kịch bản môi trường không được hỗ trợ **đều có thể sửa được**. Chúng tôi thực sự khuyên bạn nên khắc phục các sự cố còn tồn tại thay vì sử dụng đối số này.
 
 ---
 
@@ -68,17 +68,17 @@ Do tính chất của thuộc tính này, bạn cũng có thể đặt tệp kho
 
 ---
 
-`--minimized` - sẽ cực tiểu hoá cửa sổ giao diện dòng lệnh của ASF ngay sau khi khởi động. Hữu ích chủ yếu trong các tình huống tự khởi động, nhưng cũng có thể được sử dụng bên ngoài các tình huống đó. This option requires appropriate environment support - it may not work properly in all possible scenarios.
+`--minimized` - sẽ cực tiểu hoá cửa sổ giao diện dòng lệnh của ASF ngay sau khi khởi động. Hữu ích chủ yếu trong các tình huống tự khởi động, nhưng cũng có thể được sử dụng bên ngoài các tình huống đó. Tùy chọn này cần phải có hỗ trợ môi trường phù hợp - nó có thể không hoạt động đúng cách trong tất cả các kịch bản có thể xảy ra.
 
 ---
 
-`--network-group <group>` or `--network-group=<group>` - will cause ASF to init its limiters with a custom network group of `<group>` value. This option affects running ASF in **[multiple instances](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** by signalizing that given instance is dependent only on instances sharing the same network group, and independent of the rest. Typically you want to use this property only if you're routing ASF requests through custom mechanism (e.g. different IP addresses) and you want to set networking groups yourself, without relying on ASF to do it automatically (which currently includes taking into account `WebProxy` only). Keep in mind that when using a custom network group, this is unique identifier within the local machine, and ASF will not take into account any other details, such as `WebProxy` value, allowing you to e.g. start two instances with different `WebProxy` values which are still dependent on each other.
+`--network-group <group>` hoặc `--network-group=<group>` - sẽ khiến ASF khởi tạo các bộ giới hạn của nó với nhóm mạng tùy chỉnh có giá trị là `<group>`. Tùy chọn này sẽ ảnh hưởng đến việc chạy ASF trong **[nhiều phiên cùng lúc](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** bằng cách chỉ ra rằng phiên bản đã cho chỉ phụ thuộc vào các phiên bản chia sẻ cùng một nhóm mạng và sẽ độc lập so với các phần còn lại. Thông thường thì bạn chỉ nên sử dụng thuộc tính này nếu bạn cần định tuyến các yêu cầu của ASF qua cơ chế tùy chỉnh (ví dụ: địa chỉ IP khác nhau) và bạn muốn tự thiết lập các nhóm mạng mà không để ASF tự động chỉnh (hiện tại chỉ tính đến `WebProxy` thôi). Hãy nhớ rằng khi sử dụng một nhóm mạng tùy chỉnh, đây là mã định danh duy nhất trong máy cục bộ, và ASF sẽ không tính đến bất kỳ chi tiết nào khác. Chẳng hạn như giá trị `WebProxy`, nó cho phép bạn ví dụ như khởi động hai phiên với các giá trị `WebProxy` khác nhau nhưng vẫn phụ thuộc vào nhau.
 
-Due to the nature of this property, it's also possible to set the value by declaring `ASF_NETWORK_GROUP` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+Do tính chất của thuộc tính này, ta cũng có thể thiết lập giá trị bằng cách khai báo biến môi trường `ASF_NETWORK_GROUP`, cách này có thể sẽ phù hợp hơn với những người muốn tránh phải thấy thông tin nhạy cảm trong các đối số quá trình.
 
 ---
 
-`--no-config-migrate` - by default ASF will automatically migrate your config files to latest syntax. Migration includes conversion of deprecated properties into latest ones, removing properties with default values (as they have no effect), as well as cleaning up the file in general (correcting indentation and likewise). This is almost always a good idea, but you might have a particular situation where you'd prefer ASF to never overwrite the config files automatically. For example, you might want to `chmod 400` your config files (read permission for the owner only) or put `chattr +i` over them, in result denying write access for everyone, e.g. as a security measure. Usually we recommend to keep the config migration enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose. Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
+`--no-config-migrate` - theo mặc định, ASF sẽ tự động di chuyển các tệp cấu hình của bạn sang cú pháp mới nhất. Migration includes conversion of deprecated properties into latest ones, removing properties with default values (as they have no effect), as well as cleaning up the file in general (correcting indentation and likewise). This is almost always a good idea, but you might have a particular situation where you'd prefer ASF to never overwrite the config files automatically. For example, you might want to `chmod 400` your config files (read permission for the owner only) or put `chattr +i` over them, in result denying write access for everyone, e.g. as a security measure. Usually we recommend to keep the config migration enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose. Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
 
 ---
 
