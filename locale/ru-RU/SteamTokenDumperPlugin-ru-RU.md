@@ -38,15 +38,15 @@ ASF включает в запрос `steamID` участника, которы�
 
 ## Команда
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+Плагин STD поставляется с дополнительной командой ASF, `std [Bots]`, которая позволяет запускать обновление и отправку выбранных ботов по требованию. Использование команды не требует включенной настройки, что позволяет вам пропустить автоматический сбор и отправку данных и самостоятельно управлять процессом вручную. Естественно, это также можно выполнить с включенной конфигурацией, которая просто запустит обычные процедуры сбора и отправки раньше, чем ожидалось.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Мы рекомендуем `!std ASF`, чтобы запустить обновление для всех доступных ботов. Однако вы также можете активировать его для выбранных, если хотите.
 
 ---
 
 ## Расширенная конфигурация
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Наш плагин поддерживает расширенную конфигурацию, которая может оказаться полезной для людей, желающих настроить внутренние компоненты по своим предпочтениям.
 
 Расширенная конфигурация имеет следующую структуру, расположенную в `ASF.json`:
 

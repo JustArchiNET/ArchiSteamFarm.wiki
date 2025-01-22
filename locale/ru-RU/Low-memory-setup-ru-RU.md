@@ -28,7 +28,7 @@ ASF очень хорошо оптимизирована, и максималь�
 
 - По возможности запустите **[базовую версию](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF. Базовая версия ASF использует меньше памяти, так как не включает в себя бинарник, не поставляется одним файлом, не требует распаковки при запуске, и поэтому занимает меньше объема памяти. Пакеты для конкретных ОС более удобны, но они также комплектуются со всем, что необходимо для запуска ASF. При использовании базового варианта ASF, вы можете настроить всё это сами.
 - Никогда не запускайте больше одной копии ASF. ASF предназначен для одновременной работы с неограниченным числом ботов, и если вы не подключаете каждую копию ASF к отдельному интерфейсу/IP адресу, у вас должен быть ровно **один** процесс ASF, с несколькими ботами (если необходимо).
-- Make use of `ShutdownOnFarmingFinished` in bot's `FarmingPreferences`. Запущенный бот потребляет гораздо больше ресурсов, чем деактивированный. Это незначительная экономия, поскольку состояние бота всё равно придётся хранить, но вы экономите некоторые количество ресурсов, особенно связанных с сетью, таких как сокеты TCP. Вы всегда можете запустить других ботов, если это необходимо.
+- Используйте `ShutdownOnFarmingFinished` в ботах `FarmingPreferences`. Запущенный бот потребляет гораздо больше ресурсов, чем деактивированный. Это незначительная экономия, поскольку состояние бота всё равно придётся хранить, но вы экономите некоторые количество ресурсов, особенно связанных с сетью, таких как сокеты TCP. Вы всегда можете запустить других ботов, если это необходимо.
 - Используйте небольшое количество ботов. Бот без параметра `Enabled` занимает меньше ресурсов, поскольку ASF нет нужды запускать его. Также помните что ASF создаёт бота для каждого файла конфигурации, поэтому если вы не собираетесь запускать его командой `start` и хотите сэкономить немного памяти, вы можете временно переименовать `Bot.json` например в `Bot.json.bak` чтобы избежать создания неактивного бота в процессе ASF. При этом вы не сможете запустить его командой `start` не переименовав его назад, но ASF не будет сохранять состояние этого бота в памяти, освободив эту память для других нужд (очень маленький объём, в 99.9% случаев не стоит с этим возиться, просто поставьте своим ботам значение параметра `Enabled` равным `false`).
 - Настройте свои конфиги. Файл глобальной конфигурации ASF имеет особенно много переменных, которые можно изменить, например, увеличив значение `LoginLimiterDelay` вы сделаете запуск ботов более медленным, что даст возможность уже запущенным ботам параллельно запрашивать страницы значков, в противоположность быстрому запуску ботов, который потребует больше ресурсов, поскольку больше ботов будут делать основную работу (такую как разбор страниц значков) в одно и то же время. Чем меньше работы выполняется одновременно - тем меньше занимаемый объём памяти.
 
@@ -60,9 +60,9 @@ ASF очень хорошо оптимизирована, и максималь�
 
 ### [`GCConserveMemory`](https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector#conserve-memory)
 
-> Configures the garbage collector to conserve memory at the expense of more frequent garbage collections and possibly longer pause times.
+> Настраивает сборщик мусора таким образом, чтобы он экономил память за счет более частой сборки мусора и, возможно, более длительной паузы.
 
-A value between 0-9 can be used. The bigger the value, the more GC will optimize memory over performance.
+Можно использовать значение в диапазоне от 0 до 9. Чем больше значение, тем больше GC будет оптимизировать память, а не производительность.
 
 ### [`GCHighMemPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#high-memory-percent)
 
@@ -87,31 +87,31 @@ A value between 0-9 can be used. The bigger the value, the more GC will optimize
 Вы можете включить выбранные настройки, установив соответствующие переменные среды. Например, для Linux (shell):
 
 ```shell
-# Don't forget to tune those if you're planning to make use of them
-export DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-export DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# Не забудьте настроить их, если вы планируете ими пользоваться
+export DOTNET_GCHeapHardLimitPercent=0x4B # 75% как hex
+export DOTNET_GCHighMemPercent=0x50 # 80% как hex
 
 export DOTNET_GCConserveMemory=9
 export DOTNET_GCLatencyLevel=0
 export DOTNET_gcTrimCommitOnLowMemory=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # Для сборки под конкретную ОС
+./ArchiSteamFarm.sh # Для общей сборки
 ```
 
 Или для Windows (powershell):
 
 ```powershell
-# Don't forget to tune those if you're planning to make use of them
-$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-$Env:DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# Не забудьте настроить их, если вы планируете ими пользоваться
+$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% как hex
+$Env:DOTNET_GCHighMemPercent=0x50 # 80% как hex
 
 $Env:DOTNET_GCConserveMemory=9
 $Env:DOTNET_GCLatencyLevel=0
 $Env:DOTNET_gcTrimCommitOnLowMemory=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Для сборки под конкретную ОС
+.\ArchiSteamFarm.cmd # Для общей сборки
 ```
 
 `GCLatencyLevel` согласно нашим проверкам будет особенно полезным, поскольку среда выполнения при этом оптимизирует код для работы с памятью, и следовательно значительно снижает использование памяти, даже с серверным сборщиком мусора. Это одна из самых полезных настроек если вы хотите значительно уменьшить потребление памяти ASF и при этом не слишком навредить производительности как при использовании `OptimizationMode`.
