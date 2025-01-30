@@ -2,7 +2,7 @@
 
 Essa seção inclui vários adicionais de terceiros escritos exclusivamente (ou principalmente) para serem usados em conjunto com o ASF. Eles variam desde plugins para o ASF, passando por aplicativos web simples e bibliotecas internas para integração, até bots totalmente equipados para outras plataformas. Caso deseje adicionar algo à lista, conte-nos em nosso servidor do Discord ou em nosso Grupo Steam.
 
-Por favor, saiba que os programas abaixo **não** são mantidos pelos desenvolvedores do ASF e **nós não nos responsabilizamos por nenhum deles**, especialmente em termos de segurança, confiança ou conformidade com os Termos de Serviço do Steam. Esta lista é mantida apenas para referência. Você deve sempre garantir que o utilitário de terceiros que você está prestes a usar é seguro e legítimo o suficiente para você, você estará usando-os por sua conta e risco.
+Por favor, note que os programas abaixo **não** são mantidos pelos desenvolvedores do ASF e, portanto, **não oferecemos nenhuma garantia sobre eles**, especialmente em termos de segurança, proteção ou conformidade com os Termos de Serviço do Steam. Esta lista é mantida apenas para referência. Você deve sempre garantir que a ferramenta de terceiros que está prestes a usar seja segura e legítima o suficiente para você, pois o uso de todas elas é por sua própria conta e risco.
 
 ---
 
@@ -55,12 +55,12 @@ Por favor, saiba que os programas abaixo **não** são mantidos pelos desenvolve
 
 ## Pacotes
 
-- **[Repositório no AUR #1](https://aur.archlinux.org/packages/asf)**, permite que você instale facilmente o ASF no Arch Linux.
-- **[Repositório no AUR #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, permite que você instale facilmente o ASF no Arch Linux.
+- **[Repositório no AUR #1](https://aur.archlinux.org/packages/asf)**, permitindo que você instale o ASF facilmente no Arch Linux.
+- **[Repositório no AUR #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, permitindo que você instale o ASF facilmente no Arch Linux.
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, permitindo você a instalar o ASF facilmente no OS X.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, permitindo você a instalar o ASF facilmente em uma distribuição com Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, permitindo você a configurar e instalar o ASF com NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, permitindo que você instale o ASF facilmente no Windows.
 
 ---
 

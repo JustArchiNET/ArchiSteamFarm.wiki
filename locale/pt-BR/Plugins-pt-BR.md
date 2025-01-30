@@ -1,6 +1,6 @@
 # Plugins
 
-O ASF inclui suporte para plug-ins personalizados que podem ser carregadas durante a execução. Plugins permitem que você personalize o comportamento do ASF, adicionando comandos e lógicas de troca personalizados ou mesmo uma completa integração com serviços de terceiros e APIs.
+O ASF inclui suporte para plugins personalizados que podem ser carregadas durante a execução. Os plugins permitem personalizar o comportamento do ASF, por exemplo, adicionando comandos personalizados, lógica de troca personalizada ou integração completa com serviços e APIs de terceiros.
 
 Esta página descreve os plugins do ASF da perspectiva dos usuários – explicação, uso e afins. Caso você queira ver a perspectiva do desenvolvedor, vá para **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-pt-BR)**.
 
@@ -16,7 +16,7 @@ Se o plugin foi carregado com êxito, você verá seu nome e versão no log. Voc
 
 Você pode encontrar alguns plugins em destaque na seção **[terceiros](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-pt-br#plugins-para-o-asf)**.
 
-**Por favor, note que alguns plugins podem ser mal intencionados**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. Os desenvolvedores do ASF não podem garantir os benefícios padrões do ASF (tal como a não presença de malwares ou ser livre de VAC ban) caso você decida usar qualquer plugin personalizado. Você precisa entender que os plugins têm controle total sobre o processo do ASF uma vez carregados, e devido a isso, não podemos oferecer suporte a configurações que utilizam plugins personalizados, uma vez que você não está mais executando o código original do ASF.
+**Por favor, note que alguns plugins podem ser mal intencionados**. Você deve sempre garantir que está usando plugins de desenvolvedores em quem confia, inclusive os da seção de terceiros acima. Os desenvolvedores do ASF não podem garantir os benefícios padrões do ASF (tal como a não presença de malwares ou ser livre de VAC ban) caso você decida usar qualquer plugin personalizado. Você precisa entender que os plugins têm controle total sobre o processo do ASF uma vez carregados, e devido a isso, não podemos oferecer suporte a configurações que utilizam plugins personalizados, uma vez que você não está mais executando o código original do ASF.
 
 ---
 
