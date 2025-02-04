@@ -340,7 +340,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 ### Я не хочу чтобы ASF по-умолчанию начинал фармить игры, но мне хотелось бы использовать какие-то из дополнительных функций ASF. Возможно ли это?
 
-Да, если вы хотите запустить ASF с модулем фарма на паузе, вы можете установить параметр бота `Paused` равным `true`. Это позволит вам запустить его командой `resume` в процессе работы.
+Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. Это позволит вам запустить его командой `resume` в процессе работы.
 
 If you want to completely disable cards farming module and ensure that it'll never run without you explicitly telling it otherwise, then we recommend to set `FarmPriorityQueueOnly` in bot's `FarmingPreferences`, which instead of just pausing it, will disable the farming completely until you add the games to idle priority queue yourself.
 
@@ -386,7 +386,7 @@ ASF - консольное приложение, у которого нет ок
 
 ### Как полностью остановить процесс ASF?
 
-Просто закройте приложение ASF, например кликнув [X] если вы под Windows. Если вместо этого вы хотите остановить только одного бота, но оставить остальных запущенными, взгляните на **[параметр конфигурации бота](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ru-RU#user-content-Конфигурация-бота)** `Enabled`, или воспользуйтесь **[командой](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ru-RU)** `stop`. Если же вы хотите остановить автоматический фарм карточек, но оставить ASF запущенным для данного аккаунта, то для этого предназначены **[параметр конфигурации бота](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** `Paused`, и **[команда](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ru-RU)** `pause`.
+Просто закройте приложение ASF, например кликнув [X] если вы под Windows. Если вместо этого вы хотите остановить только одного бота, но оставить остальных запущенными, взгляните на **[параметр конфигурации бота](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ru-RU#user-content-Конфигурация-бота)** `Enabled`, или воспользуйтесь **[командой](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ru-RU)** `stop`. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 

@@ -338,7 +338,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 ### 我希望 ASF 默认不挂任何游戏，只使用 ASF 的附加功能。 可以做到吗？
 
-是的，如果您希望 ASF 在启动时暂停挂卡模块，可以将机器人的 `Paused` 配置属性设置为 `true` 来实现这一点。 您可以在运行时执行 `resume` 命令来恢复挂卡。
+Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. 您可以在运行时执行 `resume` 命令来恢复挂卡。
 
 如果您希望完全禁用挂卡模块，并确保它永远不会在您没有明确指定时运行，那么，我们建议您在机器人的 `FarmingPreferences` 中设置 `FarmPriorityQueueOnly`，而不是仅仅暂停模块，这将会完全禁用自动挂卡，直到您自己向挂卡优先队列内添加游戏。
 
@@ -384,7 +384,7 @@ ASF 是一个控制台应用程序，没有可以最小化的图形窗口，因�
 
 ### 如何让 ASF 完全断开我的帐户？
 
-在 Windows 上，您可以直接点击 [X] 关闭 ASF 进程。 如果您只想停止一个机器人，但是保持其他机器人运行，可以了解 `Enabled` **[机器人配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)**，或者 `stop` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。 如果您只想停止自动挂卡，但是保持帐户运行，可以使用 `Paused` **[机器人配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)**&#8203;和 `pause` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。
+在 Windows 上，您可以直接点击 [X] 关闭 ASF 进程。 如果您只想停止一个机器人，但是保持其他机器人运行，可以了解 `Enabled` **[机器人配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)**，或者 `stop` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。 If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 

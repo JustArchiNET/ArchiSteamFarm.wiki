@@ -336,7 +336,7 @@ YEZ, U MUST SET IT IN `SteamParentalCode` BOT CONFIG PROPERTY. DIS AR TEH MAINLY
 
 ### I DOAN WANTS ASF 2 FARM ANY GAMEZ BY DEFAULT, YET I WANTS 2 USE EXTRA ASF FEATUREZ. IZ DIS POSIBLE?
 
-YEZ, IF U JUS WANTS 2 START ASF WIF PAUSD CARDZ FARMIN MODULE, U CAN SET `Paused` BOT CONFIG PROPERTY 2 `true` IN ORDR 2 ACHIEVE DAT. DIS WILL ALLOW U 2 `resume` IT DURIN RUNTIME.
+Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. DIS WILL ALLOW U 2 `resume` IT DURIN RUNTIME.
 
 IF U WANTS 2 COMPLETELY DISABLE CARDZ FARMIN MODULE AN ENSURE DAT ITLL NEVR RUN WITHOUT U EXPLICITLY TELLIN IT OTHERWIZE, DEN WE RECOMMEND 2 SET `FarmPriorityQueueOnly` IN BOTS `FarmingPreferences`, WHICH INSTEAD OV JUS PAUSIN IT, WILL DISABLE TEH FARMIN COMPLETELY TIL U ADD TEH GAMEZ 2 IDLE PRIORITY KEW YOURSELF.
 
@@ -382,7 +382,7 @@ CARDZ FARMIN RATE DIFFERS FRUM GAME 2 GAME, AS U CAN READ IN **[PERFORMANCE](htt
 
 ### HOW 2 COMPLETELY STOP ASF PROCES 4 MAH AKOWNT?
 
-SIMPLY SHUTDOWN TEH ASF PROCES, 4 EXAMPLE BY CLICKIN [X] ON WINDOWS. IF INSTEAD U WANTS 2 STOP PARTICULAR BOT OV UR CHOICE BUT KEEP OTHR ONEZ RUNNIN, DEN TAEK LOOK AT `Enabled` **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)**, OR `stop` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. IF U INSTEAD WANTS 2 STOP AUTOMATIC FARMIN PROCES, YET KEEP ASF RUNNIN 4 UR AKOWNT, DEN THAZ WUT `Paused` **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)** AN `pause` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)** IZ 4.
+SIMPLY SHUTDOWN TEH ASF PROCES, 4 EXAMPLE BY CLICKIN [X] ON WINDOWS. IF INSTEAD U WANTS 2 STOP PARTICULAR BOT OV UR CHOICE BUT KEEP OTHR ONEZ RUNNIN, DEN TAEK LOOK AT `Enabled` **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)**, OR `stop` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 

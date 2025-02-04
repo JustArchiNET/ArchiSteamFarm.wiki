@@ -336,7 +336,7 @@ Ja, Sie müssen ihn in der `SteamParentalCode` Bot-Konfigurationseigenschaft set
 
 ### Ich möchte nicht, dass ASF standardmäßig irgendwelche Spiele sammelt, aber ich möchte zusätzliche ASF-Funktionen verwenden. Ist das möglich?
 
-Ja, wenn Sie ASF nur mit dem pausierten Karten-Sammel-Modul starten möchten, können Sie die Bot-Konfigurationseigenschaft `Paused` auf `true` setzen, um dies zu erreichen. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
+Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
 
 Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ohne Ihre explizite Erlaubnis ausgeführt wird, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche dieses komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
 
@@ -382,7 +382,7 @@ Die Sammelrate der Karten ist von Spiel zu Spiel unterschiedlich, wie Sie in **[
 
 ### Wie kann ich den ASF-Prozess für mein Konto vollständig stoppen?
 
-Beenden Sie einfach den ASF-Prozess, z. B. durch Anklicken von [X] unter Windows. Wenn Sie stattdessen einen bestimmten Bot Ihrer Wahl stoppen, aber andere weiter ausführen möchten, dann schauen Sie sich die `Enabled` **[Bot-Konfigurationsvariable](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)** an, oder den **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `stop`. Wenn Sie stattdessen den automatischen Sammelprozess stoppen, aber ASF für Ihr Konto weiter ausführen möchten, dann erreichen Sie dies bestenfalls mit der **[Bot-Konfigurationsvariable ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)** `Paused` und dem **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `pause`.
+Beenden Sie einfach den ASF-Prozess, z. B. durch Anklicken von [X] unter Windows. Wenn Sie stattdessen einen bestimmten Bot Ihrer Wahl stoppen, aber andere weiter ausführen möchten, dann schauen Sie sich die `Enabled` **[Bot-Konfigurationsvariable](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)** an, oder den **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `stop`. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 

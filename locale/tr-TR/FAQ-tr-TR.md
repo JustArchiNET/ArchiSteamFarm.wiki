@@ -336,7 +336,7 @@ Evet ayarlamanız gerekiyor `SteamEbeveyn Kodu` bot yapılandırma özelliği. B
 
 ### ASF'nin varsayılan olarak herhangi bir oyunu toplamasını istemiyorum, ancak ekstra ASF özelliklerini kullanmak istiyorum. Mümkün mü?
 
-Evet, ASF'yi yalnızca duraklatılmış kart yetiştirme modülüyle başlatmak istiyorsanız, `Duraklatıldı` bot yapılandırma özelliği `doğru` bunu başarmak için. Bu şunları yapmanıza olanak sağlayacaktır: `sürdürmek` çalışma zamanı sırasında.
+Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. Bu şunları yapmanıza olanak sağlayacaktır: `sürdürmek` çalışma zamanı sırasında.
 
 Kart yetiştirme modülünü tamamen devre dışı bırakmak ve siz aksini açıkça söylemeden asla çalışmayacağından emin olmak istiyorsanız, o zaman ayarlamanızı öneririz. `FarmPriorityQueueYalnızca` botta `ÇiftçilikTercihler`Bu, yalnızca duraklatmak yerine, siz oyunları boşta öncelik sırasına kendiniz ekleyene kadar çiftçiliği tamamen devre dışı bırakacaktır.
 
@@ -382,7 +382,7 @@ Kart çiftçiliği oranı oyundan oyuna farklılık gösterir, bunu şurada okuy
 
 ### Hesabım için ASF işlemini nasıl tamamen durdurabilirim?
 
-Örneğin Windows'ta \[X\] öğesine tıklayarak ASF işlemini kapatmanız yeterlidir. Bunun yerine seçtiğiniz belirli bir botu durdurup diğerlerini çalışır durumda tutmak istiyorsanız şuraya bir göz atın: `Etkinleştirilmiş` [**bot yapılandırma özelliği**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#bot-config), veya `durmak` [**emretmek**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands). Bunun yerine otomatik çiftçilik sürecini durdurmak, ancak hesabınız için ASF'yi çalışır durumda tutmak istiyorsanız, işte yapmanız gereken budur. `Duraklatıldı` [**bot yapılandırma özelliği**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#bot-config) Ve `Duraklat` [**emretmek**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands) için.
+Örneğin Windows'ta \[X\] öğesine tıklayarak ASF işlemini kapatmanız yeterlidir. Bunun yerine seçtiğiniz belirli bir botu durdurup diğerlerini çalışır durumda tutmak istiyorsanız şuraya bir göz atın: `Etkinleştirilmiş` [**bot yapılandırma özelliği**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#bot-config), veya `durmak` [**emretmek**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands). If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 
