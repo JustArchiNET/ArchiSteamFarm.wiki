@@ -334,9 +334,9 @@ Sim, você deve colocá-lo no parâmetro `SteamParentalCode` na configuração d
 
 ---
 
-### Eu não quero que o ASF colete de nenhum jogo por padrão, mas ainda quero usar os recursos extras dele. É possível?
+### Eu não quero que o ASF colete cartas de nenhum jogo por padrão, mas ainda quero usar os recursos extras dele. É possível?
 
-Sim, caso você queira iniciar o ASF com o módulo de farm de cartas pausado, você pode definir `FarmingPausedByDefault` na propriedade de configuração do bot `FarmingPreferences` para conseguir isso. Isso permitirá que você `retome` a coleta durante o tempo de execução.
+Sim, caso você queira iniciar o ASF com o módulo de coleta de cartas pausado, você pode definir `FarmingPausedByDefault` na propriedade de configuração do bot `FarmingPreferences` para conseguir isso. Isso permitirá que você `retome` a coleta durante o tempo de execução.
 
 Se você deseja desativar completamente o módulo de coleta de cartas e garantir que ele nunca será executado a menos que você o instrua explicitamente, recomendamos definir `FarmPriorityQueueOnly` nas `FarmingPreferences` do bot, que, em vez de apenas pausá-lo, desativará completamente a coleta até que você adicione os jogos à fila de coleta prioritária.
 

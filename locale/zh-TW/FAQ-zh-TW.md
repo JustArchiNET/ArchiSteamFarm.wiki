@@ -334,7 +334,7 @@ Unless required by applicable law or agreed to in writing, ASF is distributed on
 
 ### 我希望 ASF 預設不要掛任何遊戲，我只想使用 ASF 的附加功能。 這是可以做到的嗎？
 
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. 您可以在執行期間使用&#8203;`resume`&#8203;來恢復掛卡。
+可以，若您想啟動ASF但讓掛卡模組暫停，可以設定&#8203;`FarmingPreferences`&#8203; Bot設定屬性中的&#8203;`FarmingPausedByDefault`&#8203;來達成。 您可以在執行期間使用&#8203;`resume`&#8203;來恢復掛卡。
 
 如果您想完全停用掛卡模組，且確保它不會在沒有明確要求時執行，那麼我們建議您在Bot的&#8203;`FarmingPreferences`&#8203;中設定&#8203;`FarmPriorityQueueOnly`&#8203;，而不是只將它暫停，這項操作會完全停用掛卡，直到您自己將遊戲加進優先掛卡佇列中。
 
@@ -380,7 +380,7 @@ ASF是個控制台應用程式，沒有可被最小化的圖形化視窗，而�
 
 ### 如何完全終止我的帳號的 ASF 程序？
 
-直接關閉ASF程序即可，例如在Windows上，點擊[X]即可關閉。 如果您只是想要關閉某個Bot，但要讓其他Bot繼續執行，請查閱&#8203;`Enabled`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;，或&#8203;`stop`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。 If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
+直接關閉ASF程序即可，例如在Windows上，點擊[X]即可關閉。 如果您只是想要關閉某個Bot，但要讓其他Bot繼續執行，請查閱&#8203;`Enabled`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;，或&#8203;`stop`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。 如果您只是想要關閉自動掛卡程序，但要讓ASF繼續掛著您的帳號，請使用&#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;中&#8203;`FarmingPreferences`&#8203;的&#8203;`FarmingPausedByDefault`&#8203;選項，或&#8203;`pause`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。
 
 ---
 
