@@ -17,24 +17,24 @@
 
 ## Требования
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Из-за **[технических ограничений](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)** для этого плагина требуется `generic` вариант ASF.
 
 ---
 
 ## Активация плагина
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+ASF **не** поставляется в комплекте `MonitoringPlugin` по умолчанию, однако он включен в качестве дополнения в каждом релизе ASF. Загрузите плагин с официального **[релиза](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**, который соответствует вашей версии ASF, а затем создайте выделеннyю папку`plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` для плагина, и, наконец, распакуйте архив там.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. Если вы используете пароль IPC, вам понадобится соответствующая авторизация, например добавить `?password=<YourIPCPassword>` к адресу`/Api/metrics`. Контент, который вы видите должен выглядеть примерно так:
 
 ```text
 # TYPE asf_build_info gauge
-# HELP asf_build_info Build information about ASF in form of label values
-asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+# HELP asf_build_info Информация о сборке ASF в виде значений меток
+asf_build_info{variant="source",version="6.0.2. "} 1 1713715703686
 
 # TYPE asf_runtime_info gauge
-# HELP asf_runtime_info Runtime information about ASF in form of label values
-asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
+# HELP asf_runtime_info Информация о работе ASF в виде значений меток
+asf_runtime_info{фреймворк=". ET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
 (...)
 ```
 
