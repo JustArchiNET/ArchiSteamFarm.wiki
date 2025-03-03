@@ -793,7 +793,7 @@ This problem is almost exclusively caused by disabled/stopped `CNG Key Isolation
 
 ### ASF est détecté comme un malware par mon antivirus! Que se passe-t-il ?
 
-** Assurez-vous d'avoir téléchargé ASF à partir d'une source approuvée**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location by definition, and ensure that your ASF always comes from us.
+** Assurez-vous d'avoir téléchargé ASF à partir d'une source approuvée**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
 
 Si vous confirmez qu'ASF est téléchargé à partir d'une source approuvée, il s'agit très probablement d'un faux positif. Cela **s'est produit dans le passé**, **se produit actuellement** et **se produira dans le futur**. Si vous êtes préoccupé par la sécurité lors de l'utilisation d'ASF, je vous suggère d'analyser ce dernier avec différents outils de détection, par exemple via **[VirusTotal](https://www.virustotal.com)** (ou tout autre service Web de votre choix).
 

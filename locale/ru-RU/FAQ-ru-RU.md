@@ -651,7 +651,7 @@ ASF использует так называемые ключи входа (ес
 
 ### Мой антивирус нашёл вирус в ASF! Что происходит?
 
-**Убедитесь, что вы скачали ASF из надёжного источника**. Единственный официальный и надёжный источник это **[страница релизов ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** на GitHub (и из этого же источника качаются автоматические обновления). - **любой другой источник ненадёжен по определению, и может содержать вредоносный код, добавленный другими людьми** - вам не следует доверять другим местам для скачивания, убедитесь что вы получили ASF именно от нас.
+**Убедитесь, что вы скачали ASF из надёжного источника**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
 
 Если вы убедились, что скачали ASF из надёжного источника, то вероятнее всего это просто ложно-положительное срабатывание антивируса. Это **происходило раньше**,**происходит сейчас**, и **будет происходить в будущем**. Если вы беспокоитесь о реальной безопасности использования ASF, то я рекомендую просканировать ASF большим количеством антивирусов для получения реального соотношения срабатываний, например с помощью сайта **[VirusTotal](https://www.virustotal.com)** (или другого аналогичного сервиса на ваш выбор).
 

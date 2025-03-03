@@ -647,7 +647,7 @@ Este problema es casi exclusivamente causado porque el servicio de Windows `CNG 
 
 ### ¡ASF está siendo detectado como malware por mi AntiVirus! ¿Qué está pasando?
 
-**Asegúrate de que descargaste ASF de una fuente confiable**. La única fuente oficial y de confianza es la página de **[lanzamientos de ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** en GitHub (esta también es la fuente para las actualizaciones automáticas de ASF) - **cualquier otra fuente no es de confianza por definición y puede contener malware agregado por otras personas** - no debes confiar en ninguna otra ubicación de descarga por definición, y asegúrate de que tu ASF siempre viene de nosotros.
+**Asegúrate de que descargaste ASF de una fuente confiable**. La única fuente oficial y confiable es la página de **[versiones de ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** en GitHub (y esta es también la fuente de las actualizaciones automáticas de ASF) - **inherentemente cualquier otra fuente no es de confianza y puede contener malware añadido por otras persoans** - no debes confiar en ninguna otra fuente de descarga, asegúrate de que tu ASF siempre provenga de nosotros.
 
 Si confirmas que ASF fue descargado de una fuente confiable, entonces muy probablemente solo se trate de un falso positivo. Esto **ha pasado antes**, **ocurre actualmente**, **y seguirá pasando en el futuro**. Si te preocupa la seguridad real al usar ASF, sugiero escanear ASF con varios antivirus diferentes para un ratio de detección real, por ejemplo con **[VirusTotal](https://www.virustotal.com)** (o cualquier otro servicio web de tu elección).
 

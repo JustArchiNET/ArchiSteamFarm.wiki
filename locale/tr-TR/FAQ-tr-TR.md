@@ -646,7 +646,7 @@ Bu sorun neredeyse yalnızca devre dışı bırakılmış/durdurulmuş `CNG Anah
 
 ### ASF, AntiVirus'um tarafından kötü amaçlı yazılım olarak algılanıyor\! Neler oluyor?
 
-**ASF'yi güvenilir kaynaktan indirdiğinizden emin olun**. Tek resmi ve güvenilir kaynak [**ASF sürümleri**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) GitHub'daki sayfa (ve bu aynı zamanda ASF otomatik güncellemelerinin kaynağıdır) \- **başka herhangi bir kaynağa tanım gereği güvenilmez ve başkaları tarafından eklenen kötü amaçlı yazılımlar içerebilir** \- tanımı gereği başka hiçbir indirme konumuna güvenmemeli ve ASF'nizin her zaman bizden geldiğinden emin olmalısınız.
+**ASF'yi güvenilir kaynaktan indirdiğinizden emin olun**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
 
 ASF'nin güvenilir bir kaynaktan indirildiğini doğruladıysanız, büyük olasılıkla bu yalnızca yanlış bir pozitiftir. Bu **geçmişte oldu**, **şu anda oluyor**, Ve **gelecekte olacak**. ASF kullanırken gerçek güvenlik konusunda endişeleniyorsanız, gerçek algılama oranı için ASF'yi birçok farklı AV ile taramanızı öneririm; [**VirüsToplam**](https://www.virustotal.com) (veya bunun gibi seçtiğiniz başka bir web hizmeti).
 

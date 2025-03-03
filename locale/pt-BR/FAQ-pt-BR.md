@@ -647,7 +647,7 @@ Esse problema é quase exclusivamente causado por conta do serviço do windows `
 
 ### O ASF está sendo detectado como um malware pelo meu AntiVirus! O que está acontecendo?
 
-**Certifique-se de que você baixou o ASF de uma fonte confiável**. A única fonte oficial e confiável a página de **[lançamentos ](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** no GitHub (e essa também é a fonte para as atualizações automáticas do ASF) - **qualquer outra fonte não é confiável e pode conter malware adicionado por outras pessoas** - você não deve confiar em nenhuma outra fonte de dowload e garantir que sua cópia do ASF sempre venha de nós.
+**Certifique-se de que você baixou o ASF de uma fonte confiável**. A única fonte oficial e confiável é a página de ****[lançamentos do ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**** no GitHub (que também é a fonte para as atualizações automáticas do ASF). ****Qualquer outra fonte é considerada não confiável por definição e pode conter malware adicionado por terceiros****. Você não deve confiar em nenhum outro local de download; sempre garanta que seu ASF venha de nós.
 
 Se você confirmou que o ASF foi baixado de fonte confiável, então muito provavelmente é simplesmente um falso positivo. Isso **já aconteceu no passado**, **está acontecendo agora, **e **vai acontecer no futuo**. Se você está preocupado com a segurança ao usar ASF, sugiro verificar o ASF com vários antivírus diferentes para ver a proporção real de detecção, por exemplo através do **[VirusTotal](https://www.virustotal.com)** (ou qualquer outro serviço da web semelhante que preferir).
 
