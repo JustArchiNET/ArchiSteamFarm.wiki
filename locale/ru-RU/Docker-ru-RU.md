@@ -115,9 +115,9 @@ docker exec -u root asf chown -hR 1001 /app /asf
 
 This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
 
-### Volume with SELinux
+### Раздел с SELinux
 
-If you're using SELinux in enforced state on your OS, which is the default for example on RHEL-based distros, then you should mount the volume appending `:Z` option, which will set correct SELinux context for it.
+Если вы используете SELinux в режиме принудительного применения (enforced) в вашей операционной системе, что по умолчанию происходит, например, в дистрибутивах на основе RHEL, то вам следует монтировать том с опцией `:Z`, которая установит корректный контекст SELinux для него.
 
 ```
 docker run -it -v /home/archi/ASF/config:/app/config:Z --name asf --pull always justarchi/archisteamfarm

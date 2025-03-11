@@ -124,11 +124,11 @@ Our crowdin platform also allows you to adapt the original text in order to make
 
 ASF includes links on almost every page for easier navigation, as well as sidebar on the right. The awesome fact is that you can edit all of that, "fixing" links to point to proper localized pages for your language. It requires to be a bit careful doing that, but it's possible.
 
-For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** includes a text such as:
+Ví dụ, **[trang chủ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** của ASF chứa một dòng như là:
 
 > Nếu bạn là người dùng mới, chúng tôi khuyên bạn nên bắt đầu với hướng dẫn **[thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
 
-Which is originally written as:
+Với phần gốc trước được ghi ra như thế này:
 
 ```markdown
 Nếu bạn là người dùng mới, chúng tôi khuyên bạn nên bắt đầu với hướng dẫn **[thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
