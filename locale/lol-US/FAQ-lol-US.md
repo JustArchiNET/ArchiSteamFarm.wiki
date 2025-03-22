@@ -336,7 +336,7 @@ YEZ, U MUST SET IT IN `SteamParentalCode` BOT CONFIG PROPERTY. DIS AR TEH MAINLY
 
 ### I DOAN WANTS ASF 2 FARM ANY GAMEZ BY DEFAULT, YET I WANTS 2 USE EXTRA ASF FEATUREZ. IZ DIS POSIBLE?
 
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. DIS WILL ALLOW U 2 `resume` IT DURIN RUNTIME.
+YEZ, IF U JUS WANTS 2 START ASF WIF PAUSD CARDZ FARMIN MODULE, U CAN SET `FarmingPausedByDefault` IN `FarmingPreferences` BOT CONFIG PROPERTY IN ORDR 2 ACHIEVE DAT. DIS WILL ALLOW U 2 `resume` IT DURIN RUNTIME.
 
 IF U WANTS 2 COMPLETELY DISABLE CARDZ FARMIN MODULE AN ENSURE DAT ITLL NEVR RUN WITHOUT U EXPLICITLY TELLIN IT OTHERWIZE, DEN WE RECOMMEND 2 SET `FarmPriorityQueueOnly` IN BOTS `FarmingPreferences`, WHICH INSTEAD OV JUS PAUSIN IT, WILL DISABLE TEH FARMIN COMPLETELY TIL U ADD TEH GAMEZ 2 IDLE PRIORITY KEW YOURSELF.
 
@@ -382,7 +382,7 @@ CARDZ FARMIN RATE DIFFERS FRUM GAME 2 GAME, AS U CAN READ IN **[PERFORMANCE](htt
 
 ### HOW 2 COMPLETELY STOP ASF PROCES 4 MAH AKOWNT?
 
-SIMPLY SHUTDOWN TEH ASF PROCES, 4 EXAMPLE BY CLICKIN [X] ON WINDOWS. IF INSTEAD U WANTS 2 STOP PARTICULAR BOT OV UR CHOICE BUT KEEP OTHR ONEZ RUNNIN, DEN TAEK LOOK AT `Enabled` **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)**, OR `stop` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
+SIMPLY SHUTDOWN TEH ASF PROCES, 4 EXAMPLE BY CLICKIN [X] ON WINDOWS. IF INSTEAD U WANTS 2 STOP PARTICULAR BOT OV UR CHOICE BUT KEEP OTHR ONEZ RUNNIN, DEN TAEK LOOK AT `Enabled` **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)**, OR `stop` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. IF U INSTEAD WANTS 2 STOP AUTOMATIC FARMIN PROCES, YET KEEP ASF RUNNIN 4 UR AKOWNT, DEN THAZ WUT `FarmingPausedByDefault` OPSHUN OV  `FarmingPreferences` IN **[BOT CONFIG PROPERTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#bot-config)** AN `pause` **[COMMAND](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)** IZ 4.
 
 ---
 
@@ -647,7 +647,7 @@ DIS PROBLEM IZ ALMOST EXCLUSIVELY CAUSD BY DISABLD/STOPPD `CNG Key Isolation` WI
 
 ### ASF IZ BEAN DETECTD AS MALWARE BY MAH ANTIVIRUS! WUTS GOIN ON?
 
-**ENSURE DAT U DOWNLOADD ASF FRUM TRUSTD SOURCE**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
+**ENSURE DAT U DOWNLOADD ASF FRUM TRUSTD SOURCE**. TEH ONLY OFFISHUL AN TRUSTD SOURCE IZ **[ASF RELEASEZ](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** PAEG ON GITHUB (AN DIS AR TEH ALSO TEH SOURCE 4 ASF AUTO-UPDATEZ) - **ANY OTHR SOURCE IZ UNTRUSTD BY DEFINISHUN AN CAN CONTAIN MALWARE ADDD BY OTHR PEEPS** - U SHUD NOT TRUST ANY OTHR DOWNLOAD LOCASHUN, ENSURE DAT UR ASF ALWAYS COMEZ FRUM US.
 
 IF U CONFIRMD DAT ASF IZ DOWNLOADD FRUM TRUSTD SOURCE, DEN VRY LIKELY IZ SIMPLY FALSE POSITIV. DIS **HAPPEND IN DA PAST**, **IZ HAPPENIN RITE NAO**, AN **WILL HAPPEN IN DA FUCHUR**. IF URE WORRID BOUT AKSHUL SAFETY WHEN USIN ASF, DEN I SUGGEST SCANNIN ASF WIF LOTZ DA DIFFERENT AVS 4 AKSHUL DETECSHUN RATIO, 4 EXAMPLE THRU **[VIRUSTOTAL](https://www.virustotal.com)** (OR ANY OTHR WEB SERVICE OV UR CHOICE LIEK DIS).
 

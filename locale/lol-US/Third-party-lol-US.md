@@ -41,9 +41,9 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 ## INTEGRASHUNS
 
-- **[ASFBOT](https://github.com/dmcallejo/ASFBot)**, TELEGRAM BOT WRITTEN IN PYTHON WIF ASF INTEGRASHUN.
+- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, TELEGRAM BOT WRITTEN IN PYTHON WIF ASF INTEGRASHUN.
 - **[ASF STM USERSCRIPT](https://greasyfork.org/en/scripts/404754-asf-stm)**, 4 DOSE HOO WANTS 2 SEND AUTOMATD TRADE OFFERS 2 BOTS ON R **[ASF STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** THRU WEB BROWSR, WITHOUT USIN `MatchActively` FEACHUR PROVIDD BY ASF.
-- **[TELEGRAM-ASF](https://github.com/deluxghost/telegram-asf)**, ANOTHR (MINIMAL) TELEGRAM BOT WRITTEN IN PYTHON FEATURIN ASF INTEGRASHUN.
+- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, ANOTHR (MINIMAL) TELEGRAM BOT WRITTEN IN PYTHON FEATURIN ASF INTEGRASHUN.
 
 ---
 
@@ -55,12 +55,12 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 ## PACKAGIN
 
-- **[AUR REPO #1](https://aur.archlinux.org/packages/asf)**, ALLOWIN U 2 EASILY INSTALL ASF ON ARCH LINUX.
-- **[AUR REPO #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, ALLOWIN U 2 EASILY INSTALL ASF ON ARCH LINUX.
-- **[HOMEBREW](https://formulae.brew.sh/formula/archi-steam-farm)**, ALLOWIN U 2 EASILY INSTALL ASF ON MACOS.
+- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, ALLOWIN U 2 EASILY INSTALL ASF ON ARCH LINUX.
+- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, ALLOWIN U 2 EASILY INSTALL ASF ON ARCH LINUX.
+- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, ALLOWIN U 2 EASILY INSTALL ASF ON MACOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, ALLOWIN U 2 EASILY INSTALL ASF ON DISTROS WIF NIX.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, ALLOWIN U 2 CONFIGURE AN INSTALL ASF WIF NIXOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, ALLOWIN U 2 EASILY INSTALL ASF ON WINDOWS.
 
 ---
 
