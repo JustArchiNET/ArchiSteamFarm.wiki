@@ -163,7 +163,7 @@ First and foremost, `[Bots]` argument supports predefined "bot groups", which ar
 | `@ფარმვა`     | Bots that are currently farming                                |
 | `@idle`       | Bots that are currently **not** farming                        |
 | `@გასული`     | Bots that are currently **not** connected to the Steam network |
-| `@შემოსული`   | Bots that are currently connected to the Steam network         |
+| `@ონლაინი`    | Bots that are currently connected to the Steam network         |
 
 For example, `status ASF` command is equal to `status all,your,bots,listed,here`. This can also be used to easily identify the bots that you have access to, as `ASF` keyword, despite of targeting all bots, will result in response only from those bots that you can actually send the command to. Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
 

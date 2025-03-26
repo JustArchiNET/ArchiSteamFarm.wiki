@@ -708,7 +708,7 @@ If you're not sure how to set this property, leave it with default value of `0`.
 | Value | Name           |
 | ----- | -------------- |
 | 0     | გასული         |
-| 1     | შემოსული       |
+| 1     | ონლაინი        |
 | 2     | Busy           |
 | 3     | Away           |
 | 4     | Snooze         |
