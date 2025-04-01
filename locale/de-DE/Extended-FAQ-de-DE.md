@@ -73,7 +73,21 @@ Algorithm    Hash                                  Path
 SHA512     F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-Auf diese Weise haben wir sichergestellt, dass alles, was in `SHA512SUMS` geschrieben wurde, mit den resultierenden Dateien übereinstimmt und diese nicht manipuliert wurden. Es ist jedoch noch nicht bewiesen, dass die `SHA512SUMS` Datei wirklich von uns kommt. Dazu verwenden wir die Datei `SHA512SUMS.sign`, die digitale PGP-Signaturen enthält, welche die Authentizität von `SHA512SUMS` nachweisen. Wir können das `gpg`-Dienstprogramm für diesen Zweck verwenden, sowohl auf **[Linux](https://gnupg.org/download/index.html)** und **[Windows](https://gpg4win.org)** (ändern Sie den Befehl `gpg` in `gpg.exe` unter Windows).
+Auf diese Weise haben wir sichergestellt, dass alles, was in `SHA512SUMS` geschrieben wurde, mit den resultierenden Dateien übereinstimmt und diese nicht manipuliert wurden. Es ist jedoch noch nicht bewiesen, dass die `SHA512SUMS` Datei wirklich von uns kommt. There are two ways to verify that.
+
+The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+
+```json
+{
+  "Result": "f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9",
+  "Message": "OK",
+  "Success": true
+}
+```
+
+The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+
+Wir können das `gpg`-Dienstprogramm für diesen Zweck verwenden, sowohl auf **[Linux](https://gnupg.org/download/index.html)** und **[Windows](https://gpg4win.org)** (ändern Sie den Befehl `gpg` in `gpg.exe` unter Windows).
 
 ```
 $ gpg --verify SHA512SUMS.sign SHA512SUMS

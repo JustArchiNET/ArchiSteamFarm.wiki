@@ -73,7 +73,21 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-透過這種方式，我們確保&#8203;`SHA512SUMS`&#8203;的內容與生成的檔案相符，且它們未被篡改。 但是，這還無法證明您使用的&#8203;`SHA512SUMS`&#8203;檔案真的來自我們。 為此，我們使用了&#8203;`SHA512SUMS.sign`&#8203;檔案，它包含了證明&#8203;`SHA512SUMS`&#8203;真實性的數位PGP簽章。 我們可以在Linux及Windows上使用&#8203;`gpg`&#8203;工具（在Windows上，需將&#8203;`gpg`&#8203;命令改成&#8203;`gpg.exe`&#8203;）。
+透過這種方式，我們確保&#8203;`SHA512SUMS`&#8203;的內容與生成的檔案相符，且它們未被篡改。 但是，這還無法證明您使用的&#8203;`SHA512SUMS`&#8203;檔案真的來自我們。 有兩種方式能夠驗證它們。
+
+第一種是與ASF自動更新過程相同的方式，透過造訪&#8203;`https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}`&#8203;URL來呼叫我們的後端伺服器（將&#8203;`{Version}`&#8203;取代成ASF的版本號，例如&#8203;`6.1.4.3`&#8203;；&#8203;`{Variant}`&#8203;取代成您所選的ASF變體版本，例如&#8203;`generic`&#8203;或&#8203;`linux-x64`&#8203;）。 您可以在JSON回應中找到核對和，並將其與&#8203;`SHA512SUMS`&#8203;及／或ASF壓縮檔進行比較。 我們的服務只為ASF當前的&#8203;**[穩定版](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;及&#8203;**[預覽版](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**&#8203;提供核對和，因為只會考慮更新至現有的ASF。
+
+```json
+{
+  "Result": "f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9",
+  "Message": "OK",
+  "Success": true
+}
+```
+
+第二種方式是使用附隨的&#8203;`SHA512SUMS.sign`&#8203;檔案，它包含了證明&#8203;`SHA512SUMS`&#8203;真實性的數位PGP簽章。 由於組建生成物與簽章都是作為組建程序的一部份生成的，因此如果GitHub被駭，將無法保證它的完整性（這就是為什麼我們使用了自己的獨立伺服器用來驗證）。如果您是從未知來源下載的ASF，且只是想確保它是由我們的GitHub發布流程產生的，而非確保GitHub未遭受入侵，這就足夠了。
+
+我們可以在Linux及Windows上使用&#8203;`gpg`&#8203;工具（在Windows上，需將&#8203;`gpg`&#8203;命令改成&#8203;`gpg.exe`&#8203;）。
 
 ```
 $ gpg --verify SHA512SUMS.sign SHA512SUMS

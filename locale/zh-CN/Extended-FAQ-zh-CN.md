@@ -73,7 +73,21 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-这样我们就保证了 `SHA512SUMS` 中记录的内容与实际文件是符合的，这些文件没有被篡改。 然而，这还不能证明您使用的 `SHA512SUMS` 文件真的来自我们。 为此，我们将使用 `SHA512SUMS.sign` 文件，里面记录了能证明 `SHA512SUMS` 真实性的数字 PGP 签名。 我们可以使用 `gpg` 工具，无论是在  **[Linux](https://gnupg.org/download/index.html)** 还是 **[Windows](https://gpg4win.org)** 上（在 Windows 上需要将 `gpg` 命令换成 `gpg.exe`）。
+这样我们就保证了 `SHA512SUMS` 中记录的内容与实际文件是符合的，这些文件没有被篡改。 然而，这还不能证明您使用的 `SHA512SUMS` 文件真的来自我们。 There are two ways to verify that.
+
+The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+
+```json
+{
+  "Result": "f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9",
+  "Message": "OK",
+  "Success": true
+}
+```
+
+The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+
+我们可以使用 `gpg` 工具，无论是在  **[Linux](https://gnupg.org/download/index.html)** 还是 **[Windows](https://gpg4win.org)** 上（在 Windows 上需要将 `gpg` 命令换成 `gpg.exe`）。
 
 ```
 $ gpg --verify SHA512SUMS.sign SHA512SUMS
