@@ -73,9 +73,9 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-这样我们就保证了 `SHA512SUMS` 中记录的内容与实际文件是符合的，这些文件没有被篡改。 然而，这还不能证明您使用的 `SHA512SUMS` 文件真的来自我们。 There are two ways to verify that.
+这样我们就保证了 `SHA512SUMS` 中记录的内容与实际文件是符合的，这些文件没有被篡改。 然而，这还不能证明您使用的 `SHA512SUMS` 文件真的来自我们。 有两种方式来验证。
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+第一种方式，也是 ASF 自动更新流程所使用的方式，是访问我们的后端服务器 `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}`，其中 `{Version}` 要替换为 ASF 的版本号，例如 `6.1.4.3`，`{Variant}` 要替换为 ASF 包类型，例如 `generic` 或 `linux-x64`。 您可以在 JSON 响应中找到校验和，您应该将其与 `SHA512SUMS` 和/或 ASF zip 文件比较。 我们的服务器仅为当前的[**稳定版**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)和[**预览版**](https://github.com/JustArchiNET/ArchiSteamFarm/releases) ASF 提供校验和，因为现有的 ASF 只应该考虑更新到这些版本。
 
 ```json
 {
@@ -85,7 +85,7 @@ The first way, and also the one that ASF uses for auto-update process, is making
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+第二种方式需要用到一起打包好的 `SHA512SUMS.sign` 文件，里面记录了能证明 `SHA512SUMS` 真实性的数字 PGP 签名。 因为构建产物 Artifact 和签名是在构建过程中生成的，所以它无法在 GitHub 遭到破坏时保证完整性（因此我们才自己建立验证服务器），但如果您的目的是在未知来源下载 ASF 时，确保它是 GitHub 发布流程的有效产物，而不需要确保 GitHub 一定未遭破坏，那这样就足够了。
 
 我们可以使用 `gpg` 工具，无论是在  **[Linux](https://gnupg.org/download/index.html)** 还是 **[Windows](https://gpg4win.org)** 上（在 Windows 上需要将 `gpg` 命令换成 `gpg.exe`）。
 

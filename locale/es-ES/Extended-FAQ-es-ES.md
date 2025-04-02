@@ -73,9 +73,9 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-De esta manera nos aseguramos de que cualquier cosa que haya sido escrita en `SHA512SUMS` coincide con los archivos resultantes y de que no fueron manipulados. Sin embargo, esto aún no prueba que el archivo `SHA512SUMS` que comprobaste realmente proviene de nosotros. There are two ways to verify that.
+De esta manera nos aseguramos de que cualquier cosa que haya sido escrita en `SHA512SUMS` coincide con los archivos resultantes y de que no fueron manipulados. Sin embargo, esto aún no prueba que el archivo `SHA512SUMS` que comprobaste realmente proviene de nosotros. Hay dos formas de verficarlo.
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+La primera forma, y también la que usa ASF para el proceso de actualización, es hacer una llamada a nuestro servidor backend visitando la URL `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}`, remplazando `{Version}` con el número de versión de ASF, por ejemplo  `6.1.4.3`, y `{Variant}` con la variante de ASF que hayas seleccionado, tal como `generic` or `linux-x64`. Puedes encontrar la suma de verificación en la respuesta JSON, que deberías comparar con `SHA512SUMS` y/o el archivo zip de ASF. Nuestro servidor proporciona sumas de verificación solo para la versión actual de **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** y **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**, ya que solo los ASF existentes considerarán actualizarse a ellas.
 
 ```json
 {
@@ -85,7 +85,7 @@ The first way, and also the one that ASF uses for auto-update process, is making
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+La segunda forma incluye usar el archivo `SHA512SUMS.sign`, que contiene la firma PGP digital que prueba la autenticidad de `SHA512SUMS`. Ya que los "artifacts", así como la firma, son generados como parte del proceso de compilación, no garantiza la integridad en caso de que GitHub esté comprometido (razón por la cual usamos nuestro propio servidor independiente para fines de verificación), pero es suficiente si descargaste ASF de una fuente desconocida y quieres confirmar que es un "artifact" válido producido por nuestro procesos de publicación de GitHub, en lugar de garantizar que GitHub no está comprometido.
 
 Para ello podemos usar la utilidad `gpg`, tanto en **[Linux](https://gnupg.org/download/index.html)** como en **[Windows](https://gpg4win.org)** (en Windows cambia el comando `gpg` por `gpg.exe`).
 
