@@ -1,6 +1,6 @@
 # IPC
 
-ASF include propria sa interfață IPC care poate fi utilizată pentru interacțiunea suplimentară cu procesul. IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
+ASF include propria sa interfață IPC care poate fi utilizată pentru interacțiunea suplimentară cu procesul. IPC înseamnă **[comunicație între procese](https://en.wikipedia.org/wiki/Inter-process_communication)** și, în cea mai simplă definiție, aceasta este "interfața web ASF" bazată pe **[serverul HTTP Kestrel](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** care poate fi utilizată pentru integrarea ulterioară cu procesul, atât ca frontend pentru utilizatorul final (ASF-ui), cât și ca backend pentru integrări de terță parte (API-ul ASF).
 
 IPC poate fi folosit pentru o mulțime de lucruri diferite, în funcție de nevoile și abilitățile tale. De exemplu, o poți folosi pentru preluarea statusului ASF și al tuturor roboților, trimițând comenzi ASF, preluarea și editarea configurațiilor globale/bot, adăugarea de boți noi, ștergerea boților existenți, trimiterea de chei pentru **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** sau accesarea fișierului jurnal al ASF. Toate aceste acţiuni sunt expuse de API-ul nostru, ceea ce înseamnă că poți programa propriile unelte și scripturi care vor putea comunica cu ASF și să îl influențeze în timpul rulării. În plus, acțiunile selectate (cum ar fi comenzile de trimitere) sunt, de asemenea, implementate de ASF-ui care vă permite să le accesați cu ușurință printr-o interfață web prietenoasă.
 
@@ -8,7 +8,7 @@ IPC poate fi folosit pentru o mulțime de lucruri diferite, în funcție de nevo
 
 # Utilizare
 
-Unless you manually disabled IPC through `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's enabled by default. ASF va afișa lansarea IPC în jurnalul său, pe care îl puteți utiliza pentru a verifica dacă interfața IPC a pornit corect:
+Cu excepția cazului în care ai dezactivat manual IPC prin `IPC` **[proprietatea de configurare globală](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, aceasta este activată implicit. ASF va afișa lansarea IPC în jurnalul său, pe care îl puteți utiliza pentru a verifica dacă interfața IPC a pornit corect:
 
 ```text
 NFO|ASF|Start() Starting IPC server...
@@ -21,19 +21,19 @@ Interfața IPC a ASF expune trei moduri diferite de a o accesa, în funcție de 
 
 La cel mai scăzut nivel există **[ASF API](#asf-api)** care este nucleul interfeței noastre IPC și permite tuturor celorlalte să funcționeze. Asta este ceea ce vrei să folosești în uneltele tale, utilitățile și proiectele tale pentru a comunica direct cu ASF.
 
-Pe teren mediu există **[Documentația noastră de Swagger](#swagger-documentation)** care acționează ca un frontend la ASF API. Include o documentație completă pentru ASF API și, de asemenea, vă permite să o accesați mai ușor. This is what you want to check if you're planning on writing a tool, utility or other projects that are supposed to communicate with ASF through its API.
+Pe teren mediu există **[Documentația noastră de Swagger](#swagger-documentation)** care acționează ca un frontend la ASF API. Include o documentație completă pentru ASF API și, de asemenea, vă permite să o accesați mai ușor. Acesta este lucrul pe care vrei să-l verifici dacă plănuiești să scrii un instrument, utilitar sau alte proiecte care urmează să comunice cu ASF prin API-ul său.
 
-On the highest level there is **[ASF-ui](#asf-ui)** which is based on our ASF API and provides user-friendly way to execute various ASF actions. This is our default IPC interface designed for end-users, and a perfect example of what you can build with ASF API. If you'd like, you can use your own custom web UI to use with ASF, by specifying `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** and using custom `www` directory located there.
+La cel mai înalt nivel se află **[ASF-ui](#asf-ui)**, care se bazează pe API-ul nostru ASF și oferă o modalitate prietenoasă cu utilizatorul de a executa diverse acțiuni ASF. Aceasta este interfața noastră IPC implicită, concepută pentru utilizatori finali, și un exemplu perfect de ce poți construi cu API-ul ASF. Dacă dorești, poți folosi propria ta interfață web personalizată pentru a o utiliza cu ASF, specificând `--path` **[argumentul de linie de comandă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** și folosind directorul personalizat `www` situat acolo.
 
 ---
 
 # ASF-ui
 
-ASF-ui is a community project that aims to create user-friendly graphical web interface for end-users. In order to achieve that, it acts as a frontend to our **[ASF API](#asf-api)**, allowing you to do various actions with ease. This is the default UI that ASF comes with.
+ASF-ui este un proiect comunitar care urmărește să creeze o interfață web grafică ușor de utilizat pentru utilizatorii finali. Pentru a realiza acest lucru, acționează ca un frontend pentru **[API-ul ASF](#asf-api)**, permițându-ți să efectuezi diverse acțiuni cu ușurință. Aceasta este interfața implicită cu care vine ASF.
 
-As stated above, ASF-ui is a community project that isn't maintained by core ASF developers. It follows its own flow in **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** which should be used for all related questions, issues, bug reports and suggestions.
+Așa cum s-a menționat mai sus, ASF-ui este un proiect al comunității care nu este întreținut de dezvoltatorii principali ai ASF. Urmărește propriul său flux în **[repo-ul ASF-ui](https://github.com/JustArchiNET/ASF-ui)**, care ar trebui folosit pentru toate întrebările, problemele, rapoartele de erori și sugestiile legate de acesta.
 
-You can use ASF-ui for general management of ASF process. It allows for example to manage bots, modify settings, send commands, and achieve selected other functionality normally available through ASF.
+Poți folosi ASF-ui pentru gestionarea generală a procesului ASF. Permite, de exemplu, gestionarea boților, modificarea setărilor, trimiterea de comenzi și realizarea altor funcționalități selectate, disponibile în mod normal prin ASF.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -41,11 +41,11 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 # ASF API
 
-Our ASF API is typical **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API that is based on JSON as its primary data format. We're doing our best to precisely describe response, using both HTTP status codes (where appropriate), as well as a response you can parse yourself in order to know whether the request succeeded, and if not, then why.
+API-ul nostru ASF este un API web tipic **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)**, care se bazează pe JSON ca format principal de date. Facem tot posibilul să descriem precis răspunsul, folosind atât coduri de stare HTTP (acolo unde este cazul), cât și un răspuns pe care îl poți analiza pentru a ști dacă cererea a avut succes și, dacă nu, de ce.
 
-Our ASF API can be accessed by sending appropriate requests to appropriate `/Api` endpoints. You can use those API endpoints to make your own helper scripts, tools, GUIs and alike. This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
+API-ul nostru ASF poate fi accesat trimițând cereri corespunzătoare către punctele de acces `/Api` adecvate. Poți utiliza aceste puncte de acces API pentru a-ți crea propriile scripturi de ajutor, unelte, interfețe grafice și altele similare. Exact acest lucru realizează ASF-ui în spatele scenei, iar orice alt instrument poate realiza același lucru. API-ul ASF este oficial susținut și întreținut de echipa principală ASF.
 
-For complete documentation of available endpoints, descriptions, requests, responses, http status codes and everything else considering ASF API, please refer to our **[swagger documentation](#swagger-documentation)**.
+Pentru documentația completă a punctelor de acces disponibile, descrierilor, cererilor, răspunsurilor, codurilor de stare HTTP și a tuturor celorlalte informații referitoare la API-ul ASF, te rugăm să consulți **[documentația noastră Swagger](#swagger-documentation)**.
 
 ![ASF API](https://i.imgur.com/yggjf5v.png)
 

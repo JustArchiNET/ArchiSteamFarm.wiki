@@ -32,19 +32,19 @@ However, if memory is not a problem for you (as GC still takes into account your
 
 ### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
 
-> This setting enables dynamic or tiered profile-guided optimization (PGO) in .NET 6 and later versions.
+> Această setare activează optimizarea ghidată de profil dinamică sau pe nivele (PGO) în .NET 6 și versiunile ulterioare.
 
-Disabled by default. In a nutshell, this will cause JIT to spend more time analyzing ASF's code and its patterns in order to generate superior code optimized for your typical usage. If you want to learn more about this setting, visit **[performance improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
+Dezactivat implicit. Pe scurt, aceasta va face ca JIT să petreacă mai mult timp analizând codul ASF și modelele acestuia pentru a genera un cod superior, optimizat pentru utilizarea ta obișnuită. Dacă vrei să afli mai multe despre această setare, vizitează **[îmbunătățirile de performanță în .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
 
 ### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#readytorun)**
 
-> Configures whether the .NET Core runtime uses pre-compiled code for images with available ReadyToRun data. Disabling this option forces the runtime to JIT-compile framework code.
+> Configurează dacă runtime-ul .NET Core utilizează cod precompilat pentru imagini cu date ReadyToRun disponibile. Dezactivarea acestei opțiuni forțează runtime-ul să compileze JIT codul framework-ului.
 
-Enabled by default. Disabling this in combination with enabling `DOTNET_TieredPGO` allows you to extend tiered profile-guided optimization to the whole .NET platform, and not just ASF code.
+Activat implicit. Dezactivarea acestei opțiuni în combinație cu activarea `DOTNET_TieredPGO` îți permite să extinzi optimizarea ghidată de profil pe nivele la întreaga platformă .NET, nu doar la codul ASF.
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
+Poți activa proprietățile selectate setând variabilele de mediu corespunzătoare. De exemplu, pe Linux (shell):
 
 ```shell
 export DOTNET_gcServer=1
@@ -52,11 +52,12 @@ export DOTNET_gcServer=1
 export DOTNET_TieredPGO=1
 export DOTNET_ReadyToRun=0
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # Pentru build-ul specific sistemului de operare
+./ArchiSteamFarm.sh # Pentru build-ul generic
+
 ```
 
-Or on Windows (powershell):
+Sau pe Windows (powershell):
 
 ```powershell
 $Env:DOTNET_gcServer=1
@@ -64,17 +65,18 @@ $Env:DOTNET_gcServer=1
 $Env:DOTNET_TieredPGO=1
 $Env:DOTNET_ReadyToRun=0
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Pentru build-ul specific sistemului de operare
+.\ArchiSteamFarm.cmd # Pentru build-ul generic
+
 ```
 
 ---
 
-## Recommended optimization
+## Optimizare recomandată
 
-- Ensure that you're using default value of `OptimizationMode` which is `MaxPerformance`. This is by far the most important setting, as using `MinMemoryUsage` value has dramatic effects on performance.
-- Enable server GC. Server GC can be immediately seen as being active by significant memory increase compared to workstation GC. This will spawn a GC thread for every CPU thread your machine has in order to perform GC operations in parallel with maximum speed.
-- If you can't afford memory increase due to server GC, consider tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** and/or **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** to achieve "the best of both worlds". However, if your memory can afford it, then it's better to keep it at default - server GC already tweaks itself during runtime and is smart enough to use less memory when your OS will truly need it.
-- You can also consider increased optimization for longer startup time with additional tweaking through other `DOTNET_` properties explained above.
+- Asigură-te că folosești valoarea implicită a `OptimizationMode`, care este `MaxPerformance`. Aceasta este, de departe, cea mai importantă setare, deoarece utilizarea valorii `MinMemoryUsage` are efecte dramatice asupra performanței.
+- Activează GC server. GC server poate fi imediat observat ca fiind activ prin creșterea semnificativă a memoriei comparativ cu GC-ul de stație de lucru. Aceasta va lansa un thread GC pentru fiecare thread CPU pe care îl are mașina ta, pentru a efectua operațiuni GC în paralel, cu viteză maximă.
+- Dacă nu îți permiți creșterea memoriei din cauza GC server, ia în considerare ajustarea **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** și/sau **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** pentru a obține „ceea ce este mai bun din ambele lumi”. Cu toate acestea, dacă memoria ta își permite, este mai bine să o lași la valoarea implicită – GC server se ajustează deja în timpul execuției și este suficient de inteligent pentru a folosi mai puțină memorie atunci când sistemul tău de operare o va necesita cu adevărat.
+- Poți lua în considerare și o optimizare crescută pentru un timp de pornire mai lung, cu ajustări suplimentare prin alte proprietăți `DOTNET_` explicate mai sus.
 
-Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades.
+Aplicarea recomandărilor de mai sus îți va permite să obții o performanță superioară a ASF, care ar trebui să fie extrem de rapidă chiar și cu sute sau mii de boți activi. CPU-ul nu ar trebui să mai fie un punct de blocaj, deoarece ASF este capabil să utilizeze întreaga putere a CPU-ului tău atunci când este necesar, reducând timpul necesar la minimul absolut. Următorul pas ar fi upgrade-ul CPU-ului și al RAM-ului.

@@ -2,7 +2,7 @@
 
 Această secțiune include diferite adăugiri ale unor terți scrise exclusiv (sau în principal) pentru utilizare împreună cu ASF. Acestea variază de la plugin-uri ASF, prin aplicații web simple și biblioteci interne pentru integrare, terminând cu boți complet promovați pentru alte platforme. Dacă vrei să adaugi ceva în listă, anunță-ne pe Discord sau pe grupul nostru Steam.
 
-Te rugăm să reții că programele de mai jos **nu sunt** menținute de către dezvoltatorii ASF și, prin urmare, **nu oferim nicio garanție despre niciuna dintre ele**, în special în ceea ce privește securitatea, siguranța sau conformitatea cu Steam ToS. Această listă este păstrată doar pentru referință. You should always ensure that the third-party utility you're about to use is safe and legit enough for you, as you're using all of them at your own risk.
+Te rugăm să reții că programele de mai jos **nu sunt** menținute de către dezvoltatorii ASF și, prin urmare, **nu oferim nicio garanție despre niciuna dintre ele**, în special în ceea ce privește securitatea, siguranța sau conformitatea cu Steam ToS. Această listă este păstrată doar pentru referință. Ar trebui să te asiguri întotdeauna că utilitarul terț pe care urmează să-l folosești este sigur și suficient de legitim pentru tine, deoarece le folosești pe toate pe propriul risc.
 
 ---
 
@@ -10,67 +10,67 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin pentru ASF care oferă o interfață ușor de utilizat pentru a transforma gemele în pachete de booster, precum și diverse funcții pentru gestionarea inventarelor și a listărilor pe piață.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin pentru ASF care îți permite să interacționezi cu Counter-Strike 2 folosind **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin pentru ASF care găsește pachete gratuite pe Steam și le adaugă pe contul tău.
 
 ### **[Rudokhvist](https://github.com/Rudokhvist)**
 
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, plugin for ASF adding functionality of creating booster packs.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, plugin for ASF to make bot names case-insensitive.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, plugin pentru ASF care îți permite să gestionezi realizările Steam.
+- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, plugin pentru ASF care permite primirea de felicitări de ziua de naștere.
+- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, plugin pentru ASF care adaugă funcționalitatea de a crea pachete de booster.
+- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, plugin pentru ASF care face numele boților insensibile la majuscule/minuscule.
+- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, plugin pentru ASF care re-implementează activarea cheilor fără a utiliza o comandă.
+- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, plugin pentru ASF care acceptă automat cererile de schimb pentru anumite tipuri de obiecte.
+- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, plugin pentru ASF care oferă o comandă avansată de `transfer` pentru transferul de obiecte Steam.
 
 ### **[Vita](https://github.com/ezhevita)**
 
-- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin for ASF to automatically accept all friend invites.
-- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin for ASF implementing a command to remove Steam licenses for selected bot instances.
-- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin for ASF implementing a command to fetch e-mail address of given bot instances directly from Steam.
-- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin for ASF implementing a command to reset API key for selected bot instances.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, plugin for ASF allowing proxifying WebSocket connections.
+- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin pentru ASF care acceptă automat toate cererile de prietenie.
+- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin pentru ASF care implementează o comandă pentru a elimina licențele Steam pentru instanțele selectate ale bot-ului.
+- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin pentru ASF care implementează o comandă pentru a obține adresa de e-mail a instanțelor de bot date direct de la Steam.
+- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin pentru ASF care implementează o comandă pentru a reseta cheia API pentru instanțele selectate ale bot-ului.
+- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, plugin pentru ASF care permite proxifierea conexiunilor WebSocket.
 
 ### Altele
 
-- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin for ASF enhancing it with various new features, especially commands.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
+- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin pentru ASF care îl îmbunătățește cu diverse funcții noi, în special comenzi.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin pentru ASF care permite colectarea automată a jocurilor Steam gratuite postate pe Reddit.
 
 ---
 
-## Integrations
+## Integrări
 
-- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, telegram bot written in python with ASF integration.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, for those who want to send automated trade offers to bots on our **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** through web browser, without using `MatchActively` feature provided by ASF.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, another (minimal) telegram bot written in python featuring ASF integration.
-
----
-
-## Libraries
-
-- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, python library for further integration with ASF's IPC interface.
+- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot Telegram scris în Python cu integrare ASF.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, pentru cei care doresc să trimită oferte comerciale automatizate bot-urilor de pe **[lista ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** prin intermediul browser-ului web, fără a utiliza funcția `MatchActively` oferită de ASF.
+- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, un alt bot Telegram (minimal) scris în Python cu integrare ASF.
 
 ---
 
-## Packaging
+## Biblioteci
 
-- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, allowing you to easily install ASF on arch linux.
-- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, allowing you to easily install ASF on arch linux.
-- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, allowing you to easily install ASF on macOS.
-- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to easily install ASF on distros with Nix.
-- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to configure and install ASF with NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, bibliotecă Python pentru o integrare suplimentară cu interfața IPC a ASF.
 
 ---
 
-## Tools
+## Pachete
 
-- **[Keys extractor](https://umaim.github.io/SKE)**, allows you to copy-paste keys in various formats and create `redeem` command for ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
-- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, which allows to manage multiple ASF configs more easily.
+- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, care îți permite să instalezi ușor ASF pe Arch Linux.
+- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, care îți permite să instalezi ușor ASF pe Arch Linux.
+- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, care îți permite să instalezi ușor ASF pe macOS.
+- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, care îți permite să instalezi ușor ASF pe distribuțiile cu Nix.
+- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, care îți permite să configurezi și să instalezi ASF pe NixOS.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, care îți permite să instalezi ușor ASF pe Windows.
 
 ---
 
-## Want to find more?
+## Unelte
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF.
+- **[Keys extractor](https://umaim.github.io/SKE)**, care îți permite să copiezi și să lipești chei în diverse formate și să creezi comanda de `activare` pentru ASF. Verifică **[repo-ul GitHub](https://github.com/PixvIO/SKE)** pentru mai multe detalii.
+- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, care permite gestionarea mai ușoară a mai multor configurații ASF.
+
+---
+
+## Vrei să găsești mai multe?
+
+Recomandăm subiectul **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** pe GitHub pentru toate proiectele care se integrează cu ASF.

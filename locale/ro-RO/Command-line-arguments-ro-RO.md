@@ -26,7 +26,7 @@ Linux/macOS:
 ./ArchiSteamFarm --argument --altArgument
 ```
 
-Argumentele din linie de comandă sunt de asemenea acceptate în script-uri generice de ajutor cum ar fi `ArchiSteamFarm.cmd` sau `ArchiSteamFarm.sh`. In addition to that, you can also use `ASF_ARGS` environment property, like stated in our **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** and **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** sections.
+Argumentele din linie de comandă sunt de asemenea acceptate în script-uri generice de ajutor cum ar fi `ArchiSteamFarm.cmd` sau `ArchiSteamFarm.sh`. În plus față de asta, poți folosi și proprietatea de mediu `ASF_ARGS`, așa cum este menționat în secțiunile noastre de **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** și **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)**.
 
 Dacă argumentul tău include spații, nu uita să folosești ghilimele. Aceste două sunt greșite:
 
@@ -46,15 +46,15 @@ Cu toate acestea, următoarele sunt complet în regulă:
 
 `--cryptkey <key>` sau `--cryptkey=<key>` - va începe ASF cu cheia criptografică personalizată de `<key>`. Această opțiune afectează **[securitatea](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** și va face ca ASF să utilizeze cheia personalizată oferită `<key>` în loc de cea implicită codificată în executabil. Deoarece această proprietate afectează cheia de criptare implicită (în scopuri de criptare) şi valoarea salt (în scopuri de hashing), ține cont de faptul că totu ce este criptat/hashed cu această cheie necesită ca ea să fie transmisă la fiecare rulare ASF.
 
-There is no requirement on `<key>` length or characters, but for security reasons we recommend to pick long enough passphrase made out of e.g. random 32 characters, for example by using `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` command on Linux.
+Nu există nicio cerință privind lungimea sau caracterele pentru `<key>`, dar din motive de securitate, recomandăm să alegi o frază de acces suficient de lungă, formată, de exemplu, din 32 de caractere aleatorii, utilizând comanda `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` pe Linux.
 
-It's nice to mention that there are also two other ways to provide this detail: `--cryptkey-file` and `--input-cryptkey`.
+Este bine de menționat că există și alte două modalități de a furniza acest detaliu: `--cryptkey-file` și `--input-cryptkey`.
 
 Datorită naturii acestei proprietăți, este posibilă și setarea cheii de criptare prin declararea variabilei de mediu `ASF_CRYPTKEY`, care ar putea fi mai potrivită pentru persoanele care ar dori să evite detaliile sensibile în argumentele procesului.
 
 ---
 
-`--cryptkey-file <path>` or `--cryptkey-file=<path>` - will start ASF with custom cryptographic key read from `<path>` file. This serves the same purpose as `--cryptkey <key>` explained above, only the mechanism differs, as this property will read `<key>` from provided `<path>` instead. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file <path>` sau `--cryptkey-file=<path>` - va porni ASF cu o cheie criptografică personalizată citită din fișierul `<path>`. Acesta servește același scop ca `--cryptkey <key>` explicat mai sus, doar că mecanismul diferă, deoarece această proprietate va citi `<key>` din `<path>` furnizat în schimb. Dacă folosești aceasta împreună cu `--path`, ia în considerare faptul că calea relativă va fi diferită în funcție de ordinea argumentelor, adică dacă schimbi `--path` înainte sau după `--cryptkey-file`.
 
 Due to the nature of this property, it's also possible to set cryptkey file by declaring `ASF_CRYPTKEY_FILE` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
 
