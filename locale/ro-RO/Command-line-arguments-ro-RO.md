@@ -56,19 +56,19 @@ Datorită naturii acestei proprietăți, este posibilă și setarea cheii de cri
 
 `--cryptkey-file <path>` sau `--cryptkey-file=<path>` - va porni ASF cu o cheie criptografică personalizată citită din fișierul `<path>`. Acesta servește același scop ca `--cryptkey <key>` explicat mai sus, doar că mecanismul diferă, deoarece această proprietate va citi `<key>` din `<path>` furnizat în schimb. Dacă folosești aceasta împreună cu `--path`, ia în considerare faptul că calea relativă va fi diferită în funcție de ordinea argumentelor, adică dacă schimbi `--path` înainte sau după `--cryptkey-file`.
 
-Due to the nature of this property, it's also possible to set cryptkey file by declaring `ASF_CRYPTKEY_FILE` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+Datorită naturii acestei proprietăți, este posibil și să setezi fișierul cryptkey declarând variabila de mediu `ASF_CRYPTKEY_FILE`, ceea ce poate fi mai potrivit pentru persoanele care doresc să evite detaliile sensibile în argumentele procesului.
 
 ---
 
-`--ignore-unsupported-environment` - will cause ASF to ignore problems related to running in unsupported environment, which normally is signalized with an error and a forced exit. Unsupported environment includes for example running `win-x64` OS-specific build on `linux-x64`. While this flag will allow ASF to attempt running in such scenarios, be advised that we do not support those officially and you're forcing ASF to do it entirely **at your own risk**. It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. We strongly recommend to fix the outstanding problems instead of declaring this argument.
+`--ignore-unsupported-environment` - va face ca ASF să ignore problemele legate de rularea într-un mediu nesuportat, care de obicei sunt semnalate cu o eroare și o ieșire forțată. Un mediu nesuportat include, de exemplu, rularea unei versiuni specifice de sistem de operare `win-x64` pe `linux-x64`. Deși acest flag va permite ASF să încerce să ruleze în astfel de scenarii, te rugăm să fii conștient că nu le susținem oficial și că forțezi ASF să facă acest lucru pe **propriul tău risc**. Este important să subliniem că **toate** scenariile de mediu nesuportate **pot fi corectate**. Recomandăm cu tărie să rezolvi problemele nerezolvate în loc să declari acest argument.
 
 ---
 
-`--input-cryptkey` - will make ASF ask about the `--cryptkey` during startup. This option might be useful for you if instead of providing cryptkey, whether in environment variables or a file, you'd prefer to not have it saved anywhere and instead input it manually on each ASF run.
+`--input-cryptkey` - va face ca ASF să ceară cheia `--cryptkey` la pornire. Această opțiune ar putea fi utilă dacă, în loc să furnizezi cryptkey-ul, fie prin variabile de mediu, fie printr-un fișier, ai prefera să nu fie salvat nicăieri și să-l introduci manual la fiecare rulare a ASF.
 
 ---
 
-`--minimized` - will make ASF console window minimize shortly after start. Useful mainly in auto-start scenarios, but can also be used outside of those. This option requires appropriate environment support - it may not work properly in all possible scenarios.
+`--minimized` - va face ca fereastra de consolă ASF să se minimizeze la scurt timp după pornire. Utilă în principal în scenariile de auto-start, dar poate fi folosită și în afacerea acestora. Această opțiune necesită suport adecvat din partea mediului – s-ar putea să nu funcționeze corect în toate scenariile posibile.
 
 ---
 
@@ -78,27 +78,27 @@ Datorită naturii acestei proprietăți, este posibilă și setarea cheii de cri
 
 ---
 
-`--no-config-migrate` - by default ASF will automatically migrate your config files to latest syntax. Migration includes conversion of deprecated properties into latest ones, removing properties with default values (as they have no effect), as well as cleaning up the file in general (correcting indentation and likewise). This is almost always a good idea, but you might have a particular situation where you'd prefer ASF to never overwrite the config files automatically. For example, you might want to `chmod 400` your config files (read permission for the owner only) or put `chattr +i` over them, in result denying write access for everyone, e.g. as a security measure. Usually we recommend to keep the config migration enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose. Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
+`--no-config-migrate` - în mod implicit, ASF va migra automat fișierele tale de configurare la ultima sintaxă. Migrarea include conversia proprietăților dezactivate în cele mai recente, eliminarea proprietăților cu valori implicite (deoarece nu au efect), precum și curățarea fișierului în general (corectarea indentării și altele de acest tip). Acesta este aproape întotdeauna o idee bună, dar s-ar putea să ai o situație particulară în care ai prefera ca ASF să nu scrie niciodată fișierele de configurare automat. De exemplu, ai putea dori să `chmod 400` fișierele tale de configurare (permisiune de citire doar pentru proprietar) sau să aplici `chattr +i` asupra acestora, interzicând accesul la scriere pentru toată lumea, de exemplu, ca măsură de securitate. De obicei, recomandăm să păstrezi migrarea configurației activată, dar dacă ai un motiv anume pentru a o dezactiva și ai prefera ca ASF să nu facă acest lucru, poți folosi acest comutator pentru a atinge acest scop. Ține cont însă că, de acum înainte, furnizarea setărilor corecte pentru ASF va deveni responsabilitatea ta, mai ales în ceea ce privește deprecierea și refactorizarea proprietăților în versiunile viitoare ale ASF.
 
 ---
 
-`--no-config-watch` - by default ASF sets up a `FileSystemWatcher` over your `config` directory in order to listen for events related to file changes, so it can interactively adapt to them. For example, this includes stopping bots on config deletion, restarting bot on config being changed, or loading keys into **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** once you drop them into the `config` directory. This switch allows you to disable such behaviour, which will cause ASF to completely ignore all the changes in `config` directory, requiring from you to do such actions manually, if deemed appropriate (which usually means restarting the process). We recommend to keep the config events enabled, but if you have a particular reason for disabling them and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-config-watch` - în mod implicit, ASF configurează un `FileSystemWatcher` pe directorul tău `config` pentru a asculta evenimentele legate de modificările fișierelor, astfel încât să poată să se adapteze interactiv la acestea. De exemplu, aceasta include oprirea boților la ștergerea configurației, repornirea boților atunci când configurația este modificată sau încărcarea cheilor în **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** odată ce le adaugi în directorul `config`. Acest comutator îți permite să dezactivezi un astfel de comportament, ceea ce va face ca ASF să ignore complet toate modificările din directorul `config`, necesitându-ți să efectuezi astfel de acțiuni manual, dacă este considerat potrivit (ceea ce de obicei înseamnă repornirea procesului). Recomandăm să păstrezi evenimentele de configurare activate, dar dacă ai un motiv anume pentru a le dezactiva și ai prefera ca ASF să nu facă acest lucru, poți folosi acest comutator pentru a atinge acest scop.
 
 ---
 
-`--no-restart` - acest comutator este folosit în principal de containere **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** şi forţează `AutoRepornire` să fie `false`. Unless you have a particular need, you should instead configure `AutoRestart` property directly in your config. This switch is here so our docker script won't need to touch your global config in order to adapt it to its own environment. Desigur, dacă rulați ASF într-un script, puteți folosi acest comutator (altfel sunteți mai bine cu proprietatea configurării globale).
+`--no-restart` - acest comutator este folosit în principal de containere **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** şi forţează `AutoRepornire` să fie `false`. În afară de cazul în care ai o nevoie particulară, ar trebui să configurezi direct proprietatea `AutoRestart` în configurația ta. Acest comutator există pentru ca scriptul nostru Docker să nu fie nevoit să modifice configurația ta globală pentru a o adapta la propriul său mediu. Desigur, dacă rulați ASF într-un script, puteți folosi acest comutator (altfel sunteți mai bine cu proprietatea configurării globale).
 
 ---
 
-`--no-steam-parental-generation` - by default ASF will automatically attempt to generate Steam parental PINs, as described in **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)** configuration property. However, since that might require excessive amount of OS resources, this switch allows you to disable that behaviour, which will result in ASF skipping auto-generation and go straight to asking user for PIN instead, which is what would normally happen only if the auto-generation has failed. Usually we recommend to keep the generation enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-steam-parental-generation` - în mod implicit, ASF va încerca automat să genereze PIN-uri parentale Steam, așa cum este descris în proprietatea de configurare **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)**. Totuși, deoarece acest lucru poate necesita o cantitate excesivă de resurse ale sistemului de operare, acest comutator îți permite să dezactivezi acest comportament, ceea ce va face ca ASF să sară peste auto-generare și să ceară direct PIN-ul utilizatorului, ceea ce ar trebui să se întâmple de obicei doar dacă auto-generarea a eșuat. De obicei, recomandăm să păstrezi generarea activată, dar dacă ai un motiv anume pentru a o dezactiva și ai prefera ca ASF să nu facă acest lucru, poți folosi acest comutator pentru a atinge acest scop.
 
 ---
 
-`--path <path>` sau `--path<path>` - ASF navigează întotdeauna spre propriul său director la pornire. By specifying this argument, ASF will navigate to given directory after initialization, which allows you to use custom path for various application parts (including `config`, `logs`, `plugins` and `www` directories, as well as `NLog.config` file), without a need of duplicating binary in the same place. Poate fi folositor mai ales dacă doriţi să separaţi binarul de configurarea reală, aşa cum este făcut în ambalajul din Linux - în acest fel puteţi folosi un binar (actualizat) cu mai multe configurări diferite. Calea poate fi relativă în funcție de locul curent al sistemului binar ASF, sau absolut. Keep in mind that this command points to new "ASF home" - the directory that has the same structure as original ASF, with `config` directory inside, see below example for explanation.
+`--path <path>` sau `--path<path>` - ASF navigează întotdeauna spre propriul său director la pornire. Prin specificarea acestui argument, ASF va naviga către directorul dat după inițializare, ceea ce îți permite să folosești o cale personalizată pentru diferite părți ale aplicației (inclusiv directoarele `config`, `logs`, `plugins` și `www`, precum și fișierul `NLog.config`), fără a fi necesar să duplici binarul în același loc. Poate fi folositor mai ales dacă doriţi să separaţi binarul de configurarea reală, aşa cum este făcut în ambalajul din Linux - în acest fel puteţi folosi un binar (actualizat) cu mai multe configurări diferite. Calea poate fi relativă în funcție de locul curent al sistemului binar ASF, sau absolut. Ține cont că această comandă indică noul "ASF home" - directorul care are aceeași structură ca ASF-ul original, cu directorul `config` în interior, vezi mai jos un exemplu pentru explicație.
 
 Datorită naturii acestei proprietăți, este posibil să setezi calea așteptată prin declararea variabilei `ASF_PATH`, care ar putea fi mai potrivite pentru persoanele care ar dori să evite detaliile sensibile în argumentele procesului.
 
-If you're considering using this command-line argument for running multiple instances of ASF, we recommend reading our **[management page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** on this manner.
+Dacă intenționezi să folosești acest argument de linie de comandă pentru a rula mai multe instanțe de ASF, îți recomandăm să citești pagina noastră de **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** pe această temă.
 
 Exemple:
 
@@ -115,18 +115,18 @@ ASF_PATH=/opt/DirectorDorit dotnet /opt/ASF/ArchiSteamFarm.dll # La fel ca varia
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
-│           ├── 📁 logs (generated)
-│           ├── 📁 plugins (optional)
-│           ├── 📁 www (optional)
-│           ├── 📄 log.txt (generated)
-│           └── 📄 NLog.config (optional)
+│           ├── 📁 logs (generat)
+│           ├── 📁 plugins (opțional)
+│           ├── 📁 www (opțional)
+│           ├── 📄 log.txt (generat)
+│           └── 📄 NLog.config (opțional)
 └── ...
 ```
 
 ---
 
-`--service` - this switch is mainly used by our `systemd` service and forces `Headless` of `true`. Unless you have a particular need, you should instead configure `Headless` property directly in your config. This switch is here so our `systemd` service won't need to touch your global config in order to adapt it to its own environment. Of course, if you have a similar need then you may also make use of this switch (otherwise you're better with global config property).
+`--service` - acest comutator este folosit în principal de serviciul nostru `systemd` și forțează `Headless` la `true`. Cu excepția cazului în care ai o nevoie specifică, ar trebui să configurezi proprietatea `Headless` direct în fișierul tău de configurare. Acest comutator există pentru ca serviciul nostru `systemd` să nu fie nevoit să modifice configurația ta globală pentru a o adapta propriului său mediu. Desigur, dacă ai o nevoie similară, poți folosi și tu acest comutator (altfel, este mai bine să folosești proprietatea din configurația globală).
 
 ---
 
-`--system-required` - declararea acestui întrerupător va determina ASF să încerce să semnalizeze sistemului de operare că procesul necesită ca sistemul să fie funcțional pe toată durata sa de viață. În prezent, acest comutator are efect numai pe mașinile Windows unde va interzice sistemului să intre în modul de suspendare atâta timp cât procesul rulează. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required` - declararea acestui întrerupător va determina ASF să încerce să semnalizeze sistemului de operare că procesul necesită ca sistemul să fie funcțional pe toată durata sa de viață. În prezent, acest comutator are efect numai pe mașinile Windows unde va interzice sistemului să intre în modul de suspendare atâta timp cât procesul rulează. Acest lucru poate fi deosebit de util atunci când faci farming pe PC sau laptop în timpul nopții, deoarece ASF va putea menține sistemul activ cât timp rulează.
