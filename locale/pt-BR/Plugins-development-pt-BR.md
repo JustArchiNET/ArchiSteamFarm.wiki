@@ -119,7 +119,7 @@ Caso você tenha dúvidas sobre a declaração acima e não saiba ao certo, veri
 
 ### Dependências nativas
 
-As dependências nativas são geradas como parte de compilações específicas do Sistema Operacional, pois não há tempo de execução .NET disponível no host e o ASF está sendo executado por meio de seu próprio tempo de execução .NET que é agrupado como parte da compilação específica do Sistema Operacional. Para minimizar o tamanho da compilação, o ASF corta suas dependências nativas para incluir apenas o código que pode ser alcançado dentro do programa, o que efetivamente reduz as partes não utilizadas do tempo de execução. Isso pode criar um problema potencial para o seu plugin caso você se depare com uma situação em que ele dependa de algum recurso do .NET que não é utilizado no ASF e, por isso, as compilações específicas de SO não consigam executá-lo corretamente, geralmente resultando em exceções como `System.MissingMethodException` ou `System.Reflection.ReflectionTypeLoadException`. À medida que seu plugin cresce em tamanho e se torna cada vez mais complexo, mais cedo ou mais tarde você acabará encontrando limitações não cobertas pela nossa compilação específica para cada sistema operacional.
+As dependências nativas são geradas como parte de compilações específicas do Sistema Operacional, pois não há tempo de execução .NET disponível no host e o ASF está sendo executado por meio de seu próprio tempo de execução .NET que é agrupado como parte da compilação específica do Sistema Operacional. Para minimizar o tamanho da compilação, o ASF corta suas dependências nativas para incluir apenas o código que pode ser alcançado dentro do programa, o que efetivamente reduz as partes não utilizadas do tempo de execução. Para minimizar o tamanho da compilação, o ASF corta suas dependências nativas para incluir apenas o código que pode ser alcançado dentro do programa, o que efetivamente reduz as partes não utilizadas do tempo de execução. Isso pode criar um problema potencial para o seu plugin caso você se depare com uma situação em que ele dependa de algum recurso do .NET que não é utilizado no ASF e, por isso, as compilações específicas de SO não consigam executá-lo corretamente, geralmente resultando em exceções como `System.MissingMethodException` ou `System.Reflection.ReflectionTypeLoadException`. À medida que seu plugin cresce em tamanho e se torna cada vez mais complexo, mais cedo ou mais tarde você acabará encontrando limitações não cobertas pela nossa compilação específica para cada sistema operacional.
 
 Isto nunca será um problema com as compilações genéricas, pois elas nunca lidam com dependências nativas (pois elas têm um tempo de execução completo no host, executando o ASF). Por isso, é uma prática recomendada **usar seu plugin exclusivamente em compilações genéricas**, embora isso tenha a desvantagem de excluir usuários que executam compilações específicas para determinados sistemas operacionais do ASF. Se você estiver se perguntando se seu problema está relacionado a dependências nativas, você pode usar este método para verificação, carregue seu plugin em uma compilação genérica do ASF e veja se ele funciona. Caso positivo, tudo estará certo com as dependencias do pugin e os problemas estão sendo causados pelas dependencias nativas.
 
@@ -127,7 +127,7 @@ Infelizmente, tivemos que fazer uma escolha difícil entre publicar todo o tempo
 
 As compilações específicas de SO do ASF incluem o mínimo de funcionalidades adicionais que são necessárias para executar nossos plugins oficiais. Ele também expande ligeiramente a quantidade de dependências adicionais que podem ser necessárias para os plug-ins mais básicos. Portanto, nem todos os plugins vão precisar se preocupar com dependências nativas - apenas aqueles que vão além do que o ASF e nossos plugins oficiais precisam diretamente. Isso é feito como em extra, porque se nós precisarmos incluir dependências adicionais para nossos propósitos, podemos simplesmente fornecê-las diretamente ao ASF, tornando-as disponíveis para você também. Infelizmente, isso nem sempre é suficiente, e conforme o seu plugin fica maior e mais complexo, a probabilidade de se deparar com funcionalidades problemáticas aumenta. Portanto, geralmente recomendamos que você execute seus plugins personalizados exclusivamente na versão `generic` do ASF. Você ainda pode verificar manualmente que a compilação específica do Sistema Operacional do ASF tem tudo o que o seu plugin necessita para funcionar - mas como isso muda tanto para suas atualizações como para as nossas, poderá ser um desafio mantê-lo.
 
-Sometimes it may be possible to "workaround" missing features by either using alternative options or reimplementing them in your plugin. This is however not always possible or viable, especially if the missing feature comes from third-party dependencies that you include as part of your plugin. You can always try to run your plugin in OS-specific build and attempt to make it work, but it might become too much hassle in the long-run, especially if you want from your code to just work, rather than fight with ASF surface.
+Às vezes, pode ser possível "contornar" funcionalidades ausentes usando opções alternativas ou reimplementando-as no seu plugin. No entanto, isso nem sempre é possível ou viável, especialmente caso a funcionalidade ausente venha de dependências de terceiros que você inclua como parte do seu plugin. Você sempre pode tentar executar seu plugin em uma build específica do Sistema Operacional e tentar fazê-lo funcionar, mas isso pode se tornar um transtorno a longo prazo, especialmente caso você queira que seu código simplesmente funcione, em vez de ficar lutando com a superfície do ASF.
 
 ---
 
@@ -142,37 +142,37 @@ O ASF oferece duas interfaces para a implementação de atualizações automáti
 
 ### **[`IGithubPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)**
 
-The minimum checklist of things that are required for updates to work:
+A lista mínima de itens necessários para que as atualizações funcionem:
 
-- You need to declare `RepositoryName`, which defines where the updates are pulled from.
-- You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.
-- `Version` property of the plugin must match tag that it comes from. This means that binary available under tag `1.2.3.4` must present itself as `1.2.3.4`.
-- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files that include your `IPlugin` classes should be available in the root directory within the zip file.
+- Você precisa declarar o `RepositoryName`, que define de onde as atualizações serão obtidas.
+- Você precisa utilizar as tags e os lançamentos fornecidos pelo GitHub. A tag deve estar em um formato que possa ser interpretado como uma versão do plugin, por exemplo, `1.0.0.0`.
+- A propriedade `Version` do plugin deve corresponder à tag da qual ela se origina. Isso significa que o binário disponível sob a tag `1.2.3.4` deve se apresentar como `1.2.3.4`.
+- Cada tag deve ter um lançamento correspondente disponível no GitHub, com um arquivo zip como recurso de lançamento que inclua os arquivos binários do seu plugin. Os arquivos binários que contêm suas classes `IPlugin` devem estar disponíveis no diretório raiz dentro do arquivo zip.
 
-This will allow the mechanism in ASF to:
+Isso permitirá que o mecanismo do ASF:
 
-- Resolve current `Version` of your plugin, e.g. `1.0.1`.
-- Use GitHub API to fetch latest `tag` available in `RepositoryName` repo, e.g. `1.0.2`.
-- Determine that `1.0.2` > `1.0.1`, check release of `1.0.2` tag to find `.zip` file with the plugin update.
-- Download that `.zip` file, extract it, and put its content in the directory that included `YourPlugin.dll` before.
-- Restart ASF to load your plugin in `1.0.2` version.
+- Resolva a `Version` atual do seu plugin, por exemplo, `1.0.1`.
+- Use a API do GitHub para buscar a última `tag` disponível no repositório definido em `RepositoryName`, por exemplo, `1.0.2`.
+- Determine que `1.0.2` > `1.0.1`, verifique o lançamento da tag `1.0.2` para encontrar o arquivo `.zip` com a atualização do plugin.
+- Baixe esse arquivo `.zip`, extraia-o e coloque seu conteúdo no diretório que anteriormente continha o `YourPlugin.dll`.
+- Reinicie o ASF para carregar seu plugin na versão `1.0.2`.
 
 Notas adicionais:
 
-- Plugin updates may require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
-- Our plugin template already includes everything you need, simply **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** the plugin to proper values, and it'll work out of the box.
-- You can use combination of latest release as well as pre-releases, they'll be used as per `UpdateChannel` the user has defined.
-- There is `CanUpdate` boolean property you can override for disabling/enabling plugins update on your side, for example if you want to skip updates temporarily, or through any other reason.
-- It's possible to have multiple zip files in the release if you want to target different ASF versions. See `GetTargetReleaseAsset()` **[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**. For example, you can have `MyPlugin-V6-0.zip` as well as `MyPlugin.zip`, which will cause ASF in version `V6.0.x.x` to pick the first one, while all other ASF versions will use the second one.
-- If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
-- If your plugin needs to do some extra work before/after update, you can override `OnPluginUpdateProceeding()` and/or `OnPluginUpdateFinished()` methods.
+- As atualizações de plugin podem exigir valores de configuração apropriados no ASF, especificamente **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#pluginsupdatemode)** e/ou **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#pluginsupdatelist)**.
+- Nosso template de plugin já inclui tudo o que você precisa, basta **[renomear](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** o plugin para os valores corretos, e ele funcionará imediatamente.
+- Você pode usar uma combinação da versão mais recente de lançamento e também dos pré-lançamentos, eles serão utilizados conforme o `UpdateChannel` que o usuário definiu.
+- Existe a propriedade booleana `CanUpdate` que você pode sobrescrever para desativar ou ativar as atualizações do plugin do seu lado, por exemplo, caso queira pular atualizações temporariamente ou por qualquer outro motivo.
+- É possível ter vários arquivos zip no lançamento caso você queira direcionar diferentes versões do ASF. Veja as **[observações](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)** de `GetTargetReleaseAsset()`. Por exemplo, você pode ter `MyPlugin-V6-0.zip` assim como `MyPlugin.zip`, o que fará com que o ASF na versão `V6.0.x.x` escolha o primeiro, enquanto todas as outras versões do ASF usarão o segundo.
+- Caso o acima não seja suficiente para você e você precise de uma lógica personalizada para escolher o arquivo `.zip` correto, é possível sobrescrever a função `GetTargetReleaseAsset()` e fornecer o artefato que o ASF deve utilizar.
+- Caso seu plugin precise realizar algum trabalho extra antes ou depois da atualização, você pode sobrescrever os métodos `OnPluginUpdateProceeding()` e/ou `OnPluginUpdateFinished()`.
 
 ---
 
 ### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
 
-This interface allows you to implement custom logic for updates if by any reason `IGithubPluginUpdates` is not sufficient to you, for example because you have tags that do not parse to versions, or because you're not using GitHub platform at all.
+Essa interface permite que você implemente uma lógica personalizada para as atualizações caso, por qualquer motivo, o `IGithubPluginUpdates` não seja suficiente para você, por exemplo, porque você utiliza tags que não podem ser interpretadas como versões ou porque você não está utilizando a plataforma do GitHub.
 
-There is a single `GetTargetReleaseURL()` function for you to override, which expects from you `Uri?` of target plugin update location. ASF provides you some core variables that relate to the context the function was called with, but other than that, you're responsible for implementing everything you need in that function and providing ASF the URL that should be used, or `null` if the update is not available.
+Existe uma única função `GetTargetReleaseURL()` que você pode sobrescrever, a qual espera de você uma `Uri?` do local de atualização do plugin desejado. O ASF fornece algumas variáveis principais relacionadas ao contexto em que a função foi chamada, mas fora isso, você é responsável por implementar tudo o que for necessário nessa função e fornecer ao ASF a URL que deve ser utilizada ou `null` caso a atualização não esteja disponível.
 
-Other than that, it's similar to GitHub updates, where the URL should point to a `.zip` file with the binary files available in the root directory. You also have `OnPluginUpdateProceeding()` and `OnPluginUpdateFinished()` methods available.
+Fora isso, é semelhante às atualizações via GitHub, onde a URL deve apontar para um arquivo `.zip` com os arquivos binários disponíveis no diretório raiz. Você também tem disponíveis os métodos `OnPluginUpdateProceeding()` e `OnPluginUpdateFinished()`.
