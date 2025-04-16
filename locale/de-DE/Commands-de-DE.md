@@ -308,7 +308,7 @@ Der Befehl `hash` erlaubt Ihnen Hashes beliebiger Zeichenketten mit ASF’s hash
 
 ## `input` Befehl
 
-`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
+Der Befehl `Eingabe` kann nur im Modus `Kopflos` verwendet werden, um bestimmte Daten über **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** oder den Steam-Chat einzugeben, wenn ASF ohne Unterstützung für Benutzerinteraktion läuft.
 
 General syntax is `input [Bots] <Type> <Value>`.
 
