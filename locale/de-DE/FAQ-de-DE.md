@@ -613,11 +613,12 @@ Abschließend kann sich ASF, wie bei jeder Steam-Anfrage, nur **versuchen** mit 
 
 ---
 
+### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
 
-Wenn dieser Fehler während der ASF-Eingabe aufgetreten ist (z. B. wenn Sie `Console.ReadLine()` im Stacktrace sehen können), dann wird er durch Ihre Umgebung verursacht, die es ASF verbietet, die Standardeingabe Ihrer Konsole zu lesen. Das kann aus vielen Gründen passieren, aber der häufigste ist, dass Sie ASF in der falschen Umgebung verwenden (z. B. in `nohup` oder `&` Hintergrund anstelle von `screen` unter Linux). Wenn ASF nicht auf die StandarIhrgabe zugreifen kann, wird dieser Fehler protokolliert und ASF kann Ihre Daten während der Ausführung nicht verwenden.
+If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). Wenn ASF nicht auf die StandarIhrgabe zugreifen kann, wird dieser Fehler protokolliert und ASF kann Ihre Daten während der Ausführung nicht verwenden.
 
-Wenn Sie **erwarten**, dass dies geschieht, dann **möchten** Sie ASF in einer eingabefreien Umgebung ausführen; daher sollten Sie ASF ausdrücklich sagen, dass dies der Fall ist, indem Sie den **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#headless)**-Modus entsprechend einstellen. Um für Sie ein sicheres Ausführen in eingabefreien Umgebungen zu gewährleisten, wird ASF damit angehalten, niemals nach weiteren Benutzereingaben zu fragen.
+Wenn Sie **erwarten**, dass dies geschieht, dann **möchten** Sie ASF in einer eingabefreien Umgebung ausführen; daher sollten Sie ASF ausdrücklich sagen, dass dies der Fall ist, indem Sie den **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#headless)**-Modus entsprechend einstellen. Um für Sie ein sicheres Ausführen in eingabefreien Umgebungen zu gewährleisten, wird ASF damit angehalten, niemals nach weiteren Benutzereingaben zu fragen. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
 
 ---
 
@@ -629,7 +630,7 @@ In fast allen Fällen wird dieser Fehler durch ein **falsches Datum/Uhrzeit auf 
 
 Eine offensichtliche Lösung ist das Datum auf Ihrer Maschine entsprechend einzustellen. Es wird dringend empfohlen, eine automatische Datumssynchronisation zu verwenden, z. B. die unter Windows verfügbare native Synchronisation oder `ntpd` unter Linux.
 
-Sobald Sie sich sicher sind, dass das Datum auf Ihrem Gerät korrekt ist und der Fehler nicht verschwinden will, dann könnten SSL-Zertifikate, denen Ihr System vertraut, veraltet oder ungültig sein. In diesem Fall sollten Sie sicherstellen, dass Ihr Gerät sichere Verbindungen herstellen kann, z. B. indem Sie über einen beliebigen Browser oder mit einem CLI-Tool wie `curl` überprüfen, ob Sie auf `https://github.com` zugreifen können. Wenn Sie bestätigt haben, dass dies ordnungsgemäß funktioniert, können Sie das Problem gerne in unserer Steam-Gruppe melden.
+Sobald Sie sich sicher sind, dass das Datum auf Ihrem Gerät korrekt ist und der Fehler nicht verschwinden will, dann könnten SSL-Zertifikate, denen Ihr System vertraut, veraltet oder ungültig sein. In diesem Fall sollten Sie sicherstellen, dass Ihr Gerät sichere Verbindungen herstellen kann, z. B. indem Sie über einen beliebigen Browser oder mit einem CLI-Tool wie `curl` überprüfen, ob Sie auf `https://github.com` zugreifen können. If you confirmed that this works properly, feel free to ask us for support.
 
 ---
 

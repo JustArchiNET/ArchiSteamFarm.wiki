@@ -612,11 +612,12 @@ Son olarak, her Steam isteğinde olduğu gibi \- ASF yalnızca **denemek** Sağl
 
 ---
 
+### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Giriş/çıkış hatası`
 
-Bu hata ASF girişi sırasında meydana geldiyse (örn. `Console.ReadLine()` Stacktrace'te), ASF'nin konsolunuzun standart girişini okumasını yasaklayan ortamınızdan kaynaklanır. Bunun birçok nedeni olabilir, ancak en yaygın olanı ASF'yi yanlış ortamda çalıştırmanızdır (ör. `hayır` veya `&` bunun yerine arka plan `ekran` Linux'ta). ASF standart girişine erişemezse bu hatanın günlüğe kaydedildiğini ve ASF'nin çalışma zamanı sırasında ayrıntılarınızı kullanamadığını görürsünüz.
+If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). ASF standart girişine erişemezse bu hatanın günlüğe kaydedildiğini ve ASF'nin çalışma zamanı sırasında ayrıntılarınızı kullanamadığını görürsünüz.
 
-Eğer sen **beklemek** bu olacak, yani sen **niyet etmek** ASF'yi girdisiz ortamda çalıştırmak için, ASF'ye durumun böyle olduğunu açıkça söylemelisiniz. [**`Başsız`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#headless) modunu uygun şekilde ayarlayın. Bu, ASF'ye hiçbir durumda kullanıcı girdisi istememesini söyleyecek ve ASF'yi girdisiz ortamlarda güvenli bir şekilde çalıştırmanıza olanak tanıyacaktır.
+Eğer sen **beklemek** bu olacak, yani sen **niyet etmek** ASF'yi girdisiz ortamda çalıştırmak için, ASF'ye durumun böyle olduğunu açıkça söylemelisiniz. [**`Başsız`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#headless) modunu uygun şekilde ayarlayın. Bu, ASF'ye hiçbir durumda kullanıcı girdisi istememesini söyleyecek ve ASF'yi girdisiz ortamlarda güvenli bir şekilde çalıştırmanıza olanak tanıyacaktır. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
 
 ---
 
@@ -628,7 +629,7 @@ Neredeyse tüm durumlarda bu hatanın nedeni **makinenizde yanlış tarih/saat**
 
 Açık çözüm, makinenizdeki tarihi uygun şekilde ayarlamaktır. Windows'ta bulunan yerel senkronizasyon gibi otomatik tarih senkronizasyonunun kullanılması önemle tavsiye edilir veya `ntpd` Linux'ta.
 
-Makinenizdeki tarihin uygun olduğundan emin olduysanız ve hatanın ortadan kalkmasını istemiyorsanız sisteminizin güvendiği SSL sertifikaları güncelliğini kaybetmiş veya geçersiz olabilir. Bu durumda, örneğin erişip erişemediğinizi kontrol ederek makinenizin güvenli bağlantılar kurabildiğinden emin olmalısınız. `https://github.com` seçtiğiniz herhangi bir tarayıcıyla veya CLI aracıyla `kıvırmak`. Bunun düzgün çalıştığını doğruladıysanız, sorunu Steam grubumuza göndermekten çekinmeyin.
+Makinenizdeki tarihin uygun olduğundan emin olduysanız ve hatanın ortadan kalkmasını istemiyorsanız sisteminizin güvendiği SSL sertifikaları güncelliğini kaybetmiş veya geçersiz olabilir. Bu durumda, örneğin erişip erişemediğinizi kontrol ederek makinenizin güvenli bağlantılar kurabildiğinden emin olmalısınız. `https://github.com` seçtiğiniz herhangi bir tarayıcıyla veya CLI aracıyla `kıvırmak`. If you confirmed that this works properly, feel free to ask us for support.
 
 ---
 
