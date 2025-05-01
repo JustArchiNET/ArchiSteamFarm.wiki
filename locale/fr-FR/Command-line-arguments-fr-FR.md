@@ -26,16 +26,16 @@ Linux/macOS:
 ./ArchiSteamFarm --argument --otherOne
 ```
 
-Les arguments de ligne de commande sont également pris en charge dans les scripts d'assistance génériques tels que ` ArchiSteamFarm.cmd </ 0> ou <code> ArchiSteamFarm.sh </ 0>. In addition to that, you can also use <code>ASF_ARGS` environment property, like stated in our **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** and **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** sections.
+Les arguments de ligne de commande sont également pris en charge dans les scripts d'assistance génériques tels que ` ArchiSteamFarm.cmd </ 0> ou <code> ArchiSteamFarm.sh </ 0>. De plus, vous pouvez aussi utiliser la propriété d'environnement <code>ASF_ARGS` comme indiqué dans nos sections **[gestion](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** et **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)**.
 
-Si votre argument comprend des espaces, n'oubliez pas de le citer. Ces deux exemples sont faux:
+Si votre argument contient des espaces, n'oubliez pas de le mettre entre guillemets. Ces deux exemples ne fonctionnent pas :
 
 ```shell
-./ArchiSteamFarm --path /home/archi/My Downloads/ASF # Bad
-./ArchiSteamFarm --path=/home/archi/My Downloads/ASF # Bad!
+./ArchiSteamFarm --path /home/archi/My Downloads/ASF # Ne fonctionne pas !
+./ArchiSteamFarm --path=/home/archi/My Downloads/ASF # Ne fonctionne pas !
 ```
 
-Cependant, ces deux la sont complètement valides:
+Mais ces deux exemples suivants sont parfaitement valides :
 
 ```shell
 ./ArchiSteamFarm --path "/home/archi/My Downloads/ASF" # OK
