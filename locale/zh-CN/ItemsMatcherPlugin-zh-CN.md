@@ -8,7 +8,7 @@
 
 公共列表，顾名思义，是列出当前可用 ASF STM 机器人的列表。 它位于[**我们的网站**](https://asf.justarchi.net/STM)，它是一项面向启用 `MatchActively` 的 ASF 用户的全自动公开服务，同时也供 ASF 用户与非 ASF 用户进行手动匹配。
 
-要出现在列表中，您需要满足一系列需求。 最低要求是在 `RemoteCommunication` 中允许 `PublicListing`（默认设置）、在 `TradingPreferences` 中启用 `SteamTradeMatcher`、[**公开库存**](https://steamcommunity.com/my/edit/settings)、帐户[**不受限**](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)，并且启用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN#asf-两步验证)**。 额外要求包括至少已启用 15 天 2FA，5 天之内未修改过密码，没有任何帐户限制如锁定、商业封禁、交易封禁等。 很自然地，您还必须拥有至少一个符合您设定的 `MatchableTypes` 的物品，例如集换式卡牌。 除此之外，由于开销过大，我们不接受拥有超过 `500000`  件物品的机器人，我们建议在这种情况下将库存分散到多个帐户下。
+要出现在列表中，您需要满足一系列需求。 最低要求是在 `RemoteCommunication` 中允许 `PublicListing`（默认设置）、在 `TradingPreferences` 中启用 `SteamTradeMatcher`、[**公开库存**](https://steamcommunity.com/my/edit/settings)、帐户[**不受限**](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)，并且启用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN#asf-两步验证)**。 额外要求包括至少已启用 15 天 2FA，5 天之内未修改过密码，没有任何帐户限制如锁定、商业封禁、交易封禁等。 很自然地，您的库存中还必须拥有至少一个符合您设定的 `MatchableTypes` 的（可交易）物品，例如集换式卡牌。 除此之外，由于开销过大，我们不接受拥有超过 `500000`  件物品的机器人，我们建议在这种情况下将库存分散到多个帐户下。
 
 尽管 `PublicListing` 默认启用，但请注意，如果您没有满足所有要求，特别是默认禁用的 `SteamTradeMatcher`，您将**不会**被显示在网站上。 对于未满足要求的用户，即使他们保持 `PublicListing` 启用，ASF 也不会以任何方式与服务器通信。 公开列表也仅与最新稳定版本的 ASF 兼容，并且可能拒绝显示过时的机器人，特别是如果它们缺少只能在较新版本中找到的核心功能。
 
