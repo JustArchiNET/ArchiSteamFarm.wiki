@@ -82,7 +82,7 @@ ASF automatically imports your authenticator once the procedure is done, and the
 Import process requires already linked and operational authenticator that is supported by ASF. We have instructions for a few different official and unofficial sources of 2FA, on top of manual method which allows you to provide required credentials yourself. Please note that those instructions should be used **only** if you're already using given solution - since process here involves third-party apps and tools, **we do not recommend using them**, and we're mentioning it exclusively for people that already decided to use them and would like to import generated details into ASF 2FA.
 
 All following guides require from you to already have **working and operational** authenticator being used with given tool/application. ASF 2FA will not operate properly if you import invalid data, therefore make sure that your authenticator works properly before attempting to import it. This does include testing and verifying that following authenticator functions work properly:
-- You can generate tokens and those tokens are accepted by Steam network
+- You can generate tokens and those tokens are accepted by Steam network (you can log in with them)
 - You can fetch confirmations, and they are arriving on your mobile authenticator
 - You can react to those confirmations, and they're properly recognized by Steam network as confirmed/rejected
 
