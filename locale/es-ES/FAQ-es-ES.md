@@ -613,12 +613,14 @@ Finalmente, como con cada solicitud de Steam - ASF solo puede **intentar** inici
 
 ---
 
+### I can't input login details that ASF is asking for
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
+### `RequestInput() input is invalid!`
 
 Si este error ocurrió durante la entrada de ASF (por ejemplo, puedes ver `GetUserInput()` en el stacktrace) entonces es causado por tu entorno el cual impide que ASF lea la entrada estándar de tu consola. Esto puede ocurrir debido a muchas razones, pero la más común es que ejecutes ASF en el entorno incorrecto (por ejemplo, en `systemd`, `nohup` o `&` en segundo plano en lugar de `screen` en Linux). Si ASF no puede acceder a su entrada estándar, entonces verás este error registrado y la incapacidad de ASF de usar tus datos durante el tiempo de ejecución.
 
-Si **esperas** que esto suceda, quiere decir que **pretendes** ejecutar ASF en un entorno sin entrada, entonces debes indicarle explícitamente a ASF que ese es el caso, estableciendo correctamente el modo **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#headless)**. Esto le indicará a ASF que nunca solicite interacción del usuario bajo ninguna circunstancia, permitiéndote ejecutar ASF en entornos sin entrada de forma segura. Puedes responder las peticiones de entrada a través de otros medios en este modo, por ejemplo, en ASF-ui.
+Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. Esto le indicará a ASF que nunca solicite interacción del usuario bajo ninguna circunstancia, permitiéndote ejecutar ASF en entornos sin entrada de forma segura. Puedes responder las peticiones de entrada a través de otros medios en este modo, por ejemplo, en ASF-ui.
 
 ---
 

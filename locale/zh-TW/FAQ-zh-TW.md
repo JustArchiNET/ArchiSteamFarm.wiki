@@ -611,12 +611,14 @@ ASF使用登入金鑰來維持憑證有效（如果您啟用了&#8203;`UseLoginK
 
 ---
 
+### 我無法輸入ASF所要求的登入資訊
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
+### `RequestInput() input is invalid!`
 
 若這個錯誤發生於ASF輸入期間（例如您在堆疊追踪訊息中看到&#8203;`GetUserInput()`&#8203;），那麼它是由您的環境所導致的，環境禁止了ASF讀取控制台標準輸入。 這可能由多種原因引起，但最常見的是您在錯誤的環境中執行ASF（例如在Linux上使用了&#8203;`systemd`&#8203;、&#8203;`nohup`&#8203;或&#8203;`&`&#8203;在背景執行，而沒有使用&#8203;`screen`&#8203;）。 若ASF無法存取標準輸入，您就會看到這份錯誤紀錄，且ASF也無法在執行期間向您詢問所需資訊。
 
-若您&#8203;**預期**&#8203;這個情形會發生，就是說您&#8203;**有意**&#8203;使ASF在無輸入的環境下執行，那麼您應該要透過設定&#8203;**[Headless</code>](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#headless無頭模式)**&#8203;模式，來明確告訴ASF。 這會使ASF在任何情形都不會要求使用者輸入，使您能夠在無輸入環境中安全執行ASF。 您可以在這種模式下透過其他方式回覆指定的輸入提示，例如在ASF-ui中。
+通常您能夠修正上述問題，也就是允許ASF存取標準輸入，這樣您就可以提供所需資訊了。 但是，若您&#8203;**預期**&#8203;這個情形會發生，就是說您&#8203;**有意**&#8203;使ASF在無輸入的環境下執行，那麼您應該要透過設定&#8203;**[Headless</code>](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#headless無頭模式)**&#8203;模式，來明確告訴ASF。 這會使ASF在任何情形都不會要求使用者輸入，使您能夠在無輸入環境中安全執行ASF。 您可以在這種模式下透過其他方式回覆指定的輸入提示，例如在ASF-ui中。
 
 ---
 

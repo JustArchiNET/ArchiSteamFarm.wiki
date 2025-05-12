@@ -613,12 +613,14 @@ FINALLY, AS WIF EVRY STEAM REQUEST - ASF CAN ONLY **TRY** 2 LOG IN, USIN UR PROV
 
 ---
 
+### I can't input login details that ASF is asking for
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
+### `RequestInput() input is invalid!`
 
 If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). IF ASF CANT ACCES ITZ STANDARD INPUT, DEN ULL C DIS ERROR LOGGD AN ASFS INABILITY 2 USE UR DETAILS DURIN RUNTIME.
 
-IF U **EXPECT** DIS 2 HAPPEN, SO U **INTEND** 2 RUN ASF IN INPUT-LES ENVIRONMENT, DEN U SHUD EXPLICITLY TELL ASF DAT IZ TEH CASE, BY SETTIN **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#headles)** MODE APPROPRIATELY. DIS WILL TELL ASF 2 NEVR ASK 4 USR INPUT UNDR ANY CIRCUMSTANCE, ALLOWIN U 2 RUN ASF IN INPUT-LES ENVIRONMENTS SAFELY. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. DIS WILL TELL ASF 2 NEVR ASK 4 USR INPUT UNDR ANY CIRCUMSTANCE, ALLOWIN U 2 RUN ASF IN INPUT-LES ENVIRONMENTS SAFELY. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
 
 ---
 

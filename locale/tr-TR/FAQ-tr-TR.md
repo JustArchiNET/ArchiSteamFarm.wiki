@@ -612,12 +612,14 @@ Son olarak, her Steam isteğinde olduğu gibi \- ASF yalnızca **denemek** Sağl
 
 ---
 
+### I can't input login details that ASF is asking for
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Giriş/çıkış hatası`
+### `RequestInput() input is invalid!`
 
 If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). ASF standart girişine erişemezse bu hatanın günlüğe kaydedildiğini ve ASF'nin çalışma zamanı sırasında ayrıntılarınızı kullanamadığını görürsünüz.
 
-Eğer sen **beklemek** bu olacak, yani sen **niyet etmek** ASF'yi girdisiz ortamda çalıştırmak için, ASF'ye durumun böyle olduğunu açıkça söylemelisiniz. [**`Başsız`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#headless) modunu uygun şekilde ayarlayın. Bu, ASF'ye hiçbir durumda kullanıcı girdisi istememesini söyleyecek ve ASF'yi girdisiz ortamlarda güvenli bir şekilde çalıştırmanıza olanak tanıyacaktır. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. Bu, ASF'ye hiçbir durumda kullanıcı girdisi istememesini söyleyecek ve ASF'yi girdisiz ortamlarda güvenli bir şekilde çalıştırmanıza olanak tanıyacaktır. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
 
 ---
 

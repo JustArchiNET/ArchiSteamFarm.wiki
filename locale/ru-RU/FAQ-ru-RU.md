@@ -617,12 +617,14 @@ ASF использует так называемые ключи входа (ес
 
 ---
 
+### I can't input login details that ASF is asking for
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
+### `RequestInput() input is invalid!`
 
 If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). Если ASF не может получить доступ к стандартному потоку ввода, вы уведите в журнале эту ошибку и ASF не сможет использовать ваши данные в процессе работы.
 
-Если вы **ожидали** что это случится, и **намеренно** запустили ASF в окружении без потока ввода, то вам следует в явном виде указать это ASF, установив соответственно режим **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ru-RU#headless)**. В этом режиме ASF не запрашивает пользовательский ввод ни при каких условиях, позволяя вам безопасно использовать ASF в окружении без средств ввода. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. В этом режиме ASF не запрашивает пользовательский ввод ни при каких условиях, позволяя вам безопасно использовать ASF в окружении без средств ввода. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
 
 ---
 
