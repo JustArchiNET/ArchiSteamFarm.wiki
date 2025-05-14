@@ -65,7 +65,7 @@ Si quieres tener el mismo autenticador tanto en ASF como en la aplicación ofici
 6. Instala la aplicación de Steam si aún no lo has hecho, y ábrela. Dirígete a la pestaña de Steam Guard y añade un nuevo autenticador siguiente las instrucciones de la aplicación.
 7. Después de añadir tu autenticador en la aplicación y que esté funcionando, regresa a ASF. Ahora, en lugar de finalizar, solo necesitamos informar a ASF que la aplicación móvil ya ha activado nuestros detalles generados previamente:
  - Espera hasta que se muestre el siguiente código 2FA en la aplicación de Steam, y usa el comando `2fafinalized [Bot] <2FACodeFromApp>`, reemplazando `[Bot]` con el nombre de tu bot y `<2FACodeFromApp>` con el código que veas en la aplicación de Steam. Si el código generado por ASF y el código que proporcionaste son iguales, ASF asumirá que un autenticador fue añadido correctamente y procederá a importar tu autenticador recién creado.
- - Recomendamos hacer lo anterior para asegurar que las credenciales son válidas. Sin embargo, si no quieres (o no puedes) comprobar si los códigos son el mismo y sabes lo que estás haciendo, en su lugar puedes usar el comando `2fafinalizedforce [Bot]`, reemplazando `[Bot]` con el nombre de tu bot. ASF asumirá que el autenticador fue añadido correctamente y procederá a importar tu autenticador recién creado.
+ - Recomendamos hacer lo anterior para asegurar que las credenciales son válidas. Sin embargo, si no quieres (o no puedes) comprobar si los códigos son el mismo y sabes lo que estás haciendo, en su lugar puedes usar el comando `2fafinalizedforce [Bot]`, reemplazando `[Bot]` con el nombre de tu bot. ASF asumirá que el autenticador fue añadido correctamente y procederá a importar tu autenticador recién creado. Ten en cuenta que en este modo ASF no puede verificar si los códigos coinciden, lo que significa que podrías importar credenciales no válidas (no activadas).
 
 ### Después de la finalización
 
@@ -82,7 +82,7 @@ ASF importa automáticamente tu autenticador una vez terminado el procedimiento,
 El proceso de importación requiere que ya tengas un autenticador vinculado y funcional que sea soportado por ASF. Tenemos instrucciones para algunas fuentes oficiales y no oficiales de 2FA, además del método manual que te permite proporcionar las credenciales. Ten en cuenta que esas instrucciones deben utilizarse **solo** si ya estás usando una solución determinada - ya que el proceso aquí implica aplicaciones y herramientas de terceros, **no recomendamos usarlas**, y lo mencionamos exlcusivamente para las personas que ya decidieron usarlas y quieren importar los detalles generados a ASF 2FA.
 
 Las siguientes guías requieren que ya estés usando un autenticador **funcional y operativo** con una herramienta/aplicación determinada. ASF 2FA no funcionará correctamente si importas datos inválidos, por lo tanto asegúrate de que tu autenticador funciona correctamente antes de intentar importarlo. Esto incluye probar y verificar que las siguientes funciones del autenticador trabajan correctamente:
-- Puedes generar códigos y esos códigos son aceptados por la red de Steam
+- Puedes generar códigos y que estos sean aceptados por la red de Steam (puedes iniciar sesión con ellos)
 - Puedes obtener confirmaciones, y están llegando a tu autenticador móvil
 - Puedes reaccionar a esas confirmaciones, y son reconocidas apropiadamente por la red de Steam como confirmadas/rechazadas
 
