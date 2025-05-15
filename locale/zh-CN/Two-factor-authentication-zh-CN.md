@@ -65,7 +65,7 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 6. 如果您尚未安装 Steam 手机应用，请安装并打开它。 前往 Steam 令牌页面，并按照应用的提示添加一个新的身份验证器。
 7. 在手机应用中添加身份验证器并可以正常使用后，回到 ASF。 现在还没有完成，我们需要告知 ASF，手机应用程序已经激活了之前我们生成的信息：
  - 等待 Steam 手机应用中显示新 2FA 代码，然后执行命令 `2fafinalized [Bot] <2FACodeFromApp>`，其中 `[Bot]` 应替换为您的机器人名字，而 `<2FACodeFromApp>` 应替换为您此时在 Steam 手机应用上看到的代码。 如果 ASF 生成的代码与您提供的代码相同，ASF 会认为身份验证器已正确添加，并继续导入您新建的验证器。
- - 我们强烈推荐您使用上面的方法来确保凭据信息是有效的。 然而，如果您不想或不能检查二者的代码是否相同，并且您清楚自己要做什么，您可以改用 `2fafinalizedforce [Bot]` 命令，其中 `[Bot]` 应替换为您的机器人名字。 ASF 会认为已经正确添加身份验证器，并继续导入您新建的验证器。 Be aware that in this mode ASF is unable to verify if the codes match, which means that you can potentially import invalid (not activated) credentials.
+ - 我们强烈推荐您使用上面的方法来确保凭据信息是有效的。 然而，如果您不想或不能检查二者的代码是否相同，并且您清楚自己要做什么，您可以改用 `2fafinalizedforce [Bot]` 命令，其中 `[Bot]` 应替换为您的机器人名字。 ASF 会认为已经正确添加身份验证器，并继续导入您新建的验证器。 请注意，在这种模式下，ASF 无法验证代码是否匹配，这意味着您可能会导入无效的（未激活的）凭据。
 
 ### 完成之后
 
@@ -82,7 +82,7 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 导入过程需要您已拥有且绑定了受 ASF 支持的可用验证器。 除了允许您手动提供所需的凭据之外，我们还提供了指南，让您可以导入不同来源的、或官方或非官方的两步验证。 请注意，您**仅**应该在当前正在使用这些方案的情况下进行以下操作——因为这些步骤涉及到**我们不推荐使用**的第三方工具，我们提供这些方法，仅仅是因为一些人可能已经在使用这些方案，并且希望将数据导入到 ASF 2FA。
 
 以下所有指南都需要您在指定的工具/应用中已有**正常工作**的验证器。 如果导入了无效数据，ASF 2FA 将无法正常运行，因此在尝试导入之前，请确保您的验证器正常工作。 这包括测试和验证以下验证器功能是否正常工作：
-- You can generate tokens and those tokens are accepted by Steam network (you can log in with them)
+- 您可以生成令牌，并且 Steam 网络接受这些令牌（即您可以用这些令牌登录）
 - 您可以获取交易确认，并且您的手机验证器也可以收到这些确认
 - 您可以回应这些交易确认，并且 Steam 网络能够正确将它们识别为已接受/已拒绝
 
