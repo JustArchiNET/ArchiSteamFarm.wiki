@@ -205,8 +205,8 @@ Example Nginx configuration can be found below. We've included full `server` blo
 server {
 	listen *:443 ssl;
 	server_name asf.mydomain.com;
-	ssl_certificate /path/to/your/certificate.crt;
-	ssl_certificate_key /path/to/your/certificate.key;
+	ssl_certificate /path/to/your/fullchain.pem
+	ssl_certificate_key /path/to/your/privkey.pem
 
 	location ~* /Api/NLog {
 		proxy_pass http://127.0.0.1:1242;
