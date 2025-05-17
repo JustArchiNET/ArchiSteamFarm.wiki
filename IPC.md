@@ -47,7 +47,8 @@ Our ASF API can be accessed by sending appropriate requests to appropriate `/Api
 
 For complete documentation of available endpoints, descriptions, requests, responses, http status codes and everything else considering ASF API, please refer to our **[swagger documentation](#swagger-documentation)**.
 
-![ASF API](https://i.imgur.com/yggjf5v.png)
+![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
+
 
 ---
 
@@ -173,7 +174,8 @@ Our IPC interface, in additon to ASF API and ASF-ui also includes swagger docume
 
 Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. Since our swagger documentation is generated automatically from ASF code, you have a guarantee that the documentation will always be up-to-date with the API endpoints that your version of ASF includes.
 
-![Swagger documentation](https://i.imgur.com/mLpd5e4.png)
+![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+
 
 ---
 
