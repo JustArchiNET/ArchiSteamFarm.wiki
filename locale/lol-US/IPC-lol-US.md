@@ -15,7 +15,7 @@ INFO|ASF|Start() STARTIN IPC SERVR...
 INFO|ASF|Start() IPC SERVR READY!
 ```
 
-ASFS HTTP SERVR IZ NAO LISTENIN ON SELECTD ENDPOINTS. IF U DIDNT PROVIDE CUSTOM CONFIGURASHUN FILE 4 IPC, DOSE WILL BE IPV4-BASD **[127.0.0.1](http://127.0.0.1:1242)** AN IPV6-BASD **[[::1]](http://[::1]:1242)** ON DEFAULT `1242` PORT. U CAN ACCES R IPC INTERFACE BY ABOOV LINKZ, FRUM TEH SAME MACHINE AS TEH WAN RUNNIN ASF PROCES.
+ASFS HTTP SERVR IZ NAO LISTENIN ON SELECTD ENDPOINTS. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
 
 ASFS IPC INTERFACE EXPOSEZ 3 DIFFERENT WAYS 2 ACCES IT, DEPENDIN ON UR PLANND USAGE.
 
@@ -47,7 +47,8 @@ R ASF API CAN BE ACCESD BY SENDIN APPROPRIATE REQUESTS 2 APPROPRIATE `/Api` ENDP
 
 4 COMPLETE DOCUMENTASHUN OV AVAILABLE ENDPOINTS, DESCRIPSHUNS, REQUESTS, RESPONSEZ, HTTP STATUS CODEZ AN EVRYTHIN ELSE CONSIDERIN ASF API, PLZ REFR 2 R **[SWAGGR DOCUMENTASHUN](#swaggr-documentashun)**.
 
-![ASF API](https://i.imgur.com/yggjf5v.png)
+![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
+
 
 ---
 
@@ -143,7 +144,7 @@ TEH FOLLOWIN CONFIG WILL ALLOW REMOTE ACCES FRUM ALL SOURCEZ, THEREFORE U SHUD *
 }
 ```
 
-IF U DO NOT REQUIRE ACCES FRUM ALL SOURCEZ, BUT 4 EXAMPLE UR LAN ONLY, DEN IZ MUTCH BETTR IDEA 2 CHECK LOCAL IP ADDRES OV TEH MACHINE HOSTIN ASF, 4 EXAMPLE `192.168.0.10` AN USE IT INSTEAD OV `*` IN EXAMPLE CONFIG ABOOV.
+IF U DO NOT REQUIRE ACCES FRUM ALL SOURCEZ, BUT 4 EXAMPLE UR LAN ONLY, DEN IZ MUTCH BETTR IDEA 2 CHECK LOCAL IP ADDRES OV TEH MACHINE HOSTIN ASF, 4 EXAMPLE `192.168.0.10` AN USE IT INSTEAD OV `*` IN EXAMPLE CONFIG ABOOV. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
 
 ---
 
@@ -173,7 +174,8 @@ R IPC INTERFACE, IN ADDITON 2 ASF API AN ASF-UI ALSO INCLUDEZ SWAGGR DOCUMENTASH
 
 APART FRUM USIN R SWAGGR DOCUMENTASHUN AS COMPLETE SPECIFICASHUN OV ASF API, U CAN ALSO USE IT AS USR-FRIENDLY WAI 2 EXECUTE VARIOUS API ENDPOINTS, MAINLY DOSE DAT R NOT IMPLEMENTD BY ASF-UI. SINCE R SWAGGR DOCUMENTASHUN IZ GENERATD AUTOMATICALLY FRUM ASF CODE, U HAS GUARANTEE DAT TEH DOCUMENTASHUN WILL ALWAYS BE UP-2-DATE WIF TEH API ENDPOINTS DAT UR VERSHUN OV ASF INCLUDEZ.
 
-![SWAGGR DOCUMENTASHUN](https://i.imgur.com/mLpd5e4.png)
+![SWAGGR DOCUMENTASHUN](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+
 
 ---
 
@@ -203,8 +205,8 @@ EXAMPLE NGINX CONFIGURASHUN CAN BE FINDZ BELOW. WEVE INCLUDD FULL `server` BLOCK
 server {
     listen *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/certificate.crt;
-    ssl_certificate_key /path/to/your/certificate.key;
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
 
     location ~* /Api/NLog {
         proxy_pass http://127.0.0.1:1242;

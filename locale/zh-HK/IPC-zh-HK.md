@@ -15,7 +15,7 @@ INFO|ASF|Start() Starting IPC server...
 INFO|ASF|Start() IPC server ready!
 ```
 
-ASF 的 http 伺服器現在正在偵聽選定的端點。 如果您沒有為 IPC 提供自訂配置檔，預設端點將為基於IPv4 ** [ 127.0.0.1 ](http://127.0.0.1:1242) **和基於IPv6的** [ [:: 1] ](http://[::1]:1242) **的` 1242 `端點。 您可以從與運行 ASF 進程同一台電腦通過以上連結訪問我們的 IPC 接口。
+ASF 的 http 伺服器現在正在偵聽選定的端點。 If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
 
 ASF 的 IPC 接口提供了三種不同的訪問方式，具體取決於您的計劃用法。
 
@@ -47,7 +47,8 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 有關可用端點、描述、請求、響應、http 狀態代碼以及相關 ASF API 所有其他內容的完整文件編製 ，請參閱我們的** [ swagger文件編製 ](#swagger-documentation) **。
 
-![ASF API](https://i.imgur.com/yggjf5v.png)
+![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
+
 
 ---
 
@@ -143,7 +144,7 @@ The following config will allow remote access from all sources, therefore you sh
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above.
+If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
 
 ---
 
@@ -173,7 +174,8 @@ Our IPC interface, in additon to ASF API and ASF-ui also includes swagger docume
 
 Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. 由於我們的 swagger 文檔是從 ASF 代碼自動生成的，因此您可以保證文檔始終與您的 ASF 版本中包含的API端點中的最新文檔保持同步。
 
-![Swagger 文件編製](https://i.imgur.com/mLpd5e4.png)
+![Swagger 文件編製](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+
 
 ---
 
@@ -203,8 +205,8 @@ Yes, we recommend to use a reverse proxy for that. This way you can access your 
 server {
     listen *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/certificate.crt;
-    ssl_certificate_key /path/to/your/certificate.key;
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
 
     location ~* /Api/NLog {
         proxy_pass http://127.0.0.1:1242;

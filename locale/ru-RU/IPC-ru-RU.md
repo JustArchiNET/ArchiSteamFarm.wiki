@@ -15,7 +15,7 @@ INFO|ASF|Start() Запуск IPC сервера...
 INFO|ASF|Start() IPC сервер готов!
 ```
 
-Http сервер ASF теперь ожидает входящих запросов на нескольких конечных точках. Если вы не создали пользовательский конфигурационный файл для IPC, это будут адрес формата IPv4 **[127.0.0.1](http://127.0.0.1:1242)** и адрес формата IPv6 **[[::1]](http://[::1]:1242)** с портом по умолчанию `1242`. Вы можете получить доступ к интерфейсу IPC по ссылкам выше на той же машине, где запущен процесс ASF.
+Http сервер ASF теперь ожидает входящих запросов на нескольких конечных точках. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
 
 Есть три способа доступа к интерфейсу IPC ASF, вы можете выбрать один из них в зависимости от планируемого использования.
 
@@ -47,7 +47,8 @@ ASF-ui это проект сообщества, цель которого со�
 
 Полную документацию по всем доступным конечным точкам, описаниям, запросам, ответам, кодам состояния http и всему остальному, что относится к ASF API, вы найдёте в нашей **[документации Swagger](#user-content-Документация-swagger)**.
 
-![ASF API](https://i.imgur.com/yggjf5v.png)
+![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
+
 
 ---
 
@@ -143,7 +144,7 @@ ASF-ui это проект сообщества, цель которого со�
 }
 ```
 
-Если вам не требуется доступ из всех источников, а только, например, для вашей локальной сети, тогда лучше проверить локальный IP адрес сервера ASF, например `192.168.0.10` и используйте вместо `*` в примере конфигурации выше.
+Если вам не требуется доступ из всех источников, а только, например, для вашей локальной сети, тогда лучше проверить локальный IP адрес сервера ASF, например `192.168.0.10` и используйте вместо `*` в примере конфигурации выше. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
 
 ---
 
@@ -173,7 +174,8 @@ ASF-ui это проект сообщества, цель которого со�
 
 Помимо использования документации Swagger как полного описания ASF API, вы можете использовать её также как дружественный к пользователю способ вызывать различные конечные точки API, в основном те, которые не реализованы в ASF-ui. Поскольку наша документация Swagger генерируется автоматически из кода ASF, она гарантировано будет актуальной и будет включать в себя все конечные точки API, доступные в вашей версии ASF.
 
-![Документация Swagger](https://i.imgur.com/mLpd5e4.png)
+![Документация Swagger](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+
 
 ---
 
@@ -203,26 +205,26 @@ ASF по умолчанию ожидает соединений только п�
 server {
     listen *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/certificate.crt;
-    ssl_certificate_key /path/to/your/certificate.key;
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
 
     location ~* /Api/NLog {
         proxy_pass http://127.0.0.1:1242;
 
-        # Только если нужно переопределить стандартный хост
+        # Only if you need to override default host
 #       proxy_set_header Host 127.0.0.1;
 
-        # Заголовки X всегда должны быть указаны при проксировании запросов к ASF
-        # Они критически важны для правильного определения исходного IP-адреса, что позволяет ASF, например, блокировать настоящих нарушителей, а не ваш сервер Nginx
-        # Указание этих заголовков позволяет ASF корректно определять IP-адреса пользователей, отправляющих запросы, - Nginx будет работать как обратный прокси
-        # Если их не указывать, ASF будет считать клиентом ваш сервер Nginx - в этом случае Nginx будет работать как обычный прокси
-        # Если вы не можете разместить сервис Nginx на той же машине, что и ASF, возможно, вам также следует правильно настроить KnownNetworks
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # Мы добавляем эти 3 дополнительных опции для проксирования WebSocket-соединений, см. https://nginx.org/en/docs/http/websocket.html
+        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
         proxy_set_header Connection "Upgrade";
         proxy_set_header Upgrade $http_upgrade;
@@ -231,14 +233,14 @@ server {
     location / {
         proxy_pass http://127.0.0.1:1242;
 
-        # Только если нужно переопределить стандартный хост
+        # Only if you need to override default host
 #       proxy_set_header Host 127.0.0.1;
 
-        # Заголовки X всегда должны быть указаны при проксировании запросов к ASF
-        # Они критически важны для правильного определения исходного IP-адреса, что позволяет ASF, например, блокировать настоящих нарушителей, а не ваш сервер Nginx
-        # Указание этих заголовков позволяет ASF корректно определять IP-адреса пользователей, отправляющих запросы, - Nginx будет работать как обратный прокси
-        # Если их не указывать, ASF будет считать клиентом ваш сервер Nginx - в этом случае Nginx будет работать как обычный прокси
-        # Если вы не можете разместить сервис Nginx на той же машине, что и ASF, возможно, вам также следует правильно настроить KnownNetworks
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
