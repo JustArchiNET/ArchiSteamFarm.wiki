@@ -15,7 +15,7 @@ INFO|ASF|Start() Starte IPC-Server...
 INFO|ASF|Start() IPC-Server bereit!
 ```
 
-ASF’s http-Server hört nun auf den ausgewählten Endpunkten. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+ASF’s http-Server hört nun auf den ausgewählten Endpunkten. Falls Sie keine benutzerdefinierte Konfigurationsdatei für IPC angegeben haben, wird der `localhost` (jeweils IPv4 **[127.0.0.1](http://127.0.0.1:1242)** und für IPv6 **[[::1]](http://[::1]:1242)**) auf dem Standard-Port `1242` verwendet. Sie können auf unsere IPC-Schnittstelle über die obigen Links zugreifen, aber nur von demselben Gerät, auf dem der ASF-Prozess läuft.
 
 Die IPC-Schnittstelle von ASF bietet – je nach der von Ihnen geplanten Nutzung – drei verschiedene Möglichkeiten, darauf zuzugreifen.
 
@@ -144,7 +144,7 @@ Die folgende Konfiguration ermöglicht den Fernzugriff von allen Quellen. **Dahe
 }
 ```
 
-Wenn Sie nicht von allen Quellen aus Zugriff benötigen, sondern zum Beispiel von nur Ihrem LAN, dann ist es viel besser, die lokale IP-Adresse des ASF-Rechners zu überprüfen (z. B. `192. 68.0.10`); Verwenden Sie dies anstelle von `*` im obigen Beispiel. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Wenn Sie nicht von allen Quellen aus Zugriff benötigen, sondern zum Beispiel von nur Ihrem LAN, dann ist es viel besser, die lokale IP-Adresse des ASF-Rechners zu überprüfen (z. B. `192. 68.0.10`); Verwenden Sie dies anstelle von `*` im obigen Beispiel. Leider ist das nur möglich, wenn die LAN-Adresse immer gleich ist, da Sie sonst wahrscheinlich mehr zufriedenstellende Ergebnisse mit `*` und Ihrer eigenen Firewall erlangen, die es nur lokalen Subnetzen erlaubt, auf den ASF-Port zuzugreifen.
 
 ---
 

@@ -15,7 +15,7 @@ INFO|ASF|Start() 正在啟動 IPC 伺服器…
 INFO|ASF|Start() IPC 伺服器已就緒！
 ```
 
-ASF的HTTP伺服器現在已在監聽指定的端點。 If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+ASF的HTTP伺服器現在已在監聽指定的端點。 若您沒有提供自訂設定檔給IPC，它將會是&#8203;`localhost`&#8203;的，位於經由基於IPv4的&#8203;**[127.0.0.1](http://127.0.0.1:1242)**&#8203;與基於IPv6的&#8203;**[[::1]](http://[::1]:1242)**&#8203;於預設的&#8203;`1242`&#8203;連接埠上。 您可以透過上述連結存取我們的IPC介面，但僅能在執行ASF程序的同一台設備上連線。
 
 依據您的需求，ASF的IPC介面提供了三種不同的存取方法。
 
@@ -144,7 +144,7 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 }
 ```
 
-若您不需從所有來源存取，例如只需您的LAN，那麼最好是檢查代管ASF設備的本機IP位址，例如使用&#8203;`192.168.0.10`&#8203;來代替上述範例設定的&#8203;`*`&#8203;。 Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+若您不需從所有來源存取，例如只需您的LAN，那麼最好是檢查代管ASF設備的本機IP位址，例如使用&#8203;`192.168.0.10`&#8203;來代替上述範例設定的&#8203;`*`&#8203;。 但可惜的是，這只有在您的LAN位址不變的情況下才能成立，否則您需要使用&#8203;`*`&#8203;，配合您的防火牆，才能達到預期的效果。最重要的一點，記得設定僅允許本機子網路存取ASF的連接埠。
 
 ---
 
@@ -211,20 +211,20 @@ server {
     location ~* /Api/NLog {
         proxy_pass http://127.0.0.1:1242;
 
-        # Only if you need to override default host
+        # 只有當您需要覆寫預設的 Host 時
 #       proxy_set_header Host 127.0.0.1;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # 請求代理到 ASF 時，應始終指定 X- 頭欄位
+        # 這對於正確識別原始 IP 特別重要，使 ASF 能夠封鎖真正的攻擊者而不是你的 Nginx 伺服器
+        # 指定它們使 ASF 能夠正確解析發出請求的使用者 IP 位址⸺使 Nginx 成為反向代理
+        # 不指定它們會使 ASF 將您的 Nginx 視為用戶端⸺在這種情形下 Nginx 將作為普通代理
+        # 若您無法在與 ASF 相同的設備上代管 Nginx 服務，除了上述設定外，您很可能還想正確設定 KnownNetworks
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        #我們加入了下列 3 個額外選項用於 Websocket 代理，詳見 https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
         proxy_set_header Connection "Upgrade";
         proxy_set_header Upgrade $http_upgrade;
@@ -233,14 +233,14 @@ server {
     location / {
         proxy_pass http://127.0.0.1:1242;
 
-        # Only if you need to override default host
+        # 只有當您需要覆寫預設的 Host 時
 #       proxy_set_header Host 127.0.0.1;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # 請求代理到 ASF 時，應始終指定 X- 頭欄位
+        # 這對於正確識別原始 IP 特別重要，使 ASF 能夠封鎖真正的攻擊者而不是你的 Nginx 伺服器
+        # 指定它們使 ASF 能夠正確解析發出請求的使用者 IP 位址⸺使 Nginx 成為反向代理
+        # 不指定它們會使 ASF 將您的 Nginx 視為用戶端⸺在這種情形下 Nginx 將作為普通代理
+        # 若您無法在與 ASF 相同的設備上代管 Nginx 服務，除了上述設定外，您很可能還想正確設定 KnownNetworks
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
