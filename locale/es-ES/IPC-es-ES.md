@@ -15,7 +15,7 @@ INFO|ASF|Start() Iniciando servidor IPC...
 INFO|ASF|Start() ¡Servidor IPC listo!
 ```
 
-El servidor http de ASF ahora está escuchando en endpoints seleccionados. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+El servidor http de ASF ahora está escuchando en endpoints seleccionados. Si no proporcionaste un archivo de configuración personalizada para IPC, será `localhost`, tanto el basado en IPv4 **[127.0.0.1](http://127.0.0.1:1242)** y el basado en IPv6 **[[::1]](http://[::1]:1242)** en el puerto predeterminado `1242`. Puedes acceder a la interfaz IPC a través de los enlaces anteriores, pero solo desde la misma máquina en la que se ejecuta el proceso de ASF.
 
 La interfaz IPC de ASF ofrece tres formas diferentes de acceder a ella, dependiendo del uso previsto.
 
@@ -144,7 +144,7 @@ La siguiente configuración permitirá el acceso remoto desde todas las fuentes,
 }
 ```
 
-Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por ejemplo, entonces es mejor idea comprobar las direcciones IP de la máquina alojando ASF, por ejemplo `192.168.0.10` y usarlo en lugar de `*` mencionado en el ejemplo de configuración anterior. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por ejemplo, entonces es mejor idea comprobar las direcciones IP de la máquina alojando ASF, por ejemplo `192.168.0.10` y usarlo en lugar de `*` mencionado en el ejemplo de configuración anterior. Lamentablemente eso solo es posible si tu dirección LAN es siempre la misma, ya que de lo contrario probablemente tendrás mejores resultados con `*` y tu propio firewall adicionalmente, permitiendo solo subredes locales para acceder al puerto de ASF.
 
 ---
 
