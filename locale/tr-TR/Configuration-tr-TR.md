@@ -452,19 +452,18 @@ Varsayılan değeri `0` olan `byte flags` türü. Bu özellik, çeşitli olaylar
 
 | Değer | İsim                          | Açıklama                                                                                                                     |
 | ----- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Hiçbiri                       | Özel bot davranışı yok, en az müdahaleci mod, varsayılan                                                                     |
+| 0     | Hiçbiri                       | No special bot behaviour, sane default settings                                                                              |
 | 1     | RejectInvalidFriendInvites    | ASF'nin geçersiz arkadaş davetlerini yoksaymak yerine reddetmesine neden olur                                                |
 | 2     | RejectInvalidTrades           | ASF'nin geçersiz ticaret tekliflerini yoksaymak yerine reddetmesine neden olur                                               |
 | 4     | RejectInvalidGroupInvites     | ASF'nin geçersiz grup davetlerini yoksaymak yerine reddetmesine neden olur                                                   |
 | 8     | DismissInventoryNotifications | ASF'nin tüm envanter bildirimlerini otomatik olarak kapatmasına neden olur                                                   |
 | 16    | MarkReceivedMessagesAsRead    | ASF'nin alınan tüm mesajları otomatik olarak okundu olarak işaretlemesine neden olur                                         |
 | 32    | MarkBotMessagesAsRead         | ASF'nin diğer ASF botlarından gelen mesajları (aynı örnekte çalışan) otomatik olarak okundu olarak işaretlemesine neden olur |
+| 64    | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                                        |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
-Genel olarak, ASF'den bir bot hesabından bekleneceği gibi, etkinliğiyle ilgili belirli miktarda otomasyon yapmasını beklerseniz, bu özelliği değiştirmek istersiniz, ancak ASF'de kullanılan birincil hesap değil. Bu nedenle, bu özelliği değiştirmek esas olarak alt hesaplar için mantıklıdır, ancak seçili seçenekleri ana hesaplar için de kullanmakta özgürsünüz.
-
-Normal (`None`) ASF davranışı, yalnızca kullanıcının istediği şeyleri otomatikleştirmektir (örneğin, kart çiftçiliği veya `TradingPreferences` içinde ayarlanmışsa `SteamTradeMatcher` tekliflerinin işlenmesi). Bu, en az müdahaleci moddur ve kullanıcıların çoğu için faydalıdır çünkü hesabınız üzerinde tam kontrol sahibi olursunuz ve belirli kapsam dışı etkileşimlere izin verip vermemeye kendiniz karar verebilirsiniz.
+In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 Geçersiz arkadaş daveti, `FamilySharing` iznine ( `SteamUserPermissions` içinde tanımlanmıştır) veya daha üst düzey bir kullanıcıdan gelmeyen bir davettir. Normal moddaki ASF, beklediğiniz gibi bunları yok sayarak size bunları kabul edip etmemekte serbest seçim bırakır. `RejectInvalidFriendInvites`, bu davetlerin otomatik olarak reddedilmesine neden olur ve bu da diğer kişilerin sizi arkadaş listelerine ekleme seçeneğini pratik olarak devre dışı bırakır (çünkü ASF, `SteamUserPermissions` içinde tanımlanan kişiler dışında tüm bu istekleri reddeder). Tüm arkadaş davetlerini açıkça reddetmek istemiyorsanız, bu seçeneği etkinleştirmemelisiniz.
 
@@ -477,6 +476,8 @@ Yeni öğeler almakla ilgili sürekli Steam bildirimlerinden rahatsız olmaya ba
 `MarkReceivedMessagesAsRead`, hem özel hem de grup olmak üzere, ASF'nin çalıştığı hesap tarafından alınan **tüm** mesajları otomatik olarak okundu olarak işaretler. Bu genellikle yalnızca alt hesaplar tarafından, örneğin ASF komutlarını yürütürken sizden gelen "yeni mesaj" bildirimini temizlemek için kullanılmalıdır. Bu seçeneği birincil hesaplar için önermiyoruz, **ASF açık bırakılarak kapatıldığı varsayılarak çevrimdışı olduğunuz sırada gerçekleşenler de dahil olmak üzere** her türlü yeni mesaj bildiriminden kendinizi kesmek istemediğiniz sürece.
 
 `MarkBotMessagesAsRead`, yalnızca bot mesajlarını okundu olarak işaretler. However, keep in mind that when using that option on group chats with your bots and other people, Steam implementation of acknowledging chat message **also** acknowledges all messages that happened **before** the one you decided to mark, so if by any chance you don't want to miss unrelated message that happened in-between, you typically want to avoid using this feature. Obviously, it's also risky when you have multiple primary accounts (e.g. from different users) running in the same ASF instance, as you can also miss their normal out-of-ASF messages.
+
+`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
 
 If you're unsure how to configure this option, it's best to leave it at default.
 
@@ -822,7 +823,7 @@ Varsayılan değeri `null` olan `string` türü. Bu özellik, Steam parolanızı
 
 ### `SteamTradeToken`
 
-Varsayılan değeri `null` olan `string` türü. Botunuz arkadaş listenizde olduğunda, bot ticaret jetonuyla uğraşmadan size hemen bir ticaret gönderebilir, bu nedenle bu özelliği varsayılan `null` değeriyle bırakabilirsiniz. Ancak botunuzu arkadaş listenizde BULUNDURMAMAYA karar verirseniz, bu botun işlem göndermeyi beklediği kullanıcı olarak bir ticaret jetonu oluşturmanız ve doldurmanız gerekecektir. Başka bir deyişle, bu özellik, **bu** bot örneğinin `SteamUserPermissions` içinde `Master` izniyle tanımlanan hesabın ticaret jetonuyla doldurulmalıdır.
+`string` türünde ve varsayılan değeri `null` olan bir özellik. Botunuz arkadaş listenizde olduğunda, bot ticaret jetonuyla uğraşmadan size hemen bir ticaret gönderebilir, bu nedenle bu özelliği varsayılan `null` değeriyle bırakabilirsiniz. Ancak botunuzu arkadaş listenizde BULUNDURMAMAYA karar verirseniz, bu botun işlem göndermeyi beklediği kullanıcı olarak bir ticaret jetonu oluşturmanız ve doldurmanız gerekecektir. Başka bir deyişle, bu özellik, **bu** bot örneğinin `SteamUserPermissions` içinde `Master` izniyle tanımlanan hesabın ticaret jetonuyla doldurulmalıdır.
 
 Jetonunuzu, `Master` iznine sahip oturum açmış kullanıcı olarak bulmak için **[buraya](https://steamcommunity.com/my/tradeoffers/privacy)** gidin ve ticaret URL'nize bir göz atın. Aradığımız jeton, ticaret URL'nizdeki `&token=` kısmından sonraki 8 karakterden oluşur. Bu 8 karakteri `SteamTradeToken` olarak kopyalayıp buraya koymalısınız. Tüm ticaret URL'sini ve `&token=` kısmını değil, yalnızca jetonun kendisini (8 karakter) ekleyin.
 

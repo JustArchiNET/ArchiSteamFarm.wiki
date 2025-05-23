@@ -452,19 +452,18 @@ DIS OPSHUN IZ RECOMMENDD ONLY 4 ALT ACCOUNTS, AS IZ VRY LIKELY DAT U DOAN WANTS 
 
 | VALUE | NAYM                          | DESCRIPSHUN                                                                                         |
 | ----- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| 0     | None                          | NO SPESHUL BOT BEHAVIOUR, TEH LEAST INVASIV MODE, DEFAULT                                           |
+| 0     | None                          | No special bot behaviour, sane default settings                                                     |
 | 1     | RejectInvalidFriendInvites    | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID FREND INVITEZ                                  |
 | 2     | RejectInvalidTrades           | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID TRADE OFFERS                                   |
 | 4     | RejectInvalidGroupInvites     | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID GROUP INVITEZ                                  |
 | 8     | DismissInventoryNotifications | WILL CAUSE ASF 2 AUTOMATICALLY DISMIS ALL INVENTORY NOTIFICASHUNS                                   |
 | 16    | MarkReceivedMessagesAsRead    | WILL CAUSE ASF 2 AUTOMATICALLY MARK ALL RECEIVD MESAGEZ AS READ                                     |
 | 32    | MarkBotMessagesAsRead         | WILL CAUSE ASF 2 AUTOMATICALLY MARK MESAGEZ FRUM OTHR ASF BOTS (RUNNIN IN DA SAME INSTANCE) AS READ |
+| 64    | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                               |
 
 PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
-IN GENERAL U WANTS 2 MODIFY DIS PROPERTY IF U EXPECT FRUM ASF 2 DO CERTAIN AMOUNT OV AUTOMASHUN RELATD 2 ITZ ACTIVITY, AS ITD BE EXPECTD FRUM BOT AKOWNT, BUT NOT PRIMARY AKOWNT USD IN ASF. THEREFORE, CHANGIN DIS PROPERTY MAKEZ SENSE MAINLY 4 ALT ACCOUNTS, ALTHOUGH URE FREE 2 USE SELECTD OPSHUNS 4 MAIN ACCOUNTS AS WELL.
-
-NORMAL (`None`) ASF BEHAVIOUR IZ 2 ONLY AUTOMATE THINGS DAT USR WANTS (E.G. CARDZ FARMIN OR `SteamTradeMatcher` OFFERS PROCESIN, IF SET IN `TradingPreferences`). DIS AR TEH TEH LEAST INVASIV MODE, AN IZ BENEFISHUL 2 MAJORITY OV USERS SINCE U REMAIN IN FULL CONTROL OVAR UR AKOWNT AN U CAN DECIDE YOURSELF WHETHR 2 ALLOW CERTAIN OUT-OV-SCOPE INTERACSHUNS, OR NOT.
+In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 INVALID FREND INVITE IZ AN INVITE DAT DOESNT COME FRUM USR WIF `FamilySharing` PERMISHUN (DEFIND IN `SteamUserPermissions`) OR ABOOV. ASF IN NORMAL MODE IGNOREZ DOSE INVITEZ, AS UD EXPECT, GIVIN U FREE CHOICE WHETHR 2 ACCEPT THEM, OR NOT. `RejectInvalidFriendInvites` WILL CAUSE DOSE INVITEZ 2 BE AUTOMATICALLY REJECTD, WHICH WILL PRACTICALLY DISABLE OPSHUN 4 OTHR PEEPS 2 ADD U 2 THEIR FREND LIST (AS ASF WILL DENY ALL SUCH REQUESTS, APART FRUM PEEPS DEFIND IN `SteamUserPermissions`). UNLES U WANTS 2 OUTRIGHT DENY ALL FREND INVITEZ, U SHOULDNT ENABLE DIS OPSHUN.
 
@@ -477,6 +476,8 @@ INVALID GROUP INVITE IZ AN INVITE DAT DOESNT COME FRUM `SteamMasterClanID` GROUP
 `MarkReceivedMessagesAsRead` WILL AUTOMATICALLY MARK **ALL** MESAGEZ BEAN RECEIVD BY TEH AKOWNT ON WHICH ASF IZ RUNNIN, BOTH PRIVATE AN GROUP, AS READ. DIS TYPICALLY SHUD BE USD BY ALT ACCOUNTS ONLY IN ORDR 2 CLEAR "NEW MESAGE" NOTIFICASHUN COMIN E.G. FRUM U DURIN EXECUTIN ASF COMMANDZ. WE DO NOT RECOMMEND DIS OPSHUN 4 PRIMARY ACCOUNTS, UNLES U WANTS 2 CUT YOURSELF FRUM ANY KIND OV NEW MESAGEZ NOTIFICASHUNS, **INCLUDIN** DOSE DAT HAPPEND WHILE U WUZ OFFLINE, ASSUMIN DAT ASF WUZ STILL LEFT OPEN DISMISIN IT.
 
 `MarkBotMessagesAsRead` WERKZ IN SIMILAR MANNR BY MARKIN ONLY BOT MESAGEZ AS READ. HOWEVR, KEEP IN MIND DAT WHEN USIN DAT OPSHUN ON GROUP CHATS WIF UR BOTS AN OTHR PEEPS, STEAM IMPLEMENTASHUN OV ACKNOWLEDGIN CHAT MESAGE **ALSO** ACKNOWLEDGEZ ALL MESAGEZ DAT HAPPEND **BEFORE** TEH WAN U DECIDD 2 MARK, SO IF BY ANY CHANCE U DOAN WANTS 2 MIS UNRELATD MESAGE DAT HAPPEND IN-TWEEN, U TYPICALLY WANTS 2 AVOID USIN DIS FEACHUR. OBVIOUSLY, IZ ALSO RISKY WHEN U HAS MULTIPLE PRIMARY ACCOUNTS (E.G. FRUM DIFFERENT USERS) RUNNIN IN DA SAME ASF INSTANCE, AS U CAN ALSO MIS THEIR NORMAL OUT-OV-ASF MESAGEZ.
+
+`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
 
 IF URE UNSURE HOW 2 CONFIGURE DIS OPSHUN, IZ BEST 2 LEEF IT AT DEFAULT.
 

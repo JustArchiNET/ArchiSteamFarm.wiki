@@ -452,19 +452,18 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
 
 | 值  | 名稱                            | 描述                                                                                                       |
 | -- | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 0  | None                          | 沒有特殊的機械人行為，最少侵入模式，預設值                                                                                    |
+| 0  | None                          | No special bot behaviour, sane default settings                                                          |
 | 1  | RejectInvalidFriendInvites    | 將導致 ASF 拒絕（而不是忽略）無效的好友邀請                                                                                 |
 | 2  | RejectInvalidTrades           | 將導致 ASF 拒絕（而不是忽略）無效的交易報價                                                                                 |
 | 4  | RejectInvalidGroupInvites     | 將導致 ASF 拒絕（而不是忽略）無效的群組邀請                                                                                 |
 | 8  | DismissInventoryNotifications | 將導致 ASF 自動關閉所有庫存通知                                                                                       |
 | 16 | MarkReceivedMessagesAsRead    | 將導致 ASF 自動標記所有消息為已讀                                                                                      |
 | 32 | MarkBotMessagesAsRead         | Will cause ASF to automatically mark messages from other ASF bots (running in the same instance) as read |
+| 64 | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                    |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項。
 
-一般情況下，如果您希望ASF執行與其活動相關的一定數量的自動化，則需要修改此屬性，因為它可能來自機械人帳戶，而不是ASF中使用的主要帳戶。 因此，更改此屬性主要適用於備用帳戶，儘管您也可以自由使用主帳戶的選定選項。
-
-Normal (`None`) ASF behaviour is to only automate things that user wants (e.g. cards farming or `SteamTradeMatcher` offers processing, if set in `TradingPreferences`). 這是最少侵入性的模式，它對大多數用戶都有好處，因為您可以完全控制您的帳戶，並且您可以決定是否允許某些超出範圍的交互。
+In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 無效好友邀請是來自對當前帳戶不具有` FamilySharing `權限（在` SteamUserPermissions `中定義）或更高權限的用戶的好友邀請。 正常模式下的 ASF 會忽略這些邀請，正如您所期望的那樣，讓您可以自由選擇是否接受這些邀請。 啟用` RejectInvalidFriendInvites `會導致這些邀請被自動拒絕，這實際上會禁用其他人將您添加到他們的朋友列表（因為ASF將拒絕所有此類請求，除了` SteamUserPermissions中指定的人員`）。 除非您想徹底拒絕所有好友邀請，否則您不應啟用此選項。
 
@@ -477,6 +476,8 @@ Normal (`None`) ASF behaviour is to only automate things that user wants (e.g. c
 `MarkReceivedMessagesAsRead` will automatically mark **all** messages being received by the account on which ASF is running, both private and group, as read. 這通常僅應由備用帳戶使用，以便清除“新消息”通知，例如： 在執行ASF命令時從您那裡收到的消息。 我們不建議將此選項用於主要帳戶，除非您希望自己避免收到任何類型的新郵件通知，**包括**您在離線時，ASF仍處於開放狀態而不予理會的通知。
 
 `MarkBotMessagesAsRead` works in a similar manner by marking only bot messages as read. However, keep in mind that when using that option on group chats with your bots and other people, Steam implementation of acknowledging chat message **also** acknowledges all messages that happened **before** the one you decided to mark, so if by any chance you don't want to miss unrelated message that happened in-between, you typically want to avoid using this feature. Obviously, it's also risky when you have multiple primary accounts (e.g. from different users) running in the same ASF instance, as you can also miss their normal out-of-ASF messages.
+
+`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
 
 如果您不確定如何配置此選項，最好將其保留為預設值。
 

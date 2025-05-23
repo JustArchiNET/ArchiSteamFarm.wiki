@@ -102,7 +102,7 @@ ASF是個C#程式，需要.NET環境來執行。 從.NET 6.0開始，Android就�
 
 最好的方法是設定&#8203;**[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#gamesplayedwhileidle閒置時掛卡的遊戲)**&#8203;設定屬性，ASF會在無卡可掛時掛您所選的AppID。 若您希望在其他遊戲仍未掛完卡時，也始終掛您所指定的遊戲，那麼您可以設定&#8203;**[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#farmingpreferences掛卡偏好)**&#8203;，這樣ASF就只會掛那些您明確設定出的遊戲；或設定&#8203;**[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#farmingpreferences掛卡偏好)**&#8203;暫停掛卡模組，直到您取消暫停。
 
-或者，您也可以使用&#8203;**[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW##指令-1)**&#8203;指令，來使ASF開始掛您所選的遊戲。 但請注意，&#8203;`play`&#8203;只應在您需要臨時掛遊戲時使用，因為它並不是個持續指令，若ASF遇到例如像Steam網路斷線等情形，就會恢復成預設狀態。 因此，我們建議您使用&#8203;`GamesPlayedWhileIdle`&#8203;，除非您確實想在短時間內掛您選擇的遊戲，然後再恢復成一般的掛卡流程。
+您也可以使用&#8203;**[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW#指令-1)**&#8203;指令，來使ASF掛您所指定的遊戲。 但請注意，&#8203;`play`&#8203;只應在您需要臨時掛遊戲時使用，因為它並不是個持續指令，若ASF遇到例如像Steam網路斷線等情形，就會恢復成預設狀態。 因此，我們建議您使用&#8203;`GamesPlayedWhileIdle`&#8203;，除非您確實想在短時間內掛您選擇的遊戲，然後再恢復成一般的掛卡流程。
 
 ---
 

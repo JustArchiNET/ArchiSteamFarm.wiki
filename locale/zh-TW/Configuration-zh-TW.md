@@ -450,21 +450,20 @@ Bot設定檔具有以下結構：
 
 `byte flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性定義了在各種事件中ASF的自動化行為，定義如下：
 
-| 值  | 名稱                                     | 描述                                     |
-| -- | -------------------------------------- | -------------------------------------- |
-| 0  | 無                                      | 無特殊Bot行為，帳號控制最少，預設值                    |
-| 1  | RejectInvalidFriendInvites（拒絕無效好友邀請）   | 使ASF拒絕（而非忽略）無效的好友邀請                    |
-| 2  | RejectInvalidTrades（拒絕無效交易提案）          | 使ASF拒絕（而非忽略）無效的交易提案                    |
-| 4  | RejectInvalidGroupInvites（拒絕無效群組邀請）    | 使ASF拒絕（而非忽略）無效的群組邀請                    |
-| 8  | DismissInventoryNotifications（取消物品庫通知） | 使ASF自動取消所有物品庫通知                        |
-| 16 | MarkReceivedMessagesAsRead（將收到的訊息已讀）   | 使ASF自動將所有收到的訊息標示成已讀                    |
-| 32 | MarkBotMessagesAsRead（將Bot訊息已讀）        | 使ASF自動將所有從其他（執行於同一實例中的）ASF Bot的訊息標示成已讀 |
+| 值  | 名稱                                     | 描述                                                    |
+| -- | -------------------------------------- | ----------------------------------------------------- |
+| 0  | 無                                      | No special bot behaviour, sane default settings       |
+| 1  | RejectInvalidFriendInvites（拒絕無效好友邀請）   | 使ASF拒絕（而非忽略）無效的好友邀請                                   |
+| 2  | RejectInvalidTrades（拒絕無效交易提案）          | 使ASF拒絕（而非忽略）無效的交易提案                                   |
+| 4  | RejectInvalidGroupInvites（拒絕無效群組邀請）    | 使ASF拒絕（而非忽略）無效的群組邀請                                   |
+| 8  | DismissInventoryNotifications（取消物品庫通知） | 使ASF自動取消所有物品庫通知                                       |
+| 16 | MarkReceivedMessagesAsRead（將收到的訊息已讀）   | 使ASF自動將所有收到的訊息標示成已讀                                   |
+| 32 | MarkBotMessagesAsRead（將Bot訊息已讀）        | 使ASF自動將所有從其他（執行於同一實例中的）ASF Bot的訊息標示成已讀                |
+| 64 | DisableIncomingTradesParsing           | Will cause ASF to never process incoming trade offers |
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
-在一般情形下，若您想要ASF有一定的自動化行為，像使用Bot帳號，而不是ASF主要帳號的那樣，就需要更改本屬性。 因此，本屬性主要用於小號，但您仍可在主要帳號上使用所選選項。
-
-一般（&#8203;`None`&#8203;）模式的ASF行為只是將使用者所想要的自動化（例如自動掛卡或進行&#8203;`SteamTradeMatcher`&#8203;交易，如果在&#8203;`TradingPreferences`&#8203;中有設定）。 這是對帳號控制最少的模式，並對大多數使用者來說都不錯，因為您可以完全控制您的帳號，且能自行決定是否允許某些超出範圍的交互行為。
+In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 無效的好友邀請是指由不具&#8203;`FamilySharing`&#8203;或更高權限（定義於&#8203;`SteamUserPermissions`&#8203;）的使用者所發出的好友邀請。 如您所預期的那樣，一般模式下的ASF會忽略這些邀請，給予您自由選擇是否接受邀請的空間。 `RejectInvalidFriendInvites`&#8203;會使這些邀請被自動拒絕，實際上這會阻止其他人將您加入至他們的好友清單中（因為ASF會拒絕所有這類請求，除非他們在&#8203;`SteamUserPermissions`&#8203;中有被定義）。 除非您想要徹底拒絕所有好友邀請，否則您不應啟用本選項。
 
@@ -477,6 +476,8 @@ Bot設定檔具有以下結構：
 `MarkReceivedMessagesAsRead`&#8203;會自動將ASF執行的帳號所收到的&#8203;**所有**&#8203;訊息標示成已讀，包含私人及群組聊天。 這通常只應由小號所使用，以清除例如在執行ASF指令期間來自您的「新訊息」通知。 我們不建議在主要帳號上使用本選項，除非您希望能隔絕所有種類的訊息通知，&#8203;**包含**&#8203;在您離線時的通知，ASF仍會清除它們。
 
 `MarkBotMessagesAsRead`&#8203;以類似的方式運作，但只會將Bot的訊息標示成已讀。 但請注意，在使用本選項時，若您的Bot與其他人都在群組聊天中，已知Steam在將聊天訊息標示成已讀時，&#8203;**也**&#8203;會將&#8203;**該訊息前的**&#8203;訊息標示成已讀，所以如果您不想要錯過在這期間的其他訊息，就應該避免使用本功能。 很顯然，當您在同一個ASF實例上執行多個主要帳號（例如其他使用者的帳號）時也是有風險的，因為您可能會錯過正常的無關ASF的訊息。
+
+`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
 
 若您不確定如何設定本選項，最好保留預設值。
 
