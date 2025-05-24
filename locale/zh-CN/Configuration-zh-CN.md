@@ -450,20 +450,20 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
 
 这是一个默认值为 `0` 的 `byte flags` 类型属性。 该属性定义 ASF 机器人在各种事件中的自动化行为，可选项如下：
 
-| 值  | 名称                            | 描述                                                    |
-| -- | ----------------------------- | ----------------------------------------------------- |
-| 0  | None                          | No special bot behaviour, sane default settings       |
-| 1  | RejectInvalidFriendInvites    | 使 ASF 拒绝（而不是忽略）无效的好友邀请                                |
-| 2  | RejectInvalidTrades           | 使 ASF 拒绝（而不是忽略）无效的交易报价                                |
-| 4  | RejectInvalidGroupInvites     | 使 ASF 拒绝（而不是忽略）无效的组邀请                                 |
-| 8  | DismissInventoryNotifications | 使 ASF 自动去除所有库存通知                                      |
-| 16 | MarkReceivedMessagesAsRead    | 使 ASF 自动将所有消息标记为已读                                    |
-| 32 | MarkBotMessagesAsRead         | 使 ASF 自动将来自其他 ASF 机器人（同一个实例下）的消息标记为已读                 |
-| 64 | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers |
+| 值  | 名称                            | 描述                                    |
+| -- | ----------------------------- | ------------------------------------- |
+| 0  | None                          | 无特殊机器人行为，合理的默认配置                      |
+| 1  | RejectInvalidFriendInvites    | 使 ASF 拒绝（而不是忽略）无效的好友邀请                |
+| 2  | RejectInvalidTrades           | 使 ASF 拒绝（而不是忽略）无效的交易报价                |
+| 4  | RejectInvalidGroupInvites     | 使 ASF 拒绝（而不是忽略）无效的组邀请                 |
+| 8  | DismissInventoryNotifications | 使 ASF 自动去除所有库存通知                      |
+| 16 | MarkReceivedMessagesAsRead    | 使 ASF 自动将所有消息标记为已读                    |
+| 32 | MarkBotMessagesAsRead         | 使 ASF 自动将来自其他 ASF 机器人（同一个实例下）的消息标记为已读 |
+| 64 | DisableIncomingTradesParsing  | 使 ASF 永不处理收到的交易报价                     |
 
 请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 如果您想了解更多，请阅读 **[JSON 映射](#json-映射)**。 不启用任何 Flag 即为 `None` 选项。
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+一般来说，如果您希望调整各种与机器人动态相关的自动化设置，就需要修改这个属性。 默认的配置使 ASF 对帐户的影响最小，只允许不违背用户意愿的、有益的自动化操作。
 
 无效的好友邀请指的是来自于没有 `FamilySharing` 或更高权限（在 `SteamUserPermissions` 中定义）的用户发来的好友邀请。 在标准模式下，ASF 会如您所期望的那样忽略这些邀请，您可以自行选择是否接受这些邀请。 `RejectInvalidFriendInvites` 会导致这些邀请被自动拒绝，这实际上阻止了其他人将您添加到好友列表（因为 ASF 会拒绝这些邀请，除非对方在您定义的 `SteamUserPermissions` 列表中）。 除非您想要完全拒绝所有好友邀请，否则不应该启用此选项。
 
@@ -477,7 +477,7 @@ In general you want to modify this property if you expect to change various auto
 
 `MarkBotMessagesAsRead` 的运作方式很相似，但只会将机器人的消息标记为已读。 但要注意的是，如果您的机器人和其他人都在群组聊天中，Steam 在将一条消息标记为已读时，**同样**会标记此消息**之前**的所有消息，所以如果您不希望错过这之间的其他消息，就不应该启用此功能。 显然，如果您在同一个 ASF 实例上运行了多个主帐户（例如，属于其他人的帐户），也可能会出现问题，因为您有可能错过正常的、与 ASF 无关的消息。
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing` 会阻止 ASF 解析任何收到的交易报价，这意味着所有与其相关的交易功能都不可用。 因为 ASF 默认在影响最小的模式下工作，只接受权限达到 `Master` 或以上用户的交易报价，并忽略其他交易报价——所以默认会启用交易报价解析。 对于希望不产生额外交易报价请求/开销的用户来说，这样设置很合理，能够完全禁用整个处理逻辑，例如，他们知道机器人永远不会收到 Master 交易报价，也就完全不需要 ASF 参与交易活动。 请注意，指定此选项将禁用所有其他依赖接收交易的选项，例如 `AcceptDonations` 或 `SteamTradeMatcher`——自定义插件也无法以常规方式处理收到的交易报价。
 
 如果您不确定如何配置此选项，最好将其保留为默认值。
 
