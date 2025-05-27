@@ -452,18 +452,18 @@ Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Bot-
 
 | Wert | Name                          | Beschreibung                                                                                                          |
 | ---- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 0    | None                          | No special bot behaviour, sane default settings                                                                       |
+| 0    | None                          | Kein spezielles Bot-Verhalten, vernünftige Standardeinstellungen                                                      |
 | 1    | RejectInvalidFriendInvites    | Führt dazu, dass ASF ungültige Freundschaftseinladungen ablehnt (anstatt sie zu ignorieren)                           |
 | 2    | RejectInvalidTrades           | Wird ASF dazu veranlassen, ungültige Handelsangebote abzulehnen (anstatt sie zu ignorieren)                           |
 | 4    | RejectInvalidGroupInvites     | Führt dazu, dass ASF ungültige Gruppeneinladungen ablehnt (anstatt sie zu ignorieren)                                 |
 | 8    | DismissInventoryNotifications | Veranlasst ASF dazu, alle Inventar-Benachrichtigungen automatisch zu entfernen                                        |
 | 16   | MarkReceivedMessagesAsRead    | Führt dazu, dass ASF automatisch alle empfangenen Nachrichten als gelesen markiert                                    |
 | 32   | MarkBotMessagesAsRead         | Bewirkt, dass ASF Nachrichten von anderen ASF-Bots automatisch als gelesen markiert (ausgeführt in derselben Instanz) |
-| 64   | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                                 |
+| 64   | DisableIncomingTradesParsing  | Bewirkt, dass ASF eingehende Handelsangebote niemals bearbeitet                                                       |
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+Im Allgemeinen möchten Sie diese Eigenschaft ändern, wenn Sie erwarten, verschiedene Automatisierungseinstellungen im Zusammenhang mit seiner Aktivität zu ändern. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 Eine ungültige Freundschaftseinladung ist eine Einladung, die nicht vom Benutzer mit `FamilySharing` Berechtigung (definiert in `SteamUserPermissions`) oder höher kommt. ASF ignoriert diese Einladungen im normalen Modus, wie Sie es erwarten würden, und gibt Ihnen die freie Wahl, ob Sie diese annehmen möchten. `RejectInvalidFriendInvites` führt dazu, dass diese Einladungen automatisch abgelehnt werden, was die Option für andere Personen, Sie zu Ihrer Freundesliste hinzuzufügen, praktisch deaktiviert (da ASF alle diese Anfragen ablehnt, mit Ausnahme der in `SteamUserPermissions` definierten Personen). Wenn Sie nicht alle Freundeseinladungen direkt ablehnen möchten, sollten Sie diese Option nicht aktivieren.
 
