@@ -1,27 +1,27 @@
-# ゲームのバックグラウンド有効化
+# バックグラウンドゲーム有効化
 
-Background games redeemer is a special built-in ASF feature that allows you to import given set of Steam cd-keys (together with their names) to be redeemed in the background. This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit `RateLimited` **[status](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)** before you're done with your entire batch.
+バックグラウンドゲーム有効化機能は、ASFに組み込まれた特別な機能で、指定されたSteamCDキーのセット（名前と一緒に）をバックグラウンドで有効化することができます。 この機能は、有効化するキーが大量にあり、全てのバッチを処理する前に確実に`RateLimited`**[ステータス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)**に到達してしまう場合に特に有用です。
 
-Background games redeemer is made to have a single bot scope, which means that it does not make use of `RedeemingPreferences`. This feature can be used together with (or instead of) `redeem` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, if needed.
+バックグラウンドゲーム有効化機能は単一ボットスコープで動作するように設計されており、`RedeemingPreferences`を使用しません。 この機能は、必要に応じて`redeem`**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**と組み合わせて（または代わりに）使用することができます。
 
 ---
 
-## Import
+## インポート
 
-The import process can be done through two ways - either by using a file, or IPC.
+インポート処理は、ファイルを使用するかIPCを使用するかの2つの方法で実行できます。
 
-### File
+### ファイル
 
-ASF will recognize in its `config` directory a file named `BotName.keys` where `BotName` is the name of your bot. That file has expected and fixed structure of name of the game with cd-key, separated from each other by a tab character and ending with a newline to indicate the next entry. If multiple tabs are used, then first entry is considered game's name, last entry is considered a cd-key, and everything in-between is ignored. For example:
+ASFは`config`ディレクトリ内で`BotName.keys`という名前のファイルを認識します。 このファイルは、ゲーム名とCDキーが決められた構造で記述され、お互いにタブ文字で区切られ、改行で終わって次のエントリを示します。 複数のタブが使用される場合、最初のエントリはゲーム名、最後のエントリはCDキー、その間にあるものは無視されます。 例：
 
 ```text
 POSTAL 2    ABCDE-EFGHJ-IJKLM
 Domino Craft VR 12345-67890-ZXCVB
 A Week of Circus Terror POIUY-KJHGD-QWERT
-Terraria    ThisIsIgnored   ThisIsIgnoredToo    ZXCVB-ASDFG-QWERT
+Terraria    これは無視される   これも無視される    ZXCVB-ASDFG-QWERT
 ```
 
-Alternatively, you're also able to use keys only format (still with a newline between each entry). ASF in this case will use Steam's response (if possible) to fill the right name. For any kind of keys tagging, we recommend that you name your keys yourself, as packages being redeemed on Steam do not have to follow logic of games that they're activating, so depending on what the developer has put, you may see correct game names, custom package names (e.g. Humble Indie Bundle 18) or outright wrong and potentially even malicious ones (e.g. Half-Life 4).
+または、キーのみの形式を使用することもできます（各エントリ間に改行は必要）。 この場合、ASFはSteamの応答を使用して（可能であれば）適切な名前を埋めます。 任意の種類のキータグ付けについては、Steamで有効化されるパッケージは有効化するゲームのロジックに従う必要がないため、キーに自分で名前を付けることをお勧めします。 開発者が設定した内容によっては、正しいゲーム名、カスタムパッケージ名（例：Humble Indie Bundle 18）、あるいは完全に間違った、場合によっては悪意のある名前（例：Half-Life 4）が表示される可能性があります。
 
 ```text
 ABCDE-EFGHJ-IJKLM
@@ -30,40 +30,40 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Regardless which format you've decided to stick with, ASF will import your `keys` file, either on bot startup, or later during execution. After successful parse of your file and eventual omit of invalid entries, all properly detected games will be added to the background queue, and the `BotName.keys` file itself will be removed from `config` directory.
+どちらの形式を選択したかに関わらず、ASFはボット起動時または実行中に`keys`ファイルをインポートします。 ファイルの正常な解析と無効なエントリの除外の後、正しく検出されたゲームはすべてバックグラウンドキューに追加され、`BotName.keys`ファイル自体は`config`ディレクトリから削除されます。
 
 ### プロセス間通信
 
-In addition to using keys file mentioned above, ASF also exposes `GamesToRedeemInBackground` **[ASF API endpoint](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** which can be executed by any IPC tool, including our ASF-ui. Using IPC could be more powerful, as you can do appropriate parsing yourself, such as using a custom delimiter instead of being forced to a tab character, or even introducing your entirely own customized keys structure.
+上記のキーファイルの使用に加えて、ASFは`GamesToRedeemInBackground`**[ASF APIエンドポイント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)**も公開しており、ASF-uiを含む任意のIPCツールで実行できます。 IPCを使用する方が強力な場合があります。 タブ文字に強制されることなくカスタム区切り文字を使用するなど、適切な解析を自分で行ったり、完全に独自のカスタマイズされたキー構造を導入したりできるためです。
 
 ---
 
-## Queue
+## キュー
 
-Once games are successfully imported, they're added to the queue. ASF automatically goes through its background queue as long as bot is connected to Steam network, and the queue is not empty. A key that was attempted to be redeemed and did not result in `RateLimited` is removed from the queue, with its status properly written to a file in `config` directory - either `BotName.keys.used` if the key was used in the process (e.g. `NoDetail`, `BadActivationCode`, `DuplicateActivationCode`), or `BotName.keys.unused` otherwise. ASF intentionally uses your provided game's name since key is not guaranteed to have a meaningful name returned by Steam network - this way you can tag your keys using even custom names if needed/wanted.
+ゲームが正常にインポートされると、キューに追加されます。 ボットがSteamネットワークに接続され、キューが空でない限り、ASFは自動的にバックグラウンドキューを処理します。 有効化を試行され、`RateLimited`にならなかったキーはキューから削除され、そのステータスは`config`ディレクトリ内のファイルに適切に記録されます。 キーがプロセスで使用された場合（例：`NoDetail`、`BadActivationCode`、`DuplicateActivationCode`）は`BotName.keys.used`に、そうでなければ`BotName.keys.unused`に記録されます。 ASFは、キーがSteamネットワークから返される有意義な名前を持つことが保証されていないため、意図的に提供されたゲーム名を使用します。 この方法により、必要/希望に応じてカスタム名を使用してキーにタグを付けることができます。
 
-If during the process our account hits `RateLimited` status, the queue is temporarily suspended for a full hour in order to wait for cooldown to disappear. Afterwards, the process continues where it left, until the entire queue is empty or another `RateLimited` occurs.
+プロセス中にアカウントが`RateLimited`ステータスに到達した場合、クールダウンが消えるのを待つために、キューは1時間完全に一時停止されます。 その後、キュー全体が空になるか、別の`RateLimited`が発生するまで、プロセスは中断したところから続行されます。
 
 ---
 
 ## 例
 
-Let's assume that you have a list of 100 keys. Firstly you should create a new `BotName.keys.new` file in ASF `config` directory. We appended `.new` extension in order to let ASF know that it shouldn't pick up this file immediately the moment it's created (as it's new empty file, not ready for import yet).
+100個のキーのリストがあると仮定しましょう。 まず、ASFの`config`ディレクトリに新しい`BotName.keys.new`ファイルを作成する必要があります。 ASFが作成された瞬間にこのファイルを取得しないようにするために`.new`拡張子を追加しました（新しい空のファイルでまだインポートの準備ができていないため）。
 
-Now you can open our new file and copy-paste list of our 100 keys there, fixing the format if needed. After fixes our `BotName.keys.new` file will have exactly 100 (or 101, with last newline) lines, each line having a structure of `GameName\tcd-key\n`, where `\t` is tab character and `\n` is newline.
+新しいファイルを開いて、100個のキーのリストをコピー＆ペーストし、必要に応じて形式を修正できます。 修正後、`BotName.keys.new`ファイルは正確に100行（または最後の改行で101行）になり、各行は`GameName\tcd-key\n`の構造を持ちます。
 
-You're now ready to rename this file from `BotName.keys.new` to `BotName.keys` in order to let ASF know that it's ready to be picked up. The moment you do this, ASF will automatically import the file (without a need of restart) and delete it afterwards, confirming that all our games were parsed and added to the queue.
+ASFが取得する準備ができていることを知らせるために、このファイルを`BotName.keys.new`から`BotName.keys`に名前を変更する準備が整いました。 これを行った瞬間、ASFは自動的にファイルをインポートし（再起動の必要なし）、その後削除して、すべてのゲームが解析されキューに追加されたことを確認します。
 
-Instead of using `BotName.keys` file, you could also use IPC API endpoint, or even combining both if you want to.
+`BotName.keys`ファイルを使用する代わりに、IPC APIエンドポイントを使用することも、必要に応じて両方を組み合わせることもできます。
 
-After some time, `BotName.keys.used` and `BotName.keys.unused` files will be generated. Those files contain results of our redeeming process. For example, you could rename `BotName.keys.unused` into `BotName2.keys` file and therefore submit our unused keys for some other bot, since previous bot didn't make use of those keys himself. Or you could simply copy-paste unused keys to some other file and keep it for later, your call. Keep in mind that as ASF goes through the queue, new entries will be added to our output `used` and `unused` files, therefore it's recommended to wait for the queue to be fully emptied before making use of them. If you absolutely must access those files before queue is fully emptied, you should firstly **move** output file you want to access to some other directory, **then** parse it. This is because ASF can append some new results while you're doing your thing, and that could potentially lead to loss of some keys if you read a file having e.g. 3 keys inside, then delete it, totally missing the fact that ASF added 4 other keys to your removed file in the meantime. If you want to access those files, ensure to move them away from ASF `config` directory before reading them, for example by rename.
+しばらくすると、`BotName.keys.used`と`BotName.keys.unused`ファイルが生成されます。 これらのファイルには有効化プロセスの結果が含まれています。 例えば、`BotName.keys.unused`を`BotName2.keys`ファイルに名前変更して、前のボットがそれらのキーを使用しなかったため、未使用のキーを他のボットに送信することができます。 または、未使用のキーを他のファイルにコピー＆ペーストして後で保管することもできます、あなた次第です。 ASFがキューを処理する際、新しいエントリが出力の`used`と`unused`ファイルに追加されるため、それらを使用する前にキューが完全に空になるまで待つことをお勧めします。 キューが完全に空になる前にこれらのファイルにアクセスする必要がある場合は、まずアクセスしたい出力ファイルを他のディレクトリに**移動**し、**その後**解析する必要があります。 これは、あなたが作業をしている間にASFが新しい結果を追加する可能性があり、例えば3つのキーが含まれているファイルを読み取って削除し、その間にASFが削除されたファイルに4つの他のキーを追加したという事実を完全に見逃すことで、一部のキーが失われる可能性があるためです。 これらのファイルにアクセスしたい場合は、読み取る前にASFの`config`ディレクトリから移動させるようにしてください（例：名前変更によって）。
 
-It's also possible to add extra games to import while having some games already in our queue, by repeating all above steps. ASF will properly add our extra entries to already-ongoing queue and deal with it eventually.
+既にキューにいくつかのゲームがある状態で、上記のすべての手順を繰り返すことで、インポートする追加のゲームを追加することも可能です。 ASFは追加のエントリを既に進行中のキューに適切に追加し、最終的にそれを処理します。
 
 ---
 
-## Remarks
+## 備考
 
-Background keys redeemer uses `OrderedDictionary` under the hood, which means that your cd-keys will have preserved order as they were specified in the file (or IPC API call). This means that you can (and should) provide a list where given cd-key can only have direct dependencies on cd-keys listed above, but not below. For example, this means that if you have DLC `D` that requires game `G` to be activated firstly, then cd-key for game `G` should **always** be included before cd-key for DLC `D`. Likewise, if DLC `D` would have dependencies on `A`, `B` and `C`, then all 3 should be included before (in any order, unless they have dependencies on their own).
+バックグラウンドキー有効化機能は内部で`OrderedDictionary`を使用しており、ファイル（またはIPC API呼び出し）で指定された順序でCDキーが保持されることを意味します。 つまり、指定されたCDキーが上にリストされているCDキーに対してのみ直接的な依存関係を持ち、下にあるものには持たないリストを提供できる（そして提供すべき）ということです。 例えば、ゲーム`G`を最初にアクティベートする必要があるDLC `D`がある場合、ゲーム`G`のCDキーは**常に**DLC `D`のCDキーより前に含まれる必要があります。 同様に、DLC `D`が`A`、`B`、`C`に依存している場合、3つすべてが前に含まれる必要があります（それら自体が依存関係を持たない限り、任意の順序で）。
 
-Not following the scheme above will result in your DLC not being activated with `DoesNotOwnRequiredApp`, even if your account would be eligible for activating it after going through its entire queue. If you want to avoid that then you must make sure that your DLC is always included after the base game in your queue.
+上記のスキームに従わないと、アカウントがキュー全体を通過した後にアクティベートする資格があるにも関わらず、DLCが`DoesNotOwnRequiredApp`でアクティベートされません。 それを避けたい場合は、DLCが常にキュー内のベースゲームの後に含まれるようにする必要があります。
