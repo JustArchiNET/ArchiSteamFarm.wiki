@@ -10,7 +10,7 @@ ASF already tries to prefer performance when it comes to general balanced tuning
 
 ## Runtime tuning (advanced)
 
-Below tricks **involve serious memory and startup time increase** and should therefore be used with caution.
+Below tricks **involve serious memory increase** and should therefore be used with caution.
 
 The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
 
