@@ -1,48 +1,48 @@
 # 取引
 
-ASF includes support for Steam non-interactive (offline) trades. Both receiving (accepting/declining) as well as sending trades is available right away and doesn't require special configuration, but obviously requires unrestricted Steam account (the one that spent 5$ in the store already). Only limited trading functionality is available for restricted accounts.
+ASFは、Steamの非対話型（オフライン）取引をサポートしています。 受信（承認/拒否）および送信の両方の取引がすぐに利用可能で、特別な設定は不要ですが、当然ながら制限のないSteamアカウント（すでにストアで5ドル以上消費しているアカウント）が必要です。 制限付きアカウントでは、利用できる取引機能が一部に限られます。
 
 ---
 
-## Logic
+## ロジック
 
-ASF will always accept all trades, regardless of items, sent from user with `Master` (or higher) access to the bot. This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
+ASFは、`Master`（またはそれ以上）のアクセス権を持つユーザーから送信された取引は、アイテムの内容に関わらず常に承認します。 これにより、ボットインスタンスで集めたSteamカードを簡単に回収できるだけでなく、ボットがインベントリに保管しているSteamアイテム（CS:GOなど他のゲームのアイテムも含む）を簡単に管理できます。
 
-ASF will reject trade offer, regardless of content, from any (non-master) user that is blacklisted from trading module. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. This should work as an alternative to standard user block offered by Steam - use with caution.
+ASFは、取引モジュールからブラックリストに登録された（マスター以外の）ユーザーからの取引オファーは、内容に関わらず拒否します。 ブラックリストは標準の`BotName.db`データベースに保存され、`tb`、`tbadd`、`tbrm`**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**で管理できます。 これはSteamが提供する標準のユーザーブロックの代替として機能しますが、慎重に使用してください。
 
-ASF will accept all `loot`-like trades being sent across bots, unless `DontAcceptBotTrades` is specified in `TradingPreferences`. In short, default `TradingPreferences` of `None` will cause ASF to automatically accept trades from user with `Master` access to the bot (explained above), as well as all donation trades from other bots that are taking part in ASF process. If you want to disable donation trades from other bots, then that's what `DontAcceptBotTrades` in your `TradingPreferences` is for.
+ASFは、`TradingPreferences`で`DontAcceptBotTrades`が指定されていない限り、ボット間で送信されるすべての`loot`系の取引も承認します。 つまり、デフォルトの`TradingPreferences`である`None`では、ASFはボットへの`Master`アクセス権を持つユーザーからの取引（上記で説明）と、ASFプロセスに参加している他のボットからのすべての寄付取引を自動的に承認します。 他のボットからの寄付取引を無効にしたい場合は、`TradingPreferences`の`DontAcceptBotTrades`を使用します。
 
-When you enable `AcceptDonations` in your `TradingPreferences`, ASF will also accept any donation trade - a trade in which bot account is not losing any items. This property affects only non-bot accounts, as bot accounts are affected by `DontAcceptBotTrades`. `AcceptDonations` allows you to easily accept donations from other people, and also bots that are not taking part in ASF process.
+`TradingPreferences`で`AcceptDonations`を有効にすると、ASFは寄付取引（ボットアカウントがアイテムを失わない取引）も承諾します。 このプロパティは非ボットアカウントにのみ影響し、ボットアカウントは`DontAcceptBotTrades`の影響を受けます。 `AcceptDonations`を使用すると、他の人やASFプロセスに参加していないボットからの寄付を簡単に承諾できます。
 
-It's nice to note that `AcceptDonations` doesn't require **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, as there is no confirmation needed if we're not losing any items.
+`AcceptDonations`は**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**を必要としないことに注意してください。アイテムを失わない場合は確認が必要ないためです。
 
-You can also further customize ASF trading capabilities by modifying `TradingPreferences` accordingly. One of the main `TradingPreferences` features is `SteamTradeMatcher` option which will cause ASF to use built-in logic for accepting trades that help you complete missing badges, which is especially useful in cooperation with public listing of **[SteamTradeMatcher](https://www.steamtradematcher.com)**, but can also work without it. It's further described below.
+`TradingPreferences`を適切に変更することで、ASFの取引機能をさらにカスタマイズすることもできます。 主要な`TradingPreferences`機能の1つは`SteamTradeMatcher`オプションで、これによりASFは欠けているバッジの完成に役立つ取引を承諾するための組み込みロジックを使用します。これは**[SteamTradeMatcher](https://www.steamtradematcher.com)**の公開リストとの連携で特に有用ですが、それなしでも機能します。 詳細は以下で説明されています。
 
 ---
 
 ## `SteamTradeMatcher`
 
-When `SteamTradeMatcher` is active, ASF will use quite complex algorithm of checking if trade passes STM rules and is at least neutral towards us. The actual logic is following:
+`SteamTradeMatcher`がアクティブな場合、ASFは取引がSTMルールを通過し、少なくとも私たちにとって中立であるかどうかをチェックする非常に複雑なアルゴリズムを使用します。 実際のロジックは以下の通りです：
 
-- Reject the trade if we're losing anything but item types specified in our `MatchableTypes`.
-- Reject the trade if we're not receiving at least the same number of items on per-game, per-type and per-rarity basis.
-- Reject the trade if user asks for special Steam summer/winter sale cards, and has a trade hold.
-- Reject the trade if trade hold duration exceeds `MaxTradeHoldDuration` global config property.
-- Reject the trade if we don't have `MatchEverything` set, and it's worse than neutral for us.
-- Accept the trade if we didn't reject it through any of the points above.
+- `MatchableTypes`で指定されたアイテムタイプ以外のものを失う場合は取引を拒否する。
+- ゲーム、タイプ、レアリティごとに少なくとも同じ数のアイテムを受け取らない場合は取引を拒否する。
+- ユーザーが特別なSteam夏/冬セールカードを要求し、取引保留がある場合は取引を拒否する。
+- 取引保留期間が`MaxTradeHoldDuration`グローバル設定プロパティを超える場合は取引を拒否する。
+- `MatchEverything`が設定されておらず、私たちにとって中立より悪い場合は取引を拒否する。
+- 上記のポイントのいずれかで拒否されなかった場合は取引を承諾する。
 
-It's nice to note that ASF also supports overpaying - the logic will work properly when user is adding something extra to the trade, as long as all above conditions are met.
+ASFはオーバーペイもサポートしていることに注意してください - 上記のすべての条件が満たされている限り、ユーザーが取引に何か追加のものを加えている場合でも、ロジックは適切に機能します。
 
-First 4 reject predicates should be obvious for everyone. The final one includes actual dupes logic which checks current state of our inventory and decides what is the status of the trade.
+最初の4つの拒否述語は誰にとっても明らかなはずです。 最後のものは、私たちのインベントリの現在の状態をチェックし、取引のステータスが何であるかを決定する実際の重複ロジックを含んでいます。
 
-- Trade is **good** if our progress towards set completion advances. Example: A A (before) -> A B (after)
-- Trade is **neutral** if our progress towards set completion stays in-tact. Example: A B (before) -> A C (after)
-- Trade is **bad** if our progress towards set completion declines. Example: A C (before) -> A A (after)
+- セットの完成に向けた進捗が進む場合、トレードは**良好 (good)**です。 例：A A（前）->A B（後）
+- セットの完成に向けた進捗が維持される場合、トレードは**中立 (neutral)**です。 例：A B（前） -> A C（後）
+- セットの完成に向けた進捗が悪化する場合、トレードは**不良 (bad)**です。 例：A C（前） -> A A（後）
 
-STM operates only on good trades, which means that user using STM for dupes matching should always suggest only good trades for us. However, ASF is liberal, and it also accepts neutral trades, because in those trades we're not actually losing anything, so there is no real reason to decline them. This is especially useful for your friends, since they can swap your excessive cards without using STM at all, as long as you're not losing any set progress.
+STMは良好 (good)トレードのみを対象としています。つまり、STMを使って重複カードの交換を行うユーザーは、常に自分にとって良好 (good)トレードのみを提案する必要があります。 しかし、ASFはリベラルな設計で、中立 (neutral)トレードも承認します。なぜなら、その場合は実際に何も失っていないため、拒否する理由がないからです。 これは、友人同士であればSTMを使わずとも余剰カードを交換できるため便利です（セット進捗を失わない限り）。
 
-By default ASF will reject bad trades - this is almost always what you want as an user. However, you can optionally enable `MatchEverything` in your `TradingPreferences` in order to make ASF accept all dupe trades, including **bad ones**. This is useful only if you want to run a 1:1 trade bot under your account, as you understand that **ASF will no longer help you progress towards badge completion, and make you prone to losing entire finished set for N dupes of the same card**. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
+デフォルトでは、ASFは不良 (bad)トレードを拒否します。これは通常、ユーザーにとって望ましい動作です。 ただし、`TradingPreferences`で`MatchEverything`を有効にすると、ASFは**不良 (bad)**トレードも含めてすべての重複カードトレードを承認します。 これは、1:1トレードボットを運用したい場合のみ有用です。この場合、**ASFはバッジ完成をサポートしなくなり、完成済みセットを同じカードN枚と交換して失うリスクがあります**。 意図的に「**絶対に**セットを完成させず、全インベントリをすべてのユーザーに提供する」トレードボットを運用したい場合のみ、このオプションを有効にしてください。
 
-Regardless of your chosen `TradingPreferences`, a trade being rejected by ASF doesn't mean that you can't accept it yourself. If you kept default value of `BotBehaviour`, which doesn't include `RejectInvalidTrades`, ASF will just ignore those trades - allowing you to decide yourself if you're interested in them or not. Same goes for trades with items outside of `MatchableTypes`, as well as everything else - the module is supposed to help you automate STM trades, not decide what is a good trade and what is not. The only exception from this rule is when talking about users that you blacklisted from trading module using `tbadd` command - trades from those users are immediately rejected regardless of `BotBehaviour` settings.
+どの`TradingPreferences`を選択しても、ASFによってトレードが拒否された場合でも、自分で手動で承認することは可能です。 `BotBehaviour`のデフォルト値（`RejectInvalidTrades`を含まない）を維持していれば、ASFはこれらのトレードを無視するだけで、興味があれば自分で判断できます。 `MatchableTypes`以外のアイテムを含むトレードやその他すべてについても同様です。このモジュールはSTMトレードの自動化を支援するものであり、「良いトレード／悪いトレード」を決定するものではありません。 唯一の例外は、`tbadd`コマンドでトレードモジュールのブラックリストに登録したユーザーからのトレードで、これらは`BotBehaviour`設定に関わらず即座に拒否されます。
 
-It's highly recommended to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** when you enable this option, as this function loses its whole potential if you decide to manually confirm every trade. `SteamTradeMatcher` will work properly even without ability to confirm trades, but it can generate backlog of confirmations if you're not accepting them in time.
+SteamTradeMatcherオプションを有効にする場合は、**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**の利用を強く推奨します。この機能は、すべてのトレードを手動で承認する場合、その利便性が大きく損なわれるためです。 `SteamTradeMatcher`は、トレードの承認機能がなくても動作しますが、承認が遅れると確認待ちが溜まる可能性があります。

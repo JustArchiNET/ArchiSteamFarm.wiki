@@ -188,7 +188,7 @@ IN SHORT, DEFAULT VALUE SHUD BE DESENT 4 MOST CASEZ, BUT U CUD WANTS 2 INCREASE 
 
 `bool` TYPE WIF DEFAULT VALUE OV `false`. DIS PROPERTY DEFINEZ IF PROCES SHUD RUN IN HEADLES MODE. WHEN IN HEADLES MODE, ASF ASSUMEZ DAT IZ RUNNIN ON SERVR OR IN OTHR NON-INTERACTIV ENVIRONMENT, THEREFORE IT WILL NOT ATTEMPT 2 READ ANY INFORMASHUN THRU CONSOLE INPUT. THIS INCLUDES ON-DEMAND DETAILS (ACCOUNT CREDENTIALS SUCH AS 2FA CODE, STEAMGUARD CODE, PASSWORD OR ANY OTHER VARIABLE REQUIRED FOR ASF TO OPERATE) AS WELL AS ALL OTHER CONSOLE INPUTS (SUCH AS INTERACTIVE COMMAND CONSOLE). IN OTHR WERDZ, `Headless` MODE IZ EQUAL 2 MAKIN ASF CONSOLE READ-ONLY. DIS SETTIN IZ USEFUL MAINLY 4 USERS RUNNIN ASF ON THEIR SERVERS, AS INSTEAD OV ASKIN E.G. 4 2FA CODE, ASF WILL SILENTLY ABORT TEH OPERASHUN BY STOPPIN AN AKOWNT. UNLES URE RUNNIN ASF ON SERVR, AN U PREVIOUSLY CONFIRMD DAT ASF IZ ABLE 2 OPERATE IN NON-HEADLES MODE, U SHUD KEEP DIS PROPERTY DISABLD. ANY USR INTERACSHUN WILL BE DENID WHEN IN HEADLES MODE, AN UR ACCOUNTS WILL NOT RUN IF THEY REQUIRE **ANY** CONSOLE INPUT DURIN STARTIN. DIS AR TEH USEFUL 4 SERVERS, AS ASF CAN ABORT TRYIN 2 LOG ONTO TEH AKOWNT WHEN ASKD 4 CREDENTIALS, INSTEAD OV WAITIN (INFINITELY) 4 USR 2 PROVIDE DOSE.
 
-Enabling this mode will allow you to supply required console input through other means, i.e. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `false`.
+ENABLIN DIS MODE WILL ALLOW U 2 SUPPLY REQUIRD CONSOLE INPUT THRU OTHR MEANZ, I.E. ASF-ui (ASF API), OR THRU **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US#input-command)** COMMAND. IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `false`.
 
 ---
 
@@ -452,18 +452,18 @@ DIS OPSHUN IZ RECOMMENDD ONLY 4 ALT ACCOUNTS, AS IZ VRY LIKELY DAT U DOAN WANTS 
 
 | VALUE | NAYM                          | DESCRIPSHUN                                                                                         |
 | ----- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| 0     | None                          | No special bot behaviour, sane default settings                                                     |
+| 0     | None                          | NO SPESHUL BOT BEHAVIOUR, SANE DEFAULT SETTINGS                                                     |
 | 1     | RejectInvalidFriendInvites    | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID FREND INVITEZ                                  |
 | 2     | RejectInvalidTrades           | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID TRADE OFFERS                                   |
 | 4     | RejectInvalidGroupInvites     | WILL CAUSE ASF 2 REJECT (INSTEAD OV IGNORIN) INVALID GROUP INVITEZ                                  |
 | 8     | DismissInventoryNotifications | WILL CAUSE ASF 2 AUTOMATICALLY DISMIS ALL INVENTORY NOTIFICASHUNS                                   |
 | 16    | MarkReceivedMessagesAsRead    | WILL CAUSE ASF 2 AUTOMATICALLY MARK ALL RECEIVD MESAGEZ AS READ                                     |
 | 32    | MarkBotMessagesAsRead         | WILL CAUSE ASF 2 AUTOMATICALLY MARK MESAGEZ FRUM OTHR ASF BOTS (RUNNIN IN DA SAME INSTANCE) AS READ |
-| 64    | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                               |
+| 64    | DisableIncomingTradesParsing  | WILL CAUSE ASF 2 NEVR PROCES INCOMIN TRADE OFFERS                                                   |
 
 PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+IN GENERAL U WANTS 2 MODIFY DIS PROPERTY IF U EXPECT 2 CHANGE VARIOUS AUTOMASHUN SETTINGS RELATD 2 ITZ ACTIVITY. TEH DEFAULT SETTINGS INVOLVE ASF RUNNIN IN NON-INVASIV MODE, WHICH ENABLEZ ONLY BENEFISHUL AUTOMASHUN DAT DOEZ NOT GO AGAINST USERS WILL.
 
 INVALID FREND INVITE IZ AN INVITE DAT DOESNT COME FRUM USR WIF `FamilySharing` PERMISHUN (DEFIND IN `SteamUserPermissions`) OR ABOOV. ASF IN NORMAL MODE IGNOREZ DOSE INVITEZ, AS UD EXPECT, GIVIN U FREE CHOICE WHETHR 2 ACCEPT THEM, OR NOT. `RejectInvalidFriendInvites` WILL CAUSE DOSE INVITEZ 2 BE AUTOMATICALLY REJECTD, WHICH WILL PRACTICALLY DISABLE OPSHUN 4 OTHR PEEPS 2 ADD U 2 THEIR FREND LIST (AS ASF WILL DENY ALL SUCH REQUESTS, APART FRUM PEEPS DEFIND IN `SteamUserPermissions`). UNLES U WANTS 2 OUTRIGHT DENY ALL FREND INVITEZ, U SHOULDNT ENABLE DIS OPSHUN.
 
@@ -477,7 +477,7 @@ INVALID GROUP INVITE IZ AN INVITE DAT DOESNT COME FRUM `SteamMasterClanID` GROUP
 
 `MarkBotMessagesAsRead` WERKZ IN SIMILAR MANNR BY MARKIN ONLY BOT MESAGEZ AS READ. HOWEVR, KEEP IN MIND DAT WHEN USIN DAT OPSHUN ON GROUP CHATS WIF UR BOTS AN OTHR PEEPS, STEAM IMPLEMENTASHUN OV ACKNOWLEDGIN CHAT MESAGE **ALSO** ACKNOWLEDGEZ ALL MESAGEZ DAT HAPPEND **BEFORE** TEH WAN U DECIDD 2 MARK, SO IF BY ANY CHANCE U DOAN WANTS 2 MIS UNRELATD MESAGE DAT HAPPEND IN-TWEEN, U TYPICALLY WANTS 2 AVOID USIN DIS FEACHUR. OBVIOUSLY, IZ ALSO RISKY WHEN U HAS MULTIPLE PRIMARY ACCOUNTS (E.G. FRUM DIFFERENT USERS) RUNNIN IN DA SAME ASF INSTANCE, AS U CAN ALSO MIS THEIR NORMAL OUT-OV-ASF MESAGEZ.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing` WILL STOP ASF FRUM PARSIN INCOMIN TRADE OFFERS, DIS MEANZ DAT WHOLE TRADIN FUNCSHUNALITY RELATD 2 DAT WILL BE NON-OPERATIV. SINCE ASF WERKZ IN DA LEAST INVASIV MODE BY DEFAULT, ACCEPTIN ONLY TRADE OFFERS FRUM `Master` USERS AN ABOOV, NEVR TOUCHIN OTHR TRADE OFFERS - INCOMIN TRADEZ PARSIN IZ ENABLD BY DEFAULT. DIS SETTIN MAKEZ TEH MOST SENSE 4 PEEPS DAT WUD LIEK 2 ENSURE NO ADDISHUNAL REQUESTS/OVERHEAD RELATD 2 TRADEZ PARSIN, DISABLIN WHOLE LOGIC IN PROCES, 4 EXAMPLE CUZ THEY KNOE DAT THEIR BOTS WILL NEVR RECEIV MASTAH TRADE REQUESTS, AN THEREFORE DO NOT REQUIRE ASF PARTICIPATIN IN THEIR TRADIN ACTIVITY AT ALL. KEEP IN MIND DAT HAVIN DIS OPSHUN SPECIFID WILL DISABLE ALL OTHR OPSHUNS DAT DEPEND ON INCOMIN TRADEZ AS WELL, SUCH AS `AcceptDonations` OR `SteamTradeMatcher` - CUSTOM PLUGINS WILL ALSO BE UNABLE 2 PROCES INCOMIN TRADE OFFERS IN USUAL WAI.
 
 IF URE UNSURE HOW 2 CONFIGURE DIS OPSHUN, IZ BEST 2 LEEF IT AT DEFAULT.
 

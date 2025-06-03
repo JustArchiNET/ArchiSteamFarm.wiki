@@ -1,34 +1,34 @@
 # 設定
 
-This page is dedicated for ASF configuration. It serves as a complete documentation of `config` directory, allowing you to tune ASF to your needs.
+このページはArchiSteamFarm（ASF）の設定に関する完全なドキュメントです。 `config`ディレクトリの構造と設定オプションについて説明します。
 
-* **[Introduction](#introduction)**
-* **[Web-based ConfigGenerator](#web-based-configgenerator)**
-* **[ASF-ui configuration](#asf-ui-configuration)**
-* **[Manual configuration](#manual-configuration)**
-* **[Global config](#global-config)**
-* **[Bot config](#bot-config)**
-* **[File structure](#file-structure)**
-* **[JSON mapping](#json-mapping)**
-* **[Compatibility mapping](#compatibility-mapping)**
-* **[Configs compatibility](#configs-compatibility)**
-* **[Auto-reload](#auto-reload)**
-
----
-
-## Introduction
-
-ASF configuration is divided into two major parts - global (process) configuration, and configuration of every bot. Every bot has its own bot configuration file named `BotName.json` (where `BotName` is the name of the bot), while global ASF (process) configuration is a single file named `ASF.json`.
-
-A bot is a single steam account that is taking part in ASF process. In order to work properly, ASF needs at least **one** defined bot instance. There is no process-enforced limit of bot instances, so you can use as many bots (steam accounts) as you want to.
-
-ASF is using **[JSON](https://en.wikipedia.org/wiki/JSON)** format for storing its config files. It's human-friendly, readable and very universal format in which you can configure the program. Don't worry though, you don't need to know JSON in order to configure ASF. I just mentioned it in case you'd already want to mass-create ASF configs with some sort of bash script.
-
-Configuration can be done in several ways. You can use our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**, which is a local app independent of ASF. You can use our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC frontend for configuration done directly in ASF. Lastly, you can always generate config files manually, as they follow fixed JSON structure specified below. We'll explain shortly the available options.
+* **[はじめに](#introduction)**
+* **[Web Config Generator](#web-based-configgenerator)**
+* **[ASF-ui設定](#asf-ui-configuration)**
+* **[手動設定](#manual-configuration)**
+* **[グローバル設定](#global-config)**
+* **[ボット設定](#bot-config)**
+* **[ファイル構造](#file-structure)**
+* **[JSONマッピング](#json-mapping)**
+* **[互換性マッピング](#compatibility-mapping)**
+* **[設定互換性](#configs-compatibility)**
+* **[自動再読み込み](#auto-reload)**
 
 ---
 
-## Web-based ConfigGenerator
+## はじめに
+
+ASFの設定は大きく2つに分かれます ― グローバル（プロセス）設定と、各ボットの設定です。 各ボットには`BotName.json`（`BotName`はボット名）の設定ファイルが必要で、グローバルASF（プロセス）設定は`ASF.json`という1つのファイルです。
+
+ボットとは、ASFプロセスに参加する1つのSteamアカウントです。 ASFを正しく動作させるには**少なくとも1つ**のボットインスタンスが必要です。 ボット数に制限はなく、好きなだけ（Steamアカウント数分）利用できます。
+
+ASFは**[JSON](https://en.wikipedia.org/wiki/JSON)**形式で設定ファイルを保存します。 人間にとっても読みやすく、普遍的な形式です。 JSONの知識がなくてもASFの設定は可能です。 しかしながら、スクリプトで大量生成したい場合などは知っておくと便利です。
+
+設定方法はいくつかあります。 You can use our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**, which is a local app independent of ASF. You can use our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC frontend for configuration done directly in ASF. Lastly, you can always generate config files manually, as they follow fixed JSON structure specified below. We'll explain shortly the available options.
+
+---
+
+## Web Config Generator
 
 The purpose of our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** is to provide you with a friendly frontend that is used for generating ASF configuration files. Web-based ConfigGenerator is 100% client-based, which means that the details you're inputting are not being sent anywhere, but processed locally only. This guarantees security and reliability, as it can even work **[offline](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** if you'd like to download all the files and run `index.html` in your favourite browser.
 
@@ -38,7 +38,7 @@ The usage is quite simple - select whether you want to generate `ASF` or `Bot` c
 
 ---
 
-## ASF-ui configuration
+## ASF-ui設定
 
 Our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC interface allows you to configure ASF as well, and is superior solution for reconfiguring ASF after generating the initial configs due to the fact that it can edit the configs in-place, as opposed to Web-based ConfigGenerator which generates them statically.
 
@@ -48,13 +48,13 @@ After launching the program, simply navigate to ASF's **[IPC address](http://loc
 
 ---
 
-## Manual configuration
+## 手動設定
 
 In general we strongly recommend using either our ConfigGenerator or ASF-ui, as it's much easier and ensures you won't make a mistake in the JSON structure, but if for some reason you don't want to, then you can also create proper configs manually. Check JSON examples below for a good start in proper structure, you can copy the content into a file and use it as a base for your config. Since you're not using any of our frontends, ensure that your config is **[valid](https://jsonlint.com)**, as ASF will refuse to load it if it can't be parsed. Even if it's a valid JSON, you also have to ensure that all the properties have the proper type, as required by ASF. For proper JSON structure of all available fields, refer to **[JSON mapping](#json-mapping)** section and our documentation below.
 
 ---
 
-## Global config
+## グローバル設定
 
 Global config is located in `ASF.json` file and has following structure:
 
@@ -391,7 +391,7 @@ Unless you have a reason to edit this property, you should keep it at default.
 
 ---
 
-## Bot config
+## ボット設定
 
 As you should know already, every bot should have its own config based on example JSON structure below. Start from deciding how you want to name your bot (e.g. `1.json`, `main.json`, `primary.json` or `AnythingElse.json`) and head over to configuration.
 
@@ -931,7 +931,7 @@ Not all modes might have an effect. Also, you might be interested in checking `O
 
 ---
 
-## File structure
+## ファイル構造
 
 ASF is using quite simple file structure.
 
@@ -971,7 +971,7 @@ Apart from config files, ASF also uses `config` directory for storing databases.
 
 ---
 
-## JSON mapping
+## JSONマッピング
 
 Every configuration property has its type. Type of the property defines values that are valid for it. You can only use values that are valid for given type - if you use invalid value, then ASF won't be able to parse your config.
 
@@ -1066,13 +1066,13 @@ Example: `"SteamProtocols": 7`
 
 ---
 
-## Compatibility mapping
+## 互換性マッピング
 
 Due to JavaScript limitations of being unable to properly serialize simple `ulong` fields in JSON when using web-based ConfigGenerator, `ulong` fields will be rendered as strings with `s_` prefix in the resulting config. This includes for example `"SteamOwnerID": 76561198006963719` that will be written by our ConfigGenerator as `"s_SteamOwnerID": "76561198006963719"`. ASF includes proper logic for handling this string mapping automatically, so `s_` entries in your configs are actually valid and correctly generated. If you're generating configs yourself, we recommend to stick with original `ulong` fields if possible, but if you're unable to do so, you can also follow this scheme and encode them as strings with `s_` prefix added to their names. We hope to resolve this JavaScript limitation eventually.
 
 ---
 
-## Configs compatibility
+## 設定互換性
 
 It's top priority for ASF to remain compatible with older configs. As you should already know, missing config properties are treated the same as they would be defined with their **default values**. Therefore, if new config property gets introduced in new version of ASF, all your configs will remain **compatible** with new version, and ASF will treat that new config property as it'd be defined with its **default value**. You can always add, remove or edit config properties according to your needs.
 
@@ -1082,7 +1082,7 @@ Due to above, ASF will automatically migrate/optimize your configs by reformatti
 
 ---
 
-## Auto-reload
+## 自動再読み込み
 
 ASF is aware of configs being modified "on-the-fly" - thanks to that, ASF will automatically:
 - Create (and start, if needed) new bot instance, when you create its config

@@ -1,8 +1,8 @@
-# 初期設定
+# セットアップ
 
-はじめての方、ようこそ！ 私たちのプロジェクトに興味を持ってくださる方がまた一人増えたことをとても嬉しく思います。能力に努力はつきものだ、もしあなたが** ASF の使用方法を充分学んだのなら**&#8203;、ASFはSteamに関連した様々なことを行うことができます。 ここには急な学習曲線がありますので、この点に関してはwikiを読んでいただくことを期待しています。
+はじめての方、ようこそ！ 私たちのプロジェクトに興味を持っていただき感謝します。**ASFの使用方法をしっかり学べば**、Steam関連の様々な自動化タスクを実行できます。 ただし、学習曲線が急なため、このWikiを慎重に読むことを強く推奨します。
 
-あなたがまだここにいるということは、上記のテキストに耐えてくれたということですね。嬉しい。 これをサボっていたら、すぐに&#8203;**[嫌な思い](https://youtu.be/LCZUMw00XHU?t=1)**&#8203;をすることになりますよ… Anyway, ASF is a console app, which means that the program itself doesn't have a friendly GUI that you're in general used to, at least out of the box. ASF は主にサーバ上で実行されることを想定していたので、デスクトップアプリではなくサービス（デーモン）として動作します。
+あなたがまだここにいるということは、上記のテキストに耐えてくれたということですね。嬉しい。 これをサボっていたら、すぐに&#8203;**[嫌な思い](https://youtu.be/LCZUMw00XHU?t=1)**&#8203;をすることになりますよ… ともあれ、ASFはコンソールアプリであり、一般的に慣れているような親しみやすいGUIは（少なくとも最初からは）ありません。 ASF は主にサーバ上で実行されることを想定していたので、デスクトップアプリではなくサービス（デーモン）として動作します。
 
 しかし、これはあなたの PC で使用できなかったり、使用することが通常よりも複雑だったりすることを意味するものではありません。 ASF はインストールを必要としないスタンドアロンのプログラムで、OOTB（箱から出してすぐに動作します）が、使えるようにするには設定が必要です。 設定とは、ASF を起動した後に何をさせるかを指示することです。 設定なしで起動しても 、ASF は何もしません。<br><br> 訳注（用語説明）：<br> ・.NET Core の要件・依存関係 (.NET Core prerequisites)、.NET Coreアプリが作動する環境。<br> ・OS固有バリアント・OS固有パッケージ(OS-specific variant/OS-specific package)、コードをOSが実行できるよう予め作られたやつ、ユーザーがダウンロードするやつ。<br> （もっといい訳し方を知っている方はぜひ拙訳を直していただきたい。）<br>
 
@@ -11,9 +11,9 @@
 ## OS 固有の設定
 
 一般的には、次のようにします。
-- Install **[.NET prerequisites](#net-prerequisites)**.
+- **[.NET prerequisites](#net-prerequisites)** をインストール。
 - **[最新の ASF リリース](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;を適切な OS 固有バリアントでダウンロードします。
-- Extract the archive into new location.
+- アーカイブを新しい場所に解凍。
 - **[ASF を設定します](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**
 - ASF を起動し、奇跡の瞬間を目に焼き付けなさい。
 
@@ -23,32 +23,32 @@
 
 ### .NET prerequisites
 
-まずは、お使いの OS で ASF が正しく起動できるかを確認して下さい。 ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Depending on whether you use Windows, Linux or macOS, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. これはマイクロソフトによる公式的な説明ですが、簡単にするために、必要なものを以下にも書きますので、リンク先の全文を読まなくて結構です。
+まずは、お使いの OS で ASF が正しく起動できるかを確認して下さい。 ASFはC#で書かれており、.NETプラットフォーム上で動作し、まだあなたの環境に存在しないネイティブライブラリを必要とすることがあります。 Windows、Linux、macOSのいずれを使っていても、必要なものは**[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** ドキュメントに記載されています。 これはマイクロソフトによる公式的な説明ですが、簡単にするために、必要なものを以下にも書きますので、リンク先の全文を読まなくて結構です。
 
-ASF が依存するソフトが、他のソフトによってすでに一部または全てインストールされていることが普通です。 それでも、ASFが確実に作動するために、依存関係を再度インストールすることが必要とされることもある。
+ASF が依存するソフトが、他のソフトによってすでに一部または全てインストールされていることが普通です。 それでも、ASFが確実に作動するために、依存関係を再度インストールすることが必要とされることもあります。
 
-Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF.
+OS固有ビルドの場合、.NET SDKやランタイムのインストールなど、他に何もする必要がないことを覚えておいてください。OS固有パッケージにはそれらがすべて含まれているからです。 ASFに含まれる.NETランタイムを実行するために必要なのは、.NET prerequisites（依存関係）のみです。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**
 - **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
-- すべてのWindowsアップデートがすでにインストールされていることを確認することを強くお勧めします。 If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. You don't need to install them if your Windows is up-to-date.
+- すべてのWindowsアップデートがすでにインストールされていることを確認することを強くお勧めします。 有効にしていない場合は、少なくとも**[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**と**[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**が必要ですが、さらに多くのアップデートが必要な場合があります。 Windowsが最新の状態であれば、これらをインストールする必要はありません。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**
 パッケージ名は使用している Linux ディストリビューションに依存しますが、ここでは最も一般的なものをリストアップしました。 あなたの OS のネイティブのパッケージマネージャ（例えば Debian なら `apt`、CentOS なら `yum`）を使っても、これらをインストールすることが可能です。
 
-- `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
+- `ca-certificates`（HTTPS接続を行うための標準的な信頼できるSSL証明書）
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu72`)
+- `libicu`（`icu-libs`、ディストリビューション用の最新バージョン、例：`libicu72`）
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
-- `libstdc++6` (`libstdc++`, in version `5.0` or higher)
+- `libssl3`（`libssl`、`openssl-libs`、ディストリビューション用の最新バージョン、少なくとも`1.1.X`）
+- `libstdc++6`（`libstdc++`、バージョン`5.0`以上）
 - `zlib1g` (`zlib`)
 
-At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
+これらの大部分は、すでにシステム上でネイティブに利用可能であるはずです。 Debian stableの最小構成では、`libicu72`のみ必要でした。
 
-#### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- None for now, but you should have latest version of macOS installed, at least 12.0+
+#### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**
+- 現在のところなし、ただし最新バージョンのmacOS、少なくとも12.0+がインストールされている必要があります
 
 ---
 
@@ -58,7 +58,7 @@ At least a majority of those should be already natively available on your system
 
 ![Assets](https://i.imgur.com/Ym2xPE5.png)
 
-ダウンロードしたら、まずは zip ファイルをお好きなフォルダに解凍して下さい。 If you require specific tool for that, **[7-zip](https://www.7-zip.org)** will do it, but all standard utilities like `unzip` from Linux/macOS should work without problems as well.
+ダウンロードしたら、まずは zip ファイルをお好きなフォルダに解凍して下さい。 特定のツールが必要な場合は、**[7-zip](https://www.7-zip.org)**が使えますが、Linux/macOSの`unzip`のような標準ユーティリティでも問題なく動作するはずです。
 
 ASF を&#8203;**ほかに何も入っていないディレクトリ**&#8203;に解凍することをお勧めします。ASF の自動更新機能はアップグレード時に古いファイルや関係のないファイルをすべて削除するようになっているので、ASF ディレクトリにある関係のないファイルが削除される可能性があります。 ASFで使用するほかのスクリプトやファイルは、親ディレクトリに入れてください。
 
@@ -83,19 +83,19 @@ C:\ASF（ご自身のものを置く場所、例）
 
 ### 設定
 
-これで残ったのは配置することだけだ。 このステップが結構面倒くて、新しい点も多いから、ここでは分かりやすく、例を交えて説明しますね。
+最後に設定を行います。 これが最も重要かつ複雑なステップですが、簡単な例と説明を交えて解説します。
 
 まず、&#8203;**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページでこれに関する&#8203;**全て**&#8203;が書かれているが、あまりにも情報量が莫大で、今はまだ読まなくていい。 代わりに、実際に必要な情報を得る方法を教えよう。
 
-ASF configuration can be done in at least three ways - through our web config generator, ASF-ui or manually. この部分も&#8203;**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページで詳しく書かれている、詳しく知りたい方はそちらを。 We'll use web config generator as a starting point.
+設定方法は少なくとも3つあります。Web Config Generator（推奨）、ASF-ui（IPCフロントエンド）、手動編集です。 この部分も&#8203;**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページで詳しく書かれている、詳しく知りたい方はそちらを。 ここではWeb Config Generatorを使います。
 
-ブラウザで&#8203;**[ウェブ設定生成器](https://justarchinet.github.io/ASF-WebConfigGenerator)**&#8203;のページにアクセスして下さい。javascript を手動で無効化していたら有効にして下さい。 Chrome か Firefox を使うことをお勧めしますが、他のブラウザでも問題ないはず。
+ブラウザで**[Web Config Generator](https://justarchinet.github.io/ASF-WebConfigGenerator)**のページにアクセスして下さい。javascript を手動で無効化していたら有効にして下さい。 Chrome か Firefox を使うことをお勧めしますが、他のブラウザでも問題ないはず。
 
 ページを開いたら、「Bot」タブに切り替えて下さい。 下のようなページが表示されているはずです。
 
 ![Bot tab](https://i.imgur.com/aF3k8Rg.png)
 
-もしダウンロードした ASF のバージョンがウェブ設定生成器のデフォルトのバージョンよりも古い場合は、ドロップダウンメニューからお使いの ASF のバージョンを選択してください。 これは、設定生成器は、まだ安定していないプレリリース版の ASF の設定も生成できるからである。 安定版 ASF は検証済みなので、そちらをダウンロードして下さい。
+もしダウンロードした ASF のバージョンがWeb Config Generatorのデフォルトのバージョンよりも古い場合は、ドロップダウンメニューからお使いの ASF のバージョンを選択してください。 これは、Web Config Generatorは、まだ安定していないプレリリース版の ASF の設定も生成できるからである。 安定版 ASF は検証済みなので、そちらをダウンロードして下さい。
 
 まずは赤くハイライトされた入力欄にボットの名前を入力する。 ニックネーム、ユーザー名、数字、何でもよくて、お好きなように名前を付けて下さい。 但し、`ASF` とだけは名付けてはいけません。 その他にも、ASFはこれを無視するので、ボット名を「`.`」（点）で始まる名前にしてはいけません。 また、スペースの使用も避けたほうがいいと思われます。スペースの代わりに `_` を使って下さい。
 
@@ -103,11 +103,11 @@ ASF configuration can be done in at least three ways - through our web config ge
 
 ここで、下の 2 つの中のどれにするか決めて下さい。
 - Steamのアカウント名とパスワードをそれぞれ `SteamLogin` と `SteamPassword` 欄に入力する。
-- これらを空白のままにする。
+- これらを空欄のままにする。
 
-前者を選んだ場合、ASFは起動時に自動的にあなたのアカウント認証情報を使用し、毎回毎回手動で入力する必要はありません。 後者なら、アカウント情報は保存されませんので、ASFが起動するたびに手動でこれらを入力する手間が掛かる。
+前者を選んだ場合、ASFは起動時に自動的にあなたのアカウント認証情報を使用し、毎回毎回手動で入力する必要はありません。 後者なら、アカウント情報は保存されませんので、ASFが起動するたびに手動でこれらを入力する手間が掛かります。
 
-ASF には Steam クライアントの独自の実装が含まれているため、Steam 公式アプリと同じくログイン認証情報を必要とします。 ログイン認証情報はユーザーの PC にある ASF の下の `config` ディレクトリ内にのみ保存されます。ウェブ設定生成器はクライアント・ベースで、ブラウザ上でローカルにコードを実行します。ユーザーの認証情報はどこにも送られませんので、ユーザー情報が知られる心配はありません。 それでも、何らかの理由で認証情報をそこに書きたくない場合は（うん、わかる）、後で生成されたファイルに手動で書き入れるか、あるいは完全に省略して、起動するたんびに ASF コマンド・プロンプトに手動で入力することもできます。 セキュリティに関する詳細は**[設定&#8203;](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページを参照して下さい。
+ASF には Steam クライアントの独自の実装が含まれているため、Steam 公式アプリと同じくログイン認証情報を必要とします。 ログイン認証情報はユーザーの PC にある ASF の下の `config` ディレクトリ内にのみ保存されます。Web Config Generatorはクライアント・ベースで、ブラウザ上でローカルにコードを実行します。ユーザーの認証情報はどこにも送られませんので、ユーザー情報が知られる心配はありません。 それでも、何らかの理由で認証情報をそこに書きたくない場合は（うん、わかる）、後で生成されたファイルに手動で書き入れるか、あるいは完全に省略して、起動するたんびに ASF コマンド・プロンプトに手動で入力することもできます。 セキュリティに関する詳細は**[設定&#8203;](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページを参照して下さい。
 
 また、`SteamPassword` のように 1 つだけを空欄にするのも可能だ。その場合、ASF は自動的にログインしようとするが、Steam アプリと同様にパスワードを要求してきます。 ファミリービュー（保護者による制限）が有効化されたアカウントなら、`SteamParentalCode` 欄にそれに必要な コード を入力して下さい。
 
@@ -127,7 +127,7 @@ ASF には Steam クライアントの独自の実装が含まれているため
 
 ### ASF の実行
 
-これでプログラムを初めて起動する準備ができました。 ASF ディレクトリ内の `ArchiSteamFarm` バイナリをダブルクリックして下さい。 You can also start it from the console.
+これでプログラムを初めて起動する準備ができました。 ASF ディレクトリ内の `ArchiSteamFarm` バイナリをダブルクリックして下さい。 コンソールから起動してもOKです。
 
 最初のステップで必要な依存関係をすべてインストールしていたら、正常なら ASF は起動します。生成された設定を `config` ディレクトリに置くのを忘れていなければ、最初のボットを検出し、ASF はログインしようとします。
 
@@ -135,95 +135,95 @@ ASF には Steam クライアントの独自の実装が含まれているため
 
 `SteamLogin` と `SteamPassword` を記入していたら、ASF は設定により Steamガード（メール、２ファクタ認証若しくはなし）だけを要求してくる。 それを記入していない場合、パスワードも要求してきます。
 
-Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff ASF is programmed to do, including actions it'll take in your name, such as joining our Steam group.
+ASFがプログラムされていることが気になる場合は、 **[リモート通信](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** セクションを確認してください。 Steamグループに加入するなど、あなたの名前にも含まれています。
 
-After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't change as of now:
+初回ログインに成功し、ボットがアカウントにログインすると、ASFはデフォルト設定でファーミングを開始します。
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-つまり、ASF はあなたのアカウントを使って、正常に動作していることを意味します。プログラムを最小化にして他のことをしてもいいってわけね。 十分な時間（&#8203;**[パフォーマンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ja-JP)**&#8203;による）が経過すると、Steam トレーディングカードがドロップしてきます。 Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
+つまり、ASF はあなたのアカウントを使って、正常に動作していることを意味します。プログラムを最小化にして他のことをしてもいいってわけね。 十分な時間（&#8203;**[パフォーマンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ja-JP)**&#8203;による）が経過すると、Steam トレーディングカードがドロップしてきます。 Steamの**[バッジページ](https://steamcommunity.com/my/badges)**で「このゲームからあとX枚カードが入手可能」と表示されるゲームが必要です。該当ゲームがなければ、ASFは「やることがない」と表示します。詳しくは、 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**を参照してください。
 
 基本的な初期設定はここまでだ。 ASF の設定をさらにいじるのもよし、デフォルト設定のままでも使えます。 ここからはより高度的な設定になりますが、ASF を完全にマスターしたいなら、Wiki のほかのページもご覧下さい（まだ訳していないけど）。
 
 ---
 
-### Extended configuration
+### 拡張設定
 
-#### Farming several accounts at once
+#### 複数アカウントのファーミング
 
-ASF supports farming more than one account at a time, which is its primary function. You can add more accounts to ASF by generating more bot config files, in exactly the same way as you've generated your first one just a few minutes ago. You need to ensure only two things:
+ASFは複数アカウントの同時ファーミングをサポートしています。これはASFの主機能のひとつです。 ボット設定ファイルを複数作成し、configフォルダに保存してください。 注意点は2つ：
 
-- Unique bot name, if you already have your first bot named "MainAccount", you can't have another one with the same name.
-- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if using Steam parental settings)
+- ボット名はすべて一意であること（例：「MainAccount」という名前のボットがすでにある場合、同じ名前は不可）。
+- 有効なログイン情報（`SteamLogin`、`SteamPassword`、`SteamParentalCode`（必要な場合））を入力すること。
 
-In other words, simply jump to configuration again and do exactly the same, just for your second or third account. Remember to use unique names for all of your bots.
+つまり、設定手順をもう一度繰り返すだけです。 ボットごとに異なる名前を付けるのを忘れないでください。
 
 ---
 
-#### Changing settings
+#### 設定の変更
 
-You change existing settings in exactly the same way - by generating a new config file. If you didn't close our web config generator yet, click on "toggle advanced settings" and see what is there for you to discover. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+既存の設定を変更する場合も、同じ手順です。新しい設定ファイルを生成し、古いファイルを上書きするだけです。 Web Config Generatorで「詳細設定を表示」してみてください。 例として`CustomGamePlayedWhileFarming`設定（ファーミング中に表示されるゲーム名をカスタムテキストに変更）を変更します。
 
-So let's do that, if you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+デフォルト設定でASFを実行すると、Steamアカウントはゲーム中と表示されます。
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Let's change that then. Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. Once you do that, put your own custom text there that you want to display, such as "Idling cards":
+変えてみましょう。 Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. そうしたら、好きなテキスト（例："Idling cards"）を入力します。
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-Now download the new config file in exactly the same way, then **overwrite** your old config file with new one. You can also delete your old config file and put new one in its place of course.
+新しい設定ファイルをダウンロードし、古いファイルを上書きしてください。ASFを再起動すると、カスタムテキストが表示されるようになります。 古い設定ファイルを削除し、新しい設定ファイルをその代わりに置いてもOKです。
 
-Once you do that and start ASF again, you'll notice that ASF now displays your custom text in previous place:
+ASFを再起動すると、カスタムテキストが表示されるようになります。
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
-This confirms that you've successfully edited your config. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+設定が正常に編集されたことが確認できました。 同じ方法で、グローバルASF設定も変更できます。「Bot」タブから「ASF」タブに切り替え、生成された`ASF.json`を`config`ディレクトリに保存してください。
 
-Editing your ASF configs can be done much easier by using our ASF-ui frontend, which will be explained further below.
+ASFの設定ファイル編集は、後述するASF-uiフロントエンドを使うとさらに簡単に行えます。
 
 ---
 
-#### Using ASF-ui
+#### ASF-uiの利用
 
-ASF is a console app and doesn't include a graphical user interface. However, we're actively working on **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend to our IPC interface, which can be a very decent and user-friendly way to access various ASF features.
+ASFはコンソールアプリでGUIは標準搭載されていません。 ですが、**[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**フロントエンドをIPCインターフェース経由で利用できます。これは非常に使いやすいGUIです。
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
+利用には`IPC`が有効（デフォルト）である必要があります。 ASFを起動すると、自動的にIPCインターフェースが開始されます。
 
 ![プロセス間通信](https://i.imgur.com/ZmkO8pk.png)
 
-You can access ASF's IPC interface under **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. You can use ASF-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Feel free to take a look around in order to find out all ASF-ui functionalities.
+**[こちら](http://localhost:1242)**からIPCインターフェースにアクセスできます。同一マシン上でのみ利用可能です。 ASF-uiでは設定ファイルの編集や**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**送信などが可能です。 色々試してみてください。
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
 ---
 
-### Summary
+### まとめ
 
-You've successfully set up ASF to use your Steam accounts and you've already customized it to your liking a little. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. If you want to learn everything about ASF and how it can make your life easier, head over to the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. In any case, have fun!
+Steamアカウントを使用するためのASFのセットアップに成功し、すでに少し自分好みにカスタマイズしたことでしょう。 私たちのガイドに全て従ったのであれば、ASF-uiインターフェイスを通してASFを調整し、ASFには実際にある種のGUIがあることを知ったでしょう。 今、あなたが見てきた設定が実際に何をするのか、ASFが何を提供するのかを学ぶために、私たちの全体の **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**セクションを読む良い機会です。 もし何か問題につまずいたり、一般的な質問がある場合は、 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**を読んでください。 ASFについて、そしてASFがどのようにあなたの生活を楽にするのか、すべてを学びたいのであれば、**[我々のwiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**の残りの部分をご覧ください。 私たちのプログラムがあなたにとって有用であることがわかり、そのために費やされた膨大な労力に感謝されるのであれば、**[寄付](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)**もご検討ください。 いずれにせよ、楽しんでください！
 
 ---
 
-## Generic setup
+## 汎用設定
 
-This setup is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, they also come with additional benefits.
+この設定は、**[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)**バリアントでASFをセットアップしたい上級者向けです。 **[OS固有バリアント](#os-specific-setup)**より手間はかかりますが、追加のメリットもあります。
 
-You want to use `generic` variant mainly in those situations (but of course you can use it regardless):
-- When you're using OS that we don't build OS-specific package for (such as 32-bit Windows)
-- When you already have .NET Runtime/SDK, or want to install and use one
-- When you want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
-- When you want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+`generic`バリアントを使う主なケース（もちろん他でも利用可能）：
+- OS固有パッケージが用意されていないOS（例：32ビットWindows）を使っている
+- すでに.NET Runtime/SDKがインストール済み、または自分で管理したい
+- ASFの構造サイズやメモリ消費を最小限にしたい
+- 特定の**[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**が`generic`セットアップでのみ動作する
 
-However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, ASF won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+ただし、この場合.NETランタイムの管理はあなた自身の責任です。 .NET SDK（ランタイム）が未導入・古い・壊れているとASFは動作しません。 カジュアルユーザーには推奨しません。OS固有パッケージなら、開発側がバンドルした.NETランタイムで動作保証できます。
 
-For `generic` package, you can follow entire OS-specific guide above, with two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Everything else is exactly the same.
+`generic`パッケージでは、上記OS固有ガイドとほぼ同じですが、2点だけ異なります。 .NET prerequisitesに加え.NET SDKもインストールし、OS固有の`ArchiSteamFarm(.exe)`ではなく`ArchiSteamFarm.dll`を使用します。 他は同じです。
 
-With extra steps:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core and .NET runtimes) appropriate for your OS. You most likely want to use an installer. Refer to **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** if you're not sure which version to install.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in `generic` variant.
-- Extract the archive into new location.
+追加手順：
+- **[.NET prerequisites](#net-prerequisites)** をインストール
+- **[.NET SDK](https://www.microsoft.com/net/download)**（またはASP.NET Core・.NETランタイム）をOSに合わせてインストール。 ほとんどの場合、インストーラを使用するのが好ましいです。 どのバージョンか不明な場合は**[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**参照。
+- **[最新ASFリリース](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**を`generic`バリアントでダウンロード。
+- アーカイブを新しい場所に展開
 - **[ASF を設定します](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**
-- Launch ASF by either using a helper script or executing `dotnet /path/to/ArchiSteamFarm.dll` manually from your favourite shell.
+- ヘルパースクリプトまたは`dotnet /path/to/ArchiSteamFarm.dll`コマンドでASFを起動
 
-Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. You can use them if you don't want to execute `dotnet` command manually. Obviously helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. Helper scripts are entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually.
+ヘルパースクリプト（`ArchiSteamFarm.cmd`（Windows）、`ArchiSteamFarm.sh`（Linux/macOS））は`ArchiSteamFarm.dll`の隣にあります（`generic`バリアントのみ）。 手動で `dotnet` コマンドを実行したくない場合に使用できます。 .NET SDKをインストールしておらず、`PATH`に`dotnet`の実行ファイルがない場合、ヘルパースクリプトは動作しません。 ヘルパースクリプトの使用は任意ですので、手動で`dotnet /path/to/ArchiSteamFarm.dll`でもOKです。

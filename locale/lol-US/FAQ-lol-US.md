@@ -100,9 +100,9 @@ IN ADDISHUN 2 MANAGIN AUTOMATIC CARDZ FARMIN MODULE WHICH WUZ DESCRIBD ABOOV, U 
 
 YEZ, ASF ALLOWS U 2 DO DAT THRU AT LEAST SEVERAL WAYS.
 
-TEH BEST WAI 2 ACHIEVE DAT IZ 2 MAK USE OV **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#gamesplayedwhileidle)** CONFIGURASHUN PROPERTY, WHICH WILL PULAY UR CHOSEN APPIDZ WHEN ASF HAS NO CARDZ 2 FARM. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
+TEH BEST WAI 2 ACHIEVE DAT IZ 2 MAK USE OV **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#gamesplayedwhileidle)** CONFIGURASHUN PROPERTY, WHICH WILL PULAY UR CHOSEN APPIDZ WHEN ASF HAS NO CARDZ 2 FARM. IF UD LIEK 2 PULAY UR GAMEZ ALL TEH TIEM, EVEN IF U DO HAS CARD DROPS FRUM OTHR GAMEZ, DEN U CAN COMBINE IT WIF **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#farmingpreferences)**, SO ASF WILL FARM ONLY DOSE GAMEZ 4 CARD DROPS DAT U EXPLICITLY SET, OR, ALTERNATIVELY, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#farmingpreferences)**, WHICH WILL CAUSE CARDZ FARMIN MODULE 2 BE PAUSD TIL U UNPAUSE IT YOURSELF.
 
-You can also make use of the **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** command, which will cause ASF to play your selected games. HOWEVR, KEEP IN MIND DAT `play` SHUD BE USD ONLY 4 GAMEZ U WANTS 2 PULAY TEMPORARILY, AS IZ NOT PERSISTENT STATE, CAUSIN ASF 2 REVERT BAK 2 DEFAULT STATE E.G. UPON DISCONNECSHUN FRUM STEAM NETWORK. THEREFORE, WE RECOMMEND U 2 USE `GamesPlayedWhileIdle`, UNLES U INDED WANTS 2 START UR SELECTD GAMEZ JUS 4 SHORT TIEM PERIOD, AN DEN REVERT BAK 2 GENERAL FLOW.
+U CAN ALSO MAK USE OV TEH **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US#commandz-1)** COMMAND, WHICH WILL CAUSE ASF 2 PULAY UR SELECTD GAMEZ. HOWEVR, KEEP IN MIND DAT `play` SHUD BE USD ONLY 4 GAMEZ U WANTS 2 PULAY TEMPORARILY, AS IZ NOT PERSISTENT STATE, CAUSIN ASF 2 REVERT BAK 2 DEFAULT STATE E.G. UPON DISCONNECSHUN FRUM STEAM NETWORK. THEREFORE, WE RECOMMEND U 2 USE `GamesPlayedWhileIdle`, UNLES U INDED WANTS 2 START UR SELECTD GAMEZ JUS 4 SHORT TIEM PERIOD, AN DEN REVERT BAK 2 GENERAL FLOW.
 
 ---
 
@@ -613,14 +613,14 @@ FINALLY, AS WIF EVRY STEAM REQUEST - ASF CAN ONLY **TRY** 2 LOG IN, USIN UR PROV
 
 ---
 
-### I can't input login details that ASF is asking for
+### I CANT INPUT LOGIN DETAILS DAT ASF IZ ASKIN 4
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Input/output error`
 ### `RequestInput() input is invalid!`
 
-If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). IF ASF CANT ACCES ITZ STANDARD INPUT, DEN ULL C DIS ERROR LOGGD AN ASFS INABILITY 2 USE UR DETAILS DURIN RUNTIME.
+IF DIS ERROR HAPPEND DURIN ASF INPUT (E.G. U CAN C `GetUserInput()` IN DA STACKTRACE) DEN IZ CAUSD BY UR ENVIRONMENT WHICH PROHIBITS ASF FRUM READIN STANDARD INPUT OV UR CONSOLE. DAT CAN OCCUR DUE 2 LOT OV REASONS, BUT TEH MOST COMMON WAN IZ U RUNNIN ASF IN DA WRONG ENVIRONMENT (E.G. IN `systemd`, `nohup` OR `&` BAKGROUND INSTEAD OV `screen` ON LINUX). IF ASF CANT ACCES ITZ STANDARD INPUT, DEN ULL C DIS ERROR LOGGD AN ASFS INABILITY 2 USE UR DETAILS DURIN RUNTIME.
 
-Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. DIS WILL TELL ASF 2 NEVR ASK 4 USR INPUT UNDR ANY CIRCUMSTANCE, ALLOWIN U 2 RUN ASF IN INPUT-LES ENVIRONMENTS SAFELY. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+NORMALLY U SHUD CORRECT TEH ABOOV ISSUE, I.E. ALLOW ASF 2 ACCES STANDARD INPUT SO U CAN SUPPLY TEH DETAILS. HOWEVR, IF U **EXPECT** DIS 2 HAPPEN, SO U **INTEND** 2 RUN ASF IN INPUT-LES ENVIRONMENT, DEN U SHUD EXPLICITLY TELL ASF DAT IZ TEH CASE, BY SETTIN **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#headless)** MODE APPROPRIATELY. DIS WILL TELL ASF 2 NEVR ASK 4 USR INPUT UNDR ANY CIRCUMSTANCE, ALLOWIN U 2 RUN ASF IN INPUT-LES ENVIRONMENTS SAFELY. U CAN ANZWR SELECTD INPUT PROMPTS THRU OTHR MEANZ IN DIS MODE, E.G. IN ASF-UI.
 
 ---
 
@@ -632,7 +632,7 @@ IN ALMOST ALL CASEZ DIS ERROR IZ CAUSD BY **WRONG DATE/TIEM ON UR MACHINE**. EVR
 
 OBVIOUS SOLUSHUN IZ 2 SET TEH DATE ON UR MACHINE APPROPRIATELY. IZ HIGHLY RECOMMENDD 2 USE AUTOMATIC DATE SYNCHRONIZASHUN, SUCH AS NATIV SYNCHRONIZASHUN AVAILABLE ON WINDOWS, OR `ntpd` ON LINUX.
 
-IF U MADE SURE DAT TEH DATE ON UR MACHINE IZ APPROPRIATE AN TEH ERROR DOESNT WANTS 2 GO AWAY, SSL CERTIFICATEZ DAT UR SISTEM TRUSTS CUD BE OUT-OV-DATE OR INVALID. IN DIS CASE U SHUD ENSURE DAT UR MACHINE CAN ESTABLISH SECURE CONNECSHUNS, 4 EXAMPLE BY CHECKIN IF U CAN ACCES `https://github.com` WIF ANY BROWSR OV UR CHOICE, OR CLI TOOL SUCH AS `curl`. If you confirmed that this works properly, feel free to ask us for support.
+IF U MADE SURE DAT TEH DATE ON UR MACHINE IZ APPROPRIATE AN TEH ERROR DOESNT WANTS 2 GO AWAY, SSL CERTIFICATEZ DAT UR SISTEM TRUSTS CUD BE OUT-OV-DATE OR INVALID. IN DIS CASE U SHUD ENSURE DAT UR MACHINE CAN ESTABLISH SECURE CONNECSHUNS, 4 EXAMPLE BY CHECKIN IF U CAN ACCES `https://github.com` WIF ANY BROWSR OV UR CHOICE, OR CLI TOOL SUCH AS `curl`. IF U CONFIRMD DAT DIS WERKZ PROPERLY, FEELZ FREE 2 ASK US 4 SUPPORT.
 
 ---
 

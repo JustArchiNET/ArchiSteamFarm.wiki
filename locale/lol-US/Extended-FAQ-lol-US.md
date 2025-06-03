@@ -73,9 +73,9 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-DIS WAI WE ENSURD DAT WHATEVR WUZ WRITTEN 2 `SHA512SUMS` MATCHEZ TEH RESULTIN FILEZ AN THEY WUZ NOT TAMPERD WIF. HOWEVR, IT DOESNT PROOV YET DAT `SHA512SUMS` FILE U CHECKD AGAINST RLY COMEZ FRUM US. There are two ways to verify that.
+DIS WAI WE ENSURD DAT WHATEVR WUZ WRITTEN 2 `SHA512SUMS` MATCHEZ TEH RESULTIN FILEZ AN THEY WUZ NOT TAMPERD WIF. HOWEVR, IT DOESNT PROOV YET DAT `SHA512SUMS` FILE U CHECKD AGAINST RLY COMEZ FRUM US. THAR R 2 WAYS 2 VERIFY DAT.
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+TEH FURST WAI, AN ALSO TEH WAN DAT ASF USEZ 4 AUTO-UPDATE PROCES, IZ MAKIN CALL 2 R BAKEND SERVR BY VISITIN `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, REPLACIN `{Version}` WIF ASF VERSHUN NUMBR, SUCH AS `6.1.4.3`, AN `{Variant}` WIF UR SELECTD ASF VARIANT, SUCH AS `generic` OR `linux-x64`. U CAN FIND TEH CHECKSUM IN DA JSON RESPONSE, WHICH U SHUD COMPARE WIF `SHA512SUMS` AN/OR TEH ASF ZIP FILE ARTIFACT. R SERVR PROVIDEZ CHECKSUMS ONLY 4 CURRENT **[STABLE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** AN **[PRE-RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** VERSHUN OV ASF, AS ONLY DOSE EXISTIN ASFS WILL EVR CONSIDR UPDATIN 2.
 
 ```json
 {
@@ -85,7 +85,7 @@ The first way, and also the one that ASF uses for auto-update process, is making
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+TEH SECOND WAI INCLUDEZ MAKIN USE OV BUNDLD `SHA512SUMS.sign` FILE, WHICH HOLDZ DIGITAL PGP SIGNACHUR PROVIN TEH AUTHENTICITY OV `SHA512SUMS`. SINCE BUILD ARTIFACTS AS WELL AS SIGNACHUR IZ GENERATD AS PART OV TEH BUILD PROCES, IT DOESNT GUARANTEE INTEGRITY IN CASE OV GitHub BEAN COMPROMISD (WHICH IZ Y WE UTILIZE R OWN INDEPENDENT SERVR 4 VERIFICASHUN PURPOSEZ), BUT IZ SUFFICIENT IF UVE DOWNLOADD ASF FRUM UNKNOWN SOURCE AN U WANTS 2 ENSURE DAT IT BE VALID ARTIFACT PRODUCD BY R GitHub RELEASE PROCES, RATHR THAN ENSURIN DAT GitHub WUZ NOT COMPROMISD ENTIRELY.
 
 WE CAN USE `gpg` UTILITY 4 DAT PURPOSE, BOTH ON **[LINUX](https://gnupg.org/download/index.html)** AN **[WINDOWS](https://gpg4win.org)** (CHANGE `gpg` COMMAND INTO `gpg.exe` ON WINDOWS).
 
