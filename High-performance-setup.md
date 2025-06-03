@@ -30,27 +30,12 @@ Server GC itself does not result in a very huge memory increase by just being ac
 
 However, if memory is not a problem for you (as GC still takes into account your available memory and tweaks itself), it's a much better idea to not change those properties at all, achieving superior performance in result.
 
-### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
-
-> This setting enables dynamic or tiered profile-guided optimization (PGO) in .NET 6 and later versions.
-
-Disabled by default. In a nutshell, this will cause JIT to spend more time analyzing ASF's code and its patterns in order to generate superior code optimized for your typical usage. If you want to learn more about this setting, visit **[performance improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
-
-### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#readytorun)**
-
-> Configures whether the .NET Core runtime uses pre-compiled code for images with available ReadyToRun data. Disabling this option forces the runtime to JIT-compile framework code.
-
-Enabled by default. Disabling this in combination with enabling `DOTNET_TieredPGO` allows you to extend tiered profile-guided optimization to the whole .NET platform, and not just ASF code.
-
 ---
 
 You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
 
 ```shell
 export DOTNET_gcServer=1
-
-export DOTNET_TieredPGO=1
-export DOTNET_ReadyToRun=0
 
 ./ArchiSteamFarm # For OS-specific build
 ./ArchiSteamFarm.sh # For generic build
@@ -60,9 +45,6 @@ Or on Windows (powershell):
 
 ```powershell
 $Env:DOTNET_gcServer=1
-
-$Env:DOTNET_TieredPGO=1
-$Env:DOTNET_ReadyToRun=0
 
 .\ArchiSteamFarm.exe # For OS-specific build
 .\ArchiSteamFarm.cmd # For generic build
