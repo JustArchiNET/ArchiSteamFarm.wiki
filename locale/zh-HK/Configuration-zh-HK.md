@@ -463,7 +463,7 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項。
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 無效好友邀請是來自對當前帳戶不具有` FamilySharing `權限（在` SteamUserPermissions `中定義）或更高權限的用戶的好友邀請。 正常模式下的 ASF 會忽略這些邀請，正如您所期望的那樣，讓您可以自由選擇是否接受這些邀請。 啟用` RejectInvalidFriendInvites `會導致這些邀請被自動拒絕，這實際上會禁用其他人將您添加到他們的朋友列表（因為ASF將拒絕所有此類請求，除了` SteamUserPermissions中指定的人員`）。 除非您想徹底拒絕所有好友邀請，否則您不應啟用此選項。
 

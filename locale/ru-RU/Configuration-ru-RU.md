@@ -463,7 +463,7 @@ Since the expectation of majority of the users is to have the process running at
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 Неверный запрос на добвление в друзья - это такой, который пришёл не от пользователя с правами `FamilySharing` или выше (задаётся в параметре `SteamUserPermissions`). ASF в нормальном режиме игнорирует такие запросы, как и ожидается, давая вам выбор принимать их или нет. Значение `RejectInvalidFriendInvites` приведёт к тому, что такие запросы будут автоматически отклоняться, что практически исключит возможность другим людям добавить вас в друзья (поскольку ASF будет отклонять все их запросы, кроме людей заданных в `SteamUserPermissions`). Если вы не хотите целиком заблокировать запросы на добавление в друзья, не используйте это значение.
 

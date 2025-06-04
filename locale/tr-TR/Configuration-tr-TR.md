@@ -463,7 +463,7 @@ Varsayılan değeri `0` olan `byte flags` türü. Bu özellik, çeşitli olaylar
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
-In general you want to modify this property if you expect to change various automation settings related to its activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
 
 Geçersiz arkadaş daveti, `FamilySharing` iznine ( `SteamUserPermissions` içinde tanımlanmıştır) veya daha üst düzey bir kullanıcıdan gelmeyen bir davettir. Normal moddaki ASF, beklediğiniz gibi bunları yok sayarak size bunları kabul edip etmemekte serbest seçim bırakır. `RejectInvalidFriendInvites`, bu davetlerin otomatik olarak reddedilmesine neden olur ve bu da diğer kişilerin sizi arkadaş listelerine ekleme seçeneğini pratik olarak devre dışı bırakır (çünkü ASF, `SteamUserPermissions` içinde tanımlanan kişiler dışında tüm bu istekleri reddeder). Tüm arkadaş davetlerini açıkça reddetmek istemiyorsanız, bu seçeneği etkinleştirmemelisiniz.
 
