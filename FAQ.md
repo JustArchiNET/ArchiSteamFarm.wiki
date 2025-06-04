@@ -272,7 +272,7 @@ You're using this software at your own risk. It's extremely unlikely that you ca
 
 ---
 
-### Did somebody get banned for it?
+### Did anybody get banned for it?
 
 **Yes**, we had at least a few incidents so far that resulted in some kind of Steam suspension. Whether ASF itself was the root cause or not is entirely different story that we'll probably never get to know.
 
