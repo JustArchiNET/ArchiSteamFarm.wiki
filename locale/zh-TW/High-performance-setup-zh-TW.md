@@ -10,7 +10,7 @@ ASF已經嘗試在一般的平衡性中考慮效能優先，因此您沒有很�
 
 ## 執行環境調整（進階）
 
-下列技巧&#8203;**涉及嚴重的記憶體及啟動時間的增加**&#8203;，因此應謹慎使用。
+下列技巧&#8203;**涉及嚴重的記憶體使用增加**&#8203;，因此應謹慎使用。
 
 套用這些設定的建議方法，是設定&#8203;`DOTNET_`&#8203;環境屬性。 當然，您也可以使用其他方法，例如&#8203;`runtimeconfig.json`&#8203;，但有些設定無法如此設定。除此之外，ASF會在每次更新時，將您的自訂&#8203;`runtimeconfig.json`&#8203;取代成自己的檔案，因此，我們建議使用環境屬性，這樣您在啟動程序前就可以輕鬆設定。
 
@@ -30,18 +30,6 @@ ASF預設使用工作站垃圾回收。 這主要是因為記憶體的使用與�
 
 但是，如果記憶體對您來說不是問題（因為GC仍會依據您的可用記憶體來自行調整），那麼最好不要更改這些屬性，以達到最高效能。
 
-### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/zh-tw/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
-
-> 這項設定可讓您在.NET 6和更新版本中（PGO），啟用動態或階層式特性指引優化。
-
-預設為停用。 簡而言之，這會使JIT使用更多時間來分析ASF的代碼及其模式，以便為您的典型使用方式來生成最佳化的上級程式碼。 若您想深入了解有關此設定的資訊，請造訪&#8203;**[Performance Improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**&#8203;。
-
-### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/zh-tw/dotnet/core/run-time-config/compilation#readytorun)**
-
-> 設定.NET Core執行時間是否針對具有可用ReadyToRun資料的映射使用預先編譯的程式碼。 停用此選項會強制執行時間以JIT編譯架構程式碼。
-
-預設為啟用。 停用這個選項但同時啟用&#8203;`DOTNET_TieredPGO`&#8203;可以使您將特性指引最佳化套用至整個.NET平台，而不只於ASF程式碼中。
-
 ---
 
 您可以透過設定適當的環境變數來啟用所選的屬性。 舉例來說，在Linux（Shell）上：
@@ -49,23 +37,14 @@ ASF預設使用工作站垃圾回收。 這主要是因為記憶體的使用與�
 ```shell
 export DOTNET_gcServer=1
 
-export DOTNET_TieredPGO=1
-export DOTNET_ReadyToRun=0
-
-./ArchiSteamFarm # 用於特定作業系統的組建版本
-./ArchiSteamFarm.sh # 用於 Generic 組建版本
+./ArchiSteamFarm # 對於適用於特定作業系統的版本
+./ArchiSteamFarm.sh # 對於 Generic 版本
 ```
 
 或在Windows（PowerShell）上：
 
 ```powershell
-$Env:DOTNET_gcServer=1
-
-$Env:DOTNET_TieredPGO=1
-$Env:DOTNET_ReadyToRun=0
-
-.\ArchiSteamFarm.exe # 用於特定作業系統的組建版本
-.\ArchiSteamFarm.cmd # 用於 Generic 組建版本
+export DOTNET_gcServer=1 ./ArchiSteamFarm # 對於適用於特定作業系統的版本 ./ArchiSteamFarm.sh # 對於 Generic 版本
 ```
 
 ---
@@ -75,6 +54,5 @@ $Env:DOTNET_ReadyToRun=0
 - 確保您使用的是&#8203;`OptimizationMode`&#8203;的預設值，為&#8203;`MaxPerformance`&#8203;。 這是到現在最重要的設定，因為使用&#8203;`MinMemoryUsage`&#8203;值會對效能產生重大影響。
 - 啟用伺服器GC。 與工作站GC相比，透過明顯的記憶體增加，可以一眼看出伺服器GC為活動狀態。 這將為您設備上的每個CPU執行緒生成一個GC執行緒，以在最高速度下平行執行GC運算。
 - 若您無法承擔伺服器GC所帶來的記憶體消耗，可以考慮調整&#8203;**[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW#gclatencylevel)**&#8203;和／或&#8203;**[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW#gcheaphardlimitpercent)**&#8203;來達成兩全。 但是，若您能承受這樣的記憶體消耗，那麼最好讓它維持預設狀態⸺伺服器GC在執行期間已自行調整且足夠智慧，在您的作業系統真正需要它時，能使用更少的記憶體。
-- 您還可以考慮透過上述其他的&#8203;`DOTNET_`&#8203;屬性來進行額外調整，以增加最佳化來減少啟動時間。
 
-套用上述建議，可以使您擁有卓越的ASF效能，在即使啟用了成百上千個Bot後，也能保有快如閃電的效能。 CPU不再成為瓶頸，因為ASF能夠在需要時發揮您CPU的全部能力，將所需時間減少到最低限度。 若要再更進一步就只能升級CPU及RAM了。
+套用上述建議，可以使您擁有卓越的ASF效能，在即使啟用了成百上千個Bot後，也能保有快如閃電的效能。 CPU不再成為瓶頸，因為ASF能夠在需要時發揮您CPU的全部能力，將所需時間減少到最低限度。 export DOTNET_gcServer=1 ./ArchiSteamFarm # 對於適用於特定作業系統的版本 ./ArchiSteamFarm.sh # 對於 Generic 版本

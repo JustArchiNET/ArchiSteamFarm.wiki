@@ -10,7 +10,7 @@
 
 ## 運行時優化（進階）
 
-Below tricks **involve serious memory and startup time increase** and should therefore be used with caution.
+Below tricks **involve serious memory increase** and should therefore be used with caution.
 
 The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
 
@@ -30,27 +30,12 @@ Server GC itself does not result in a very huge memory increase by just being ac
 
 However, if memory is not a problem for you (as GC still takes into account your available memory and tweaks itself), it's a much better idea to not change those properties at all, achieving superior performance in result.
 
-### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
-
-> This setting enables dynamic or tiered profile-guided optimization (PGO) in .NET 6 and later versions.
-
-Disabled by default. In a nutshell, this will cause JIT to spend more time analyzing ASF's code and its patterns in order to generate superior code optimized for your typical usage. If you want to learn more about this setting, visit **[performance improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
-
-### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#readytorun)**
-
-> Configures whether the .NET Core runtime uses pre-compiled code for images with available ReadyToRun data. Disabling this option forces the runtime to JIT-compile framework code.
-
-Enabled by default. Disabling this in combination with enabling `DOTNET_TieredPGO` allows you to extend tiered profile-guided optimization to the whole .NET platform, and not just ASF code.
-
 ---
 
 You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
 
 ```shell
 export DOTNET_gcServer=1
-
-export DOTNET_TieredPGO=1
-export DOTNET_ReadyToRun=0
 
 ./ArchiSteamFarm # For OS-specific build
 ./ArchiSteamFarm.sh # For generic build
@@ -60,9 +45,6 @@ Or on Windows (powershell):
 
 ```powershell
 $Env:DOTNET_gcServer=1
-
-$Env:DOTNET_TieredPGO=1
-$Env:DOTNET_ReadyToRun=0
 
 .\ArchiSteamFarm.exe # For OS-specific build
 .\ArchiSteamFarm.cmd # For generic build
@@ -75,6 +57,5 @@ $Env:DOTNET_ReadyToRun=0
 - Ensure that you're using default value of `OptimizationMode` which is `MaxPerformance`. This is by far the most important setting, as using `MinMemoryUsage` value has dramatic effects on performance.
 - Enable server GC. Server GC can be immediately seen as being active by significant memory increase compared to workstation GC. This will spawn a GC thread for every CPU thread your machine has in order to perform GC operations in parallel with maximum speed.
 - If you can't afford memory increase due to server GC, consider tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** and/or **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** to achieve "the best of both worlds". However, if your memory can afford it, then it's better to keep it at default - server GC already tweaks itself during runtime and is smart enough to use less memory when your OS will truly need it.
-- You can also consider increased optimization for longer startup time with additional tweaking through other `DOTNET_` properties explained above.
 
-Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades.
+Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.

@@ -10,7 +10,7 @@ O ASF tenta preferir desempenho quando se trata equilíbrio, portanto não há m
 
 ## Ajuste do tempo de execução (avançado)
 
-Os truques abaixo **envolvem um aumento sério de memória e tempo de inicialização** e, portanto, devem ser usados ​​com cautela.
+Below tricks **involve serious memory increase** and should therefore be used with caution.
 
 A maneira recomendada de aplicar estas configurações é por meio das propriedades de ambiente `DOTNET_`. Claro, você também pode usar outros métodos, p. ex.: `runtimeconfig.json`, mas é impossível definir algumas configurações desta maneira e, além disso, o ASF substituirá o seu arquivo personalizado `runtimeconfig.json` pelo arquivo próprio do ASF, portanto recomendamos propriedades de ambiente que você possa definir facilmente antes de iniciar o processo.
 
@@ -30,27 +30,12 @@ A coleta de lixo de servidor em si não resulta em um aumento de memória muito 
 
 No entanto, se memória não é um problema para você (como o coletor de lixo leva em conta sua memória disponível e se auto-ajusta) é melhor não alterar essas opções, alcançando um desempenho superior como resultado.
 
-### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
-
-> Essa configuração habilita a otimização guiada por perfil (PGO) dinâmica ou escalonada no .NET 6 e versões posteriores.
-
-Desativado por padrão. Resumidamente, isso fará com que o JIT passe mais tempo analisando o código do ASF e seus padrões de modo a gerar um código superior otimizado para seu uso do dia a dia. Se você quiser aprender mais sobre essa configuração, visite **[melhorias de desempenho no .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
-
-### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#readytorun)**
-
-> Configura se o .NET Core runtime usa código pré-compilado para imagens com dados ReadyToRun disponíveis. Desabilitar esta opção força o runtime a compilar o código do framework usando Just-In-Time.
-
-Ativado por padrão. Desativando isso junto com a ativação de `DOTNET_TieredPGO` permite que você extenda a otimização guiada por perfil em camadas para toda a plataforma .NET, e não apenas para o código ASF.
-
 ---
 
 Você pode habilitar propriedades selecionadas ao definir variáveis de ambiente apropriadas. Por exemplo, no Linux (shell):
 
 ```shell
 export DOTNET_gcServer=1
-
-export DOTNET_TieredPGO=1
-export DOTNET_ReadyToRun=0
 
 ./ArchiSteamFarm # For OS-specific build
 ./ArchiSteamFarm.sh # For generic build
@@ -60,9 +45,6 @@ Ou no Windows (powershell):
 
 ```powershell
 $Env:DOTNET_gcServer=1
-
-$Env:DOTNET_TieredPGO=1
-$Env:DOTNET_ReadyToRun=0
 
 .\ArchiSteamFarm.exe # For OS-specific build
 .\ArchiSteamFarm.cmd # For generic build
@@ -75,6 +57,5 @@ $Env:DOTNET_ReadyToRun=0
 - Certifique-se de estar usando o valor padrão em `OptimizationMode` (modo de otimização) que é `MaxPerformance` (máximo desempenho). Esse é de longe a configuração mais importante uma vez que usar o valor `MinMemoryUsage` (uso mínimo de memória) traz sérios efeitos ao desempenho.
 - Habilitar coletor de lixo no servidor. A ativação da coleta de lixo do servidor pode ser percebida imediatamente por um aumento significativo de memória em comparação com o coletor de lixo de estação de trabalho. Isso gerará uma thread de coleta de lixo para cada thread de CPU que sua máquina possui para conseguir executar operações de coleta de lixo em paralelo com velocidade máxima.
 - Se você não puder arcar com o aumento de memória devido a coleta de lixo do servidor, considere ajustar **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-pt-BR#gclatencylevel)** e/ou **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-pt-BR#gcheaphardlimitpercent)** para aproveitar "o melhor dos dois mundos". No entanto, se sua memória não aguenta é melhor manter tudo nos valores padrão; o coletor de lixo de servidor se auto-ajusta durante o tempo de execução e é inteligente o bastante para usar menos memória quando seu sistema operacional necessita dela.
-- Você também pode considerar uma maior otimização para um tempo de inicialização mais longo com ajustes adicionais através das outras propriedades `DOTNET_` explicadas acima.
 
-Usando as recomendações acima permite que você tenha um desempenho superior para o ASF que deverá ficar muito mais rápido mesmo com centenas ou milhares de bots habilitados. O CPU não deverá mais ser um gargalo, já que o ASF pode usar todo o desempenho do seu CPU caso necessário, reduzindo o tempo necessário ao mínimo possível. O próximo passo seria um upgrade em sua CPU e memória RAM.
+Usando as recomendações acima permite que você tenha um desempenho superior para o ASF que deverá ficar muito mais rápido mesmo com centenas ou milhares de bots habilitados. O CPU não deverá mais ser um gargalo, já que o ASF pode usar todo o desempenho do seu CPU caso necessário, reduzindo o tempo necessário ao mínimo possível. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.

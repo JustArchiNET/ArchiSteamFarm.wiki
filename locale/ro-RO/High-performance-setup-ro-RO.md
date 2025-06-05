@@ -10,7 +10,7 @@ ASF încearcă deja să prefere performanța în ceea ce privește reglarea gene
 
 ## Reglaj Runtime (avansat)
 
-Trucurile de mai jos **implică o creștere semnificativă a memoriei și a timpului de pornire** și ar trebui, așadar, folosite cu prudență.
+Below tricks **involve serious memory increase** and should therefore be used with caution.
 
 Modul recomandat de aplicare a acestor setări este prin proprietățile de mediu `DOTNET_`. Bineînțeles, ați putea folosi și alte metode, de ex. `runtimeconfig.json`, dar unele setări sunt imposibil de stabilit în acest fel, și pe deasupra ASF va înlocui fișierul personalizat `runtimeconfig.json` cu cel propriu la următoarea actualizare, de aceea recomandăm proprietățile de mediu pe care le puteți seta cu ușurință înainte de a lansa procesul.
 
@@ -30,18 +30,6 @@ GC-ul de tip server nu duce în sine la o creștere foarte mare a memoriei doar 
 
 Totuși, dacă memoria nu reprezintă o problemă pentru tine (deoarece GC ia în considerare memoria disponibilă și se ajustează automat), este o idee mult mai bună să nu modifici deloc aceste proprietăți, obținând astfel o performanță superioară.
 
-### **[`DOTNET_TieredPGO`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#profile-guided-optimization)**
-
-> Această setare activează optimizarea ghidată de profil dinamică sau pe nivele (PGO) în .NET 6 și versiunile ulterioare.
-
-Dezactivat implicit. Pe scurt, aceasta va face ca JIT să petreacă mai mult timp analizând codul ASF și modelele acestuia pentru a genera un cod superior, optimizat pentru utilizarea ta obișnuită. Dacă vrei să afli mai multe despre această setare, vizitează **[îmbunătățirile de performanță în .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6)**.
-
-### **[`DOTNET_ReadyToRun`](https://docs.microsoft.com/dotnet/core/run-time-config/compilation#readytorun)**
-
-> Configurează dacă runtime-ul .NET Core utilizează cod precompilat pentru imagini cu date ReadyToRun disponibile. Dezactivarea acestei opțiuni forțează runtime-ul să compileze JIT codul framework-ului.
-
-Activat implicit. Dezactivarea acestei opțiuni în combinație cu activarea `DOTNET_TieredPGO` îți permite să extinzi optimizarea ghidată de profil pe nivele la întreaga platformă .NET, nu doar la codul ASF.
-
 ---
 
 Poți activa proprietățile selectate setând variabilele de mediu corespunzătoare. De exemplu, pe Linux (shell):
@@ -49,12 +37,8 @@ Poți activa proprietățile selectate setând variabilele de mediu corespunzăt
 ```shell
 export DOTNET_gcServer=1
 
-export DOTNET_TieredPGO=1
-export DOTNET_ReadyToRun=0
-
-./ArchiSteamFarm # Pentru build-ul specific sistemului de operare
-./ArchiSteamFarm.sh # Pentru build-ul generic
-
+./ArchiSteamFarm # For OS-specific build
+./ArchiSteamFarm.sh # For generic build
 ```
 
 Sau pe Windows (powershell):
@@ -62,12 +46,8 @@ Sau pe Windows (powershell):
 ```powershell
 $Env:DOTNET_gcServer=1
 
-$Env:DOTNET_TieredPGO=1
-$Env:DOTNET_ReadyToRun=0
-
-.\ArchiSteamFarm.exe # Pentru build-ul specific sistemului de operare
-.\ArchiSteamFarm.cmd # Pentru build-ul generic
-
+.\ArchiSteamFarm.exe # For OS-specific build
+.\ArchiSteamFarm.cmd # For generic build
 ```
 
 ---
@@ -77,6 +57,5 @@ $Env:DOTNET_ReadyToRun=0
 - Asigură-te că folosești valoarea implicită a `OptimizationMode`, care este `MaxPerformance`. Aceasta este, de departe, cea mai importantă setare, deoarece utilizarea valorii `MinMemoryUsage` are efecte dramatice asupra performanței.
 - Activează GC server. GC server poate fi imediat observat ca fiind activ prin creșterea semnificativă a memoriei comparativ cu GC-ul de stație de lucru. Aceasta va lansa un thread GC pentru fiecare thread CPU pe care îl are mașina ta, pentru a efectua operațiuni GC în paralel, cu viteză maximă.
 - Dacă nu îți permiți creșterea memoriei din cauza GC server, ia în considerare ajustarea **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** și/sau **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** pentru a obține „ceea ce este mai bun din ambele lumi”. Cu toate acestea, dacă memoria ta își permite, este mai bine să o lași la valoarea implicită – GC server se ajustează deja în timpul execuției și este suficient de inteligent pentru a folosi mai puțină memorie atunci când sistemul tău de operare o va necesita cu adevărat.
-- Poți lua în considerare și o optimizare crescută pentru un timp de pornire mai lung, cu ajustări suplimentare prin alte proprietăți `DOTNET_` explicate mai sus.
 
-Aplicarea recomandărilor de mai sus îți va permite să obții o performanță superioară a ASF, care ar trebui să fie extrem de rapidă chiar și cu sute sau mii de boți activi. CPU-ul nu ar trebui să mai fie un punct de blocaj, deoarece ASF este capabil să utilizeze întreaga putere a CPU-ului tău atunci când este necesar, reducând timpul necesar la minimul absolut. Următorul pas ar fi upgrade-ul CPU-ului și al RAM-ului.
+Aplicarea recomandărilor de mai sus îți va permite să obții o performanță superioară a ASF, care ar trebui să fie extrem de rapidă chiar și cu sute sau mii de boți activi. CPU-ul nu ar trebui să mai fie un punct de blocaj, deoarece ASF este capabil să utilizeze întreaga putere a CPU-ului tău atunci când este necesar, reducând timpul necesar la minimul absolut. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
