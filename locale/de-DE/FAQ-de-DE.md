@@ -214,7 +214,7 @@ Beachten Sie, dass die Drop-Rate der Karten, wenn Sie mehrere Spiele spielen, oh
 
 ### Kann ich eine VAC-Sperre bekommen, wenn ich ASF nutze?
 
-Nein, das ist nicht möglich, da ASF (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF ist das einzige Sammel-Programm, das derzeit die VAC-Freiheit garantieren kann.
+Nein, das ist nicht möglich, da ASF (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
 
 ---
 
@@ -253,7 +253,7 @@ Wir ändern oder automatisieren den Prozess des Abonnenten-Marktplatzes nicht, w
 
 > Valve ist berechtigt, Ihr Benutzerkonto oder ein bestimmtes Abonnement/bestimmte Abonnements in den folgenden Fällen jederzeit zu löschen: (a) Valve stellt generell die Bereitstellung von Abonnements für Abonnenten in einer vergleichbaren Situation ein, oder (b) Sie verstoßen gegen Bedingungen der vorliegenden Vereinbarung (einschließlich etwaiger Abonnementbedingungen oder Nutzungsrichtlinien).
 
-Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. Dies ist angesichts der Tatsache, dass ASF auf mehr als einer Million Steam-Konten verwendet wird, äußerst unwahrscheinlich, aber dennoch eine Möglichkeit, unabhängig von der tatsächlichen Wahrscheinlichkeit.
+Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
 
 Besonders weil:
 > Hinsichtlich jeglicher Abonnements sowie vertragsgegenständlichen Inhalte und Leistungen, die nicht der Urheberschaft von Valve entstammen, nimmt Valve keine Überwachung derartiger Inhalte von Drittanbietern, die auf der Steam-Plattform oder über sonstige Quellen verfügbar sind, vor. Valve übernimmt in Bezug auf derartige Inhalte von Drittanbietern keinerlei Verantwortung oder Haftung. Bestimmte Anwendungssoftware von Drittanbietern kann von Unternehmen für geschäftliche Zwecke verwendet werden – Sie dürfen derartige Software über die Steam-Plattform jedoch ausschließlich für Ihren privaten Gebrauch erwerben.
@@ -268,11 +268,11 @@ distributed under the License is distributed on an „AS IS“ BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 ```
 
-Sie verwenden diese Software auf eigene Gefahr. Es ist sehr unwahrscheinlich, dass man dafür gesperrt wird, aber falls dies geschieht, kann man nur sich selbst die Schuld dafür geben.
+Sie verwenden diese Software auf eigene Gefahr. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
 
 ---
 
-### Wurde jemand dafür gesperrt?
+### Did anybody get banned for it?
 
 **Ja**, wir hatten bereits ein paar Vorfälle, die gewissermaßen zu einer Steam-Sperre führten. Ob ASF selbst die Ursache war oder nicht, ist eine ganz andere Geschichte, die wir wahrscheinlich nie erfahren werden.
 
@@ -286,7 +286,7 @@ Der zweite Fall handelt von jemandem mit 170+ Bots, der während des Steam Winte
 
 > Ihr Account wurde wegen Verletzung der Steam-Abonnementvereinbarung gesperrt. Nach den Handelsanfragen und anderen Faktoren zu urteilen, wurde dieser Benutzeraccount verwendet, um auf illegale Weise Steam-Sammelkarten zu horten und weitere damit verbundene nicht nur kommerzielle Aktivitäten durchzuführen. Der Account wurde dauerhaft gesperrt und der Steam-Support kann keinen zusätzlichen Support diesbezüglich anbieten.
 
-Dieser Fall ist wieder einmal sehr schwer zu analysieren, da diese vage Reaktion des Steam-Supports kaum Details bietet. Basierend auf meinen persönlichen Ansichten hat dieser Benutzer wahrscheinlich Steam-Karten gegen irgendeine Art von Geld eingetauscht (Level-up-Bot?) oder auf andere Weise versucht, bei Steam Geld auszuzahlen. Im Falle, dass Sie sich dessen nicht bewusst sind – es ist ebenfalls in den **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** untersagt.
+Dieser Fall ist wieder einmal sehr schwer zu analysieren, da diese vage Reaktion des Steam-Supports kaum Details bietet. Basierend auf meinen persönlichen Ansichten hat dieser Benutzer wahrscheinlich Steam-Karten gegen irgendeine Art von Geld eingetauscht (Level-up-Bot?) oder auf andere Weise versucht, bei Steam Geld auszuzahlen. Im Falle, dass Sie sich dessen nicht bewusst sind – es ist ebenfalls in den **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** untersagt. We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
 
 Im dritten Fall, bei dem ein Benutzer mit 120+ Bots wegen Verletzung von **[Steam-Online-Verhalten](https://store.steampowered.com/online_conduct?l=english)** gesperrt wurde.
 
@@ -302,7 +302,9 @@ Es ist schwer zu sagen, ob die Erhöhung der gleichzeitigen Konten der direkte G
 
 ---
 
-Alle oben genannten Vorfälle haben eines gemeinsam – ASF ist nur ein Programm und es ist **Ihre** Entscheidung, wie Sie es verwenden möchten. Sie bekommen keine Sperre für die Verwendung von ASF allein, aber es kommt darauf an **wie** Sie ASF verwenden. Es kann ein Hilfsprogramm sein, das nur ein einziges Konto sammelt, oder ein riesiges Sammel-Netzwerk aus Tausenden von Bots. Ich biete in keinem Fall eine rechtliche Beratung an, und Sie sollten sich zunächst erst selbst über Ihre ASF-Nutzung entscheiden. Ich verheimliche keine Informationen, die Ihnen helfen könnten, z. B. die Tatsache, dass ASF einige Leute gesperrt hat, da ich keinen Grund dazu habe – es ist Ihre Entscheidung, was Sie mit diesen Informationen anstellen. Wenn Sie mich fragen – verwenden Sie Ihren gesunden Menschenverstand und vermeiden Sie es, ein massives Sammel-Netzwerk von Bots zu betreiben oder gar hunderte Handelsangebote gleichzeitig zu senden und verwenden Sie immer die aktuellste ASF-Version und alles _sollte_ gut sein. Jeder einzelne Vorfall dieser Art ist aus **irgendeinem Grund** immer Leuten passiert, die unsere Empfehlung missachtet und entschieden haben, dass sie es besser wissen, wie viele Bots sie betreiben können. Ob es nur ein Zufall oder ein tatsächlicher Faktor ist, das liegt bei Ihnen zu entscheiden. Ich biete keine rechtliche Beratung an, sondern gebe Ihnen nur meine Gedanken, die Sie nützlich finden können, oder ganz und gar ignorieren, und arbeite nur mit den oben genannten Fakten.
+Alle oben genannten Vorfälle haben eines gemeinsam – ASF ist nur ein Programm und es ist **Ihre** Entscheidung, wie Sie es verwenden möchten. Sie bekommen keine Sperre für die Verwendung von ASF allein, aber es kommt darauf an **wie** Sie ASF verwenden. Es kann ein Hilfsprogramm sein, das nur ein einziges Konto sammelt, oder ein riesiges Sammel-Netzwerk aus Tausenden von Bots. Ich biete in keinem Fall eine rechtliche Beratung an, und Sie sollten sich zunächst erst selbst über Ihre ASF-Nutzung entscheiden. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
+
+Wenn Sie mich fragen – verwenden Sie Ihren gesunden Menschenverstand und vermeiden Sie es, ein massives Sammel-Netzwerk von Bots zu betreiben oder gar hunderte Handelsangebote gleichzeitig zu senden und verwenden Sie immer die aktuellste ASF-Version und alles _sollte_ gut sein. Jeder einzelne Vorfall dieser Art ist aus **irgendeinem Grund** immer Leuten passiert, die unsere Empfehlung missachtet und entschieden haben, dass sie es besser wissen, wie viele Bots sie betreiben können. Ob es nur ein Zufall oder ein tatsächlicher Faktor ist, das liegt bei Ihnen zu entscheiden. Ich biete keine rechtliche Beratung an, sondern gebe Ihnen nur meine Gedanken, die Sie nützlich finden können, oder ganz und gar ignorieren, und arbeite nur mit den oben genannten Fakten.
 
 ---
 

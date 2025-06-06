@@ -214,7 +214,7 @@ Birden fazla oyun oynarken kartların düşme oranının zaten 0'a yakın olduğ
 
 ### Bunu kullandığım için VAC ban yiyebilir miyim?
 
-Hayır, bu mümkün değildir çünkü ASF (Idle Master veya SAM'den farklı olarak) steam istemcisine veya onun işlemlerine hiçbir şekilde müdahale etmez. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF, şu anda VAC içermediğini garanti edebilen tek tarım programıdır.
+Hayır, bu mümkün değildir çünkü ASF (Idle Master veya SAM'den farklı olarak) steam istemcisine veya onun işlemlerine hiçbir şekilde müdahale etmez. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
 
 ---
 
@@ -253,7 +253,7 @@ Abonelik pazaryerinden Steam topluluk pazarını veya buhar mağazasını anlıy
 
 > Valve, (a) Valve'in bu tür Abonelikleri genel olarak benzer konumdaki Abonelere sağlamayı bırakması veya (b) bu ​​Sözleşmenin herhangi bir şartını (herhangi bir Abonelik Koşulları veya Kullanım Kuralları).
 
-Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. ASF'nin bir milyondan fazla Steam hesabında kullanıldığı gerçeği göz önüne alındığında bu son derece olası değildir, ancak gerçek olasılık ne olursa olsun yine de bir olasılıktır.
+Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
 
 Özellikle Çünkü:
 > Valve tarafından yazılmayan tüm Abonelikler, İçerikler ve Hizmetler ile ilgili olarak Valve, Steam'de veya diğer kaynaklarda mevcut olan bu tür üçüncü taraf içeriklerini taramaz. Valve bu tür üçüncü taraf içeriklerine ilişkin hiçbir sorumluluk veya yükümlülük kabul etmez. Bazı üçüncü taraf uygulama yazılımları işletmeler tarafından ticari amaçlarla kullanılabilir; ancak bu tür yazılımları yalnızca özel kişisel kullanım için Steam aracılığıyla edinebilirsiniz.
@@ -268,11 +268,11 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 ```
 
-Bu yazılımı kullanırken risk size aittir. Bunun için yasaklanmanız pek olası değildir, ancak alırsanız bunun için yalnızca kendinizi suçlayabilirsiniz.
+Bu yazılımı kullanırken risk size aittir. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
 
 ---
 
-### Şuana kadar birisi banlandı mı?
+### Did anybody get banned for it?
 
 **Evet**Şu ana kadar Steam'in askıya alınmasıyla sonuçlanan en az birkaç olay yaşadık. Temel nedenin ASF olup olmadığı tamamen farklı bir hikaye ve muhtemelen hiçbir zaman bilemeyeceğiz.
 
@@ -286,7 +286,7 @@ Lütfen biraz sağduyunuzu kullanın ve sırf ASF izin verdiği için böyle ç�
 
 > Hesabınız Steam abonesinin sözleşmesinin ihlali nedeniyle engellendi. Takaslara ve diğer faktörlere bakılırsa, bu hesap Steam'de tahsil edilebilir kartların yanı sıra yalnızca ticari değil ilgili faaliyetlerde de yasa dışı olarak toplamak için kullanıldı. Hesap kalıcı olarak engellendi ve Steam Destek bu konuda ek destek sağlayamıyor.
 
-Bu vakanın analiz edilmesi bir kez daha çok zor çünkü Steam desteğinden gelen ve neredeyse hiç ayrıntı vermeyen belirsiz yanıtlar var. Kişisel düşüncelerime göre, bu kullanıcı muhtemelen Steam kartlarını bir tür para karşılığında değiştirdi (seviye yükseltme botu?) veya başka bir şekilde Steam'den para çekmeye çalıştı. Farkında değilseniz, bu da kanuna göre yasa dışıdır. [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement).
+Bu vakanın analiz edilmesi bir kez daha çok zor çünkü Steam desteğinden gelen ve neredeyse hiç ayrıntı vermeyen belirsiz yanıtlar var. Kişisel düşüncelerime göre, bu kullanıcı muhtemelen Steam kartlarını bir tür para karşılığında değiştirdi (seviye yükseltme botu?) veya başka bir şekilde Steam'den para çekmeye çalıştı. Farkında değilseniz, bu da kanuna göre yasa dışıdır. [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement). We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
 
 Üçüncü vaka, 120'den fazla bota sahip kullanıcının, kuralları ihlal ettiği için yasaklanmasıyla ilgiliydi [**Steam'in çevrimiçi davranışı**](https://store.steampowered.com/online\_conduct?l=english).
 
@@ -302,7 +302,9 @@ Kullanıcıya göre en son vaka Haziran 2021 civarında meydana geldi:
 
 ---
 
-Yukarıdaki olayların hepsinin ortak bir yanı var: ASF yalnızca bir araçtır ve **senin** onu nasıl kullanacağınıza karar verin. ASF'yi doğrudan kullandığınız için yasaklanmazsınız, ancak **Nasıl** onu kullanıyorsun. Bu, yalnızca tek bir hesabın çiftçiliğine yardımcı bir araç olabileceği gibi binlerce bottan oluşan devasa bir çiftçilik ağı da olabilir. Her durumda, hukuki tavsiye vermiyorum ve ilk etapta ASF kullanımınıza kendiniz karar vermelisiniz. Size yardımcı olabilecek herhangi bir bilgiyi saklamıyorum, ör. ASF'nin bazı kişileri yasaklaması gerçeği, ki bunu yapmak için hiçbir nedenim yok; bu bilgiyle ne yapmak istediğiniz sizin seçiminiz. Bana sorarsanız \- biraz sağduyunuzu kullanın, tavsiye ettiğimizden daha fazla bota sahip olmaktan kaçının, aynı anda yüzlerce işlem göndermeyin, her zaman güncel ASF sürümünü kullanın ve siz de *meli* iyi ol. Bu nitelikteki her bir olay **bir sebep** Bu her zaman önerimizi dikkate almayan ve kaç tane bot çalıştırabileceklerini bizden daha iyi bildiklerine karar veren insanların başına gelmiştir. Bunun sadece bir tesadüf mü yoksa gerçek bir faktör mü olduğuna karar vermek size kalmış. Herhangi bir hukuki tavsiye sunmuyorum, yalnızca faydalı bulabileceğiniz düşüncelerimi veriyorum veya bunları tamamen göz ardı edip yalnızca yukarıda bağlantılı gerçeklere dayanarak hareket ediyorum.
+Yukarıdaki olayların hepsinin ortak bir yanı var: ASF yalnızca bir araçtır ve **senin** onu nasıl kullanacağınıza karar verin. ASF'yi doğrudan kullandığınız için yasaklanmazsınız, ancak **Nasıl** onu kullanıyorsun. Bu, yalnızca tek bir hesabın çiftçiliğine yardımcı bir araç olabileceği gibi binlerce bottan oluşan devasa bir çiftçilik ağı da olabilir. Her durumda, hukuki tavsiye vermiyorum ve ilk etapta ASF kullanımınıza kendiniz karar vermelisiniz. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
+
+Bana sorarsanız \- biraz sağduyunuzu kullanın, tavsiye ettiğimizden daha fazla bota sahip olmaktan kaçının, aynı anda yüzlerce işlem göndermeyin, her zaman güncel ASF sürümünü kullanın ve siz de *meli* iyi ol. Bu nitelikteki her bir olay **bir sebep** Bu her zaman önerimizi dikkate almayan ve kaç tane bot çalıştırabileceklerini bizden daha iyi bildiklerine karar veren insanların başına gelmiştir. Bunun sadece bir tesadüf mü yoksa gerçek bir faktör mü olduğuna karar vermek size kalmış. Herhangi bir hukuki tavsiye sunmuyorum, yalnızca faydalı bulabileceğiniz düşüncelerimi veriyorum veya bunları tamamen göz ardı edip yalnızca yukarıda bağlantılı gerçeklere dayanarak hareket ediyorum.
 
 ---
 

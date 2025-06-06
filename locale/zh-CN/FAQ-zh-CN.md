@@ -214,7 +214,7 @@ ASF 不基于 Steam 客户端，而是使用自己的 Steam 客户端实现。 �
 
 ### 我会因使用 ASF 受到 VAC 封禁吗？
 
-不，这是不可能的，因为 ASF（与 Idle Master 和 SAM 不同）不会以任何手段干预 Steam 客户端及其进程。 使用 ASF 不可能受到 VAC 封禁，即使您在运行 ASF 的同时进入安全服务器游玩也不会——因为 **ASF 甚至不需要您安装 Steam 客户端**也可以正常工作。 ASF 是目前唯一能够保证 VAC 安全的挂卡程序。
+不，这是不可能的，因为 ASF（与 Idle Master 和 SAM 不同）不会以任何手段干预 Steam 客户端及其进程。 使用 ASF 不可能受到 VAC 封禁，即使您在运行 ASF 的同时进入安全服务器游玩也不会——因为 **ASF 甚至不需要您安装 Steam 客户端**也可以正常工作。 ASF 是目前少有的能够保证 VAC 安全的挂卡程序之一。
 
 ---
 
@@ -270,7 +270,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 不附带任何明示或暗示的担保或条件。）
 ```
 
-您使用此软件的风险由您自己承担。 您不可能因此受到封禁，但如果您被封禁了，原因只能是您自己。
+您使用此软件的风险由您自己承担。 您极不可能因此受到封禁，但如果您被封禁了，原因只能是您自己。
 
 ---
 
@@ -288,7 +288,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 > Your account was blocked for violation of the agreement of the subscriber Steam.（译文：您的帐户因为违反 Steam 订户协议而被封禁。） Judging by the exchanges and other factors, this account was used to illegally collect collectible cards on Steam, as well as related and not only commercial activities.（译文：从交易和其他因素来看，这个帐户被用来非法收集 Steam 集换式卡牌，以及相关的商业以外的活动。） The account has been permanently blocked and Steam Support can not provide additional support on this issue.（译文：此帐户已被永久封禁，Steam 客服无法在此问题上为您提供进一步帮助。）
 
-这起事件同样难以分析，因为 Steam 客服的回应非常模糊，几乎没有提供任何细节。 根据我个人的想法，这名用户可能用 Steam 卡牌兑换了某种金钱（等级机器人？）或者以其他方式进行了 Steam 套现。 您也许不了解，但这种行为同样违反 **[Steam 订户协议](https://store.steampowered.com/subscriber_agreement)**。
+这起事件同样难以分析，因为 Steam 客服的回应非常模糊，几乎没有提供任何细节。 根据我个人的想法，这名用户可能用 Steam 卡牌兑换了某种金钱（等级机器人？）或者以其他方式进行了 Steam 套现。 您也许不了解，但这种行为同样违反 **[Steam 订户协议](https://store.steampowered.com/subscriber_agreement)**。 我们不会告诉您，通过 ASF 获取的交易卡牌能够做什么——但当事人绝对不仅是用它们合成徽章。
 
 第三起事件涉及一名拥有超过 120 个机器人的用户，因违反 **[Steam 在线行为准则](https://store.steampowered.com/online_conduct?l=english)**&#8203;而被封禁。
 
@@ -304,7 +304,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 ---
 
-以上所有事件都有一个共同点——ASF 只是一个工具，如何利用它完全取决于**您自己**。 您不会直接因为使用 ASF 被封禁，但您的**使用方式**可能会导致封禁。 ASF 可以是一个单帐户的挂卡助手，也可以用于管理含有成千上万机器人的挂卡网络。 在任何情况下，我都不提供法律咨询，您应该一开始就决定好自己如何使用 ASF。 我没有隐瞒任何对您有帮助的信息，例如 ASF 导致用户被封禁的事件等，因为我没有理由隐瞒这些——您可以自由选择您想用这些信息做什么。 如果您问我有什么建议——那么请您了解一些常识、避免持有超过我们推荐数量的机器人、不要同时发送上百个交易、始终使用最新版 ASF，这样您就_应该_不会有任何问题。 出于**某种原因**，每起类似事件的当事人都选择无视我们的建议，并认为自己比我们更清楚他们能运行多少个机器人。 不管这是因为巧合还是有实际的原因，这都由您自己决定。 我不会提供任何法律建议，仅仅是将我的想法告诉您，您可能在其中找到有用的内容，或者完全无视，只根据上文所述的事实操作。
+以上所有事件都有一个共同点——ASF 只是一个工具，如何利用它完全取决于**您自己**。 您不会直接因为使用 ASF 被封禁，但您的**使用方式**可能会导致封禁。 ASF 可以是一个单帐户的挂卡助手，也可以用于管理含有成千上万机器人的挂卡网络。 在任何情况下，我都不提供法律咨询，您应该一开始就决定好自己如何使用 ASF。 我没有隐瞒任何对您有帮助的信息，例如 ASF 导致用户被封禁的事件（以及具体细节），因为我没有理由隐瞒这些——您可以自由选择您想用这些信息做什么。
+
+如果您问我有什么建议——那么请您了解一些常识、避免持有超过我们推荐数量的机器人、不要同时发送上百个交易、始终使用最新版 ASF，这样您就_应该_不会有任何问题。 出于**某种原因**，每起类似事件的当事人都选择无视我们的建议，并认为自己比我们更清楚他们能运行多少个机器人。 不管这是因为巧合还是有实际的原因，这都由您自己决定。 我不会提供任何法律建议，仅仅是将我的想法告诉您，您可能在其中找到有用的内容，或者完全无视，只根据上文所述的事实操作。
 
 ---
 
