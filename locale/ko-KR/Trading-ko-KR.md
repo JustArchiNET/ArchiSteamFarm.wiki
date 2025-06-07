@@ -10,7 +10,11 @@ ASF는 `주인(Master)` 혹은 그 이상의 봇 접근권한을 가진 사용�
 
 ASF는 거래 모듈의 블랙리스트에 오른 주인이 아닌 모든 사용자로부터의 거래 제안을 내용과 상관없이 거절합니다. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 이는 Steam이 제공하는 표준 사용자 차단의 대안으로써 작동하므로 사용에 주의하시기 바랍니다.
 
-ASF는 `TradingPreferences`에 `봇거래수락안함(DontAcceptBotTrades)`이 명시되어있지 않는 한 봇 간의 모든 `loot` 같은 거래를 수락합니다. 즉, `TradingPreferences`의 기본값인 `없음(None)`은 위에서 설명한대로 봇의 `주인(Master)` 권한을 가진 사용자로부터의 거래를 자동으로 수락하도록 합니다. 또한 ASF 프로세스로 일어나는 다른 봇의 기부 거래도 자동으로 수락합니다. 다른 봇으로부터의 기부 거래를 비활성화 하려면 `TradingPreferences`의 `봇거래수락안함(DontAcceptBotTrades)`을 사용하십시오.
+ASF는 `TradingPreferences`에 `봇거래수락안함(DontAcceptBotTrades)`이 명시되어있지 않는 한 봇 간의 모든 `loot` 같은 거래를 수락합니다. 즉, `TradingPreferences`의 기본값인 `없음(None)`은 위에서 설명한대로 봇의 `주인(Master)` 권한을 가진 사용자로부터의 거래를 자동으로 수락하도록 합니다. 또한 ASF 프로세스로 일어나는 다른 봇의 기부 거래도 자동으로 수락합니다.
+
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+
+It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 
 `TradingPreferences`에 `기부수락(AcceptDonations)`을 활성화하면 봇 계정이 어떤 항목도 잃지 않는 기부 거래를 수락할 것입니다. 이 속성값은 봇이 아닌 계정에만 영향을 주고, 봇 계정은 `봇거래수락안함(DontAcceptBotTrades)`의 영향을 받습니다. `기부수락(AcceptDonations)`은 다른 사람이나 ASF 프로세스에 참여하지 않은 봇으로부터의 기부를 쉽게 수락하게 해줍니다.
 

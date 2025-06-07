@@ -10,7 +10,11 @@ ASF WILL ALWAYS ACCEPT ALL TRADEZ, REGARDLES OV ITEMS, SENT FRUM USR WIF `Master
 
 ASF WILL REJECT TRADE OFFR, REGARDLES OV CONTENT, FRUM ANY (NON-MASTAH) USR DAT IZ BLACKLISTD FRUM TRADIN MODULE. BLACKLIST IZ STORD IN STANDARD `BotName.db` DATABASE, AN CAN BE MANAGD VIA `tb`, `tbadd` AN `tbrm` **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. DIS SHUD WERK AS AN ALTERNATIV 2 STANDARD USR BLOCK OFFERD BY STEAM - USE WIF CAUSHUN.
 
-ASF WILL ACCEPT ALL `loot`-LIEK TRADEZ BEAN SENT ACROS BOTS, UNLES `DontAcceptBotTrades` IZ SPECIFID IN `TradingPreferences`. IN SHORT, DEFAULT `TradingPreferences` OV `None` WILL CAUSE ASF 2 AUTOMATICALLY ACCEPT TRADEZ FRUM USR WIF `Master` ACCES 2 TEH BOT (EXPLAIND ABOOV), AS WELL AS ALL DONASHUN TRADEZ FRUM OTHR BOTS DAT R TAKIN PART IN ASF PROCES. IF U WANTS 2 DISABLE DONASHUN TRADEZ FRUM OTHR BOTS, DEN THAZ WUT `DontAcceptBotTrades` IN UR `TradingPreferences` IZ 4.
+ASF WILL ACCEPT ALL `loot`-LIEK TRADEZ BEAN SENT ACROS BOTS, UNLES `DontAcceptBotTrades` IZ SPECIFID IN `TradingPreferences`. IN SHORT, DEFAULT `TradingPreferences` OV `None` WILL CAUSE ASF 2 AUTOMATICALLY ACCEPT TRADEZ FRUM USR WIF `Master` ACCES 2 TEH BOT (EXPLAIND ABOOV), AS WELL AS ALL DONASHUN TRADEZ FRUM OTHR BOTS DAT R TAKIN PART IN ASF PROCES.
+
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+
+It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 
 WHEN U ENABLE `AcceptDonations` IN UR `TradingPreferences`, ASF WILL ALSO ACCEPT ANY DONASHUN TRADE - TRADE IN WHICH BOT AKOWNT IZ NOT LOSIN ANY ITEMS. DIS PROPERTY AFFECTS ONLY NON-BOT ACCOUNTS, AS BOT ACCOUNTS R AFFECTD BY `DontAcceptBotTrades`. `AcceptDonations` ALLOWS U 2 EASILY ACCEPT DONASHUNS FRUM OTHR PEEPS, AN ALSO BOTS DAT R NOT TAKIN PART IN ASF PROCES.
 

@@ -10,7 +10,11 @@ ASFは、`Master`（またはそれ以上）のアクセス権を持つユーザ
 
 ASFは、取引モジュールからブラックリストに登録された（マスター以外の）ユーザーからの取引オファーは、内容に関わらず拒否します。 ブラックリストは標準の`BotName.db`データベースに保存され、`tb`、`tbadd`、`tbrm`**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**で管理できます。 これはSteamが提供する標準のユーザーブロックの代替として機能しますが、慎重に使用してください。
 
-ASFは、`TradingPreferences`で`DontAcceptBotTrades`が指定されていない限り、ボット間で送信されるすべての`loot`系の取引も承認します。 つまり、デフォルトの`TradingPreferences`である`None`では、ASFはボットへの`Master`アクセス権を持つユーザーからの取引（上記で説明）と、ASFプロセスに参加している他のボットからのすべての寄付取引を自動的に承認します。 他のボットからの寄付取引を無効にしたい場合は、`TradingPreferences`の`DontAcceptBotTrades`を使用します。
+ASFは、`TradingPreferences`で`DontAcceptBotTrades`が指定されていない限り、ボット間で送信されるすべての`loot`系の取引も承認します。 つまり、デフォルトの`TradingPreferences`である`None`では、ASFはボットへの`Master`アクセス権を持つユーザーからの取引（上記で説明）と、ASFプロセスに参加している他のボットからのすべての寄付取引を自動的に承認します。
+
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+
+It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 
 `TradingPreferences`で`AcceptDonations`を有効にすると、ASFは寄付取引（ボットアカウントがアイテムを失わない取引）も承諾します。 このプロパティは非ボットアカウントにのみ影響し、ボットアカウントは`DontAcceptBotTrades`の影響を受けます。 `AcceptDonations`を使用すると、他の人やASFプロセスに参加していないボットからの寄付を簡単に承諾できます。
 
