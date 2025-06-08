@@ -236,7 +236,11 @@ Type | Alias | Example | Description
 `app` | `a` | `app/292030` | Game determined by its unique `appID`.
 `sub` | `s` | `sub/47807` | Package containing one or more games, determined by its unique `subID`.
 
-The distinction is important, as ASF will use Steam network method for apps, and Steam store method for packages. Those two are not compatible with each other. When activating, typically you'll use apps for free weekends/permanently F2P games, and packages otherwise. For removal, both will work, although we recommend to specify explicit packages to be removed, as otherwise Steam might remove packages you didn't intend to be removed, especially if your account has more than one package granting access to given app.
+The distinction is important, as ASF will use Steam network method for apps, and Steam store method for packages. Those two are not compatible with each other.
+
+When activating new licenses, typically you'll want to specify app for free weekends/permanently F2P games, and package otherwise.
+
+For removal of existing license, both methods will work, although we recommend to remove packages in order to have deterministic and explicit request, as otherwise Steam might remove packages you didn't intend to be removed, especially if your account has more than one package granting access to given app.
 
 We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you omit type entirely, ASF will assume that you ask for `sub` in this case. You can also query one or more of the licenses at the same time, using standard ASF `,` delimiter.
 
