@@ -149,6 +149,7 @@ Command | Alias
 `redeem` | `r`
 `redeem^` | `r^`
 `redeempoints` | `rp`
+`rmlicense` | `rl`, `rmlicence`
 
 ---
 
