@@ -12,9 +12,9 @@ ASF將拒絕來自交易模組黑名單的任何（非Master）使用者的交�
 
 ASF將接受所有透過Bot發送類似於&#8203;`loot`&#8203;的交易，除非在&#8203;`TradingPreferences`&#8203;中設定了&#8203;`DontAcceptBotTrades`&#8203;。 簡而言之，&#8203;`TradingPreferences`&#8203;中預設的&#8203;`None`&#8203;會使ASF自動接受來自具有&#8203;`Master`&#8203;存取權限Bot的使用者的交易（如上所述），以及ASF同一程序中其他Bot的所有贈禮交易。
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+首先，可以透過使用&#8203;`BotBehaviour`&#8203;中的&#8203;`DisableIncomingTradesParsing`&#8203;旗標，來停用&#8203;**所有**&#8203;接收到的交易提案。 顧名思義，使用這個選項將停用相關於剖析接收到的交易提案的所有功能，包含上述提到的邏輯，也包含所有需要對收到的交易提案做出反應的其餘功能。 因為預設已為非侵入性設定，您應僅在ASF不對接收到的交易提案做出任何反應時，才考慮使用本選項。
 
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
+可以停用來自其他Bot的贈禮交易，透過在&#8203;`TradingPreferences`&#8203;中設定&#8203;`DontAcceptBotTrades`&#8203;。
 
 當您在&#8203;`TradingPreferences`&#8203;中設定&#8203;`AcceptDonations`&#8203;後，ASF還將接受任何贈禮交易：Bot帳號不會失去任何物品的交易。 這個屬性只影響非Bot帳號，因為Bot帳號是受&#8203;`DontAcceptBotTrades`&#8203;的影響。 `AcceptDonations`&#8203;使您能夠輕鬆地接受來自其他使用者，及不在同一ASF程序中Bot的贈禮。
 

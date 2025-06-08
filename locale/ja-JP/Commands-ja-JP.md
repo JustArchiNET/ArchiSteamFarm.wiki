@@ -1,33 +1,33 @@
 # コマンド
 
-ASF supports variety of commands, which can be used to control behaviour of the process and bot instances.
+ASFはさまざまなコマンドをサポートしており、プロセスやボットインスタンスの動作を制御するために使用できます。
 
-Below commands can be sent to the bot through various different ways:
-- Through interactive ASF console
-- Through Steam private/group chat
-- Through our **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface
+以下のコマンドは、さまざまな方法でボットに送信できます：
+- 対話式ASFコンソール
+- Steamプライベート/グループチャットを通じて
+- **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** インターフェースを通じて
 
-Keep in mind that ASF interaction requires from you to be eligible for the command according to ASF permissions. Check out `SteamUserPermissions` and `SteamOwnerID` config properties for more details.
+ASFのアクセス許可に従ってコマンドの対象となるにはASFの対話が必要であることに注意してください。 詳細は`SteamUserPermissions`と`SteamOwnerID`の設定プロパティを確認してください。
 
-Commands executed through Steam chat are affected by `CommandPrefix` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)**, which is `!` by default. This means that for executing e.g. `status` command, you should actually write `!status` (or custom `CommandPrefix` of your choice that you set instead). `CommandPrefix` is not mandatory when using console or IPC and can be omitted.
+Steam チャットを通じて実行されるコマンドは、`CommandPrefix` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)**の影響を受けます。 これは、例えば`status`コマンドを実行する場合、実際には`!status`（または、代わりに設定したカスタムの`CommandPrefix`）と書く必要があることを意味する。 `CommandPrefix` はコンソールまたはIPCを使用する際には必須ではなく、省略することが可能です。
 
 ---
 
 ### インタラクティブコンソール
 
-ASF has support for interactive console, as long as you're not running ASF in [**`Headless`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless) mode. Simply press `c` button in order to enable command mode, type your command and confirm with enter.
+ASFは、 [**`ヘッドレス`**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless) モードでASFを実行していない限り、対話型コンソールをサポートしています。 コマンドモードを有効にするには、 `c` ボタンを押すだけでコマンドを入力し、Enterを押して確認します。
 
 ![スクリーンショット](https://i.imgur.com/bH5Gtjq.png)
 
 ---
 
-### Steam chat
+### Steamチャット
 
-You can execute command to given ASF bot also through Steam chat. Obviously you can't talk to yourself directly, therefore you'll need at least one another bot account if you want to execute commands targetting your main.
+SteamチャットでもASFボットにコマンドを実行できます。 明らかに自分自身に直接話すことはできません。したがって、メインコマンドを実行したい場合は、少なくとも別のボットアカウントが必要です。
 
 ![スクリーンショット](https://i.imgur.com/IvFRJ5S.png)
 
-In similar way you can also use group chat of given Steam group. Keep in mind that this option requires properly set `SteamMasterClanID` property, in which case bot will listen for commands also on group's chat (and join it if needed). This can also be used for "talking to yourself" since it doesn't require a dedicated bot account, as opposed to private chat. You can simply set `SteamMasterClanID` property to your newly-created group, then give yourself access either through `SteamOwnerID` or `SteamUserPermissions` of your own bot. This way ASF bot (you) will join group and chat of your selected group, and listen to commands from your own account. You can join the same group chatroom in order to issue commands to yourself (as you'll be sending command to chatroom, and ASF instance sitting on the same chatroom will receive them, even if it shows only as your account being there).
+同様に、特定のSteamグループのグループチャットを使用することもできます。 このオプションは `SteamMasterClanID` プロパティを正しく設定する必要があることに留意してください。 その場合、ボットはグループチャットでもコマンドをリッスンします(必要に応じて参加します)。 プライベートチャットではなく、専用のボットアカウントを必要としないため、これは「自分自身と話す」ためにも使用できます。 You can simply set `SteamMasterClanID` property to your newly-created group, then give yourself access either through `SteamOwnerID` or `SteamUserPermissions` of your own bot. This way ASF bot (you) will join group and chat of your selected group, and listen to commands from your own account. You can join the same group chatroom in order to issue commands to yourself (as you'll be sending command to chatroom, and ASF instance sitting on the same chatroom will receive them, even if it shows only as your account being there).
 
 Please note that sending a command to the group chat acts like a relay. If you're saying `redeem X` to 3 of your bots sitting together with you on the group chat, it'll result in the same as you'd say `redeem X` to every single one of them privately. In most cases **this is not what you want**, and instead you should use `given bot` command that is being sent to **a single bot in private window**. ASF supports group chat, as in many cases it can be useful source for communication with your only bot, but you should almost never execute any command on the group chat if there are 2 or more ASF bots sitting there, unless you fully understand ASF behaviour written here and you in fact want to relay the same command to every single bot that is listening to you.
 
@@ -175,7 +175,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 ## `privacy` 設定
 
-`<Settings>` argument accepts **up to 7** different options, separated as usual with standard comma ASF delimiter. Those are, in order:
+`<Settings>` 引数は **最大 7 つの** 異なるオプションを受け付けます。通常のコンマASFの区切り文字で区切られます。 順番は以下の通りです：
 
 | 引数 | 名前             | Child of   |
 | -- | -------------- | ---------- |
@@ -187,9 +187,9 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 | 6  | InventoryGifts | インベントリ     |
 | 7  | コメント           | プロファイル     |
 
-For description of above fields, please visit **[Steam privacy settings](https://steamcommunity.com/my/edit/settings)**.
+上記のフィールドの説明については、 **[Steamプライバシー設定](https://steamcommunity.com/my/edit/settings)** をご覧ください。
 
-While valid values for all of them are:
+すべての有効な値は次のとおりです：
 
 | 値 | 名前            |
 | - | ------------- |
@@ -197,48 +197,48 @@ While valid values for all of them are:
 | 2 | `FriendsOnly` |
 | 3 | `Public`      |
 
-You can use either a case-insensitive name, or a numeric value. Arguments that were omitted will default to being set to `Private`. It's important to note relation between child and parent of arguments specified above, as child can never have more open permission than its parent. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+大文字小文字を区別しない名前、または数値を使用できます。 省略された引数はデフォルトで `Private` に設定されます。 子が親よりもオープンな権限を持つことはできないため、上記で指定された引数の子と親の関係に注意することが重要です。 For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### 例
 
-If you want to set **all** privacy settings of your bot named `Main` to `Private`, you can use either of below:
+**メイン** という名前のボットの `すべての` プライバシー設定を `プライベート`に設定したい場合 以下のいずれかを使用できます：
 
 ```text
 privacy Main 1
 privacy Main Private
 ```
 
-This is because ASF will automatically assume all other settings to be `Private`, so there is no need to input them. On the other hand, if you'd like to set all privacy settings to `Public`, then you should use any of below:
+これは、ASFが自動的に他のすべての設定を `プライベート`と仮定するため、入力する必要はありません。 一方、すべてのプライバシー設定を `Public`に設定したい場合は、以下のいずれかを使用する必要があります：
 
 ```text
 privacy Main 3,3,3,3,3,3,3
 privacy Main Public,Public,Public,Public,Public,Public,Public
 ```
 
-This way you can also set independent options however you like:
+この方法では、以下のように独立したオプションを設定することもできます：
 
 ```text
 privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 ```
 
-The above will set profile to public, owned games to friends only, playtime to private, friends list to public, inventory to public, inventory gifts to private and profile comments to public. You can achieve the same with numeric values if you want to.
+上記のプロフィールは公開され、友達のみに所有されているゲームはプライベートにプレイ時間を設定します。 公開、インベントリから公開、個人へのギフト、プロフィールへのコメントなどに友達が一覧表示されます。 必要に応じて数値でも同じことができます。
 
 ---
 
 ## `addlicense` licenses
 
-`addlicense` command supports two different license types, those are:
+`addlicense` コマンドは2つの異なるライセンスタイプをサポートしています：
 
-| Type  | 別名  | 例            | Description                                                             |
-| ----- | --- | ------------ | ----------------------------------------------------------------------- |
-| `app` | `a` | `app/292030` | Game determined by its unique `appID`.                                  |
-| `sub` | `s` | `sub/47807`  | Package containing one or more games, determined by its unique `subID`. |
+| Type  | 別名  | 例            | 備考                                       |
+| ----- | --- | ------------ | ---------------------------------------- |
+| `app` | `a` | `app/292030` | ユニークな `appID` によって決定されるゲーム。              |
+| `sub` | `s` | `sub/47807`  | 1 つ以上のゲームを含むパッケージ, 固有の `サブID` によって決定します。 |
 
-The distinction is important, as ASF will use Steam network activation for apps, and Steam store activation for packages. Those two are not compatible with each other, typically you'll use apps for free weekends and permanently F2P games, and packages otherwise.
+ASFはSteamネットワークのアクティベーションをアプリに使用し、Steamストアのアクティベーションをパッケージに使用するため、この違いは重要です。 これらの2つはお互いに互換性がありません。通常、無料の週末や恒久的なF2Pゲーム、それ以外のパッケージのためにアプリを使用します。
 
-We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you supply invalid type or omit it entirely, ASF will assume that you ask for `sub` in this case. You can also query one or more of the licenses at the same time, using standard ASF `,` delimiter.
+曖昧な結果を避けるために、しかし後方互換性のために、各エントリの型を明示的に定義することをお勧めします。 無効な型を指定したり、完全に省略した場合、この場合、ASFは `サブ` を要求すると仮定します。 また、標準の ASF `,` デリミタを使用して、1つまたは複数のライセンスを同時に照会することもできます。
 
-Complete command example:
+完全なコマンド例：
 
 ```text
 addlicense ASF app/292030,sub/47807
@@ -250,16 +250,16 @@ addlicense ASF app/292030,sub/47807
 
 `owns` command supports several different game types for `<games>` argument that can be used, those are:
 
-| Type    | 別名  | 例                | Description                                                                                                                                                                                                                                                             |
-| ------- | --- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app`   | `a` | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                  |
-| `sub`   | `s` | `sub/47807`      | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                 |
-| `regex` | `r` | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** applying to the game's name, case-sensitive. See the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for complete syntax and more examples. |
-| `名前`    | `n` | `name/Witcher`   | Part of the game's name, case-insensitive.                                                                                                                                                                                                                              |
+| タイプ     | 別名  | 例                | 備考                                                                                                                                                                                                                                    |
+| ------- | --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app`   | `a` | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                |
+| `sub`   | `s` | `sub/47807`      | 1 つ以上のゲームを含むパッケージ, 固有の `サブID` によって決定します。                                                                                                                                                                                              |
+| `regex` | `r` | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** は、ゲームの名前に適用され、大文字と小文字を区別します。 完全な構文と他の例については、 **[ドキュメント](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** を参照してください。 |
+| `名前`    | `n` | `name/Witcher`   | ゲームの名前の一部、大文字小文字を区別しません。                                                                                                                                                                                                              |
 
-We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you supply invalid type or omit it entirely, ASF will assume that you ask for `app` if your input is a number, and `name` otherwise. You can also query one or more of the games at the same time, using standard ASF `,` delimiter.
+曖昧な結果を避けるために、各エントリの型を明示的に定義することをお勧めします。 しかし後方互換性のために無効な型を与えたり 完全に省略すれば ASFは、入力が数値である場合は `アプリ` を、そうでない場合は `名前` を要求すると仮定します。 また、標準 ASF `,` デリミタを使用して、ゲームの 1 つまたは複数のクエリを同時に実行することもできます。
 
-Complete command example:
+完全なコマンド例：
 
 ```text
 owns ASF app/292030,name/Witcher
@@ -269,11 +269,11 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^` modes
 
-`redeem^` command allows you to fine-tune modes that will be used for one single redeem scenario. This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
+`redeem^` コマンドを使用すると、単一のやり直しのシナリオで使用されるモードを微調整できます。 これは、 `RedeemingPreferences` **[ボット設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** の一時的なオーバーライドとして機能します。
 
-`<Modes>` argument accepts multiple mode values, separated as usual by a comma. Available mode values are specified below:
+`<Modes>` 引数は、通常通りコンマで区切られた複数のモード値を受け取ります。 使用可能なモード値は以下のとおりです：
 
-| 値    | 名前                    | Description                                                                     |
+| 値    | 名前                    | 備考                                                                              |
 | ---- | --------------------- | ------------------------------------------------------------------------------- |
 | FAWK | ForceAssumeWalletKey  | Forces `AssumeWalletKeyOnBadActivationCode` redeeming preference to be enabled  |
 | FD   | ForceDistributing     | Forces `Distributing` redeeming preference to be enabled                        |
@@ -286,65 +286,65 @@ owns ASF app/292030,name/Witcher
 | SKMG | SkipKeepMissingGames  | Forces `KeepMissingGames` redeeming preference to be disabled                   |
 | V    | Validate              | Validates keys for proper format and automatically skips invalid ones           |
 
-For example, we'd like to redeem 3 keys on any of our bots that don't own games yet, but not our `primary` bot. For achieving that we can use:
+例えば、ゲームをまだ所有していないボットでも、 `プライマリ` ボットではなく、3つのキーを引き換えたいと考えています。 それを達成するために私たちは使用することができます：
 
 `redeem^ primary FF,SI key1,key2,key3`
 
-It's important to note that advanced redeem overrides only those `RedeemingPreferences` that you **specify in the command**. For example, if you've enabled `Distributing` in your `RedeemingPreferences` then there will be no difference whether you use `FD` mode or not, because distributing will be already active regardless, due to `RedeemingPreferences` that you use. This is why each forcibly enabled override also has a forcibly disabled one, you can decide yourself if you prefer to override disabled with enabled, or vice versa.
+It's important to note that advanced redeem overrides only those `RedeemingPreferences` that you **specify in the command**. For example, if you've enabled `Distributing` in your `RedeemingPreferences` then there will be no difference whether you use `FD` mode or not, because distributing will be already active regardless, due to `RedeemingPreferences` that you use. 強制的に有効化されたオーバーライドにも強制的に無効化されたものがあるのはこのためです。 無効にするか無効にするか自分で決めればいい。
 
 ---
 
 ## `encrypt` command
 
-`encrypt` command allows you to encrypt arbitrary strings using ASF's encryption methods. `<encryptionMethod>` must be one of the encryption methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. We recommend to use this command through secure channels (ASF console or IPC interface, which also has a dedicated API endpoint for it), as otherwise sensitive details might get logged by various third-parties (such as chat messages being logged by Steam servers).
+`encrypt` コマンドを使用すると、ASFの暗号化方法を使用して任意の文字列を暗号化できます。 `<encryptionMethod>` は、 **[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** セクションで指定され説明されている暗号化方法のいずれかでなければなりません。 このコマンドは、セキュアなチャネル(ASFコンソールまたはIPCインターフェース、または専用のAPIエンドポイントを持つ)を通じて使用することをお勧めします。 機密情報が様々な第三者によって記録される可能性があるため(例えばSteamサーバーによって記録されるチャットメッセージなど)。
 
 ---
 
-## `hash` command
+## `ハッシュ` コマンド
 
-`hash` command allows you to generate hashes of arbitrary strings using ASF's hashing methods. `<hashingMethod>` must be one of the hashing methods specified and explained in **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. We recommend to use this command through secure channels (ASF console or IPC interface, which also has a dedicated API endpoint for it), as otherwise sensitive details might get logged by various third-parties (such as chat messages being logged by Steam servers).
+`hash` コマンドを使用すると、ASFのハッシュメソッドを使用して任意の文字列のハッシュを生成できます。 `<hashingMethod>` は、 **[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** セクションで指定され説明されているハッシュメソッドのいずれかでなければなりません。 このコマンドは、セキュアなチャネル(ASFコンソールまたはIPCインターフェース、または専用のAPIエンドポイントを持つ)を通じて使用することをお勧めします。 機密情報が様々な第三者によって記録される可能性があるため(例えばSteamサーバーによって記録されるチャットメッセージなど)。
 
 ---
 
 ## `input` コマンド
 
-`input` command can be used only in `Headless` mode, for inputting given data via **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** or Steam chat when ASF is running without support for user interaction.
+`input` コマンドは、ユーザーインタラクションのサポートなしでASFが実行されている場合に、**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** またはSteamチャットを介して与えられたデータを入力するために、`Headless` モードでのみ使用できます。
 
-General syntax is `input [Bots] <Type> <Value>`.
+一般的な構文は `入力 [Bots] <Type> <Value>` です。
 
-`<Type>` is case-insensitive and defines input type recognized by ASF. Currently ASF recognizes following types:
+`<Type>` は大文字小文字を区別せず、ASFによって認識される入力タイプを定義します。 現在ASFは以下のタイプを認識しています：
 
-| Type                    | Description                                                                |
-| ----------------------- | -------------------------------------------------------------------------- |
-| ログイン                    | `SteamLogin` bot config property, if missing from config.                  |
-| パスワード                   | `SteamPassword` bot config property, if missing from config.               |
-| SteamGuard              | Auth code sent on your e-mail if you're not using 2FA.                     |
-| SteamParentalCode       | `SteamParentalCode` bot config property, if missing from config.           |
-| TwoFactorAuthentication | 2FA token generated from your mobile, if you're using 2FA but not ASF 2FA. |
+| タイプ                     | 備考                                                           |
+| ----------------------- | ------------------------------------------------------------ |
+| ログイン                    | `SteamLogin` ボットの config プロパティが設定されていない場合。                   |
+| パスワード                   | `SteamPassword` bot config property, if missing from config. |
+| SteamGuard              | 2FAを使用していない場合は、認証コードをメールに送信しました。                             |
+| SteamParentalCode       | `SteamLogin` ボットの config プロパティが設定されていない場合。                   |
+| TwoFactorAuthentication | モバイルから生成された2FAトークンです。2FAを使用していてもASF2FAではありません。               |
 
-`<Value>` is value set for given type. Currently all values are strings.
+`<Value>` は、指定された型に設定された値です。 現在、すべての値は文字列です。
 
 ### 例
 
-Let's say that we have a bot that is protected by SteamGuard in non-2FA mode. We want to launch that bot with `Headless` set to `true`.
+2FAモード以外でSteamGuardによって保護されているボットがあるとしましょう。 `ヘッドレス` が `true` に設定されているボットを起動します。
 
 In order to do that, we need to execute following commands:
 
-`start MySteamGuardBot` -> Bot will attempt to log in, fail due to AuthCode needed, then stop due to running in `Headless` mode. We need this in order to make Steam network send us auth code on our e-mail - if there was no need for that, we'd skip this step entirely.
+`start MySteamGuardBot` -> Bot will attempt to log in, fail due to AuthCode needed, then stop due to running in `Headless` mode. Steam ネットワークに認証コードをメールで送信させるために必要です。必要がない場合。 私たちはこのステップを完全に飛ばします。
 
-`input MySteamGuardBot SteamGuard ABCDE` -> We set `SteamGuard` input of `MySteamGuardBot` bot to `ABCDE`. Of course, `ABCDE` in this case is auth code that we got on our e-mail.
+`input MySteamGuardBot SteamGuard ABCDE` -> We set `SteamGuard` input of `MySteamGuardBot` bot to `ABCDE`. もちろん、この場合 `ABCDE` は認証コードであり、メールで取得しました。
 
-`start MySteamGuardBot` -> We start our (stopped) bot again, this time it automatically uses auth code that we set in previous command, properly logging in, then clearing it.
+`start MySteamGuardBot` -> We start our (stopped) bot again. 今回は自動的に以前のコマンドで設定した認証コードを使用し、適切にログインし、消去します。
 
-In the same way we can access 2FA-protected bots (if they're not using ASF 2FA), as well as setting other required properties during runtime.
+同じ方法で、2FA保護されたボットにアクセスすることができます(ASF 2FAを使用していない場合)、実行時に他の必要なプロパティを設定することもできます。
 
 ---
 
-## Recognized rarities
+## 認識されたレアリティ
 
 ASF recognizes following rarities:
 
-| Rarity      | 別名              |
+| レアリティ       | 別名              |
 | ----------- | --------------- |
 | `Unknown`   |                 |
 | `Common`    |                 |
@@ -357,4 +357,4 @@ ASF recognizes following rarities:
 | `Arcana`    |                 |
 | `Unusual`   |                 |
 
-Not recognized by ASF rarities (other than defined above) will be defined as `Unknown`.
+ASF希少性によって認識されない(上記の定義を除く)ことは、 `Unknown` として定義されます。

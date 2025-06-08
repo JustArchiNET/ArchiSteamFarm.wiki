@@ -2,45 +2,45 @@
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |                                                                                                                                                                            |                                                                                                                                                                                    |                                                                                                                                                                                     |                                                                                                                                                                                        |
 
-| [![ポルトガル語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/pt-BR.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR) | [![ロシア語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/ru-RU.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ru-RU) | [![中国語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/zh-CN.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-CN) | [![zh-TW](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/zh-TW.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW) |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                                                                                                                                                                                      |                                                                                                                                                                                    |                                                                                                                                                                                   |                                                                                                                                                                                     |
+| [![ポルトガル語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/pt-BR.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR) | [![ロシア語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/ru-RU.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ru-RU) | [![中国語](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/zh-CN.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-CN) | [![中国語（繁体字）](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/zh-TW.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW) |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                                                                                                                                                                                      |                                                                                                                                                                                    |                                                                                                                                                                                   |                                                                                                                                                                                        |
 
 ***
 
-## 👨‍🏫 Base
+## 👨‍🏫基本
 
-* **[🏡 Home](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
+* **[ホーム](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
+* **[🔧 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
-* **[⚙️ Setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start here)**
+* **[⚙️ セットアップ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(ここから始める)**
 
 
-## 👨‍🎓️ Main
+## 👨‍🎓️ メイン
 
 * **[👥 ゲームのバックグラウンド有効化](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 Commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️ Compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 Remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
+* **[📢 コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
+* **[🛠️ 互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🧩 Items Matcher プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[📋 マネジメント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
+* **[⏱️ 性能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[📡 遠隔コミュニケーション](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
 * **[👪 Steam ファミリーシェアリング](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🔄 取引](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
-## 🧙 Advanced
+## 🧙 高度
 
-* **[⌨️ Command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
-* **[🚧 Deprecation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
+* **[⌨️ コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
+* **[🚧 廃止予定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
 * **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 Extended FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
+* **[🤔 拡張FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
 * **[🚀 高パフォーマンス初期設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
-* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 Low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[🔗 プロセス間通信](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
+* **[🌐 翻訳](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
+* **[📝 ログ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
+* **[💾 低メモリのセットアップ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🕵🏼‍♂️ モニタリング・プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 Steam Token出力プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
@@ -48,10 +48,10 @@
 * **[📵 2ファクタ認証](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 
 
-## 👷 Developers
+## 👷 開発者
 
-* **[🏗️ Compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
-* **[🤝 コントリビューション ガイドライン](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ License](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🏗️ コンパイル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🤝 貢献ガイドライン](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
+* **[⚖️ ライセンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 プラグイン開発](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 リリースサイクル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
