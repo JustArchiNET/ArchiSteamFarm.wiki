@@ -10,7 +10,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASF-Achievement-Manager](https://github.com/CatPoweredPlugins/ASF-Achievement-Manager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
 - **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
 - **[BoosterCreator](https://github.com/CatPoweredPlugins/BoosterCreator)**, plugin for ASF adding functionality of creating booster packs.
 - **[Case-Insensitive-ASF](https://github.com/CatPoweredPlugins/Case-Insensitive-ASF)**, plugin for ASF to make bot names case-insensitive.
