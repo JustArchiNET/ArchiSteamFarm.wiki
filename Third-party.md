@@ -8,7 +8,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## ASF plugins
 
-### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)**
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
 - **[ASF-Achievement-Manager](https://github.com/CatPoweredPlugins/ASF-Achievement-Manager)**, plugin for ASF that allows you to manage Steam achievements.
 - **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
