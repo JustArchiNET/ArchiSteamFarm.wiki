@@ -54,7 +54,7 @@ ASF 支持交互式控制台，只要您没有让 ASF 在 [**`Headless`**](https
 | `2fainit [Bots]`                                                                          | `Master`        | 开始为指定机器人绑定新[**两步验证**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN#创建)凭据的流程。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `2fano [Bots]`                                                                            | `Master`        | 为指定机器人拒绝所有等待操作的[**两步验证**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)交易确认。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `2faok [Bots]`                                                                            | `Master`        | 为指定机器人接受所有等待操作的[**两步验证**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)交易确认。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `addlicense [Bots] <Licenses>`                                                      | `Operator`      | 为指定机器人激活给定的 `Licenses `（许可），该参数解释详见[**下文**](#addlicense-命令的-licenses-参数)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `addlicense [Bots] <Licenses>`                                                      | `Operator`      | 为指定机器人激活给定的 `Licenses `（许可），该参数解释详见[**下文**](#许可)（仅限免费游戏）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `balance [Bots]`                                                                          | `Master`        | 显示指定机器人的 Steam 钱包余额。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `bgr [Bots]`                                                                              | `Master`        | 显示指定机器人的 **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-zh-CN)**（后台游戏激活器）队列信息。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `bgrclear [Bots]`                                                                         | `Master`        | 清除指定机器人的[**后台游戏激活器**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-zh-CN)队列。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -95,6 +95,7 @@ ASF 支持交互式控制台，只要您没有让 ASF 在 [**`Headless`**](https
 | `reset [Bots]`                                                                            | `Master`        | 重置为原始（之前的）游玩状态，用来配合 `play` 命令的手动挂卡模式使用。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `restart`                                                                                 | `Owner`         | 重新启动 ASF 进程。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `resume [Bots]`                                                                           | `FamilySharing` | 恢复指定机器人的自动挂卡进程。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `rmlicense [Bots] <Licenses>`                                                       | `Master`        | 为指定机器人移除给定的 `Licenses `（许可），该参数解释详见[**下文**](#许可)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `start [Bots]`                                                                            | `Master`        | 启动指定机器人。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `stats`                                                                                   | `Owner`         | 显示进程统计信息，例如托管内存用量。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `status [Bots]`                                                                           | `FamilySharing` | 显示指定机器人的状态。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -148,6 +149,7 @@ ASF 会将命令末尾超出规定范围的多余参数连接到符合语法规�
 | `redeem`         | `r`               |
 | `redeem^`        | `r^`              |
 | `redeempoints`   | `rp`              |
+| `rmlicense`      | `rl`、`rmlicence`  |
 
 ---
 
@@ -225,23 +227,29 @@ privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 
 ---
 
-## `addlicense` 命令的 Licenses 参数
+## 许可
 
-`addlicense` 命令支持两种不同的许可类型，包括：
+`addlicense` 和 `rmlicense` 命令支持两种不同的许可类型，包括：
 
 | 类型    | 别名  | 示例           | 描述                        |
 | ----- | --- | ------------ | ------------------------- |
 | `app` | `a` | `app/292030` | 游戏的唯一 `appID`。            |
 | `sub` | `s` | `sub/47807`  | 包含一款或多款游戏的包，有唯一的 `subID`。 |
 
-二者的区别很重要，因为 ASF 需要向 Steam 网络激活 App，向 Steam 商店激活 Sub。 二者互不兼容，通常您会为周末免费或永久免费游戏使用 App，为其他情况使用 Sub。
+二者的区别很重要，因为 ASF 需要向 Steam 网络激活 App，向 Steam 商店激活 Sub。 两种方式之间完全不兼容。
 
-我们建议您明确指定每一项的类型，以避免模糊不清的结果，但为了与之前的行为兼容，如果您提供的类型无效或者完全没有提供类型，ASF 会将您输入的数字视为 `sub` 类型。 您也可以同时激活多条许可，即使用标准的 ASF 逗号分隔符（`,`）。
+在激活新许可时，通常您会为周末免费或永久免费游戏指定 App，为其他情况使用 Sub。
 
-一个完整命令的示例：
+要删除已拥有的许可，两种方式都有效，但我们建议使用 Sub，以确保获得明确而稳定的结果，否则 Steam 可能会删除预期以外的许可，尤其是在您的帐户拥有包含同一个 App 的多个 Sub 时。
+
+我们建议您明确指定每一项的类型，以避免模糊不清的结果，但为了与之前的行为兼容，如果您完全省略类型，ASF 会将您输入的数字视为 `sub` 类型。 您也可以通过使用标准的 ASF 逗号分隔符（`,`），同时激活多条许可。
+
+完整命令示例：
 
 ```text
-addlicense ASF app/292030,sub/47807
+addlicense ASF app/292030
+addlicense ASF sub/303386
+rmlicense ASF app/292030,sub/303386
 ```
 
 ---
