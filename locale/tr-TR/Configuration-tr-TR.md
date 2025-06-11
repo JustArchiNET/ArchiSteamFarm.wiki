@@ -325,7 +325,9 @@ Varsayılan değeri `7` olan bayt işaretleri türü. Bu özellik, ASF'nin Steam
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır ve bu seçenek kendi başına geçersizdir.
 
-Varsayılan olarak ASF, kesintiler ve diğer benzer Steam sorunlarıyla mücadele etmek için mevcut tüm Steam protokollerini kullanacaktır. Genellikle, ASF'yi yalnızca bir veya iki belirli protokol kullanacak şekilde sınırlamak istiyorsanız, bu özelliği değiştirmek istersiniz. Güvenlik duvarınızda yalnızca TCP trafiğini etkinleştiriyorsanız ve ASF'nin UDP aracılığıyla bağlanmaya çalışmasını istemiyorsanız böyle bir önlem gerekebilir. Ancak, belirli bir sorunu veya sorunu hata ayıklamıyorsanız, neredeyse her zaman ASF'nin şu anda desteklenen herhangi bir protokolü kullanmakta özgür olduğundan ve yalnızca bir veya iki protokol olmadığından emin olmak istersiniz. Bu özelliği düzenlemek için **güçlü** bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Varsayılan olarak ASF, kesintiler ve diğer benzer Steam sorunlarıyla mücadele etmek için mevcut tüm Steam protokollerini kullanacaktır. Genellikle, ASF'yi yalnızca bir veya iki belirli protokol kullanacak şekilde sınırlamak istiyorsanız, bu özelliği değiştirmek istersiniz. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 
 ---
 
@@ -361,7 +363,7 @@ Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmal
 
 ### `WebProxy`
 
-Varsayılan değeri `null` olan `string` türü. Bu özellik, özellikle `github.com`, `steamcommunity.com` ve `store.steampowered.com` gibi hizmetlere ASF'nin `HttpClient` tarafından gönderilen tüm dahili http ve https istekleri için kullanılacak bir web proxy adresini tanımlar. Genel olarak ASF isteklerini proxy ile iletmenin hiçbir avantajı yoktur, ancak çeşitli güvenlik duvarlarını, özellikle Çin'deki büyük güvenlik duvarını aşmak için son derece yararlıdır.
+Varsayılan değeri `null` olan `string` türü. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Bu özellik uri dizesi olarak tanımlanır:
 
@@ -369,7 +371,7 @@ Bu özellik uri dizesi olarak tanımlanır:
 
 Proxy'niz kullanıcı kimlik doğrulaması gerektiriyorsa, `WebProxyUsername` ve/veya `WebProxyPassword` öğelerini de ayarlamanız gerekir. Böyle bir ihtiyaç yoksa, yalnızca bu özelliğin ayarlanması yeterlidir.
 
-Şu anda ASF, web proxy'sini yalnızca ASF'nin dahili Steam istemcisi içinde yapılan dahili Steam ağı iletişimini **içermeyen** `http` ve `https` istekleri için kullanır. Bunun desteklenmesi için şu anda plan yok, bunun nedeni esas olarak eksik **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)** işlevselliği. Olmasını istiyorsanız/istiyorsanız, oradan başlamanızı öneririm.
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 
@@ -387,7 +389,7 @@ Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmal
 
 Varsayılan değeri `null` olan `string` türü. Bu özellik, proxy işlevselliği sağlayan hedef bir `WebProxy` makinesi tarafından desteklenen temel, sindirim, NTLM ve Kerberos kimlik doğrulamasında kullanılan kullanıcı adı alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneğin kullanılması, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde hiçbir etkisi yoktur.
 
-Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan ayarda bırakmalısınız.
 
 ---
 
@@ -783,7 +785,7 @@ Lütfen bu özelliğin `flags` alanı olduğunu unutmayın, bu nedenle mevcut de
 
 Bu seçenek, ASF tarafından sunulan her üçüncü taraf iletişimini değil, yalnızca diğer ayarlar tarafından ima edilmeyenleri içerir. Örneğin, ASF'nin otomatik güncellemelerini etkinleştirdiyseniz, ASF, yapılandırmanıza göre hem GitHub (indirmeler için) hem de sunucumuzla (sağlama toplamı doğrulaması için) iletişim kuracaktır. Aynı şekilde, **[`TradingPreferences`](#tradingpreferences)** içinde `MatchActively` öğesini etkinleştirmek, bu işlevsellik için gerekli olan listelenen botları getirmek için sunucumuzla iletişim kurmayı gerektirir.
 
-Bu konu hakkında daha fazla açıklama **[uzak iletişim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** bölümünde mevcuttur. Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan ayarda bırakmalısınız.
+Bu konu hakkında daha fazla açıklama **[uzak iletişim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** bölümünde mevcuttur. Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 
 ---
 

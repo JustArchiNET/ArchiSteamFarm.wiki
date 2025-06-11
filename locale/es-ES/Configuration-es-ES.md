@@ -325,7 +325,9 @@ Tipo `byte flags` con valor predeterminado de `7`. Esta propiedad define los pro
 
 Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`, y esa opción es inválida por sí misma.
 
-Por defecto ASF utilizará todos los protocolos de Steam disponibles como una medida para evitar caídas y otros problemas similares de Steam. Normalmente querrás cambiar esta propiedad si deseas limitar ASF para usar solamente uno o dos protocolos específicos. Tal medida podría ser necesaria, por ejemplo, si habilitas solamente el tráfico TCP en tu firewall y no quieres que ASF intente conectarse a través de UDP. Sin embargo, a menos que estés depurando un problema o error en particular, casi siempre querrás asegurarte de que ASF sea libre de usar cualquier protocolo soportado actualmente y no solo uno o dos. A menos que tengas una **buena** razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
+Por defecto ASF utilizará todos los protocolos de Steam disponibles como una medida para evitar caídas y otros problemas similares de Steam. Normalmente querrás cambiar esta propiedad si deseas limitar ASF para usar solamente uno o dos protocolos específicos. Estas medidas podrían ser necesarias en varias situaciones, por ejemplo, si has bloqueado el tráfico UDP en tu firewall y quieres asegurar que solamente funcione el tráfico TCP, o si estás usando `WebProxy` y quieres usarlo también para la conexión del cliente de Steam, ya que solo el protocolo `WebSocket` soporta eso.
+
+A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
 ---
 
@@ -361,7 +363,7 @@ A menos que tengas una razón para editar esta propiedad, deberías dejarla en s
 
 ### `WebProxy`
 
-Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que se usará para todas las solicitudes http y https internas enviadas por el `HttpClient` de Steam, especialmente a servicios tales como `github.com`, `steamcommunity.com` y `store.steampowered.com`. Pasar las solicitudes de ASF por un proxy en general no tiene ventajas, pero es excepcionalmente útil para eludir todo tipo de cortafuegos, especialmente el gran cortafuegos en China.
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que será usada para toda la comunicación interna relativa al http, especialmente a servicios tales como `github.com`, `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
 
 Esta propiedad está definida como una cadena uri:
 
@@ -369,7 +371,7 @@ Esta propiedad está definida como una cadena uri:
 
 Si tu proxy requiere autenticación de usuario, también necesitarás configurar `WebProxyUsername` y/o `WebProxyPassword`. Si no hay tal necesidad, configurar solo esta propiedad es suficiente.
 
-Ahora mismo ASF usa proxy web solo para solicitudes `http` y `https`, las cuales **no** incluyen la comunicación interna de la red de Steam hecha en el cliente de Steam integrado en ASF. Actualmente no hay planes para dar soporte a eso, principalmente debido a la falta de la funcionalidad **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)**. Si necesitas/quieres que ocurra, te sugiero empezar por ahí.
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 

@@ -8,21 +8,21 @@
 
 ## ASF 插件
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)**（**[Rudokhvist](https://github.com/Rudokhvist)**）
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**，使您可以通过 ASF 管理 Steam 成就的插件。
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**，通过 ASF 接收生日祝贺的插件。
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**，使 ASF 机器人名称不区分大小写的插件。
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**，为 ASF 命令设置自定义别名的插件。
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**，重新实现免命令序列号激活功能的 ASF 插件。
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**，使 ASF 自动接受特定类型物品的交易请求的插件。
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**，为 ASF 提供用于转移 Steam 物品的高级 `transfer` 命令。
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**，此插件为 ASF 提供易于使用的界面，将宝石转换为补充包，同时提供各种管理库存和市场的功能。
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**，允许您通过 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** 操作反恐精英 2 的 ASF 插件。
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**，使 ASF 在 Steam 寻找免费游戏并添加到帐户的插件。
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**，使您可以通过 ASF 管理 Steam 成就的插件。
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**，通过 ASF 接收生日祝贺的插件。
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**，使 ASF 能够制作补充包的插件。
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**，使 ASF 机器人名称不区分大小写的插件。
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**，重新实现免命令序列号激活功能的 ASF 插件。
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**，使 ASF 自动接受特定类型物品的交易请求的插件。
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**，为 ASF 提供用于转移 Steam 物品的高级 `transfer` 命令。
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@
 - **[GameRemover](https://github.com/ezhevita/GameRemover)**，为 ASF 添加一个命令，可以为指定的机器人移除 Steam 许可证。
 - **[GetEmail](https://github.com/ezhevita/GetEmail)**，为 ASF 添加一个命令，直接从 Steam 获取指定机器人的 Email 地址。
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**，为 ASF 添加一个命令，重置指定机器人的 API 密钥。
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**，允许 ASF 代理 WebSocket 连接的插件。
 
 ### 其他
 
@@ -43,7 +42,7 @@
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**，用 Python 编写的，集成 ASF 功能的 Telegram 机器人。
 - **[ASF STM 用户脚本](https://greasyfork.org/zh-CN/scripts/404754-asf-stm)**，使您可以通过浏览器自动向我们的 [**ASF STM 列表**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-CN#publiclisting公共列表)内的机器人发送交易报价，而无需使用 ASF 提供的 `MatchActively` 功能。
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**，另一个用 Python 编写的集成 ASF 最基本功能的 Telegram 机器人。
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**，另一个用 Python 编写的集成 ASF 最基本功能的 Telegram 机器人。
 
 ---
 

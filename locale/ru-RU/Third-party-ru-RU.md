@@ -8,21 +8,21 @@
 
 ## Плагины для ASF
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, плагин для ASF, предоставляющий простой в использовании интерфейс для превращения самоцветов в наборы карточек, а также различные функции для управления инвентарем и лотами, размещенными на Торговой площадке.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, плагин для ASF, позволяющий взаимодействовать с Counter-Strike 2 с помощью **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, плагин для ASF, который находит бесплатные пакеты в Steam и добавляет их на ваш аккаунт.
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, плагин для ASF, дающий возможность управлять достижениями Steam.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, плагин для ASF для получения поздравлений с днем рождения.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, плагин для ASF, добавляющий функционал создания наборов карточек из самоцветов.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, плагин для ASF, который делает имена ботов регистронезависимыми.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, плагин, возвращающий в ASF возможность активации ключей без команды.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, плагин для ASF, позволяющий автоматически принимать предложения обмена, в которых у него запрашивают предметы заданного(ых) типа(ов).
-- **[ Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, плагин для ASF, предоставляющий расширение команды `transfer` для передачи предметов Steam.
 
 ### **[VITA](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@
 - **[GameRemover](https://github.com/ezhevita/GameRemover)**, плагин для ASF, реализующий команду удаления лицензий Steam для выбранных экземпляров ботов.
 - **[GetEmail](https://github.com/ezhevita/GetEmail)**, плагин для ASF, реализующий команду для получения адресов электронной почты заданных экземпляров ботов непосредственно из Steam.
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, плагин для ASF, реализующий команду сброса ключа API для выбранных экземпляров ботов.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, плагин для ASF, позволяющий направить соединения по WebSocket через прокси.
 
 ### Другое
 
@@ -43,7 +42,7 @@
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, бот для telegram, написанный на python и интегрированный с ASF.
 - **[ASF STM](https://greasyfork.org/en/scripts/404754-asf-stm)** - userscript для тех, кто хочет отправлять автоматизированные торговые предложения ботам в нашем **[листинге ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** через веб-браузер без использования функции `MatchActively`, предоставляемой ASF.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, другой (минималистичный) бот для telegram, написанный на python и интегрированный с ASF.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 

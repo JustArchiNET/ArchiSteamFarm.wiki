@@ -325,7 +325,9 @@ MaxTradeHoldDuration（交易託管最大期間） 本屬性定義了我們願�
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項，且該選項本身無效。
 
-預設情形下，ASF會使用所有可以使用的Steam協定，作為應對當機期間及其他相似的Steam問題的措施。 若您想要限制ASF只使用一兩種指定的協定，您需要修改本屬性。 例如若您在防火牆中啟用只啟用了TCP的流量，且您不希望ASF嘗試透過UDP連線，就可能會需要這樣的措施。 但是，除非您在除錯特定問題，否則您基本上會希望確保ASF能夠自由使用當前支援的所有協定，而不是只有一兩個。 除非您有&#8203;**充分的**&#8203;理由編輯此屬性，否則您應維持它為預設值。
+預設情形下，ASF會使用所有可以使用的Steam協定，作為應對當機期間及其他相似的Steam問題的措施。 若您想要限制ASF只使用一兩種指定的協定，您需要修改本屬性。 Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
 
 ---
 
@@ -361,7 +363,7 @@ ASF的更新過程涉及到更新整個ASF所使用的資料夾結構，但不�
 
 ### `WebProxy（網頁代理）`
 
-`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了網頁代理位址，用於ASF的&#8203;`HttpClient`&#8203;傳送的所有HTTP及HTTPS請求，特別是例如&#8203;`github.com`&#8203;、&#8203;`steamcommunity.com`&#8203;及&#8203;`store.steampowered.com`&#8203;服務。 在一般情形下，代理ASF請求並沒有好處，但它對於繞過各式各樣的防火牆來說特別有用，特別是中國的長城防火牆。
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 本屬性定義為URI本文：
 
@@ -369,7 +371,7 @@ ASF的更新過程涉及到更新整個ASF所使用的資料夾結構，但不�
 
 若您的代理需要使用者身分驗證，您還需要設定&#8203;`WebProxyUsername`&#8203;與／或&#8203;`WebProxyPassword`&#8203;。 若不需要，則僅設定本屬性即可。
 
-目前ASF只對&#8203;`HTTP`&#8203;及&#8203;`HTTPS`&#8203;請求使用網際網路代理，&#8203;**不包含**&#8203;在ASF內部Steam用戶端完成的內部Steam網路通訊。 目前並無支援該功能的計畫，其主要原因是缺少了&#8203;**[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)**&#8203;功能。 若您需要／希望支援此功能，我建議可以先從此處了解。
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 除非您有理由編輯此屬性，否則您應維持它為預設值。
 
@@ -963,7 +965,7 @@ ASF使用簡單的檔案結構。
 
 `ASF.db`&#8203;是ASF的全域資料庫檔案。 它是一個全域的持久儲存器，用來儲存各種與ASF程序相關的資訊，例如當地的Steam伺服器IP位址。 **您不應該編輯這個檔案**&#8203;。
 
-`BotName.db`&#8203;是特定Bot實例的資料庫。 本檔案用於在持久儲存器中儲存特定Bot實例的關鍵資料，例如登入金鑰或ASF雙重驗證代碼。 **您不應該編輯這個檔案**&#8203;。
+`BotName.db`&#8203;是特定Bot實例的資料庫。 本檔案用於在持久儲存器中儲存特定Bot實例的關鍵資料，例如登入金鑰或ASF雙重驗證代碼。 **You should not edit this file**.
 
 `BotName.keys`&#8203;是一個特殊檔案，用於向&#8203;**[背景序號啟動器](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-zh-TW)**&#8203;匯入產品序號。 它並非必須存在，也並不是由ASF所產生，但ASF會辨識此檔案。 這個檔案會在所有序號都成功匯入後被自動刪除。
 

@@ -325,7 +325,9 @@ Since the expectation of majority of the users is to have the process running at
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項被啟用，並且該選項本身未曾指定有效值。
 
-By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. 如果您只在防火牆上啟用 TCP 流量，並且不希望 ASF 嘗試通過 UDP 進行連接，則可能需要這樣的措施。 但是，除非您正在調試特定問題或漏洞，否則您幾乎總是希望確保 ASF 可以自由使用當前支持的任何協議，而不僅僅是一個或兩個。 除非您有**強烈**的修改意願，否則應保持它為预設值。
+By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+
+除非您有充分的修改理由，否則應保持它為預設值。
 
 ---
 
@@ -361,7 +363,7 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
 
 ### `WebProxy`
 
-預設值為 `null` 的 `string` 類型。 此屬性定義了一個 Web 代理地址，該地址將用於 ASF 的` HttpClient `發送的所有內部http和https請求，尤其是對於` github.com `，` steamcommunity.com `和` store.steampowered.com `。 一般來說，ASF 使用代理請求沒有任何優勢，但它對於繞過各種防火牆特別有用，尤其是中國的防火牆。
+預設值為 `null` 的 `string` 類型。 This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 此屬性定義為 URI 字串：
 
@@ -369,7 +371,7 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
 
 如果您的代理需要用戶身份驗證，則還需要設置` WebProxyUsername `和/或` WebProxyPassword `。 如果無此需求，僅設置此屬性就足夠了。
 
-現在，ASF僅對` http `和` https `請求使用Web代理，**不**包括在 ASF 內部 Steam 客戶端內的內部 Steam 網絡通信。 當前沒有支援這一點的計畫，主要原因是缺少 **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)** 功能。 如果你想實現它，我建議從此處開始。
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 除非您有充分的修改理由，否則應保持它為預設值。
 

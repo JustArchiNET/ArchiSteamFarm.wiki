@@ -8,21 +8,21 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 
 ## Phần mở rộng của ASF
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, phần mở rộng cho ASF cung cấp một giao diện dễ dùng để chuyển ngọc thành gói bổ sung cũng như là nhiều chức năng để quản lý kho đồ và các lệnh mua bán.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)** là phần mở rộng dành cho ASF cho phép bạn tương tác với Counter-Strike 2 bằng cách sử dụng **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** (Giao tiếp liên tiến trình).
 - **[FreePackages](https://github.com/Citrinate/FreePackages)** là phần mở rộng dành cho ASF chuyên đi tìm gói miễn phí trên Steam và thêm vào tài khoản của bạn.
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)** là phần mở rộng dành cho ASF cho phép bạn quản lý thành tựu Steam.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)** là phần mở rộng dành cho ASF để nhận lời chúc mừng sinh nhật.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)** là phần mở rộng dành cho ASF giúp thêm vào chức năng tạo các gói bổ sung.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)** là phần mở rộng dành cho ASF để khiến cho tên bot không phân biệt chữ hoa chữ thường.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)** là phần mở rộng dành cho ASF để triển khai lại việc kích hoạt mã mà không cần lệnh.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, là phần mở rộng dành cho ASF để nó tự động chấp nhận yêu cầu trao đổi đối với (các) loại mặt hàng nhất định.
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)** là phần mở rộng dành cho ASF giúp cung cấp lệnh `transfer` nâng cao để chuyển các vật phẩm trên Steam.
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 - **[GameRemover](https://github.com/ezhevita/GameRemover)** là phần mở rộng dành cho ASF triển khai lệnh xoá giấy phép Steam đối với các phiên bản bot đã chọn.
 - **[GetEmail](https://github.com/ezhevita/GetEmail)** là phần mở rộng dành cho ASF triển khai lệnh tìm nạp địa chỉ thư điện tử của các phiên bản bot nhất định trực tiếp từ Steam.
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)** là phần mở rộng dành cho ASF triển khai lệnh đặt lại mã API cho các phiên bản bot đã chọn.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)** là phần mở rộng dành cho ASF cho phép các kết nối WebSocket dùng proxy.
 
 ### Khác
 
@@ -43,7 +42,7 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot telegram được viết bằng python có tích hợp ASF.
 - **[ASF STM userscript](https://greasyfork.org/vi/scripts/404754-asf-stm)**, dành cho những người muốn gửi đề nghị giao dịch tự động tới bot trên **[danh sách ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-vi-VN#publiclisting)** của chúng tôi thông qua trình duyệt web mà không sử dụng tính năng `MatchActively` do ASF cung cấp.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, một bot telegram (tối giản) khác được viết bằng python có tích hợp ASF.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 

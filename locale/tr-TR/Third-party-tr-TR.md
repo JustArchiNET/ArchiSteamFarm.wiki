@@ -8,21 +8,21 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 
 ## ASF eklentileri
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, ASF için bir eklenti olarak, mücevherleri booster paketlere dönüştürmek için kullanıcı dostu bir arayüz sunmanın yanı sıra envanterleri yönetme ve piyasa listelerini yönetme konusunda çeşitli özellikler sağlar.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, ASF için bir eklenti olup Counter-Strike 2 ile **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** kullanarak etkileşimde bulunmanıza olanak tanır.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, ASF için bir eklenti olarak Steam'deki ücretsiz paketleri bulur ve bunları hesabınıza ekler.
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF Başarım Yöneticisi](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, Steam başarımlarını yönetmenize izin veren ASF eklentisidir.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, doğum gününüzü kutlaması için bir ASF eklentisidir.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, güçlendirici paketler oluşturma işlevini sağlayan ASF eklentisidir.
-- **[Case-Inresponsive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, bot adlarını büyük/küçük harfe duyarlı hale getiren ASF eklentisidir.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, ürün kodunu komut girmeden uygulamanızı sağlayan ASF eklentisidir.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, belirli tür(ler) için takas talebini otomatik olarak kabul etmesini sağlayan ASF eklentisidir.
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, gelişmiş `transfer` komutları sağlaması için bir ASF eklentisidir.
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 - **[GameRemover](https://github.com/ezhevita/GameRemover)**, ASF için seçilen bot örnekleri için Steam lisanslarını kaldırmak için bir komut uygulayan eklenti.
 - **[GetEmail](https://github.com/ezhevita/GetEmail)**, verilen bot örneklerinin e-posta adresini doğrudan Steam'den almak için bir komut uygulayan ASF eklentisi.
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, ASF için seçilen bot örnekleri için API anahtarını sıfırlamak için bir komut uygulayan eklenti.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, WebSocket bağlantılarının proxy ile sağlanmasına izin veren ASF eklentisidir.
 
 ### Diğer
 
@@ -43,7 +42,7 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ASF entegrasyonu için Python programlama dili ile yazılmış Telegram botudur.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF tarafından sağlanan ` MatchActively` özelliğini kullanmadan **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** listesindeki botlara web tarayıcısı üzerinden otomatik takas teklifleri göndermek isteyenler için hazırlanmış userscript.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, ASF entegrasyonuna sahip, Python programlama dili ile yazılmış başka bir (asgari özelliğe sahip) Telegram botudur.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 

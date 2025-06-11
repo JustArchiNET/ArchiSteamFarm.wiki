@@ -325,7 +325,9 @@ Typ `byte flags` mit einem Standardwert `7`. Diese Variable definiert Steam-Prot
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Sofern keine der „Flags“ führt zur Option `None`, welche an sich bereits ungültig ist.
 
-Standardmäßig verwendet ASF alle verfügbaren Steam-Protokolle als Maßnahme um Ausfälle und ähnliche Steam-Probleme möglichst zu vermeiden. Normalerweise möchten Sie diese Variable ändern, wenn Sie ASF darauf beschränken möchten, nur ein oder zwei bestimmte Protokolle zu verwenden. Eine solche Maßnahme könnte erforderlich sein, wenn Sie z. B. nur TCP-Datenverkehr auf einer Firewall erlauben, und verhindern möchten, dass ASF versucht, eine Verbindung über UDP herzustellen. Wenn Sie jedoch kein bestimmtes Problem debuggen, ist es aber immer in Ihrem Sinne, ASF die Nutzung aller Protokoll zu gestatten, die derzeit unterstützt werden, anstelle von nur ein oder zwei. Wenn Sie keinen **triftigen** Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Standardmäßig verwendet ASF alle verfügbaren Steam-Protokolle als Maßnahme um Ausfälle und ähnliche Steam-Probleme möglichst zu vermeiden. Normalerweise möchten Sie diese Variable ändern, wenn Sie ASF darauf beschränken möchten, nur ein oder zwei bestimmte Protokolle zu verwenden. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+
+Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
 ---
 
@@ -361,7 +363,7 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 ### `WebProxy`
 
-Typ `string` mit einem Standardwert `null`. Diese Variable definiert eine Web-Proxy-Adresse, die für alle internen http/ https-Anfragen verwendet wird, die von ASFs `HttpClient` gesendet werden, insbesondere für Dienste wie `github.com`, `steamcommunity.com` und `store.steampowered.com`. Das Umleiten (über Proxy) von ASF-Anfragen im Allgemeinen hat keine Vorteile, aber es ist äußerst nützlich, um unterschiedlicher Weise von Firewalls zu umgehen, insbesondere die große Firewall von China.
+Typ `string` mit einem Standardwert `null`. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Diese Variable ist als uri-Zeichenfolge definiert:
 
@@ -369,7 +371,7 @@ Diese Variable ist als uri-Zeichenfolge definiert:
 
 Wenn ein Proxy eine Benutzer-Authentifizierung erfordert, müssen auch `WebProxyUsername` und/oder `WebProxyPassword` eingerichtet sein. Besteht dafür jedoch kein Bedarf, so genügt die alleinige Einrichtung dieser Variable.
 
-Im Moment verwendet ASF den Web-Proxy nur für `http` und `https` Anfragen, was **nicht** die interne Steam-Netzwerk-Kommunikation innerhalb des internen Steam-Clients von ASF beinhaltet. Es gibt derzeit keine Pläne dies zu unterstützen, hauptsächlich wegen der fehlenden **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)**-Funktionalität. Wenn Sie es benötigen/ möchten, würde ich vorschlagen, von dort aus anzufangen.
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
@@ -379,7 +381,7 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 Typ `string` mit einem Standardwert `null`. Diese Variable definiert das Passwortfeld, das bei der Basis-, Digest-, NTLM- und Kerberos-Authentifizierung verwendet wird und von einem Ziel `WebProxy`-Rechner mit Proxy-Funktionalität unterstützt wird. Wenn der Proxy keine Benutzer-Anmeldeinformationen benötigt, ist es nicht notwendig, hier etwas einzutragen. Die Verwendung dieser Option ist nur sinnvoll, wenn auch `WebProxy` verwendet wird, da sie sonst keine Wirkung hat.
 
-Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
 
 ---
 
@@ -623,7 +625,7 @@ Typ `ImmutableHashSet<byte>` mit dem Standardwert `1, 3, 5` als Steam-Gegenstand
 | 7    | SaleItem              | Spezialgegenstände, die während des Steam-Sales vergeben werden                               |
 | 8    | Consumable            | Spezielle Verbrauchsgegenstände, die nach dem Gebrauch wieder verschwinden                    |
 | 9    | ProfileModifier       | Spezialgegenstände, welche das Aussehen des Steam-Profils verändern können                    |
-| 10   | Sticker               | Spezialgegenstände, welche im Steam-Chat verwendet werden                                     |
+| 10   | Sticker               | Spezialgegenstände, welche im Steam-Chat verwendet werden können                              |
 | 11   | ChatEffect            | Spezialgegenstände, welche im Steam-Chat verwendet werden können                              |
 | 12   | MiniProfilhintergrund | Besonderer Hintergrund für das Steam-Profil                                                   |
 | 13   | AvatarProfileFrame    | Besonderer Avatarrahmen für das Steam-Profil                                                  |
@@ -653,7 +655,7 @@ Typ `ImmutableHashSet<byte>` mit dem Standardwert `5` als Steam-Gegenstandstyp. 
 | 7    | SaleItem              | Spezialgegenstände, die während des Steam-Sales vergeben werden                                        |
 | 8    | Consumable            | Spezielle Verbrauchsgegenstände, die nach dem Gebrauch wieder verschwinden                             |
 | 9    | ProfileModifier       | Spezialgegenstände, welche das Aussehen des Steam-Profils verändern können                             |
-| 10   | Aufkleber             | Spezialgegenstände, welche im Steam-Chat verwendet werden können                                       |
+| 10   | Aufkleber             | Spezialgegenstände, welche im Steam-Chat verwendet werden                                              |
 | 11   | ChatEffect            | Spezialgegenstände, welche im Steam-Chat verwendet werden                                              |
 | 12   | MiniProfilhintergrund | Besonderer Hintergrund für Steam Profile                                                               |
 | 13   | AvatarProfileFrame    | Besonderer Avatarrahmen für das Steam-Profil                                                           |
@@ -889,7 +891,7 @@ Typ `ImmutableHashSet<byte>` mit dem Standardwert `1, 3, 5` als Steam-Gegenstand
 | 7    | SaleItem              | Spezialgegenstände, die während des Steam-Sales vergeben werden                                        |
 | 8    | Consumable            | Spezielle Verbrauchsgegenstände, die nach dem Gebrauch wieder verschwinden                             |
 | 9    | ProfileModifier       | Spezialgegenstände, welche das Aussehen des Steam-Profils verändern können                             |
-| 10   | Sticker               | Spezialgegenstände, welche im Steam-Chat verwendet werden können                                       |
+| 10   | Sticker               | Spezialgegenstände, welche im Steam-Chat verwendet werden                                              |
 | 11   | ChatEffect            | Spezialgegenstände, welche im Steam-Chat verwendet werden                                              |
 | 12   | MiniProfileBackground | Besonderer Hintergrund für Steam-Profile                                                               |
 | 13   | AvatarProfileFrame    | Besonderer Avatarrahmen für das Steam-Profil                                                           |
@@ -963,7 +965,7 @@ Neben den Konfigurationsdateien verwendet ASF auch das Verzeichnis `config` zum 
 
 `ASF.db` ist eine globale ASF-Datenbankdatei. Es fungiert als globaler dauerhafter Speicher und wird zum Speichern verschiedener Informationen im Zusammenhang mit dem ASF-Prozess verwendet, wie z.B. IPs von lokalen Steam-Servern. **Sie sollten diese Datei nicht bearbeiten**.
 
-`BotName.db` ist eine Datenbank der jeweiligen Bot-Instanz. Diese Datei wird verwendet, um wichtige Daten der jeweiligen Bot-Instanz im dauerhaften Speicher zu speichern, wie z.B. Anmeldeschlüssel oder ASF-2FA. **Sie sollten diese Datei nicht bearbeiten**.
+`BotName.db` ist eine Datenbank der jeweiligen Bot-Instanz. Diese Datei wird verwendet, um wichtige Daten der jeweiligen Bot-Instanz im dauerhaften Speicher zu speichern, wie z.B. Anmeldeschlüssel oder ASF-2FA. **Du solltest diese Datei nicht bearbeiten**.
 
 `BotName.keys` ist eine spezielle Datei, die zum Importieren von Produkt-Schlüsseln in den **[Hintergrundproduktschlüsselaktivierer ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-de-DE)** verwendet werden kann. Es ist nicht zwingend erforderlich und wird nicht generiert, aber von ASF anerkannt. Diese Datei wird nach dem erfolgreichen Import der Produkt-Schlüssel automatisch gelöscht.
 

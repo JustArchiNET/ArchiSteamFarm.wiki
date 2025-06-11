@@ -325,7 +325,9 @@ Since the expectation of majority of the users is to have the process running at
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите ни один флаг, результатом будет вариант `None`, который сам по себе не является верным.
 
-По-умолчанию ASF будет использовать все доступные протоколы в качестве меры борьбы с простоями и другими проблемами Steam. Обычно это свойство необходимо изменять, если вы хотите ограничить использование ASF только одним или двумя конкретными протоколами. Такие меры могут понадобиться например если у вас есть брандмауэр на котором разрешён только TCP-трафик и вы не хотите чтобы ASF пытался подключиться по UDP. Однако, если вы не пытаетесь отладить какую-то конкретную проблему, почти всегда будет лучше дать ASF возможность выбрать любой из доступных протоколов, а не только один или два. Если у вас нет **веских** причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
+По-умолчанию ASF будет использовать все доступные протоколы в качестве меры борьбы с простоями и другими проблемами Steam. Обычно это свойство необходимо изменять, если вы хотите ограничить использование ASF только одним или двумя конкретными протоколами. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 
 ---
 
@@ -361,7 +363,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `WebProxy`
 
-Параметр типа `string` со значением по-умолчанию `null`. Этот параметр задаёт адрес прокси-сервера который будет использоваться для всех внутренних http и https запросов от `HttpClient` ASF, особенно к сервисам таким как `github.com`, `steamcommunity.com` и `store.steampowered.com`. Проксирование запросов ASF в общем случае не имеет достоинств, однако очень полезно для обхода различных брандмауэров, в частности "Великого китайского файрвола".
+Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Этот параметр задаётся как строка uri:
 
@@ -369,7 +371,7 @@ Since the expectation of majority of the users is to have the process running at
 
 Если ваш прокси требует авторизации, возможно вам также понадобиться настроить `WebProxyUsername` и/или `WebProxyPassword`. Если такой необходимости нет, будет достаточно только этого параметра.
 
-На данный момент ASF использует прокси только для `http` и `https` запросов, что **не** включает в себя внутреннее взаимодействие с сетью Steam клиента ASF. В настоящее время нет планов для обеспечения такой поддержки, в основном из-за отсутствия такого функционала в **[SK2](https://github.com/SteamRE/SteamKit/issues/587#issuecomment-413271550)**. Если вы хотите чтобы это случилось - начинать надо там.
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 

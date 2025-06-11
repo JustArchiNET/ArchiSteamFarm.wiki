@@ -8,21 +8,21 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 ## Plugin-uri ASF
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin pentru ASF care oferă o interfață ușor de utilizat pentru a transforma gemele în pachete de booster, precum și diverse funcții pentru gestionarea inventarelor și a listărilor pe piață.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin pentru ASF care îți permite să interacționezi cu Counter-Strike 2 folosind **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin pentru ASF care găsește pachete gratuite pe Steam și le adaugă pe contul tău.
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, plugin pentru ASF care îți permite să gestionezi realizările Steam.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, plugin pentru ASF care permite primirea de felicitări de ziua de naștere.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, plugin pentru ASF care adaugă funcționalitatea de a crea pachete de booster.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, plugin pentru ASF care face numele boților insensibile la majuscule/minuscule.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, plugin pentru ASF care re-implementează activarea cheilor fără a utiliza o comandă.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, plugin pentru ASF care acceptă automat cererile de schimb pentru anumite tipuri de obiecte.
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, plugin pentru ASF care oferă o comandă avansată de `transfer` pentru transferul de obiecte Steam.
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 - **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin pentru ASF care implementează o comandă pentru a elimina licențele Steam pentru instanțele selectate ale bot-ului.
 - **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin pentru ASF care implementează o comandă pentru a obține adresa de e-mail a instanțelor de bot date direct de la Steam.
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin pentru ASF care implementează o comandă pentru a reseta cheia API pentru instanțele selectate ale bot-ului.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, plugin pentru ASF care permite proxifierea conexiunilor WebSocket.
 
 ### Altele
 
@@ -43,7 +42,7 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot Telegram scris în Python cu integrare ASF.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, pentru cei care doresc să trimită oferte comerciale automatizate bot-urilor de pe **[lista ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** prin intermediul browser-ului web, fără a utiliza funcția `MatchActively` oferită de ASF.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, un alt bot Telegram (minimal) scris în Python cu integrare ASF.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 

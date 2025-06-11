@@ -8,21 +8,21 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 ## ASF-Erweiterungen (Plugins)
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, Erweiterung für ASF bietet eine einfach zu bedienende Schnittstelle zur Umwandlung von Edelsteinen in Boosterpacks sowie verschiedene Funktionen zur Verwaltung von Lagerbeständen und Marktlistungen.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, Erweiterung für ASF, mit dem Sie mit Counter Strike 2 über **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interagieren können.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, Erweiterung für ASF, das kostenlose Pakete auf Steam findet und diese zu Ihrem Account hinzufügt.
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Errungenschaften-Verwalter](https://github.com/Rudokhvist/ASF-Achievement-Manager)**, Erweiterung für ASF die Ihnen erlaubt, Ihre Steam Errungenschaften zu verwalten.
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**, ASF-Erweiterungum Geburtstags-Glückwünsche zu erhalten.
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**, Erweiterung für ASF, das die Funktionalität der Erstellung von Booster-Paketen bereitstellt.
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**, Erweiterung für ASF, um Botnamen unabhängig von Groß- und Kleinschreibung zu machen.
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**, Erweiterung für ASF welches die befehllose Produktschlüssel-Aktivierung zu re-implementiert.
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**, Plugin, damit ASF automatisch Handelsanfragen für bestimmte Artikeltyp(en) akzeptiert.
-- **[Selektive-Loot-und-Übertragungserweiterung](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**, Erweiterung für ASF, die erweiterte Befehle zum Übertragen von Steam-Gegenständen bietet.
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 - **[Spielentferner](https://github.com/ezhevita/GameRemover)**, Erweiterung für ASF, die einen Befehl implementiert, um Steam-Lizenzen von ausgewählten Bots zu entfernen.
 - **[Email-abrufen](https://github.com/ezhevita/GetEmail)**, Erweiterung für ASF, die einen Befehl implementiert, der die E-Mail-Adressen der Bot-Instanzen direkt von Steam abruft.
 - **[API-Schlüssel-zurücksetzen](https://github.com/ezhevita/ResetAPIKey)**, Erweiterung für ASF, die einen Befehl implementiert, den API Schlüssel für ausgewählte Bot-Instanzen zurückzusetzen.
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**, Erweiterung für ASF erlaubt das Umleiten (Proxy) von WebSocket-Verbindungen.
 
 ### Sonstiges
 
@@ -43,7 +42,7 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ein in Python geschriebener Telegramm-Bot zur ASF-Integration.
 - **[ASF STM Skript](https://greasyfork.org/en/scripts/404754-asf-stm)**, für diejenigen, die automatisierte Handelsangebote an Bots in unsere **[ASF STM Liste](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-DE#publiclisting)** über Webbrowser versenden möchten, ohne die `MatchActively` Funktion von ASF zu verwenden.
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**, ein weiterer (minimaler) in Python geschriebener Telegramm-Bot zur ASF-Integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 

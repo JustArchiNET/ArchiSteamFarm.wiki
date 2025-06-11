@@ -8,21 +8,21 @@
 
 ## ASF 外掛程式
 
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**&#8203;：提供ASF一項易用的介面，能夠將寶石合成擴充包，並擁有管理物品庫及市集的功能。
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**&#8203;：使您能夠透過&#8203;**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW)**&#8203;使用《絕對武力 2》。
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**&#8203;：使ASF能在Steam上搜尋免費遊戲，並將其新增至帳號中。
-
-### **[Rudokhvist](https://github.com/Rudokhvist)**
-
-- **[ASF-Achievement-Manager](https://github.com/Rudokhvist/ASF-Achievement-Manager)**&#8203;：讓您能透過ASF來管理Steam成就。
-- **[BirthdayPlugin](https://github.com/Rudokhvist/BirthdayPlugin)**&#8203;：ASF會接收生日祝福。
-- **[BoosterCreator](https://github.com/Rudokhvist/BoosterCreator)**&#8203;：使ASF具有製作擴充包的功能。
-- **[Case-Insensitive-ASF](https://github.com/Rudokhvist/Case-Insensitive-ASF)**&#8203;：ASF Bot的名稱將不再區分大小寫。
-- **[Commandless-Redeem](https://github.com/Rudokhvist/Commandless-Redeem)**&#8203;：使ASF無需指令，即可重新實現序號啟動。
-- **[ItemDispenser](https://github.com/Rudokhvist/ItemDispenser)**&#8203;：ASF將會自動接受特定類型物品的交易請求。
-- **[Selective-Loot-and-Transfer-Plugin](https://github.com/Rudokhvist/Selective-Loot-and-Transfer-Plugin)**&#8203;：使ASF提供進階的&#8203;`transfer`&#8203;指令來轉移Steam物品。
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -30,7 +30,6 @@
 - **[GameRemover](https://github.com/ezhevita/GameRemover)**&#8203;：實作ASF指令，以刪除指定Bot實例的Steam授權條款。
 - **[GetEmail](https://github.com/ezhevita/GetEmail)**&#8203;：實作ASF指令，以直接從Steam獲得指定Bot實例的電子郵件地址。
 - **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**&#8203;：實作ASF指令，以重置指定Bot實例的API金鑰。
-- **[SteamKitProxyInjection](https://github.com/ezhevita/SteamKitProxyInjection)**&#8203;：使ASF允許代理WebSocket連線。
 
 ### 其他
 
@@ -43,7 +42,7 @@
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**&#8203;：用Python編寫，整合ASF與Telegram機器人。
 - **[ASF STM使用者腳本](https://greasyfork.org/zh-TW/scripts/404754-asf-stm)**&#8203;：使您可以透過瀏覽器向我們的&#8203;**[ASF STM清單](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#publiclisting)**&#8203;中的Bot發送自動交易報價，而不必使用ASF提供的&#8203;`MatchActively`&#8203;功能。
-- **[telegram-asf](https://github.com/deluxghost/telegram-asf)**&#8203;：另一個（最小版本）用Python編寫，整合ASF與Telegram機器人。
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
 
 ---
 
