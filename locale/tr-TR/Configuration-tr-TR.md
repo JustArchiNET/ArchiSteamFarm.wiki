@@ -371,7 +371,7 @@ Bu özellik uri dizesi olarak tanımlanır:
 
 Proxy'niz kullanıcı kimlik doğrulaması gerektiriyorsa, `WebProxyUsername` ve/veya `WebProxyPassword` öğelerini de ayarlamanız gerekir. Böyle bir ihtiyaç yoksa, yalnızca bu özelliğin ayarlanması yeterlidir.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
 
 Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 

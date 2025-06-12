@@ -325,7 +325,7 @@ SINCE TEH EXPECTASHUN OV MAJORITY OV TEH USERS IZ 2 HAS TEH PROCES RUNNIN AT ALL
 
 PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN, AN DAT OPSHUN IZ INVALID BY ITSELF.
 
-BY DEFAULT ASF WILL USE ALL AVAILABLE STEAM PROTOCOLS AS MEASURE 4 FIGHTIN WIF DOWNTIMEZ AN OTHR SIMILAR STEAM ISSUEZ. TYPICALLY U WANTS 2 CHANGE DIS PROPERTY IF U WANTS 2 LIMIT ASF INTO USIN ONLY WAN OR 2 SPECIFIC PROTOCOLS. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+BY DEFAULT ASF WILL USE ALL AVAILABLE STEAM PROTOCOLS AS MEASURE 4 FIGHTIN WIF DOWNTIMEZ AN OTHR SIMILAR STEAM ISSUEZ. TYPICALLY U WANTS 2 CHANGE DIS PROPERTY IF U WANTS 2 LIMIT ASF INTO USIN ONLY WAN OR 2 SPECIFIC PROTOCOLS. SUCH MEASUREZ CUD BE NEEDD IN VARIOUS SITUASHUNS, 4 EXAMPLE IF UVE BLOCKD UDP TRAFFIC ON UR FIREWALL AN U WANTS 2 ENSURE ONLY TCP TRAFFIC GOEZ THRU, OR IF URE USIN `WebProxy` AN WANTS 2 USE IT ALSO 4 STEAM CLIENT CONNECSHUN, AS ONLY `WebSocket` PROTOCOL SUPPORTS DAT.
 
 UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
@@ -363,7 +363,7 @@ UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
 ### `WebProxy`
 
-`string` TYPE WIF DEFAULT VALUE OV `null`. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+`string` TYPE WIF DEFAULT VALUE OV `null`. DIS PROPERTY DEFINEZ WEB PROXY ADDRES DAT WILL BE USD 4 ALL INTERNAL HTTP-RELATD COMMUNICASHUN, ESPECIALLY 2 SERVICEZ SUCH AS `github.com`, `api.steampowered.com`, `steamcommunity.com` AN `store.steampowered.com`. PROXYIN ASF REQUESTS CUD BE EXCEPSHUNALLY USEFUL 4 BYPASIN VARIOUS KINDZ OV FIREWALLS, ESPECIALLY TEH GREAT FIREWALL IN CHINA.
 
 DIS PROPERTY IZ DEFIND AS URI STRIN:
 
@@ -371,7 +371,7 @@ DIS PROPERTY IZ DEFIND AS URI STRIN:
 
 IF UR PROXY REQUIREZ USR AUTHENTICASHUN, U WILL ALSO NED 2 SET UP `WebProxyUsername` AN/OR `WebProxyPassword`. IF THAR IZ NO SUCH NED, SETTIN UP DIS PROPERTY ALONE IZ SUFFICIENT.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+IF U REQUIRE PROXYIN INTERNAL STEAM NETWORK COMMUNICASHUN (CMS) AS WELL, DEN U SHUD ENSURE 2 CONFIGURE **[`SteamProtocols`](#steamprotocols)** BOTS PROPERTY 2 VALUE DAT ALLOWS ONLY WEBSOCKET TRANZPORT, I.E. VALUE OV `4`, AS ONLY WEBSOCKETS R SUPPORTD 4 PROXYIN.
 
 UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 

@@ -10,15 +10,15 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, PLUGIN 4 ASF DAT ALLOWS U 2 MANAGE STEAM ACHIEVEMENTS.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, PLUGIN 4 ASF 2 RECEIV BIRFDAI CONGRATULASHUNS.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, PLUGIN 4 ASF 2 MAK BOT NAMEZ CASE-INSENSITIV.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, PLUGIN 4 ASF 2 SETUP CUSTOM COMMAND ALIASEZ 4 ASF COMMANDZ.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, PLUGIN 4 ASF 2 RE-IMPLEMENT KEY REDEEMIN WITHOUT COMMAND.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, PLUGIN 4 ASF 2 AUTOMATICALLY ACCEPT TRADE REQUEST 4 CERTAIN TYPE(S) OV ITEMS.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, PLUGIN 4 ASF PROVIDIN ADVANCD `transfer` COMMAND 4 TRANZFERRIN STEAM ITEMS.
 
-### **[CITRINATE](https://github.com/Citrinate)**
+### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, PLUGIN 4 ASF PROVIDIN AN EASY-2-USE INTERFACE 4 TURNIN GEMS INTO BOOSTR PACKZ AS WELL AS VARIOUS FEATUREZ 4 MANAGIN INVENTORIEZ AN MARKIT LISTINGS.
 - **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, PLUGIN 4 ASF DAT ALLOWS U 2 INTERACT WIF COUNTR-STRIKE 2 USIN**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
@@ -42,7 +42,7 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, TELEGRAM BOT WRITTEN IN PYTHON WIF ASF INTEGRASHUN.
 - **[ASF STM USERSCRIPT](https://greasyfork.org/en/scripts/404754-asf-stm)**, 4 DOSE HOO WANTS 2 SEND AUTOMATD TRADE OFFERS 2 BOTS ON R **[ASF STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** THRU WEB BROWSR, WITHOUT USIN `MatchActively` FEACHUR PROVIDD BY ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ANOTHR (MINIMAL) TELEGRAM BOT WRITTEN IN PYTHON FEATURIN ASF INTEGRASHUN.
 
 ---
 

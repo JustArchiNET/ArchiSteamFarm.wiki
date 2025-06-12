@@ -371,7 +371,7 @@ Esta propiedad está definida como una cadena uri:
 
 Si tu proxy requiere autenticación de usuario, también necesitarás configurar `WebProxyUsername` y/o `WebProxyPassword`. Si no hay tal necesidad, configurar solo esta propiedad es suficiente.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to confiugre **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Si también requieres hacer proxy a la comunicación interna de la red de Steam (CMs), entonces debes asegurarte de configurar la propiedad del bot **[`SteamProtocols`](#steamprotocols)** a un valor que permita solo websocket, como a un valor de `4`, ya que solo los websockets están soportados para hacer proxy.
 
 A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
