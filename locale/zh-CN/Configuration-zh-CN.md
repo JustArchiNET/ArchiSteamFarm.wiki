@@ -371,7 +371,7 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
 
 如果您的代理服务器需要身份验证，您还需要设置 `WebProxyUsername` 和/或 `WebProxyPassword` 属性。 如果不需要验证，就只需要设置此属性。
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+如果您也需要代理内部的 Steam 网络通讯（CM），则应该将 **[`SteamProtocols`](#steamprotocols)** 机器人属性配置为只允许 WebSocket 传输，即值 `4`，因为只有 WebSocket 支持代理。
 
 除非您有理由编辑此属性，否则应将其保留为默认值。
 
