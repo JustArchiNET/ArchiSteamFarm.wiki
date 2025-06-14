@@ -363,7 +363,7 @@ A menos que tengas una razón para editar esta propiedad, deberías dejarla en s
 
 ### `WebProxy`
 
-Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que será usada para toda la comunicación interna relativa al http, especialmente a servicios tales como `github.com`, `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
+Tipo `string` con valor predeterminado de `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
 
 Esta propiedad está definida como una cadena uri:
 
@@ -432,7 +432,10 @@ La configuración del bot tiene la siguiente estructura:
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ Tipo `byte` con valor predeterminado de `0`. Esta propiedad especifica el modo d
 | `6`   | EmbeddedClient |                                    |
 
 No todos los modos podrían tener un efecto. Además, podría interesarte revisar `OnlinePreferences`, ya que algunas características adicionales se habilitan ahí. Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
+
+---
+
+### `WebProxy`
+
+Tipo `string` con valor predeterminado de `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
+
+Esta propiedad está definida como una cadena uri:
+
+> Un cadena URI se compone de un esquema (soportado: http/https/socks4/socks4a/socks5), un host y un puerto opcional. Un ejemplo de una cadena uri completa es `"http://contoso.com:8080"`.
+
+Si tu proxy requiere autenticación de usuario, también necesitarás configurar `WebProxyUsername` y/o `WebProxyPassword`. Si no hay tal necesidad, configurar solo esta propiedad es suficiente.
+
+Si también requieres hacer proxy a la comunicación interna de la red de Steam (CMs), entonces debes asegurarte de configurar la propiedad del bot **[`SteamProtocols`](#steamprotocols)** a un valor que permita solo websocket, como a un valor de `4`, ya que solo los websockets están soportados para hacer proxy.
+
+A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
+
+---
+
+### `WebProxyPassword`
+
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define el campo de contraseña usado en las autenticaciones básica, digest, NTLM y Kerberos que son soportadas por una máquina `WebProxy` destino que proporciona funcionalidad de proxy. Si tu proxy no requiere credenciales de usuario, no hay necesidad de introducir nada aquí. Usar esta opción solo tiene sentido si también se usa `WebProxy`, ya que de lo contrario no tiene ningún efecto.
+
+A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
+
+---
+
+### `WebProxyUsername`
+
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define el nombre de usuario usado en las autenticaciones básica, digest, NTLM y Kerberos que son soportadas por una máquina `WebProxy` destino que proporciona funcionalidad de proxy. Si tu proxy no requiere credenciales de usuario, no hay necesidad de introducir nada aquí. Usar esta opción solo tiene sentido si también se usa `WebProxy`, ya que de lo contrario no tiene ningún efecto.
+
+A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
 ---
 

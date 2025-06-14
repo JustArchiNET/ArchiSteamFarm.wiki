@@ -363,7 +363,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `WebProxy`
 
-Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Этот параметр задаётся как строка uri:
 
@@ -432,7 +432,10 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 | `6` | EmbeddedClient |                           |
 
 Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
+
+---
+
+### `WebProxy`
+
+Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+
+Этот параметр задаётся как строка uri:
+
+> Строка URI состоит из схемы (поддерживается: http/https/socks4/socks4a/socks5), хоста и необязательного порта. Пример полной строки uri: `"http://contoso.com:8080"`.
+
+Если ваш прокси требует авторизации, возможно вам также понадобиться настроить `WebProxyUsername` и/или `WebProxyPassword`. Если такой необходимости нет, будет достаточно только этого параметра.
+
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
+
+---
+
+### `WebProxyPassword`
+
+Параметр типа `string` со значением по-умолчанию `null`. Этот параметр задаёт пароль, используемый в базовой, дайджест, NTLM и Kerberos авторизации, которая поддерживается заданным в `WebProxy` прокси-сервером. Если ваш прокси не требует учётных данных пользователя, нет необходимости что-то вводить в этом параметре. Использование этого параметра имеет смысл только если задан `WebProxy`, и не имеет никакого эффекта в противном случае.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
+
+---
+
+### `WebProxyUsername`
+
+Параметр типа `string` со значением по-умолчанию `null`. Этот параметр задаёт имя пользователя, используемое в базовой, дайджест, NTLM и Kerberos авторизации, которая поддерживается заданным в `WebProxy` прокси-сервером. Если ваш прокси не требует учётных данных пользователя, нет необходимости что-то вводить в этом параметре. Использование этого параметра имеет смысл только если задан `WebProxy`, и не имеет никакого эффекта в противном случае.
+
+Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 
 ---
 

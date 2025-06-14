@@ -363,7 +363,7 @@ Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmal
 
 ### `WebProxy`
 
-Varsayılan değeri `null` olan `string` türü. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Varsayılan değeri `null` olan `string` türü. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Bu özellik uri dizesi olarak tanımlanır:
 
@@ -432,7 +432,10 @@ Bot yapılandırması aşağıdaki yapıya sahiptir:
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ Varsayılan değeri `0` olan `byte` türü. This property specifies user interfa
 | `6`   | EmbeddedClient |                           |
 
 Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri olan `0` ile bırakmalısınız.
+
+---
+
+### `WebProxy`
+
+`string` türünde ve varsayılan değeri `null` olan bir özellik. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+
+Bu özellik uri dizesi olarak tanımlanır:
+
+> Bir URI dizesi, bir şemadan (desteklenir: http/https/socks4/socks4a/socks5), bir ana bilgisayardan ve isteğe bağlı bir bağlantı noktasından oluşur. Tam bir uri dizesine örnek olarak `"http://contoso.com:8080"` verilebilir.
+
+Proxy'niz kullanıcı kimlik doğrulaması gerektiriyorsa, `WebProxyUsername` ve/veya `WebProxyPassword` öğelerini de ayarlamanız gerekir. Böyle bir ihtiyaç yoksa, yalnızca bu özelliğin ayarlanması yeterlidir.
+
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+
+---
+
+### `WebProxyPassword`
+
+`string` türünde ve varsayılan değeri `null` olan bir özellik. Bu özellik, proxy işlevselliği sağlayan hedef bir `WebProxy` makinesi tarafından desteklenen temel, sindirim, NTLM ve Kerberos kimlik doğrulamasında kullanılan parola alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneğin kullanılması, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde hiçbir etkisi yoktur.
+
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+
+---
+
+### `WebProxyUsername`
+
+Varsayılan değeri `null` olan `string` türü. Bu özellik, proxy işlevselliği sağlayan hedef bir `WebProxy` makinesi tarafından desteklenen temel, sindirim, NTLM ve Kerberos kimlik doğrulamasında kullanılan kullanıcı adı alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneğin kullanılması, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde hiçbir etkisi yoktur.
+
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 
 ---
 

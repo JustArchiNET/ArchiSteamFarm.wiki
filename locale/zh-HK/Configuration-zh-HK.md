@@ -363,7 +363,7 @@ ASF 的更新過程涉及 ASF 正在使用的整個資料夾結構的更新，�
 
 ### `WebProxy`
 
-預設值為 `null` 的 `string` 類型。 This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+預設值為 `null` 的 `string` 類型。 This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 此屬性定義為 URI 字串：
 
@@ -432,7 +432,10 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ ASF 預設基於機器人的最常見用法，僅交易擴充包和交易卡片�
 | `6` | EmbeddedClient |                           |
 
 Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. 如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
+
+---
+
+### `WebProxy`
+
+預設值為 `null` 的 `string` 類型。 This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+
+此屬性定義為 URI 字串：
+
+> A URI string is composed of a scheme (supported: http/https/socks4/socks4a/socks5), a host, and an optional port. 完整 URI 字串的一個示例是 `"HTTP://contoso.com:8080"`。
+
+如果您的代理需要用戶身份驗證，則還需要設置` WebProxyUsername `和/或` WebProxyPassword `。 如果無此需求，僅設置此屬性就足夠了。
+
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+
+除非您有充分的修改理由，否則應保持它為預設值。
+
+---
+
+### `WebProxyPassword`
+
+預設值為 `null` 的 `string` 類型。 此屬性定義在提供代理功能的目標` WebProxy `電腦支援的基本、摘要、NTLM和Kerberos 身份驗證中使用的密碼字段。 如果您的代理不需要用戶憑據，則無需在此處輸入任何內容。 只有在啟用 `WebProxy` 時，使用此選項才有意義，否則它沒有任何效果。
+
+除非您有充分的修改理由，否則應保持它為預設值。
+
+---
+
+### `WebProxyUsername`
+
+預設值為 `null` 的 `string` 類型。 此屬性定義在提供代理功能的目標` WebProxy `電腦中使用的基本、摘要、NTLM 和 Kerberos 身份驗證中使用的密碼字段。 如果您的代理不需要用戶憑據，則無需在此處輸入任何內容。 只有在啟用 `WebProxy` 時，使用此選項才有意義，否則它沒有任何效果。
+
+除非您有充分的修改理由，否則應保持它為預設值。
 
 ---
 

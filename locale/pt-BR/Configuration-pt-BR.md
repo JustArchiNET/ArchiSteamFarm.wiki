@@ -363,7 +363,7 @@ A menos que você tenha uma razão para editar essa propriedade, você deve mant
 
 ### `WebProxy`
 
-Tipo `string` com o valor padrão `null`. This property defines a web proxy address that will be used for all internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Tipo `string` com o valor padrão `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
 
 Essa propriedade é definida como uma sequência de caracteres uri:
 
@@ -432,7 +432,10 @@ A configuração do bot tem a seguinte estrutura:
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ Tipo `byte` com o valor padrão `0`. Esta propriedade especifica o modo de inter
 | `6`   | EmbeddedClient |                                |
 
 Nem todos os modos podem ter algum efeito. Além disso, você pode se interessar em verificar `OnlinePreferences`, já que alguns recursos adicionais são habilitados lá. Caso você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `0`.
+
+---
+
+### `WebProxy`
+
+Tipo `string` com o valor padrão `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+
+Essa propriedade é definida como uma sequência de caracteres uri:
+
+> Uma string URI é composta por um esquema (suportado: http/https/socks4/socks4a/socks5), um host e uma porta opcional. Um exemplo de uri completa é `http://www.contoso.com:8080`.
+
+Se seu proxy requer autenticação de usuário, você também precisará configurar `WebProxyUsername` e/ou `WebProxyPassword`. Se não há tal necessidade, configurar apenas esta propriedade é suficiente.
+
+If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+
+A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+
+---
+
+### `WebProxyPassword`
+
+Tipo `string` com o valor padrão `null`. Esta propriedade define a senha usada em autenticações basic, digest, NTLM e Kerberos que sejam suportadas pela máquina de `WebProxy` alvo, fornecendo a funcionalidade proxy. Se o seu proxy não requer credenciais de usuário, não há nenhuma necessidade de você colocar qualquer coisa. Usar esta opção só faz sentido se `WebProxy` também for definido, já que ela não tem efeito caso contrário.
+
+A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+
+---
+
+### `WebProxyUsername`
+
+Tipo `string` com o valor padrão `null`. Esta propriedade define o usuário usado em autenticações basic, digest, NTLM e Kerberos que sejam suportadas pela máquina de `WebProxy` alvo, fornecendo a funcionalidade proxy. Se o seu proxy não requer credenciais de usuário, não há nenhuma necessidade de você colocar qualquer coisa. Usar esta opção só faz sentido se `WebProxy` também for definido, já que ela não tem efeito caso contrário.
+
+A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
 
 ---
 

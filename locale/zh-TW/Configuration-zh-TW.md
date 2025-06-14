@@ -363,7 +363,7 @@ ASF的更新過程涉及到更新整個ASF所使用的資料夾結構，但不�
 
 ### `WebProxy（網頁代理）`
 
-`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了網頁代理位址，所有內部HTTP相關通訊都會透過這個代理，特別是例如&#8203;`github.com`&#8203;、&#8203;`steamcommunity.com`&#8203;、&#8203;`store.steampowered.com`&#8203;及&#8203;`steamcommunity.com`&#8203;服務。 對ASF的請求使用代理對於繞過各式各樣的防火牆來說特別有用，特別是中國的長城防火牆。
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了網頁代理位址，內部HTTP相關通訊會透過這個代理，特別是例如&#8203;`github.com`&#8203;、&#8203;`steamcommunity.com`&#8203;、&#8203;`store.steampowered.com`&#8203;及&#8203;`steamcommunity.com`&#8203;服務。 它用於一般（非Bot特定的）通訊，以及如果Bot未使用&#8203;`WebProxy`&#8203;等效設定屬性時的特定通訊。 對ASF的請求使用代理對於繞過各式各樣的防火牆來說特別有用，特別是中國的長城防火牆。
 
 本屬性定義為URI本文：
 
@@ -432,7 +432,10 @@ Bot設定檔具有以下結構：
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ ASF的預設設定是依據最常見的Bot用法，即只交易擴充包及交�
 | `6` | EmbeddedClient（嵌入式用戶端） |                  |
 
 並非所有模式都有效果。 此外，您可能有興趣檢查&#8203;`OnlinePreferences`&#8203;，因為那裡也啟用了一些額外功能。 若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
+
+---
+
+### `WebProxy（網頁代理）`
+
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了網頁代理位址，Bot特定的內部HTTP相關通訊會透過這個代理，特別是例如&#8203;`steamcommunity.com`&#8203;、&#8203;`store.steampowered.com`&#8203;及&#8203;`steamcommunity.com`&#8203;服務。 若未指定，則ASF會使用上述指定的全域&#8203;`WebProxy`&#8203;設定。 對ASF的請求使用代理對於繞過各式各樣的防火牆來說特別有用，特別是中國的長城防火牆。
+
+本屬性定義為URI本文：
+
+> URI字串由協定名稱（支援：http/https/socks4/socks4a/socks5）、主機名稱及選擇性的連接埠所組成。 一個完整URI字串的範例是&#8203;`"http://contoso.com:8080"`&#8203;。
+
+若您的代理需要使用者身分驗證，您還需要設定&#8203;`WebProxyUsername`&#8203;與／或&#8203;`WebProxyPassword`&#8203;。 若不需要，則僅設定本屬性即可。
+
+若您也需要代理內部的Steam網路通訊（CM），那麼您應確保將&#8203;**[`SteamProtocols`](#steamprotocols)**&#8203; Bot屬性設定成只允許Websocket傳輸的值，也就是&#8203;`4`&#8203;，因為只有Websocket支援代理。
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
+
+---
+
+### `WebProxyPassword（網頁代理密碼）`
+
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了要提供代理功能的目標&#8203;`WebProxy`&#8203;設備支援的Basic、Digest、NTLM或Kerberos身分驗證所使用的密碼欄位。 若您的代理不需要使用者憑證，您就不需要再此處輸入任何內容。 本選項只有在使用了&#8203;`WebProxy`&#8203;的情形下才有用處，否則它沒有任何效果。
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
+
+---
+
+### `WebProxyUsername（網頁代理使用者名稱）`
+
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了要提供代理功能的目標&#8203;`WebProxy`&#8203;設備支援的Basic、Digest、NTLM或Kerberos身分驗證所使用的使用者名稱欄位。 若您的代理不需要使用者憑證，您就不需要再此處輸入任何內容。 本選項只有在使用了&#8203;`WebProxy`&#8203;的情形下才有用處，否則它沒有任何效果。
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
 
 ---
 

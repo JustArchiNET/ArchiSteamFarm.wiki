@@ -363,7 +363,7 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
 
 ### `WebProxy`
 
-这是一个默认值为 `null` 的 `string` 类型属性。 该属性定义了一个 Web 代理地址，所有内部 HTTP 相关通讯都会经过此代理，特别是其中的 `github.com`、`api.steampowered.com`、`steamcommunity.com` 和 `store.steampowered.com` 服务。 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
+这是一个默认值为 `null` 的 `string` 类型属性。 This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
 
 此属性定义为一个 URI 字符串：
 
@@ -432,7 +432,10 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
     "TradingPreferences": 0,
     "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
-    "UserInterfaceMode": 0
+    "UserInterfaceMode": 0,
+    "WebProxy": null,
+    "WebProxyPassword": null,
+    "WebProxyUsername": null
 }
 ```
 
@@ -930,6 +933,38 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 | `6` | EmbeddedClient |                |
 
 并非所有模式都会产生效果。 此外，您可能有兴趣了解 `OnlinePreferences`，因为一些额外功能需要在那里启用。 如果您不确定应该如何设置这个属性，请保留默认值 `0`。
+
+---
+
+### `WebProxy`
+
+这是一个默认值为 `null` 的 `string` 类型属性。 This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
+
+此属性定义为一个 URI 字符串：
+
+> URI 字符串由协议（支持 http/https/socks4/socks4a/socks5）、主机和可省略的端口组成。 一个完整 URI 字符串的示例是 `"http://contoso.com:8080"`。
+
+如果您的代理服务器需要身份验证，您还需要设置 `WebProxyUsername` 和/或 `WebProxyPassword` 属性。 如果不需要验证，就只需要设置此属性。
+
+如果您也需要代理内部的 Steam 网络通讯（CM），则应该将 **[`SteamProtocols`](#steamprotocols)** 机器人属性配置为只允许 WebSocket 传输，即值 `4`，因为只有 WebSocket 支持代理。
+
+除非您有理由编辑此属性，否则应将其保留为默认值。
+
+---
+
+### `WebProxyPassword`
+
+这是一个默认值为 `null` 的 `string` 类型属性。 该属性定义了提供代理功能的目标计算机 `WebProxy` 所支持的 Basic、Digest、NTLM 或 Kerberos 身份验证方式使用的密码。 如果您的代理不需要用户提供凭据，就不需要在这里输入任何内容。 该属性只有在您设置了 `WebProxy` 属性的情况下才会生效。
+
+除非您有理由编辑此属性，否则应将其保留为默认值。
+
+---
+
+### `WebProxyUsername`
+
+这是一个默认值为 `null` 的 `string` 类型属性。 该属性定义了提供代理功能的目标计算机 `WebProxy` 所支持的 Basic、Digest、NTLM 或 Kerberos 身份验证方式使用的用户名。 如果您的代理不需要用户提供凭据，就不需要在这里输入任何内容。 该属性只有在您设置了 `WebProxy` 属性的情况下才会生效。
+
+除非您有理由编辑此属性，否则应将其保留为默认值。
 
 ---
 
