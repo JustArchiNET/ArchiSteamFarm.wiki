@@ -363,7 +363,7 @@ A menos que tengas una razón para editar esta propiedad, deberías dejarla en s
 
 ### `WebProxy`
 
-Tipo `string` con valor predeterminado de `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que será usada para la comunicación interna relativa al http, especialmente a servicios tales como `github.com`, `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Esto aplica a la comunicación general (no específica de bot), así como a la comunicación específica de bot si su propiedad de configuración equivalente `WebProxy` no está configurada. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
 
 Esta propiedad está definida como una cadena uri:
 
@@ -938,7 +938,7 @@ No todos los modos podrían tener un efecto. Además, podría interesarte revisa
 
 ### `WebProxy`
 
-Tipo `string` con valor predeterminado de `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que se utilizará para la comunicación interna específica del bot, especialmente para servicios como `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Si no se establece, en su lugar ASF usará la configuración global `WebProxy` especificada anteriormente. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
 
 Esta propiedad está definida como una cadena uri:
 
