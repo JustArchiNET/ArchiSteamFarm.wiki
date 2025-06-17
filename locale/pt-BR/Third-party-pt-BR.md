@@ -10,13 +10,13 @@ Por favor, note que os programas abaixo **não** são mantidos pelos desenvolved
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin para o ASF que permite gerenciar conquistas do Steam.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin para o ASF para receber mensagens de parabéns.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin para o ASF que torna os nomes dos bots insensíveis a maiúsculas e minúsculas.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin para o ASF que permite configurar aliases personalizados para comandos do ASF.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin para o ASF que reimplementa o resgate de chaves sem a necessidade de um comando.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin para o ASF que aceita automaticamente ofertas de troca de determinado(s) tipo(s) de item(ns).
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin para o ASF que fornece um comando `transfer` avançado para transferir itens do Steam.
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
@@ -42,7 +42,7 @@ Por favor, note que os programas abaixo **não** são mantidos pelos desenvolved
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot do telegram escrito em python com integração com o ASF.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, para aqueles que querem enviar ofertas de troca automatizadas para bots em nossa **[listagem STM do ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** através do navegador da web, sem usar o recurso `MatchActively` fornecido pelo ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, outro simples bot do Telegram escrito em python com integração ao ASF.
 
 ---
 

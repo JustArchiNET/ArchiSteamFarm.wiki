@@ -363,7 +363,7 @@ UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
 ### `WebProxy`
 
-`string` TYPE WIF DEFAULT VALUE OV `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. PROXYIN ASF REQUESTS CUD BE EXCEPSHUNALLY USEFUL 4 BYPASIN VARIOUS KINDZ OV FIREWALLS, ESPECIALLY TEH GREAT FIREWALL IN CHINA.
+`string` TYPE WIF DEFAULT VALUE OV `null`. DIS PROPERTY DEFINEZ WEB PROXY ADDRES DAT WILL BE USD 4 INTERNAL HTTP-RELATD COMMUNICASHUN, ESPECIALLY 2 SERVICEZ SUCH AS `github.com`, `api.steampowered.com`, `steamcommunity.com` AN `store.steampowered.com`. IT APPLIEZ 2 GENERAL (NON-BOT SPECIFIC) COMMUNICASHUN, AS WELL AS BOT-SPECIFIC COMMUNICASHUN IF THEIR EQUIVALENT `WebProxy` CONFIGURASHUN PROPERTY IZ NOT SET. PROXYIN ASF REQUESTS CUD BE EXCEPSHUNALLY USEFUL 4 BYPASIN VARIOUS KINDZ OV FIREWALLS, ESPECIALLY TEH GREAT FIREWALL IN CHINA.
 
 DIS PROPERTY IZ DEFIND AS URI STRIN:
 
@@ -938,7 +938,7 @@ NOT ALL MODEZ MITE HAS AN EFFECT. ALSO, U MITE BE INTERESTD IN CHECKIN `OnlinePr
 
 ### `WebProxy`
 
-`string` TYPE WIF DEFAULT VALUE OV `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. PROXYIN ASF REQUESTS CUD BE EXCEPSHUNALLY USEFUL 4 BYPASIN VARIOUS KINDZ OV FIREWALLS, ESPECIALLY TEH GREAT FIREWALL IN CHINA.
+`string` TYPE WIF DEFAULT VALUE OV `null`. DIS PROPERTY DEFINEZ WEB PROXY ADDRES DAT WILL BE USD 4 BOT-SPECIFIC INTERNAL HTTP-RELATD COMMUNICASHUN, ESPECIALLY 2 SERVICEZ SUCH AS `api.steampowered.com`, `steamcommunity.com` AN `store.steampowered.com`. IF NOT SET, ASF WILL USE GLOBAL `WebProxy` SETTIN SPECIFID ABOOV INSTEAD. PROXYIN ASF REQUESTS CUD BE EXCEPSHUNALLY USEFUL 4 BYPASIN VARIOUS KINDZ OV FIREWALLS, ESPECIALLY TEH GREAT FIREWALL IN CHINA.
 
 DIS PROPERTY IZ DEFIND AS URI STRIN:
 

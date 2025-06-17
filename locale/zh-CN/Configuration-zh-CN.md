@@ -363,7 +363,7 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
 
 ### `WebProxy`
 
-这是一个默认值为 `null` 的 `string` 类型属性。 This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
+这是一个默认值为 `null` 的 `string` 类型属性。 该属性定义了一个 Web 代理地址，内部 HTTP 相关通讯都会经过此代理，特别是其中的 `github.com`、`api.steampowered.com`、`steamcommunity.com` 和 `store.steampowered.com` 服务。 这特指常规（非机器人的）通信，但如果机器人自身的 `WebProxy` 配置属性未设置，也代理机器人的通信。 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
 
 此属性定义为一个 URI 字符串：
 
@@ -938,7 +938,7 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 ### `WebProxy`
 
-这是一个默认值为 `null` 的 `string` 类型属性。 This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
+这是一个默认值为 `null` 的 `string` 类型属性。 该属性定义了一个 Web 代理地址，此机器人内部的 HTTP 相关通讯都会经过此代理，特别是其中的 `api.steampowered.com`、`steamcommunity.com` 和 `store.steampowered.com` 服务。 如果未设置，ASF 将使用上文所述的全局 `WebProxy` 设置。 为 ASF 请求设置代理对于绕过各种形式的防火墙（特别是中国的网络防火墙）非常有用。
 
 此属性定义为一个 URI 字符串：
 
