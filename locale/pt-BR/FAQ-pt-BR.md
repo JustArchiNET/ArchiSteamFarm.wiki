@@ -100,9 +100,9 @@ Além de gerenciar o módulo de coleta automática que foi descrito acima, você
 
 Sim, o ASF permite que você faça isso de várias maneiras.
 
-A melhor maneira para isso é configurar **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#gamesplayedwhileidle)**, que vai rodar seus appIDs escolhidos quando o ASF não tiver cartas para coletar. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
+A melhor maneira para isso é configurar **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#gamesplayedwhileidle)**, que vai rodar seus appIDs escolhidos quando o ASF não tiver cartas para coletar. Caso você queira jogar seus jogos o tempo todo, mesmo que tenha drops de cartas de outros jogos, você pode combiná-los com **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#farmingpreferences)**, para que o ASF farme apenas os jogos que você definiu explicitamente para drops de cartas ou, alternativamente, com **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#farmingpreferences)**, o que fará com que o módulo de coleta de cartas fique pausado até que você o reative manualmente.
 
-You can also make use of the **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** command, which will cause ASF to play your selected games. No entanto, tenha em mente que `play` deve ser usado apenas para jogos que você deseja rodar temporariamente, pois como ele não é um estado persistente o ASF reverterá para o estado padrão após desconexão da Rede Steam, por exemplo. Portanto, recomendamos que você use o `GamesPlayedWhileIdle`, a menos que você realmente deseje iniciar seus jogos selecionados apenas por um curto período de tempo e depois reverter para o fluxo padrão.
+Você também pode fazer uso do comando **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR#comandos-1)**, que fará com que o ASF jogue seus jogos selecionados. No entanto, tenha em mente que `play` deve ser usado apenas para jogos que você deseja rodar temporariamente, pois como ele não é um estado persistente o ASF reverterá para o estado padrão após desconexão da Rede Steam, por exemplo. Portanto, recomendamos que você use o `GamesPlayedWhileIdle`, a menos que você realmente deseje iniciar seus jogos selecionados apenas por um curto período de tempo e depois reverter para o fluxo padrão.
 
 ---
 
@@ -214,7 +214,7 @@ Tenha em mente que a taxa de coleta de cartas quando se joga múltiplos jogos é
 
 ### Posso ser banido pelo VAC por isso?
 
-Não, isso não é possível porque o ASF (diferente do Idle Master ou SAM) não interfere com o cliente Steam nem com os seus processos. É fisicamente impossível tomar um banimento VAC por usar o ASF, mesmo jogando em servidores seguros enquanto o ASF estiver rodando - isso porque **o ASF nem mesmo precisa que o cliente Steam esteja instalado** para funcionar corretamente. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+Não, isso não é possível porque o ASF (diferente do Idle Master ou SAM) não interfere com o cliente Steam nem com os seus processos. É fisicamente impossível tomar um banimento VAC por usar o ASF, mesmo jogando em servidores seguros enquanto o ASF estiver rodando - isso porque **o ASF nem mesmo precisa que o cliente Steam esteja instalado** para funcionar corretamente. O ASF é um dos únicos programas de coleta que pode garantir ser livre de banimento VAC.
 
 ---
 
@@ -253,7 +253,7 @@ Não estamos modificando ou automatizando o processo do Mercado de Assinaturas s
 
 > A Valve poderá cancelar sua Conta ou qualquer Assinatura específica a qualquer momento, caso (a) a Valve não forneça mais tais Assinaturas a Assinantes em geral em igual situação, ou (b) você violar quaisquer termos deste Acordo (incluindo quaisquer Termos de Assinatura ou Regras de Uso).
 
-Portanto, assim como todos os softwares da Valve, o ASF não é autorizado por ela e não posso garantir que você não vai ser suspenso se a Valve decidir de repente que vão banir contas que usem o ASF. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
+Portanto, assim como todos os softwares da Valve, o ASF não é autorizado por ela e não posso garantir que você não vai ser suspenso se a Valve decidir de repente que vão banir contas que usem o ASF. Isso é muito improvável, considerando o fato de que o ASF está sendo usado em mais de um milhão de contas Steam, mas ainda é uma possibilidade, independentemente da probabilidade real.
 
 Especialmente porque:
 > Em relação a todas as Assinaturas, Conteúdo e Serviços que não sejam de autoria da Valve, a Valve não examina esses conteúdos de terceiros disponíveis no Steam ou por meio de outras fontes. A Valve não assume qualquer responsabilidade ou passivo por esses conteúdos de terceiros. É possível que determinados softwares aplicativos de terceiros sejam usados pelas empresas para propósitos empresariais; contudo, você poderá adquirir esse Software apenas por meio do Steam para uso privado.
@@ -268,11 +268,11 @@ distribuído sob a Licença é distribuído em uma BASE "COMO ESTA (AS IS)",
 SEM GARANTIAS OU CONDIÇÕES DE QUALQUER TIPO, expressas ou implícitas.
 ```
 
-Você está usando este software por sua conta e risco. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
+Você está usando este software por sua conta e risco. É extremamente improvável que você possa ser banido por isso, mas caso aconteça, você pode culpar apenas a si mesmo por isso.
 
 ---
 
-### Did anybody get banned for it?
+### Alguém foi banido por isso?
 
 **Sim**, tivemos pelo menos alguns incidentes até agora que resultaram em algum tipo de suspensão do Steam. Se o ASF em si foi a causa principal ou não é outra história que nós provavelmente nunca saberemos.
 
@@ -286,7 +286,7 @@ O segundo caso foi de um cara com mais de 170 bots que foi banido durante a Prom
 
 > Sua conta foi bloqueada por violação do Acordo de Assinatura do Steam. Julgando pelas trocas e outros fatores, essa conta foi usada para coletar ilegalmente cartas colecionáveis do Steam, assim como atividades comerciais relacionadas, entre outras. A conta foi bloqueada permanentemente e o Suporte Steam não pode fornecer suporte adicional sobre esta questão.
 
-Este é mais um caso muito difícil de analisar, por causa resposta vaga do Suporte Steam que mal oferece os detalhes. Baseado em meus pensamentos pessoais, este usuário provavelmente trocou cartas Steam para algum tipo de dinheiro (algum bot para subir de nível?) ou de alguma outra maneira tentou retirar fundos do Steam. Caso você não esteja ciente: isso também é ilegal de acordo com o **[Acordo de Assinatura do Steam](https://store.steampowered.com/subscriber_agreement)**. We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
+Este é mais um caso muito difícil de analisar, por causa resposta vaga do Suporte Steam que mal oferece os detalhes. Baseado em meus pensamentos pessoais, este usuário provavelmente trocou cartas Steam para algum tipo de dinheiro (algum bot para subir de nível?) ou de alguma outra maneira tentou retirar fundos do Steam. Caso você não esteja ciente: isso também é ilegal de acordo com o **[Acordo de Assinatura do Steam](https://store.steampowered.com/subscriber_agreement)**. Nós não estamos em condições de dizer o que você pode fazer com as cartas colecionáveis obtidas através do ASF, mas o usuário em questão definitivamente não criou apenas insígnias com elas.
 
 O terceiro caso envolveu um usuário com mais de 120 bots ser banido por quebrar o **[Código de Conduta Online do Steam](https://store.steampowered.com/online_conduct?l=brasilian)**.
 
@@ -302,7 +302,7 @@ O caso mais recente aconteceu por volta de junho de 2021, de acordo com o usuár
 
 ---
 
-Todos os incidentes acima têm uma coisa em comum - o ASF é apenas uma ferramenta e é **sua** a decisão de como utilizá-la. Você não será banido por usar o ASF, mas por **como** você o usa. Ele pode ser uma ferramenta auxiliar na coleta de apenas uma conta ou de uma rede massiva de coleta com milhares de bots. Em qualquer caso, não estou oferecendo aconselhamento legal, e você deve decidir por si mesmo sobre o uso do ASF em primeiro lugar. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
+Todos os incidentes acima têm uma coisa em comum — o ASF é apenas uma ferramenta, e a decisão de como usá-la é **sua**. Você não é banido por usar o ASF diretamente, mas por **como** você o utiliza. Ele pode ser uma ferramenta auxiliar para farmar apenas uma única conta ou uma rede massiva de farming composta por milhares de bots. Em qualquer caso, não estou oferecendo aconselhamento legal, e você deve decidir por si mesmo sobre o uso do ASF em primeiro lugar. Não estou escondendo nenhuma informação que possa ajudá-lo, como o fato de que o ASF já levou algumas pessoas a serem banidas (e em qual contexto), pois não tenho motivo para isso — a escolha do que fazer com essa informação é sua.
 
 Se quiser minha opinião: use o bom senso, evite ter mais bot que a quantidade que recomendamos, não envie centenas de trocas ao mesmo tempo, sempre utilize o ASF atualizado e tudo _deverá_ dar certo. Todo incidente dessa natureza, por **alguma razão**, sempre aconteceu com pessoas que ignoraram nossa recomendação e decidiram que sabem melhor que nós quantos bots podem ser executados. Se isso é apenas coincidência ou algum fator real, cabe a você decidir. Não estou oferecendo qualquer aconselhamento legal, estou apenas compartilhando meus pensamentos, você pode achá-los úteis ou ignorá-los totalmente e considerar apenas os fatos acima relacionados.
 
@@ -615,14 +615,14 @@ Finalmente, assim como todas as solicitações Steam, o ASF pode apenas **tentar
 
 ---
 
-### I can't input login details that ASF is asking for
+### Não posso inserir detalhes de login que o ASF está pedindo
 ### `System.InvalidOperationException: Não é possível ler teclas quando o aplicativo não possui um console ou quando a entrada do console foi redirecionada`
 ### `System.IO.IOException: Input/output error`
-### `RequestInput() input is invalid!`
+### `RequestInput() entrada é inválida!`
 
 Caso esse erro tenha ocorrido durante a entrada no ASF (por exemplo, se você vê `GetUserInput()` na stacktrace), então ele foi causado pelo seu ambiente, que impede o ASF de ler a entrada padrão do seu console. Isso pode ocorrer por diversos motivos, mas o mais comum é você estar executando o ASF no ambiente errado (por exemplo, usando `systemd`, `nohup` ou em segundo plano com `&` em vez de usar `screen` no Linux). Se o ASF não puder acessar sua entrada padrão, então você verá este erro no registro e a incapacidade do ASF de usar seus dados durante o tempo de execução.
 
-Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. Isso dirá ao ASF para nunca pedir entradas do usuário sob nenhuma circunstância, permitindo que você execute o ASF em ambientes sem entradas com segurança. Você pode responder a entradas selecionadas por outros meios nesse modo, por exemplo, pela ASF-ui.
+Normalmente, você deve corrigir o problema acima, ou seja, permitir que o ASF acesse a entrada padrão para que você possa fornecer os dados necessários. No entanto, caso você **espere** que isso aconteça e **pretenda** executar o ASF em um ambiente sem entrada, então deve informar explicitamente ao ASF que este é o caso, configurando o modo **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#headless)** de forma apropriada. Isso dirá ao ASF para nunca pedir entradas do usuário sob nenhuma circunstância, permitindo que você execute o ASF em ambientes sem entradas com segurança. Você pode responder a entradas selecionadas por outros meios nesse modo, por exemplo, pela ASF-ui.
 
 ---
 
