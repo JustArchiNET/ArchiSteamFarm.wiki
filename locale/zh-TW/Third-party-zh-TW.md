@@ -8,7 +8,7 @@
 
 ## ASF 外掛程式
 
-### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
+### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)**&#8203;（&#8203;**[Rudokhvist](https://github.com/Rudokhvist)**&#8203;）
 
 - **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
 - **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
@@ -42,7 +42,7 @@
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**&#8203;：用Python編寫，整合ASF與Telegram機器人。
 - **[ASF STM使用者腳本](https://greasyfork.org/zh-TW/scripts/404754-asf-stm)**&#8203;：使您可以透過瀏覽器向我們的&#8203;**[ASF STM清單](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#publiclisting)**&#8203;中的Bot發送自動交易報價，而不必使用ASF提供的&#8203;`MatchActively`&#8203;功能。
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**&#8203;：另一個（最小版本）用Python編寫，整合ASF與Telegram機器人。
 
 ---
 
@@ -72,4 +72,4 @@
 
 ## 想要發現更多嗎？
 
-我們建議您在GitHub上搜尋&#8203;**[ArchiSteamFarm](https://github.com/topics/archisteamfarm)**&#8203;主題，來尋找關於ASF的所有專案。
+我們建議您在GitHub上搜尋&#8203;**[ArchiSteamFarm](https://github.com/topics/archisteamfarm)**&#8203;主題，來尋找關於ASF的所有專案。 但請注意，無關ASF的專案也可能使用相關的標籤，通常用於提高曝光度，所以最好二次確認一下。

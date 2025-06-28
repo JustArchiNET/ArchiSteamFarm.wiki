@@ -72,4 +72,4 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 
 ## Bạn muốn tìm thêm?
 
-Chúng tôi đề xuất chủ đề **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** trên GitHub cho tất cả các dự án tích hợp với ASF.
+We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.

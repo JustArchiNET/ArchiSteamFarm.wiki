@@ -72,4 +72,4 @@
 
 ## 더 찾아보고 싶은가요?
 
-GitHub에서 **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** 토픽으로 ASF와 통합하는 모든 프로젝트를 찾아보기를 권합니다.
+We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
