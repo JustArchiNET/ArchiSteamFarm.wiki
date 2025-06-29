@@ -72,4 +72,4 @@ Por favor, ten en cuenta que los siguientes programas **no** son mantenidos por 
 
 ## ¿Quieres encontrar más?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+Recomendamos el tema **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** en GitHub para todos los proyectos que se integran con ASF. Ten en cuenta que proyectos no relacionados con ASF también podrían intentar usar la etiqueta, por lo general para autopromoción, por lo que siempre es buena idea hacer una comprobación.

@@ -10,13 +10,13 @@
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)**&#8203;（&#8203;**[Rudokhvist](https://github.com/Rudokhvist)**&#8203;）
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**&#8203;：使您能夠透過ASF管理Steam成就。
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**&#8203;：使ASF能夠接收生日祝福。
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**：使ASF的Bot名稱不區分大小寫。
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**：使ASF能夠設定自訂指令別名。
+- **[Commandless-Redeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**&#8203;：使ASF無需指令，即可重新實現序號啟動。
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**&#8203;：ASF將會自動接受特定類型物品的交易請求。
+- **[Selective-Loot-and-Transfer-Plugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**&#8203;：使ASF提供進階的&#8203;`transfer`&#8203;指令來轉移Steam物品。
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
