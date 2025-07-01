@@ -72,4 +72,4 @@
 
 ## 了解更多?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+我们建议您在 GitHub 上搜索 **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** 主题来寻找关于 ASF 的项目。 请注意，一些与 ASF 无关的项目也可能使用此标签，通常是用于自我宣传，所以您总是应该仔细分辨。
