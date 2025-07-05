@@ -188,7 +188,7 @@ Tipo `byte` com o valor padrão `1`. O ASF vai garantir que haverá um atraso em
 
 Tipo `bool` com o valor padrão `false`. Esta propriedade define se o processo deve ser executado em modo não-interativo. Quando em modo headless, o ASF assume que está rodando em um servidor ou em outro ambiente não interativo, portanto ele não tentará ler qualquer informação através da entrada do console. Isto inclui detalhes sob demanda (credenciais de conta como o código 2FA, o código SteamGuard, a senha ou qualquer outra variável necessária para que o ASF opere) bem como todas as outras entradas de console (como o console de comando interativo). Em outras palavras, o modo `Headless` é igual a tornar o console do ASF somente leitura. Essa configuração é útil principalmente para usuários que executam o ASF em servidores, já que em vez de pedir, por exemplo, um código de autenticação, o ASF simplesmente abortará a operação parando a conta em questão. A menos que você esteja executando o ASF em um servidor e tenha confirmado anteriormente que o ASF é capaz de operar em modo não-interativo, você deve manter essa propriedade desabilitada. Qualquer interação do usuário será negada quando o Asf estiver no modo sem interface gráfica (headless), e suas contas não serão executadas se necessitarem de **qualquer** entrada no console durante a inicialização. Ele é útil para servidores, já que o ASF vai abortar ao tentar se conectar a conta quando forem necessárias credenciais, em vez de esperar (infinitamente) para que o usuário os forneça.
 
-Enabling this mode will allow you to supply required console input through other means, i.e. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `false`.
+Ativar este modo permitirá que você forneça a entrada necessária no console por outros meios, ou seja, pelo ASF-ui (API do ASF) ou por meio do comando **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR#comando-input)**. Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão `false`.
 
 ---
 
@@ -314,7 +314,7 @@ Tipo `ulong` com o valor padrão `0`. Esta propriedade define o ID Steam em form
 
 ### `SteamProtocols`
 
-Tipo `byte flags` com o valor padrão `7`. Esta propriedade define os protocolos Steam que o ASF irá usar ao se conectar aos servidores Steam, que são definidos como abaixo:
+Tipo `byte flags` com o valor padrão `7`. Esta propriedade define os protocolos do Steam que o ASF usará ao se conectar aos servidores do Steam, conforme definidos abaixo:
 
 | Valor | Nome      | Descrição                                                                                                    |
 | ----- | --------- | ------------------------------------------------------------------------------------------------------------ |
@@ -323,9 +323,9 @@ Tipo `byte flags` com o valor padrão `7`. Esta propriedade define os protocolos
 | 2     | UDP       | **[User Datagram Protocol](https://pt.wikipedia.org/wiki/Protocolo_de_datagrama_do_usu%C3%A1rio)**           |
 | 4     | WebSocket | **[WebSocket](https://pt.wikipedia.org/wiki/WebSocket)**                                                     |
 
-Por favor note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação de valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Não habilitar nenhum flag resulta na opção `None`, e essa opção é inválida, por si só.
+Por favor, note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação dos valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Caso nenhum dos flags seja habilitado, isso resultará na opção `None`, e essa opção é inválida por si só.
 
-Por padrão o ASF vai usar todos os protocolos Steam disponíveis como medida para lutar contra tempos de inatividade e outras questões semelhantes do Steam. Normalmente, você vai querer alterar esta propriedade se quiser limitar o ASF a usar apenas um ou dois protocolos específicos. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+Por padrão, o ASF usará todos os protocolos disponíveis do Steam como uma forma de lidar com indisponibilidades e outros problemas semelhantes do Steam. Normalmente, você vai querer alterar esta propriedade se quiser limitar o ASF a usar apenas um ou dois protocolos específicos. Tais medidas podem ser necessárias em várias situações, por exemplo, caso você tenha bloqueado o tráfego UDP no seu firewall e queira garantir que apenas o tráfego TCP seja utilizado, ou caso você esteja usando `WebProxy` e queira usá-lo também para a conexão do cliente do Steam, já que apenas o protocolo `WebSocket` oferece suporte a isso.
 
 A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
 
@@ -363,7 +363,7 @@ A menos que você tenha uma razão para editar essa propriedade, você deve mant
 
 ### `WebProxy`
 
-Tipo `string` com o valor padrão `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Tipo `string` com o valor padrão `null`. Esta propriedade define o endereço de proxy web que será usado para comunicação interna relacionada a http, especialmente para serviços como `github.com`, `api.steampowered.com`, `steamcommunity.com` e `store.steampowered.com`. Isso se aplica à comunicação geral (não específica de bot), assim como à comunicação específica de bot caso a propriedade de configuração `WebProxy` equivalente não esteja definida. O uso de proxy para as requisições do ASF pode ser extremamente útil para contornar diversos tipos de firewalls, especialmente o grande firewall da China.
 
 Essa propriedade é definida como uma sequência de caracteres uri:
 
@@ -371,9 +371,9 @@ Essa propriedade é definida como uma sequência de caracteres uri:
 
 Se seu proxy requer autenticação de usuário, você também precisará configurar `WebProxyUsername` e/ou `WebProxyPassword`. Se não há tal necessidade, configurar apenas esta propriedade é suficiente.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Caso você também precise fazer proxy da comunicação interna com a rede do Steam (CMs), então deve garantir a configuração da propriedade **[`SteamProtocols`](#steamprotocols)** do bot para um valor que permita apenas o transporte via websocket, ou seja, um valor `4`, já que apenas websockets são compatíveis com proxy.
 
-A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+Caso não tenha um motivo para editar esta propriedade, você deve mantê-la no padrão.
 
 ---
 
@@ -455,20 +455,20 @@ Esta opção é recomendada apenas para contas alternativas, já que é muito pr
 
 Tipo `byte flags` com o valor padrão `0`. Esta propriedade define o comportamento do bot do ASF durante vários eventos e é definida conforme indicado abaixo:
 
-| Valor | Nome                          | Descrição                                                                                                                     |
-| ----- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 0     | None                          | No special bot behaviour, sane default settings                                                                               |
-| 1     | RejectInvalidFriendInvites    | Fará com que o ASF rejeite (ao invés de ignorar) convites de amizade inválidos                                                |
-| 2     | RejectInvalidTrades           | Fará com que o ASF rejeite (ao invés de ignorar) ofertas de troca inválidas                                                   |
-| 4     | RejectInvalidGroupInvites     | Fará com que o ASF rejeite (ao invés de ignorar) convites inválidos para grupos                                               |
-| 8     | DismissInventoryNotifications | Fará com que o ASF dispense automaticamente todas as notificações de inventário                                               |
-| 16    | MarkReceivedMessagesAsRead    | Fará com que o ASF marque automaticamente todas as mensagens recebidas como lidas                                             |
-| 32    | MarkBotMessagesAsRead         | Fará com que o ASF marque automaticamente todas as mensagens dos outros bots (ativos na mesma instância) recebidas como lidas |
-| 64    | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                                         |
+| Valor | Nome                          | Descrição                                                                                                               |
+| ----- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 0     | None                          | Nenhum comportamento especial do bot, configurações padrão adequadas                                                    |
+| 1     | RejectInvalidFriendInvites    | Fará com que o ASF rejeite (ao invés de ignorar) convites de amizade inválidos                                          |
+| 2     | RejectInvalidTrades           | Fará com que o ASF rejeite (ao invés de ignorar) ofertas de troca inválidas                                             |
+| 4     | RejectInvalidGroupInvites     | Fará com que o ASF rejeite (ao invés de ignorar) convites inválidos para grupos                                         |
+| 8     | DismissInventoryNotifications | Fará com que o ASF dispense automaticamente todas as notificações de inventário                                         |
+| 16    | MarkReceivedMessagesAsRead    | Fará com que o ASF marque automaticamente todas as mensagens recebidas como lidas                                       |
+| 32    | MarkBotMessagesAsRead         | Fará com que o ASF marque automaticamente como lidas as mensagens de outros bots do ASF (executados na mesma instância) |
+| 64    | DisableIncomingTradesParsing  | Fará com que o ASF nunca processe ofertas de troca recebidas                                                            |
 
-Por favor note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação de valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Não habilitar nem um flag resultará na opção `None`.
+Por favor, note que esta propriedade é um campo do tipo `flags`, portanto é possível escolher qualquer combinação dos valores disponíveis. Confira o **[mapeamento json](#mapeamento-json)** se você quiser aprender mais. Caso nenhum dos flags seja habilitado, isso resultará na opção `None`.
 
-In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+Em geral, você vai querer modificar esta propriedade caso espere alterar várias configurações de automação relacionadas à atividade do bot. As configurações padrão envolvem o ASF rodando em modo não invasivo, o que habilita apenas automações benéficas que não vão contra a vontade do usuário.
 
 Convite de amizade inválido é um convite que não vem de um usuário com permissão `FamilySharing` ou superior (definida na opção `SteamUserPermissions`). No modo normal o ASF ignora esses convites, como seria de esperar, dando-lhe liberdade de escolha se deseja aceitá-los ou não. `RejectInvalidFriendInvites` fará com que esses convites sejam rejeitados automaticamente, que praticamente impedirá que outra pessoas te adicionem a lista de amigos delas (uma vez que o ASF negará todos os pedidos, exceto das pessoas definidas em ` SteamUserPermissions`). A menos que você queira negar completamente todos os convites de amizade, você não deve habilitar esta opção.
 
@@ -482,7 +482,7 @@ Convite inválidos para grupos são convites que não vem do grupo definido em `
 
 `MarkBotMessagesAsRead` funciona de forma semelhante marcando apenas as mensagens do(s) bot(s) como lidas. No entanto, tenha em mente que ao usar essa opção em chats em grupo com seus bots e outras pessoas, a implementação do Steam que reconhece as mensagens de chat **também** reconhece todas as mensagens **anteriores** a que você decidiu marcar, então se você não quiser perder uma mensagem não relacionada que foi recebida entre as marcadas, você vai preferir não usar essa funcionalidade. Obviamente, também é arriscado quando você tem várias contas primárias (por exemplo, de usuários diferentes) executando na mesma instância do ASF, já que você também pode perder as mensagens normais fora do ASF.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing` fará com que o ASF pare de analisar as ofertas de troca recebidas, o que significa que toda a funcionalidade de troca relacionada a isso ficará inoperante. Como o ASF funciona no modo menos invasivo por padrão, aceitando apenas ofertas de troca de usuários `Master` e superiores, sem nunca mexer em outras ofertas de troca, a análise de trocas recebidas vem habilitada por padrão. Essa configuração faz mais sentido para pessoas que desejam garantir que não haja requisições ou sobrecarga adicionais relacionadas à análise de trocas, desativando toda essa lógica no processo, por exemplo, porque sabem que seus bots nunca receberão solicitações de troca de master e, portanto, não precisam que o ASF participe de sua atividade de trocas. Tenha em mente que, ao especificar esta opção, todas as outras opções que dependem de trocas recebidas também serão desativadas, como `AcceptDonations` ou `SteamTradeMatcher` – plugins personalizados também não poderão processar ofertas de troca recebidas da maneira usual.
 
 Se você está inseguro de como configurar esta opção, é melhor deixá-la padrão.
 
@@ -938,7 +938,7 @@ Nem todos os modos podem ter algum efeito. Além disso, você pode se interessar
 
 ### `WebProxy`
 
-Tipo `string` com o valor padrão `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Tipo `string` com o valor padrão `null`. Esta propriedade define o endereço de proxy web que será usado para a comunicação interna relacionada a http específica do bot, especialmente para serviços como `api.steampowered.com`, `steamcommunity.com` e `store.steampowered.com`. Caso não esteja definida, o ASF usará a configuração global `WebProxy` mencionada acima. O uso de proxy para as requisições do ASF pode ser extremamente útil para contornar diversos tipos de firewalls, especialmente o grande firewall da China.
 
 Essa propriedade é definida como uma sequência de caracteres uri:
 
@@ -946,7 +946,7 @@ Essa propriedade é definida como uma sequência de caracteres uri:
 
 Se seu proxy requer autenticação de usuário, você também precisará configurar `WebProxyUsername` e/ou `WebProxyPassword`. Se não há tal necessidade, configurar apenas esta propriedade é suficiente.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Caso você também precise fazer proxy da comunicação interna com a rede do Steam (CMs), então deve garantir a configuração da propriedade **[`SteamProtocols`](#steamprotocols)** do bot para um valor que permita apenas o transporte via websocket, ou seja, um valor `4`, já que apenas websockets são compatíveis com proxy.
 
 A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
 
