@@ -10,36 +10,36 @@ ASF允許您自訂執行期間使用的紀錄日誌模組。 您可以將叫做&
 
 使用自訂NLog設定會自動停用預設的ASF設定，您的設定會&#8203;**完全**&#8203;覆寫預設的ASF紀錄，這代表例如您想要保留我們的&#8203;`ColoredConsole`&#8203;目標，就必須&#8203;**自行定義**&#8203;。 這使您不只能夠新增&#8203;**額外的**&#8203;紀錄目標，還可以停用或修改&#8203;**預設的**&#8203;目標。
 
-若您想要使用不受任何修改的預設ASF紀錄，就什麼也不需要做⸺您也不需要在自訂的&#8203;`NLog.config`&#8203;中定義它。 若您不想要修改預設ASF紀錄，就不要使用自訂的&#8203;`NLog.config`&#8203;。 不過做為參考，硬編碼的ASF預設紀錄等同於：
+若您想要使用不受任何修改的預設ASF紀錄，就什麼也不需要做⸺您也不需要在自訂的&#8203;`NLog.config`&#8203;中定義它。 不過做為參考，硬編碼的ASF預設紀錄等同於：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
-    <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" concurrentWrites="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
+    <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
-    <!-- 下列命令僅在 ASF 的 IPC 介面啟動時執行 -->
+    <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
   </targets>
 
   <rules>
-    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="ColoredConsole" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
 
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
 
-    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="File" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="File" />
 
     <logger name="*" minlevel="Debug" writeTo="File" />
 
-    <!-- 下列命令僅在 ASF 的 IPC 介面啟用時執行 -->
-    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
+    <!-- Below becomes active when ASF's IPC interface is enabled -->
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="History" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="History" />
@@ -71,7 +71,9 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 
 ## 範例
 
-讓我們從簡單的地方開始。 我們先只使用&#8203;**[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**&#8203;目標。 我們初始的&#8203;`NLog.config`&#8203;看起來像這樣：
+Examples below show you how you can customize logging to your liking.
+
+As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. 我們初始的&#8203;`NLog.config`&#8203;看起來像這樣：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -86,11 +88,11 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 </nlog>
 ```
 
-上述設定的解釋十分簡單：我們定義一個&#8203;**記錄目標**&#8203;，為&#8203;`ColoredConsole`&#8203;，然後我們將&#8203;`Debug`&#8203;及更高層級的&#8203;**所有記錄器**&#8203;（&#8203;`*`&#8203;）重新導向至先前定義的&#8203;`ColoredConsole`&#8203;目標。 就是這樣。
+上述設定的解釋十分簡單：我們定義一個&#8203;**記錄目標**&#8203;，為&#8203;`ColoredConsole`&#8203;，然後我們將&#8203;`Debug`&#8203;及更高層級的&#8203;**所有記錄器**&#8203;（&#8203;`*`&#8203;）重新導向至先前定義的&#8203;`ColoredConsole`&#8203;目標。
 
 若您現在以上述的&#8203;`NLog.config`&#8203;啟動ASF，只有&#8203;`ColoredConsole`&#8203;目標會被啟用，且不論ASF硬編碼的NLog設定為何，ASF都不會寫入&#8203;`File`&#8203;。
 
-現在，假設我們不喜歡預設格式&#8203;`${longdate}|${level:uppercase=true}|${logger}|${message}`&#8203;，我們只想記錄訊息。 我們可以透過修改目標的&#8203;**[布局](https://github.com/nlog/nlog/wiki/Layouts)**&#8203;來做到。
+Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -114,7 +116,7 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -133,7 +135,7 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -152,7 +154,7 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="LogBotFile" fileName="${currentdir}/LogBot.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -201,7 +203,7 @@ ASF包含對聊天紀錄的延伸支援，不只在&#8203;`Trace`&#8203;記錄�
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
+    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir:cached=true}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
   </targets>
 
   <rules>
@@ -313,6 +315,14 @@ _botName_&#8203;：Bot的名稱（提供ASF辨識，區分大小寫），會向�
 
 ---
 
+#### 警語
+
+當您決定將&#8203;`SteamTarget`&#8203;中的&#8203;`Debug`&#8203;或更低的記錄層級，與參與ASF程序的&#8203;`steamID`&#8203;結合使用時，應當格外小心。 這可能會導致&#8203;`StackOverflowException`&#8203;，因為您將建立一個使ASF接收給定訊息的無限循環。是首先透過Steam記錄它，然後導致需要再記錄另一條訊息。 目前只有在記錄&#8203;`Trace`&#8203;層級（ASF記錄自己的聊天訊息）或&#8203;`Debug`層級，同時又在&#8203;`Debug`&#8203;模式下執行ASF（此時ASF會記錄所有Steam封包）時，才會發生這種情形。
+
+簡而言之，若您的&#8203;`steamID`&#8203;屬於同一個ASF程序，則您的&#8203;`SteamTarget`&#8203;的&#8203;`minlevel`&#8203;記錄層級應為&#8203;`Info`&#8203;（如果不在&#8203;`Debug`&#8203;模式下執行ASF，則為&#8203;`Debug`&#8203;）或更高。 或者，如果修改層級不符合您的需求，您可以定義自己的&#8203;`<when>`&#8203;紀錄篩選器，以避免無限的紀錄循環。 這份警語也適用於群組聊天。
+
+---
+
 ### HistoryTarget
 
 這個目標被ASF內部使用，為&#8203;**[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW#asf-api)**&#8203;的&#8203;`/Api/NLog`端點提供固定大小的紀錄歷史，可以在以後被ASF-ui等其他工具使用。 在一般情形下，只有在您已經使用自訂NLog設定來進行其他自訂，且您還希望紀錄在ASF API（例如ASF-ui）中公開時，您才應該定義此目標。 或者當您想要修改預設布局或歷史訊息的&#8203;`maxCount`&#8203;時，也可以宣告它。
@@ -350,11 +360,3 @@ _layout_&#8203;：要呈現的本文。 必須為&#8203;[layout](https://github.
 ##### HistoryTarget 選項
 
 _maxCount_&#8203;：紀錄的隨選歷史的最大儲存量。 非必須項。 預設為&#8203;`20`，這提供了適合的初始歷史記錄數量，同時也考慮了儲存紀錄所需的記憶體使用量。 必須大於&#8203;`0`&#8203;。
-
----
-
-## 警語
-
-當您決定將&#8203;`SteamTarget`&#8203;中的&#8203;`Debug`&#8203;或更低的記錄層級，與參與ASF程序的&#8203;`steamID`&#8203;結合使用時，應當格外小心。 這可能會導致&#8203;`StackOverflowException`&#8203;，因為您將建立一個使ASF接收給定訊息的無限循環。是首先透過Steam記錄它，然後導致需要再記錄另一條訊息。 目前只有在記錄&#8203;`Trace`&#8203;層級（ASF記錄自己的聊天訊息）或&#8203;`Debug`層級，同時又在&#8203;`Debug`&#8203;模式下執行ASF（此時ASF會記錄所有Steam封包）時，才會發生這種情形。
-
-簡而言之，若您的&#8203;`steamID`&#8203;屬於同一個ASF程序，則您的&#8203;`SteamTarget`&#8203;的&#8203;`minlevel`&#8203;記錄層級應為&#8203;`Info`&#8203;（如果不在&#8203;`Debug`&#8203;模式下執行ASF，則為&#8203;`Debug`&#8203;）或更高。 或者，如果修改層級不符合您的需求，您可以定義自己的&#8203;`<when>`&#8203;紀錄篩選器，以避免無限的紀錄循環。 這份警語也適用於群組聊天。

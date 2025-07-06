@@ -10,14 +10,14 @@ By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `Fi
 
 Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. Cela vous permet non seulement d'ajouter des ** extra** cibles d'authentification, mais également de désactiver ou de modifier **les cibles par défaut**.
 
-Si vous souhaitez utiliser l'authentification ASF par défaut sans aucune modification, vous n'avez rien à faire: vous n'avez pas non plus besoin de la définir dans la personnalisation `NLog.config`. N'utilisez pas la personnalisation `NLog.config` si vous ne souhaitez pas modifier l'authentification ASF par défaut. Pour référence cependant, l’équivalent de l'authentification ASF codée en dur serait:
+Si vous souhaitez utiliser l'authentification ASF par défaut sans aucune modification, vous n'avez rien à faire: vous n'avez pas non plus besoin de la définir dans la personnalisation `NLog.config`. Pour référence cependant, l’équivalent de l'authentification ASF codée en dur serait:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
-    <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
+    <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
     <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
@@ -71,7 +71,9 @@ Dans le cadre de l'intégration ASF, ASF prend également en charge d'autres cib
 
 ## Exemples
 
-Commençons par quelque chose de facile. Nous allons utiliser la cible **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** uniquement. uniquement. Notre `NLog.config` initial ressemblera à ceci:
+Examples below show you how you can customize logging to your liking.
+
+As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Notre `NLog.config` initial ressemblera à ceci:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -86,11 +88,11 @@ Commençons par quelque chose de facile. Nous allons utiliser la cible **[Colore
 </nlog>
 ```
 
-L’explication de la configuration ci-dessus est assez simple: nous définissons une **cible de journalisation**, qui est  `ColoredConsole`, puis nous redirigeons **tous les enregistreurs** (`*`) de niveau `Debug`  et supérieur à la `ColoredConsole` définie précédemment. C'est tout.
+L’explication de la configuration ci-dessus est assez simple: nous définissons une **cible de journalisation**, qui est  `ColoredConsole`, puis nous redirigeons **tous les enregistreurs** (`*`) de niveau `Debug`  et supérieur à la `ColoredConsole` définie précédemment.
 
 Si vous démarrez ASF avec `NLog.config` ci-dessus, seule la cible `ColoredConsole` sera active et ASF n'écrira pas dans le `Fichier`, indépendamment de configuration ASF NLog codée en dur.
 
-Maintenant, disons que nous n'aimons pas le format par défaut de `${longdate}|${level:uppercase=true}|${logger}|${message}` et nous voulons enregistrer le message uniquement. Nous pouvons le faire en modifiant **[Layout](https://github.com/nlog/nlog/wiki/Layouts)** de notre cible.
+Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -114,7 +116,7 @@ Nous pouvons également modifier la configuration pour vous connecter à plusieu
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -133,7 +135,7 @@ Enfin, ASF utilise différents niveaux de journalisation pour vous aider à comp
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -152,7 +154,7 @@ Enfin, faites quelque chose d'un peu plus avancé et enregistrons tous les messa
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="LogBotFile" fileName="${currentdir}/LogBot.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -201,7 +203,7 @@ Cet exemple est basé sur notre exemple de base `ColoredConsole` ci-dessus. Avan
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
+    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir:cached=true}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
   </targets>
 
   <rules>
@@ -314,6 +316,14 @@ Bien entendu, `SteamTarget` contient toutes les fonctions habituelles d’un gé
 
 ---
 
+#### Mises en garde
+
+Soyez prudent lorsque vous décidez d'associer le niveau de journalisation `Debug` ou inférieur dans votre `SteamTarget` avec `steamID` qui participe au processus ASF. Cela peut entraîner une `StackOverflowException` potentielle, car vous créerez une boucle infinie d'ASF recevant un message , que vous enregistrerez ensuite via Steam, ce qui créera un autre message qui doit être connecté. Actuellement, la seule possibilité est que vous enregistriez le niveau de traçage `Trace` (ASF enregistre ses propres messages de discussion à cette endroit) ou le niveau `Debug` tout en exécutant ASF dans le mode `Debug`  (ASF enregistre tous les paquets Steamà cette endroit).
+
+En bref, si votre `steamID` participe au même processus ASF, le niveau de journalisation `minlevel` de votre `SteamTarget` doit être `Info` (ou `Debug` si vous n'exécutez pas non plus ASF en mode `Debug`) et supérieur. Vous pouvez également définir vos propres filtres de journalisation `<when>` afin d'éviter une boucle de journalisation infinie, si la modification actuelle n'est pas appropriée pour votre cas. Cette mise en garde s'applique également aux discussions de groupe.
+
+---
+
 ### HistoryTarget
 
 ASF utilise cette cible en interne pour fournir un historique de journalisation de taille fixe dans le point de terminaison `/Api/NLog` de **[API ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)**, qui peut ensuite être utilisé par ASF-ui et d'autres outils. En général, vous ne devez définir cette cible que si vous utilisez déjà la configuration personnalisée NLog pour d’autres personnalisations et si vous souhaitez également que le journal soit exposé dans l’API ASF, par exemple. pour ASF-ui. Il peut également être déclaré lorsque vous souhaitez modifier la présentation par défaut ou `maxCount` des messages enregistrés.
@@ -351,11 +361,3 @@ _layout_ - Texte à restituer. [Mise en page](https://github.com/NLog/NLog/wiki/
 ##### Options HistoryTarget
 
 _maxCount_ - Nombre maximal de journaux stockés pour l'historique à la demande. Non requis. La valeur par défaut est `20`, ce qui constitue un bon équilibre pour fournir l'historique initial, tout en gardant à l'esprit l'utilisation de la mémoire qui  correspond aux exigences de stockage. Doit être supérieur à `0`.
-
----
-
-## Mises en garde
-
-Soyez prudent lorsque vous décidez d'associer le niveau de journalisation `Debug` ou inférieur dans votre `SteamTarget` avec `steamID` qui participe au processus ASF. Cela peut entraîner une `StackOverflowException` potentielle, car vous créerez une boucle infinie d'ASF recevant un message , que vous enregistrerez ensuite via Steam, ce qui créera un autre message qui doit être connecté. Actuellement, la seule possibilité est que vous enregistriez le niveau de traçage `Trace` (ASF enregistre ses propres messages de discussion à cette endroit) ou le niveau `Debug` tout en exécutant ASF dans le mode `Debug`  (ASF enregistre tous les paquets Steamà cette endroit).
-
-En bref, si votre `steamID` participe au même processus ASF, le niveau de journalisation `minlevel` de votre `SteamTarget` doit être `Info` (ou `Debug` si vous n'exécutez pas non plus ASF en mode `Debug`) et supérieur. Vous pouvez également définir vos propres filtres de journalisation `<when>` afin d'éviter une boucle de journalisation infinie, si la modification actuelle n'est pas appropriée pour votre cas. Cette mise en garde s'applique également aux discussions de groupe.

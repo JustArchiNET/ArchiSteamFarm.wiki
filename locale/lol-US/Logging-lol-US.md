@@ -10,14 +10,14 @@ BY DEFAULT, ASF IZ LOGGIN 2 `ColoredConsole` (STANDARD OUTPUT) AN `File`. `File`
 
 USIN CUSTOM NLOG CONFIG AUTOMATICALLY DISABLEZ DEFAULT ASF CONFIG, UR CONFIG OVERRIDEZ **COMPLETELY** DEFAULT ASF LOGGIN, WHICH MEANZ DAT IF U WANTS 2 KEEP E.G. R `ColoredConsole` TARGET, DEN U MUST DEFINE IT **YOURSELF**. DIS ALLOWS U 2 NOT ONLY ADD **EXTRA** LOGGIN TARGETS, BUT ALSO DISABLE OR MODIFY **DEFAULT** ONEZ.
 
-IF U WANTS 2 USE DEFAULT ASF LOGGIN WITHOUT ANY MODIFICASHUNS, U DOAN NED 2 DO ANYTHIN - U ALSO DOAN NED 2 DEFINE IT IN CUSTOM `NLog.config`. DOAN USE CUSTOM `NLog.config` IF U DOAN WANTS 2 MODIFY DEFAULT ASF LOGGIN. 4 REFERENCE THOUGH, EQUIVALENT OV HARDCODD ASF DEFAULT LOGGIN WUD BE:
+IF U WANTS 2 USE DEFAULT ASF LOGGIN WITHOUT ANY MODIFICASHUNS, U DOAN NED 2 DO ANYTHIN - U ALSO DOAN NED 2 DEFINE IT IN CUSTOM `NLog.config`. 4 REFERENCE THOUGH, EQUIVALENT OV HARDCODD ASF DEFAULT LOGGIN WUD BE:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
-    <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
+    <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
     <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
@@ -71,7 +71,9 @@ AS PART OV ASF INTEGRASHUN, ASF ALSO INCLUDEZ SUPPORT 4 ADDISHUNAL ASF NLOG LOGG
 
 ## EXAMPLEZ
 
-LETS START FRUM SOMETHIN EASY. WE WILL USE **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** TARGET ONLY. R INITIAL `NLog.config` WILL LOOK LIEK DIS:
+Examples below show you how you can customize logging to your liking.
+
+As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. R INITIAL `NLog.config` WILL LOOK LIEK DIS:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -86,11 +88,11 @@ LETS START FRUM SOMETHIN EASY. WE WILL USE **[ColoredConsole](https://github.com
 </nlog>
 ```
 
-TEH EXPLANASHUN OV ABOOV CONFIG IZ RATHR SIMPLE - WE DEFINE WAN **LOGGIN TARGET**, WHICH IZ `ColoredConsole`, DEN WE REDIRECT **ALL LOGGERS** (`*`) OV LEVEL `Debug` AN HIGHR 2 `ColoredConsole`TARGET WE DEFIND EARLIR. THAZ IT.
+TEH EXPLANASHUN OV ABOOV CONFIG IZ RATHR SIMPLE - WE DEFINE WAN **LOGGIN TARGET**, WHICH IZ `ColoredConsole`, DEN WE REDIRECT **ALL LOGGERS** (`*`) OV LEVEL `Debug` AN HIGHR 2 `ColoredConsole`TARGET WE DEFIND EARLIR.
 
 IF U START ASF WIF ABOOV `NLog.config` NAO, ONLY `ColoredConsole` TARGET WILL BE ACTIV, AN ASF WONT RITE 2 `File`, REGARDLES OV HARDCODD ASF NLOG CONFIGURASHUN.
 
-NAO LETS SAY DAT WE DOAN LIEK DEFAULT FORMAT OV `${longdate}|${level:uppercase=true}|${logger}|${message}` AN WE WANTS 2 LOG MESAGE ONLY. WE CAN DO SO BY MODIFYIN **[LAYOUT](https://github.com/nlog/nlog/wiki/Layouts)** OV R TARGET.
+Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -114,7 +116,7 @@ WE CAN ALSO MODIFY TEH CONFIG 2 LOG 2 MOAR THAN WAN TARGET. LETS LOG 2 `ColoredC
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -133,7 +135,7 @@ FINALLY, ASF USEZ VARIOUS LOG LEVELS, 2 MAK IT EASIR 4 U 2 UNDERSTAND WUT IZ GOI
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -152,7 +154,7 @@ LASTLY, LETS DO SOMETHIN BIT MOAR ADVANCD AN LOG ALL MESAGEZ 2 FILE, BUT ONLY FR
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="LogBotFile" fileName="${currentdir}/LogBot.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -201,7 +203,7 @@ DIS EXAMPLE IZ BASD ON R `ColoredConsole` BASIC EXAMPLE ABOOV. BEFORE TRYIN 2 UN
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
+    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir:cached=true}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
   </targets>
 
   <rules>
@@ -313,6 +315,14 @@ OV COURSE, `SteamTarget` HAS ALL TYPICAL FUNCSHUNS DAT U CUD EXPECT FRUM GENERIC
 
 ---
 
+#### CAVEATS
+
+BE CAREFUL WHEN U DECIDE 2 COMBINE `Debug` LOGGIN LEVEL OR BELOW IN UR `SteamTarget` WIF `steamID` DAT IZ TAKIN PART IN DA ASF PROCES. DIS CAN LEAD 2 POTENTIAL `StackOverflowException` CUZ ULL CREATE AN INFINITE LOOP OV ASF RECEIVIN GIVEN MESAGE, DEN LOGGIN IT THRU STEAM, RESULTIN IN ANOTHR MESAGE DAT NEEDZ 2 BE LOGGD. CURRENTLY TEH ONLY POSIBILITY 4 IT 2 HAPPEN IZ 2 LOG `Trace` LEVEL (WER ASF RECORDZ ITZ OWN CHAT MESAGEZ), OR `Debug` LEVEL WHILE ALSO RUNNIN ASF IN `Debug` MODE (WER ASF RECORDZ ALL STEAM PACKETS).
+
+IN SHORT, IF UR `steamID` IZ TAKIN PART IN DA SAME ASF PROCES, DEN TEH `minlevel` LOGGIN LEVEL OV UR `SteamTarget` SHUD BE `Info` (OR `Debug` IF URE ALSO NOT RUNNIN ASF IN `Debug` MODE) AN ABOOV. ALTERNATIVELY U CAN DEFINE UR OWN `<when>` LOGGIN FILTERS IN ORDR 2 AVOID INFINITE LOGGIN LOOP, IF MODIFYIN LEVEL IZ NOT APPROPRIATE 4 UR CASE. DIS CAVEAT ALSO APPLIEZ 2 GROUP CHATS.
+
+---
+
 ### HISTORYTARGET
 
 DIS TARGET IZ USD INTERNALLY BY ASF 4 PROVIDIN FIXD-SIZE LOGGIN HISTORY IN `/Api/NLog` ENDPOINT OV **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-lol-US#asf-api)** DAT CAN BE AFTERWARDZ CONSUMD BY ASF-UI AN OTHR TOOLS. IN GENERAL U SHUD DEFINE DIS TARGET ONLY IF URE ALREADY USIN CUSTOM NLOG CONFIG 4 OTHR CUSTOMIZASHUNS AN U ALSO WANTS TEH LOG 2 BE EXPOSD IN ASF API, E.G. 4 ASF-UI. IT CAN ALSO BE DECLARD WHEN UD WANTS 2 MODIFY DEFAULT LAYOUT OR `maxCount` OV SAVD MESAGEZ.
@@ -350,11 +360,3 @@ _layout_ - TEXT 2 BE RENDERD. [LAYOUT](https://github.com/NLog/NLog/wiki/Layouts
 ##### HISTORYTARGET OPSHUNS
 
 _maxCount_ - MAXIMUM AMOUNT OV STORD LOGS 4 ON-DEMAND HISTORY. NOT REQUIRD. DEFAULTS 2 `20` WHICH IZ GUD BALANCE 4 PROVIDIN INITIAL HISTORY, WHILE STILL KEEPIN IN MIND MEMS USAGE DAT COMEZ OUT OV STORAGE REQUIREMENTS. MUST BE GREATR THAN `0`.
-
----
-
-## CAVEATS
-
-BE CAREFUL WHEN U DECIDE 2 COMBINE `Debug` LOGGIN LEVEL OR BELOW IN UR `SteamTarget` WIF `steamID` DAT IZ TAKIN PART IN DA ASF PROCES. DIS CAN LEAD 2 POTENTIAL `StackOverflowException` CUZ ULL CREATE AN INFINITE LOOP OV ASF RECEIVIN GIVEN MESAGE, DEN LOGGIN IT THRU STEAM, RESULTIN IN ANOTHR MESAGE DAT NEEDZ 2 BE LOGGD. CURRENTLY TEH ONLY POSIBILITY 4 IT 2 HAPPEN IZ 2 LOG `Trace` LEVEL (WER ASF RECORDZ ITZ OWN CHAT MESAGEZ), OR `Debug` LEVEL WHILE ALSO RUNNIN ASF IN `Debug` MODE (WER ASF RECORDZ ALL STEAM PACKETS).
-
-IN SHORT, IF UR `steamID` IZ TAKIN PART IN DA SAME ASF PROCES, DEN TEH `minlevel` LOGGIN LEVEL OV UR `SteamTarget` SHUD BE `Info` (OR `Debug` IF URE ALSO NOT RUNNIN ASF IN `Debug` MODE) AN ABOOV. ALTERNATIVELY U CAN DEFINE UR OWN `<when>` LOGGIN FILTERS IN ORDR 2 AVOID INFINITE LOGGIN LOOP, IF MODIFYIN LEVEL IZ NOT APPROPRIATE 4 UR CASE. DIS CAVEAT ALSO APPLIEZ 2 GROUP CHATS.

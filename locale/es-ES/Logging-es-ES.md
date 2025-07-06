@@ -10,14 +10,14 @@ Por defecto, ASF registra a `ColoredConsole` (salida estándar) y a `File`. El r
 
 Usar una configuración NLog personalizada automáticamente desactiva el registro por defecto de ASF, tu configuración anula **por completo** el registro predeterminado de ASF, lo que significa que si quieres mantener, por ejemplo, el objetivo `ColoredConsole`, entonces debes definirlo **tú mismo**. Esto te permite no solo añadir objetivos de registro **adicionales**, sino también desactivar o modificar los **predeterminados**.
 
-Si quieres usar el registro por defecto de ASF sin modificaciones, no necesitas hacer nada - tampoco necesitas definirlo en `NLog.config`. No uses un `NLog.config` personalizado si no quieres modificar el registro predeterminado de ASF. Para referencia, el equivalente del registro predeterminado de ASF sería:
+Si quieres usar el registro por defecto de ASF sin modificaciones, no necesitas hacer nada - tampoco necesitas definirlo en `NLog.config`. Para referencia, el equivalente del registro predeterminado de ASF sería:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
-    <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
+    <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
     <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
@@ -71,7 +71,9 @@ Como parte de la integración, ASF también incluye soporte para objetivos de re
 
 ## Ejemplos
 
-Empecemos con algo sencillo. Solo usaremos el objetivo **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**. Nuestro `NLog.config` inicial se verá así:
+Los ejemplos a continuación muestran cómo puedes personalizar el registro de eventos a tu gusto.
+
+Para empezar solo usaremos el objetivo **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**. Nuestro `NLog.config` inicial se verá así:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -86,11 +88,11 @@ Empecemos con algo sencillo. Solo usaremos el objetivo **[ColoredConsole](https:
 </nlog>
 ```
 
-La explicación de la configuración de arriba es bastante sencilla - definimos un **objetivo de registro**, que es `ColoredConsole`, luego redirigimos **todos los loggers** (`*`) de nivel `Debug` y superior al objetivo `ColoredConsole` que definimos previamente. Eso es todo.
+La explicación de la configuración de arriba es bastante sencilla - definimos un **objetivo de registro**, que es `ColoredConsole`, luego redirigimos **todos los loggers** (`*`) de nivel `Debug` y superior al objetivo `ColoredConsole` que definimos previamente.
 
 Si inicias ASF con el `NLog.config` de arriba, solo el objetivo `ColoredConsole` estará activo, y ASF no escribirá a `File`, independientemente de la configuración de NLog codificada dentro de ASF.
 
-Ahora digamos que no nos gusta el formato de `${longdate}|${level:uppercase=true}|${logger}|${message}` y solo queremos registrar el mensaje. Lo podemos hacer modificando el **[Layout](https://github.com/nlog/nlog/wiki/Layouts)** de nuestro objetivo.
+Ya que no definimos muchas propiedades, tal como `layout`, se inicializó con un valor predeterminado, en este caso `${longdate}|${level:uppercase=true}|${logger}|${message}`. Podemos personalizarlo, por ejemplo registrando solamente el mensaje:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -114,7 +116,7 @@ También podemos modificar la configuración para registrar a más de un objetiv
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -133,7 +135,7 @@ Por último, ASF usa varios niveles de registro, para facilitar que entiendas lo
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -152,7 +154,7 @@ Finalmente, hagamos algo un poco más avanzado y vamos a registrar todos los men
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="LogBotFile" fileName="${currentdir}/LogBot.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -201,7 +203,7 @@ Este ejemplo se basa en nuestro ejemplo básico de `ColoredConsole` que se mostr
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
+    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir:cached=true}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
   </targets>
 
   <rules>
@@ -313,6 +315,14 @@ Por supuesto, `SteamTarget` tiene todas las funciones típicas que podrías espe
 
 ---
 
+#### Advertencias
+
+Ten cuidado cuando decidas combinar el nivel de registro `Debug` o inferior en tu `SteamTarget` con un `steamID` que participe en el proceso de ASF. Esto puede derivar potencialmente en `StackOverflowException` porque crearás un bucle infinito de ASF recibiendo un mensaje dado, luego registrándolo a través de Steam, resultando en otro mensaje que necesita ser registrado. Actualmente la única posibilidad de que ocurra es registrar el nivel `Trace` (donde ASF registra sus propios mensajes de chat), o el nivel `Debug` mientras también se ejecuta ASF en modo `Debug` (donde ASF registra todos los paquetes de Steam).
+
+En resumen, si tu `steamID` participa en el mismo proceso de ASF, entonces el `minlevel` nivel mínimo de registro de tu `SteamTarget` debe ser `Info` (o `Debug` si no estás ejecutando ASF en modo `Debug`) y superior. Alternativamente puedes definir tu propio filtro de registro `<when>` para evitar un bucle de registro infinito, si modificar el nivel no es apropiado para tu caso. Esta advertencia también aplica para los chats de grupo.
+
+---
+
 ### HistoryTarget
 
 Este objetivo es usado internamente por ASF para proporcionar un historial de registro de tamaño fijo en el endpoint `/Api/NLog` de **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-es-ES#asf-api)** que posteriormente puede ser usado por ASF-ui y otras herramientas. En general, debes definir este objetivo solo si ya estás usando una configuración personalizada de NLog para otras personalizaciones y también quieres que el registro se exponga en la API de ASF, por ejemplo, para ASF-ui. También puede ser declarado cuando quieres modificar el layout predeterminado o `maxCount` la cantidad máxima de mensajes guardados.
@@ -350,11 +360,3 @@ _layout_ - Texto a ser procesado. [Layout](https://github.com/NLog/NLog/wiki/Lay
 ##### Opciones de HistoryTarget
 
 _maxCount_ - Cantidad máxima de registros almacenados para historial bajo demanda. No requerido. Por defecto en `20` lo que es un buen balance para proporcionar el historial inicial, mientras se sigue teniendo en cuenta el uso de memoria que viene de los requisitos de almacenamiento. Debe ser mayor que `0`.
-
----
-
-## Advertencias
-
-Ten cuidado cuando decidas combinar el nivel de registro `Debug` o inferior en tu `SteamTarget` con un `steamID` que participe en el proceso de ASF. Esto puede derivar potencialmente en `StackOverflowException` porque crearás un bucle infinito de ASF recibiendo un mensaje dado, luego registrándolo a través de Steam, resultando en otro mensaje que necesita ser registrado. Actualmente la única posibilidad de que ocurra es registrar el nivel `Trace` (donde ASF registra sus propios mensajes de chat), o el nivel `Debug` mientras también se ejecuta ASF en modo `Debug` (donde ASF registra todos los paquetes de Steam).
-
-En resumen, si tu `steamID` participa en el mismo proceso de ASF, entonces el `minlevel` nivel mínimo de registro de tu `SteamTarget` debe ser `Info` (o `Debug` si no estás ejecutando ASF en modo `Debug`) y superior. Alternativamente puedes definir tu propio filtro de registro `<when>` para evitar un bucle de registro infinito, si modificar el nivel no es apropiado para tu caso. Esta advertencia también aplica para los chats de grupo.

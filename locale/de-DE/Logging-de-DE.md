@@ -10,14 +10,14 @@ Standardmäßig protokolliert ASF in `ColoredConsole` (Standardausgabe) und `Fil
 
 Die Verwendung einer benutzerdefinierten NLog Konfiguration deaktiviert automatisch die standard ASF Konfiguration, welche dami **komplett** durch Ihre Konfiguration überschrieben wird. Das bedeutet, dass, falls Sie z. B. unsere `ColoredConsole` Ausgabe verwenden möchten, Sie diese **selber** definieren müssen. Dies erlaubt es Ihnen nicht nur **extra** Protokollierungsziele hinzuzufügen, sondern auch die **Standardziele** zu verändern oder deaktivieren.
 
-Wenn Sie die standardmäßige ASF-Protokollierung ohne irgendwelche Veränderung verwenden möchten, müssen Sie nichts tun – auch brauchen Sie dies nicht in der `NLog.config` zu definieren. Verwenden Sie die `NLog.config` nicht, wenn Sie die standardmäßige ASF-Protokollierung nicht verändern möchten. Zum Vergleich: Das Äquivalent zur fest definierten ASF-Protokollierung (Standard) wäre:
+Wenn Sie die standardmäßige ASF-Protokollierung ohne irgendwelche Veränderung verwenden möchten, müssen Sie nichts tun – auch brauchen Sie dies nicht in der `NLog.config` zu definieren. Zum Vergleich: Das Äquivalent zur fest definierten ASF-Protokollierung (Standard) wäre:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
-    <target xsi:type="File" name="File" archiveFileName="${currentdir}/logs/log.{#}.txt" archiveNumbering="Rolling" archiveOldFileOnStartup="true" cleanupFileName="false" deleteOldFileOnStartup="true" fileName="${currentdir}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
+    <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
     <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
@@ -71,7 +71,9 @@ Im Rahmen der ASF-Integration bietet ASF auch Unterstützung für zusätzliche A
 
 ## Beispiele
 
-Lassen Sie uns mit etwas Einfachem anfangen. Wir werden nur das Ziel **[`ColoredConsole`](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** verwenden. Unsere initiale `NLog.config` wird wie folgt aussehen:
+Examples below show you how you can customize logging to your liking.
+
+As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Unsere initiale `NLog.config` wird wie folgt aussehen:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -86,11 +88,11 @@ Lassen Sie uns mit etwas Einfachem anfangen. Wir werden nur das Ziel **[`Colored
 </nlog>
 ```
 
-Die Erklärung der obigen Konfiguration ist ziemlich einfach – wir definieren ein **Protokollziel**, das `ColoredConsole` ist, dann leiten wir **alle „Schreiber“** (`*`) der Ebene `Debug` und höher zum Ziel `ColoredConsole` um, das wir zuvor definiert haben. Das ist alles.
+Die Erklärung der obigen Konfiguration ist ziemlich einfach – wir definieren ein **Protokollziel**, das `ColoredConsole` ist, dann leiten wir **alle „Schreiber“** (`*`) der Ebene `Debug` und höher zum Ziel `ColoredConsole` um, das wir zuvor definiert haben.
 
 Wenn Sie ASF jetzt mit obiger `NLog.config` starten, wird nur `ColoredConsole` target aktiv sein, und ASF wird nicht in `File` schreiben, unabhängig von der fest programmierten ASF NLog-Konfiguration.
 
-Nehmen wir an, wir mögen das Standardformat `${longdate}|${level:uppercase=true}|${logger}|${message}` nicht und wir möchten nur die Meldung protokollieren. Wir können dies erreichen, indem wir **[Layout](https://github.com/nlog/nlog/wiki/Layouts)** unseres Ziels ändern.
+Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -114,7 +116,7 @@ Wir können die Konfiguration auch so ändern, dass sie mehr als ein Ziel protok
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -133,7 +135,7 @@ Schließlich verwendet ASF verschiedene Protokollebenen, um es Ihnen leichter zu
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="File" fileName="${currentdir}/NLog.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -152,7 +154,7 @@ Lassen Sie uns zuletzt etwas weiter fortgeschrittenes tun und alle Nachrichten i
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="LogBotFile" fileName="${currentdir}/LogBot.txt" deleteOldFileOnStartup="true" />
+    <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
   <rules>
@@ -201,7 +203,7 @@ Dieses Beispiel basiert auf unserem `ColoredConsole` Basisbeispiel oben. Bevor S
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
-    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
+    <target xsi:type="File" name="ChatLogFile" fileName="${currentdir:cached=true}/logs/chat/${event-properties:item=ChatGroupID}-${event-properties:item=ChatID}${when:when='${event-properties:item=ChatGroupID}' == 0:inner=-${event-properties:item=SteamID}}.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss} ${event-properties:item=Message} ${when:when='${event-properties:item=Echo}' == true:inner=-&gt;:else=&lt;-} ${event-properties:item=SteamID}" />
   </targets>
 
   <rules>
@@ -313,6 +315,14 @@ Natürlich verfügt `SteamTarget` über alle typischen Funktionen, die von gener
 
 ---
 
+#### Vorbehalt
+
+Achten Sie darauf, wenn Sie sich entscheiden, die Protokoll-Ebene(n) `Debug` (oder darunter) in Ihrem `SteamTarget` mit `steamID` zu kombinieren, das am ASF-Prozess teilnimmt. Dies kann zu einer möglichen `StackOverflowException` (Ausnahme) führen, da Sie eine Endlosschleife erzeugen, in der ASF eine gegebene Nachricht empfängt, sie dann durch Steam protokolliert, was zu einer weiteren Nachricht führt, die protokolliert werden muss. Derzeit sind die einzigen Möglichkeiten dafür die Protokollierung der Ebenen `Trace` (wo ASF seine eigenen Chat-Nachrichten aufzeichnet), oder `Debug` (im `Debug` Modus ausgeführt, wo ASF alle Steam-Pakete aufzeichnet).
+
+Kurz gesagt – wenn Ihre `steamID` am gleichen ASF-Prozess teilnimmt, dann sollte die `minlevel` Protokoll-Ebene Ihres `SteamTarget` – `Info` (oder im `Debug`, falls Sie ASF nicht im `Debug` Modus ausführen) sein, oder darüber. Alternativ können Sie Ihre eigenen `<when>` Protokoll-Filter definieren, um eine unendliche Schleife beim Protokollieren zu vermeiden, wenn die Änderung der Ebene nicht für Ihren Fall geeignet ist. Dies gilt auch für Gruppen-Chats.
+
+---
+
 ### HistoryTarget
 
 Dieses Ziel wird intern von ASF verwendet, um eine Protokollhistorie mit fester Größe im `/Api/NLog` Endpunkt der **[ASF-API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE#asf-api)** bereitzustellen, die anschließend von ASF-UI und anderen Programmen verwendet werden kann. Im Allgemeinen sollten Sie dieses Ziel nur dann definieren, wenn Sie bereits eine benutzerdefinierte NLog-Konfiguration für andere Anpassungen verwenden und das Protokoll auch in der ASF-API angezeigt werden soll, z. B. für ASF-UI. Es kann auch angegeben werden, wenn Sie das Standardlayout oder `maxCount` (die maximale Anzahl) der gespeicherten Nachrichten ändern möchten.
@@ -350,11 +360,3 @@ _layout_ – Der zu rendernde Text. [Layout](https://github.com/NLog/NLog/wiki/L
 ##### HistoryTarget Optionen
 
 _maxCount_ – Maximale Anzahl der gespeicherten Protokolle für die Abrufhistorie. Nicht erforderlich. Der Standardwert `20` ist eine gute Balance für die Bereitstellung der Anfangshistorie, während die Speichernutzung, die sich aus den Speicheranforderungen ergibt, weiterhin überwacht wird. Muss größer als `0` sein.
-
----
-
-## Vorbehalt
-
-Achten Sie darauf, wenn Sie sich entscheiden, die Protokoll-Ebene(n) `Debug` (oder darunter) in Ihrem `SteamTarget` mit `steamID` zu kombinieren, das am ASF-Prozess teilnimmt. Dies kann zu einer möglichen `StackOverflowException` (Ausnahme) führen, da Sie eine Endlosschleife erzeugen, in der ASF eine gegebene Nachricht empfängt, sie dann durch Steam protokolliert, was zu einer weiteren Nachricht führt, die protokolliert werden muss. Derzeit sind die einzigen Möglichkeiten dafür die Protokollierung der Ebenen `Trace` (wo ASF seine eigenen Chat-Nachrichten aufzeichnet), oder `Debug` (im `Debug` Modus ausgeführt, wo ASF alle Steam-Pakete aufzeichnet).
-
-Kurz gesagt – wenn Ihre `steamID` am gleichen ASF-Prozess teilnimmt, dann sollte die `minlevel` Protokoll-Ebene Ihres `SteamTarget` – `Info` (oder im `Debug`, falls Sie ASF nicht im `Debug` Modus ausführen) sein, oder darüber. Alternativ können Sie Ihre eigenen `<when>` Protokoll-Filter definieren, um eine unendliche Schleife beim Protokollieren zu vermeiden, wenn die Änderung der Ebene nicht für Ihren Fall geeignet ist. Dies gilt auch für Gruppen-Chats.
