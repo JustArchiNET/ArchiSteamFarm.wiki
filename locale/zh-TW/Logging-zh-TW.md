@@ -19,19 +19,19 @@ ASF允許您自訂執行期間使用的紀錄日誌模組。 您可以將叫做&
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
     <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
-    <!-- Below becomes active when ASF's IPC interface is started -->
+    <!-- 下列命令僅在 ASF 的 IPC 介面啟動時執行 -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
   </targets>
 
   <rules>
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="ColoredConsole" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
 
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
 
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="File" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="File" />
@@ -39,7 +39,7 @@ ASF允許您自訂執行期間使用的紀錄日誌模組。 您可以將叫做&
     <logger name="*" minlevel="Debug" writeTo="File" />
 
     <!-- Below becomes active when ASF's IPC interface is enabled -->
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 下列條目指定 ASP.NET (IPC) 紀錄，我們宣告它們，使我們的最頂層 Debug catch-all 預設不會包含 ASP.NET 紀錄 -->
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="History" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="History" />
@@ -71,9 +71,9 @@ ASF也會記錄額外資訊，例如在&#8203;`Trace`&#8203;的記錄層級中�
 
 ## 範例
 
-Examples below show you how you can customize logging to your liking.
+下列範例向您展示了如何依據自身的喜好自訂紀錄。
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. 我們初始的&#8203;`NLog.config`&#8203;看起來像這樣：
+在一開始，我們將只使用&#8203;**[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**&#8203;目標。 我們初始的&#8203;`NLog.config`&#8203;看起來像這樣：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 
 若您現在以上述的&#8203;`NLog.config`&#8203;啟動ASF，只有&#8203;`ColoredConsole`&#8203;目標會被啟用，且不論ASF硬編碼的NLog設定為何，ASF都不會寫入&#8203;`File`&#8203;。
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+因為我們還未定義很多屬性，例如&#8203;`layout`&#8203;，所以它們將會使用預設的內建值來初始化。在本例中，為&#8203;`${longdate}|${level:uppercase=true}|${logger}|${message}`&#8203;。 我們也可以自訂它，例如設定成只記錄訊息：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

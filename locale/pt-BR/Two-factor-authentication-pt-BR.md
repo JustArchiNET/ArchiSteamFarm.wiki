@@ -69,7 +69,7 @@ Caso você queira ter o mesmo autenticador tanto no ASF quanto no aplicativo mó
 
 ### Após a finalização
 
-Assumindo que tudo funcionou corretamente, o arquivo `<Bot>.maFile.PENDING` gerado anteriormente foi renomeado para `<Bot>.maFile.NEW`. Isso indica que suas credenciais de 2FA agora estão válidas e ativas. Recomendamos que você mova esse arquivo para **um local seguro e protegido**. Além disso, caso tenha decidido usar o autenticador autônomo, recomendamos que você abra o arquivo no editor de sua preferência e anote o `revocation_code`, que permitirá revogar o autenticador, como o nome sugere, caso você o perca. No método de autenticador conjunto, você já deve ter feito isso no aplicativo móvel do Steam, mas sinta-se à vontade para fazer o mesmo, caso precise.
+Assumindo que tudo funcionou corretamente, o arquivo `<Bot>.maFile.PENDING` gerado anteriormente foi renomeado para `<Bot>.maFile.NEW`. Isso indica que suas credenciais de 2FA agora estão válidas e ativas. We recommend that you move that file outside of `config` directory to **a secure and safe location**. Além disso, caso tenha decidido usar o autenticador autônomo, recomendamos que você abra o arquivo no editor de sua preferência e anote o `revocation_code`, que permitirá revogar o autenticador, como o nome sugere, caso você o perca. No método de autenticador conjunto, você já deve ter feito isso no aplicativo móvel do Steam, mas sinta-se à vontade para fazer o mesmo, caso precise.
 
 Em relação aos detalhes técnicos, o `maFile` gerado inclui todas as informações que recebemos do servidor Steam durante a vinculação do autenticador, além do campo `device_id`, que pode ser necessário para outros autenticadores (de terceiros), caso você decida importar esse `maFile` para eles.
 
@@ -80,6 +80,8 @@ O ASF importa automaticamente o seu autenticador assim que o procedimento é con
 ## Importar
 
 O processo de importação requer um autenticador já vinculado e operacional que seja suportado pelo ASF. Temos instruções para algumas fontes oficiais e não oficiais de 2FA, além de um método manual que permite que você forneça as credenciais necessárias por conta própria. Observe que essas instruções devem ser usadas **somente** caso você já estiver utilizando a solução mencionada — como o processo envolve aplicativos e ferramentas de terceiros, **não recomendamos o uso delas**, e estamos mencionando isso exclusivamente para pessoas que já decidiram usá-las e gostariam de importar os detalhes gerados para o ASF 2FA.
+
+In general, import process involves dropping `maFile` in appropriate format to ASF's `config` directory, upon which ASF will pick up that file and automatically remove it for security reasons.
 
 Todos os guias a seguir exigem que você já tenha um autenticador **funcionando e operacional** sendo usado com dada ferramenta/aplicativo. O ASF 2FA não funcionará corretamente se você importar dados inválidos, portanto, certifique-se de que seu autenticador esteja funcionando corretamente antes de tentar importá-lo. Isso inclui testar e verificar que as seguintes funções de autenticador funcionam corretamente:
 - Você pode gerar tokens e esses tokens são aceitos pela rede do Steam (é possível iniciar a sessão com eles)
