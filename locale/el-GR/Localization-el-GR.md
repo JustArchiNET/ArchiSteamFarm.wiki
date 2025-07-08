@@ -1,140 +1,140 @@
 # Μετάφραση
 
-ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. For more detailed explanation how Crowdin works, please check out **[Crowdin introduction](https://support.crowdin.com/crowdin-intro)**.
+Το ASF τροφοδοτείται από την υπηρεσία Crowdin, γεγονός που καθιστά δυνατό για όλους να βοηθήσουν τη μετάφραση του ASF σε όλες τις γλώσσες που ομιλούνται παγκοσμίως. Για πιο λεπτομερή εξήγηση πώς λειτουργεί το Crowdin, ελέγξτε το **[Crowdin εισαγωγή](https://support.crowdin.com/crowdin-intro)**.
 
-If you're interested in what is currently going on, you can check **[ASF Crowdin activity](https://crowdin.com/project/archisteamfarm/activity_stream)**.
+Αν ενδιαφέρεστε για το τι συμβαίνει, μπορείτε να ελέγξετε τη δραστηριότητα **[ASF Crowdin](https://crowdin.com/project/archisteamfarm/activity_stream)**.
 
 ---
 
-## Scope
+## Πεδίο
 
-Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. All of that is possible to translate through convenient crowdin interface.
+Η πλατφόρμα μας υποστηρίζει τον εντοπισμό του κύριου προγράμματός μας ASF, καθώς και ολόκληρο το μεταφρασμένο περιεχόμενο που προσφέρουμε μαζί με αυτό. Αυτό περιλαμβάνει ειδικά ASF-WebConfigGenerator, ASF-ui, καθώς και το wiki μας. Όλα αυτά είναι δυνατόν να μεταφραστούν μέσω βολικής διεπαφής crowdin.
 
 ---
 
 ## Εγγραφή
 
-If you'd like to help with ASF, either by translating, reviewing or approving translations, please sign up on our **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registration is easy and absolutely free! After logging in you can pick languages that you'd like to get assigned to, then proceed to ASF strings and help the rest of the community with translating ASF into all most popular languages!
+Αν θέλετε να βοηθήσετε με το ASF, είτε μεταφράζοντας, εξετάζοντας ή εγκρίνοντας μεταφράσεις, παρακαλώ εγγραφείτε στη σελίδα έργου **[του Crowdin](https://crowdin.com/project/archisteamfarm)**. Η εγγραφή είναι εύκολη και εντελώς δωρεάν! Αφού συνδεθείτε μπορείτε να επιλέξετε γλώσσες στις οποίες θέλετε να αντιστοιχιστείτε, στη συνέχεια προχωρήστε σε έγχορδα ASF και βοηθήστε την υπόλοιπη κοινότητα με τη μετάφραση του ASF σε όλες τις πιο δημοφιλείς γλώσσες!
 
 ---
 
-### Translating
+### Μετάφραση
 
-If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. This is especially important in RTL languages, such as Hebrew.
+Αν η γλώσσα της επιλογής σας εξακολουθεί να λείπει κάποιες συμβολοσειρές, μπορείτε να τις αρπάξετε και να αρχίσετε να εργάζεστε για τη μετάφραση. Προσπαθήσαμε να κάνουμε ό,τι καλύτερο μπορούμε όσον αφορά την ευελιξία των μεταφράσεων, Ως εκ τούτου, πολλές συμβολοσειρές περιλαμβάνουν επιπλέον μεταβλητές που ASF θα παρέχουν κατά τη διάρκεια του χρόνου εκτέλεσης - αυτές περικλείονται σε αγκύλες με έναν αριθμό, όπως `{0}`. Αυτό σας επιτρέπει να αλλάξετε την προεπιλεγμένη μορφή ASF της συμβολοσειράς, π.χ. με τη μετακίνηση ASF-παρέχεται μεταβλητή σε ένα μέρος που ικανοποιεί τη γλώσσα και τη μετάφρασή σας, αντί να εξαναγκάζεται σε αυστηρό πλαίσιο και μορφή. Αυτό είναι ιδιαίτερα σημαντικό σε γλώσσες RTL, όπως τα εβραϊκά.
 
-For example, you could have a string like:
+Για παράδειγμα, θα μπορούσατε να έχετε μια συμβολοσειρά όπως:
 
-> We have {0} games to farm.
+> Έχουμε {0} παιχνίδια για φάρμα.
 
-But based on your language, following sentence could make more sense:
+Αλλά με βάση τη γλώσσα σας, η ακόλουθη πρόταση θα μπορούσε να έχει περισσότερο νόημα:
 
-> The number of games to farm is equal to {0}.
+> Ο αριθμός των παιχνιδιών στη φάρμα είναι ίσος με {0}.
 
-Or:
+Ή:
 
-> {0} is the number of games to farm.
+> {0} είναι ο αριθμός των παιχνιδιών για φάρμα.
 
-The flexibility is provided specially for you, so you can slightly reword ASF sentence to fit your language better and move ASF-provided number or other information in a place that fits your translation (instead of translating each part independently). This improves overall translation quality.
+Η ευελιξία παρέχεται ειδικά για εσάς, ώστε να μπορείτε να ξαναπροσπαθήσετε ελαφρώς πρόταση ASF για να χωρέσει τη γλώσσα σας καλύτερα και να μετακινήσετε ASF-παρέχονται αριθμό ή άλλες πληροφορίες σε ένα μέρος που ταιριάζει στη μετάφρασή σας (αντί να μεταφράζετε κάθε μέρος ανεξάρτητα). Αυτό βελτιώνει τη συνολική ποιότητα μετάφρασης.
 
 ---
 
 ### Έλεγχος
 
-If your string was already translated by somebody else, you can vote for it. Voting makes it possible to choose the best variant of the translation, instead of sticking with initial suggestion - this enhances overall translation quality even further. You can vote on already available suggestions, or suggest your own translation, which will go through the same process. Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
+Αν η συμβολοσειρά σας έχει ήδη μεταφραστεί από κάποιον άλλο, μπορείτε να την ψηφίσετε. Η ψηφοφορία καθιστά δυνατή την επιλογή της καλύτερης παραλλαγής της μετάφρασης, αντί να κολλήσει με την αρχική πρόταση - αυτό ενισχύει τη συνολική ποιότητα μεταφράσεων ακόμη περισσότερο. Μπορείτε να ψηφίσετε για τις ήδη διαθέσιμες προτάσεις ή να προτείνετε τη δική σας μετάφραση, η οποία θα περάσει από την ίδια διαδικασία. Τελικά, η τελική συμβολοσειρά θα επιλεγεί είτε με βάση την πρόταση που ψηφίστηκε περισσότερο ή ως επιλογή του διορθωτή που επιλέγεται για αυτή τη γλώσσα που εγκρίνει προσωπικά τη συγκεκριμένη μετάφραση (με βάση και τις ψήφους σας).
 
-**You do not need approval to see your translated strings in ASF**. Approval simply means that somebody trusted from us has reviewed the content, as in - picked the final version of the translation. It's totally fine to have not-approved community-driven translations, where you vote for the best one. As long as it's translated, everything is fine! And if you think that current translation is bad, you can always vote for the better one, or suggest one yourself.
+**Δεν χρειάζεται έγκριση για να δείτε τις μεταφρασμένες συμβολοσειρές σας στο ASF**. Έγκριση απλά σημαίνει ότι κάποιος που εμπιστεύθηκε από εμάς έχει εξετάσει το περιεχόμενο, όπως σε - επέλεξε την τελική έκδοση της μετάφρασης. Είναι απολύτως ωραίο να μην έχουν εγκεκριμένες μεταφράσεις με γνώμονα την κοινότητα, όπου ψηφίζετε για την καλύτερη. Όσο είναι μεταφραστικό, όλα είναι ωραία! Και αν νομίζετε ότι η τρέχουσα μετάφραση είναι κακή, μπορείτε πάντα να ψηφίσετε το καλύτερο, ή να προτείνετε τον εαυτό σας.
 
 ---
 
-### Proof-reading
+### Απόδειξη ανάγνωσης
 
-It's a good idea to have a consistent translation, even if it could potentially take freedom from community review/voting process explained above. This is mainly because incorrect translations that are not necessarily bad may get so many upvotes that it's no longer possible to suggest any better translation, even if somebody has such.
+Είναι καλή ιδέα να έχουμε μια συνεπή μετάφραση, ακόμα και αν θα μπορούσε δυνητικά να πάρει την ελευθερία από την κοινοτική αναθεώρηση/ψηφοφορία που εξηγείται παραπάνω. Αυτό οφείλεται κυρίως στο γεγονός ότι λανθασμένες μεταφράσεις που δεν είναι απαραίτητα κακές μπορεί να πάρουν τόσες πολλές upvotes που δεν είναι πλέον δυνατό να προτείνουν καλύτερη μετάφραση, ακόμη κι αν κάποιος έχει τέτοια.
 
-If you have past history of contributions on Crowdin or any other localization platform/service that we can verify and assume trustworthy, we're happy to give you a proof-reader access to given language you're contributing to, so you'll be able to approve given translation and make it consistent. Proof-reading is not an easy task, especially because ASF can be very "technical" from time to time and really difficult to translate, but we understand that it's often needed for a perfect translation. Therefore if you can help by proof-reading given language, **[let us know](https://crowdin.com/messages/create/13177432/240376)**, but keep in mind that you'll need to back up your request with past localization contributions that we can verify (e.g. working with ASF localization on Crowdin, or with any other project). We may also allow more advanced users to pick up initial proof-reading, if we know them personally and they're capable of cooperating with the rest of the community in order to localize ASF in that language best.
+Εάν έχετε παρελθόν ιστορικό συνεισφορών στο Crowdin ή σε οποιαδήποτε άλλη πλατφόρμα / υπηρεσία τοπικοποίησης που μπορούμε να επαληθεύσουμε και να υποθέσουμε ότι είναι αξιόπιστο, είμαστε στην ευχάριστη θέση να σας δώσουμε πρόσβαση σε έναν διορθωτικό αναγνώστη σε δεδομένη γλώσσα στην οποία συμβάλλετε, έτσι θα είστε σε θέση να εγκρίνετε τη δεδομένη μετάφραση και να την κάνετε συνεπή. Η απόδειξη της ανάγνωσης δεν είναι εύκολο έργο, ειδικά επειδή το ASF μπορεί να είναι πολύ "τεχνικό" από καιρό σε καιρό και πραγματικά δύσκολο να μεταφραστεί, αλλά καταλαβαίνουμε ότι είναι συχνά απαραίτητο για μια τέλεια μετάφραση. Ως εκ τούτου, αν μπορείτε να βοηθήσετε μέσω της διόρθωσης της συγκεκριμένης γλώσσας, **[ενημερώστε μας](https://crowdin.com/messages/create/13177432/240376)**, αλλά να έχετε κατά νου ότι θα πρέπει να δημιουργήσετε αντίγραφα ασφαλείας του αιτήματός σας με προηγούμενες συνεισφορές τοπικοποίησης που μπορούμε να επαληθεύσουμε (π. χ. . δουλεύοντας με την μετάφραση του ASF στο Crowdin, ή με οποιοδήποτε άλλο έργο). Μπορούμε επίσης να επιτρέψουμε στους πιο προηγμένους χρήστες για να πάρει την αρχική proof-reading, αν τους γνωρίζουμε προσωπικά και είναι σε θέση να συνεργαστούν με την υπόλοιπη κοινότητα προκειμένου να εντοπίσουν το ASF σε αυτή τη γλώσσα καλύτερα.
 
-General rules apply for proof-reading - do not rush, listen to your users, work as a project manager, resolve issues, ensure that you're making things better and not worse.
+Γενικοί κανόνες ισχύουν για την απόδειξη ανάγνωσης - μην βιάζετε, ακούστε τους χρήστες σας, εργαστείτε ως διαχειριστής έργου, επιλύστε προβλήματα, βεβαιωθείτε ότι κάνετε τα πράγματα καλύτερα και όχι χειρότερα.
 
 ---
 
 ### Προβλήματα
 
-If you have a problem with particular translation, e.g. you do not know how to translate it, approved translation is incorrect, you need more specific context, or likewise, please post a comment under specific string, and mark it with [X] Issue.
+Εάν έχετε κάποιο πρόβλημα με τη συγκεκριμένη μετάφραση, π.χ. δεν ξέρετε πώς να το μεταφράσετε, εγκεκριμένη μετάφραση είναι λανθασμένη, χρειάζεστε πιο συγκεκριμένο πλαίσιο, or likewise, please post a comment under specific string, and mark it with [X] Issue.
 
-**Please avoid using issue mark if you do not need technical/development explanation or admin action**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**Παρακαλώ αποφύγετε να χρησιμοποιήσετε το σήμα προβλημάτων, αν δεν χρειάζεστε εξήγηση τεχνικού/ανάπτυξης ή διαχειριστική ενέργεια**. Είστε ελεύθεροι να χρησιμοποιήσετε σχόλια για συζήτηση σχετικά με τη μετάφραση του δοσμένου string, αλλά το ζήτημα πρέπει να χρησιμοποιείται μόνο όταν χρειάζεστε περαιτέρω τεχνική εξήγηση ή διόρθωση του διαχειριστή, και θα περιλαμβάνει συνήθως κάποιον που δεν μιλάει καν τη γλώσσα στην οποία μεταφράζετε, οπότε παρακαλούμε να παραμείνετε στα Αγγλικά όταν γράφετε σχόλιο (ώστε να μπορούμε να καταλάβουμε τι είναι το θέμα).
 
-There are currently 4 supported type of issues:
-- General question - for everything else that doesn't fit any issue below. In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. Still, this option is available here for all other cases.
-- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
-- Lack of contextual information  - this is what you should use if you're not sure what part of ASF you're translating, what is the context of given string, or its purpose. This type should be used for ASF development only, it means you need technical assistance as you're not sure how you should translate given string.
-- Mistake in the source string - this should be used only if you believe that original (English) string is incorrect. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. Alternatively, since this is strictly related to the development, you may use our **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** for that purpose, if you'd like to.
+Επί του παρόντος υπάρχουν 4 υποστηριζόμενοι τύποι ζητημάτων:
+- Γενική ερώτηση - για ό, τι άλλο που δεν ταιριάζει σε οποιοδήποτε θέμα παρακάτω. Σε γενικές γραμμές, αυτός ο τύπος **θα πρέπει να αποφεύγεται**, σαν το πρόβλημά σας να μην ταιριάζει, τότε είναι πολύ πιθανό **όχι** ένα ζήτημα μετάφρασης. Ωστόσο, αυτή η επιλογή είναι διαθέσιμη εδώ για όλες τις άλλες περιπτώσεις.
+- Η τρέχουσα μετάφραση είναι λάθος - αυτό θα πρέπει να χρησιμοποιηθεί μόνο **** αν η μετάφραση είχε ήδη εγκριθεί από το proof-reader ήδη, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. Αυτός ο τύπος δεν πρέπει ποτέ να χρησιμοποιείται σε μεταφράσεις που τροφοδοτούνται από την κοινότητα (ψήφος), όπως σε αυτή την περίπτωση θα πρέπει να επικοινωνήσετε με το χρήστη της δεδομένης μετάφρασης και να του ζητήσετε διόρθωση, ή απλά ψηφίστε υπέρ της καλύτερης μετάφρασης, όπως αναφέρεται στην αναθεώρηση της ενότητας. Θα αφαιρέσουμε την έγκριση της μετάφρασης και θα ειδοποιήσουμε τον κατάλληλο διορθωτικό αναγνώστη που είναι υπεύθυνος για τη γλώσσα για να λάβουμε υπόψη το σχόλιό σας και να επαληθεύσουμε ξανά.
+- Έλλειψη σχετικών πληροφοριών - αυτό είναι που πρέπει να χρησιμοποιήσετε αν δεν είστε σίγουροι ποιο μέρος του ASF μεταφράζετε, τι είναι το πλαίσιο της δεδομένης συμβολοσειράς, ή το σκοπό της. Αυτός ο τύπος θα πρέπει να χρησιμοποιείται μόνο για την ανάπτυξη ASF, αυτό σημαίνει ότι χρειάζεστε τεχνική βοήθεια καθώς δεν είστε σίγουροι για το πώς θα πρέπει να μεταφράσετε το δοσμένο string.
+- Λάθος στην πηγαία συμβολοσειρά - αυτό θα πρέπει να χρησιμοποιηθεί μόνο αν πιστεύετε ότι το πρωτότυπο (αγγλικά) συμβολοσειρά είναι λανθασμένο. Αρκετά σπάνια, αλλά δεν μιλούν όλοι τα αγγλικά εγγενή, οπότε μη διστάσετε να το χρησιμοποιήσετε αν έχετε μια γενική ιδέα για το πώς θα μπορούσε να βελτιωθεί. Εναλλακτικά, δεδομένου ότι αυτό σχετίζεται αυστηρά με την ανάπτυξη, μπορείτε να χρησιμοποιήσετε τα θέματα **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** για το σκοπό αυτό, αν θέλετε να.
 
 ---
 
 ### Εξέλιξη μετάφρασης
 
-Every language has two states of completion - translation, and proof-reading.
+Κάθε γλώσσα έχει δύο καταστάσεις ολοκλήρωσης - μετάφραση, και διόρθωση.
 
-Language is considered **translated** when its translation progress reaches 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
+Language is considered **translated** when its translation progress reaches 100%. Σε αυτό το σημείο κάθε μεταφρασμένη συμβολοσειρά που χρησιμοποιείται από το ASF έχει το σωστό νόημα, το οποίο είναι μεγάλο. Ωστόσο, που δεν σημαίνει ότι δεν υπάρχει περιθώριο για βελτίωση - η ψηφοφορία στην κοινότητα είναι ενεργοποιημένη όλη την ώρα και μπορείτε ακόμα να προτείνετε καλύτερη μετάφραση για ήδη μεταφρασμένα μέρη, καθώς και την ψήφο για τις υπάρχουσες. Παρακαλείστε να σημειώσετε ότι οι πλήρως μεταφρασμένες γλώσσες μπορούν ακόμα να πέσουν κάτω από 100% όταν αλλάζουμε υπάρχουσες συμβολοσειρές ή προσθέτουμε νέες κατά τη διάρκεια της ανάπτυξης. Μπορείτε να ρυθμίσετε κατάλληλες ειδοποιήσεις crowdin αν θέλετε να λαμβάνετε e-mail όταν συμβαίνει αυτό.
 
-Selected languages may have appropriate proof-readers that validate translations and approve final versions. This is final pass after translation takes place and allows to further improve localization.
+Οι επιλεγμένες γλώσσες μπορούν να έχουν τους κατάλληλους διορθωτικούς αναγνώστες που επικυρώνουν μεταφράσεις και εγκρίνουν τις τελικές εκδόσεις. Αυτό είναι το τελικό πέρασμα μετά τη μετάφραση λαμβάνει χώρα και επιτρέπει την περαιτέρω βελτίωση της μετάφρασης.
 
-ASF will include given language **as soon as possible**, which means that it doesn't need to be approved, or even 100% translated. The actual strings that will be used are always the most popular ones in terms of the votes, unless chosen proofreader decided otherwise (rarely). Therefore, you can see your efforts being included in the very next ASF release - our automation systems merge translations from Crowdin back to ASF repo on daily basis.
+Το ASF θα περιλαμβάνει τη δεδομένη γλώσσα **το συντομότερο δυνατό**, πράγμα που σημαίνει ότι δεν χρειάζεται να εγκριθεί, ή ακόμα και 100% μεταφρασμένο. Οι πραγματικές συμβολοσειρές που θα χρησιμοποιηθούν είναι πάντα οι πιο δημοφιλείς από την άποψη των ψήφων, εκτός αν αποφασίσει διαφορετικά (σπάνια). Επομένως, μπορείτε να δείτε τις προσπάθειές σας να περιλαμβάνονται στην επόμενη έκδοση ASF - τα συστήματα αυτοματισμού μας συγχωνεύουν μεταφράσεις από το Crowdin πίσω στο ASF repo σε καθημερινή βάση.
 
 ---
 
-## Missing languages
+## Λείπουν γλώσσες
 
-By default ASF project has open translation only for top 30 languages that are spoken worldwide. If you'd like to add another one (or a local dialect to already available one), please **[let us know](https://crowdin.com/messages/create/13177432/240376)** and we'll add it ASAP. We don't want to open several hundred different languages if nobody is going to translate them, that's why we limited it to some fair number. Please don't hesitate to contact us if you'd like to translate some not-listed language, it's very easy for us to add another one. Just make sure that you have actual willings and determination to translate ASF into your language, before you decide to contact with us.
+Από προεπιλογή, το έργο ASF έχει ανοιχτή μετάφραση μόνο για τις 30 κορυφαίες γλώσσες που ομιλούνται παγκοσμίως. Αν θέλετε να προσθέσετε μια άλλη (ή μια τοπική διάλεκτο σε ήδη διαθέσιμη), παρακαλώ **[ενημερώστε μας για το](https://crowdin.com/messages/create/13177432/240376)** και θα το προσθέσουμε ASAP. Δεν θέλουμε να ανοίξουμε αρκετές εκατοντάδες διαφορετικές γλώσσες αν κανείς δεν πρόκειται να τις μεταφράσει, γι 'αυτό τον περιορίσαμε σε κάποιο δίκαιο αριθμό. Παρακαλώ μην διστάσετε να επικοινωνήσετε μαζί μας αν θέλετε να μεταφράσετε κάποια μη εισηγμένη γλώσσα, είναι πολύ εύκολο για εμάς να προσθέσουμε μια άλλη. Απλά βεβαιωθείτε ότι έχετε πραγματική βούληση και αποφασιστικότητα να μεταφράσετε το ASF στη γλώσσα σας, προτού αποφασίσετε να επικοινωνήσετε μαζί μας.
 
-For a complete list of all available languages that ASF can be translated to, **[click here](https://developer.crowdin.com/language-codes)**.
+Για μια πλήρη λίστα με όλες τις διαθέσιμες γλώσσες που το ASF μπορεί να μεταφραστεί, **[κάντε κλικ εδώ](https://developer.crowdin.com/language-codes)**.
 
 ---
 
 ## Πληθυντικός
 
-Every language has its own rules in regards to pluralization. Those rules can be found on **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** which specifies their number and exact language conditions.
+Κάθε γλώσσα έχει τους δικούς της κανόνες όσον αφορά την πολυφωνία. Αυτοί οι κανόνες μπορούν να βρεθούν στο **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** που καθορίζει τον αριθμό τους και τις ακριβείς γλωσσικές τους συνθήκες.
 
-We're doing our best to offer you flexible localization, and as long as possible, this will also include plural rules. For example, we'll translate following string into Polish today:
+Κάνουμε ό,τι καλύτερο μπορούμε για να σας προσφέρουμε ευέλικτη τοπικοποίηση, και όσο το δυνατόν περισσότερο, αυτό θα περιλαμβάνει επίσης κανόνες πληθυντικού. Για παράδειγμα, θα μεταφράσουμε την ακόλουθη συμβολοσειρά στα πολωνικά σήμερα:
 
 > Released {PLURAL:n|{n} month|{n} months} ago
 
-`PLURAL` keyword here is treated in a special way as it allows you to include all plural forms that your language supports. If you take a look at CLDR, you'll see that in English there are only 2 cardinal forms - "one", and "other". And as you can see above, we have both of those defined - `{n} month` and `{n} months`.
+`PLURAL` λέξη-κλειδί εδώ αντιμετωπίζεται με έναν ειδικό τρόπο, καθώς σας επιτρέπει να συμπεριλάβετε όλες τις μορφές πληθυντικού που υποστηρίζει η γλώσσα σας. Αν ρίξετε μια ματιά στο CLDR, θα δείτε ότι στα αγγλικά υπάρχουν μόνο 2 καρδινάλιες μορφές - "ένα", και "άλλες". Και όπως μπορείτε να δείτε παραπάνω, έχουμε και τους δύο καθορισμένους - `{n} μήνα` και `{n} μήνες`.
 
-However, our Polish language actually includes 4 of them - "one", "few", "many" and "other". This means that we should define all of them for completion. Our localization tools are already smart enough to pick appropriate plural form based on language rules, therefore you only have to define all of them in the translation:
+Ωστόσο, η πολωνική γλώσσα μας περιλαμβάνει πραγματικά 4 από αυτούς - "ένα", "λίγοι", "πολλούς" και "άλλες". Αυτό σημαίνει ότι πρέπει να ορίσουμε όλες προς ολοκλήρωση. Τα εργαλεία μετάφρασής μας είναι ήδη αρκετά έξυπνα για να επιλέξετε την κατάλληλη μορφή πληθυντικού με βάση τους γλωσσικούς κανόνες, Ως εκ τούτου, έχετε μόνο να ορίσετε όλα αυτά στη μετάφραση:
 
-> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
 
-This way we've defined all 4 plural forms for our Polish language, and since our localization library already knows the exact rules, it'll properly use the correct form for provided `{n}` number.
+Με αυτόν τον τρόπο έχουμε ορίσει και τις 4 μορφές πληθυντικού για την πολωνική μας γλώσσα, και δεδομένου ότι η βιβλιοθήκη τοπικοποίησης μας γνωρίζει ήδη τους ακριβείς κανόνες, θα χρησιμοποιήσει σωστά τη σωστή φόρμα για τον αριθμό `{n}`.
 
-It's not mandatory to define all plural forms used by your language. If missing, our localization library will use last defined form in its place. It's a good idea to define all plural forms used by your language, but in some cases remaining plural forms could be the same as last one, in which case it's not needed to repeat them. In our example above it was mandatory, as "other" form in Polish for months is "miesiąca", and not "miesięcy" as in "many".
+Δεν είναι υποχρεωτικό να ορίσετε όλες τις μορφές πληθυντικού που χρησιμοποιούνται από τη γλώσσα σας. Αν λείπει, η βιβλιοθήκη τοπικοποίησης θα χρησιμοποιήσει την τελευταία καθορισμένη φόρμα στη θέση της. Είναι καλή ιδέα να ορίσετε όλες τις μορφές πληθυντικού που χρησιμοποιούνται από τη γλώσσα σας, αλλά σε ορισμένες περιπτώσεις οι υπόλοιπες μορφές πληθυντικού θα μπορούσαν να είναι ίδιες με την τελευταία, οπότε δεν χρειάζεται να τις επαναλάβετε. Στο παράδειγμά μας παραπάνω ήταν υποχρεωτικό, καθώς η "άλλη" μορφή στα πολωνικά για μήνες είναι "miesiaca", και όχι "miesieścy" όπως σε "πολλά".
 
 ---
 
 ## Wiki
 
-Our crowdin platform also allows you to localize even the wiki itself. This is a very powerful tool, since it allows you to create a whole ASF documentation in your native language, effectively solving the very last issue when it comes to ASF localization. Together with translation of the program and all its parts, this makes localization complete.
+Η πλατφόρμα crowdin μας σας επιτρέπει επίσης να εντοπίσετε ακόμη και το ίδιο το wiki. Αυτό είναι ένα πολύ ισχυρό εργαλείο, καθώς σας επιτρέπει να δημιουργήσετε μια ολόκληρη τεκμηρίωση ASF στη μητρική σας γλώσσα, την αποτελεσματική επίλυση του τελευταίου ζητήματος όταν πρόκειται για την τοπικοποίηση ASF. Μαζί με τη μετάφραση του προγράμματος και όλων των μερών του, αυτό καθιστά την μετάφραση πλήρης.
 
-Wiki is a bit special in this regard, since it's online help where you don't need to stick with original sentence too much. This means that you want to be as natural with your language as possible, and deliver original meaning and help - not necessarily stick with original string, used words and actual punctuation. Don't be afraid of rewriting the string into something far more natural for your language, as long as you keep the general direction and help included in the sentence.
+Το Wiki είναι λίγο ειδικό από αυτή την άποψη, καθώς είναι online βοήθεια όπου δεν χρειάζεται να κολλήσετε με την αρχική πρόταση πάρα πολύ. Αυτό σημαίνει ότι θέλετε να είστε όσο το δυνατόν φυσικός με τη γλώσσα σας, και να παραδώσει την αρχική έννοια και βοήθεια - όχι κατ 'ανάγκη κολλήσει με την αρχική συμβολοσειρά, χρησιμοποιημένες λέξεις και πραγματική στίξη. Μην φοβάστε να ξαναγράψετε τη συμβολοσειρά σε κάτι πολύ πιο φυσικό για τη γλώσσα σας, εφ 'όσον κρατάτε τη γενική κατεύθυνση και βοήθεια που περιλαμβάνονται στην πρόταση.
 
 ---
 
-### Global links
+### Γενικοί σύνδεσμοι
 
-Our crowdin platform also allows you to adapt the original text in order to make it point to new (localized) locations.
+Η πλατφόρμα crowdin σας επιτρέπει επίσης να προσαρμόσετε το πρωτότυπο κείμενο για να το κάνετε σημείο σε νέες (τοπικοποιημένες) θέσεις.
 
-ASF includes links on almost every page for easier navigation, as well as sidebar on the right. The awesome fact is that you can edit all of that, "fixing" links to point to proper localized pages for your language. It requires to be a bit careful doing that, but it's possible.
+ASF περιλαμβάνει συνδέσεις σχεδόν σε κάθε σελίδα για ευκολότερη πλοήγηση, καθώς και πλαϊνή μπάρα στα δεξιά. Το φοβερό γεγονός είναι ότι μπορείτε να επεξεργαστείτε όλα αυτά, "διόρθωση" συνδέσμους για να κατευθύνετε σε κατάλληλες μεταφρασμένες σελίδες για τη γλώσσα σας. Χρειάζεται να είναι λίγο προσεκτικοί να το κάνετε αυτό, αλλά είναι δυνατό.
 
-For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** includes a text such as:
+Για παράδειγμα, η αρχική σελίδα **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** περιλαμβάνει ένα κείμενο όπως:
 
 > If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
 
-Which is originally written as:
+Το οποίο γράφτηκε αρχικά ως:
 
 ```markdown
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+Αν είστε νέος χρήστης, σας συνιστούμε να ξεκινήσετε με **[ρύθμιση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** οδηγό.
 ```
 
-On the crowdin, first thing you should do is going to your editor settings and ensuring that HTML tags are set to "Show" for you. This is very important if you decide to localize the wiki.
+Στο crowdin, το πρώτο πράγμα που πρέπει να κάνετε είναι να μεταβείτε στις ρυθμίσεις του επεξεργαστή σας και να διασφαλίσετε ότι οι ετικέτες HTML έχουν οριστεί σε "Εμφάνιση" για εσάς. Αυτό είναι πολύ σημαντικό αν αποφασίσετε να εντοπίσετε το wiki.
 
 ---
 
@@ -142,12 +142,12 @@ On the crowdin, first thing you should do is going to your editor settings and e
 
 ---
 
-Now, during translating on the crowdin, depending on formatting, you'll see ASF links in the text either as:
+Τώρα, κατά τη διάρκεια της μετάφρασης στο crowdin, ανάλογα με τη μορφοποίηση, θα δείτε συνδέσμους ASF στο κείμενο είτε ως:
 
-* String to translate together with HTML tags (majority of strings, where only a part of the sentence is a link)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* Συμβολοσειρά για τη μετάφραση μαζί με ετικέτες HTML (πλειοψηφία των συμβολοσειρών, όπου μόνο ένα μέρος της πρότασης είναι ένας σύνδεσμος)
+* Μόνο συμβολοσειρά για μετάφραση, με σύνδεσμο που περιλαμβάνεται σε `Κρυμμένα κείμενα` -> `διευθύνσεις συνδέσμου` (σπάνια, όπου ολόκληρη η συμβολοσειρά είναι ένας σύνδεσμος, πιο συνηθισμένος στην πλαϊνή μπάρα - αυτοί απαιτούν πρόσβαση διορθωτή για να μεταφράσει, δυστυχώς,
 
-In our example above, it's the first case (since only "setting up" is a link), so in crowdin we'll see it as:
+Στο παράδειγμά μας παραπάνω, είναι η πρώτη περίπτωση (αφού μόνο το "setup" είναι ένας σύνδεσμος), έτσι ώστε στο crowdin θα το δούμε ως εξής:
 
 ---
 
@@ -155,7 +155,7 @@ In our example above, it's the first case (since only "setting up" is a link), s
 
 ---
 
-Regardless of case, firstly you should copy the source string and translate it as usual, leaving entire HTML (if present) intact. This would be example of translation for Polish language:
+Ανεξάρτητα από την περίπτωση, πρώτα θα πρέπει να αντιγράψετε την πηγαία συμβολοσειρά και να την μεταφράσετε ως συνήθως, αφήνοντας ολόκληρη την HTML (αν υπάρχει) άθικτη. Αυτό θα ήταν παράδειγμα μετάφρασης για την πολωνική γλώσσα:
 
 ---
 
@@ -163,9 +163,9 @@ Regardless of case, firstly you should copy the source string and translate it a
 
 ---
 
-Now, if the link is a generic link that points outside of the wiki (e.g. to latest ASF release), you can leave it as it is since you don't want to edit it. You can save it and move forward.
+Τώρα, αν ο σύνδεσμος είναι ένας κοινός σύνδεσμος που δείχνει έξω από το wiki (π.χ. στην τελευταία έκδοση του ASF), μπορείτε να το αφήσετε όπως είναι δεδομένου ότι δεν θέλετε να το επεξεργαστείτε. Μπορείτε να το αποθηκεύσετε και να προχωρήσουμε προς τα εμπρός.
 
-However, if the link **does** point further inside the wiki, like the one above, you can actually correct it to point to new (localized) location. You do this by carefully appending `-locale` to target URL in `<a>` tag, like below:
+Ωστόσο, εάν ο σύνδεσμος **δείχνει το σημείο** περαιτέρω εντός του wiki, like the one above, you can actuallyπράγματι correctδιορθώστε it to pointσημείο to newνέος (localizedεντοπισμένος) locationτοποθεσία . Το κάνετε αυτό με την προσεκτική προσάρτηση `-locale` στο στόχο URL στο `<a>` ετικέτα, όπως παρακάτω:
 
 ---
 
@@ -173,19 +173,19 @@ However, if the link **does** point further inside the wiki, like the one above,
 
 ---
 
-Be extremely careful about this, and ensure that your URL indeed exists, since if you make a mistake, that link will stop functioning. If you succeeded, you now have a fully functional translation with link pointing to translated (in our case `Setting-up-pl-PL`) page.
+Να είστε εξαιρετικά προσεκτικοί σχετικά με αυτό, και βεβαιωθείτε ότι το URL σας υπάρχει πράγματι, αφού αν κάνετε κάποιο λάθος, αυτός ο σύνδεσμος θα σταματήσει τη λειτουργία. Αν τα καταφέρατε, τώρα έχετε μια πλήρως λειτουργική μετάφραση με σύνδεσμο που δείχνει να μεταφραστεί (στην περίπτωσή μας `Setting-up-pl-PL`).
 
-Doing the steps above will properly translate our HTML back to markdown:
+Κάνοντας τα παραπάνω βήματα θα μεταφράσει σωστά HTML μας πίσω σε markdown:
 
 ```markdown
-Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-And finally into wiki text:
+Και τελικά σε κείμενο wiki:
 
-> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
-When no HTML is present (second case), this is even easier since you can just go to `Hidden texts` -> `Link addresses`.
+Όταν δεν υπάρχει HTML (δεύτερη περίπτωση), αυτό είναι ακόμα πιο εύκολο δεδομένου ότι μπορείτε να πάτε μόνο στο `Κρυμμένα κείμενα` -> `διευθύνσεις συνδέσμου`.
 
 ---
 
@@ -193,7 +193,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ---
 
-From there you can easily correct the link to point to new location, without even bothering with HTML at all:
+Από εκεί μπορείτε εύκολα να διορθώσετε το σύνδεσμο προς το σημείο σε νέα τοποθεσία, χωρίς καν να ενοχλείτε με HTML καθόλου:
 
 ---
 
@@ -201,13 +201,13 @@ From there you can easily correct the link to point to new location, without eve
 
 ---
 
-### Local links
+### Τοπικοί σύνδεσμοι
 
-Across the wiki you will also find local links that point to particular section of the document. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
+Σε όλο το wiki θα βρείτε επίσης τοπικούς συνδέσμους που οδηγούν σε συγκεκριμένη ενότητα του εγγράφου. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
 
-Now those are special cases, since those links are based on names of the sections of current document. While for URLs we have general convention of adding `-locale` to the URL, and it works everywhere, section names will be translated by you and other people, so you need to ensure that they point to proper location.
+Τώρα αυτές είναι ειδικές περιπτώσεις, δεδομένου ότι αυτές οι συνδέσεις βασίζονται σε ονόματα των τμημάτων του τρέχοντος εγγράφου. Ενώ για τις διευθύνσεις URL έχουμε γενική σύμβαση για την προσθήκη `-locale` στο URL, και λειτουργεί παντού, τα ονόματα των τμημάτων θα μεταφραστούν από εσάς και άλλους ανθρώπους, έτσι θα πρέπει να βεβαιωθείτε ότι δείχνουν την κατάλληλη θέση.
 
-For example you can find `#introduction` link in our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** section:
+Για παράδειγμα, μπορείτε να βρείτε τον σύνδεσμο `#introduction` στην ενότητα **[διαμόρφωση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** μας:
 
 ---
 
@@ -215,7 +215,7 @@ For example you can find `#introduction` link in our **[configuration](https://g
 
 ---
 
-Since we're going to translate "Introduction" word into "Wprowadzenie" for our Polish language, we'll need to correct this link since it'll stop functioning the moment we do this.
+Από τότε θα μεταφράσουμε τη λέξη "Εισαγωγή" στο "Wprowadzenie" για την πολωνική γλώσσα μας, θα χρειαστεί να διορθώσουμε αυτόν τον σύνδεσμο, αφού θα σταματήσει να λειτουργεί τη στιγμή που θα το κάνουμε αυτό.
 
 ---
 
@@ -223,41 +223,41 @@ Since we're going to translate "Introduction" word into "Wprowadzenie" for our P
 
 ---
 
-This way our local link will keep working, since it'll now point to name of the section that we're using. You can correct links inside HTML tags in exactly the same way.
+Με αυτόν τον τρόπο ο τοπικός μας σύνδεσμος θα συνεχίσει να λειτουργεί, αφού τώρα θα υποδείξει το όνομα της ενότητας που χρησιμοποιούμε. Μπορείτε να διορθώσετε συνδέσμους μέσα σε ετικέτες HTML με ακριβώς τον ίδιο τρόπο.
 
 ---
 
-### Code blocks
+### Μπλοκ κώδικα
 
-Be extremely careful when you translate sentences with `<code></code>` blocks inside. Code block indicates fixed ASF code names or terms that should not be translated. Για παράδειγμα:
+Να είστε εξαιρετικά προσεκτικοί όταν μεταφράζετε προτάσεις με `<code></code>` μπλοκ μέσα. Η δέσμη κωδικών δηλώνει σταθερές ονομασίες ή όρους κωδικών ASF που δεν πρέπει να μεταφράζονται. Για παράδειγμα:
 
-> This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
+> Αυτό είναι ιδιαίτερα χρήσιμο αν έχετε πολλά κλειδιά για να εξαργυρώσετε και είστε βέβαιοι ότι θα χτυπήσετε την κατάσταση <code>RateLimited</code> πριν τελειώσετε με ολόκληρη την παρτίδα σας.
 
-As you can see, `RateLimited` word here is inside a code block and indicates internal ASF code status that should not be translated. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Όπως μπορείτε να δείτε, η λέξη `RateLimited` είναι μέσα σε ένα μπλοκ κώδικα και υποδεικνύει την εσωτερική κατάσταση κώδικα ASF που δεν πρέπει να μεταφραστεί. Ομοίως, δεν θα πρέπει να μεταφράσετε άλλα μπλοκ κώδικα, όπως ονόματα ιδιοτήτων config (π.χ. `TradingPreferences`, enum μέλη (π. χ. . `Σταθερό` και `προ-απελευθέρωση` επιλογές `UpdateChannel`) και το ίδιο.
 
-However, just because those words should not be translated, doesn't mean that you can't add appropriate translation next to them, for example in brackets.
+Ωστόσο, μόνο και μόνο επειδή αυτές οι λέξεις δεν πρέπει να μεταφραστούν, δεν σημαίνει ότι δεν μπορείτε να προσθέσετε την κατάλληλη μετάφραση δίπλα τους, για παράδειγμα σε αγκύλες.
 
-> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
+> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+Όπως μπορείτε να δείτε παραπάνω, έχουμε προσθέσει "zbyt cze±stej aktywacji", κυριολεκτικά "πολύ συχνά ενεργοποίηση" δίπλα στο `RateLimited` για να μεταφράσει αυτή την κατάσταση με φιλικό τρόπο, διατηρώντας ταυτόχρονα το αρχικό ASF που σημαίνει ότι ο χρήστης μπορεί να δει κατά τη διάρκεια χρήσης του προγράμματος. Με τον ίδιο τρόπο μπορείτε να μεταφράσετε/εξηγήσετε άλλες, παρόμοιες περιπτώσεις διαφόρων λέξεων και προτάσεων.
 
-If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. This also serves as a practical example of using a local link.
+Αν πιστεύετε ότι κάτι ακατάλληλο περιλαμβάνεται σε ένα μπλοκ κώδικα, or that there is a text that is not in a code block but should be inside it, Μη διστάσετε να ζητήσετε από το crowdin μας δημιουργώντας το κατάλληλο τεύχος **[](#issues)**. Αυτό χρησιμεύει επίσης ως πρακτικό παράδειγμα χρήσης τοπικού συνδέσμου.
 
 ---
 
-## Hall of fame
+## Αίθουσα φήμης
 
-We'd like to show our eternal gratitude to people that have spent a significant amount of their time and willings to make ASF localization better. Their effort is incredible, and you can enjoy complete translations, including the wiki, mostly thanks to them. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+Θα θέλαμε να δείξουμε την αιώνια ευγνωμοσύνη μας προς τους ανθρώπους που έχουν δαπανήσει ένα σημαντικό μέρος του χρόνου τους και της βούλησής τους να κάνουν τον εντοπισμό ASF καλύτερο. Η προσπάθειά τους είναι απίστευτη και μπορείτε να απολαύσετε ολοκληρωμένες μεταφράσεις, συμπεριλαμβανομένου του wiki, κυρίως χάρη σε αυτές. Ως ένδειξη εκτίμησης, όλα τα άτομα που αναφέρονται εδώ προσφέρονται δωρεάν πρόσβαση σε **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** μετά από αίτημα **[](https://crowdin.com/messages/create/13177432/240376)**.
 
-| Contributor                                                | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish    |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German     |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| Συνεισφέρων                                                | Γλώσσες           |
+| ---------------------------------------------------------- | ----------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Ισπανικά  |
+| **[Νεκρός_Σαμ](https://crowdin.com/profile/Dead_Sam)**     | Πορτογαλικά (BR)  |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Κινέζικα (CN)     |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Κινέζικα (TW)     |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | Γερμανικά         |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Ρωσικά, Ουκρανικά |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, Γερμανικά |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Κινέζικα (HK)     |
 
-Thank you all for improving our ASF localization quality!
+Σας ευχαριστούμε όλους για τη βελτίωση της ποιότητας μετάφρασης ASF!

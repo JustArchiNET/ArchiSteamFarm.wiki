@@ -10,19 +10,19 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin pro ASF, který vám umožňuje spravovat Steam úspěchy.
+- **[Narozený Plugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin pro ASF k získání blahopřání k narozeninám.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin pro ASF aby názvy botů byly necitlivé.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin pro ASF pro nastavení vlastních aliasů příkazů ASF.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin pro ASF pro opětovné zavedení klíče bez příkazu.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin pro ASF automaticky přijímá žádost o obchod pro určité typy položek.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin pro ASF poskytování pokročilého `přenosu` příkazu pro přenos položek ze Steamu.
 
-### **[Citrinate](https://github.com/Citrinate)**
+### **[Citrinát](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**zásuvný modul pro ASF poskytující snadno použitelné rozhraní pro přeměnu gemů na booster packs, stejně jako různé funkce pro správu inventářů a tržních seznamů.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin pro ASF, který umožňuje interakci s Counter-Strike 2 pomocí **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin pro ASF, který vyhledá balíčky zdarma na Steamu a přidá je do vašeho účtu.
 
 ### **[Vita](https://github.com/ezhevita)**
 
@@ -34,7 +34,7 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 ### Jiné
 
 - **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin pro ASF vylepšení s různými novými funkcemi, zejména příkazy.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin pro ASF umožňuje automaticky sbírat volné parní hry zveřejněné na reddit.
 
 ---
 
@@ -42,7 +42,7 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, telegram bot napsaný v pythonu s integrací ASF.
 - **[ASF STM uživatelé](https://greasyfork.org/en/scripts/404754-asf-stm)**, pro ty, kteří chtějí prostřednictvím webového prohlížeče posílat botům nabídky automatizovaného obchodu na našem **[seznamu aplikací STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** bez použití `MatchActively` funkce poskytované ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[jednoduchý asf-bot](https://github.com/deluxghost/simple-asf-bot)**, jiný (minimální) telegramový bot, napsaný v pythonu s integrací ASF.
 
 ---
 
@@ -59,7 +59,7 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, umožňuje vám snadno nainstalovat ASF na macOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, umožňuje snadno nainstalovat ASF na distro pomocí Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, umožňuje nakonfigurovat a nainstalovat ASF pomocí NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, umožňuje snadné instalaci ASF do oken.
 
 ---
 
@@ -72,4 +72,4 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 
 ## Chcete najít více?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+Doporučujeme **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** na GitHubu pro všechny projekty, které se integrují do ASF. Mějte však na paměti, že nesouvisející s projekty ASF se mohou také pokusit použít značku, obvykle pro sebepropagaci, takže je vždy dobrý nápad dvakrát kontrolovat.

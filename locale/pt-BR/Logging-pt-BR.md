@@ -71,9 +71,9 @@ Como parte da integração, o ASF também inclui suporte para destinos de regist
 
 ## Exemplos
 
-Examples below show you how you can customize logging to your liking.
+Os exemplos abaixo mostram como você pode personalizar o registro ao seu gosto.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Nosso arquivo `NLog.config` inicial ficará assim:
+Como iniciante, usaremos **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** apenas alvo. Nosso arquivo `NLog.config` inicial ficará assim:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ A explicação da configuração acima é bastante simples - definimos um **alvo
 
 Se você iniciar o ASF com o arquivo `NLog.config` acima, apenas o alvo `ColoredConsole` estará ativo e o ASF não vai gravar nada no arquivo (`File`), independentemente da configuração de NLog copificada no ASF.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Uma vez que não definimos muitas propriedades, como o layout ``, ele foi inicializado para um valor padrão incorporado. neste caso `${longdate}├${level:uppercase=true}├${logger}├${message}`. Nós podemos personalizá-lo, por exemplo, registrando apenas a mensagem:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

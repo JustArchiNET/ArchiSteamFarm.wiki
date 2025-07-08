@@ -1,85 +1,85 @@
 # Suorityskyky
 
-The primary objective of ASF is to farm as effectively as possible, based on two types of data it can operate on - small set of user-provided data that is impossible for ASF to guess/check on its own, and larger set of data which can be automatically checked by ASF.
+ASF:n ensisijaisena tavoitteena on viljely mahdollisimman tehokkaasti, perustuu kahdentyyppisiin tietoihin, joita se voi käyttää - pieni joukko käyttäjän toimittamia tietoja, joita ASF ei voi arvata tai tarkistaa omin avuin, ja suurempi joukko tietoja, jotka voidaan automaattisesti tarkistaa ASF.
 
-In automatic mode, ASF does not allow you to choose the games that should be farmed, neither allows you to change cards farming algorithm. **ASF knows better than you what it should do and what decisions it should make in order to farm as fast as possible**. Your objective is to set config properties properly, as ASF can't guess them on its own, everything else is covered.
-
----
-
-Some time ago Valve changed the algorithm for card drops. From that point onwards, we can categorize steam accounts by two categories: those **with** card drops restricted, and those **without**. The only difference between those two types is the fact that accounts with restricted card drops can't get any card from given game until they play given game for at least `X` hours. It seems that older accounts that never asked for refund have **unrestricted card drops**, while new accounts and those who did ask for refund have **restricted card drops**. This is however only theory, and should not be taken as a rule. That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
+Automaattisessa tilassa ASF ei salli sinun valita pelejä, jotka pitäisi viljellä, eikä voit vaihtaa kortteja maatalouden algoritmi. **ASF tietää paremmin kuin sinä, mitä sen pitäisi tehdä ja mitä päätöksiä sen pitäisi tehdä, jotta maatilan mahdollisimman nopeasti**. Sinun tavoitteena on asettaa config ominaisuudet kunnolla, koska ASF ei voi arvata niitä omasta, kaikki muu on katettu.
 
 ---
 
-ASF currently includes two farming algorithms:
-
-**`Simple`** algorithm works best for accounts that have unrestricted card drops. This is primary algorithm used by ASF. Bot finds games to farm, and farms them one-by-one until all cards are dropped. This is because card drops rate when farming more than one game is close to zero and totally ineffective.
-
-**`Complex`** is new algorithm that has been implemented to help restricted accounts to maximize their profits as well. ASF will firstly use standard **`Simple`** algorithm on all games that passed `HoursUntilCardDrops` hours of playtime, then, if no games with >= `HoursUntilCardDrops` hours are left, it will farm all games (up to `32` limit) with < `HoursUntilCardDrops` hours left simultaneously, until any of them hits `HoursUntilCardDrops` hours mark, then ASF will continue the loop from beginning (use **`Simple`** on that game, return to simultaneous on < `HoursUntilCardDrops` and so on). We can use multiple games farming in this case for bumping hours of the games we need to farm to appropriate value firstly. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
-
-Currently, ASF chooses cards farming algorithm based purely on `HoursUntilCardDrops` config property (which is  set by **you**). If `HoursUntilCardDrops` is set to `0`, **`Simple`** algorithm will be used, otherwise, **`Complex`** algorithm will be used instead - configured to bump playtime in all games to given amount of hours before farming them for card drops.
+Jokin aika sitten venttiili muutti algoritmia korttien putoamiseksi. Siitä lähtien voimme luokitella höyrytilejä kahteen luokkaan: **joissa** -korttia on rajoitettu, ja **ilman**. Ainoa ero näiden kahden tyypin välillä on se, että tilit joilla on rajoitettu kortti putoaa ei saa mitään korttia annetusta pelistä ennen kuin he pelaavat peliä vähintään `X` tuntia. Näyttää siltä, että vanhemmilla tileillä, jotka eivät koskaan pyytäneet hyvitystä, on **rajoittamaton kortin pudotukset**, kun uudet tilit ja ne, jotka pyysivät hyvitystä, ovat **rajoittaneet kortin pudotuksia**. Tämä on kuitenkin vain teoriaa, eikä sitä pitäisi pitää sääntönä. Siksi **ei ole selvää vastaus**, ja ASF luottaa siihen, että **sinä** kerrot sille mikä tapaus on sopiva tilillesi.
 
 ---
 
-### **There is no obvious answer which algorithm is better for you**.
+ASF sisältää tällä hetkellä kaksi maatalouden algoritmia:
 
-This is one of the reasons why you do not choose cards farming algorithm, instead, you tell ASF if account has restricted drops or not. If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. On the other hand, if your account has card drops restricted, **`Complex`** algorithm will be better for you, as there's no point in farming solo if game didn't reach `HoursUntilCardDrops` hours yet - so we'll farm **playtime** first, **then** cards in solo mode.
+**`Yksinkertainen`** algoritmi toimii parhaiten tileille, joilla on rajoittamattomia korttien pudotuksia. Tämä on ASF:n käyttämä ensisijainen algoritmi. Botti löytää pelejä maatilalle, ja maatiloille ne yksi-kerralla, kunnes kaikki kortit on pudonnut. Tämä johtuu siitä, että kortti putoaa vauhtia, kun maatalouden useampi kuin yksi peli on lähellä nollaa ja täysin tehoton.
 
-Don't blindly set `HoursUntilCardDrops` only because somebody told you to - do tests, compare results, and based on data you get, decide which option should be better for you. If you put some minimal effort into that, you'll ensure that ASF is working with maximum possible efficiency for your account, which is probably what you want, considering that you're reading this wiki page right now. If there was a solution that works for everybody, you'd not be given a choice - ASF would decide itself.
+**`Complex`** on uusi algoritmi, joka on toteutettu auttamaan rajoitettuja tilejä maksimoimaan voitot. ASF käyttää ensin standardia **`Simple`** algoritmia kaikissa peleissä, jotka ohittivat `TuntiUntilCardDrops` tuntia peliaikaa, sitten jos ei pelejä >= `TunnitUntilCardDrops` tuntia on jäljellä, se maatiloi kaikki pelit (enintään `32` raja) < `TuntiUntilCardDrops` tuntia jäljellä samanaikaisesti, kunnes jokin niistä osuu `TuntiUntilCardDrops` tunnin merkki, sitten ASF jatkaa silmukkaa alusta alkaen (käytä **`Simple`** tuossa pelissä, palaa samanaikaisesti < `TuntiUntilCardDrops` ja niin edelleen). Voimme tässä tapauksessa käyttää useita pelejä maanviljely viemällä tuntia pelejä meidän täytyy tilalla asianmukaista arvoa ensin. Muista, että tuotantotuntien aikana ASF **ei ole** maatilan kortteja, joten se ei myöskään tarkista mitään korttia putoaa kyseisenä aikana (edellä mainituista syistä).
 
----
-
-### What is the best way to find out if your account is restricted?
-
-Make sure you have some games with **no playtime recorded** to farm, preferably 5+, and run ASF with `HoursUntilCardDrops` of `0`. It would be a good idea if you didn't play anything during farming period for more accurate results (best to run ASF during the night). Let ASF farm those 5 games, and after that check out the log for results.
-
-ASF clearly states when a card for given game was dropped. You're interested in fastest card drop achieved by ASF. For example, if your account is unrestricted then a first card drop should happen after around 30 minutes since you started farming. If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
-
-On the other hand, if you notice that **every** game is taking at least `X` amount of hours before it drops its first card, then this is an indicator to you what you should set `HoursUntilCardDrops` to. Majority (if not all) of restricted users require at least `3` hours of playtime for cards to drop, and this is also the default value for `HoursUntilCardDrops` setting.
-
-Remember that games can have different drop rate, this is why you should test if your theory is right with **at least** 3 games, preferably 5+ to ensure that you're not running into false results by a coincidence. A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
-
-It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2`, and this is why ASF had a single `CardDropsRestricted` property that allowed to switch between those two values. With recent changes we noticed that not only majority of users require `3` hours in place of previous `2` now, but also that `HoursUntilCardDrops` is now dynamic and can hit any value on per-account basis.
-
-In the end, of course, decision is up to you.
-
-And to make it even worse - I experienced cases when people switched from restricted to unrestricted state and vice versa - either because of Steam bug (oh yeah, we have many of those), or because of some logic adjustments by Valve. So even if you confirmed that your account is restricted (or not), do not believe that it'll stay like that - in order to switch from unrestricted to restricted it's enough to ask for a refund. If you feel like previously set value is no longer appropriate, you can always do a re-test and update it accordingly.
+Tällä hetkellä ASF valitsee korttien maanviljelyn algoritmi perustuu puhtaasti `HoursUntilCardDrops` config ominaisuus (joka on asetettu ****). Jos `tuntia UntilCardDrops` on asetettu `0`, **`Yksinkertainen`** algoritmi käytetään muuten **`Monimutkainen`** algoritmi käytetään sen sijaan - konfiguroidaan soittoaikaa kaikissa peleissä määrättyyn määrään tunteja ennen kasvatusta ne korttien putoamiseksi.
 
 ---
 
-By default, ASF assumes that `HoursUntilCardDrops` is `3`, as the negative effect of setting this to `3` when it should be less is smaller than done the other way. This is because, in the worst possible case, we'll waste `3` hours of farming per `32` games, compared to wasting `3` hours of farming per every single game if `HoursUntilCardDrops` was set to `0` by default. However, you should still tune this variable to match your account for maximum efficiency, as this is only a blind guess based on potential drawbacks and majority of users (so we're trying to choose "lesser evil" by default).
+### **Ei ole selvää vastausta, joka algoritmi on parempi sinulle**.
 
-At the moment two above algorithms are enough for all currently possible account scenarios, in order to farm as effectively as possible, therefore it's not planned to add any other ones.
+Tämä on yksi syy miksi et valitse korttien maatalouden algoritmi, sen sijaan kerrot ASF jos tili on rajoitettu putoaa tai ei. Jos tilillä on rajoittamattomia pudotuksia, **`Simple`** algoritmi **toimii paremmin** tällä tilillä, koska emme tuhlaa aikaa tuodessamme kaikki pelit `X` tuntia - kortit pudotussuhde on lähes 0% kun maatalouden useita pelejä. Toisaalta, jos tilisi kortin tippoja on rajoitettu, **`Complex`** algoritmi on sinulle parempi, koska ei ole mitään järkeä maatalouden yksin jos peli ei tavoita `TuntiUntilCardDrops` tuntia vielä - joten me maatila **peliaika** ensimmäinen, **ja** korttia yksinään.
 
-It's nice to note that ASF also includes manual farming mode that can be activated by `play` command. You can read more about it in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+Älä sokeasti aseta `TuntiUntilCardDrops` vain koska joku käski sinua - tehdä testejä, verrata tuloksia ja perustuu saamiisi tietoihin, päätä, minkä vaihtoehdon pitäisi olla sinulle parempi. Jos laitat siihen vähän vaivaa, varmistat, että ASF toimii mahdollisimman tehokkaasti tilillesi, mikä on luultavasti mitä haluat, kun otetaan huomioon, että luet tätä wikisivulta juuri nyt. Jos olisi olemassa ratkaisu, joka toimii kaikille, sinulle ei annettaisi vaihtoehtoa - ASF päättäisi itse.
 
 ---
 
-## Steam glitches
+### Mikä on paras tapa saada selville, jos tilisi on rajoitettu?
 
-Cards drop algorithm does not always work the way it should, and it's entirely possible for various Steam glitches to happen, such as cards being dropped on restricted accounts, cards being dropped on closing/switching the game, cards not dropping at all when game is being played, and likewise.
+Varmista, että sinulla on joitakin pelejä **ei playtime kirjataan** tilalle, mieluiten 5+, ja suorita ASF `tunninUntilCardDrops` ja `0`. Olisi hyvä idea, jos et pelaa mitään aikana maatalouden aikana tarkempia tuloksia (parasta ajaa ASF yöllä). Anna ASF maatilalla nuo 5 peliä, ja sen jälkeen tarkistaa loki tuloksia.
 
-This section is mainly for people that are wondering why ASF doesn't do **X**, such as rapidly switching games to farm cards faster.
+ASF ilmoittaa selvästi, kun kortti tietyn pelin on pudonnut. Olet kiinnostunut nopein kortti pudotus saavuttaa ASF. Esimerkiksi, jos tilisi on rajoittamaton, ensimmäinen kortti pudotus pitäisi tapahtua noin 30 minuutin kuluttua aloitat maanviljelyn. Jos huomaat **vähintään yksi** peli, joka ei pudota kortti näissä alkuperäisissä 30 minuuttia, sitten tämä on osoitin, että tilisi on **ei** rajoitettu ja pitäisi käyttää `TunsUntilCardDrops` of `0`.
 
-What is a **Steam glitch** - a specific action triggering **undefined** behaviour, which is **not intended, undocumented, and considered as a logic flaw**. It's **unreliable by definition**, which means that it can't be reproduced reliably with clean testing environment, and therefore, coded without resorting to hacks that are supposed to guess when glitch is happening and how to fight with it / abuse it. Typically it's temporary until developers fix the logic flaw, although some misc glitches can go unnoticed for a very long period of time.
+Toisaalta, kun taas jos huomaat, että **joka** peli kestää vähintään `X` tuntia ennen kuin se pudottaa ensimmäisen kortin, sitten tämä on indikaattori sinulle mitä sinun pitäisi asettaa `Tunnit UntilCardDrops`. Suurin osa rajoitetuista käyttäjistä (jos ei kaikki) vaatii vähintään `3` tuntia pelattavaa korttia ja tämä on myös oletusarvo `HoursUntilCardDrops` -asetukselle.
 
-A good example of what is considered as a **Steam glitch** is not that uncommon situation of dropping a card when game is being closed, which can be abused to some degree with idle master's game skip function.
+Muista, että peleissä voi olla eri pudotusnopeus, tästä syystä sinun pitäisi testata, jos teoria on oikeassa **vähintään** 3 peliä, mieluiten 5+ varmistaaksesi, että et pääse vääriin tuloksiin sattumalla. Yhden pelin pudotus alle tunnissa on vahvistus siitä, että tilisi **ei ole** rajoitettu ja että voit käyttää `TuntiaUntilCardDrops` `0`, mutta sen vahvistamiseksi, että tilisi **on** rajoitettu, tarvitset ainakin useita pelejä, jotka eivät pudota kortteja, kunnes osut kiinteän merkin.
 
-- **Undefined behaviour** - you can't say if there will be 0 or 1 cards being dropped when you trigger the glitch.
-- **Not intended** - based on past experience and behaviour of Steam network that doesn't result in same behaviour when sending a single request.
-- **Undocumented** - it's clearly documented on Steam website how cards are being obtained, and **in every single place** it's clearly stated that it's obtained through **playing**, NOT closing games, getting achievements, games switching or launching 32 games concurrently.
-- **Considered as a logic flaw** - closing game(s) or switching them should have no outcome on cards being dropped which are clearly stated to be obtained through **gaining playtime**.
-- **Unreliable by definition, can't be reproduced reliably** - it doesn't work for everybody, and even if it did work for you once, it could no longer work for the second time.
+On tärkeää huomata, että aiemmin `tunnitUntilCardDrops` oli vain `0` tai `2`, ja tämän vuoksi ASF:llä oli yksi `CardDropsRajoitettu` ominaisuus, jonka avulla voitiin vaihtaa näiden kahden arvon välillä. Viimeaikaisten muutosten myötä huomasimme, että paitsi suurin osa käyttäjistä vaatii nyt `3` tuntia edellisen `2` tilalle, mutta myös että `TuntiUntilCardDrops` on nyt dynaaminen ja voi osua mihin tahansa arvoon tilikohtaisesti.
 
-Now once we realized what Steam glitch is, and the fact that cards being dropped when game gets closed **is** one, we can move on to the second point - **ASF is not abusing Steam network in any way by definition, and it's doing its best to comply with Steam ToS, its protocols and what is generally accepted**. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
+Loppujen lopuksi tietenkin päätös on teidän vastuullanne.
 
-> As a Steam subscriber you agree to abide by the following conduct rules.
+Ja tehdä siitä vielä pahempaa - olen kokenut tapauksia, kun ihmiset siirtyivät rajoitetusti tilaan ja päinvastoin - joko Steam-bugin takia (voi, kyllä, meillä on monia niistä), tai koska joitakin logiikan muutoksia Valve. Joten vaikka olisit vahvistanut, että tilisi on rajoitettu (tai ei), älä usko, että se pysyy näin - jotta voidaan siirtyä rajoittamaton rajoittaa se riittää pyytämään hyvitystä. Jos sinusta tuntuu, että aiemmin määritetty arvo ei enää ole asianmukainen, voit aina tehdä testin uudelleen ja päivittää sen mukaisesti.
+
+---
+
+Oletuksena ASF olettaa, että `tuntia UntilCardDrops` on `3`, koska negatiivinen vaikutus tämän asettamisesta `3` kun sen pitäisi olla vähemmän on pienempi kuin tehdään toisin päin. Tämä johtuu siitä, että pahimmassa mahdollisessa tapauksessa tuhlaamme `3` tuntia maataloutta `32` -peliä kohden, verrattuna tuhlaamiseen `3` tuntia maanviljelystä jokaista peliä kohti, jos `TuntiUntilCardDrops` asetettiin oletuksena `0`. Sinun pitäisi kuitenkin edelleen virittää tätä muuttujaa vastaamaan tiliäsi maksimaalisen tehokkuuden takaamiseksi. koska tämä on vain sokea arvaus, joka perustuu mahdollisiin haittoihin ja suurimpaan osaan käyttäjistä (niin yritämme oletusarvoisesti valita "pienemmän pahan".
+
+Tällä hetkellä kaksi edellä mainittua algoritmia riittää kaikkiin tällä hetkellä mahdollisiin tilitilanteisiin, viljelemään mahdollisimman tehokkaasti, minkä vuoksi ei ole tarkoitus lisätä muita viljelmiä.
+
+On mukava huomata, että ASF sisältää myös manuaalisen maatalouden tila, joka voidaan aktivoida `play` -komennolla. Voit lukea siitä lisää **[komennoista](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+---
+
+## Höyryn glitches
+
+Korttien pudotusalgoritmi ei aina toimi niin kuin sen pitäisi, ja se on täysin mahdollista eri Steam glitches tapahtua, kuten kortit, jotka jätetään rajoitetuille tileille ja kortit, jotka putoavat pelin sulkemiseen tai vaihtamiseen, kortteja ei pudota ollenkaan, kun peliä pelataan, ja samoin.
+
+Tämä osio on lähinnä ihmisille, jotka ihmettelevät, miksi ASF ei tee **X**, kuten nopeasti vaihtaa pelejä maatilan kortteja nopeammin.
+
+Mikä on **Steam glitch** - erityinen toiminto käynnistää **määrittelemätöntä** käyttäytymistä, joka on **, jota ei ole tarkoitettu dokumentoimattomaksi ja jota pidetään loogisena virheenä**. Se **epäluotettava määritelmän**, mikä tarkoittaa, että sitä ei voida toistaa luotettavasti puhtaalla testausympäristöllä, ja siksi, koodattu turvautumatta hakata, jotka pitäisi arvata, kun glitch tapahtuu ja miten taistella sitä / väärinkäyttää sitä. Tyypillisesti se on väliaikainen, kunnes kehittäjät korjaavat logiikan virheen, vaikka jotkut misc glitches voi jäädä huomaamatta hyvin pitkän ajan.
+
+Hyvä esimerkki siitä, mitä pidetään **Steam glitch** ei ole se epätavallinen tilanne, että kortti pudotetaan, kun peli suljetaan, jota voidaan väärinkäyttää jossain määrin tyhjänpäiväisen maisterin pelin ohitustoiminto.
+
+- **Määrittelemätön käyttäytyminen** - et voi sanoa, onko 0 tai 1 korttia pudotetaan, kun käynnistät glitchin.
+- **Ei tarkoitettu** - Steam-verkon aiemman kokemuksen ja käyttäytymisen perusteella, joka ei johda samaan käyttäytymiseen yksittäisen pyynnön lähettämisessä.
+- **Dokumentoimaton** - se on selvästi dokumentoitu Steam-sivustolla, miten kortteja saadaan, ja **joka ikisessä paikassa** on selvästi todettu, että se on saatu **pelaamalla**, EI lopeta pelejä, saa saavutuksia, pelejä vaihtaa tai käynnistää 32 peliä samanaikaisesti.
+- **Pidetty logiikan virhe** - sulkeminen peli (t) tai niiden vaihtaminen ei pitäisi olla lopputulos kortteja pudotetaan, jotka on selvästi todettu saavutettavan **saamassa peliaikaa**.
+- **Epäluotettava määritelmällisesti, ei voida toistaa luotettavasti** - se ei toimi kaikille. ja vaikka se olisi toiminut sinulle kerran, se ei voinut enää toimia toisen kerran.
+
+Nyt kun tajusimme, mitä Steam glitch on, ja se, että kortit pudotetaan, kun peli suljetaan **on** yksi, voimme siirtyä toiseen kohtaan - **ASF ei käytä Steam-verkkoa millään tavalla väärin määritelmällä, ja se tekee parhaansa täyttääkseen Steam ToS, sen protokollat ja mikä on yleisesti hyväksytty**. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
+
+> Steam-tilaajana sinä sitoudut noudattamaan seuraavia menettelytapoja koskevia sääntöjä.
 > 
-> You will not:
+> Et tule:
 > 
-> Institute attacks upon a Steam server or otherwise disrupt Steam.
+> Instituutti hyökkää Steam-palvelimella tai muutoin häiritsee Steamia.
 
-It doesn't matter whether you're able to trigger Steam glitch with other programs (such as IM), and it also doesn't matter if you agree with us and consider such behaviour as DoS attack, or not - it's up to Valve to judge this, but if we consider it as exploiting/abusing non-intended behaviour through excessive Steam network requests, then you can be pretty sure that Valve will have similar view on this.
+Ei ole väliä, pystytkö laukaisemaan Steam-hehkutuksen muilla ohjelmilla (kuten IM), ja se ei myöskään ole väliä, jos olet samaa mieltä kanssamme ja harkita tällaista käyttäytymistä DoS hyökkäys, tai ei - se on venttiili arvioida tätä, mutta jos pidämme sitä hyödyntää/väärinkäyttää ei-tarkoitettu käyttäytyminen liiallisia Steam-verkon pyyntöjä, sitten voit olla melko varma, että venttiili on samanlainen näkemys tästä.
 
-ASF is **never** going to take advantage of Steam exploits, abuses, hacks or any other activity that we see as **illegal or unwanted** according to Steam ToS, Steam Online Conduct or any other trusted source that could indicate that ASF activity is unwanted by Steam network, as stated in **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** section.
+ASF on **ei koskaan** aikoo hyödyntää Steam-räjähdyksiä, väärinkäytöksiä, hakata tai muuta toimintaa, joka näemme **laittomaksi tai ei-toivotuksi** mukaan Steam TS, Steam Online Conduct tai mikä tahansa muu luotettu lähde, joka voisi osoittaa, että ASF toiminta ei ole Steam-verkossa, Kuten on todettu **[osallistuu](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** -osiossa.
 
-If you want at all cost to risk your Steam account for farming a few cent cards faster than usual, then sadly ASF will never offer something like this in automatic mode, although you still have `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** that can be used as a tool for doing whatever you want in terms of Steam network interaction. We do not recommend taking advantage of Steam glitches and exploiting them for your own gain - not only with ASF, but with any other tool as well. In the end however, it's your account, and your choice what you want to do with it - just keep in mind that we warned you.
+Jos haluat hinnalla millä hyvänsä vaarantaa Steam-tilisi viljelemään muutaman sentin kortteja tavallista nopeammin, niin valitettavasti ASF ei koskaan tarjoa jotain tällaista automaattisessa tilassa, vaikka sinulla on edelleen `toistamassa` **[komentoa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** , jota voidaan käyttää työkaluksi tehdä mitä tahansa Steam-verkon vuorovaikutuksen suhteen. Emme suosittele hyödyntämään Steam glitches ja hyödyntämään niitä oman hyödyn - ei vain ASF, mutta millä tahansa muulla työkalulla samoin. Loppujen lopuksi se on kuitenkin tilisi ja valintasi mitä haluat tehdä sen kanssa - vain pitää mielessä, että me varoitimme sinua.

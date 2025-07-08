@@ -1,33 +1,33 @@
 # ライセンス
 
-Unless stated otherwise, ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For a quick overview what you can and cannot do, you can use **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
+特に明記されていない限り、ASFは **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** の下でライセンスされています。 できることとできないことの概要については、 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))** を使用できます。
 
-ASF license is very permissive and you're allowed to do much more than in standard GPL license, including using ASF in commercial projects without a requirement of making code open-source. In short, as stated by tl;dr Legal:
+ASFライセンスは非常に許容されており、あなたは標準のGPLライセンスよりもはるかに多くのことを行うことができます。 コードをオープンソースにする必要がない商用プロジェクトでASFを使用することも含まれます。 一言で言えば、tl;dr法によって述べられているように:
 
-> You can do what you like with the software, as long as you include the required notices. This permissive license contains a patent license from the contributors of the code.
+> 必要な通知を含める限り、ソフトウェアで好きなことを行うことができます。 この許容ライセンスには、コードの貢献者からの特許ライセンスが含まれています。
 
 By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
 
 -----
 
-## Remarks
+## 備考
 
-If you're creating your own software/service based on ASF or part of its code, please review point 6 of the license:
+ASFまたはコードの一部に基づいて独自のソフトウェア/サービスを作成する場合は、ライセンスのポイント6を確認してください。
 
-> Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+> 商標です。 このライセンスは、ライセンサーの商号、商標、サービスマーク、または製品名を使用する権限を付与しません。 本作業の原点を記述し、NOTEICEファイルの内容を複製する際に合理的かつ慣習的に使用するために必要な場合を除きます。
 
-We do not grant you direct permission to use ASF/ArchiSteamFarm product name in your own software, but we allow using it in some common-sense scenarios:
+ASF/ArchiSteamFarm製品名をお客様ご自身のソフトウェアで使用することを直接許可するものではありませんが、いくつかの一般的なシナリオで使用することができます:
 
 You **can**:
-- Claim that your software/service **is based on** ASF (or its code)
-- Refer to your software/service as **ASF fork**
+- ソフトウェア/サービス **が** ASF（またはそのコード）に基づいていることを主張する
+- ソフトウェア/サービスを **ASFフォーク** として参照してください。
 - Claim that your software/service is powered by ASF, if you **didn't** do any changes to the source code
-- Use ASF for various reference purposes, such as linking software/service origin, our wiki, or *"as required for reasonable and customary use in describing the origin of the Work"*
+- ソフトウェア/サービスオリジンのリンク、Wikiなど、さまざまな参考目的でASFを使用してください。 または *"作業の起源を記述するための合理的で慣習的な使用に必要な場合"*
 
 You **cannot**:
-- Claim that your software/service **is** ASF
-- Refer to your software/service as **ASF**
+- ソフトウェア/サービス **が** ASFであることを主張する
+- **ASF** としてソフトウェア/サービスを参照してください。
 - Claim that your software/service is powered by ASF, if you **did** any changes to the source code
-- Use false advertising, such as stating that ASF or its developers are affiliated with your software/service
+- ASFまたはその開発者がお客様のソフトウェア/サービスと提携していることを示すなど、偽の広告を使用してください。
 
-If in doubt, please contact with us, and we'll be happy to answer your legal/licensing questions.
+疑問がある場合は、お問い合わせください, 私たちはあなたの法的/ライセンスの質問にお答えします.

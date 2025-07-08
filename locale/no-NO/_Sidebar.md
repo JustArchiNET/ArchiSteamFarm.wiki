@@ -53,5 +53,5 @@
 * **[🏗️ Kompilering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 Bidragsretningslinjer](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Lisens](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 Utvikling av utvidelser](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Utgivningssyklus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

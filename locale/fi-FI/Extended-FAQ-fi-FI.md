@@ -1,56 +1,56 @@
 # Laajennettu UKK
 
-Our extended FAQ covers a bit less common questions and answers that you may have. For a more common matters, please visit our **[basic FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead.
+Laajennettu FAQ kattaa hieman vähemmän yleisiä kysymyksiä ja vastauksia, joita sinulla voi olla. Saadaksesi yleisempiä asioita, käykää sen sijaan meidän **[perus FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**.
 
 ---
 
-### Who has created ASF?
+### Kuka on luonut ASF?
 
-ASF was created by **[Archi](https://github.com/JustArchi)** in October 2015. In case you were wondering, I'm a **[Steam user](https://steamcommunity.com/profiles/76561198006963719)** just like you. Apart from playing games, I also love to put my skills and determination to use, which you can explore right now. There is no big company involved here, no team of developers and no $1M of budget to cover all of that - just me, fixing things that are not broken.
+ASF on luonut **[Archi](https://github.com/JustArchi)** lokakuussa 2015. Jos olit ihmettelemässä, olen **[Steam-käyttäjä](https://steamcommunity.com/profiles/76561198006963719)** aivan kuten sinä. Pelien pelaamisen lisäksi rakastan myös laittaa taitoni ja päättäväisyyteni, joita voit tutkia juuri nyt. Täällä ei ole mukana mitään suurta yritystä. ei joukkue kehittäjät ja ei $1M budjettia kattamaan kaikki tämä - vain minua, vahvistamisesta asioita, jotka eivät ole rikki.
 
-However, ASF is open-source project, and I can't express enough that I'm not behind everything that you can see here. We have a few **[other](https://github.com/JustArchiNET?q=ASF-)** ASF projects that are being developed almost exclusively by other developers. Even core ASF project has a lot of **[contributors](https://github.com/JustArchiNET/ArchiSteamFarm/graphs/contributors)** that helped me to make all of this happen. On top of that, there are several third-party services supporting ASF development, especially **[GitHub](https://github.com)**, **[JetBrains](https://www.jetbrains.com)** and **[Crowdin](https://crowdin.com)**. You also can't forget about all the awesome libraries and tools that made ASF happen, such as **[Rider](https://www.jetbrains.com/rider)** that we use as IDE (we love **[ReSharper](https://www.jetbrains.com/resharper)** additions) and especially **[SteamKit2](https://github.com/SteamRE/SteamKit)** without which ASF would not exist in the first place. ASF also wouldn't be where it is today without my **[sponsors](https://github.com/sponsors/JustArchi)** and various donators, supporting me in everything that I'm doing here.
+ASF on kuitenkin avoimen lähdekoodin projekti, enkä voi ilmaista tarpeeksi, että en tue kaikkea, mitä näette täällä. Meillä on muutamia **[muita](https://github.com/JustArchiNET?q=ASF-)** ASF-projekteja, joita kehittäjät kehittävät lähes yksinomaan. Jopa keskeisellä ASF-projektilla on paljon **[osallistujia](https://github.com/JustArchiNET/ArchiSteamFarm/graphs/contributors)** joka auttoi minua saamaan tämän kaiken tapahtumaan. Lisäksi on useita kolmannen osapuolen palveluja, jotka tukevat ASF kehitystä, erityisesti **[GitHub](https://github.com)**, **[JetBrains](https://www.jetbrains.com)** ja **[Crowdin](https://crowdin.com)**. Et voi myöskään unohtaa kaikkia mahtavia kirjastoja ja työkaluja, jotka saivat ASF tapahtumaan, kuten **[Rider](https://www.jetbrains.com/rider)** jota käytämme IDE:nä (rakastamme **[ReSharper](https://www.jetbrains.com/resharper)** lisäyksiä) ja erityisesti **[SteamKit2](https://github.com/SteamRE/SteamKit)** , jota ilman ASF ei olisi alun perin olemassa. ASF ei myöskään olisi missä se on tänään ilman minun **[sponsorit](https://github.com/sponsors/JustArchi)** ja erilaisia lahjoittajia, tukea minua kaikessa mitä teen täällä.
 
-Thank you all for helping in ASF development! You're awesome :heart:.
-
----
-
-### Why was ASF created in the first place?
-
-ASF was created with primary purpose of being fully automated Steam farming tool for Linux, without a need of any external dependencies (such as Steam client). In fact, this still remains its primary purpose and focus, because my concept of ASF didn't change since then and I'm still using it in exactly the same way as I used it back in 2015. Of course, there was really **a lot** of changes since then, and I'm very happy to see how far ASF has progressed, mostly thanks to its users, because I'd never code even half of the features if it was for myself only.
-
-It's nice to note that ASF was never made to compete with other, similar programs, especially **[Idle Master](https://www.steamidlemaster.com)**, because ASF was never designed to be a desktop/user app, and it still isn't today. If you analyze primary purpose of ASF described above, then you'll see how Idle master is **the exact opposite** of all of that. While you can most definitely find similar to ASF programs today, nothing was good enough for me back then (and still isn't today), so I created my own software, the way I wanted it. Over time users have migrated to ASF mainly due to robustness, stability and security, but also all the features that I've developed across all those years. Today, ASF is better than ever before.
+Kiitos kaikille siitä, että autitte ASF:n kehittämisessä! Olet mahtava :heart:.
 
 ---
 
-### OK, where is the catch? What do you gain from sharing ASF?
+### Miksi ASF luotiin ensi sijassa?
 
-There is no catch, I created ASF **for myself** and shared it with the rest of the community in hope that it'll come useful. Exactly the same thing happened back in 1991, when Linus Torvalds **[shared his first Linux kernel](https://groups.google.com/forum/#!msg/comp.os.Minix/dlNtH7RRrGA/SwRavCzVE7gJ)** with the rest of the world. There is no hidden malware, data mining, crypto mining or any other activity that would generate any monetary benefit for me. ASF project is supported entirely by non-obligatory donations sent by happy users such as you. You can use ASF in exactly the same way how I'm using it, and if you like it, you can always buy me a coffee, showing your gratitude for what I'm doing.
+ASF luotiin ensisijaisena tarkoituksena on olla täysin automatisoitu Steam farming työkalu Linuxille, ilman ulkoisia riippuvuuksia (kuten Steam-asiakas). Tämä on itse asiassa edelleen sen ensisijainen tavoite ja painopiste. koska konseptini ASF ei muuttunut sen jälkeen, ja käytän sitä edelleen täsmälleen samalla tavalla kuin käytin sitä jo vuonna 2015. Tietenkin oli todella **paljon** muutoksia sen jälkeen, ja olen erittäin iloinen nähdessäni, kuinka pitkälle ASF on edennyt, enimmäkseen kiitos sen käyttäjille, koska en koskaan koodata edes puolet ominaisuuksista, jos se oli vain itselleni.
 
-I'm also using ASF as a perfect example of a modern C# project that always strikes for perfection and best practices, be it with technology, project management or the code itself. It's my definition of "things done right", so if by any chance you manage to learn something useful from my project, then that will make me only more happy.
-
----
-
-### Right after launching ASF I've lost all my accounts/items/friends/(...)!
-
-Statistically speaking, regardless how sad it is, it's guaranteed that shortly after launching ASF there will be at least one guy who will die in a car accident. The difference is that nobody sane will blame ASF for causing it, but for some reason there are people who will accuse ASF of the same just because it happened to their Steam accounts instead. Of course we can understand the reasoning for that, after all ASF operates within Steam platform, so naturally people will accuse ASF of everything that happened to their Steam-related property regardless of lack of any evidence that the software they ran is even remotely connected with that whatsoever.
-
-ASF, as stated in **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#is-it-safe)** as well as **[question above](#ok-where-is-the-catch-what-do-you-gain-from-sharing-asf)**, is free of malware, spyware, data mining and any other potentially unwanted activity, **especially** submission of your sensitive Steam details or taking over your digital property. If something like this has happened to you, we can only say that we're sorry for your loss and recommend you to contact **[Steam support](https://help.steampowered.com)** which hopefully will assist you in the recovery process - because we're not responsible for what happened to you in any way and our conscience is clear. If you believe otherwise, that's your decision, it's pointless to elaborate further, if the above resources providing objective and verifiable ways to confirm our statement didn't convince you, then it's not like anything we write here will anyway.
-
-However, the above doesn't mean that **your actions** done without a common sense with ASF can't contribute to a security issue. For example, you could disregard our security guidelines, expose ASF's **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface to the whole internet, and then be surprised that somebody got in and robbed you out of all items. People do it all the time, they think that if there is no domain or any connection to their IP address then nobody will for sure find out their ASF instance. Right as you read it, there are **thousands** if not more fully-automated bots crawling through the web, including random IP addresses, searching for vulnerabilities to discover, and ASF as a quite popular program is also a target of those. We already had enough of people that got "hacked" through their own stupidity like that, so try to learn from their mistakes and be smarter instead of joining them.
-
-Same goes for security of your PC. Yes, having malware on your PC ruins every single security aspect of ASF, as it can read sensitive details from ASF config files or process memory and even influence the program to do stuff that it wouldn't do otherwise. No, the last crack you've obtained from doubtful source was not a "false positive" as somebody has told you, it's one of the most effective ways to gain control over somebody's PC, the guy will infect himself and he'll even follow the instructions how to, fascinating.
-
-Is using ASF completely safe and free of all risks then? No, we'd be bunch of hypocrites stating so, as **every** software has its security-oriented problems. Contrary to what a lot of companies are doing, we're trying to be as transparent as possible in our **[security advisories](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories)** and as soon as we find out even a *hypothetical* situation where ASF could contribute in any way to a potentially unwanted from security perspective situation, we announce it immediately. This is what happened with **[CVE-2021-32794](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v)** for example, even though ASF didn't have any security flaw per-se, but rather a bug that could lead to user accidentally creating one.
-
-As of today, there are no known, unpatched security flaws in ASF, and as the program is used by more and more people out of which both **[white hats](https://en.wikipedia.org/wiki/White_hat_(computer_security))** as well as **[black hats](https://en.wikipedia.org/wiki/Black_hat_(computer_security))** analyze its source code, the overall trust factor only increases with time, as the number of security flaws to find out is finite, and ASF as a program that focuses first and foremost on its security, definitely isn't making it easy for finding one. Regardless of our best intentions, we still recommend to stay cool-headed and always be wary of potential security threats, ones coming from ASF usage as well.
+On mukava huomata, että ASF ei koskaan tehty kilpailemaan muiden vastaavien ohjelmien, erityisesti **[Idle Master](https://www.steamidlemaster.com)**, koska ASF ei ole koskaan suunniteltu olemaan työpöytä/käyttäjäsovellus, eikä se ole vielä tänään. Jos analysoit edellä kuvatun ASF:n ensisijaista tarkoitusta, näet miten Idle master on **täsmälleen vastapäätä** kaikesta. Vaikka voit varmasti löytää samankaltaisia ASF ohjelmia tänään, mikään ei ollut tarpeeksi hyvä minulle silloin (ja vielä ei ole tänään), joten loin oman ohjelmistoni, niin kuin halusin sen. Ajan myötä käyttäjät ovat siirtyneet ASF:ään lähinnä luotettavuuden, vakauden ja turvallisuuden vuoksi, mutta myös kaikki ominaisuudet, joita olen kehittänyt kaikkina noina vuosina. Nyt ASF on parempi kuin koskaan ennen.
 
 ---
 
-### How do I verify that the downloaded files are genuine?
+### OK, missä on saalis? Mitä hyötyä on ASF:n jakamisesta?
 
-As part of our releases on GitHub, we utilize a very similar verification process as the one used by **[Debian](https://www.debian.org/CD/verify)**. In every official release, in addition to `zip` build assets, you can find `SHA512SUMS` and `SHA512SUMS.sign` files. Download them for verification purposes together with the `zip` files of your choice.
+Saaliita ei ole, Olen luonut ASF **itselleni** ja jakanut sen muun yhteisön kanssa toivoen, että se tulee hyödylliseksi. Täsmälleen sama tapahtui jo vuonna 1991, kun Linus Torvalds **[jakoi ensimmäisen Linux-ytimen](https://groups.google.com/forum/#!msg/comp.os.Minix/dlNtH7RRrGA/SwRavCzVE7gJ)** muun maailman kanssa. Ei ole piilotettuja haittaohjelmia, tiedonlouhintaa, salauskaivostoimintaa tai mitään muuta toimintaa, joka tuottaisi minulle mitään rahallista hyötyä. ASF-projektia tukevat täysin ei-pakolliset lahjoitukset, jotka ovat onnellisten käyttäjien, kuten sinun, lähettämiä. Voit käyttää ASF täsmälleen samalla tavalla kuin käytän sitä, ja jos pidät siitä, voit aina ostaa minulle kahvia, näyttäen kiitollisuuttasi siitä, mitä teen ja mitä minä teen.
 
-Firstly, you should use `SHA512SUMS` file in order to verify that `SHA-512` checksum of the selected `zip` files matches the one we calculated ourselves. On Linux, you can use `sha512sum` utility for that purpose.
+Käytän myös ASF on täydellinen esimerkki moderni C# hanke, joka aina iskee täydellisyyttä ja parhaita käytäntöjä, olipa kyse sitten teknologiasta, projektinhallinnasta tai itse koodista. Se on minun määritelmäni "asiat tehty oikein", joten jos jokin mahdollisuus onnistut oppimaan jotain hyödyllistä minun projekti, niin se tekee minut vain onnellisempi.
+
+---
+
+### Heti ASF:n käynnistämisen jälkeen olen menettänyt kaikki tilit/kohteet/ystävät/(...)!
+
+Tilastollisesti katsoen riippumatta siitä, kuinka surullinen se on, on taattu, että pian käynnistämisen jälkeen ASF on vähintään yksi kaveri, joka kuolee auto-onnettomuudessa. Erona on se, että kukaan ei syytä ASF:ää sen aiheuttamisesta, mutta jostain syystä on ihmisiä, jotka syyttävät ASF samasta vain koska se tapahtui heidän Steam-tileille sijaan. Tietenkin voimme ymmärtää perustelut, kun kaikki ASF toimii Steam-alustalla, niin luonnollisestikin ihmiset syyttävät ASF:ää kaikesta, mitä tapahtui heidän Steamiin liittyvälle omaisuudelleen riippumatta siitä, ettei heillä ole todisteita siitä, että heidän käyttämänsä ohjelmisto olisi edes etäisesti yhteydessä siihen.
+
+ASF, kuten on todettu **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#is-it-safe)** sekä **[kysymys edellä](#ok-where-is-the-catch-what-do-you-gain-from-sharing-asf)**, ei sisällä haittaohjelmia, vakoiluohjelmia, tietojen louhinta ja muu mahdollisesti ei-toivottu toiminta, **erityisesti** arkaluonteisten Steam-tietojen lähettäminen tai digitaalisen omaisuutesi valtaaminen. Jos jotain tällaista on tapahtunut sinulle, Voimme vain sanoa, että olemme pahoillamme menetyksistäsi ja suosittelemme, että otat yhteyttä **[Steam-tukeen](https://help.steampowered.com)** joka toivottavasti auttaa sinua toipumisprosessissa - koska emme ole vastuussa siitä, mitä sinulle tapahtui millään tavalla ja omatuntomme on selvä. Jos uskot muuten, se on sinun päätöksesi, on turhaa kehittää edelleen, jos edellä mainitut resurssit tarjoavat objektiivisia ja todennettavissa tapoja vahvistaa lausuntomme eivät vakuuttaneet sinua, sitten se ei ole mitään kirjoittamaamme tässä tulee joka tapauksessa.
+
+Yllä oleva ei kuitenkaan tarkoita, että **tekosi** ilman tervettä järkeä ASF:n kanssa ei voi vaikuttaa turvallisuusongelmaan. Voit esimerkiksi jättää huomiotta turvaohjeet, paljastaa ASF:n **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** -käyttöliittymän koko Internetiin, ja sitten yllättyä, että joku pääsi sisään ja ryöstää sinut pois kaikista kohteista. Ihmiset tekevät sen koko ajan, he ajattelevat, että jos ei ole verkkotunnusta tai mitään yhteyttä heidän IP-osoitteeseensa, kukaan ei varmastikaan ota selvää heidän ASF tapauksestaan. Aivan kuten luet sen, on **tuhansia** jos ei täysin automatisoituja botteja indeksoidaan verkon läpi, mukaan lukien satunnaiset IP-osoitteet, etsimällä haavoittuvuuksia löytää, ja ASF on melko suosittu ohjelma on myös kohde. Meillä oli jo tarpeeksi ihmisiä, jotka saivat "hakkeroitu" läpi oman typeryyden kuin, että, niin yritä oppia heidän virheistään ja olla fiksumpi sen sijaan liittyä niihin.
+
+Sama pätee oman tietokoneen turvallisuuteen. Kyllä, joilla on haittaohjelmia tietokoneellasi raunioita joka ikinen turvatekijä ASF:ssä, koska se voi lukea arkaluontoisia tietoja ASF config-tiedostoja tai prosessimuistia ja jopa vaikuttaa ohjelmaan tehdä tavaraa, että se ei tekisi toisin. Ei, viimeinen halkeama, jonka olet saanut epäilyttävästä lähteestä, ei ollut "väärä positiivinen", kuten joku on kertonut, se on yksi tehokkaimmista tavoista saada hallita jonkun PC, kaveri tartuttaa itsensä ja hän jopa seuraa ohjeita, miten kiehtova.
+
+Käytetäänkö ASF:ää täysin turvallisesti ja ilman kaikkia riskejä? Ei, olisimme joukko tekopyhiä, jotka sanoisivat niin, koska **jokaisella** -ohjelmistolla on turvallisuuspainotteisia ongelmia. Toisin kuin monet yritykset tekevät, Yritämme olla mahdollisimman läpinäkyviä **[-turvallisuusneuvonantajissamme](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories)** ja heti kun saamme selville jopa *hypoteettisen* -tilanteen, jossa ASF voisi millään tavalla osallistua mahdollisesti ei-toivottuun turvallisuustilanteeseen, me ilmoitamme siitä välittömästi. Tämä on mitä tapahtui esimerkiksi **[CVE-2021-32794](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v)** Vaikka ASF ei ole mitään turvallisuuden puutteita per-se, vaan bugi, joka voisi johtaa käyttäjän vahingossa luoda yhden.
+
+Tästä päivästä lähtien ei ole tiedossa, että ASF olisi täyttänyt puutteita. ja koska ohjelmaa käyttävät yhä useammat ihmiset, joista molemmat **[valkoiset hatut](https://en.wikipedia.org/wiki/White_hat_(computer_security))** sekä **[mustat hatut](https://en.wikipedia.org/wiki/Black_hat_(computer_security))** analysoi sen lähdekoodia, yleinen luottamustekijä vain kasvaa ajan myötä, sillä tietoturvan puutteiden määrä on rajallinen, ja ASF on ohjelma, joka keskittyy ennen kaikkea sen turvallisuuteen, ehdottomasti ei ole helppo löytää yksi. Parhaista aikomuksistamme huolimatta suosittelemme silti pysymään viileänä ja olemaan aina varovainen mahdollisten turvallisuusuhkien suhteen, ne tulevat ASF käyttö samoin.
+
+---
+
+### Miten voin varmistaa, että ladatut tiedostot ovat aitoja?
+
+Osana GitHubissa olevia julkaisujamme käytämme hyvin samanlaista todentamisprosessia kuin **[Debian](https://www.debian.org/CD/verify)** käyttää. Jokaisesta virallisesta julkaisusta löytyy `zip` -konseptin lisäksi `SHA512SUMS` ja `SHA512SUMS.sign` tiedostoja. Lataa ne todentamista varten yhdessä valitsemiesi `zip` tiedostojen kanssa.
+
+Ensimmäinen sinun tulee käyttää `SHA512SUMS` -tiedostoa varmistaaksesi, että `SHA-512` tarkistaa valitun `zip` tiedostot, jotka olemme laskeneet. Linuxissa voit käyttää tätä tarkoitusta varten `sha512sum` -apuohjelmaa.
 
 
 ```
@@ -58,24 +58,24 @@ $ sha512sum -c --ignore-missing SHA512SUMS
 ASF-linux-x64.zip: OK
 ```
 
-On Windows, we can do that from powershell, although you have to manually verify with `SHA512SUMS`:
+Windows, voimme tehdä tämän alkaen powershell, vaikka sinun täytyy manuaalisesti tarkistaa `SHA512SUMS`:
 
 ```
-PS > Get-Content SHA512SUMS | Select-String -Pattern ASF-linux-x64.zip
+PS > Get-Content SHA512SUMS ☐ Select-String -Pattern ASF-linux-x64.zip
 
-f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9  ASF-linux-x64.zip
+f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9 ASF-linux-x64.zip
 
 
-PS > Get-FileHash -Algorithm SHA512 -Path ASF-linux-x64.zip
+PS > Get-FileHash -Algorithm SHA512 -Path ASF-linux-x64. ip
 
-Algorithm       Hash                                                                   Path
----------       ----                                                                   ----
-SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
+Algoritmi Hash Path
+--------- ---- ----
+SHA512 F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-This way we ensured that whatever was written to `SHA512SUMS` matches the resulting files and they weren't tampered with. However, it doesn't prove yet that `SHA512SUMS` file you checked against really comes from us. There are two ways to verify that.
+Näin varmistimme, että mikä tahansa on kirjoitettu `SHA512SUMS` vastaa tuloksena olevia tiedostoja ja niitä ei ole peukaloitu. Kuitenkin, se ei todista vielä, että `SHA512SUMS` tiedosto, jonka tarkistit vastaan todella tulee meiltä. On olemassa kaksi tapaa varmistaa tämä.
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. Löydät tarkistussumman JSON vastauksesta, jota sinun pitäisi verrata `SHA512SUMS` ja/tai ASF zip tiedoston artifaktin. Palvelimemme tarjoaa tarkistussummia vain nykyisille **[vakaille](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ja **[esijulkaisuille](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-versioille, koska vain nykyiset liitännäisjärjestelmät eivät koskaan harkitse päivitystä.
 
 ```json
 {
@@ -85,96 +85,96 @@ The first way, and also the one that ASF uses for auto-update process, is making
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+Toinen tapa on käyttää mukana `SHA512SUMS.sign` tiedosto, jossa digitaalinen PGP allekirjoitus todistaa `SHA512SUMS`. Koska rakentaa esineitä sekä allekirjoitus on luotu osana rakennusprosessia, se ei takaa koskemattomuutta GitHubin vaarantuessa (minkä vuoksi käytämme omaa riippumatonta palvelinta todentamistarkoituksiin), mutta riittää, jos olet ladannut ASF tuntemattomasta lähteestä ja haluat varmistaa, että se on voimassa artifact tuottama meidän GitHub julkaisuprosessi, sen sijaan, että varmistettaisiin, että GitHub ei vaarantunut kokonaan.
 
-We can use `gpg` utility for that purpose, both on **[Linux](https://gnupg.org/download/index.html)** and **[Windows](https://gpg4win.org)** (change `gpg` command into `gpg.exe` on Windows).
+Voimme käyttää `gpg` -apuohjelmaa tähän tarkoitukseen, molemmat **[Linux](https://gnupg.org/download/index.html)** ja **[Windows](https://gpg4win.org)** (muuta `gpg` komentoa `gpg. xe` Windowsissa).
 
 ```
-$ gpg --verify SHA512SUMS.sign SHA512SUMS
-gpg: Signature made Mon 02 Aug 2021 00:34:18 CEST
-gpg:                using EDDSA key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
-gpg: Can't check signature: No public key
+$ gpg --verify SHA512SUMS. ign SHA512SUMS
+gpg: Allekirjoitus tehty ma 02 elo 2021 00:34:18 CEST
+gpg: käyttäen EDDSA-avainta 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
+gpg: Ei voida tarkistaa allekirjoitusta: Ei julkista avainta
 ```
 
-As you can see, the file indeed holds a valid signature, but of unknown origin. You'll need to import ArchiBot's **[public key](https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc)** that we sign the `SHA-512` sums with for full validation.
+Kuten näette, tiedostolla todellakin on voimassa oleva allekirjoitus, mutta sen alkuperä on tuntematon. Sinun täytyy tuoda ArchiBotin **[julkinen avain](https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc)** että allekirjoitamme `SHA-512` summan täydellä vahvistuksella.
 
 ```
 $ curl https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc -o ArchiBot_public.asc
 $ gpg --import ArchiBot_public.asc
-gpg: /home/archi/.gnupg/trustdb.gpg: trustdb created
-gpg: key A3D181DF2D554CCF: public key "ArchiBot <ArchiBot@JustArchi.net>" imported
-gpg: Total number processed: 1
-gpg:               imported: 1
+gpg: /home/archi/. nupg/trustdb. pg: trustdb luotu
+gpg: avain A3D181DF2D554CCF: julkinen avain "ArchiBot <ArchiBot@JustArchi.net>" tuotu
+gpg: Käsitelty määrä yhteensä: 1
+gpg: tuotu: 1
 
 ```
 
-Finally, you can verify the `SHA512SUMS` file again:
+Lopuksi voit tarkistaa `SHA512SUMS` tiedoston uudelleen:
 
 ```
-$ gpg --verify SHA512SUMS.sign SHA512SUMS
-gpg: Signature made Mon 02 Aug 2021 00:34:18 CEST
-gpg:                using EDDSA key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
-gpg: Good signature from "ArchiBot <ArchiBot@JustArchi.net>" [unknown]
-gpg: WARNING: This key is not certified with a trusted signature!
-gpg:          There is no indication that the signature belongs to the owner.
-Primary key fingerprint: 224D A6DB 47A3 935B DCC3  BE17 A3D1 81DF 2D55 4CCF
+$ gpg --verify SHA512SUMS. ign SHA512SUMS
+gpg: Allekirjoitus tehty ma 02 elo 2021 00:34:18 CEST
+gpg: käyttäen EDDSA-avainta 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
+gpg: Hyvä allekirjoitus "ArchiBot <ArchiBot@JustArchi.net>" [unknown]
+gpg: VAROITUS: Tämä avain ei ole varmennettu luotettavalla allekirjoituksella!
+gpg: Ei ole mitään viitteitä siitä, että allekirjoitus kuuluu omistajalle.
+Ensisijainen sormenjälki: 224D A6DB 47A3 935B DCC3 BE17 A3D1 81DF 2D55 4CCF
 ```
 
-This has verified that the `SHA512SUMS.sign` holds a valid signature of our `224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF` key for `SHA512SUMS` file that you've verified against.
+Tämä on varmistanut, että `SHA512SUMS. ign` on voimassa allekirjoitus meidän `224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF` avain `SHA512SUMS` tiedosto, jonka olet vahvistanut vastaan.
 
-You could be wondering where the last warning comes from. You've successfully imported our key, but didn't decide to trust it just yet. While this is not mandatory, we can cover it as well. Normally this includes verifying through different channel (e.g. phone call, SMS) that the key is valid, then signing the key with your own to trust it. For this example, you can consider this wiki entry as such (very weak) different channel, since the original key comes from **[ArchiBot's profile](https://github.com/JustArchi-ArchiBot)**. In any case we'll assume that you have enough of confidence as it is.
+Voisit ihmetellä, mistä viimeinen varoitus tulee. Olet tuonut avaimemme onnistuneesti, mutta et ole vielä luottanut siihen. Vaikka tämä ei ole pakollista, voimme myös käsitellä sitä. Normaalisti tämä tarkoittaa eri kanavan kautta tapahtuvaa todentamista (esim. puhelu, tekstiviesti), että avain on voimassa, ja allekirjoittaa avaimen omalla luottamalla siihen. Tästä esimerkiksi, voit pitää tätä wiki-merkintää sellaisenaan (hyvin heikko) eri kanavalla, koska alkuperäinen avain tulee **[ArchiBotin profiili](https://github.com/JustArchi-ArchiBot)**. Joka tapauksessa oletamme, että sinulla on tarpeeksi luottamusta kuin se on.
 
-Firstly, **[generate private key for yourself](https://help.ubuntu.com/community/GnuPrivacyGuardHowto#Generating_an_OpenPGP_Key)**, if you don't have one just yet. We'll use `--quick-gen-key` as a quick example.
+Ensinnäkin, **[luo yksityinen avain itsellesi](https://help.ubuntu.com/community/GnuPrivacyGuardHowto#Generating_an_OpenPGP_Key)**, jos sinulla ei ole sitä juuri vielä. Käytämme nopeana esimerkkinä `--quick-gen-key`.
 
 ```
-$ gpg --batch --passphrase '' --quick-gen-key "$(whoami)"
-gpg: /home/archi/.gnupg/trustdb.gpg: trustdb created
-gpg: key E4E763905FAD148B marked as ultimately trusted
-gpg: directory '/home/archi/.gnupg/openpgp-revocs.d' created
-gpg: revocation certificate stored as '/home/archi/.gnupg/openpgp-revocs.d/8E5D685F423A584569686675E4E763905FAD148B.rev'
+$ gpg -erä --passphrase '' --quick-gen-key "$(whoami)"
+gpg: /home/archi/.gnupg/trustdb. pg: trustdb loi
+gpg: avain E4E763905FAD148B merkitty lopulta luotettu
+gpg: hakemisto '/home/archi/. nupg/openpgp-revocs.d' loi
+gpg: peruutusvarmenne, joka on tallennettu '/home/archi/.gnupg/openpgp-revocs.d/8E5D685F423A584569686675E4E763905FAD148B.rev'
 ```
 
-Now you can sign our key with yours in order to trust it:
+Nyt voit allekirjoittaa avaimemme sinun kanssasi, jotta voit luottaa siihen:
 
 ```
 $ gpg --sign-key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
 
-pub  ed25519/A3D181DF2D554CCF
-     created: 2021-05-22  expires: never       usage: SC
-     trust: unknown       validity: unknown
-sub  cv25519/E527A892E05B2F38
-     created: 2021-05-22  expires: never       usage: E
-[ unknown] (1). ArchiBot <ArchiBot@JustArchi.net>
+pubi ed25519/A3D181DF2D554CCF
+     luotu: 2021-05-22 vanhentui: ei koskaan käytetty: SC
+     luotettavuus: tuntematon
+sub cv25519/E527A892E05B2F38
+     luotu: 2021-05-22 vanhentu: ei koskaan käytetty: E
+[ tuntematon] (1). ArchiBot <ArchiBot@JustArchi.net>
 
 
-pub  ed25519/A3D181DF2D554CCF
-     created: 2021-05-22  expires: never       usage: SC
-     trust: unknown       validity: unknown
- Primary key fingerprint: 224D A6DB 47A3 935B DCC3  BE17 A3D1 81DF 2D55 4CCF
+pubi ed25519/A3D181DF2D554CCF
+     luotu: 2021-05-22 expires: never usage: SC
+     trust: unknown validity: unknown
+ Ensisijainen avain sormenjälki: 224D A6DB 47A3 935B DCC3 BE17 A3D1 81DF 2D55 4CCF
 
      ArchiBot <ArchiBot@JustArchi.net>
 
-Are you sure that you want to sign this key with your
-key "archi" (E4E763905FAD148B)
+Oletko varma, että haluat allekirjoittaa tämän avaimen
+avaimellasi "archi" (E4E763905FAD148B)
 
-Really sign? (y/N) y
+Todella merkki? (y/N) y
 ```
 
-And done, after trusting our key, `gpg` should no longer display the warning when verifying:
+Ja kun olemme luottaneet avaimemme, `gpg` ei pitäisi enää näyttää varoitusta, kun varmistetaan:
 
 ```
-$ gpg --verify SHA512SUMS.sign SHA512SUMS
-gpg: Signature made Mon 02 Aug 2021 00:34:18 CEST
-gpg:                using EDDSA key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
-gpg: Good signature from "ArchiBot <ArchiBot@JustArchi.net>" [full]
+$ gpg --verify SHA512SUMS. ign SHA512SUMS
+gpg: Allekirjoitus tehty ma 02 elo 2021 00:34:18 CEST
+gpg: käyttäen EDDSA-avainta 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
+gpg: Hyvä allekirjoitus "ArchiBot <ArchiBot@JustArchi.net>" [full]
 ```
 
-Notice the `[unknown]` trust indicator changing into `[full]` once you signed our key with yours.
+Huomaa, että `[unknown]` luottamusindikaattori muuttuu `[full]` kun olet allekirjoittanut avaimen.
 
-Congratulations, you've verified that nobody has tampered with the release you've downloaded! 👍
+Onnittelut, olet varmistanut, että kukaan ei ole peukaloinut lataamasi tiedot! 👍
 
 ---
 
-### It's April the 1st and the ASF language changed into something strange, what is going on?
+### On huhtikuun 1. päivä ja ASF kieli muuttui jotain outoa, mitä tapahtuu?
 
-CONGRATULASHUNS ON DISCOVERIN R APRIL FOOLS EASTR EGG! If you didn't set custom `CurrentCulture` option, then ASF on April the 1st will actually use **[LOLcat](https://en.wikipedia.org/wiki/Lolcat)** language instead of your system language. If by any chance you'd like to disable that behaviour, you can simply set `CurrentCulture` to the locale that you'd like to use instead. It's also nice to note that you can enable our easter egg unconditionally, by setting your `CurrentCulture` to `qps-Ploc` value.
+HENKILÖKULJETUKSET DISCOVERIN R APRIL FOOLS EASTR EGG! Jos et asettanut mukautettua `CurrentCulture` -vaihtoehtoa, sitten ASF 1. huhtikuuta todella käyttää **[LOLcat](https://en.wikipedia.org/wiki/Lolcat)** kieltä järjestelmän kielen sijaan. Jos sattumalta haluat poistaa tämän käytöksen, voit yksinkertaisesti asettaa `CurrentCulture` paikalle, jota haluat käyttää sen sijaan. On myös mukava huomata, että pääsiäismuna voidaan ottaa käyttöön ehdoitta asettamalla `CurrentCulture` `qps-Ploc` arvoon.

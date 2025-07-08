@@ -1,44 +1,44 @@
 # Ρύθμιση υψηλής απόδοσης
 
-This is exact opposite of **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and typically you want to follow those tips if you want to further increase ASF performance (in terms of CPU speed), for potential cost of increased memory usage.
+Αυτό είναι ακριβώς αντίθετο από **[ρύθμιση χαμηλής μνήμης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** και συνήθως θέλετε να ακολουθήσετε αυτές τις συμβουλές, αν θέλετε να αυξήσετε περαιτέρω την απόδοση του ASF (όσον αφορά την ταχύτητα της CPU), για το πιθανό κόστος της αυξημένης χρήσης μνήμης.
 
 ---
 
-ASF already tries to prefer performance when it comes to general balanced tuning, therefore there is not a lot you can do to further increase its performance, although you're not completely out of options either. However, keep in mind that those options are not enabled by default, which means that they're not good enough to consider them balanced for majority of usages, therefore you should decide yourself if memory increase brought by them is acceptable for you.
+Το ASF προσπαθεί ήδη να προτιμά την απόδοση όταν πρόκειται για γενική ισορροπημένη ρύθμιση, ως εκ τούτου, δεν υπάρχουν πολλά που μπορείτε να κάνετε για να αυξήσει περαιτέρω την απόδοσή της, αν και δεν είστε εντελώς από τις επιλογές, είτε. Ωστόσο, λάβετε υπόψη ότι αυτές οι επιλογές δεν είναι ενεργοποιημένες από προεπιλογή, whichοι οποίες meansπου σημαίνει that they're not good enough to consider them balanced for majority of usagesχρήσεις, γι 'αυτό θα πρέπει να αποφασίσετε εάν η αύξηση της μνήμης που έφερε από αυτούς είναι αποδεκτή για σας.
 
 ---
 
 ## Ρύθμιση χρόνου εκτέλεσης (προηγμένη)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+Παρακάτω τα κόλπα **περιλαμβάνουν σοβαρή αύξηση της μνήμης** και θα πρέπει, επομένως, να χρησιμοποιείται με προσοχή.
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Φυσικά, θα μπορούσατε επίσης να χρησιμοποιήσετε άλλες μεθόδους, π.χ. `runtimeconfig.json`, αλλά μερικές ρυθμίσεις είναι αδύνατο να οριστούν με αυτόν τον τρόπο, και επιπλέον το ASF θα αντικαταστήσει το προσαρμοσμένο `runtimeconfig.json` με το δικό του στην επόμενη ενημέρωση, επομένως σας συνιστούμε ιδιότητες περιβάλλοντος που μπορείτε να ρυθμίσετε εύκολα πριν από την έναρξη της διαδικασίας.
+Ο συνιστώμενος τρόπος εφαρμογής αυτών των ρυθμίσεων είναι μέσω των περιβαλλοντικών ιδιοτήτων `DOTNET_`. Φυσικά, θα μπορούσατε επίσης να χρησιμοποιήσετε άλλες μεθόδους, π.χ. `runtimeconfig.json`, αλλά μερικές ρυθμίσεις είναι αδύνατο να οριστούν με αυτόν τον τρόπο, και επιπλέον το ASF θα αντικαταστήσει το προσαρμοσμένο `runtimeconfig.json` με το δικό του στην επόμενη ενημέρωση, επομένως σας συνιστούμε ιδιότητες περιβάλλοντος που μπορείτε να ρυθμίσετε εύκολα πριν από την έναρξη της διαδικασίας.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET runtime σας επιτρέπει να **[tweak συλλέκτης απορριμμάτων](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** με πολλούς τρόπους, αποτελεσματικά βελτιστοποιώντας τη διαδικασία GC σύμφωνα με τις ανάγκες σας. Έχουμε τεκμηριώσει κάτω από ιδιότητες που είναι ιδιαίτερα σημαντικές κατά τη γνώμη μας.
 
 ### [`gcServer`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#flavors-of-garbage-collection)
 
-> Configures whether the application uses workstation garbage collection or server garbage collection.
+> Ρυθμίζει αν η εφαρμογή χρησιμοποιεί τη συλλογή απορριμμάτων σταθμού εργασίας ή τη συλλογή απορριμμάτων διακομιστή.
 
-You can read the exact specific of the server GC at **[fundamentals of garbage collection](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)**.
+Μπορείτε να διαβάσετε το ακριβές συγκεκριμένο του διακομιστή GC στο **[βασικά στοιχεία της συλλογής σκουπιδιών](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)**.
 
-ASF is using workstation garbage collection by default. This is mainly because of a good balance between memory usage and performance, which is more than enough for just a few bots, as usually a single concurrent background GC thread is fast enough to handle entire memory allocated by ASF.
+Το ASF χρησιμοποιεί συλλογή απορριμμάτων σταθμού εργασίας από προεπιλογή. Αυτό οφείλεται κυρίως στην καλή ισορροπία μεταξύ της χρήσης μνήμης και της απόδοσης, η οποία είναι περισσότερο από αρκετό για λίγα μόνο bots, όπως συνήθως ένα ενιαίο παράλληλο νήμα φόντου GC είναι αρκετά γρήγορο για να χειριστεί ολόκληρη τη μνήμη που κατανέμεται από ASF.
 
-However, today we have a lot of CPU cores that ASF can greatly benefit from, by having a dedicated GC thread per each CPU vCore that is available. This can greatly improve the performance during heavy ASF tasks such as parsing badge pages or the inventory, since every CPU vCore can help, as opposed to just 2 (main and GC). Server GC is recommended for machines with 3 CPU vCores and more, workstation GC is automatically forced if your machine has just 1 CPU vCore, and if you have exactly 2 then you can consider trying both (results may vary).
+Ωστόσο, σήμερα έχουμε πολλούς πυρήνες CPU που ASF μπορεί να ωφεληθεί σημαντικά, έχοντας ένα ειδικό νήμα GC ανά κάθε CPU vCore που είναι διαθέσιμο. Αυτό μπορεί να βελτιώσει σημαντικά την απόδοση κατά τη διάρκεια βαριών εργασιών ASF όπως η ανάλυση σελίδων εμβλημάτων ή η απογραφή, δεδομένου ότι κάθε CPU vCore μπορεί να βοηθήσει, σε αντίθεση με μόλις 2 (κύρια και GC). Ο διακομιστής GC συνιστάται για μηχανές με 3 πυρήνες CPU και περισσότερο, σταθμός εργασίας GC αναγκάζεται αυτόματα εάν το μηχάνημά σας έχει μόλις 1 CPU vCore, και αν έχετε ακριβώς 2 τότε μπορείτε να εξετάσετε την προσπάθεια και των δύο (τα αποτελέσματα μπορεί να ποικίλλουν).
 
-Server GC itself does not result in a very huge memory increase by just being active, but it has much bigger generation sizes, and therefore is far more lazy when it comes to giving memory back to OS. You may find yourself in a sweet spot where server GC increases performance significantly and you'd like to keep using it, but at the same time you can't afford that huge memory increase that comes out of using it. Luckily for you, there is a "best of both worlds" setting, by using server GC with **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** configuration property set to `0`, which will still enable server GC, but limit generation sizes and focus more on memory. Alternatively, you might also experiment with another property, **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**, or even both of them at the same time.
+Ο ίδιος ο διακομιστής GC δεν έχει ως αποτέλεσμα μια πολύ τεράστια αύξηση μνήμης με το να είναι μόνο ενεργός, αλλά έχει πολύ μεγαλύτερα μεγέθη γενιάς, και ως εκ τούτου είναι πολύ πιο τεμπέληδες όταν πρόκειται να δώσει μνήμη πίσω στο λειτουργικό σύστημα. Μπορείτε να βρεθείτε σε ένα γλυκό σημείο όπου ο διακομιστής GC αυξάνει σημαντικά την απόδοση και θα θέλατε να συνεχίσετε να το χρησιμοποιείτε. αλλά ταυτόχρονα δεν μπορείτε να αντέξετε οικονομικά αυτή την τεράστια αύξηση της μνήμης που βγαίνει από τη χρήση της. Ευτυχώς για σας, υπάρχει μια «καλύτερη από τους δύο κόσμους» σκηνή, με τη χρήση διακομιστή GC με **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** ιδιότητα ρύθμισης παραμέτρων οριστεί σε `0`, που θα επιτρέψει ακόμα διακομιστή GC, αλλά να περιορίσει τα μεγέθη γενιάς και να επικεντρωθεί περισσότερο στη μνήμη. Εναλλακτικά, μπορείτε επίσης να πειραματιστείτε με μια άλλη ιδιότητα, **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**ή ακόμα και με τις δύο ταυτόχρονα.
 
-However, if memory is not a problem for you (as GC still takes into account your available memory and tweaks itself), it's a much better idea to not change those properties at all, achieving superior performance in result.
+Ωστόσο, αν η μνήμη δεν είναι ένα πρόβλημα για σας (όπως GC εξακολουθεί να λαμβάνει υπόψη τη διαθέσιμη μνήμη σας και να τροποποιήσει), είναι μια πολύ καλύτερη ιδέα να μην αλλάξετε αυτές τις ιδιότητες καθόλου, επιτυγχάνοντας ανώτερη απόδοση στο αποτέλεσμα.
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. Για παράδειγμα, στα Linux (shell):
+Μπορείτε να ενεργοποιήσετε τις επιλεγμένες ιδιότητες ορίζοντας τις κατάλληλες μεταβλητές περιβάλλοντος. Για παράδειγμα, στα Linux (shell):
 
 ```shell
-export DOTNET_gcServer=1
+εξαγωγή DOTNET_gcServer=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # Για συγκεκριμένο OS-build
+./ArchiSteamFarm.sh # Για γενική κατασκευή
 ```
 
 Ή στα Windows (powershell):
@@ -46,16 +46,16 @@ export DOTNET_gcServer=1
 ```powershell
 $Env:DOTNET_gcServer=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Για OS-συγκεκριμένο build
+.\ArchiSteamFarm.cmd # Για γενική κατασκευή
 ```
 
 ---
 
 ## Προτεινόμενη βελτιστοποίηση
 
-- Ensure that you're using default value of `OptimizationMode` which is `MaxPerformance`. This is by far the most important setting, as using `MinMemoryUsage` value has dramatic effects on performance.
-- Enable server GC. Server GC can be immediately seen as being active by significant memory increase compared to workstation GC. This will spawn a GC thread for every CPU thread your machine has in order to perform GC operations in parallel with maximum speed.
-- If you can't afford memory increase due to server GC, consider tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** and/or **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** to achieve "the best of both worlds". However, if your memory can afford it, then it's better to keep it at default - server GC already tweaks itself during runtime and is smart enough to use less memory when your OS will truly need it.
+- Βεβαιωθείτε ότι χρησιμοποιείτε την προεπιλεγμένη τιμή `OptimizationMode` η οποία είναι `MaxPerformance`. Αυτή είναι μακράν η πιο σημαντική ρύθμιση, καθώς η χρήση της αξίας `MinMemoryUsage` έχει δραματικά αποτελέσματα στην απόδοση.
+- Ενεργοποίηση GC διακομιστή. GC διακομιστή μπορεί να θεωρηθεί αμέσως ως ενεργός από σημαντική αύξηση της μνήμης σε σύγκριση με το σταθμό εργασίας GC. Αυτό θα δημιουργήσει ένα νήμα GC για κάθε νήμα CPU που έχει το μηχάνημά σας προκειμένου να εκτελέσει λειτουργίες GC παράλληλα με τη μέγιστη ταχύτητα.
+- Εάν δεν μπορείτε να αντέξετε οικονομικά την αύξηση της μνήμης λόγω του διακομιστή GC, εξετάσει το tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** και/ή **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** για την επίτευξη "του καλύτερου και των δύο κόσμων". Ωστόσο, αν η μνήμη σας μπορεί να την αντέξει, τότε είναι καλύτερο να το κρατήσετε στην προεπιλογή - ο διακομιστής GC ήδη αλλάζει κατά τη διάρκεια του χρόνου εκτέλεσης και είναι αρκετά έξυπνος για να χρησιμοποιήσει λιγότερη μνήμη όταν το λειτουργικό σας σύστημα θα το χρειαστεί.
 
-Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+Εφαρμόζοντας τις παραπάνω συστάσεις σας επιτρέπει να έχετε ανώτερη απόδοση ASF που θα πρέπει να ψήνονται γρήγορα ακόμη και με εκατοντάδες ή χιλιάδες ενεργοποιημένα bots. Ο επεξεργαστής δεν πρέπει πλέον να είναι μια συμφόρηση, καθώς το ASF είναι σε θέση να χρησιμοποιήσει ολόκληρη την ισχύ του επεξεργαστή σας όταν χρειάζεται, κόβοντας τον απαιτούμενο χρόνο για να γυμνώσει το ελάχιστο. Το επόμενο βήμα θα ήταν αναβαθμίσεις CPU και RAM, ή διαχωρισμός φόρτου εργασίας σε διάφορους διακομιστές και ASF περιπτώσεις.

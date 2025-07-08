@@ -86,7 +86,11 @@ Aufgrund der Art dieser Variable ist es auch möglich, den Wert zu setzen, indem
 
 ---
 
-`--no-restart` – Diese Option wird hauptsächlich in unseren **[Docker](https://github.com/JustArchi/ArchiSteamFarm/wiki/Docker-de-DE)**-Containern genutzt und setzt `AutoRestart` auf `false`. Wenn Sie keinen besonderen Grund haben, sollten Sie stattdessen `AutoRestart` Variable direkt in Ihrer Konfiguration konfigurieren. Dieser Schalter dient dazu, dass unser Docker-Skript nicht Ihre globale Konfiguration berühren muss, um es an dessen eigene Umgebung anzupassen. Selbstverständlich können Sie diese Option auch verwenden, wenn Sie ASF in einem Skript ausführen; ansonsten ist die globale Konfigurationseigenschaft besser geeignet.
+`--no-restart` - Standardmäßig folgt ASF **[`AutoNeustart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** Konfigurations-Eigenschaft, , die Sie verwenden können, um anzugeben, ob ein Neustart bei Bedarf zulässig ist. Einige Lösungen, die wir zur Verfügung stellen, übernehmen das Prozessmanagement und sind explizit nicht kompatibel mit der Auto-Neustart Funktion von ASF, wie ASF im `Docker` oder `Systemd`, da sie nur den Prozess benötigen, um ihn zu verlassen, da es ihre Aufgabe ist, ihn nachträglich neu zu starten, wenn dies für angemessen erachtet wird. Da beliebige Konfigurations-Bearbeitung aus der Benutzererfahrung nicht gewünscht ist dieser Schalter überschreibt einfach Ihre `AutoNeustart` Konfigurationseigenschaft, indem es explizit auf `false`initialisiert wird auch wenn Sie anders in der Konfiguration angegeben haben. Damit kann ASF im Voraus über den Betrieb in einer solchen Umgebung informiert werden. ohne dass eine kompatible `AutoNeustart-Datei erforderlich ist: false` Konfigurationsdatei.
+
+Zusätzlich zu den obigen Funktionen `--no-restart`, im Gegensatz zu `AutoNeustart: false`, wird Ihnen auch verbieten, `neu zu starten` oder anderweitig den ASF Prozess zum Neustart auszulösen, da der Schalter explizit angibt, dass es nicht mit einem solchen Setup kompatibel ist, während `AutoNeustart` nur das Standardverhalten angibt.
+
+Normalerweise können Sie das hier beschriebene Verhalten in der Konfigurationsdatei steuern (und sollten) obwohl ASF in einem benutzerdefinierten Skript oder einer ähnlichen Umgebung ausgeführt wird Sie können auch diese Einstellung verwenden, die ASF daran hindert, sich selbst neu zu starten.
 
 ---
 

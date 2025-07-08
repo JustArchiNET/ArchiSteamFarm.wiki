@@ -15,7 +15,7 @@ NFO|ASF|Start() Starting IPC server...
 INFO|ASF|Start() IPC server ready!
 ```
 
-Serverul web ASF ascultă acum pe interfețele selectate. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+Serverul web ASF ascultă acum pe interfețele selectate. Dacă nu ați furnizat un fișier de configurare personalizat pentru IPC, va fi `localhost`, ambele bazate pe IPv4 **[127. .0.1](http://127.0.0.1:1242)** şi IPv6 **[[:1]](http://[::1]:1242)** pe portul `1242`. Poți accesa interfața noastră IPC prin link-uri de mai sus, dar numai de la aceeași mașinărie ca și cea care rulează ASF.
 
 Interfața IPC a ASF expune trei moduri diferite de a o accesa, în funcție de utilizarea planificată.
 
@@ -52,74 +52,74 @@ Pentru documentația completă a punctelor de acces disponibile, descrierilor, c
 
 ---
 
-# Custom configuration
+# Configurație personalizată
 
 Our IPC interface supports extra config file, `IPC.config` that should be put in standard ASF's `config` directory.
 
-When available, this file specifies advanced configuration of ASF's Kestrel http server, together with other IPC-related tuning. Unless you have a particular need, there is no reason for you to use this file, as ASF is already using sensible defaults in this case.
+Atunci când este disponibil, acest fișier specifică configurația avansată a serverului http Kestrel al ASF, împreună cu alte ajustări legate de IPC. Dacă nu ai o anumită nevoie, nu există niciun motiv să folosești acest fișier, ca ASF deja utilizează valori implicite rezonabile în acest caz.
 
-The configuration file is based on following JSON structure:
+Fișierul de configurare se bazează pe următoarea structură JSON:
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "example-http4": {
-                "Url": "http://127.0.0.1:1242"
+                "Url": "http://127. .0. :1242"
             },
             "example-http6": {
-                "Url": "http://[::1]:1242"
+                "Url": "http://[:1]:1242"
             },
-            "example-https4": {
-                "Url": "https://127.0.0.1:1242",
+            "exemplu" 4": {
+                "Url": "https://127. .0.1:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Cale": "/path/to/certificate. fx",
+                    "Parolă": "passwordToPfxFileAbove"
                 }
             },
-            "example-https6": {
-                "Url": "https://[::1]:1242",
+            "exemplu" 6": {
+                "Url": "https://[:1]:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Cale": "/path/to/certificate. fx",
+                    "Parolă": "passwordToPfxFileAbove"
                 }
             }
         },
-        "KnownNetworks": [
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16"
+        "Reţele de ştiinţă": [
+            "10. .0.0/8",
+            "172.16.0. /12",
+            "192.168.0. /16"
         ],
         "PathBase": "/"
     }
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included 4 example ones above so you can edit them easier.
+`Puncte finale` - Aceasta este o colecție de puncte finale, fiecare obiectiv având propriul său nume unic (cum ar fi `exemplu-http4`) și proprietatea `Url` care specifică adresa de ascultare `Protocol://Host:Port`. În mod implicit, ASF ascultă adrese de http IPv4 şi IPv6, dar am adăugat exemple https pentru a le folosi, dacă este necesar. Ar trebui să declarați doar acele criterii finale de care aveți nevoie, am inclus 4 exemple de mai sus pentru a le putea edita mai ușor.
 
-`Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. Doing so will enable access to ASF's IPC interface from other machines, which may pose a security risk. We strongly recommend to use `IPCPassword` (and preferably your own firewall too) **at a minimum** in this case.
+`Gazda` acceptă fie `localhost`, o adresă IP fixă a interfeței pe care ar trebui să o asculte (IPv4/IPv6), sau `* Valoarea` care se leagă de serverul http al ASF la toate interfețele disponibile. Folosind alte valori precum `mydomain.com` sau `192.168.0.` acționează la fel ca `*`, nu este implementată nicio filtrare IP, de aceea fiți extrem de atenți când utilizați valori `Găzduiește` care permit accesul la distanță. Acest lucru va permite accesul la interfața IPC a ASF de la alte mașini, ceea ce poate prezenta un risc de securitate. Vă recomandăm insistent să utilizați `IPCPassword` (și, de preferință, propriul firewall) **minim** în acest caz.
 
-`KnownNetworks` - This **optional** variable specifies network addresses which we consider trustworthy. By default, ASF is configured to trust loopback interface (`localhost`, same machine) **only**. This property is used in two ways. Firstly, if you omit `IPCPassword`, then we'll allow only machines from known networks to access ASF's API, and deny everybody else as a security measure. Secondly, this property is crucial in regards to reverse-proxies accessing ASF, as ASF will honor its headers only if the reverse-proxy server is from within known networks. Honoring the headers is crucial in regards to ASF's anti-bruteforce mechanism, as instead of banning the reverse-proxy in case of a problem, it'll ban the IP specified by the reverse-proxy as the source of the original message. Be extremely careful with the networks you specify here, as it allows a potential IP spoofing attack and unauthorized access in case the trusted machine is compromised or wrongly configured.
+`Cunoştinţele` - Aceasta variabila **opţională** specifică adresele de reţea pe care le considerăm demne de încredere. În mod implicit, ASF este configurat să aibă încredere în interfața loopback (`localhost`, aceeași mașină) **doar**. Această proprietate este utilizată în două moduri. În primul rând, dacă omiți `IPCPassword`, apoi vom permite doar maşinilor de la reţelele cunoscute să acceseze API-ul ASF şi să nege tuturor celorlalţi ca măsură de securitate. În al doilea rând, această proprietate este esențială în ceea ce privește accesarea invers a ASF, ca ASF își va onora antetele numai dacă serverul proxy-reverse-proxy este din rețelele cunoscute. Respectarea capetelor este esențială în ceea ce privește mecanismul anti-brutal al ASF, în loc să interzicem inversarea voturilor în cazul unei probleme; va interzice IP-ul specificat de proxy ca sursă a mesajului original. Fiți extrem de atenți cu rețelele pe care le specificați aici, deoarece permite un potențial atac care lovește un IP și acces neautorizat în cazul în care aparatul de încredere este compromis sau configurat în mod eronat.
 
-`PathBase` - This is **optional** base path that will be used by IPC interface. Defaults to `/` and shouldn't be required to modify for majority of use cases. By changing this property you'll host entire IPC interface on a custom prefix, for example `http://localhost:1242/MyPrefix` instead of `http://localhost:1242` alone. Using custom `PathBase` may be wanted in combination with specific setup of a reverse proxy where you'd like to proxy a specific URL only, for example `mydomain.com/ASF` instead of entire `mydomain.com` domain. Normally that would require from you to write a rewrite rule for your web server that would map `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X`, but instead you can define a custom `PathBase` of `/ASF` and achieve easier setup of `mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
+`PathBase` - Aceasta este calea **opţională** care va fi folosită de interfaţa IPC. Modul implicit este `/` și nu ar trebui să fie necesar să se modifice pentru majoritatea cazurilor de utilizare. Prin schimbarea acestei proprietăți veți găzdui întreaga interfață IPC pe un prefix personalizat, de exemplu `http://localhost:1242/MyPrefix` în loc de `http://localhost:1242` în mod individual. Folosind particularizarea `PathBase` poate fi căutată în combinație cu configurarea specifică a unui proxy invers, unde doriți să proxy-ul doar pentru un anumit URL, de exemplu `mydomain. om/ASF` în loc de domeniul `` în total. În mod normal acest lucru ar necesita din partea ta să scrii o regulă de rescriere pentru serverul tău web care ar harta `mydomain. om/ASF/Api/X` -> `localhost:1242/Api/X`, dar în schimb puteţi defini un custom `PathBase` din `/ASF` şi obţineţi o configurare mai uşoară a numelui `. om/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
 
-Unless you truly need to specify a custom base path, it's best to leave it at default.
+Dacă nu ai cu adevărat nevoie să specifici o bază personalizată, este cel mai bine să o lași în mod implicit.
 
-## Example configs
+## Exemplu configurări
 
-### Changing default port
+### Schimbarea portului implicit
 
-The following config simply changes default ASF listening port from `1242` to `1337`. You can pick any port you like, but we recommend `1024-32767` range, as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, and may for example require `root` access on Linux.
+Următoarea configurație pur și simplu schimbă portul ASF de ascultare de la `1242` la `1337`. Poți alege orice port dorești, dar îți recomandăm clasa `1024-32767` , ca și cum alte porturi sunt de obicei **[înregistrate](https://en.wikipedia.org/wiki/Registered_port)**, și poate necesita, de exemplu, accesul `root` pe Linux.
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. .0. :1337"
             },
             "HTTP6": {
-                "Url": "http://[::1]:1337"
+                "Url": "http://[:1]:1337"
             }
         }
     }
@@ -128,7 +128,7 @@ The following config simply changes default ASF listening port from `1242` to `1
 
 ---
 
-### Enabling access from all IPs
+### Activarea accesului de la toate IP-urile
 
 The following config will allow remote access from all sources, therefore you should **ensure that you read and understood our security notice about that**, available above.
 
@@ -144,151 +144,151 @@ The following config will allow remote access from all sources, therefore you sh
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Dacă nu aveți nevoie de acces din toate sursele, dar de exemplu doar pentru LAN-ul dvs., apoi este o idee mult mai bună să verifici adresa IP locală a aparatului care găzduiește ASF, de exemplu `192. 68.0.10` şi folosiţi-l în loc de `*` în exemplu de configurare de mai sus. Din păcate, acest lucru este posibil doar dacă adresa ta de LAN este întotdeauna aceeași, cu alte cuvinte, probabil vei avea mai multe rezultate satisfăcătoare cu `*` și propriul tău firewall peste care permite doar subsetelor locale să acceseze portul ASF.
 
 ---
 
-# Authentication
+# Autentificare
 
-ASF IPC interface by default does not require any sort of authentication, as `IPCPassword` is set to `null`. However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. If you omit authentication or input wrong password, you'll get `401 - Unauthorized` error. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
+Interfața IPC ASF în mod implicit nu necesită niciun fel de autentificare, deoarece `IPCPassword` este setat la `null`. Cu toate acestea, dacă `IPCPassword` este activat prin setarea la orice valoare non-goală, fiecare apel la API-ul ASF necesită parola care corespunde setării `IPCPassword`. Dacă omiteți autentificarea sau introduceți o parolă greșită, veți obține o eroare de tip `401 - neautorizată`. După 5 încercări eșuate de autentificare (parolă greșită), veți fi blocat temporar cu `403 - Eroare Forbidden`.
 
-Authentication can be done through two separate ways.
+Autentificarea se poate face în două moduri separate.
 
-## `Authentication` header
+## `Antet autentificare`
 
-In general you should use **[HTTP request headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, by setting `Authentication` field with your password as a value. The way of doing that depends on the actual tool you're using for accessing ASF's IPC interface, for example if you're using `curl` then you should add `-H 'Authentication: MyPassword'` as a parameter. This way authentication is passed in the headers of the request, where it in fact should take place.
+În general, ar trebui să utilizați câmpul **[HTTP solicitare headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, prin setarea `Authentication` cu parola ca valoare. Modul de a face asta depinde de instrumentul pe care îl folosești pentru accesarea interfeței IPC a ASF, de exemplu, dacă folosești `curl` , atunci ar trebui să adaugi `-H 'Autentificare: MyPassword'` ca parametru. În acest mod, autentificarea este transmisă în antetul cererii, în cazul în care aceasta ar trebui să aibă loc de fapt.
 
-## `password` parameter in query string
+## `parola` parametrul în şir de interogare
 
-Alternatively you can append `password` parameter to the end of the URL you're about to call, for example by calling `/Api/ASF?password=MyPassword` instead of `/Api/ASF` alone. This approach is good enough, but obviously it exposes password in the open, which is not necessarily always appropriate. In addition to that it's extra argument in the query string, which complicates the look of the URL and makes it feel like it's URL-specific, while password applies to entire ASF API communication.
-
----
-
-Both ways are supported and it's totally up to you which one you want to choose. We recommend to use HTTP headers everywhere where you can, as usage-wise it's more appropriate than query string. However, we support query string as well, mainly because of various limitations related to request headers. A good example includes lack of custom headers while initiating a websocket connection in javascript (even though it's completely valid according to the RFC). In this situation query string is the only way to authenticate.
+Alternativ, puteți adăuga parametrul `parola` la sfârșitul adresei URL pe care o veți apela, De exemplu, apelând `/Api/ASF? assword=MyPassword` în loc de `/Api/ASF` singur. Această abordare este destul de bună, dar în mod evident expune parola deschisă, ceea ce nu este neapărat întotdeauna adecvat. În plus, este un argument suplimentar în șirul de interogări, care complică aspectul URL-ului și îl face să simtă că este specific URL-ului, în timp ce parola se aplică întregii comunicări ASF API.
 
 ---
 
-# Swagger documentation
+Ambele moduri sunt sprijinite şi depinde în totalitate de tine pe care vrei să le alegi. Vă recomandăm să utilizaţi antetele HTTP oriunde puteţi, deoarece este mai potrivit decât şirul de interogare. Cu toate acestea, susținem, de asemenea, seria de interogări, în principal din cauza diferitelor limitări legate de antetul cererii. Un bun exemplu include lipsa unor antete personalizate în timpul inițierii unei conexiuni websocket în javascript (chiar dacă este complet valabilă conform RFC). În această situaţie, şirul de interogare este singura cale de autentificare.
 
-Our IPC interface, in additon to ASF API and ASF-ui also includes swagger documentation, which is available under `/swagger` **[URL](http://localhost:1242/swagger)**. Swagger documentation serves as a middle-man between our API implementation and other tools using it (e.g. ASF-ui). It provides a complete documentation and availability of all API endpoints in **[OpenAPI](https://swagger.io/resources/open-api)** specification that can be easily consumed by other projects, allowing you to write and test ASF API with ease.
+---
 
-Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. Since our swagger documentation is generated automatically from ASF code, you have a guarantee that the documentation will always be up-to-date with the API endpoints that your version of ASF includes.
+# Documentație Swagger
 
-![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+Interfața noastră IPC, additon to ASF API și ASF-ui include, de asemenea, documentația swaggerului, care este disponibil sub `/swagger` **[URL-ul](http://localhost:1242/swagger)**. Documentația Swagger servește ca intermediar între implementarea API-ului nostru și alte instrumente care o folosesc (de ex. ASF-ui). Oferă o documentație completă și disponibilitatea tuturor criteriilor API finale în **[specificație OpenAPI](https://swagger.io/resources/open-api)** care poate fi ușor consumată în alte proiecte, permite scrierea și testarea ASF API cu ușurință.
+
+În afară de utilizarea documentației noastre referitoare la swagger ca specificație completă a ASF API, o poți folosi, de asemenea, ca un mod ușor de utilizat pentru a executa diverse obiective API, în principal acelea care nu sunt implementate de ASF-ui. Deoarece documentația noastră de balon este generată automat din codul ASF, aveți o garanție că documentația va fi întotdeauna actualizată cu criteriile API incluse în versiunea dumneavoastră de ASF.
+
+![Documentație Swagger](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
 
 
 ---
 
 # Întrebări frecvente
 
-### Is ASF's IPC interface secure and safe to use?
+### Este interfața IPC a ASF sigură și sigură de utilizat?
 
-ASF by default listens only on `localhost` addresses, which means that accessing ASF IPC from any other machine but your own **is impossible**. Unless you modify default endpoints, attacker would need a direct access to your own machine in order to access ASF's IPC, therefore it's as secure as it can be and there is no possibility of anybody else accessing it, even from your own LAN.
+ASF în mod implicit ascultă doar pe adresele `localhost` , ceea ce înseamnă că accesarea ASF IPC de pe orice altă mașină, dar **dumneavoastră propriu este imposibil**. Dacă nu modificați criteriile de evaluare standard, atacatorul are nevoie de acces direct la propria mașină pentru a accesa IPC a ASF, de aceea este cât se poate de sigur şi nu există posibilitatea ca altcineva să-l acceseze, nici măcar din propria ta LAN.
 
-However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. In addition to doing that, you will need to set up `IPCPassword`, as ASF will refuse to let other machines access ASF API without one, which adds another layer of extra security. You may also want to run ASF's IPC interface behind a reverse proxy in this case, which is further explained below.
+However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. În plus față de asta, va trebui să configurați `IPCPassword`, ca ASF va refuza accesul altor mașini la ASF API fără unul, ceea ce adaugă un alt strat de securitate suplimentară. S-ar putea să doriți să rulați interfața IPC a ASF în spatele unui proxy invers în acest caz, ceea ce este explicat mai jos.
 
-### Can I access ASF API through my own tools or userscripts?
+### Pot accesa ASF API prin propriile instrumente sau utilizatori?
 
-Yes, this is what ASF API was designed for and you can use anything capable of sending a HTTP request to access it. Local userscripts follow **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, and we allow access from all origins for them (`*`), as long as `IPCPassword` is set, as an extra security measure. This allows you to execute various authenticated ASF API requests, without allowing potentially malicious scripts to do that automatically (as they'd need to know your `IPCPassword` to do that).
+Da, pentru aceasta a fost creat API-ul ASF și puteți folosi orice capabil să trimită o cerere HTTP pentru a o accesa. Utilizatorii locali urmăresc **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, și permitem accesul de la toate originile pentru ele (`*`), atâta timp cât `IPCPassword` este stabilit, ca măsură suplimentară de securitate. This allows you to execute various authenticated ASF API requests, without allowing potentially malicious scripts to do that automatically (as they'd need to know your `IPCPassword` to do that).
 
-### Can I access ASF's IPC remotely, e.g. from another machine?
+### Pot accesa IPC al ASF de la distanță, de ex. de pe altă mașinărie?
 
-Yes, we recommend to use a reverse proxy for that. This way you can access your web server in typical way, which will then access ASF's IPC on the same machine. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. For example, if your machine is in a VPN with `10.8.0.1` address, then you can set `http://10.8.0.1:1242` listening URL in IPC config, which would enable IPC access from within your private VPN, but not from anywhere else.
+Da, îți recomandăm să folosești un proxy invers. În acest fel îți poți accesa serverul web în mod tipic, care va accesa IPC al ASF pe aceeași mașină. Alternativ, dacă nu vrei să rulezi cu un proxy invers, poți folosi **[configurație personalizată](#enabling-access-from-all-ips)** cu o adresă URL adecvată pentru aceasta. De exemplu, dacă maşinăria ta este într-un VPN cu adresa `10.8.0.1` , atunci poţi seta `http://10.8.0. :1242` ascultarea adresei URL în configurarea IPC, care ar permite accesul IPC din VPN privat, dar nu de nicăieri.
 
-### Can I use ASF's IPC behind a reverse proxy such as Apache or Nginx?
+### Pot folosi IPC al ASF în spatele unui proxy invers cum ar fi Apache sau Nginx?
 
-**Yes**, our IPC is fully compatible with such setup, so you're free to host it also in front of your own tools for extra security and compatibility, if you'd like to. In general ASF's Kestrel http server is very secure and possesses no risk when being connected directly to the internet, but putting it behind a reverse-proxy such as Apache or Nginx could provide extra functionality that wouldn't be possible to achieve otherwise, such as securing ASF's interface with a **[basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
+**Da**, IPC nostru este pe deplin compatibil cu o astfel de configurare, așa că sunteți liber să-l găzduiți și în fața propriilor instrumente pentru securitate și compatibilitate în plus, dacă doriți. În general, serverul Http al ASF este foarte sigur și nu prezintă niciun risc atunci când este conectat direct la internet, dar punerea lui în spatele unui proxy cum ar fi Apache sau Nginx ar putea oferi funcţionalitate suplimentară care nu ar fi posibilă pentru a realiza altfel, cum ar fi securizarea interfeței ASF cu un **[bază auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
+Exemplu de configurare Nginx poate fi găsit mai jos. Am inclus blocul `complet` , deşi sunteţi interesat în principal de cele de la `locaţia`. Vă rugăm să consultaţi **[documentaţia nginx](https://nginx.org/en/docs)** dacă aveţi nevoie de explicaţii suplimentare.
 
 ```nginx
 server {
-    listen *:443 ssl;
+    ascultă *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/fullchain.pem;
-    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_certific/path/to/your/fullchain. em;
+    ssl_certificate_key /path/to/your/privkey. em;
 
-    location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
+    locația ~* /Api/NLog {
+        proxy_pass http://127.0.0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Numai dacă ai nevoie să suprascrii gazda implicită
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # X-headers ar trebui să fie specificat întotdeauna când cererile proxing pentru ASF
+        # Sunt cruciale pentru identificarea corectă a IP-ului original, permiterea ASF de ex. interzice contravenienții reali în locul serverului tău nginx
+        # Specificarea lor permite ASF să rezolve corect adresele IP ale utilizatorilor care solicită cereri - făcând nginx ca un proxy invers
+        # Nu specificarea lor va determina ASF să trateze nginxul ca client - nginx va acționa ca un proxy tradițional în acest caz
+        # Dacă nu poți găzdui serviciul nginx pe aceeași mașină ca ASF, cel mai probabil doriți să setați Științe în mod corespunzător, în plus față de cele
+        proxy_set_header X-Forwarded-Pentru $proxy_add_x_forwarded_for
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
-        proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
-        proxy_set_header Upgrade $http_upgrade;
-    }
+        # Adăugăm cele 3 opţiuni suplimentare pentru proxying-ul websockes, a se vedea https://nginx. rg/ro/documente/http/websocket.html
+        proxy_http_versiunea 1. ;
+        proxy_set_header Conexiune "Actualizare";
+        proxy_set_header Upgradează $http_upgrade
+    } Locație
 
-    location / {
-        proxy_pass http://127.0.0.1:1242;
+    / {
+        proxy_pass http://127. .0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Doar dacă aveţi nevoie pentru a suprascrie gazda implicită
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # X-headers ar trebui să fie specificat întotdeauna când cererile proxing pentru ASF
+        # sunt cruciale pentru identificarea corectă a IP-ului original, permiterea ASF de ex. interzice contravenienții reali în loc de serverul tău nginx
+        # specificarea lor permite ASF să rezolve corect adresele IP ale utilizatorilor care fac cereri - făcând nginx să funcționeze ca un proxy invers
+        # Nu specificarea lor va determina ASF să trateze nginxul ca client - nginx va acționa ca un proxy tradițional în acest caz
+        # Dacă nu poți găzdui serviciul nginx pe aceeași mașină ca ASF, cel mai probabil vrei să setezi în mod corespunzător KnownNetworks în plus față de cele
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Proto $scheme
         proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
 
-Example Apache configuration can be found below. Please refer to **[apache documentation](https://httpd.apache.org/docs)** if you need further explanation.
+Exemplu de configurare Apache poate fi găsit mai jos. Vă rugăm să consultaţi **[documentaţia apache](https://httpd.apache.org/docs)** dacă aveţi nevoie de explicaţii suplimentare.
 
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
+        ServerName asf.mydomain. om
 
         SSLEngine On
-        SSLCertificateFile /path/to/your/fullchain.pem
-        SSLCertificateKeyFile /path/to/your/privkey.pem
+        SSLCertificateFile /path/to/your/fullchain. eme
+        SSLCertificateKeyFile /path/to/your/privkey. em
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
-        ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
+        # TODO: Apache nu poate face potriviri insensibile la majuscule, aşa că hardcode două dintre cazurile cel mai frecvent folosite de
+        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
 ```
 
-### Can I access IPC interface through HTTPS protocol?
+### Pot accesa interfața IPC prin protocolul HTTPS?
 
-**Yes**, you can achieve it through two different ways. A recommended way would be to use a reverse proxy for that, where you can access your web server through https like usual, and connect through it with ASF's IPC interface on the same machine. This way your traffic is fully encrypted and you don't need to modify IPC in any way to support such setup.
+**Da**, îl poți realiza prin două moduri diferite. O metodă recomandată ar fi să folosești un proxy invers pentru asta, unde îți poți accesa serverul web prin https like usual, și conectați-vă cu interfața IPC a ASF pe aceeași mașinărie. În acest fel traficul dvs. este complet criptat și nu trebuie să modificați IPC în niciun fel pentru a sprijini o astfel de configurare.
 
-Second way includes specifying a **[custom config](#custom-configuration)** for ASF's IPC interface where you can enable https endpoint and provide appropriate certificate directly to our Kestrel http server. This way is recommended if you're not running any other web server and don't want to run one exclusively for ASF. Otherwise, it's much easier to achieve a satisfying setup by using a reverse proxy mechanism.
-
----
-
-### During startup of IPC I'm getting an error: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
-
-This error indicates that something else on your machine is either already using that port, or reserved it for future use. This could be you if you're attempting to run second ASF instance on the same machine, but most often that's Windows excluding port `1242` from your usage, therefore you'll have to move ASF to another port. In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
-
-Of course you could also try to find out what is blocking port `1242` from ASF usage, and remove that, but that's usually far more troublesome than simply instructing ASF to use another port, so we'll skip elaborating further on that here.
+A doua cale include specificarea unei configurări personalizate **[](#custom-configuration)** pentru interfața IPC a ASF unde puteți activa https endpoint și furniza certificatul corespunzător direct serverului nostru Kestrel http. În acest fel este recomandat dacă nu rulați niciun alt server web și nu doriți să rulați unul exclusiv pentru ASF. În caz contrar, este mult mai ușor să se obțină o configurație satisfăcătoare prin utilizarea unui mecanism de invers.
 
 ---
 
-### Why am I getting `403 Forbidden` error when not using `IPCPassword`?
+### În timpul pornirii IPC primesc o eroare: `System.IO. OExcepție: Nu s-a reușit legarea la adresă, s-a făcut o încercare de a accesa un socket într-un mod interzis de permisiunile sale de acces`
 
-ASF includes additional security measure that, by default, allows only loopback interface (`localhost`, your own machine) to access ASF API without `IPCPassword` set in the config. This is because using `IPCPassword` should be a **minimum** security measure set by everybody who decides to expose ASF interface further.
+Această eroare indică faptul că altceva de pe aparatul dvs. fie folosește deja acel port, fie îl rezervă pentru uzul viitor. Asta poate fi dacă încerci să rulezi a doua instanță ASF pe aceeași mașinărie, dar cel mai adesea acesta este Windows excluzând portul `1242` din utilizarea dvs., prin urmare va trebui să mutați ASF într-un alt port. Pentru a face acest lucru, urmați **[exemplu config](#changing-default-port)** de mai sus, şi încercaţi pur şi simplu să alegeţi un alt port, cum ar fi `12420`.
 
-The change was dictated by the fact that massive amount of ASFs hosted globally by unaware users were being taken over for malicious intents, usually leaving people without accounts and without items on them. Now we could say "they could read this page before opening ASF to the entire world", but instead it makes more sense to disallow insecure ASF setups by default, and require from users an action if they explicitly want to allow it, which we elaborate about below.
+Bineînțeles că ai putea încerca să afli ce blochează portul `1242` din utilizarea ASF și să ștergi asta, dar de obicei e mult mai supărător decât să instruim ASF-ul să folosească un alt port, așa că vom trece la detalii.
 
-In particular, you're able to override our decision by specifying the networks which you trust to reach ASF without `IPCPassword` specified, you can set those in `KnownNetworks` property in custom config. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. We're serious, people were already shooting themselves in the foot believing their reverse proxies and iptables rules were secure, but they weren't, `IPCPassword` is the first and sometimes the last guardian, if you decide to opt out of this simple, yet very effective and secure mechanism, you'll have only yourself to blame.
+---
+
+### De ce primesc eroarea `403 Forbidden` atunci când nu folosesc `IPCPassword`?
+
+ASF include o măsură de securitate suplimentară care, în mod implicit, permite doar interfața buclei (`localhost`, propriul calculator) pentru a accesa ASF API fără `IPCPassword` setat în configurare. Acest lucru se datorează faptului că utilizarea `IPCPassword` ar trebui să fie o măsură **minimum** de securitate setată de toți cei care decid să expună mai departe interfața ASF.
+
+Această schimbare a fost dictată de faptul că un număr masiv de ASF-uri găzduite la nivel mondial de utilizatori care nu erau conștienți de acest lucru erau preluate pentru intenții răuvoitoare, de obicei lăsând oamenii fără conturi și fără articole pe ele. Acum am putea spune „ar putea citi această pagină înainte de a deschide ASF întregii lumi”; dar în schimb are mai mult sens să nu permitem implicit configurări ASF nesigure, și să solicite utilizatorilor o acțiune dacă doresc în mod explicit să o permită, despre care noi elaborăm mai jos.
+
+În special, puteți să suprascrieți decizia noastră specificând rețelele de care aveți încredere pentru a ajunge la ASF fără `IPCPassword` specificat, le puteți seta în proprietatea `KnownNetworks` în configurare personalizată. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. Suntem serioși, oamenii se împușcau deja în picior, crezând că regulile lor inverse și iptables erau sigure, dar nu erau, `IPCPassword` este primul şi câteodată ultimul tutore, dacă decizi să renunți la acest mecanism simplu, dar foarte eficient și sigur, nu vei avea decât de vină.

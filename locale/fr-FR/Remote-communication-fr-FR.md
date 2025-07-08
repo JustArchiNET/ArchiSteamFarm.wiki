@@ -1,35 +1,35 @@
 # Communication à distance
 
-This section elaborates on remote communication that ASF includes, including further explanation on how one can influence it. While we don't consider anything below as malicious or otherwise unwanted, and neither we're legally obliged to disclose it, we want you to better understand the program functionality especially in regards to your privacy and data being shared.
+Cette section détaille la communication à distance incluse dans ASF, y compris des explications sur la façon dont on peut l’influencer. Bien que nous ne considérions rien ci-dessous comme malveillant ou autrement indésirable, et ni l'un ni l'autre ne sont légalement obligés de le divulguer, Nous voulons que vous compreniez mieux les fonctionnalités du programme, en particulier en ce qui concerne votre vie privée et vos données partagées.
 
 ## Steam
 
-ASF communicates with Steam network (**[CM servers](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), as well as **[Steam API](https://steamcommunity.com/dev)**, **[Steam store](https://store.steampowered.com)** and **[Steam community](https://steamcommunity.com)**.
+ASF communique avec le réseau Steam (serveurs**[CM](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), ainsi que **[API Steam](https://steamcommunity.com/dev)**, **[Boutique Steam](https://store.steampowered.com)** et **[Communauté Steam](https://steamcommunity.com)**.
 
-It's not possible to disable any of the above communication, as it's the core foundation ASF is based on in order to provide its basic functionality. You'll need to refrain from using ASF if you're not comfortable with the above.
+Il n'est pas possible de désactiver l'une des communications ci-dessus, car il s'agit de la base de base sur laquelle ASF est basé afin de fournir ses fonctionnalités de base. Vous devrez vous abstenir d’utiliser ASF si vous n’êtes pas à l’aise avec ce qui précède.
 
-## Steam group
+## Groupe Steam
 
-ASF communicates with our **[Steam group](https://steamcommunity.com/groups/archiasf)**. The group provides you with announcements, especially new versions, critical issues, Steam problems and other things that are important to keep community updated. It also allows you to use our technical support, by asking questions, resolving problems, reporting issues or suggesting improvements. By default, accounts used in ASF will automatically join the group upon login.
+ASF communique avec notre groupe Steam **[](https://steamcommunity.com/groups/archiasf)**. Le groupe vous fournit des annonces, en particulier de nouvelles versions, des problèmes critiques, des problèmes Steam et d'autres choses qui sont importantes pour garder la communauté à jour. Il vous permet également d’utiliser notre support technique en posant des questions, en résolvant des problèmes, en signalant des problèmes ou en suggérant des améliorations. Par défaut, les comptes utilisés dans ASF rejoindront automatiquement le groupe lors de la connexion.
 
-You can decide to opt-out of joining the group by disabling `SteamGroup` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings.
+Vous pouvez décider de ne pas rejoindre le groupe en désactivant le drapeau `SteamGroup` dans les paramètres **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** du bot.
 
 ## GitHub
 
-ASF communicates with **[GitHub's API](https://api.github.com)** in order to fetch **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** for the update functionality. This is done as part of auto-updates (if you've kept **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** enabled), as well as `update` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. You can influence ASF's communication with GitHub through **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** property - setting it to `None` will result in disabling entire update functionality, including GitHub communication in this regard.
+ASF communique avec l'API **[de GitHub](https://api.github.com)** afin de récupérer **[ASF libère](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** pour la fonctionnalité de mise à jour. This is done as part of auto-updates (if you've kept **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** enabled), as well as `update` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Vous pouvez influencer la communication d'ASF avec GitHub via la propriété **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** - le paramétrage sur `Aucun` entraînera la désactivation de la fonctionnalité de mise à jour entière, y compris la communication GitHub à cet égard.
 
-## ASF's server
+## Serveur ASF
 
-ASF communicates with **[our own server](https://asf.justarchi.net)** for more advanced functionality. In particular, this includes:
-- Verifying checksums of ASF builds downloaded from GitHub against our own independent database to ensure that all downloaded builds are legitimate (free of malware, MITM attacks or other tampering)
-- Fetching list of bad bots for filtering if you've kept `FilterBadBots` global config setting enabled.
-- Announcing your bot in **[our listing](https://asf.justarchi.net/STM)** if you've enabled `SteamTradeMatcher` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
-- Downloading currently available bots to trade from **[our listing](https://asf.justarchi.net/STM)** if you've enabled `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
+ASF communique avec **[notre propre serveur](https://asf.justarchi.net)** pour des fonctionnalités plus avancées. En particulier, cela comprend :
+- Vérification des sommes de contrôle des versions ASF téléchargées à partir de GitHub par rapport à notre propre base de données indépendante pour s'assurer que toutes les versions téléchargées sont légitimes (sans logiciels malveillants, Attaques MITM ou autres altérations)
+- Récupération de la liste des mauvais bots pour le filtrage si vous avez gardé le paramètre global de configuration `FilterBadBots` activé.
+- Annonce de votre bot dans **[notre liste](https://asf.justarchi.net/STM)** si vous avez activé `SteamTradeMatcher` dans **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** et que vous remplissez d'autres critères
+- Télécharger les bots actuellement disponibles pour négocier à partir de **[notre liste](https://asf.justarchi.net/STM)** si vous avez activé `MatchActively` dans **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** et répondre à d'autres critères
 
-As a security measure, it's not possible to disable checksum verification for ASF builds. However, you can disable auto-updates entirely if you'd like to avoid this, as described above in the GitHub section.
+À titre de mesure de sécurité, il n'est pas possible de désactiver la vérification de somme de contrôle pour les versions ASF. Cependant, vous pouvez désactiver entièrement les mises à jour automatiques si vous souhaitez éviter cela, comme décrit ci-dessus dans la section GitHub.
 
-You can disable `FilterBadBots` setting if you want to avoid fetching the list from the server.
+Vous pouvez désactiver le paramètre `FilterBadBots` si vous voulez éviter de récupérer la liste du serveur.
 
-You can decide to opt-out of being announced in the listing by disabling `PublicListing` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings. This might be useful if you'd like to run `SteamTradeMatcher` bot without being announced at the same time.
+Vous pouvez décider de ne plus être annoncé dans la liste en désactivant le drapeau `PublicListing` dans les paramètres **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** du bot. This might be useful if you'd like to run `SteamTradeMatcher` bot without being announced at the same time.
 
-Downloading bots from our listing is mandatory for `MatchActively` setting, you'll need to disable that setting if you're unwilling to accept that.
+Le téléchargement des bots de notre liste est obligatoire pour les paramètres `MatchActively` . Vous devrez désactiver ce paramètre si vous n'êtes pas disposé à accepter cela.

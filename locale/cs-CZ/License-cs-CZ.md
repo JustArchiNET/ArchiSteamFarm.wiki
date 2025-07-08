@@ -1,33 +1,33 @@
 # Licence
 
-Unless stated otherwise, ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For a quick overview what you can and cannot do, you can use **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
+Není-li uvedeno jinak, ASF je licencován pod **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. Pro rychlý přehled co můžete a nemůžete dělat, můžete použít **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
 
-ASF license is very permissive and you're allowed to do much more than in standard GPL license, including using ASF in commercial projects without a requirement of making code open-source. In short, as stated by tl;dr Legal:
+ASF licence je velmi přípustná a je vám povoleno udělat mnohem více než u standardní GPL licence, včetně používání ASF v komerčních projektech, aniž by se vyžadovalo vytvoření kódu open-source. Stručně řečeno, jak uvádí tl;dr Legal:
 
-> You can do what you like with the software, as long as you include the required notices. This permissive license contains a patent license from the contributors of the code.
+> Můžete udělat to, co se vám líbí se softwarem, pokud zahrnete požadovaná upozornění. Tato volitelná licence obsahuje patentovou licenci od přispěvatelů kódu.
 
-By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
+Ustanovením, že ASF je licencován pod **[Apache License 2.](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, odkazujeme na hlavní projekt **pouze**, včetně zdrojového kódu, aniž by učinila prohlášení o jiných projektech, které ASF používá (zejména knihovny, nástroje, rámce a weby, jako je **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), které jsou obvykle licencovány za jiných podmínek.
 
 -----
 
-## Remarks
+## KAPITOLA 1 4 – CELKEM
 
-If you're creating your own software/service based on ASF or part of its code, please review point 6 of the license:
+Pokud vytváříte svůj vlastní software/službu na základě ASF nebo části jeho kódu, podívejte se prosím na bod 6 licence:
 
-> Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+> Ochranné známky. Tato licence neopravňuje k používání obchodních názvů, ochranných známek, služebních značek nebo názvů produktů licence s výjimkou případů vyžadovaných pro přiměřené a obvyklé použití při popisu původu díla a reprodukci obsahu souboru oznámení.
 
-We do not grant you direct permission to use ASF/ArchiSteamFarm product name in your own software, but we allow using it in some common-sense scenarios:
+Neudělujeme vám přímé oprávnění používat název produktu ASF/ArchiSteamFarm ve vašem vlastním softwaru, ale dovolujeme jej používat v některých scénářích zdravého rozumu:
 
-You **can**:
-- Claim that your software/service **is based on** ASF (or its code)
-- Refer to your software/service as **ASF fork**
+**můžete**:
+- Tvrzení, že váš software/služba **je založen na** ASF (nebo jeho kódu)
+- Podívejte se na váš software/službu jako **ASF fork**
 - Claim that your software/service is powered by ASF, if you **didn't** do any changes to the source code
-- Use ASF for various reference purposes, such as linking software/service origin, our wiki, or *"as required for reasonable and customary use in describing the origin of the Work"*
+- Používejte ASF pro různé referenční účely, jako je spojování softwaru/služby původ, naše wiki, nebo *"podle potřeby pro přiměřené a běžné použití při popisu původu díla"*
 
 You **cannot**:
-- Claim that your software/service **is** ASF
-- Refer to your software/service as **ASF**
+- Tvrzení, že váš software/služba **je** ASF
+- Viz váš software/služba **ASF**
 - Claim that your software/service is powered by ASF, if you **did** any changes to the source code
-- Use false advertising, such as stating that ASF or its developers are affiliated with your software/service
+- Používejte nepravdivou reklamu, například pokud se uvádí, že aplikace ASF nebo její vývojáři jsou přidruženi k vašemu softwaru/službě
 
-If in doubt, please contact with us, and we'll be happy to answer your legal/licensing questions.
+Pokud máte pochybnosti, kontaktujte nás a rádi Vám odpovíme na otázky právní/licenci.

@@ -1,12 +1,12 @@
 # SteamTokenDumperPlugin -laajennus
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin` on virallinen ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** kehittämämme jonka avulla voit osallistua **[SteamDB](https://steamdb.info)** projekti jakamalla pakettipoletteja, sovelluspoletteja ja depot-avaimia, joihin Steam-tilisi voi käyttää. Laajennetut tiedot kerätyistä tiedoista ja miksi SteamDB tarvitsee niitä löytyvät SteamDB:n **[Token Dumper](https://steamdb.info/tokendumper)** sivulta. Lähetettyihin tietoihin ei sisälly mitään potentiaalisesti arkaluonteisia tietoja, eikä niillä ole mitään turvallisuusriskiä, kuten edellä kuvatussa kuvauksessa todetaan.
 
 ---
 
-## Enabling the plugin
+## Liitännäisen käyttöönotto
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF mukana `SteamTokenDumperPlugin` niputetaan yhdessä julkaisu, mutta itse plugin on oletuksena pois päältä. Voit ottaa liitännäisen käyttöön asettamalla `SteamTokenDumperPluginEnabled` ASF globaali asetusominaisuus `true`, JSON syntaksissa:
 
 ```json
 {
@@ -14,41 +14,41 @@ ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but t
 }
 ```
 
-On the launch of the ASF program, the plugin will let you know whether it was enabled successfully through standard ASF logging mechanism. You can also enable the plugin through our web-based config generator.
+Käynnistettäessä ASF ohjelma, plugin kertoo sinulle, onko se otettu käyttöön onnistuneesti standardin ASF kirjaaminen mekanismi. Voit myös ottaa plugin käyttöön web-pohjaisen config generator.
 
 ---
 
-## Technical details
+## Tekniset tiedot
 
-Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
+Kun käytössä, plugin käyttää botteja että olet käynnissä ASF tietojen keräämiseen muodossa pakettikuponkia, sovelluspoletteja ja depot-avaimia, joihin boteillasi on pääsy. Tietojen keruumoduuli sisältää passiivisia ja aktiivisia rutiineja, joiden on tarkoitus minimoida tietojen keräämisen aiheuttama lisäajo.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+Jotta suunniteltu käyttötapaus voitaisiin täyttää, edellä kuvatun tiedon keräämisen lisäksi tietojen toimittaminen rutiininomaisesti aloitetaan, koska se on vastuussa siitä, mitä tietoja on toimitettava SteamDB:lle säännöllisesti. Tämä rutiini palaa `1` tunnin kuluessa ASF:n alkamisesta ja toistaa itsensä joka `24` tunnin välein. Plugin tekee parhaansa minimoida määrä tietoja, jotka on lähetettävä, siksi on mahdollista, että joitakin tietoja, jotka plugin kerää määritetään hyödyttömiä toimittaa, ja siksi ohitettu (esimerkiksi sovelluspäivitys, joka ei muuta käyttötunnusta).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
-
----
-
-## Data
-
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
-
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+Liitännäinen käyttää pysyvää välimuistitietokantaa, joka on tallennettu `config/SteamTokenDumper.cache` -sijaintiin, joka palvelee samaa tarkoitusta kuin ASF:lle `config/ASF.db`. Tiedostoa käytetään kerättyjen ja lähetettyjen tietojen tallentamiseen ja sen työn määrän minimoimiseen, joka on tehtävä eri ASF-ajojen välillä. Tiedoston poisto aiheuttaa prosessin uudelleenkäynnistyksen tyhjästä, jota on vältettävä mahdollisuuksien mukaan.
 
 ---
 
-## Command
+## Tiedot
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+ASF sisältää tietolähteen `steamID` pyynnössä, joka on määritetty `SteamOwnerID` jonka asetit ASF:ään, tai jos et ole tehnyt, botin Steam-tunnus, joka omistaa useimmat lisenssit. Ilmoitettu rahoittaja saattaa saada SteamDB:ltä joitakin lisäetuja jatkuvaan apuun (e. . lahjoittaja listalla verkkosivuilla), mutta se on täysin SteamDB:n harkinnan mukaista.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Joka tapauksessa SteamDB henkilökunta haluaisi kiittää sinua etukäteen avustasi. Toimitettujen tietojen avulla SteamDB voi käyttää erityisesti seuratakseen paketteja koskevia tietoja, sovellukset ja varikot, jotka eivät enää olisi mahdollisia ilman apuasi.
 
 ---
 
-## Advanced config
+## Komento
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Komennon käyttö ei vaadi konfigurointia, jonka avulla voit ohittaa automaattisen keräämisen ja lähettämisen ja hallita prosessia manuaalisesti. Luonnollisesti se voidaan myös suorittaa käytössä config, joka yksinkertaisesti laukaista tavallisen keräily- ja toimittamismenettelyt odotettua aikaisemmin.
 
-The advanced config has the following structure located within `ASF.json`:
+Suosittelemme `!std ASF` käynnistääksesi päivityksen kaikille käytettävissä oleville boteille. Voit kuitenkin myös laukaista sen valituille, jos haluat.
+
+---
+
+## Kehittynyt asetus
+
+Meidän plugin tukee kehittyneitä config joka voi tulla hyödyllinen ihmisille, jotka haluavat nipistää sisäiset mieltymyksensä.
+
+Kehittyneen kokoonpanon rakenne sijaitsee `ASF.json`:
 
 ```json
 {
@@ -62,57 +62,57 @@ The advanced config has the following structure located within `ASF.json`:
 }
 ```
 
-All options are explained below:
+Kaikki vaihtoehdot on selitetty alla:
 
-### `Enabled`
+### `Käytössä`
 
-`bool` type with default value of `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
-
----
-
-### `SecretAppIDs`
-
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`bool` tyyppi oletusarvo `false`. Tämä ominaisuus toimii samoin kuin `SteamTokenDumperPluginEnabled` juuritason ominaisuuden edellä selitetty ja sitä voidaan käyttää, omistettu ihmisille, jotka haluaisivat olla koko plugin-liittyvä config omassa rakenteessaan (niin todennäköisimmin ne, jotka jo käyttävät muita kehittyneitä ominaisuuksia selitetään alla).
 
 ---
 
-### `SecretDepotIDs`
+### `SecretAppID:t`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` tyyppi, jonka oletusarvo on tyhjä. Tämä ominaisuus määrittää `appIDs` jota plugin ei ratkaise, ja jos ne on jo ratkaistu, ei lähetä tunnusta. Tämä ominaisuus voi olla hyödyllinen ihmisille, joilla on mahdollisuus tutustua julkaisemattomiin kohteisiin, erityisesti kehittäjiin, kustantajiin tai suljettuihin beetatestaajiin.
 
 ---
 
-### `SecretPackageIDs`
+### `SecretDepotID:t`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` tyyppi, jonka oletusarvo on tyhjä. Tämä ominaisuus määrittää `depotIDs` , että plugin ei ratkaista, ja jos ne on jo ratkaistu, ei lähetä avain. Tämä ominaisuus voi olla hyödyllinen ihmisille, joilla on mahdollisuus tutustua julkaisemattomiin kohteisiin, erityisesti kehittäjiin, kustantajiin tai suljettuihin beetatestaajiin.
+
+---
+
+### `SecretPackageID:t`
+
+`ImmutableHashSet<uint>` tyyppi, jonka oletusarvo on tyhjä. Tämä ominaisuus määrittää `pakettitunnukset` (tunnetaan myös nimellä `alatunnukset`), jota liitännäinen ei ratkaise, ja jos ne on jo ratkaistu, ei lähetä tunnusta. Tämä ominaisuus voi olla hyödyllinen ihmisille, joilla on mahdollisuus tutustua julkaisemattomiin kohteisiin, erityisesti kehittäjiin, kustantajiin tai suljettuihin beetatestaajiin.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-`bool` type with default value of `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` tyyppi, jonka oletusarvo on `true`. Tämä ominaisuus toimii hyvin samankaltaisesti kuin `SecretPackageIDs` ja kun se on käytössä, aiheuttaa sen, että `AutoGrant` :n `EPaymentMethod` -paketit ohitetaan ratkaisurutiinin aikana. `AutoGrant` -maksutapaa käyttää **[Steamworks](https://partner.steamgames.com)** myöntääkseen automaattisesti paketteja kehittäjän tileille. Vaikka tämä ei ole yhtä selvää kuin muut `Salainen` -vaihtoehdot, eikä siis takaa mitään (koska sinulla voi olla muita paketteja kuin `AutoGrant` joita et vieläkään halua toimittaa), sen pitäisi olla tarpeeksi hyvä sivuuttamaan suurin osa salaisista paketeista, ellei jopa kaikki. Tämä asetus on oletusarvoisesti käytössä, koska ihmiset, joilla on pääsy `AutoGrant` -paketteihin, eivät juuri koskaan halua vuotaa niitä suurelle yleisölle, ja sen vuoksi `false` -arvon käyttäminen on hyvin tilannellista.
 
 ---
 
-## Further explanation
+## Lisäselvitykset
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+Perimmäisellä tasolla jokainen Steam-tili omistaa joukon paketteja (lisenssit, tilaukset), jotka on luokiteltu niiden `-paketin` (tunnetaan myös nimellä `alatunniste`). Jokainen paketti voi sisältää useita sovelluksia, jotka niiden `appID` on luokitellut . Jokaiseen sovellukseen voi sitten sisältyä useita `depotID` -luokituksen mukaisia varikoita.
 
 ```text
-├── sub/124923
-│     ├── app/292030
-│     │     ├── depot/292031
-│     │     ├── depot/378648
-│     │     └── ...
-│     ├── app/378649
-│     └── ...
+¶ ¶ sub/124923
+¶ ¶ app/292030
+¶ ¼ depot/292031
+¶ ¼ depot/378648
+¶ ¶ ...
+¶ • app/378649
+¶ • ...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Meidän plugin sisältää kaksi rutiineja, joissa otetaan huomioon ohitetut kohteet - ratkaista rutiini ja lähetyksen rutiini.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+Ratkaisu rutiini on vastuussa ratkaista puu voit nähdä edellä. Paketit/sovellukset/varikot etukäteen mustalle listalle voit leikata puuta tehokkaasti mustalla listatulla oksalla/lehdellä ilman, että tarvitsee täsmentää sen jäljellä olevat osat. Yllä olevassa esimerkissämme, jos pakettia `124923` ei huomioitu, joko `SecretPackageIDs` tai `SkipAutoGrantPackages`, ja se oli ainoa oma paketti, joka liittyy `292030` appID, sitten appID `292030` ei ratkaistu myöskään, ja määritelmän mukaan, jos ei ollut muita ratkaistuja sovelluksia, jotka liittyivät `292031` ja `378648` varikkoihin, sitten he eivät selviäisi myöskään. Pidä kuitenkin mielessä, että jos plugin on jo ratkaissut puun, niin tehokkaasti tämä vain lopettaa tietyn kohteen päivittämisen (esim. uudet sovellukset lisätty), se ei tee plugin "unohtaa" olemassa olevista kohteista, jotka oli jo ratkaistu (e. . apps found in that package before you decided to blacklist it). Jos olet juuri ottanut käyttöön joitakin ohitusvaihtoehtoja, ja haluaa varmistaa, että ASF ei harjoita jo ratkaistua puuta, voit harkita kertaluonteinen poistaminen `config/SteamTokenDumper. ache` tiedosto, jossa plugin pitää sen välimuisti.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+Lähetys rutiini on vastuussa lähettämällä pakettipoletteja, sovelluspoletteja ja depot näppäimiä jo ratkaistu kohteita (ratkaisemalla rutiini edellä). Täällä mustalla listalla on välitön vaikutus, sillä vaikka plugin on jo ratkaissut tiedot, toimittaminen rutiini ei itse asiassa lähetä sitä SteamDB jos olet mustalla listalla, riippumatta siitä, onko se ratkaistu tai ei. Pidä kuitenkin mielessä, että emme puhu puu enää tässä vaiheessa, lähetys rutiini ei tiedä, tuleeko sovellusta koskevat tiedot tästä tai tuosta paketista, joten se vain ohittaa tietoa erityisesti mustalla listalla kohteita, riippumatta suhteesta he ovat muiden kanssa.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+Suurimmalle osalle kehittäjistä ja kustantajista, sen pitäisi riittää `SkipAutoGrantPackages`, mahdollisesti valtuutettu vain `SecretPackageIDs` koska se tehokkaasti leikkaa puun alussa haara ja takaa, että sovellukset ja varikot edelleen ei saa lähettää niin kauan kuin muuta pakettia linkittää samaan sovellukseen. Jos haluat olla kaksinkertainen, lisäksi voit käyttää myös `SecretAppIDs`, joka ohittaa sovelluksen ratkaisun, vaikka on olemassa joitakin muita lisenssejä, joita et ole mustalla listalla. Käyttämällä `SecretDepotIDs` ei pitäisi olla tarpeen, ellei sinulla ole erityistä erityinen tarve (kuten vain tietyn varaston ohittaminen vielä lähettäessä tietoja paketeista ja sovelluksista), tai jos haluat lisätä vielä yksi kerros on kolminkertainen turvallinen.

@@ -1,27 +1,27 @@
 # Wtyczki
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF zawiera obsługę niestandardowych wtyczek, które mogą być załadowane podczas pracy. Wtyczki pozwalają dostosować zachowanie ASF, na przykład dodając własne komendy, niestandardową logikę handlu lub całą integrację z usługami innych firm i API.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Ta strona opisuje wtyczki ASF z perspektywy użytkowników - wyjaśnienie, użycie i podobne. Jeśli chcesz zobaczyć perspektywę programisty, przesuń **[tutaj](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**.
 
 ---
 
 ## Stosowanie
 
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
+ASF ładuje wtyczki z katalogu `plugins` znajdującego się w folderze ASF. Jest to zalecane ćwiczenie (które staje się obowiązkowe z automatyczną aktualizacją pluginów) do utrzymywania dedykowanego katalogu dla każdej wtyczki, którą chcesz użyć, które mogą być oparte na jego nazwie, np. `MyPlugin`. W ten sposób powstanie ostateczna struktura drzewa `plugins/MyPlugin`. Wreszcie, wszystkie pliki binarne wtyczki powinny być umieszczone wewnątrz dedykowanego folderu, a ASF poprawnie odkryje i użyje wtyczki po ponownym uruchomieniu.
 
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
+Zwykle deweloperzy pluginów opublikują swoje wtyczki w formie pliku `zip` z binarnymi wewnątrz aplikacji, co oznacza, że powinieneś rozpakować plik zip do własnego dedykowanego podkatalogu wewnątrz katalogu `plugins`.
 
-If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
+Jeśli wtyczka została pomyślnie załadowana, zobaczysz jej nazwę i wersję w dzienniku. Powinieneś skonsultować się z twórcami wtyczek w przypadku pytań, problemów lub użycia związanych z wtyczkami, które zdecydowałeś się użyć.
 
-You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
+Możesz znaleźć kilka polecanych wtyczek w sekcji **[strona trzecia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)**.
 
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+**Pamiętaj, że wtyczki ASF mogą być złośliwe**. Powinieneś zawsze upewnić się, że używasz pluginów stworzonych przez programistów, których możesz zaufać, nawet z sekcji zewnętrznej powyżej. Deweloperzy ASF nie mogą już gwarantować normalnych korzyści ASF (takich jak brak złośliwego oprogramowania lub brak VAC), jeśli zdecydujesz się korzystać z niestandardowych wtyczek. Musisz zrozumieć, że wtyczki mają pełną kontrolę nad procesem ASF po załadowaniu, ze względu na to, że nie jesteśmy w stanie obsługiwać konfiguracji, które wykorzystują niestandardowe wtyczki, ponieważ nie masz już kodu Vanilla ASF.
 
 ---
 
 ## Kompatybilność
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Dzieje się tak, ponieważ wariant specyficzny dla systemu operacyjnego posiada tylko podstawowe funkcje wymagane dla ASF, i twoja wtyczka może wymagać części, które wykraczają poza główny zakres ASF, w wyniku czego są niezgodne z przyciętymi budowlami OS.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Ogólnie rzecz biorąc, podczas korzystania z wtyczek firm trzecich, zalecamy użycie wariantu ogólnego ASF dla maksymalnej kompatybilności. Jednakże nie wszystkie wtyczki mogą wymagać tego - zapoznaj się z informacjami o wtyczce, aby dowiedzieć się, czy musisz używać ogólnego wariantu ASF, czy nie.

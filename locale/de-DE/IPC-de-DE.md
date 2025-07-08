@@ -1,6 +1,6 @@
 # IPC
 
-ASF beinhaltet eine eigene einzigartige IPC-Schnittstelle, die für die weitere Interaktion mit dem Prozess verwendet werden kann. IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
+ASF beinhaltet eine eigene einzigartige IPC-Schnittstelle, die für die weitere Interaktion mit dem Prozess verwendet werden kann. IPC steht für **[Interprozesskommunikation](https://en.wikipedia.org/wiki/Inter-process_communication)** und in der einfachsten Definition ist dies "ASF Web-Schnittstelle", basierend auf **[Kestrel HTTP-Server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** der für weitere Integration in den Prozess verwendet werden kann. sowohl als Frontend für den Endbenutzer (ASF-ui) als auch als Backend für externe Integrationen (ASF API).
 
 IPC kann für viele verschiedene Dinge verwendet werden, je nach Ihren Fähigkeiten und Bedürfnissen. Sie können es beispielsweise dafür verwenden, um den Status von ASF und allen Bots abzurufen, ASF-Befehle zu senden, Globale- und Bot-Konfigurationen abzurufen und zu bearbeiten, neue Bots hinzuzufügen, bestehende Bots zu löschen, Produktschlüssel an den **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-de-DE)** zu senden oder auf das ASF-Protokoll zuzugreifen. Alle diese Aktionen werden durch unsere API offengelegt, was bedeutet, dass Sie Ihre eigenen Programme und Skripte schreiben können, die in der Lage sind, mit ASF zu kommunizieren und während der Ausführung dessen Prozess zu beeinflussen. Darüber hinaus sind ausgewählte Aktionen (z. B. das Senden von Befehlen) auch in unserem ASF-UI vorhanden, sodass Sie über eine benutzerfreundliche Weboberfläche einfach darauf zugreifen können.
 
@@ -193,7 +193,7 @@ Ja, dafür wurde die ASF-API entwickelt und Sie können alles verwenden, was fä
 
 ### Kann ich aus der Ferne auf die IPC-Schnittstelle von ASF zugreifen, z. B. von einem anderen Gerät aus?
 
-Ja, wir empfehlen dafür einen Reverse-Proxy zu verwenden. Auf diese Weise können Sie wie gewohnt auf Ihren Webserver zugreifen, der dann auf dem gleichen Gerät auf die IPC-Schnittstelle von ASF zugreift. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. Wenn sich Ihr Gerät beispielsweise in einem VPN mit der Adresse `10.8.0.1` befindet, dann können Sie als Abhör-URL `http://10.8.0.1:1242` in der IPC-Konfiguration einstellen, was den IPC-Zugriff von Ihrem privaten VPN aus ermöglichen würde, aber nicht von irgendwo anders.
+Ja, wir empfehlen dafür einen Reverse-Proxy zu verwenden. Auf diese Weise können Sie wie gewohnt auf Ihren Webserver zugreifen, der dann auf dem gleichen Gerät auf die IPC-Schnittstelle von ASF zugreift. Alternativ können Sie **[benutzerdefinierte Konfiguration](#enabling-access-from-all-ips)** mit entsprechender URL verwenden, wenn Sie keinen Reverse-Proxy verwenden möchten. Wenn sich Ihr Gerät beispielsweise in einem VPN mit der Adresse `10.8.0.1` befindet, dann können Sie als Abhör-URL `http://10.8.0.1:1242` in der IPC-Konfiguration einstellen, was den IPC-Zugriff von Ihrem privaten VPN aus ermöglichen würde, aber nicht von irgendwo anders.
 
 ### Kann ich die IPC-Schnittstelle von ASF hinter einem Reverse-Proxy wie Apache oder Nginx verwenden?
 
@@ -203,45 +203,45 @@ Eine beispielhafte Nginx-Konfiguration finden Sie unten. Wir haben den vollen `s
 
 ```nginx
 server {
-    listen *:443 ssl;
+    lausche *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/fullchain.pem;
-    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_certificate /path/to/your/fullchain. em;
+    ssl_certificate_key /path/to/your/privkey. em;
 
     location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://127.0.0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Nur wenn Sie den Standardhost
+# proxy_set_header Host 127 überschreiben müssen. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # X-Header sollten immer angegeben werden, wenn Anfragen an ASF
+        # Sie sind entscheidend für die korrekte Identifizierung der ursprünglichen IP, erlaubt ASF z. die eigentlichen Straftäter an Stelle des nginx Servers
+        # angeben erlaubt ASF die korrekte Auflösung der IP-Adressen von Benutzern die Anfragen stellen - nginx als Reverse-Proxy
+        # Nicht anzugeben führt dazu, dass ASF Ihre nginx als Client behandelt - nginx wird in diesem Fall als traditioneller Proxy fungieren,
+        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine wie ASF zu Hosten Sie möchten KnownNetworks wahrscheinlich zusätzlich zu diesen
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_forentsprechend einstellen ;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
-        proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
+        # Wir fügen diese 3 zusätzlichen Optionen für Websockets Proxying, siehe https://nginx. rg/de/docs/http/websocket.html
+        proxy_http_version 1. ;
+        proxy_set_header Verbindung "Upgrade";
         proxy_set_header Upgrade $http_upgrade;
     }
 
     location / {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://127. .0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Nur wenn Sie den Standardhost
+# proxy_set_header Host 127 überschreiben müssen. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # X-Header sollten immer angegeben werden, wenn Anfragen an ASF
+        # Sie sind entscheidend für die korrekte Identifizierung der ursprünglichen IP, erlaubt ASF z. die eigentlichen Straftäter an Stelle Ihres nginx-Servers
+        # angeben erlaubt ASF die korrekte Auflösung der IP-Adressen von Benutzern die Anfragen stellen - nginx als Reverse-Proxy
+        # Nicht spezifizieren führt dazu, dass ASF Ihre nginx als Client behandelt - nginx wird in diesem Fall als traditioneller Proxy fungieren,
+        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine wie ASF zu Hosten Sie möchten KnownNetworks höchstwahrscheinlich zusätzlich zu diesen
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_forangemessen setzen;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;

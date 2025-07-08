@@ -73,19 +73,19 @@ Algorithm    Hash                                  Path
 SHA512     F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-Auf diese Weise haben wir sichergestellt, dass alles, was in `SHA512SUMS` geschrieben wurde, mit den resultierenden Dateien übereinstimmt und diese nicht manipuliert wurden. Es ist jedoch noch nicht bewiesen, dass die `SHA512SUMS` Datei wirklich von uns kommt. There are two ways to verify that.
+Auf diese Weise haben wir sichergestellt, dass alles, was in `SHA512SUMS` geschrieben wurde, mit den resultierenden Dateien übereinstimmt und diese nicht manipuliert wurden. Es ist jedoch noch nicht bewiesen, dass die `SHA512SUMS` Datei wirklich von uns kommt. Es gibt zwei Möglichkeiten, dies zu überprüfen.
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+Der erste Weg, der ASF auch für den automatischen Update-Prozess verwendet ruft auf `https://asf einen Anruf zu unserem Backend-Server ab. ustArchi. et/Api/Checksum/{Version}/{Variant}` URL ersetzt `{Version}` durch ASF Versionsnummer, wie zum Beispiel `6. .4.3`und `{Variant}` mit Ihrer gewählten ASF-Variante, wie `generic` oder `linux-x64`. Sie finden die Prüfsumme in der JSON-Antwort, die Sie mit `SHA512SUMS` und/oder dem ASF-ZIP-Datei-Artefakt vergleichen sollten. Unser Server bietet Prüfsummen nur für die aktuelle **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** und **[Pre-Release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** Version von ASF, da nur die bestehenden ASFs jemals eine Aktualisierung erwägen werden.
 
 ```json
 {
-  "Result": "f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0c0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9",
+  "Result": "f605e573cc5e044dd6fadbc44f6643829d11360a2c6e4915b0b0b8f5227bc2a257568a014d3a2c0612fa73907641d0cea455138d2e5a97186a0b417abad45ed9",
   "Message": "OK",
-  "Success": true
+  "Erfolg": true
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+Der zweite Weg beinhaltet die Verwendung der gebündelten `SHA512SUMS.sign` Datei, die digitale PGP-Signatur enthält, die die Authentizität von `SHA512SUMS` nachweist. Da sowohl Artefakte als auch Signatur als Teil des Build-Prozesses erzeugt werden es garantiert keine Integrität, wenn GitHub kompromittiert wird (weshalb wir unseren eigenen unabhängigen Server zu Überprüfungszwecken verwenden). aber es ist ausreichend, wenn du ASF von unbekannter Quelle heruntergeladen hast und du sicherstellen möchtest, dass es ein gültiges Artefakt unseres GitHub Release-Prozesses ist statt sicherzustellen, dass GitHub nicht vollständig kompromittiert wurde.
 
 Wir können das `gpg`-Dienstprogramm für diesen Zweck verwenden, sowohl auf **[Linux](https://gnupg.org/download/index.html)** und **[Windows](https://gpg4win.org)** (ändern Sie den Befehl `gpg` in `gpg.exe` unter Windows).
 

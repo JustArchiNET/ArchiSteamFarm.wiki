@@ -53,5 +53,5 @@
 * **[🏗️ Σύνταξη](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 Οδηγίες συμβολής](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Άδεια](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 ανάπτυξη προσθέτων](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Κύκλος κυκλοφορίας](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

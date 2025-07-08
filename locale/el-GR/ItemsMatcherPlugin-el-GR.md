@@ -1,89 +1,89 @@
-# ItemsMatcherPlugin
+# Πρόσθετο ΑντικειμένουMatcherPlugin
 
-`ItemsMatcherPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that extends ASF with ASF STM listing features. In particular, this includes `PublicListing` in **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** and `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)**. ASF comes with `ItemsMatcherPlugin` bundled together with the release, therefore it's ready for usage right away.
+`ItemsMatcherPlugin` είναι επίσημο ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** που επεκτείνει το ASF με ASF STM λίστα χαρακτηριστικά. Ειδικότερα, αυτό περιλαμβάνει `PublicListing` στο **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** και `MatchActively` στο **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)**. Το ASF έρχεται με `ItemsMatcherPlugin` μαζί με την έκδοση, επομένως είναι έτοιμο για χρήση αμέσως.
 
 ---
 
-## `PublicListing`
+## `Λίστα Δημοσίευσης`
 
-Public listing, as the name implies, is listing of currently available ASF STM bots. It's located on **[our website](https://asf.justarchi.net/STM)**, managed automatically and used as a public service for both ASF users that make use of `MatchActively`, as well as ASF and non-ASF users for manual matching.
+Δημόσια καταχώρηση, όπως υποδηλώνει το όνομα, είναι η λίστα των διαθέσιμων ASF STM bots. Βρίσκεται στο **[της ιστοσελίδας μας](https://asf.justarchi.net/STM)**, διαχειρίζεται αυτόματα και χρησιμοποιείται ως δημόσια υπηρεσία και για τους δύο χρήστες ASF που κάνουν χρήση του `Matchtively`, καθώς και ASF και μη-ASF χρήστες για χειροκίνητη αντιστοίχιση.
 
-In order to be listed, you have a set of requirements to meet. At the minimum, you must have allowed `PublicListing` in `RemoteCommunication` (default setting), `SteamTradeMatcher` enabled in `TradingPreferences`, **[public inventory](https://steamcommunity.com/my/edit/settings)** privacy settings, an **[unrestricted](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** account and **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** active. Additional requirements include 2FA active since at least 15 days, last password change more than 5 days ago, lack of any account limitations like lockdowns, economical bans and trade bans. Naturally, you must also have at least one (tradable) item in your inventory from specified `MatchableTypes`, such as trading cards. In addition to that, bots with more than `500000` items are not accepted due to excessive overhead, we recommend to split your inventory across several accounts in this case.
+Για να εμφανιστεί, έχετε ένα σύνολο απαιτήσεων για να ανταποκριθείτε. Στο ελάχιστο, πρέπει να έχετε επιτρέψει `PublicListing` στο `RemoteCommunication` (προκαθορισμένη ρύθμιση), `SteamTradeMatcher` ενεργοποιημένο στο `TradingPreferences`, **[δημόσιες ρυθμίσεις απορρήτου](https://steamcommunity.com/my/edit/settings)** , ένας λογαριασμός **[χωρίς περιορισμούς](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** και **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** ενεργός. Οι πρόσθετες απαιτήσεις περιλαμβάνουν 2FA ενεργό από τουλάχιστον 15 ημέρες, τελευταία αλλαγή κωδικού πρόσβασης περισσότερο από 5 ημέρες πριν, έλλειψη περιορισμών λογαριασμού, όπως κλειδαριές, οικονομικές απαγορεύσεις και εμπορικές απαγορεύσεις. Φυσικά, πρέπει επίσης να έχετε τουλάχιστον ένα (εμπορεύσιμο) αντικείμενο στο απόθεμά σας από τους καθορισμένους τύπους `MatchableTypes`, όπως οι κάρτες συναλλαγών. Επιπλέον, τα bots με περισσότερα από `500000` δεν γίνονται δεκτά λόγω υπερβολικών γενικών εξόδων, συνιστούμε να διαχωρίσετε τα αποθέματά σας σε αρκετούς λογαριασμούς σε αυτή την περίπτωση.
 
-While `PublicListing` is enabled by default, please note that you will **not** be displayed on the website if you do not meet all of the requirements, especially `SteamTradeMatcher`, which isn't enabled by default. For people that do not meet the criteria, even if they kept `PublicListing` enabled, ASF doesn't communicate with the server in any way. Public listing is also compatible only with latest stable version of ASF and may refuse to display outdated bots, especially if they're missing core functionality that can be found only in newer versions.
+Ενώ το `PublicListing` είναι ενεργοποιημένο από προεπιλογή, παρακαλούμε να σημειώσετε ότι θα εμφανιστεί στην ιστοσελίδα **όχι** αν δεν πληρούν όλες τις απαιτήσεις, ειδικά `SteamTradeMatcher`, το οποίο δεν είναι ενεργοποιημένο από προεπιλογή. Για άτομα που δεν πληρούν τα κριτήρια, ακόμη και αν διατηρούν ενεργοποιημένη την `PublicListing` , το ASF δεν επικοινωνεί με τον διακομιστή με κανένα τρόπο. Η δημόσια λίστα είναι επίσης συμβατή μόνο με την τελευταία σταθερή έκδοση του ASF και μπορεί να αρνηθεί να εμφανίσει ξεπερασμένα bots, ειδικά αν λείπουν βασικές λειτουργίες που μπορούν να βρεθούν μόνο σε νεότερες εκδόσεις.
 
 ### Πως ακριβώς λειτουργεί
 
-ASF sends initial data once after logging in, that contains all properties public listing makes use of. Then, every 10 minutes ASF sends one, very tiny "heartbeat" request that notifies our server that the bot is still up and running. If for some reason the heartbeat didn't arrive, for example due to networking issues, then ASF will retry sending it each minute, until server registers it. This way our server knows precisely which bots are still running and ready to accept trade offers. ASF will also send initial announcement on as-needed basis, for example if it detects that our inventory has changed since the previous one.
+ASF στέλνει αρχικά δεδομένα μία φορά μετά τη σύνδεση, που περιέχει όλες τις ιδιότητες δημόσια λίστα κάνει χρήση του. Στη συνέχεια, κάθε 10 λεπτά το ASF στέλνει ένα, πολύ μικρό "καρδιακό παλμό" αίτημα που ειδοποιεί το διακομιστή μας ότι το bot είναι ακόμα σε λειτουργία και λειτουργεί. Αν για κάποιο λόγο η καρδιά δεν έφτασε, για παράδειγμα λόγω θεμάτων δικτύωσης, τότε το ASF θα προσπαθήσει να το στείλει ξανά κάθε λεπτό, μέχρι ο διακομιστής να το καταγράψει. Με αυτόν τον τρόπο ο διακομιστής μας γνωρίζει ακριβώς ποια bots εξακολουθούν να λειτουργούν και είναι έτοιμα να δεχτούν εμπορικές προσφορές. Η ASF θα αποστείλει επίσης την αρχική ανακοίνωση σε βάση που απαιτείται, για παράδειγμα εάν διαπιστώσει ότι η απογραφή μας έχει αλλάξει από την προηγούμενη.
 
-We display all ASF 2FA+STM accounts that were active in the **last 15 minutes**. Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
+Εμφανίζουμε όλους τους λογαριασμούς ASF 2FA+STM που ήταν ενεργοί στο **τελευταία 15 λεπτά**. Οι χρήστες ταξινομούνται ανάλογα με τη σχετική χρησιμότητά τους - `MatchEverything` bots που εμφανίζονται με `Any` banner που δέχονται και τις 1:1 συναλλαγές, τότε τα μοναδικά παιχνίδια μετρούν, και τελικά τα στοιχεία μετρούν.
 
 ### API
 
-ASF STM listing only accepts ASF bots for time being. There is no way to list third-party bots on our listing for now, as we can't review their code easily and ensure they meet our entire trading logic. Participation in the listing therefore requires latest stable ASF version, although it can run with custom **[plugins](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**.
+Η λίστα ASF STM δέχεται μόνο ρομπότ για την ώρα. Δεν υπάρχει τρόπος να απαριθμήσουμε ρομπότ τρίτων στην καταχώρισή μας για τώρα, καθώς δεν μπορούμε να αναθεωρήσουμε τον κώδικά τους εύκολα και να διασφαλίσουμε ότι πληρούν ολόκληρη τη λογική συναλλαγών μας. Συνεπώς, η συμμετοχή στην λίστα απαιτεί την τελευταία σταθερή έκδοση ASF, αν και μπορεί να τρέξει με προσαρμοσμένα πρόσθετα **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**.
 
-For consumers of the listing, we have a very simple **[`/Api/Listing/Bots`](https://asf.justarchi.net/Api/Listing/Bots)** endpoint that you can use. It includes all the data we have, apart from inventories of users which are part of `MatchActively` feature exclusively.
+Για τους καταναλωτές της λίστας, έχουμε ένα πολύ απλό **[`/Api/Listing/Bots`](https://asf.justarchi.net/Api/Listing/Bots)** τελικό σημείο που μπορείτε να χρησιμοποιήσετε. Περιλαμβάνει όλα τα δεδομένα που έχουμε, εκτός από τα αποθέματα των χρηστών που αποτελούν μέρος της λειτουργίας `MatchActively` αποκλειστικά.
 
-### Privacy policy
+### Πολιτική απορρήτου
 
-If you agree to being listed in our listing, by enabling `SteamTradeMatcher` and not refusing `PublicListing`, as specified above, we'll temporarily store some of your Steam account details on our server in order to provide the expected functionality.
+Αν συμφωνείτε να εγγραφείτε στην καταχώρισή μας, ενεργοποιώντας το `SteamTradeMatcher` και μην απορρίψετε την `PublicListing`, όπως ορίζεται παραπάνω, θα αποθηκεύσουμε προσωρινά μερικά από τα στοιχεία του λογαριασμού Steam στο διακομιστή μας προκειμένου να παρέχουμε την αναμενόμενη λειτουργικότητα.
 
-Public info (exposed by Steam to every interested party) includes:
-- Your Steam identificator (in 64-bit form, for generating links)
-- Your nickname (for display purposes)
-- Your avatar (hash, for display purposes)
+Δημόσιες πληροφορίες (που εκτίθενται από το Steam σε κάθε ενδιαφερόμενο μέρος) περιλαμβάνουν:
+- Το αναγνωριστικό Steam σας (σε μορφή 64-bit, για τη δημιουργία δεσμών)
+- Το ψευδώνυμό σας (για σκοπούς προβολής)
+- Το avatar σας (hash, για σκοπούς οθόνης)
 
-Conditionally public info (exposed by Steam to every interested party if you meet listing requirements) includes:
-- Your **[inventory](https://steamcommunity.com/my/inventory/#753_6)** (so people can use `MatchActively` against your items).
+Υπό όρους δημόσιες πληροφορίες (εκτίθενται από το Steam σε κάθε ενδιαφερόμενο μέρος, εάν πληρούν τις απαιτήσεις καταχώρησης) περιλαμβάνει:
+- Το **[απόθεμα σας](https://steamcommunity.com/my/inventory/#753_6)** (έτσι ώστε οι άνθρωποι να μπορούν να χρησιμοποιούν `MatchActively` ενάντια στα αντικείμενα σας).
 
-Private info (selected data required for providing the functionality) includes:
-- Your **[trading token](https://steamcommunity.com/my/tradeoffers/privacy)** (so people outside of your friendlist can send you trades)
-- Your `MatchableTypes` setting (for display purposes and matching)
-- Your `MatchEverything` setting (for display purposes and matching)
-- Your `MaxTradeHoldDuration` setting (so other people know whether you're willing to accept their trades)
+Ιδιωτικές πληροφορίες (επιλεγμένα δεδομένα που απαιτούνται για την παροχή της λειτουργικότητας) περιλαμβάνουν:
+- Το **[σας κάνει συναλλαγές με το διακριτικό](https://steamcommunity.com/my/tradeoffers/privacy)** (έτσι οι άνθρωποι έξω από τη λίστα φίλων σας μπορούν να σας στέλνουν συναλλαγές)
+- Η ρύθμιση `MatchableTypes` σας (για σκοπούς εμφάνισης και αντιστοιχίας)
+- Η ρύθμιση `MatchEverything` σας (για σκοπούς εμφάνισης και αντιστοιχίας)
+- Η ρύθμιση `MaxTradeHoldDuration` (έτσι ώστε άλλοι άνθρωποι να γνωρίζουν αν είστε πρόθυμοι να αποδεχτούν τις συναλλαγές τους)
 
-Your data is stored for a maximum of two weeks since you stop using (announcing on) our listing, and automatically deleted after that period.
-
----
-
-## `MatchActively`
-
-`MatchActively` setting is active version of **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** including interactive matching in which the bot will send trades to other people. It can work standalone, or together with `SteamTradeMatcher` setting. This feature requires `LicenseID` to be set, as it uses third-party server and paid resources to operate.
-
-In order to make use of that option, you have a set of requirements to meet. At the minimum, you must have an **[unrestricted](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** account, **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** active and at least one valid type in `MatchableTypes`, such as trading cards. Additional requirements include 2FA active since at least 15 days, last password change more than 5 days ago, lack of any account limitations like lockdowns, economical bans and trade bans.
-
-If you meet all of the requirements above, ASF will periodically communicate with our **[public ASF STM listing](#publiclisting)** in order to actively match bots that are currently available.
-
-During matching, ASF bot will fetch its own inventory, then communicate with our server with it to find all possible `MatchableTypes` matches from other, currently available bots. Thanks to communicating directly with our server, this process requires a single request and we have immediate information whether any available bot offers something interesting for us - if match is found, ASF will send and confirm trade offer automatically.
-
-This module is supposed to be transparent. Matching will start in approximately `1` hour since ASF start, and will repeat itself each `6` hours (if needed). `MatchActively` feature is aimed to be used as a long-run, periodical measure to ensure that we're actively heading towards sets completion, however, people that are not running ASF 24/7 may also consider using a `match` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. The target users of this module are primary accounts and "stash" alt accounts, although it can be used by any bot that is not set to `MatchEverything`. In addition to that, bots with more than `500000` items are not accepted for matching due to excessive overhead, we recommend to split your inventory across several accounts in this case.
-
-ASF does its best to minimize the amount of requests and pressure generated by using this option, while at the same time maximizing efficiency of matching to the upper limit. The exact algorithm of choosing the bots to match and otherwise organize the whole process, is ASF's implementation detail and can change in regards to feedback, situation and possible future ideas.
-
-The current version of the algorithm makes ASF prioritize `Any` bots first, especially those with better diversity of games that their items are from. When running out of `Any` bots, ASF will move on to the `Fair` ones upon same diversity rule. ASF will try to match every available bot at least once, to ensure that we're not missing on a possible set progress.
-
-`MatchActively` takes into account bots that you blacklisted from trading through `tbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** and will not attempt to actively match them. This can be used for telling ASF which bots it should never match, even if they'd have potential dupes for us to use.
-
-ASF will also do its best to ensure that the trade offers are going through. On the next run, which normally happens in 6 hours, ASF will cancel any pending trade offers that still weren't accepted, and deprioritize steamIDs taking part in them to hopefully prefer more active bots first. Still, if deprioritized bots are the last ones that have the match we need, we'll still attempt to match them (again).
+Τα δεδομένα σας αποθηκεύονται το πολύ για δύο εβδομάδες από τη στιγμή που σταματάτε να χρησιμοποιείτε την καταχώρισή μας (ανακοινώνετε), και διαγράφονται αυτόματα μετά την περίοδο αυτή.
 
 ---
 
-### Why do I need a `LicenseID` to use `MatchActively`? Wasn't it free before?
+## `Ταιριάζει`
 
-ASF is, and remains, free and open-source, as it was established at the start of the project back in October 2015. Source code of `ItemsMatcher` plugin and therefore `MatchActively` feature is available in our repository, while ASF program is entirely non-commercial, we do not earn anything from contributions to it, building or publishing. Over those past 7+ years ASF has received tremendous amount of development, and it's still being improved and enhanced with every monthly stable release mostly by a single person, **[JustArchi](https://github.com/JustArchi)** - with no strings attached. The only funding we receive is from non-obligatory donations that come from our users.
+Η ρύθμιση `MatchActively` είναι ενεργή έκδοση του **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** συμπεριλαμβανομένης της διαδραστικής αντιστοίχισης στην οποία το bot θα στείλει συναλλαγές σε άλλους ανθρώπους. Μπορεί να λειτουργήσει μεμονωμένα, ή μαζί με τη ρύθμιση `SteamTradeMatcher`. Αυτό το χαρακτηριστικό απαιτεί `LicenseID` για να οριστεί, καθώς χρησιμοποιεί διακομιστή τρίτων και πληρωμένους πόρους για να λειτουργήσει.
 
-For a very long time, until October 2022, `MatchActively` feature was part of ASF core and available for everyone to use. In October 2022, Valve, the company behind Steam, has put very severe rate limits on fetching inventories of other bots - which rendered previous functionality entirely broken, with no possibility of a solution to resolve this problem. Therefore, due to the fact that the feature has became entirely defunct with no chance of being fixed, it had to be removed from ASF core as obsolete.
+Για να χρησιμοποιήσετε αυτή την επιλογή, έχετε ένα σύνολο απαιτήσεων για να ανταποκριθείτε. Στο ελάχιστο, θα πρέπει να έχετε λογαριασμό **[χωρίς περιορισμούς](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** , **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** ενεργό και τουλάχιστον ένας έγκυρος τύπος στο `MatchableTypes`, όπως οι εμπορικές κάρτες. Οι πρόσθετες απαιτήσεις περιλαμβάνουν 2FA ενεργό από τουλάχιστον 15 ημέρες, τελευταία αλλαγή κωδικού πρόσβασης περισσότερο από 5 ημέρες πριν, έλλειψη περιορισμών λογαριασμού, όπως κλειδαριές, οικονομικές απαγορεύσεις και εμπορικές απαγορεύσεις.
 
-`MatchActively` was resurrected as part of official `ItemsMatcher` plugin that further enhances ASF with active cards matching functionality. Resurrecting `MatchActively` feature required from us **extraordinary amount of work** to create ASF backend, entirely new service hosted on a server, with more than a hundred of paid proxies attached for resolving inventories, all exclusively to allow ASF clients to make use of `MatchActively` like before. Due to the amount of work involved, as well as resources that are not free and require to be paid on monthly basis by us (domain, server, proxies), we've decided to offer this functionality to our sponsors, that is, people that already support ASF project on monthly basis, thanks to whom we can make those paid resources available.
+Εάν πληροίτε όλες τις παραπάνω απαιτήσεις, Το ASF θα επικοινωνεί περιοδικά με τη δημόσια λίστα **[ASF STM](#publiclisting)** προκειμένου να ταιριάζει ενεργά με bots που είναι διαθέσιμα αυτή τη στιγμή.
 
-Our goal isn't to profit from it, but rather, cover the **monthly costs** that are exclusively linked with offering this option - that's why we offer it basically for nothing, but we do have to charge a little for it as we can't pay hundreds of dollars from our own pockets each month, just to make it available for you. We're not really in a position to discuss the price either, it's Valve that forced those costs upon us, and the alternative is to not have such feature available at all, which of course applies if you decide, for whatever reason, that you can't justify using our plugin on those terms.
+Κατά τη διάρκεια του ταιριάσματος, το ASF bot θα συγκεντρώσει το δικό του απόθεμα, στη συνέχεια, επικοινωνούν με το διακομιστή μας για να βρείτε όλα τα πιθανά `MatchableTypes` ταιριάζουν από άλλα, επί του παρόντος διαθέσιμα bots. Χάρη στην απευθείας επικοινωνία με τον διακομιστή μας, αυτή η διαδικασία απαιτεί ένα ενιαίο αίτημα και έχουμε άμεση πληροφόρηση κατά πόσον οποιοδήποτε διαθέσιμο bot προσφέρει κάτι ενδιαφέρον για εμάς - αν ο αγώνας βρεθεί, ASF θα στείλει και να επιβεβαιώσει την προσφορά συναλλαγών αυτόματα.
 
-In any case, we understand that `MatchActively` is not for everybody, and we hope that you also understand why we can't offer it for free.
+Αυτή η ενότητα υποτίθεται ότι είναι διαφανής. Matching will start in approximately `1` hour since ASF start, and will repeat itself each `6` hours (if needed). Η λειτουργία `MatchActively` έχει ως στόχο να χρησιμοποιηθεί ως μακροπρόθεσμο, περιοδικό μέτρο για να διασφαλίσουμε ότι οδεύουμε ενεργά προς την ολοκλήρωση των συνόρων, Ωστόσο, άτομα που δεν εκτελούν το ASF 24/7 μπορούν επίσης να εξετάσουν τη χρήση εντολής `match` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Οι χρήστες προορισμού αυτής της ενότητας είναι πρωτογενείς λογαριασμοί και "stash" alt λογαριασμούς, αν και μπορεί να χρησιμοποιηθεί από οποιοδήποτε bot που δεν έχει οριστεί σε `MatchEverything`. Επιπλέον, τα bots με περισσότερα από `500000` δεν γίνονται δεκτά για αντιστοίχιση λόγω υπερβολικών γενικών εξόδων, συνιστούμε να διαχωρίσετε τα αποθέματά σας σε αρκετούς λογαριασμούς σε αυτή την περίπτωση.
+
+Το ASF κάνει ό,τι καλύτερο μπορεί για να ελαχιστοποιήσει την ποσότητα των αιτημάτων και της πίεσης που δημιουργούνται με τη χρήση αυτής της επιλογής, ενώ ταυτόχρονα μεγιστοποιεί την αποτελεσματικότητα της αντιστοίχισης με το ανώτερο όριο. Ο ακριβής αλγόριθμος της επιλογής των bots που ταιριάζουν και αλλιώς οργανώνουν ολόκληρη τη διαδικασία, είναι λεπτομέρεια εφαρμογής του ASF και μπορεί να αλλάξει σε σχέση με την ανατροφοδότηση, την κατάσταση και πιθανές μελλοντικές ιδέες.
+
+Η τρέχουσα έκδοση του αλγορίθμου κάνει το ASF να δίνει προτεραιότητα `Any` bots πρώτα, ειδικά εκείνοι με καλύτερη ποικιλομορφία των παιχνιδιών από τα στοιχεία τους. Όταν τελειώσετε με `Any` bots, το ASF θα κινηθεί στο `Fair` με τον ίδιο κανόνα ποικιλομορφίας. Το ASF θα προσπαθήσει να ταιριάξει με κάθε διαθέσιμο bot τουλάχιστον μία φορά, για να εξασφαλίσει ότι δεν μας λείπει μια πιθανή καθορισμένη πρόοδο.
+
+`MatchActively` λαμβάνει υπόψη τα bots που κάνετε μαύρη λίστα συναλλαγών μέσω της εντολής `tbadd` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** και δεν θα προσπαθήσει να τα ταιριάζει ενεργά. Αυτό μπορεί να χρησιμοποιηθεί για την αφήγηση του ASF ποια bots δεν θα πρέπει ποτέ να ταιριάζει, ακόμη και αν θα έχουν πιθανές ανοησίες για εμάς να χρησιμοποιήσουμε.
+
+Η ASF θα καταβάλει επίσης κάθε δυνατή προσπάθεια για να διασφαλίσει ότι οι εμπορικές προσφορές θα εγκριθούν. Στην επόμενη εκτέλεση, η οποία συνήθως συμβαίνει σε 6 ώρες, το ASF θα ακυρώσει τυχόν εκκρεμείς προσφορές συναλλαγών που ακόμα δεν έγιναν αποδεκτές, and deprioritize steamIDs taking part in them to hope prefer more active bots first. Ακόμα, αν τα deprioritized bots είναι τα τελευταία που έχουν τον αγώνα που χρειαζόμαστε, θα προσπαθήσουμε ακόμα να τα ταιριάξουμε (ξανά).
 
 ---
 
-### How can I get an access?
+### Γιατί χρειάζομαι `LicenseID` για να χρησιμοποιήσω `Matchtively`? Δεν ήταν δωρεάν πριν?
 
-`ItemsMatcher` is offered as part of monthly $5+ sponsor tier on **[JustArchi's GitHub](https://github.com/sponsors/JustArchi)**. It's also possible to become one-time sponsor, although in this case the license will be valid only for a month (with possibility of extension in the same way). Once you become a sponsor of $5 tier (or higher), read **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#licenseid)** section to obtain and fill `LicenseID`. Afterwards, you only need to enable `MatchActively` in `TradingPreferences` of your chosen bot.
+Το ASF είναι, και παραμένει, ελεύθερο και ανοικτού κώδικα, όπως ιδρύθηκε στην αρχή του έργου τον Οκτώβριο του 2015. Πηγαίος κώδικας `ItemsMatcher` plugin και επομένως `MatchActively` χαρακτηριστικό είναι διαθέσιμο στο αποθετήριό μας, ενώ το πρόγραμμα ASF είναι εντελώς μη εμπορικό, δεν κερδίζουμε τίποτα από συνεισφορές σε αυτό, κτίριο ή δημοσίευση. Τα τελευταία 7+ χρόνια η ASF έχει λάβει τεράστια ανάπτυξη, και εξακολουθεί να βελτιώνεται και να ενισχύεται με κάθε μηνιαία σταθερή κυκλοφορία κυρίως από ένα μόνο άτομο, **[JustArchi](https://github.com/JustArchi)** - χωρίς συμβολοσειρές συνδεδεμένες. Η μόνη χρηματοδότηση που λαμβάνουμε είναι από μη υποχρεωτικές δωρεές που προέρχονται από τους χρήστες μας.
 
-The license allows you to send limited amount of requests to the server. $5 tier allows you to use `MatchActively` for one bot account (4 requests daily), and every additional $5 adds two more bot accounts (8 requests daily). For example, if you want to run it on three accounts, that'll be covered by $10 tier and higher.
+Για πολύ μεγάλο χρονικό διάστημα, μέχρι τον Οκτώβριο του 2022, το χαρακτηριστικό `MatchActively` ήταν μέρος του πυρήνα του ASF και διαθέσιμο για όλους να χρησιμοποιήσουν. Τον Οκτώβριο του 2022, η Valve, η εταιρεία πίσω από το Steam, έχει θέσει πολύ σοβαρά όρια ρυθμού για την ανάκτηση των αποθεμάτων των άλλων bots - η οποία έδωσε προηγούμενη λειτουργικότητα εντελώς σπασμένα, χωρίς δυνατότητα λύσης για την επίλυση αυτού του προβλήματος. Ως εκ τούτου, λόγω του γεγονότος ότι το χαρακτηριστικό έχει γίνει εντελώς defunct χωρίς πιθανότητα να είναι σταθερή, έπρεπε να αφαιρεθεί από τον πυρήνα ASF ως παρωχημένο.
+
+`MatchActively` αναστήθηκε ως μέρος του επίσημου plugin `ItemsMatcher` που ενισχύει περαιτέρω το ASF με ενεργές κάρτες που ταιριάζουν λειτουργικότητα. Resurrecting `MatchActively` feature required from us **extraordinary amount of work** to create ASF backend, entirely new service hosted on a server, with more than a hundred of paid proxies attached for resolving inventories, all exclusively to allow ASF clients to make use of `MatchActively` like before. Λόγω του όγκου της εργασίας που εμπλέκονται, καθώς και πόρους που δεν είναι δωρεάν και απαιτούν να καταβάλλονται σε μηνιαία βάση από εμάς (τομέα, διακομιστής, proxies), έχουμε αποφασίσει να προσφέρουμε αυτή τη λειτουργικότητα στους χορηγούς μας, δηλαδή, άτομα που ήδη υποστηρίζουν το πρόγραμμα ASF σε μηνιαία βάση, χάρη στους οποίους μπορούμε να διαθέσουμε αυτούς τους πληρωμένους πόρους.
+
+Our goal isn't to profit from it, but rather, cover the **monthly costs** that are exclusively linked with offering this option - that's why we offer it basically for nothing, but we do have to charge a little for it as we can't pay hundreds of dollars from our own pockets each month, just to make it available for you. Δεν είμαστε σε θέση να συζητήσουμε ούτε την τιμή, είναι η Valve που ανάγκασε αυτά τα κόστη επάνω μας, και η εναλλακτική λύση είναι να μην έχουν τέτοια δυνατότητα διαθέσιμη καθόλου, το οποίο φυσικά ισχύει αν αποφασίσετε, για οποιονδήποτε λόγο, ότι δεν μπορείτε να δικαιολογήσετε τη χρήση μας plugin με αυτούς τους όρους.
+
+Σε κάθε περίπτωση, καταλαβαίνουμε ότι `MatchActively` δεν είναι για όλους, και ελπίζουμε ότι θα καταλάβετε επίσης γιατί δεν μπορούμε να το προσφέρουμε δωρεάν.
+
+---
+
+### Πώς μπορώ να πάρω μια πρόσβαση?
+
+`ItemsMatcher` προσφέρεται ως μέρος της μηνιαίας βαθμίδας $5+ χορηγών στο **[GitHub](https://github.com/sponsors/JustArchi)** του JustArchi. Είναι επίσης δυνατό να γίνετε χορηγός μιας φοράς, αν και σε αυτή την περίπτωση η άδεια θα ισχύει μόνο για ένα μήνα (με δυνατότητα επέκτασης με τον ίδιο τρόπο). Μόλις γίνετε χορηγός $5 βαθμίδας (ή υψηλότερη), διαβάστε την ενότητα **[διαμόρφωση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#licenseid)** για να αποκτήσετε και να συμπληρώσετε `LicenseID`. Στη συνέχεια, χρειάζεται μόνο να ενεργοποιήσετε το `MatchActively` στο `TradingPreferences` του επιλεγμένου σας bot.
+
+Η άδεια σας επιτρέπει να στείλετε περιορισμένο αριθμό αιτήσεων στο διακομιστή. $5 βαθμίδα σας επιτρέπει να χρησιμοποιήσετε `MatchActively` για έναν λογαριασμό bot (4 αιτήσεις καθημερινά), και κάθε επιπλέον $5 προσθέτει δύο επιπλέον λογαριασμούς bot (8 αιτήσεις ημερησίως). Για παράδειγμα, αν θέλετε να το εκτελέσετε σε τρεις λογαριασμούς, αυτό θα καλυφθεί από $10 tier και υψηλότερα.

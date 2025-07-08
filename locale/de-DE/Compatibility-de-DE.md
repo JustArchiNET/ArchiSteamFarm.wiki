@@ -40,7 +40,7 @@ ASF ist derzeit in folgenden betriebsystemspezifischen Varianten verfügbar:
 
 Selbst wenn Sie kein betriebssystemspezifisches Paket für Ihre Betriebssystem-Architektur-Kombination zur Auswahl haben, können Sie natürlich jederzeit selbst die entsprechende .NET Runtime installieren und die generische ASF-Version ausführen, was auch der Hauptgrund dafür ist, dass diese überhaupt existiert. Der generische ASF-Build ist plattformunabhängig und läuft auf jeder Plattform, die eine funktionierende .NET Runtime hat. Wichtig ist: ASF benötigt die .NET Runtime und nicht ein bestimmtes Betriebssystem oder eine bestimmte Architektur. Wenn Sie zum Beispiel ein 32-Bit-Windows verwenden, dann können Sie trotz der fehlenden dedizierten `win-x86` ASF-Version immer noch das .NET SDK in der `win-x86`-Version installieren und die generische ASF-Version problemlos ausführen. Wir können nicht jede Kombination aus Betriebssystem und Architektur ansprechen, die existiert und von jemandem verwendet wird, also müssen wir irgendwo eine Grenze ziehen. Ein gutes Beispiel für diese Grenze ist x86, da es sich um eine veraltete Architektur seit mindestens 2004 handelt.
 
-For a complete list of all supported platforms and OSes by .NET 9.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Eine vollständige Liste aller unterstützten Plattformen und Betriebssysteme von .NET 9.0 finden Sie unter **[Versionshinweise](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Wenn Sie ein betriebssystemspezifisches Paket verwenden, müssen Sie sich keine 
 
 Falls Sie dennoch das **generische** ASF-Paket ausprobieren möchten, dann müssen Sie unbedingt sicherstellen, dass die installierte .NET Runtime die von ASF benötigte Plattform unterstützt.
 
-ASF as a program is targeting **.NET 9.0** (`net9.0`) right now, but it may target newer platform in the future. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Die generische ASF-Variante kann den Start verweigern, wenn die installierte Laufzeitumgebung älter ist als die minimale Runtime, die während der Kompilierung bekannt ist.
+ASF als Programm zielt auf **.NET 9.0** (`net9.`) gerade jetzt, aber es kann in Zukunft eine neuere Plattform ansprechen. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Die generische ASF-Variante kann den Start verweigern, wenn die installierte Laufzeitumgebung älter ist als die minimale Runtime, die während der Kompilierung bekannt ist.
 
 Im Zweifelsfall sollten Sie überprüfen, was unsere **[kontinuierliche Integration](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** für die Kompilierung und Bereitstellung von ASF-Versionen auf GitHub verwendet. Sie können `dotnet --info` in jedem Build als Teil des .NET Verifizierungsschritts finden.

@@ -6,7 +6,7 @@ La licenza di ASF è molto permissiva, ed hai l'autorizzazione di fare molto di 
 
 > Con il software puoi fare quello che più ti piace, purchè tu includa la seguente didascalia. Questa licenza permissiva contiene una licenza brevettuale rilasciata dai contributori del codice.
 
-By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
+Indicando che ASF è concesso in licenza sotto **[Apache License 2.](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, ci riferiamo al progetto principale **solo**, compreso il suo codice sorgente, senza fare alcuna dichiarazione su altri progetti che ASF fa uso di (soprattutto biblioteche, strumenti, quadri e frontend, come **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), che sono tipicamente concessi in licenza con termini diversi.
 
 -----
 

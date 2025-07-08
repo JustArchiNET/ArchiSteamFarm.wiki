@@ -1,52 +1,58 @@
 # Tranzacționare
 
-ASF include suport pentru tranzacții Steam non-interactive (offline). Atât primirea (acceptarea/declinul), cât și trimiterea de tranzacții sunt disponibile imediat și nu necesită configurație specială, dar evident necesita un cont Steam nelimitat (cel care a cheltuit deja 5$ în magazin). Only limited trading functionality is available for restricted accounts.
+ASF include suport pentru tranzacții Steam non-interactive (offline). Atât primirea (acceptarea/declinul), cât și trimiterea de tranzacții sunt disponibile imediat și nu necesită configurație specială, dar evident necesita un cont Steam nelimitat (cel care a cheltuit deja 5$ în magazin). Doar funcționalitatea limitată de tranzacționare este disponibilă pentru conturi restricționate.
 
 ---
 
 ## Logica
 
-ASF va accepta întotdeauna toate tranzacțiile, indiferent de articole, trimise de la utilizatorul cu acces `Master` (sau mai mare) la bot. This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
+ASF va accepta întotdeauna toate tranzacțiile, indiferent de articole, trimise de la utilizatorul cu acces `Master` (sau mai mare) la bot. Acest lucru permite nu numai jefuirea cu ușurință a cartelelor cu aburi cultivate de roboți, dar de asemenea permite administrarea cu ușurință a obiectelor Steam care bot stash-uri în inventar - inclusiv a celor din alte jocuri (cum ar fi CS:GO).
 
-ASF va respinge oferta de tranzacționare, indiferent de conținut, de la orice utilizator (non-master) care este pe lista neagră din modulul de tranzacționare. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Aceasta ar trebui să funcţioneze ca o alternativă la blocarea standard a utilizatorilor oferită de Steam - utilizaţi cu precauţie.
+ASF va respinge oferta de tranzacționare, indiferent de conținut, de la orice utilizator (non-master) care este pe lista neagră din modulul de tranzacționare. Lista neagră este stocată în denumirea standard `BotName. b` bază de date, și poate fi gestionată prin `tb`, Comenzi</a></strong> `tbadd` și `tbrm` **
+
+. Aceasta ar trebui să funcţioneze ca o alternativă la blocarea standard a utilizatorilor oferită de Steam - utilizaţi cu precauţie.</p> 
 
 ASF va accepta toate tranzacțiile de tip `loot` trimise între boți, cu excepția cazului în care `DontAcceptBotTrades` este specificat în `TradingPreferences`. Pe scurt, valoarea implicită pentru `TradingPreferences` de `None` va determina ASF să accepte automat tranzacții de la utilizator cu acces `Master` la bot (explicat mai sus), precum și toate donațiile de la alți roboți care participă la procesul ASF.
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Folosind asta, așa cum implică numele, va dezactiva toate funcționalitățile legate de parcarea de tranzacții primite, care include deasupra logicii, precum și toate caracteristicile suplimentare disponibile mai jos care depind de reacția la oferta comercială de intrare. Deoarece setările implicite sunt deja neinvazive, ar trebui să luați în considerare utilizarea acestei opțiuni numai dacă nu aveți absolut nicio intenție din partea ASF de a face ceva legat de tranzacțiile primite.
 
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
+Este posibil să dezactivezi tranzacțiile cu donații de la alți boți, prin `DontAcceptBotTrades` în `TradingPreferences`.
 
-When you enable `AcceptDonations` in your `TradingPreferences`, ASF will also accept any donation trade - a trade in which bot account is not losing any items. This property affects only non-bot accounts, as bot accounts are affected by `DontAcceptBotTrades`. `AcceptDonations` allows you to easily accept donations from other people, and also bots that are not taking part in ASF process.
+Când activezi `AcceptDonations` în `TradingPreferences`, ASF va accepta, de asemenea, orice tranzacție de donație - o tranzacție în care contul de bot nu pierde niciun element. Această proprietate afectează numai conturile non-bot, deoarece conturile de bot sunt afectate de `DontAcceptBotTrades`. `AcceptDonațiile` îți permit să accepți cu ușurință donații de la alte persoane, dar și boți care nu participă la procesul ASF.
 
-It's nice to note that `AcceptDonations` doesn't require **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, as there is no confirmation needed if we're not losing any items.
+Este frumos să reții că `AcceptDonations` nu necesită **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, pentru că nu este necesară confirmarea dacă nu pierdem niciun obiect.
 
-You can also further customize ASF trading capabilities by modifying `TradingPreferences` accordingly. One of the main `TradingPreferences` features is `SteamTradeMatcher` option which will cause ASF to use built-in logic for accepting trades that help you complete missing badges, which is especially useful in cooperation with public listing of **[SteamTradeMatcher](https://www.steamtradematcher.com)**, but can also work without it. It's further described below.
+De asemenea, poți personaliza în continuare capacitățile de tranzacționare ASF prin modificarea `TradingPreferences` în consecință. Una dintre funcțiile principale `TradingPreferences` este opțiunea `SteamMatcher` care va determina ASF să utilizeze logica încorporată pentru acceptarea tranzacțiilor care vă ajută să completați insignele lipsă, care este utilă în special în cooperare cu listarea publică **[SteamMatcher](https://www.steamtradematcher.com)**, dar care poate funcționa și fără aceasta. Este descris în continuare mai jos.
+
+
 
 ---
 
+
+
 ## `SteamTradeMatcher`
 
-When `SteamTradeMatcher` is active, ASF will use quite complex algorithm of checking if trade passes STM rules and is at least neutral towards us. The actual logic is following:
+Când `SteamTradeMatcher` este activ, ASF va utiliza un algoritm destul de complex pentru a verifica dacă tranzacția trece de regulile STM și este cel puțin neutră față de noi. Logica reală este următoarea:
 
-- Reject the trade if we're losing anything but item types specified in our `MatchableTypes`.
-- Reject the trade if we're not receiving at least the same number of items on per-game, per-type and per-rarity basis.
-- Reject the trade if user asks for special Steam summer/winter sale cards, and has a trade hold.
-- Reject the trade if trade hold duration exceeds `MaxTradeHoldDuration` global config property.
-- Reject the trade if we don't have `MatchEverything` set, and it's worse than neutral for us.
-- Accept the trade if we didn't reject it through any of the points above.
+- Respinge tranzacționarea dacă pierdem ceva în afară de tipurile de obiecte specificate în `MatchableTypes`.
+- Respinge tranzacția dacă nu primim cel puțin același număr de obiecte pentru fiecare joc, pentru fiecare tip și per raritate.
+- Respingeți tranzacționarea dacă utilizatorul cere carduri speciale de vânzare Steam vară/iarnă, și are un card de tranzacționare.
+- Respingeți tranzacția în cazul în care durata de păstrare a tranzacției depășește `MaxTradeHoldDuration` proprietatea globală de configurare.
+- Respinge tranzacția dacă nu avem `PotrichEverything` setat, și este mai rău decât neutru pentru noi.
+- Acceptați comerțul dacă nu l-am respins prin niciunul dintre punctele de mai sus.
 
-It's nice to note that ASF also supports overpaying - the logic will work properly when user is adding something extra to the trade, as long as all above conditions are met.
+Este frumos să rețineți că ASF suportă și plata excesivă - logica va funcționa corect atunci când utilizatorul adaugă ceva în plus la tranzacție, atât timp cât sunt îndeplinite toate condițiile de mai sus.
 
-First 4 reject predicates should be obvious for everyone. The final one includes actual dupes logic which checks current state of our inventory and decides what is the status of the trade.
+Primele 4 respingeri trebuie să fie evidente pentru toată lumea. Ultimul include o logică a duzelor care verifică starea actuală a inventarului nostru și care este stadiul comerțului.
 
-- Trade is **good** if our progress towards set completion advances. Example: A A (before) -> A B (after)
-- Trade is **neutral** if our progress towards set completion stays in-tact. Example: A B (before) -> A C (after)
-- Trade is **bad** if our progress towards set completion declines. Example: A C (before) -> A A (after)
+- Tranzacționarea este **bun** dacă progresul nostru spre a seta progresul de finalizare. Exemplu: A (înainte) -> B (după)
+- Comerțul este **neutru** dacă progresul nostru către finalizarea setării rămâne în joc. Exemplu: A B (înainte de ) -> A (după)
+- Tranzacționarea este **rău** dacă progresul nostru către setarea finalizării scade. Exemplu: A C (înainte) -> A (după)
 
-STM operates only on good trades, which means that user using STM for dupes matching should always suggest only good trades for us. However, ASF is liberal, and it also accepts neutral trades, because in those trades we're not actually losing anything, so there is no real reason to decline them. This is especially useful for your friends, since they can swap your excessive cards without using STM at all, as long as you're not losing any set progress.
+STM operează doar pe tranzacții bune, ceea ce înseamnă că utilizatorul care utilizează STM pentru a potrivi duble ar trebui să sugereze întotdeauna doar tranzacții bune pentru noi. Cu toate acestea, ASF este liberală și acceptă, de asemenea, tranzacții neutre, pentru că în aceste tranzacţii nu pierdem nimic, aşa că nu există niciun motiv real pentru care să le refuzăm. Acest lucru este util în special pentru prietenii tăi, deoarece ei pot schimba cardurile excesive fără a folosi STM deloc, atâta timp cât nu pierzi nici un progres stabilit.
 
-By default ASF will reject bad trades - this is almost always what you want as an user. However, you can optionally enable `MatchEverything` in your `TradingPreferences` in order to make ASF accept all dupe trades, including **bad ones**. This is useful only if you want to run a 1:1 trade bot under your account, as you understand that **ASF will no longer help you progress towards badge completion, and make you prone to losing entire finished set for N dupes of the same card**. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
+În mod implicit, ASF va respinge tranzacțiile greșite - aceasta este aproape întotdeauna ceea ce doriți ca utilizator. Cu toate acestea, opțional poți activa `MatchEverything` în `TradingPreferences` pentru a face ASF să accepte toate tranzacțiile dupe, inclusiv **cele rele**. Acest lucru este util numai dacă doriți să rulați un bot de tranzacționare 1:1 în contul dvs., după cum înțelegi că **ASF nu te va mai ajuta să avansezi către finalizarea insignei, și te faci predispus să pierzi întreg setul final pentru N dupes de pe același card**. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
 
-Regardless of your chosen `TradingPreferences`, a trade being rejected by ASF doesn't mean that you can't accept it yourself. If you kept default value of `BotBehaviour`, which doesn't include `RejectInvalidTrades`, ASF will just ignore those trades - allowing you to decide yourself if you're interested in them or not. Same goes for trades with items outside of `MatchableTypes`, as well as everything else - the module is supposed to help you automate STM trades, not decide what is a good trade and what is not. The only exception from this rule is when talking about users that you blacklisted from trading module using `tbadd` command - trades from those users are immediately rejected regardless of `BotBehaviour` settings.
+Indiferent de `TradingPreferences`pe care l-ai ales, o tranzacție respinsă de ASF nu înseamnă că nu o poți accepta singur. Dacă ați păstrat valoarea implicită a lui `BotBehaviour`, care nu include `RejectInvalidTrades`, ASF va ignora pur și simplu acele tranzacții - permițându-ți să te decizi dacă ești interesat de ele sau nu. Același lucru este valabil și pentru tranzacțiile cu elemente din afara `Potrivire`, la fel ca orice altceva - modulul ar trebui să vă ajute să automatizați tranzacțiile STM, să nu decidă ce este un comerţ bun şi ce nu. Singura excepție de la această regulă este atunci când vorbești despre utilizatori pe lista neagră a modulului de tranzacționare folosind comanda `tbadd` - tranzacții de la acești utilizatori sunt respinse imediat indiferent de setările `BotBehaviour`.
 
-It's highly recommended to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** when you enable this option, as this function loses its whole potential if you decide to manually confirm every trade. `SteamTradeMatcher` will work properly even without ability to confirm trades, but it can generate backlog of confirmations if you're not accepting them in time.
+Este foarte recomandat să utilizaţi **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** când activaţi această opţiune. deoarece această funcţie îşi pierde întregul potenţial dacă decideţi să confirmaţi manual fiecare schimbare. `SteamTradeMatcher` va funcționa corect chiar și fără posibilitatea de a confirma tranzacții, dar poate genera restante de confirmări dacă nu le accepți la timp.

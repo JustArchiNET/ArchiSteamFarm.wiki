@@ -1,90 +1,90 @@
 # Εγκατάσταση χαμηλή-μνήμη
 
-This is exact opposite of **[high-performance setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)** and typically you want to follow those tips if you want to decrease ASF's memory usage, for cost of lowering overall performance.
+Αυτό είναι ακριβώς αντίθετο από τις ρυθμίσεις **[υψηλής απόδοσης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)** και συνήθως θέλετε να ακολουθήσετε αυτές τις συμβουλές αν θέλετε να μειώσετε τη χρήση μνήμης του ASF, για το κόστος μείωσης της συνολικής απόδοσης.
 
 ---
 
-ASF is extremely lightweight on resources by definition, depending on your usage even 128 MB VPS with Linux is capable of running it, although going that low is not recommended and can lead to various issues. While being light, ASF is not afraid of asking OS for more memory, if such memory is needed for ASF to operate with optimal speed.
+Το ASF είναι εξαιρετικά ελαφρύ σε πόρους εξ ορισμού, ανάλογα με τη χρήση σας, ακόμη και 128 MB VPS με Linux είναι σε θέση να το εκτελέσει, αν και το χαμηλό δεν συνιστάται και μπορεί να οδηγήσει σε διάφορα ζητήματα. Ενώ είναι φως, η ASF δεν φοβάται να ζητήσει περισσότερη μνήμη, αν αυτή η μνήμη είναι απαραίτητη για να λειτουργήσει το ASF με τη βέλτιστη ταχύτητα.
 
-ASF as an application tries to be as much optimized and efficient as possible, which also takes in mind resources being used during execution. When it comes to memory, ASF prefers performance over memory consumption, which can result in temporary memory "spikes", that can be noticed e.g. with accounts having 3+ badge pages, as ASF will fetch and parse first page, read from it total number of pages, then launch fetch task for every extra page, which results in concurrent fetching and parsing of remaining pages. That "extra" memory usage (compared to bare minimum for operation) can dramatically speed up execution and overall performance, for the cost of increased memory usage that is needed to do all of those things in parallel. Similar thing is happening to all other general ASF tasks that can be run in parallel, e.g. with parsing active trade offers, ASF can parse all of them at once, as they're all independent of each other. On top of that, ASF (C# runtime) will **not** return unused memory back to OS immediately afterwards, which you can quickly notice in form of ASF process only taking more and more memory, but (almost) never giving that memory back to the OS. Some people may already find it questionable, maybe even suspect a memory leak, but don't worry, all of this is to be expected.
+Το ASF ως εφαρμογή προσπαθεί να είναι όσο το δυνατόν πιο βελτιστοποιημένο και αποτελεσματικό, το οποίο λαμβάνει επίσης υπόψη τους πόρους που χρησιμοποιούνται κατά την εκτέλεση. Όταν πρόκειται για τη μνήμη, ASF προτιμά την απόδοση σε σχέση με την κατανάλωση μνήμης, η οποία μπορεί να οδηγήσει σε προσωρινή μνήμη "αιχμή", που μπορεί να παρατηρήσει π.χ. με λογαριασμούς που έχουν 3+ σελίδες εμβλημάτων, όπως το ASF θα φέρει και θα αναλύσει την πρώτη σελίδα, διαβάστε από αυτό το συνολικό αριθμό σελίδων, στη συνέχεια εκκινήστε τη λήψη εργασίας για κάθε επιπλέον σελίδα, η οποία έχει ως αποτέλεσμα ταυτόχρονη λήψη και ανάλυση των υπόλοιπων σελίδων. Ότι η "εξαιρετική" χρήση μνήμης (σε σύγκριση με το ελάχιστο για τη λειτουργία) μπορεί να επιταχύνει δραματικά την εκτέλεση και τη συνολική απόδοση, για το κόστος της αυξημένης χρήσης μνήμης που απαιτείται για να κάνει όλα αυτά τα πράγματα παράλληλα. Παρόμοια συμβαίνει και με όλες τις άλλες γενικές εργασίες ASF που μπορούν να εκτελεστούν παράλληλα, π.χ. με την ανάλυση ενεργών εμπορικών προσφορών, το ASF μπορεί να τις αναλύσει όλες ταυτόχρονα, καθώς είναι όλοι ανεξάρτητοι ο ένας από τον άλλο. Εκτός από αυτό, το ASF (C# runtime) θα **όχι** επιστρέψει τη μνήμη που δεν χρησιμοποιήθηκε πίσω στο λειτουργικό σύστημα αμέσως μετά, το οποίο μπορείτε να παρατηρήσετε γρήγορα με τη μορφή της διαδικασίας ASF παίρνει μόνο όλο και περισσότερη μνήμη, αλλά (σχεδόν) ποτέ δεν δίνει αυτή τη μνήμη πίσω στο λειτουργικό σύστημα. Μερικοί άνθρωποι μπορεί ήδη να το θεωρήσουν αμφισβητήσιμο, ίσως ακόμη και να υποπτευτούν μια διαρροή μνήμης, αλλά μην ανησυχείτε, όλα αυτά είναι αναμενόμενα.
 
-ASF is extremely well optimized, and makes use of available resources as much as possible. High memory usage of ASF doesn't mean that ASF actively **uses** that memory and **needs it**. Very often ASF will keep allocated memory as "room" for future actions, because we can drastically improve performance if we don't need to ask OS for every memory chunk that we're about to use. The runtime should automatically release unused ASF memory back to OS when OS will **truly** need it. **[Unused memory is wasted memory](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)**. You run into issues when the memory you **need** is higher than the memory that is available for you, not when ASF keeps some extra allocated with purpose of speeding up functions that will execute in a moment. You run into problems when your Linux kernel is killing ASF process due to OOM (out of memory), not when you see ASF process as top memory consumer in `htop`.
+ASF είναι εξαιρετικά καλά βελτιστοποιημένη, και κάνει χρήση των διαθέσιμων πόρων όσο το δυνατόν περισσότερο. Η υψηλή χρήση μνήμης του ASF δεν σημαίνει ότι το ASF χρησιμοποιεί ενεργά το **** ότι η μνήμη και το **την χρειάζεται**. Πολύ συχνά το ASF θα κρατήσει τη μνήμη που κατανέμεται ως "δωμάτιο" για μελλοντικές δράσεις, επειδή μπορούμε να βελτιώσουμε δραστικά την απόδοση αν δεν χρειάζεται να ζητήσουμε από το λειτουργικό σύστημα για κάθε κομμάτι μνήμης που πρόκειται να χρησιμοποιήσουμε. The runtime should automatically release unused ASF memory back to OS when OS will **truly** need it. **[Αχρησιμοποίητη μνήμη είναι σπατάλη μνήμης](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)**. Τρέχετε σε ζητήματα όταν η μνήμη που **χρειάζεστε** είναι υψηλότερη από τη μνήμη που είναι διαθέσιμη για εσάς, όχι όταν το ASF κρατά κάποια επιπλέον κατανεμημένα με σκοπό την επιτάχυνση των λειτουργιών που θα εκτελέσουν σε λίγο. Τρέχετε σε προβλήματα όταν ο πυρήνας Linux σας σκοτώνει τη διαδικασία ASF λόγω OOM (εκτός μνήμης), όχι όταν βλέπετε τη διαδικασία ASF ως κορυφαίο καταναλωτή μνήμης στο `htop`.
 
-**[Garbage collection](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** process used in ASF is a very complex mechanism, smart enough to take into account not only ASF itself, but also your OS and other processes. When you have a lot of free memory, ASF will ask for whatever is needed to improve the performance. This can be even as much as 1 GB (with server GC). When your OS memory is close to being full, ASF will automatically release some of it back to the OS to help things settle down, which can result in overall ASF memory usage as low as 50 MB. The difference between 50 MB and 1 GB is huge, but so is the difference between small 512 MB VPS and huge dedicated server with 32 GB. If ASF can guarantee that this memory will come useful, and at the same time nothing else requires it right now, it'll prefer to keep it and automatically optimize itself based on routines that were executed in the past. The GC used in ASF is self-tuning and will achieve better results the longer the process is running.
+**[Συλλογή σκουπιδιών](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** διαδικασία που χρησιμοποιείται στο ASF είναι ένας πολύ περίπλοκος μηχανισμός, αρκετά έξυπνο ώστε να λαμβάνει υπόψη όχι μόνο την ίδια την ASF, αλλά και το λειτουργικό σας σύστημα και άλλες διεργασίες. Όταν έχετε πολλή ελεύθερη μνήμη, η ASF θα ζητήσει ό, τι χρειάζεται για να βελτιώσει την απόδοση. Αυτό μπορεί να είναι ακόμη και 1 GB (με διακομιστή GC). Όταν η μνήμη του λειτουργικού σας συστήματος είναι σχεδόν πλήρης, το ASF θα απελευθερώσει αυτόματα μερικά από αυτά πίσω στο λειτουργικό σύστημα για να βοηθήσει τα πράγματα να εγκατασταθούν, η οποία μπορεί να οδηγήσει σε συνολική χρήση μνήμης ASF τόσο χαμηλή όσο 50 MB. Η διαφορά μεταξύ 50 MB και 1 GB είναι τεράστια, αλλά έτσι είναι η διαφορά μεταξύ μικρών 512 MB VPS και τεράστιος αφοσιωμένος διακομιστής με 32 GB. Εάν η ASF μπορεί να εγγυηθεί ότι αυτή η μνήμη θα έρθει χρήσιμη, και ταυτόχρονα τίποτα άλλο δεν την απαιτεί αυτή τη στιγμή, θα προτιμούσε να το κρατήσει και αυτομάτως βελτιστοποιηθεί με βάση ρουτίνες που εκτελέστηκαν στο παρελθόν. Το GC που χρησιμοποιείται στο ASF είναι αυτο-ρύθμιση και θα επιτύχει καλύτερα αποτελέσματα όσο περισσότερο εκτελείται η διαδικασία.
 
-This is also why ASF process memory varies from setup to setup, as ASF will do its best to use available resources in **as efficient way as possible**, and not in a fixed way like it was done during Windows XP times. The actual (real) memory usage that ASF is using can be verified with `stats` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, and is usually around 4 MB for just a few bots, up to 30 MB if you use stuff like **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** and other advanced features. Keep in mind that memory returned by `stats` command also includes free memory that hasn't been reclaimed by garbage collector yet. Everything else is shared runtime memory (around 40-50 MB) and room for execution (vary). This is also why the same ASF can use as little as 50 MB in low-memory VPS environment, while using even up to 1 GB on your desktop. ASF is actively adapting to your environment and will try to find optimal balance in order to neither put your OS under pressure, nor limit its own performance when you have a lot of unused memory that could be put in use.
-
----
-
-Of course, there are a lot of ways how you can help point ASF at the right direction in terms of the memory you expect to use. In general if you don't need to do it, it's best to let garbage collector work in peace and do whatever it considers is best. But this is not always possible, for example if your Linux server is also hosting several websites, MySQL database and PHP workers, then you can't really afford ASF shrinking itself when you run close to OOM, as it's usually too late and performance degradation comes sooner. This is usually when you could be interested in further tuning, and therefore reading this page.
-
-Below suggestions are divided into a few categories, with varied difficulty.
+Αυτός είναι επίσης ο λόγος για τον οποίο η μνήμη της διαδικασίας ASF ποικίλλει από την εγκατάσταση έως την εγκατάσταση, καθώς η ASF θα κάνει ό,τι καλύτερο μπορεί για να χρησιμοποιήσει τους διαθέσιμους πόρους στην **με όσο το δυνατόν πιο αποτελεσματικό τρόπο**, και όχι με σταθερό τρόπο όπως έγινε κατά τη διάρκεια των Windows XP φορές. Η πραγματική (πραγματική) χρήση μνήμης που χρησιμοποιεί το ASF μπορεί να επαληθευτεί με τα στατιστικά `` **[εντολή](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, και είναι συνήθως περίπου 4 MB για λίγα μόνο bots, έως και 30 MB αν χρησιμοποιείτε πράγματα όπως **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** και άλλα προηγμένα χαρακτηριστικά. Λάβετε υπόψη ότι η μνήμη που επιστράφηκε από την εντολή `stats` περιλαμβάνει επίσης ελεύθερη μνήμη που δεν έχει ανακτηθεί από τον συλλέκτη σκουπιδιών ακόμα. Όλα τα άλλα είναι κοινή μνήμη runtime (περίπου 40-50 MB) και χώρο για την εκτέλεση (είδος). Αυτός είναι επίσης ο λόγος για τον οποίο το ίδιο ASF μπορεί να χρησιμοποιήσει μόλις 50 MB σε περιβάλλον VPS χαμηλής μνήμης, ενώ χρησιμοποιείτε έως και 1 GB στην επιφάνεια εργασίας σας. Το ASF προσαρμόζεται ενεργά στο περιβάλλον σας και θα προσπαθήσει να βρει τη βέλτιστη ισορροπία ώστε να μην ασκήσει πίεση στο λειτουργικό σας σύστημα, ούτε περιορίζει τη δική του απόδοση, όταν έχετε πολλή αχρησιμοποίητη μνήμη που θα μπορούσε να τεθεί σε χρήση.
 
 ---
 
-## ASF setup (easy)
+Φυσικά, υπάρχουν πολλοί τρόποι με τους οποίους μπορείτε να βοηθήσετε το σημείο ASF στη σωστή κατεύθυνση από την άποψη της μνήμης που περιμένετε να χρησιμοποιήσετε. Σε γενικές γραμμές, αν δεν χρειάζεται να το κάνετε, είναι καλύτερο να αφήσετε τα σκουπίδια συλλέκτη εργασία με ειρήνη και να κάνετε ό, τι θεωρεί ότι είναι καλύτερο. Αλλά αυτό δεν είναι πάντα δυνατό, για παράδειγμα αν ο διακομιστής Linux σας φιλοξενεί επίσης πολλούς ιστότοπους, βάση δεδομένων MySQL και εργαζομένους της PHP, τότε δεν μπορείτε πραγματικά να αντέξετε οικονομικά ASF συρρικνωθεί όταν τρέχετε κοντά στο OOM, καθώς συνήθως είναι πολύ αργά και η υποβάθμιση των επιδόσεων έρχεται νωρίτερα. Αυτό είναι συνήθως όταν θα μπορούσε να σας ενδιαφέρει για περαιτέρω συντονισμό, και ως εκ τούτου να διαβάσετε αυτή τη σελίδα.
+
+Παρακάτω οι προτάσεις χωρίζονται σε μερικές κατηγορίες, με ποικίλη δυσκολία.
+
+---
+
+## Εγκατάσταση ASF (εύκολο)
 
 Below tricks **do not affect performance negatively** and can be safely applied to all setups.
 
-- Run **[generic version](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** of ASF if possible. Generic version of ASF uses less memory since it doesn't include runtime inside, doesn't come as single file, doesn't need to unpack itself on run, and is therefore smaller and has less memory footprint. OS-specific packages are handy and convenient, but they're also bundled with everything needed to launch ASF, which is something you can take care of yourself and use generic ASF variant instead.
-- Never run more than one ASF instance. ASF is meant to handle unlimited number of bots all at once, and unless you're binding every ASF instance to different interface/IP address, you should have exactly **one** ASF process, with multiple bots (if needed).
-- Make use of `ShutdownOnFarmingFinished` in bot's `FarmingPreferences`. Active bot takes more resources than deactivated one. It's not a significant save, as the state of bot still needs to be kept, but you're saving some amount of resources, especially all resources related to networking, such as TCP sockets. You can always bring up other bots if needed.
-- Keep your bots number low. Not `Enabled` bot instance takes less resources, as ASF doesn't bother starting it. Also keep in mind that ASF has to create a bot for each of your configs, therefore if you don't need to `start` given bot and you want to save some extra memory, you can temporarily rename `Bot.json` to e.g. `Bot.json.bak` in order to avoid creating state for your disabled bot instance in ASF. This way you won't be able to `start` it without renaming it back, but ASF also won't bother keeping state of this bot in memory, leaving room for other things (very small save, in 99.9% cases you shouldn't bother with it, just keep your bots with `Enabled` of `false`).
-- Fine-tune your configs. Especially global ASF config has many variables to adjust, for example by increasing `LoginLimiterDelay` you'll bring up your bots slower, which will allow already started instance to fetch badges in the meantime, as opposed to bringing up your bots faster, which will take more resources as more bots will do major work (such as parsing badges) at the same time. The less work that has to be done at the same time - the less memory used.
+- Εκτελέστε **[γενική έκδοση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** του ASF αν είναι δυνατόν. Η γενική έκδοση του ASF χρησιμοποιεί λιγότερη μνήμη δεδομένου ότι δεν περιλαμβάνει το runtime μέσα, δεν έρχεται ως ένα αρχείο, δεν χρειάζεται να αποσυμπιεστεί τον εαυτό του στο τρέξιμο, και επομένως είναι μικρότερο και έχει λιγότερο αποτύπωμα μνήμης. Τα πακέτα OS-είναι εύχρηστα και βολικά, αλλά είναι επίσης ομαδοποιημένα με όλα τα απαραίτητα για την εκκίνηση του ASF, το οποίο είναι κάτι που μπορείτε να φροντίσετε τον εαυτό σας και να χρησιμοποιήσετε τη γενική παραλλαγή ASF αντ 'αυτού.
+- Ποτέ μην εκτελέσετε περισσότερα από ένα στιγμιότυπα ASF. Το ASF προορίζεται να χειριστεί απεριόριστο αριθμό bots όλα ταυτόχρονα, και εκτός εάν συνδέσετε κάθε περίπτωση ASF σε διαφορετική διεύθυνση διασύνδεσης/IP, θα πρέπει να έχετε ακριβώς **ένα** ASF διαδικασία, με πολλαπλά bots (αν χρειαστεί).
+- Χρησιμοποιήστε το `ShutdownOnFarmingFinished` στο `FarmingPreferences` του bot . Το ενεργό bot παίρνει περισσότερους πόρους από τον απενεργοποιημένο. Δεν είναι μια σημαντική αποθήκευση, καθώς η κατάσταση του bot πρέπει ακόμα να διατηρηθεί, αλλά εξοικονομείτε κάποιο ποσό πόρων, ειδικά όλους τους πόρους που σχετίζονται με τη δικτύωση, όπως υποδοχές TCP. Μπορείτε πάντα να ανακαλέσετε άλλα bots αν χρειαστεί.
+- Κρατήστε τον αριθμό bots σας χαμηλό. Το bot όχι `Enabled` παίρνει λιγότερους πόρους, καθώς το ASF δεν ενοχλεί την εκκίνησή του. Also keep in mind that ASF has to create a bot for each of your configs, therefore if you don't need to `start` given bot and you want to save some extra memory, you can temporarily rename `Bot.json` to e.g. `Bot.json.bak` in order to avoid creating state for your disabled bot instance in ASF. This way you won't be able to `start` it without renaming it back, but ASF also won't bother keeping state of this bot in memory, leaving room for other things (very small save, in 99.9% cases you shouldn't bother with it, just keep your bots with `Enabled` of `false`).
+- Λεπτομερής ρύθμιση των ρυθμίσεων σας. Ειδικά η καθολική ρύθμιση ASF έχει πολλές μεταβλητές για προσαρμογή, για παράδειγμα αυξάνοντας το `LoginLimiterDelay` θα ανεβάσετε τα bots σας πιο αργά, which will allow already started instance to fetch badges in the meantime, σε αντίθεση με την ανατροφή bots your faster, whichοι οποίες will take more resourcesπόρους as more botsbotsbotsbots will do major work (όπως parsing badges) at the same time. Όσο λιγότερη δουλειά πρέπει να γίνει ταυτόχρονα - τόσο λιγότερη μνήμη που χρησιμοποιείται.
 
-Those are a few things you can keep in mind when dealing with memory usage. However, those things don't have any "crucial" matter on memory usage, because memory usage comes mostly from things ASF has to deal with, and not from internal structures used for cards farming.
+Αυτά είναι μερικά πράγματα που μπορείτε να έχετε κατά νου όταν ασχολούνται με τη χρήση μνήμης. Ωστόσο, αυτά τα πράγματα δεν έχουν κανένα "κρίσιμο" θέμα για τη χρήση της μνήμης, επειδή η χρήση μνήμης προέρχεται κυρίως από πράγματα ASF πρέπει να ασχοληθεί με, και όχι από εσωτερικές δομές που χρησιμοποιούνται για τη γεωργία καρτών.
 
-The most resources-heavy functions are:
-- Badge page parsing
-- Inventory parsing
+Οι πιο βαριές λειτουργίες είναι:
+- Ανάλυση σελίδας εμβλήματος
+- Ανάλυση αποθέματος
 
-Which means that memory will spike the most when ASF is dealing with reading badge pages, and when it's dealing with its inventory (e.g. sending trade or working with STM). This is because ASF has to deal with really huge amount of data - the memory usage of your favourite browser launching those two pages will not be any lower than that. Sorry, that's how it works - decrease number of your badge pages, and keep number of your inventory items low, that can for sure help.
+Αυτό σημαίνει ότι η μνήμη θα αιχμαλωτίσει περισσότερο όταν το ASF ασχολείται με την ανάγνωση σελίδων εμβλημάτων, και όταν ασχολείται με την απογραφή του (π. χ. . αποστολή εμπορίου ή εργασίας με STM). Αυτό οφείλεται στο γεγονός ότι ASF έχει να ασχοληθεί με πραγματικά τεράστιο όγκο δεδομένων - η χρήση μνήμης του αγαπημένου σας προγράμματος περιήγησης κατά την εκκίνηση αυτών των δύο σελίδων δεν θα είναι καμία χαμηλότερη από αυτό. Λυπούμαστε, έτσι λειτουργεί - μειώστε τον αριθμό των σελίδων των εμβλημάτων σας και κρατήστε τον αριθμό των αντικειμένων σας χαμηλή, αυτό μπορεί να βοηθήσει σίγουρα.
 
 ---
 
 ## Ρύθμιση χρόνου εκτέλεσης (προηγμένη)
 
-Below tricks **involve performance degradation** and should be used with caution.
+Κάτω από τα κόλπα **περιλαμβάνουν υποβάθμιση απόδοσης** και πρέπει να χρησιμοποιείται με προσοχή.
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Φυσικά, θα μπορούσατε επίσης να χρησιμοποιήσετε άλλες μεθόδους, π.χ. `runtimeconfig.json`, αλλά μερικές ρυθμίσεις είναι αδύνατο να οριστούν με αυτόν τον τρόπο, και επιπλέον το ASF θα αντικαταστήσει το προσαρμοσμένο `runtimeconfig.json` με το δικό του στην επόμενη ενημέρωση, επομένως σας συνιστούμε ιδιότητες περιβάλλοντος που μπορείτε να ρυθμίσετε εύκολα πριν από την έναρξη της διαδικασίας.
+Ο συνιστώμενος τρόπος εφαρμογής αυτών των ρυθμίσεων είναι μέσω των περιβαλλοντικών ιδιοτήτων `DOTNET_`. Φυσικά, θα μπορούσατε επίσης να χρησιμοποιήσετε άλλες μεθόδους, π.χ. `runtimeconfig.json`, αλλά μερικές ρυθμίσεις είναι αδύνατο να οριστούν με αυτόν τον τρόπο, και επιπλέον το ASF θα αντικαταστήσει το προσαρμοσμένο `runtimeconfig.json` με το δικό του στην επόμενη ενημέρωση, επομένως σας συνιστούμε ιδιότητες περιβάλλοντος που μπορείτε να ρυθμίσετε εύκολα πριν από την έναρξη της διαδικασίας.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET runtime σας επιτρέπει να **[tweak συλλέκτης απορριμμάτων](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** με πολλούς τρόπους, αποτελεσματικά βελτιστοποιώντας τη διαδικασία GC σύμφωνα με τις ανάγκες σας. Έχουμε τεκμηριώσει κάτω από ιδιότητες που είναι ιδιαίτερα σημαντικές κατά τη γνώμη μας.
 
 ### [`GCHeapHardLimitPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#heap-limit-percent)
 
-> Specifies the allowable GC heap usage as a percentage of the total physical memory.
+> Καθορίζει την επιτρεπόμενη χρήση σωρού GC ως ποσοστό της συνολικής φυσικής μνήμης.
 
-The "hard" memory limit for ASF process, this setting tunes GC to use only a subset of total memory and not all of it. It may become especially useful in various server-like situations where you can dedicate a fixed percentage of your server's memory for ASF, but never more than that. Be advised that limiting memory for ASF to use will not magically make all of those required memory allocations go away, therefore setting this value too low might result in running into out of memory scenarios, where ASF process will be forced to terminate.
+Το όριο "σκληρή" μνήμης για τη διεργασία ASF, αυτή η ρύθμιση μελωδίες GC να χρησιμοποιεί μόνο ένα υποσύνολο συνολικής μνήμης και όχι όλα αυτά. Μπορεί να είναι ιδιαίτερα χρήσιμο σε διάφορες καταστάσεις που μοιάζουν με διακομιστή, όπου μπορείτε να αφιερώσετε ένα σταθερό ποσοστό της μνήμης του διακομιστή σας για το ASF, αλλά ποτέ περισσότερο από αυτό. Να είστε ενήμεροι ότι ο περιορισμός της μνήμης για ASF να χρησιμοποιήσετε δεν θα κάνει μαγικά όλα αυτά που απαιτούνται κατανομές μνήμης να πάει μακριά, ως εκ τούτου, η ρύθμιση αυτής της τιμής πολύ χαμηλή μπορεί να έχει ως αποτέλεσμα την εξάντληση των σεναρίων μνήμης, όπου η διαδικασία ASF θα αναγκαστεί να τερματιστεί.
 
-On the other hand, setting this value high enough is a perfect way to ensure that ASF will never use more memory than you can realistically afford, giving your machine some breathing room even under heavy load, while still allowing the program to do its job as efficiently as possible.
+Από την άλλη πλευρά, η ρύθμιση αυτής της τιμής αρκετά υψηλή είναι ένας τέλειος τρόπος για να εξασφαλιστεί ότι το ASF δεν θα χρησιμοποιήσει ποτέ περισσότερη μνήμη από ό, τι μπορείτε ρεαλιστικά να αντέξετε, δίνοντας στο μηχάνημα σας κάποια αίθουσα αναπνοής ακόμη και κάτω από βαρύ φορτίο, ενώ εξακολουθεί να επιτρέπει στο πρόγραμμα να κάνει τη δουλειά του όσο το δυνατόν πιο αποτελεσματικά.
 
 ### [`GCConserveMemory`](https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector#conserve-memory)
 
-> Configures the garbage collector to conserve memory at the expense of more frequent garbage collections and possibly longer pause times.
+> Ρυθμίζει τον συλλέκτη απορριμμάτων για τη διατήρηση της μνήμης εις βάρος των πιο συχνών συλλογών απορριμμάτων και ενδεχομένως μακρύτερων χρόνων παύσης.
 
-A value between 0-9 can be used. The bigger the value, the more GC will optimize memory over performance.
+Μπορεί να χρησιμοποιηθεί μια τιμή μεταξύ 0-9. Όσο μεγαλύτερη είναι η τιμή, τόσο περισσότερο GC θα βελτιστοποιήσει τη μνήμη πάνω από την απόδοση.
 
 ### [`GCHighMemPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#high-memory-percent)
 
-> Specifies the amount of memory used after which GC becomes more aggressive.
+> Καθορίζει την ποσότητα μνήμης που χρησιμοποιείται μετά την οποία GC γίνεται πιο επιθετική.
 
-This setting configures the memory threshold of your whole OS, which once passed, causes GC to become more aggressive and attempt to help the OS lower the memory load by running more intensive GC process and in result releasing more free memory back to the OS. It's a good idea to set this property to maximum amount of memory (as percentage) which you consider "critical" for your whole OS performance. Default is 90%, and usually you want to keep it in 80-97% range, as too low value will cause unnecessary aggression from the GC and performance degradation for no reason, while too high value will put unnecessary load on your OS, considering ASF could release some of its memory to help.
+Αυτή η ρύθμιση ρυθμίζει το όριο μνήμης ολόκληρου του λειτουργικού σας συστήματος, το οποίο μόλις περάσει, προκαλεί το GC να γίνει πιο επιθετικό και να προσπαθήσει να βοηθήσει το λειτουργικό σύστημα να μειώσει το φορτίο μνήμης εκτελώντας πιο εντατική διαδικασία GC και με αποτέλεσμα να απελευθερώσει περισσότερη ελεύθερη μνήμη πίσω στο λειτουργικό σύστημα. Είναι καλή ιδέα να ορίσετε αυτή την ιδιότητα στο μέγιστο ποσό μνήμης (ως ποσοστό) που θεωρείτε "κρίσιμη" για ολόκληρη την απόδοση του λειτουργικού σας συστήματος. Η προεπιλογή είναι 90%, και συνήθως θέλετε να την κρατήσετε σε εύρος 80-97%, καθώς η πολύ χαμηλή τιμή θα προκαλέσει περιττή επιθετικότητα από το GC και υποβάθμιση των επιδόσεων χωρίς λόγο, ενώ πολύ υψηλή τιμή θα βάλει περιττό φορτίο στο λειτουργικό σας σύστημα, θεωρώντας το ASF θα μπορούσε να απελευθερώσει κάποια από τη μνήμη του για να βοηθήσει.
 
-### **[`GCLatencyLevel`](https://github.com/dotnet/runtime/blob/a1d48d6c00b5aecc063d1a58b0d9281c611ada91/src/coreclr/gc/gcpriv.h#L445-L468)**
+### **[`GCLatencyΕπίπεδο`](https://github.com/dotnet/runtime/blob/a1d48d6c00b5aecc063d1a58b0d9281c611ada91/src/coreclr/gc/gcpriv.h#L445-L468)**
 
-> Specifies the GC latency level that you want to optimize for.
+> Καθορίζει το επίπεδο καθυστέρησης του GC για το οποίο θέλετε να βελτιστοποιήσετε.
 
-This is undocumented property that turned out to work exceptionally well for ASF, by limiting size of GC generations and in result make GC purge them more frequently and more aggressively. Default (balanced) latency level is `1`, but you can use `0`, which will tune for memory usage.
+Αυτό είναι μη τεκμηριωμένη ιδιοκτησία που αποδείχθηκε να λειτουργήσει εξαιρετικά καλά για την ASF, με τον περιορισμό του μεγέθους των γενεών GC και το αποτέλεσμα να τους καθαρίσει GC πιο συχνά και πιο επιθετικά. Το προεπιλεγμένο (ισορροπημένο) επίπεδο καθυστέρησης είναι `1`, αλλά μπορείτε να χρησιμοποιήσετε το `0`, το οποίο θα συντονιστεί για τη χρήση μνήμης.
 
 ### [`gcTrimCommitOnLowMemory`](https://docs.microsoft.com/dotnet/standard/garbage-collection/optimization-for-shared-web-hosting)
 
-> When set we trim the committed space more aggressively for the ephemeral seg. This is used for running many instances of server processes where they want to keep as little memory committed as possible.
+> Όταν που κόβουμε τον αφοσιωμένο χώρο πιο επιθετικά για το εφήμερο seg. Αυτό χρησιμοποιείται για την εκτέλεση πολλών περιπτώσεων διεργασιών διακομιστή όπου θέλουν να κρατήσουν όσο το δυνατόν λιγότερη μνήμη.
 
-This offers little improvement, but may make GC even more aggressive when system will be low on memory, especially for ASF which makes use of threadpool tasks heavily.
+Αυτό προσφέρει μικρή βελτίωση, αλλά μπορεί να κάνει GC ακόμα πιο επιθετική όταν το σύστημα θα είναι χαμηλό στη μνήμη, ειδικά για ASF που κάνει χρήση των εργασιών threadpool σε μεγάλο βαθμό.
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. Για παράδειγμα, στα Linux (shell):
+Μπορείτε να ενεργοποιήσετε τις επιλεγμένες ιδιότητες ορίζοντας τις κατάλληλες μεταβλητές περιβάλλοντος. Για παράδειγμα, στα Linux (shell):
 
 ```shell
 # Don't forget to tune those if you're planning to make use of them
@@ -102,34 +102,37 @@ export DOTNET_gcTrimCommitOnLowMemory=1
 Ή στα Windows (powershell):
 
 ```powershell
-# Don't forget to tune those if you're planning to make use of them
-$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-$Env:DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# Μην ξεχάσετε να συντονίσετε αυτά αν σχεδιάζετε να τα χρησιμοποιήσετε
+$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% ως hex
+$Env:DOTNET_GCHighMemPercent=0x50 # 80% ως hex
 
 $Env:DOTNET_GCConserveMemory=9
 $Env:DOTNET_GCLatencyLevel=0
 $Env:DOTNET_gcTrimCommitOnLowMemory=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+. ArchiSteamFarm.exe # Για OS-συγκεκριμένο build
+.\ArchiSteamFarm.cmd # Για γενική κατασκευή
 ```
 
-Especially `GCLatencyLevel` will come very useful as we verified that the runtime indeed optimizes code for memory and therefore drops average memory usage significantly, even with server GC. It's one of the best tricks that you can apply if you want to significantly lower ASF memory usage while not degrading performance too much with `OptimizationMode`.
+Ειδικά `GCLatencyLevel` θα έρθει πολύ χρήσιμος, καθώς επαληθεύσαμε ότι ο χρόνος εκτέλεσης βελτιστοποιεί πράγματι τον κώδικα για τη μνήμη και ως εκ τούτου μειώνεται σημαντικά η μέση χρήση μνήμης, ακόμη και με το GC διακομιστή. Είναι ένα από τα καλύτερα κόλπα που μπορείτε να εφαρμόσετε αν θέλετε να μειώσετε σημαντικά τη χρήση μνήμης ASF ενώ δεν υποβαθμίζετε υπερβολικά την απόδοση με `OptimizationMode`.
 
 ---
 
-## ASF tuning (intermediate)
+## Συντονισμός ASF (ενδιάμεσο)
 
-Below tricks **involve serious performance degradation** and should be used with caution.
+Κάτω από τα κόλπα **περιλαμβάνουν σοβαρή υποβάθμιση των επιδόσεων** και θα πρέπει να χρησιμοποιείται με προσοχή.
 
-- As a last resort, you can tune ASF for `MinMemoryUsage` through `OptimizationMode` **[global config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**. Read carefully its purpose, as this is serious performance degradation for nearly no memory benefits. This is typically **the last thing you want to do**, long after you go through **[runtime tuning](#runtime-tuning-advanced)** to ensure that you're forced to do this. Unless absolutely critical for your setup, we discourage using `MinMemoryUsage`, even in memory-constrained environments.
+- Ως έσχατη λύση, μπορείτε να συντονίσετε το ASF για το `MinMemoryUsage` μέσω του `OptimizationMode` **[καθολικής διαμόρφωσης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**. Διαβάστε προσεκτικά το σκοπό του, καθώς αυτό είναι σοβαρή υποβάθμιση της απόδοσης για σχεδόν κανένα όφελος μνήμης. Αυτό είναι συνήθως **το τελευταίο πράγμα που θέλετε να κάνετε**πολύ καιρό μετά την ολοκλήρωση **[runtime](#runtime-tuning-advanced)** για να βεβαιωθείτε ότι είστε αναγκασμένοι να το κάνετε αυτό. Εκτός αν είναι απολύτως κρίσιμο για τη ρύθμιση σας, αποθαρρύνουμε τη χρήση του `MinMemoryUsage`, ακόμη και σε περιβάλλοντα περιορισμένης μνήμης.
 
 ---
 
 ## Προτεινόμενη βελτιστοποίηση
 
-- Start from simple ASF setup tricks, use **[generic ASF variant](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** and check if perhaps you're just using your ASF in a wrong way such as starting the process several times for all of your bots, or keeping all of them active if you need just one or two to autostart.
-- If it's still not enough, enable all configuration properties listed above by setting appropriate `DOTNET_` environment variables. Especially `GCLatencyLevel` offers significant runtime improvements for little cost on performance.
-- If even that didn't help, as a last resort enable `MinMemoryUsage` `OptimizationMode`. This forces ASF to execute almost everything in synchronous matter, making it work much slower but also not relying on thread pool to balance things out when it comes to parallel execution.
+- Ξεκινήστε από απλά κόλπα εγκατάστασης ASF, χρησιμοποιείστε τη γενική παραλλαγή **
 
-It's physically impossible to decrease memory even further, your ASF is already heavily degraded in terms of performance and you depleted all your possibilities, both code-wise and runtime-wise. Consider adding some extra memory for ASF to use, even 128 MB would make a great difference.
+[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)</strong> και ελέγξτε αν ίσως απλά χρησιμοποιείτε το ASF σας με λάθος τρόπο, όπως την έναρξη της διαδικασίας αρκετές φορές για όλα τα bot σας, ή κρατώντας όλα αυτά ενεργά αν χρειάζεστε μόνο ένα ή δύο για να κάνετε autostart.</li> 
+  
+  - Εάν δεν είναι ακόμα αρκετό, ενεργοποιήστε όλες τις ιδιότητες ρύθμισης παραμέτρων που αναφέρονται παραπάνω ορίζοντας τις κατάλληλες μεταβλητές περιβάλλοντος `DOTNET_`. Ειδικά το `GCLatencyLevel` προσφέρει σημαντικές βελτιώσεις στο χρόνο εκτέλεσης για μικρό κόστος απόδοσης.
+- Αν ακόμη και αυτό δεν βοήθησε, ως έσχατη λύση ενεργοποιήστε το `MinMemoryUsage` `OptimizationMode`. Αυτό αναγκάζει το ASF να εκτελέσει σχεδόν τα πάντα σε σύγχρονη ύλη, κάνοντάς το να λειτουργήσει πολύ πιο αργή, αλλά και να μην βασίζεται στην πισίνα νήμα για να εξισορροπήσει τα πράγματα έξω όταν πρόκειται για παράλληλη εκτέλεση.</ul> 
+
+Είναι φυσικά αδύνατο να μειωθεί η μνήμη ακόμα περισσότερο, ASF σας έχει ήδη υποβαθμιστεί σε μεγάλο βαθμό από την άποψη της απόδοσης και έχετε εξαντλήσει όλες τις δυνατότητές σας, τόσο με σύνεση κώδικα και runtime wise. Σκεφτείτε να προσθέσετε κάποια επιπλέον μνήμη για τη χρήση του ASF, ακόμα και 128 ΜΒ θα έκαναν μεγάλη διαφορά.

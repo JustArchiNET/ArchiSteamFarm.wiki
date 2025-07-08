@@ -1,27 +1,27 @@
 # Plugins
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+O ASF inclui suporte para plugins personalizados que podem ser carregados durante o tempo de execução. Plugins permitem que você personalize o comportamento do ASF, adicionando comandos personalizados, lógica de troca ou toda a integração com serviços de terceiros e APIs.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Essa página descreve os plugins do ASF da perspectiva do usuário - explicação, uso e coisas do género. Se você quer visualizar a perspectiva do desenvolvedor, mova **[aqui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** em vez disso.
 
 ---
 
-## Usage
+## Utilização
 
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
+O ASF carrega os plugins `plugins` localizados na pasta do ASF. É uma prática recomendada (que se torna obrigatória com atualizações automáticas de plugins) para manter um diretório dedicado para cada plugin que você deseja usar, que pode ser baseado a partir do seu nome, como `MyPlugin`. Fazer isso resultará na estrutura final de árvore de `plugins/MyPlugin`. Todos os arquivos binários do plugin devem ser colocados dentro dessa pasta dedicada, e o ASF vai descobrir e usar seu plugin corretamente após reiniciar.
 
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
+Geralmente os desenvolvedores publicarão seus plugins em forma de um arquivo `zip` com binários dentro, o que significa que você deve descompactar o arquivo zip para o seu próprio subdiretório dedicado dentro do diretório `plugins`.
 
-If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
+Se o plugin foi carregado com sucesso, você verá seu nome e versão no log. Você deve consultar os desenvolvedores dos plugins em caso de dúvidas, problemas ou uso relacionados aos plugins que você decidiu usar.
 
 You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
 
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+**Por favor, note que os plugins do ASF podem ser maliciosos**. Você deve sempre garantir que está usando plugins feitos por desenvolvedores em que você pode confiar, mesmo aqueles da seção de terceiros acima. Os desenvolvedores do ASF não podem garantir os benefícios normais do ASF (tal como a falta de malware ou ser livre de VAC) caso você decida usar qualquer plugin personalizado. Você precisa entender que os plugins têm controle total sobre o processo do ASF uma vez carregado, Devido a isso, também não podemos suportar configurações que utilizam plugins personalizados, já que você não está executando o código vanilla do ASF.
 
 ---
 
-## Compatibility
+## Compatibilidade
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Dependendo da complexidade do plugin, seu escopo e muitos outros fatores, é inteiramente possível que você precise usar **[genérico](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** variante do ASF, em vez do mais recomendado **[específico para SOs](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Isto porque a variante específica para Sistema Operacional só vem com a funcionalidade principal necessária para o próprio ASF, e seu plugin pode exigir partes que não se enquadrem no escopo principal do ASF, resultando em ser incompatível com compilações específicas para SO cortadas.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Em geral, ao usar plugins de terceiros, recomendamos usar a variante genérica do ASF para máxima compatibilidade. No entanto Nem todos os plugins podem exigi-la - por favor, consulte as informações do seu plugin para descobrir se você precisa usar a variante genérica do ASF ou não.

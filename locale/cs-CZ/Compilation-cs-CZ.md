@@ -1,79 +1,79 @@
 # Kompilace
 
-Compilation is the process of creating executable file. This is what you want to do if you want to add your own changes to ASF, or if you for whatever reason don't trust executable files provided in official **[releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**. If you're user and not a developer, most likely you want to use already precompiled binaries, but if you'd like to use your own ones, or learn something new, continue reading.
+Kompilace je proces vytváření spustitelného souboru. To je to, co chcete udělat, pokud chcete přidat vlastní změny do aplikace ASF, nebo pokud z nějakého důvodu nedůvěřujete spustitelným souborům uvedeným v oficiální **[verzi](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**. Pokud jste uživatel, a ne vývojář, s největší pravděpodobností chcete použít již předkompilované binárky, ale pokud chcete použít vlastní nebo se naučit něco nového, pokračujte ve čtení.
 
-ASF can be compiled on any currently supported platform, as long as you have all needed tools to do so.
+ASF lze zkompilovat na libovolné aktuálně podporované platformě, pokud k tomu máte všechny potřebné nástroje.
 
 ---
 
 ## .NET SDK
 
-Regardless of platform, you need full .NET SDK (not just runtime) in order to compile ASF. Installation instructions can be found on **[.NET download page](https://dotnet.microsoft.com/download)**. You need to install appropriate .NET SDK version for your OS. After successful installation, `dotnet` command should be working and operative. You can verify if it works with `dotnet --info`. Also ensure that your .NET SDK matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**.
+Bez ohledu na platformu potřebujete plnou verzi .NET SDK (ne jen běžný), abyste mohli kompilovat ASF. Návod k instalaci naleznete na stránce **[.NET download](https://dotnet.microsoft.com/download)**. Musíte nainstalovat příslušnou verzi .NET SDK pro váš OS. Po úspěšné instalaci by příkaz `dotnet` měl být funkční a funkční. Můžete ověřit, zda to funguje s `dotnet --info`. Také se ujistěte, že váš .NET SDK odpovídá ASF **[požadavkům](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**.
 
 ---
 
 ## Kompilace
 
-Assuming you have .NET SDK operative and in appropriate version, simply navigate to source ASF directory (cloned or downloaded and unpacked ASF repo) and execute:
+Předpokládejme, že máte .NET SDK operační a v příslušné verzi, jednoduše přejděte do zdrojového adresáře ASF (klonované nebo stažené a nebalené ASF repo) a proveďte:
 
 ```shell
-dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
+dotnet publikovat ArchiSteamFarm -c "Release" -o "out/generic"
 ```
 
-If you're using Linux/macOS, you can instead use `cc.sh` script which will do the same, in a bit more complex manner.
+Pokud používáte Linux/macOS, můžete místo toho použít skript `cc.sh` , který udělá totéž, trochu složitěji.
 
-If compilation ended successfully, you can find your ASF in `source` flavour in `out/generic` directory. This is the same as official `generic` ASF build, but it has forced `UpdateChannel` and `UpdatePeriod` of `0`, which is appropriate for self-builds.
+Pokud kompilace úspěšně skončila, můžete najít váš ASF v `zdrojovém` flavour v `out/generickém` adresáři. Toto je stejné jako oficiální `generický` ASF sestavený ale přinutil `UpdateChannel` a `UpdatePeriod` `0`což je vhodné pro vlastní budovy.
 
-### OS-specific
+### Specifický pro OSS
 
-You can also generate OS-specific .NET package if you have a specific need. In general you shouldn't do that because you've just compiled `generic` flavour that you can run with your already-installed .NET runtime that you've used for the compilation in the first place, but just in case you want to:
+Pokud máte konkrétní potřebu, můžete také vygenerovat balíček .NET specifický pro operační systém. Obecně byste to neměli, protože jste právě zkompilovali `generický` chuť, který můžete spustit s již nainstalovaným . ET runtime který jste použili pro kompilaci, ale jen v případě, že chcete:
 
 ```shell
-dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
+dotnet publikovat ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Of course, replace `linux-x64` with OS-architecture that you want to target, such as `win-x64`. This build will also have updates disabled. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Samozřejmě, nahraďte `linux-x64` OS-architekturou, kterou chcete cílit, jako je `win-x64`. Toto sestavení bude mít také zakázané aktualizace. Při stavbě `--self-contained` můžete volitelně vyhlásit další dva přepínače: `-p:PublishTrimmed=true` vytvoří upravené sestavení, zatímco `-p:PublishSingleFile=true` vytvoří jeden soubor. Přidáním obou nastavení dosáhneme stejného nastavení, jaké používáme pro naše vlastní sestavení.
 
 ### ASF-ui
 
-While the above steps are everything that is required to have a fully working build of ASF, you may *also* be interested in building **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, our graphical web interface. From ASF side, all you need to do is dropping ASF-ui build output in standard `ASF-ui/dist` location, then building ASF with it (again, if needed).
+Zatímco výše uvedené kroky jsou všechno, co musí mít plně funkční sestavení ASF, můžete *také* mít zájem o vybudování **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, našeho grafického webového rozhraní. Z ASF strany stačí pouze vyprázdnit ASF-ui sestavení ve standardní `ASF-ui/dist` poloze, poté s ní budovat ASF (v případě potřeby).
 
-ASF-ui is part of ASF's source tree as a **[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**, ensure that you've cloned the repo with `git clone --recursive`, as otherwise you'll not have the required files. You'll also need a working NPM, **[Node.js](https://nodejs.org)** comes with it. If you're using Linux/macOS, we recommend our `cc.sh` script, which will automatically cover building and shipping ASF-ui (if possible, that is, if you're meeting the requirements we've just mentioned).
+ASF-ui je součástí zdrojového stromu ASF jako **[git podmodul](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**ujistěte se, že jste klonovali repozitář pomocí `git klonování --reursive`, protože jinak nebudete mít požadované soubory. Budete také potřebovat funkční NPM, **[Node.js](https://nodejs.org)** s ním přijde. Pokud používáte Linux/macOS, doporučujeme náš `cc. h` skript, který bude automaticky pokrývat stavbu a dopravu ASF-ui (pokud je to možné, tedy pokud splňujete požadavky, které jsme právě zmínili).
 
-In addition to the `cc.sh` script, we also attach the simplified build instructions below, refer to **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** for additional documentation. From ASF's source tree location, so as above, execute the following commands:
+Kromě `cc. h` skript, připojujeme také zjednodušené návody pro stavbu níže, pro další dokumentaci viz **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)**. Z umístění stromu ve zdrojovém kódu ASF, tak jak bylo uvedeno výše, proveďte následující příkazy:
 
 ```shell
-rm -rf "ASF-ui/dist" # ASF-ui doesn't clean itself after old build
+rm -rf "ASF-ui/dist" # ASF-ui neočistí se po starém sestavení
 
 npm ci --prefix ASF-ui
 npm run-script deploy --prefix ASF-ui
 
-rm -rf "out/generic/www" # Ensure that our build output is clean of the old files
-dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Or accordingly to what you need as per the above
+rm -rf "out/generic/www" # Ujistěte se, že náš stavební výstup je čistý z starých souborů
+dotnet publikovat ArchiSteamFarm -c "Release" -o "out/generic" # nebo podle toho, co potřebujete podle výše uvedeného
 ```
 
-You should now be able to find the ASF-ui files in your `out/generic/www` folder. ASF will be able to serve those files to your browser.
+Nyní byste měli být schopni najít soubory ASF-ui ve vaší složce `out/generic/www`. ASF bude moci tyto soubory obsluhovat vašemu prohlížeči.
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing fancy.
+Alternativně můžete jednoduše vytvořit ASF-ui, ať už ručně nebo s pomocí našeho repou, pak ručně zkopírujte stavební výstup do složky `${OUT}/www` , kde `${OUT}` je výstupní složka ASF, kterou jste zadali s parametrem `-o`. To je přesně to, co ASF dělá v rámci stavebního procesu, zkopíruje `ASF-ui/dist` (pokud existuje) na `${OUT}/www`, nic fance.
 
 ---
 
-## Development
+## Rozvoj
 
-If you'd like to edit ASF code, you can use any .NET compatible IDE for that purpose, although even that is optional, since you can as well edit with a notepad and compile with `dotnet` command described above.
+Pokud chcete upravit ASF kód, můžete použít libovolný . IDE kompatibilní s ET za tímto účelem, i když je to nepovinné, protože můžete také upravovat pomocí notepadu a kompilovat pomocí příkazu `dotnet` popsaného výše.
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+Pokud nemáte lepší výběr, můžeme doporučit **[nejnovější Visual Studio Code](https://code.visualstudio.com/download)**které stačí pro ještě vyspělejší potřeby. Samozřejmě můžete využít cokoliv, co chcete. pro odkaz použijeme **[JetBrains Rider](https://www.jetbrains.com/rider)** pro vývoj ASF, i když to není volné řešení.
 
 ---
 
 ## Tagy
 
-`main` branch is not guaranteed to be in a state that allows successful compilation or flawless ASF execution in the first place, since it's development branch just like stated in our **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. If you want to compile or reference ASF from source, then you should use appropriate **[tag](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** for that purpose, which guarantees at least successful compilation, and very likely also flawless execution (if build was marked as stable release). In order to check the current "health" of the tree, you can use our CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
+`hlavní` pobočka není zaručena ve stavu umožňujícím úspěšné kompilaci nebo bezchybné provedení ASF, protože je to vývojová větev stejně jako je uvedeno v našem vývojovém cyklu **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. Pokud chcete zkompilovat nebo referenční ASF ze zdroje, pak byste pro tento účel měli použít odpovídající **[značku](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** , která zaručuje alespoň úspěšné kompilace a velmi pravděpodobně i bezchybnou exekuci (pokud byla postavena označena jako stabilní vydání). Chcete-li zkontrolovat aktuální "zdraví" stromu, můžete použít naši CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
 
 ---
 
-## Official releases
+## Oficiální vydání
 
-Official ASF releases are compiled by **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, with latest .NET SDK that matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. After passing tests, all packages are deployed as the release, also on GitHub. This also guarantees transparency, since GitHub always uses official public source for all builds, and you can compare checksums of GitHub artifacts with GitHub release assets. ASF developers do not compile or publish builds themselves, except for private development process and debugging.
+Oficiální verze ASF jsou sestaveny **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, s nejnovějším . ET SDK, která odpovídá ASF **[požadavkům](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. Po úspěšných zkouškách jsou všechny balíky nasazeny jako vydání, také na GitHub. To také zaručuje transparentnost, protože GitHub vždy používá oficiální veřejný zdroj pro všechny budovy, a můžete porovnat kontrolní součty GitHub artefaktů s aktivy uvolnění GitHub. Vývojáři ASF nesestavují ani nepublikují vlastní sestavení, s výjimkou soukromých vývojářských procesů a ladění.
 
-In addition to the above, ASF maintainers manually validate and publish build checksums on independent from GitHub, remote ASF server, as additional security measure. This step is mandatory for existing ASFs to consider the release as a valid candidate for auto-update functionality.
+Kromě výše uvedeného správci ASF ručně validují a zveřejňují kontrolní součty na nezávislém serveru GitHub, vzdáleném ASF serveru, jako dodatečné bezpečnostní opatření. Tento krok je povinný, aby stávající přidružené systémy považovaly vydání za platného kandidáta na funkci automatické aktualizace.

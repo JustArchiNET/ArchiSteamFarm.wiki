@@ -86,7 +86,11 @@ Linux/macOS：
 
 ---
 
-`--no-restart`&#8203;⸺這個開關主要由&#8203;**[Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-zh-TW)**&#8203;容器所使用，它會強制將&#8203;`AutoRestart`&#8203;設定成&#8203;`false`&#8203;。 除非您有特殊需求，否則您應該直接在設定中設定&#8203;`AutoRestart`&#8203;屬性。 這個開關使Docker腳本不需要修改您的全域設定，來適應它的環境。 當然，如果是在腳本中執行ASF，您也可以使用此開關（否則您最好使用全域設定屬性）。
+`--no-restart` - by default ASF follows **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** config property, which you can use for specifying whether restart is allowed when required. Some solutions that we provide take charge of process management and are explicitly incompatible with auto-restart function of ASF, such as running ASF in `docker` or `systemd`, as they require process to exit only, since it's their responsibility to restart it afterwards, if deemed appropriate. Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. Thanks to that, ASF can be informed in advance about running in such environment, without a requirement of providing a compatible `AutoRestart: false` config file.
+
+In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+
+Normally you can (and should) control the behaviour explained here in the config file, although if you're running ASF inside a custom script or other similar environment, you may also want to make use of this switch, that will forbid ASF from restarting itself.
 
 ---
 

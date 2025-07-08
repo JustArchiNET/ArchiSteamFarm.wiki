@@ -1,4 +1,4 @@
-| [![en-US](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/en-US.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home) | [![de-DE](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/de-DE.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE) | [![es-ES](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/es-ES.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES) | [![lol-US](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/lol-US.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US) |
+| [![sv-SE](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/en-US.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home) | [![de-DE](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/de-DE.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-de-DE) | [![es-ES](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/es-ES.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES) | [![lol-US](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/refs/heads/main/resources/flags/lol-US.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US) |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |                                                                                                                                                                               |                                                                                                                                                                                     |                                                                                                                                                                                     |                                                                                                                                                                                        |
 
@@ -8,50 +8,50 @@
 
 ***
 
-## 👨‍🏫 Base
+## 👨‍🏫 Bas
 
-* **[🏡 Home](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
+* **[🏡 Hem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
+* **[:skiftnyckel: Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
-* **[⚙️ Setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start here)**
+* **[⚙️ Ställa in](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(börja här)**
 
 
-## 👨‍🎓️ Main
+## 👨‍🎓 Huvud
 
-* **[👥 Background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 Commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️ Compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 Remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Steam Family Sharing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[:busts_in_siluett: Bakgrundsspel inlösare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
+* **[📢 Kommandon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
+* **[:hammer_and_skiftnyckel: Kompatibilitet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🧩 FöremålMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[📋 Hantering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
+* **[:stoppur: Prestanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[📡 Fjärrkommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
+* **[👪 Steam Familjedelning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
+* **[:moturs_pilar handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
-## 🧙 Advanced
+## 🧙 Avancerat
 
-* **[⌨️ Command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
+* **[⌨️ Kommandoradsargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
 * **[🚧 Deprecation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
 * **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 Extended FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
-* **[🚀 High-performance setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
+* **[🤔 Utökad FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
+* **[🚀 Högpresterande inställning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
 * **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 Low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
+* **[🌐 Lokalisering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
+* **[📝 Loggar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
+* **[💾 Låg-minnesinstallation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
 * **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Plugins](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 Security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
+* **[🔐 Säkerhet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 Third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 Two-factor authentication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[📦 Tredjepart](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
+* **[📵 Tvåfaktorsautentisering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 
 
-## 👷 Developers
+## 👷 Utvecklare
 
-* **[🏗️ Compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
-* **[🤝 Contributing guidelines](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ License](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
-* **[🏭 Release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
+* **[🏗️ Sammanställning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🤝 Bidra med riktlinjer](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
+* **[⚖️ Licens](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
+* **[🥷 Utveckling av plugins](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🏭 Släpp cykel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**

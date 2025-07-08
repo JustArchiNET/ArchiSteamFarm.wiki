@@ -188,19 +188,19 @@ ASF включает в себя два черных списка по умол�
 
 Параметр типа `bool` со значением по-умолчанию `false`. Этот параметр определяет, должен ли ASF работать в безынтерфейсном режиме. В безынтерфейсном режиме ASF предполагает что оно запущено на сервере или в другой не-интерактивной среде, и поэтому не будет пытаться получить какую-любо информацию через консольный ввод. Это включает в себя данные по требованию (учётные данные, такие как код 2ФА, код SteamGuard, пароль или любые другие переменные, необходимые ASF для работы), а также любой другой консольный ввод (такой как интерактивная консоль команд). Другими словами, режим `Headless` равнозначен переводу консоли ASF в режим только для чтения. Эта настройка полезна в основном для пользователей, запускающих ASF на серверах, поскольку вместо запроса на, например, код аутентификации, ASF будет просто прерывать операцию и останавливать "проблемный" аккаунт. Если вы не пользуетесь ASF на сервере, и не убедились что ASF сможет работать без ввода дополнительных данных, вам стоит оставить этот параметр выключенным. В режиме headless любое взаимодействие с пользователем будет запрещено, и ваши аккаунты не будут запущены, если они требуют **любого** консольного ввода при запуске. Это полезно на серверах, чтобы ASF просто прекращал попытки входа в аккаунт если для этого нужны дополнительные данные, а не ждал (бесконечно) пока пользователь их введёт.
 
-Enabling this mode will allow you to supply required console input through other means, i.e. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `false`.
+Включение этого режима позволит вам обеспечить требуемый вход консоли другими способами, т.е. ASF-ui (ASF API) или через команду **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)**. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `false`.
 
 ---
 
 ### `IdleFarmingPeriod`
 
-Параметр типа `byte` со значением по-умолчанию `8`. Когда ASF нечего фармить, он будет проверять каждые `IdleFarmingPeriod` часов, не появилось ли на аккаунте новых игр для фарма. Эта функция не нужна когда мы говорим о добавлении новых игр на аккаунт, поскольку алгоритм ASF достаточно умен чтобы автоматически проверять в этом случае страницу со значками. `IdleFarmingPeriod` в основном для тех случаев, когда в старую игру, которае есть у нас на аккаунте, добавили коллекционные карточки. В этом случае нет никакого события, поэтому ASF приходится периодически проверять страницу со значками чтобы предусмотреть такой вариант. Значение `0` выключает эту функцию. Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+Параметр типа `byte` со значением по-умолчанию `8`. Когда ASF нечего фармить, он будет проверять каждые `IdleFarmingPeriod` часов, не появилось ли на аккаунте новых игр для фарма. Эта функция не нужна когда мы говорим о добавлении новых игр на аккаунт, поскольку алгоритм ASF достаточно умен чтобы автоматически проверять в этом случае страницу со значками. `IdleFarmingPeriod` в основном для тех случаев, когда в старую игру, которае есть у нас на аккаунте, добавили коллекционные карточки. В этом случае нет никакого события, поэтому ASF приходится периодически проверять страницу со значками чтобы предусмотреть такой вариант. Значение `0` выключает эту функцию. Также проверьте: `ShutdownOnFarmingFinished` предпочтение в `FarmingPreferences`.
 
 ---
 
 ### `InventoryLimiterDelay`
 
-Параметр типа `byte` со значением по-умолчанию `4`. ASF will ensure that there will be at least `InventoryLimiterDelay` seconds in between of two consecutive web inventory requests to avoid triggering rate-limit - those are being used for example during marking inventory notifications as read, might also be used by third-party plugins fetching inventory of other users. This property is not used for fetching our own inventory, as ASF is using much more efficient internal network call for that, so it'll not affect commands like `loot` or `transfer` in any way. Default value of `4` was set based on marking inventories of over 100 consecutive bot instances, and should satisfy most (if not all) of the users. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. Вам может также понадобиться увеличить это значение если у вас много ботов который производят много запросов к инвентарю, хотя возможно в этом случае вам стоит вместо этого уменьшить количество запросов. Если у вас нет **веских** причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
+Параметр типа `byte` со значением по-умолчанию `4`. ASF обеспечит наличие по крайней мере `инвентаризации LimiterDelay` секунд в промежутках между двумя запросами последовательного веб-инвентаризации во избежание ограничения скорости - те, к примеру, используются в процессе маркировки уведомлений о инвентарных запасах как прочитанные, также могут быть использованы сторонними плагинами для получения инвентаря других пользователей. Это свойство не используется для получения нашего собственного инвентаря, так как ASF использует гораздо более эффективный внутренний сетевой вызов для этого, так что это не повлияет на такие команды, как `loot` или `transfer`. Значение по умолчанию `4` было установлено на основе маркировки более 100 экземпляров последовательных ботов, и должны удовлетворять большинство (если не все) пользователей. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. Вам может также понадобиться увеличить это значение если у вас много ботов который производят много запросов к инвентарю, хотя возможно в этом случае вам стоит вместо этого уменьшить количество запросов. Если у вас нет **веских** причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
 
 ---
 
@@ -271,7 +271,7 @@ Enabling this mode will allow you to supply required console input through other
 
 ### `PluginsUpdateList`
 
-Параметр типа `ImmutableHashSet<string>` с пустым значением по-умолчанию. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+Параметр типа `ImmutableHashSet<string>` с пустым значением по-умолчанию. Это свойство определяет список названий сборок плагинов, которые в черном списке или в белом списке считаются для автоматических обновлений, согласно `PluginsUpdateMode` определен ниже.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по умолчанию.
 
@@ -279,24 +279,24 @@ Enabling this mode will allow you to supply required console input through other
 
 ### `PluginsUpdateMode`
 
-Параметр типа `byte` со значением по-умолчанию `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+Параметр типа `byte` со значением по-умолчанию `0`. Это свойство определяет режим обновления плагинов, который дает значение `PluginsUpdateList` описанному выше. Указав это свойство, вы можете легко включить/отключить автоматические обновления для всех плагинов, кроме объявленных.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Значение `0`, называемое `белый список`, **отключает** автоматическое обновление всех плагинов, кроме тех, которые определены в `PluginsUpdateList`.
+- Значение `1`, называется `Blacklist`, **включает** автоматическое обновление всех плагинов, кроме тех, которые определены в `PluginsUpdateList`.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**команда ASF хотела бы напомнить вам, что для вашей собственной безопасности вы должны включить автоматические обновления только от доверенных сторонников**. Имейте в виду, что вредоносные плагины могут решить обновить себя или выполнить удаленные команды **независимо от** этой настройки, именно поэтому эта настройка применима к функциональности обновления плагинов, предоставленных ASF, исключительно, и вы должны убедиться, что вы правильно проверили каждый плагин, который вы решили использовать.
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
+Обновления плагинов выполняются по умолчанию вместе с процедурой обновления ASF - **[`UpdateChannel`](#updatechannel)** и **[`UpdatePeriod`](#updateperiod)**. Стандартные механизмы обновления ASF, такие как команда `обновления` также вызовут обновление дополнительных плагинов. Если вместо этого вы хотите обновить плагины вручную без обновления версии ASF одновременно, `updateplugins` команда предоставляет такую возможность.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 
 ---
 
-### `ShutdownIfPossible`
+### `Возможное завершение работы`
 
-Параметр типа `bool` со значением по-умолчанию `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+Параметр типа `bool` со значением по-умолчанию `false`. Если включено, ASF попытается завершить процесс по возможности - когда все ваши зарегистрированные боты будут остановлены. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
 
-Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
+Поскольку ожидание большинства пользователей заключается в том, что процесс будет запущен в любое время. . для использования `IPC` эта опция по умолчанию отключена.
 
 ---
 
@@ -325,7 +325,7 @@ Since the expectation of majority of the users is to have the process running at
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите ни один флаг, результатом будет вариант `None`, который сам по себе не является верным.
 
-По-умолчанию ASF будет использовать все доступные протоколы в качестве меры борьбы с простоями и другими проблемами Steam. Обычно это свойство необходимо изменять, если вы хотите ограничить использование ASF только одним или двумя конкретными протоколами. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+По-умолчанию ASF будет использовать все доступные протоколы в качестве меры борьбы с простоями и другими проблемами Steam. Обычно это свойство необходимо изменять, если вы хотите ограничить использование ASF только одним или двумя конкретными протоколами. Такие меры могут потребоваться в различных ситуациях, Например, если вы заблокировали UDP трафик на вашем брандмауэре и вы хотите убедиться, что только TCP трафик прошел, или если вы используете `WebProxy` и хотите использовать его также для соединения Steam, как только `WebSocket` протокол поддерживает это.
 
 Если у вас нет причин редактировать этот параметр, рекомендуется оставить ему значение по-умолчанию.
 
@@ -333,7 +333,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `UpdateChannel`
 
-Параметр типа `byte` со значением по-умолчанию `1`. Этот параметр задаёт используемый канал обновлений, который будет использоваться либо для авто-обновлений (если `UpdatePeriod` больше `0`), либо для оповещения о доступных обновлениях (в противном случае). Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. Канал `Stable` это канал обновлений по-умолчанию, который должен использоваться большинством пользователей. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. Если вы не считаете себя продвинутым пользователем, то оставайтесь на канале обновления по умолчанию `1` (`Stable`). `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. Ознакомьтесь с **[циклом выпуска](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ru-RU)** ASF если хотите узнать больше. Вы также можете установить параметру `UpdateChannel` значение `0` (`None`) если вы хотите полностью отключить проверку наличия новых версий. Установка параметра `UpdateChannel` в `0` полностью отключит все функции связанные с обновлениями, в том числе командой `update`. Использование канала `None` **крайне не рекомендуется**, поскольку в этом случае вы подвергнете себя разнообразным проблемам (упомянутым в описании параметра `UpdatePeriod` ниже).
+Параметр типа `byte` со значением по-умолчанию `1`. Этот параметр задаёт используемый канал обновлений, который будет использоваться либо для авто-обновлений (если `UpdatePeriod` больше `0`), либо для оповещения о доступных обновлениях (в противном случае). В настоящее время ASF поддерживает три канала обновлений - `0` - `None`, `1`, , который называется `Стабильный`, и `2`, который называется `PreRelease`. Канал `Stable` это канал обновлений по-умолчанию, который должен использоваться большинством пользователей. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **Версия PreRelease часто содержит неисправленные ошибки, функции рабочего процесса или переписанные реализации**. Если вы не считаете себя продвинутым пользователем, то оставайтесь на канале обновления по умолчанию `1` (`Stable`). Канал `PreRelease` посвящен пользователям, которые знают, как сообщать об ошибках, решение проблем и обратная связь - техническая поддержка не предоставляется. Ознакомьтесь с **[циклом выпуска](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ru-RU)** ASF если хотите узнать больше. Вы также можете установить параметру `UpdateChannel` значение `0` (`None`) если вы хотите полностью отключить проверку наличия новых версий. Установка параметра `UpdateChannel` в `0` полностью отключит все функции связанные с обновлениями, в том числе командой `update`. Использование канала `None` **крайне не рекомендуется**, поскольку в этом случае вы подвергнете себя разнообразным проблемам (упомянутым в описании параметра `UpdatePeriod` ниже).
 
 **Настойчиво** рекомендуем оставить этому параметру значение по умолчанию, кроме случая когда **вы точно знаете что делаете**.
 
@@ -363,7 +363,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `WebProxy`
 
-Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Параметр типа `string` со значением по-умолчанию `null`. Это свойство определяет адрес прокси-сервера, который будет использоваться для внутренней связи с https, особенно для таких сервисов, как `github. om`, `api.steampowered.com`, `steamcommunity.com` и `store.steampowered.com`. Он применяется к общей (спецификации неботов) коммуникации, а также коммуникации, если не задано свойство конфигурации `WebProxy`. Проксирование ASF запросов может оказаться исключительно полезным для обхода различных брандмауэров, особенно большого брандмауэра в Китае.
 
 Этот параметр задаётся как строка uri:
 
@@ -408,18 +408,18 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Enabled": false,
-    "FarmingOrders": [],
+    "Включено": false,
+    "FarmingOrder": [],
     "FarmingPreferences": 0,
-    "GamesPlayedWhileIdle": [],
-    "HoursUntilCardDrops": 3,
+    "Идёт игра": [],
+    "Часы UntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
-    "OnlineFlags": 0,
-    "OnlinePreferences": 0,
-    "OnlineStatus": 1,
-    "PasswordFormat": 0,
-    "RedeemingPreferences": 0,
+    "Флаги онлайн": 0,
+    "Настройки онлайн": 0,
+    "Статус онлайн": 1,
+    "Формат пароля": 0,
+    "Настройки обмена": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -430,7 +430,7 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "SteamUserPermissions": {},
     "TradeCheckPeriod": 60,
     "TradingPreferences": 0,
-    "TransferableTypes": [1, 3, 5],
+    "Передаваемые Типы": [1, 3, 5],
     "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
@@ -455,20 +455,20 @@ If you require proxying internal Steam network communication (CMs) as well, then
 
 Параметр типа `byte flags` со значением по-умолчанию `0`. Этот параметр определяет реакцию бота под управлением ASF на различные события, и задаётся следующим образом:
 
-| Имя | Имя                           | Описание                                                                                                                        |
-| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0   | None                          | No special bot behaviour, sane default settings                                                                                 |
-| 1   | RejectInvalidFriendInvites    | ASF будет отклонять (а не игнорировать) неверные запросы на добавление в друзья                                                 |
-| 2   | RejectInvalidTrades           | ASF будет отклонять (а не игнорировать) неверные предложения обмена                                                             |
-| 4   | RejectInvalidGroupInvites     | ASF будет отклонять (а не игнорировать) неверные приглашения в группы                                                           |
-| 8   | DismissInventoryNotifications | ASF будет автоматически отмечать все уведомления о предметах в инвентаре как просмотренные                                      |
-| 16  | MarkReceivedMessagesAsRead    | ASF будет автоматически отмечать все полученные сообщения как прочитанные                                                       |
-| 32  | MarkBotMessagesAsRead         | ASF будет автоматически отмечать сообщения, полученные от других ботов ASF (запущенных в том же экземпляре ASF) как прочитанные |
-| 64  | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                                           |
+| Имя | Имя                              | Описание                                                                                                                        |
+| --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 0   | None                             | Нет особого поведения бота, разумные настройки по умолчанию                                                                     |
+| 1   | RejectInvalidFriendInvites       | ASF будет отклонять (а не игнорировать) неверные запросы на добавление в друзья                                                 |
+| 2   | RejectInvalidTrades              | ASF будет отклонять (а не игнорировать) неверные предложения обмена                                                             |
+| 4   | RejectInvalidGroupInvites        | ASF будет отклонять (а не игнорировать) неверные приглашения в группы                                                           |
+| 8   | DismissInventoryNotifications    | ASF будет автоматически отмечать все уведомления о предметах в инвентаре как просмотренные                                      |
+| 16  | MarkReceivedMessagesAsRead       | ASF будет автоматически отмечать все полученные сообщения как прочитанные                                                       |
+| 32  | MarkBotMessagesAsRead            | ASF будет автоматически отмечать сообщения, полученные от других ботов ASF (запущенных в том же экземпляре ASF) как прочитанные |
+| 64  | Отключение IncomingTradesParsing | ASF никогда не будет обрабатывать входящие предложения                                                                          |
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
-In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+В общем, вы хотите изменить это свойство, если вы планируете изменить различные параметры автоматизации, связанные с деятельностью бота. Настройки по умолчанию включают в себя работу ASF в неинвазивном режиме, что позволяет только выгодную автоматизацию, которая не совпадает с желанием пользователя.
 
 Неверный запрос на добвление в друзья - это такой, который пришёл не от пользователя с правами `FamilySharing` или выше (задаётся в параметре `SteamUserPermissions`). ASF в нормальном режиме игнорирует такие запросы, как и ожидается, давая вам выбор принимать их или нет. Значение `RejectInvalidFriendInvites` приведёт к тому, что такие запросы будут автоматически отклоняться, что практически исключит возможность другим людям добавить вас в друзья (поскольку ASF будет отклонять все их запросы, кроме людей заданных в `SteamUserPermissions`). Если вы не хотите целиком заблокировать запросы на добавление в друзья, не используйте это значение.
 
@@ -482,7 +482,7 @@ In general you want to modify this property if you expect to change various auto
 
 `MarkBotMessagesAsRead` работает аналогично, но отмечает прочитанными только сообщения, полученные от ботов. Имейте в виду, однако, что при использовании этой опции в групповых чатах с вашими ботами и другими людьми, из-за особенностей реализации отметки о прочтении в Steam, будут **также** отмечены прочитанными все сообщения, полученные **до** того сообщения, которое вы решили отметить как прочитанное, поэтому если вы не хотите пропустить другие сообщения, полученные в промежутке между сообщениями от ботов, мы не рекомендуем использовать эту функцию. Очевидно, что также рискованным является случай, когда у вас несколько основных аккаунтов (например, принадлежащих разным пользователям), работающих в одном экземпляре ASF, поскольку вы также можете пропустить от них обычные сообщения, не связанные с работой ASF.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing` не позволит ASF анализировать входящие торговые предложения, это означает, что вся торговая функциональность, связанная с этим будет неоперативной. Поскольку ASF по умолчанию работает в наименее инвазивном режиме, принятие торговых предложений только от пользователей `Master` и выше, никогда не трогать другие торговые предложения - при парсинге входящих сделок по умолчанию включен парсинг. Эта настройка имеет больше смысла для людей, которые хотели бы обеспечить отсутствие дополнительных запросов/накладных расходов, связанных с разбором сделок, отключением всей логики в процессе, например, потому что они знают, что их боты никогда не получат мастер-торговые запросы, и поэтому вообще не требуют участия ASF в их торговой деятельности. Имейте в виду, что включение этой опции отключит все остальные опции, которые также зависят от входящих сделок, Например, `Принять пожертвования` или `SteamTradeMatcher` - пользовательские плагины также не смогут обрабатывать входящие предложения обычным образом.
 
 Если вы не уверены, как настроить этот параметр, лучше оставить ему значение по-умолчанию.
 
@@ -501,7 +501,7 @@ In general you want to modify this property if you expect to change various auto
 
 Обратите внимание, что независимо от настроек выше, ASF будет отправлять только **[предметы сообщества Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` 753, `contextID` 6), поэтому все игровые предметы, подарки, и так далее, исключены из предложений обмена по определению.
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+Из-за дополнительных накладных расходов на использование этой опции, рекомендуется использовать его только для аккаунтов ботов, у которых есть реальная возможность отделить сеты от себя - например, активировать, если вы уже используете `SendOnFarmingFinished` предпочтение в `FarmingPreferences`, `команды SendTradePeriod` или `loot` обычным образом.
 
 Если вы не уверены, как настроить этот параметр, лучше оставить ему значение по-умолчанию.
 
@@ -560,39 +560,39 @@ ASF предоставляет несколько особых переменн�
 
 ### `FarmingPreferences`
 
-Параметр типа `byte flags` со значением по-умолчанию `0`. This property defines ASF behaviour related to farming, and is defined as below:
+Параметр типа `byte flags` со значением по-умолчанию `0`. Это свойство определяет поведение ASF, связанное с сельским хозяйством, и оно определяется следующим образом:
 
-| Значение | Имя                       |
-| -------- | ------------------------- |
-| 0        | None                      |
-| 1        | FarmingPausedByDefault    |
-| 2        | ShutdownOnFarmingFinished |
-| 4        | SendOnFarmingFinished     |
-| 8        | FarmPriorityQueueOnly     |
-| 16       | SkipRefundableGames       |
-| 32       | SkipUnplayedGames         |
-| 64       | EnableRiskyCardsDiscovery |
-| 256      | AutoUnpackBoosterPacks    |
+| Значение | Имя                                     |
+| -------- | --------------------------------------- |
+| 0        | None                                    |
+| 1        | Сельскохозяйственная пауза по умолчанию |
+| 2        | ShutdownOnFarmingFinished               |
+| 4        | SendOnFarmingFinished                   |
+| 8        | FarmPriorityQueueOnly                   |
+| 16       | SkipRefundableGames                     |
+| 32       | Пропущенные Невоспроизводимые Игры      |
+| 64       | EnableRiskyCardsDiscovery               |
+| 256      | AutoUnpackBoosterPacks                  |
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
-All of the options are described below.
+Все варианты описаны ниже.
 
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+`FarmingPausedByDefault` определяет начальное состояние модуля `CardsFarmer`. Как правило, бот автоматически начнет фермерство, когда он будет запущен, либо из-за команды `Включено` или `запустить`. Используя `FarmingPausedByDefault` можно использовать, если вы хотите вручную `возобновить` процесс автоматического земледелия, Например, потому что вы хотите использовать `играть` все время и не использовать автоматический модуль `CardsFarmer` - это работает точно так же, как `пауза` **[команда](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
-`ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. Когда на аккаунте закончен фарм карточек, ASF периодически проверяет (каждые `IdleFarmingPeriod` часов), не появились ли новые игры с карточками, чтобы продолжить фарм без необходимости перезапуска процесса. Это полезно для большинства пользователей, поскольку ASF продолжает фармить по мере необходимости. However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. Если этот параметр включен, ASF будет выходить из аккаунта когда фарм на нём закончен, а значит не сможет периодически проверять или занимать его. Вам нужно решить, хотите ли вы чтобы ASF работал с данным аккаунтом всё время, или ASF должен останавливать его, когда закончин фарм.
+`ShutdownOnFarmingFinished` позволяет выключить бота после того, как он закончит фермерство. ASF обычно является "занятием" счетом на все время активного процесса. Когда на аккаунте закончен фарм карточек, ASF периодически проверяет (каждые `IdleFarmingPeriod` часов), не появились ли новые игры с карточками, чтобы продолжить фарм без необходимости перезапуска процесса. Это полезно для большинства пользователей, поскольку ASF продолжает фармить по мере необходимости. Однако вы можете захотеть остановить этот процесс в том случае, когда данный аккаунт полностью фермирован, вы можете достичь этого с помощью этого флага. Если этот параметр включен, ASF будет выходить из аккаунта когда фарм на нём закончен, а значит не сможет периодически проверять или занимать его. Вам нужно решить, хотите ли вы чтобы ASF работал с данным аккаунтом всё время, или ASF должен останавливать его, когда закончин фарм.
 
-This option makes the most sense to be combined with `ShutdownIfPossible`, so when all accounts are stopped, ASF will shutdown as well, putting your machine at rest and allowing you to schedule other actions, such as sleep or shutdown at the same moment of last card dropping.
+Этот параметр имеет больше смысла сочетаться с `ShutdownIfpossible`, так что когда все учетные записи будут остановлены, ASF также будет выключен. Разместите машину на отдых, и вы сможете запланировать другие действия, такие как сн или выключение в тот же момент сброса последней карты.
 
-`SendOnFarmingFinished` allows you to automatically send steam trade containing everything farmed up to this point to user with `Master` permission, which is very convenient if you don't want to bother with trades yourself. Эта функция аналогична команде `loot`, поэтому помните что для неё нужно чтобы был установлен пользователь с правами `Master`, а также может понадобиться правильный `SteamTradeToken`, ну и конечно аккаунту должно быть разрешено совершать обмены. В дополнение к запуску `loot` после окончания фарма, если эта функция активна, ASF будет также вызывать `loot` каждый раз при получении уведомления о получении новых предметов (только когда фарм не запущен), и после завершения каждого обмена при котором получены новые предметы(всегда). Это особенно удобно для передачи "по цепочке" предметов полученных от других людей на основной аккаунт. Обычно вам нужно использовать **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ru-RU)** вместе с этой функцией, хотя это не обязательно, если вы планируете своевременно обрабатывать подтверждения 2FA вручную.
+`SendOnFarmingFinished` позволяет автоматически отправлять торговлю паром, содержащую все, что было вызвано этой точкой пользователю, имеющему разрешение `Master` , Это очень удобно, если вы не хотите беспокоиться о сделках самостоятельно. Эта функция аналогична команде `loot`, поэтому помните что для неё нужно чтобы был установлен пользователь с правами `Master`, а также может понадобиться правильный `SteamTradeToken`, ну и конечно аккаунту должно быть разрешено совершать обмены. В дополнение к запуску `loot` после окончания фарма, если эта функция активна, ASF будет также вызывать `loot` каждый раз при получении уведомления о получении новых предметов (только когда фарм не запущен), и после завершения каждого обмена при котором получены новые предметы(всегда). Это особенно удобно для передачи "по цепочке" предметов полученных от других людей на основной аккаунт. Обычно вам нужно использовать **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ru-RU)** вместе с этой функцией, хотя это не обязательно, если вы планируете своевременно обрабатывать подтверждения 2FA вручную.
 
-`FarmPriorityQueueOnly` defines if ASF should consider for automatic farming only apps that you added yourself to priority farming queue available with `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Если этот параметр включен, ASF будет пропускать все `appID` отсутствующие в списке, позволяя вам выбрать игры для автоматического фарма. Помните, что если вы не добавили ни одной игры в очередь, ASF будет нечего фармить на вашем аккаунте.
+`FarmPriorityQueueOnly` определяет, следует ли ASF рассматривать для автоматического земледелия только те приложения, которые вы добавили в приоритетную очередь фермерского хозяйства, доступную с командами `fq` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Если этот параметр включен, ASF будет пропускать все `appID` отсутствующие в списке, позволяя вам выбрать игры для автоматического фарма. Помните, что если вы не добавили ни одной игры в очередь, ASF будет нечего фармить на вашем аккаунте.
 
-`SkipRefundableGames` defines if ASF should skip games that are still refundable from automatic farming. Возврат средств разрешён за игры, которые были куплены не более чем 2 недели назад через магазин Steam, и в которые наиграно менее 2 часов, это описано на странице **["Возврат средств в Steam"](https://store.steampowered.com/steam_refunds)**. By default, ASF ignores Steam refunds policy entirely and farms everything, as most people would expect. However, you can use this flag if you want to ensure that ASF won't farm any of your refundable games too soon, allowing you to evaluate those games yourself and refund if needed without worrying about ASF affecting playtime negatively. Пожалуйста, обратите внимание, что если вы включите этот параметр, игры купленные в магазине Steam не будут фармиться ASF в течение 14 дней с даты покупки, и это будет отображаться "На этом аккаунте нечего фармить!" если других игр для фарма на аккаунте нет.
+`SkipRefundableGames` определяет, следует ли ASF пропустить игры, которые все еще возвращаются от автоматического земледелия. Возврат средств разрешён за игры, которые были куплены не более чем 2 недели назад через магазин Steam, и в которые наиграно менее 2 часов, это описано на странице **["Возврат средств в Steam"](https://store.steampowered.com/steam_refunds)**. По умолчанию ASF игнорирует политику Steam полностью и полностью возмещает все убытки, как ожидало бы большинство людей. Тем не менее, вы можете использовать этот флаг, если хотите убедиться, что ASF не будет обрабатывать ваши возвратные игры слишком скоро, позволяет вам самостоятельно оценить эти игры и возвращать деньги в случае необходимости, не беспокоясь о том, что ASF отрицательно влияет на игровое время. Пожалуйста, обратите внимание, что если вы включите этот параметр, игры купленные в магазине Steam не будут фармиться ASF в течение 14 дней с даты покупки, и это будет отображаться "На этом аккаунте нечего фармить!" если других игр для фарма на аккаунте нет.
 
-`SkipUnplayedGames` defines if ASF should skip games that you didn't launch yet. Unplayed game in this context means that you have exactly no playtime recorded for it on Steam. If you use this flag, then such games will be skipped until Steam registers any playtime for them. This allows you to control better which games ASF is eligible to farm, skipping those that you didn't have a chance of trying out yet, keeping selected Steam features more useful - such as suggesting unplayed games to play.
+`SkipUnplayedGames` определяет, следует ли ASF пропускать игры, которые вы еще не запустили. Несыгранная игра в этом контексте означает, что у вас есть точно не зарегистрировано время воспроизведения в Steam. Если вы используете этот флаг, то такие игры будут пропущены до тех пор, пока Steam не зарегистрирует любое время для них. Это позволяет вам лучше контролировать какие игры ASF имеют право на ферму, пропускать те, что у вас еще не было шансов опробовать, сохранение дополнительных возможностей в выбранном Steam - например, предложение несыгранных игр для игр.
 
-`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. В частности, на некоторых аккаунтах с большим количеством сбросов карт может возникнуть ситуация, когда загрузка страниц со значками становится невозможной (из-за накладных расходов), и на этих аккаунтах становится невозможным фарм просто потому, что мы не можем загрузить информацию, на основе которой мы можем начать процесс. For those handful cases, this option allows alternative algorithm to be used, which uses a combination of boosters possible to craft and booster packs the account is eligible for, in order to find potentially available games to idle, then spending excessive amount of resources for verifying and fetching required information, and attempting to start the process of farming on limited amount of data and information in order to eventually reach a situation when badge page loads and we'll be able to use normal approach. Обратите внимание, что при использовании этого резервного варианта ASF работает только с ограниченными данными, поэтому для ASF совершенно нормально находить гораздо меньше дропа, чем на самом деле — другой дроп будет найден на более позднем этапе процесса фарма.
+`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. В частности, на некоторых аккаунтах с большим количеством сбросов карт может возникнуть ситуация, когда загрузка страниц со значками становится невозможной (из-за накладных расходов), и на этих аккаунтах становится невозможным фарм просто потому, что мы не можем загрузить информацию, на основе которой мы можем начать процесс. Для этих немногих случаев эта опция позволяет использовать альтернативный алгоритм, которая использует комбинацию возможных ускорителей для создания и увеличения наборов счета, чтобы найти потенциально доступные игры для простоя, затем тратить чрезмерное количество ресурсов на проверку и получение необходимой информации, и попытки начать процесс земледелия на ограниченном объеме данных и информации, чтобы в конечном итоге достичь ситуации, когда страница значков загружается, и мы сможем использовать обычный подход. Обратите внимание, что при использовании этого резервного варианта ASF работает только с ограниченными данными, поэтому для ASF совершенно нормально находить гораздо меньше дропа, чем на самом деле — другой дроп будет найден на более позднем этапе процесса фарма.
 
 Этот параметр называется "рискованным" по очень веской причине - он крайне медленный и требует значительного количества ресурсов (в том числе сетевых запросов) для работы, поэтому его **не рекомендуется** включать, особенно в долгосрочной перспективе. Этот параметр следует использовать только в том случае, если ранее было установлено, что ваш аккаунт страдает от невозможности загрузки страниц со значками и ASF не может работать с ним, постоянно не загружая необходимую для начала процесса информацию. Даже если мы постараемся максимально оптимизировать этот процесс, все равно не исключено, что данный параметр может привести к нежелательным последствиям, например, к временной и даже постоянной блокировке со стороны Steam за отправку слишком большого количества запросов и другие накладные расходы на серверы Steam. Поэтому предупреждаем заранее и предлагаем этот вариант абсолютно без каких-либо гарантий, вы используете его на свой страх и риск.
 
@@ -694,14 +694,14 @@ This option makes the most sense to be combined with `ShutdownIfPossible`, so wh
 
 ---
 
-### `OnlinePreferences`
+### `Онлайн-настройки`
 
-Параметр типа `byte flags` со значением по-умолчанию `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+Параметр типа `byte flags` со значением по-умолчанию `0`. Это свойство может включать некоторые дополнительные онлайн функции на платформе Steam, и определяется следующим образом:
 
-| Значение | Имя         | Описание                               |
-| -------- | ----------- | -------------------------------------- |
-| 0        | None        | No special online preferences, default |
-| 1        | IsSteamDeck | Present itself as Steam Deck           |
+| Значение | Имя         | Описание                                     |
+| -------- | ----------- | -------------------------------------------- |
+| 0        | None        | Нет специальных настроек онлайн по умолчанию |
+| 1        | IsSteamDeck | Представьте себя как Паровая Палуба          |
 
 Обратите внимание что это параметр типа `flags`, и следовательно ему может быть присвоена любая комбинация приведенных выше значений. Ознакомьтесь с **[json mapping](#json-mapping)**, если хотите узнать больше. Если вы не включите никаких флагов, будет использоваться вариант `None`.
 
@@ -740,7 +740,7 @@ This option makes the most sense to be combined with `ShutdownIfPossible`, so wh
 
 Параметр типа `byte` со значением по-умолчанию `0` (`PlainText`). Это свойство определяет формат свойства `SteamPassword` и в настоящее время поддерживает значения, указанные в разделе **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ru-RU)**. Вы должны следовать инструкциям, указанным там, так как вам нужно убедиться, что свойство `SteamPassword` действительно включает пароль в соответствие с `PasswordFormat`. Другими словами, когда вы меняете `PasswordFormat` ваш `SteamPassword` должен **уже** быть в этом формате, а не только планироваться как таковой. Вам следует оставить этому параметру значение по-умолчанию `​0​`, кроме тех случаев когда вы хорошо знаете, что делаете.
 
-If you decide to change `PasswordFormat` of a bot that has already logged in to Steam network at least once, it's possible that you'll get one-time decrypt error on the next bot's start - this is caused by the fact that `PasswordFormat` is also used in regards to automatic encryption/decryption of sensitive properties in `Bot.db` database file. You can safely ignore that error, as ASF will be able to recover from this situation on its own. If it's happening on constant basis though, e.g. each restart, it should be investigated.
+Если вы решили сменить `парольФормат` бота, который уже вошел в сеть Steam, по крайней мере один раз, Возможно вы получите одноразовую ошибку расшифровки при следующем запуске бота - это вызвано тем, что `PasswordFormat` также используется для автоматического шифрования/дешифрования чувствительных свойств в `Bot. b` файл базы данных. Вы можете спокойно игнорировать эту ошибку, так как ASF сможет восстановить эту ситуацию самостоятельно. Если это происходит постоянно, например, каждый перезапуск, его следует изучить.
 
 ---
 
@@ -794,7 +794,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 ### `SendTradePeriod`
 
-Параметр типа `byte` со значением по-умолчанию `0`. This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. Это полезно, если вы хотите получать предметы с дополнительных аккаунтов на регулярной основе, не дожидаясь окончания фарма. Значение по-умолчанию `​0​` отключает эту функцию, если вы хотите чтобы ваш бот отсылал вам предложения обмена, например, каждый день - поставьте сюда значение `24`.
+Параметр типа `byte` со значением по-умолчанию `0`. Это свойство работает очень похоже на `SendOnFarmingFinished` предпочтение в `FarmingPreferences`, с одним отличием - вместо отправки сделки в процессе фермерского хозяйства, мы также можем отправлять его каждые `SendTradePeriod` часов, независимо от того, сколько осталось от фермы. Это полезно, если вы хотите получать предметы с дополнительных аккаунтов на регулярной основе, не дожидаясь окончания фарма. Значение по-умолчанию `​0​` отключает эту функцию, если вы хотите чтобы ваш бот отсылал вам предложения обмена, например, каждый день - поставьте сюда значение `24`.
 
 Обычно вам нужно использовать **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ru-RU)** вместе с этой функцией, хотя это не обязательно, если вы планируете своевременно обрабатывать подтверждения 2FA вручную. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
 
@@ -920,25 +920,25 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 ### `UserInterfaceMode`
 
-Параметр типа `byte` со значением по-умолчанию `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. В настоящее время вы можете выбрать один из режимов ниже:
+Параметр типа `byte` со значением по-умолчанию `0`. Это свойство определяет режим пользовательского интерфейса, который будет объявлен ботом после входа в сеть Steam. Это может повлиять на видимость учетной записи, например в чате Steam, если ваше присутствие позволяет через `OnlineStatus`. В настоящее время вы можете выбрать один из режимов ниже:
 
-| Имя | Имя            | Описание                  |
-| --- | -------------- | ------------------------- |
-| `0` | VGUI           | Default Steam client mode |
-| `1` | Tenfoot        | Big picture mode          |
-| `2` | Мобильный      | Steam mobile app          |
-| `3` | Web            | Web browser session       |
-| `4` | ClientUI       |                           |
-| `5` | MobileChat     | Steam mobile chat app     |
-| `6` | EmbeddedClient |                           |
+| Имя | Имя            | Описание                         |
+| --- | -------------- | -------------------------------- |
+| `0` | VGUI           | Режим Steam клиента по умолчанию |
+| `1` | Tenfoot        | Большой режим изображения        |
+| `2` | Мобильный      | Мобильное приложение Steam       |
+| `3` | Веб            | Сессия веб-браузера              |
+| `4` | ClientUI       |                                  |
+| `5` | MobileChat     | Мобильный чат Steam              |
+| `6` | EmbeddedClient |                                  |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
+Не все режимы могут иметь эффект. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Если вы не уверены как настроить этот параметр - оставьте ему значение по-умолчанию `​0​`.
 
 ---
 
 ### `WebProxy`
 
-Параметр типа `string` со значением по-умолчанию `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Параметр типа `string` со значением по-умолчанию `null`. Это свойство определяет адрес веб-прокси который будет использоваться для специфичных для бота внутренних http-соединений, особенно для таких служб, как `api. teampowered.com`, `steamcommunity.com` и `store.steampowered.com`. Если не установлено, ASF вместо этого будет использовать глобальные `WebProxy`. Проксирование ASF запросов может оказаться исключительно полезным для обхода различных брандмауэров, особенно большого брандмауэра в Китае.
 
 Этот параметр задаётся как строка uri:
 

@@ -1,35 +1,35 @@
-# Remote communication
+# Fjernkommunikation
 
-This section elaborates on remote communication that ASF includes, including further explanation on how one can influence it. While we don't consider anything below as malicious or otherwise unwanted, and neither we're legally obliged to disclose it, we want you to better understand the program functionality especially in regards to your privacy and data being shared.
+Dette afsnit uddyber fjernkommunikation, som ASF omfatter, herunder yderligere forklaring på, hvordan man kan påvirke det. Mens vi ikke betragter noget nedenfor som ondsindet eller på anden måde uønsket, og heller ikke vi er juridisk forpligtet til at afsløre det, vi vil have dig til bedre at forstå programmets funktionalitet, især med hensyn til dit privatliv og data, der deles.
 
 ## Steam
 
-ASF communicates with Steam network (**[CM servers](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), as well as **[Steam API](https://steamcommunity.com/dev)**, **[Steam store](https://store.steampowered.com)** and **[Steam community](https://steamcommunity.com)**.
+ASF kommunikerer med Steam-netværk (**[CM servere](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), samt **[Steam API](https://steamcommunity.com/dev)**, **[Steam butik](https://store.steampowered.com)** og **[Steam community](https://steamcommunity.com)**.
 
-It's not possible to disable any of the above communication, as it's the core foundation ASF is based on in order to provide its basic functionality. You'll need to refrain from using ASF if you're not comfortable with the above.
+Det er ikke muligt at deaktivere nogen af ovenstående kommunikation, da det er det centrale fundament ASF er baseret på for at give sin grundlæggende funktionalitet. Du skal afstå fra at bruge ASF, hvis du ikke er komfortabel med ovenstående.
 
-## Steam group
+## Steam gruppe
 
-ASF communicates with our **[Steam group](https://steamcommunity.com/groups/archiasf)**. The group provides you with announcements, especially new versions, critical issues, Steam problems and other things that are important to keep community updated. It also allows you to use our technical support, by asking questions, resolving problems, reporting issues or suggesting improvements. By default, accounts used in ASF will automatically join the group upon login.
+ASF kommunikerer med vores **[Steam-gruppe](https://steamcommunity.com/groups/archiasf)**. Gruppen giver dig meddelelser, især nye versioner, kritiske problemer, Steam-problemer og andre ting, der er vigtige for at holde fællesskabet opdateret. Det giver dig også mulighed for at bruge vores tekniske support ved at stille spørgsmål, løse problemer, rapportere problemer eller foreslå forbedringer. Som standard vil konti brugt i ASF automatisk tilslutte sig gruppen ved login.
 
-You can decide to opt-out of joining the group by disabling `SteamGroup` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings.
+Du kan vælge at fravælge at deltage i gruppen ved at deaktivere `SteamGroup` flag i bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** indstillinger.
 
 ## GitHub
 
-ASF communicates with **[GitHub's API](https://api.github.com)** in order to fetch **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** for the update functionality. This is done as part of auto-updates (if you've kept **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** enabled), as well as `update` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. You can influence ASF's communication with GitHub through **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** property - setting it to `None` will result in disabling entire update functionality, including GitHub communication in this regard.
+ASF kommunikerer med **[GitHub API](https://api.github.com)** for at hente **[ASF udgivelser](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** for opdateringsfunktionaliteten. Dette gøres som en del af auto-opdateringer (hvis du har bevaret **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** aktiveret) samt `update` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Du kan påvirke ASF's kommunikation med GitHub via **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** egenskaben - hvis den sættes til `Ingen` vil resultere i deaktivering af hele opdateringsfunktionalitet, herunder GitHub kommunikation i denne henseende.
 
 ## ASF's server
 
-ASF communicates with **[our own server](https://asf.justarchi.net)** for more advanced functionality. In particular, this includes:
-- Verifying checksums of ASF builds downloaded from GitHub against our own independent database to ensure that all downloaded builds are legitimate (free of malware, MITM attacks or other tampering)
-- Fetching list of bad bots for filtering if you've kept `FilterBadBots` global config setting enabled.
-- Announcing your bot in **[our listing](https://asf.justarchi.net/STM)** if you've enabled `SteamTradeMatcher` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
-- Downloading currently available bots to trade from **[our listing](https://asf.justarchi.net/STM)** if you've enabled `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
+ASF kommunikerer med **[vores egen server](https://asf.justarchi.net)** for mere avanceret funktionalitet. Dette omfatter især:
+- Verificerer checksums af ASF builds downloadet fra GitHub mod vores egen uafhængige database for at sikre, at alle downloadede builds er legitime (gratis malware, MITM-angreb eller anden manipulering)
+- Henter liste over dårlige bots til filtrering, hvis du har holdt `FilterBadBots` globale konfigurationsindstilling aktiveret.
+- Annoncerer din bot i **[vores liste](https://asf.justarchi.net/STM)** , hvis du har aktiveret `SteamTradeMatcher` i **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** og opfylder andre kriterier
+- Downloader aktuelt tilgængelige bots at handle fra **[vores liste](https://asf.justarchi.net/STM)** hvis du har aktiveret `MatchActively` i **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** og opfylder andre kriterier
 
-As a security measure, it's not possible to disable checksum verification for ASF builds. However, you can disable auto-updates entirely if you'd like to avoid this, as described above in the GitHub section.
+Som en sikkerhedsforanstaltning er det ikke muligt at deaktivere checksum verifikation for ASF bygninger. Du kan dog deaktivere auto-opdateringer helt, hvis du gerne vil undgå dette, som beskrevet ovenfor i GitHub sektionen.
 
-You can disable `FilterBadBots` setting if you want to avoid fetching the list from the server.
+Du kan deaktivere `FilterBadBots` indstilling, hvis du vil undgå at hente listen fra serveren.
 
-You can decide to opt-out of being announced in the listing by disabling `PublicListing` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings. This might be useful if you'd like to run `SteamTradeMatcher` bot without being announced at the same time.
+Du kan beslutte at fravælge at blive annonceret i listen ved at deaktivere `PublicListing` flag i bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** indstillinger. Dette kan være nyttigt, hvis du vil køre `SteamTradeMatcher` bot uden at blive annonceret på samme tid.
 
-Downloading bots from our listing is mandatory for `MatchActively` setting, you'll need to disable that setting if you're unwilling to accept that.
+Download af bots fra vores liste er obligatorisk for `MatchActively` indstilling, du skal deaktivere denne indstilling, hvis du ikke er villig til at acceptere det.

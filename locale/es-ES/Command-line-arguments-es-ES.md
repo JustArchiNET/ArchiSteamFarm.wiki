@@ -86,7 +86,11 @@ Debido a la naturaleza de esta propiedad, también es posible establecer el valo
 
 ---
 
-`--no-restart` - esta opción se usa principlamente para nuestros contenedores **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-es-ES)** y fuerza `AutoRestart` al valor `false`. A menos que tengas una necesidad particular, en lugar de usar esta opción deberías configurar la propiedad `AutoRestart` directamente en tu configuración. Esta opción existe para que nuestro script docker no necesite modificar tu configuración global para adaptarla a su propio entorno. Por supuesto, si estás ejecutando ASF a través de un script, también puedes utilizar esta opción (si no, es preferible usar la propiedad de configuración global).
+`--no-restart` - por defecto ASF sigue **[`AutoReiniciar`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** propiedad de configuración, que puede utilizar para especificar si se permite reiniciar cuando sea necesario. Algunas soluciones que proporcionamos se encargan de la gestión de procesos y son explícitamente incompatibles con la función auto-reinicio de ASF, tal como ejecutar ASF en `docker` o `systemd`, ya que requieren que el proceso salga solamente, ya que es su responsabilidad reiniciarlo después, si se considera apropiado. Debido a que la edición de configuración arbitraria no es deseada desde la experiencia del usuario, este interruptor simplemente anula tu propiedad de configuración `AutoReiniciar` inicializándola explícitamente a `false`, incluso si has especificado lo contrario en la configuración. Gracias a ello, ASF puede ser informado de antemano sobre su funcionamiento en dicho entorno. sin necesidad de proporcionar un archivo de configuración `AutoReinicio compatible: falso`.
+
+Además de lo anterior, `--no-restart`, en contra de `AutoRestart: false`, también te prohíbe usar el comando `reiniciar` o ejecutar de otra forma el proceso de ASF para reiniciar, ya que el interruptor indica explícitamente que no es compatible con dicha configuración, mientras que la propiedad `AutoRestart` sólo especifica el comportamiento predeterminado.
+
+Normalmente, puede (y debe) controlar el comportamiento explicado aquí en el archivo de configuración, aunque si estás ejecutando ASF dentro de un script personalizado u otro entorno similar, también puedes querer hacer uso de este interruptor, que prohíbe que ASF se reinicie.
 
 ---
 

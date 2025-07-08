@@ -1,27 +1,27 @@
-# Plugins
+# Tillägg
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF innehåller stöd för anpassade plugins som kan laddas under körtid. Plugins låter dig anpassa ASF-beteende, till exempel genom att lägga till anpassade kommandon, anpassad handelslogik eller hela integrationen med tredjepartstjänster och API:er.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
-
----
-
-## Usage
-
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
-
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
-
-If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
-
-You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
-
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+Denna sida beskriver ASF plugins från användare perspektiv - förklaring, användning och likaså. Om du vill visa utvecklarens perspektiv, flytta **[här](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** istället.
 
 ---
 
-## Compatibility
+## Användning
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+ASF laddar plugins från `plugins` katalog som finns i din ASF-mapp. Det är en rekommenderad praxis (som blir obligatorisk med plugin auto-uppdateringar) för att upprätthålla en dedikerad katalog för varje plugin som du vill använda, som kan baseras på dess namn, såsom `MyPlugin`. Att göra det kommer att resultera i den slutliga trädstrukturen av `plugins/MyPlugin`. Slutligen, alla binära filer i plugin bör läggas inuti den dedikerade mappen, och ASF kommer att upptäcka och använda din plugin ordentligt efter omstart.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Vanligtvis kommer plugin utvecklare publicera sina plugins i form av en `zip` fil med binärer inuti, vilket innebär att du bör packa upp den zip-filen till sin egen dedikerade underkatalog inuti `plugins` katalog.
+
+Om insticksprogrammet lästes in, kommer du att se dess namn och version i din logg. Du bör konsultera dina plugin utvecklare vid frågor, frågor eller användning i samband med de plugins som du har beslutat att använda.
+
+Du kan hitta några utvalda plugins i vår **[tredje part](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** avsnitt.
+
+**Observera att ASF plugins kan vara skadliga**. Du bör alltid se till att du använder plugins som gjorts av utvecklare som du kan lita på, även de från tredje part avsnittet ovan. ASF-utvecklare kan inte längre garantera dig vanliga ASF fördelar (såsom brist på skadlig kod eller vara VAC-fri) om du väljer att använda några anpassade plugins. Du måste förstå att plugins har full kontroll över ASF-processen när laddad, På grund av detta kan vi inte heller stödja inställningar som använder anpassade plugins, eftersom du inte längre kör vanilj ASF-kod.
+
+---
+
+## Kompatibilitet
+
+Beroende på plugins komplexitet, omfattning och en hel del andra faktorer, det är helt möjligt att det kommer att kräva av dig att använda **[generisk](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, istället för att rekommendera **[OS-specifika](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Detta beror på att OS-specifik variant endast levereras med kärnfunktionalitet som krävs för ASF själv, och din plugin kan kräva delar som faller utanför huvudsakliga ASF omfattning, vilket resulterar i att inkompatibel med trimmade OS-specifika byggnader.
+
+I allmänhet, när du använder tredjepartsplugins, rekommenderar vi att du använder ASF generisk variant för maximal kompatibilitet. Men inte alla plugins kan kräva det - hänvisas till din plugins information för att ta reda på om du behöver använda generisk ASF-variant eller inte.

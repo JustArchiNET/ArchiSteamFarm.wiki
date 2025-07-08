@@ -1,59 +1,59 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin` er officiel ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** udviklet af os, som giver dig mulighed for at bidrage til **[SteamDB](https://steamdb.info)** projekt ved at dele pakke tokens, app-tokens og depot nøgler, som din Steam-konto har adgang til. Den udvidede info om indsamlede data, og hvorfor SteamDB har brug for det, kan findes på SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** side. De indsendte data omfatter ikke potentielt følsomme oplysninger, og besidder ingen sikkerheds- og privatlivsrisiko, som angivet i ovenstående beskrivelse.
 
 ---
 
-## Enabling the plugin
+## Aktivering af plugin
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF kommer med `SteamTokenDumperPlugin` bundtet sammen med udgivelsen, men selve plugin er deaktiveret som standard. Du kan aktivere plugin ved at indstille `SteamTokenDumperPluginEnabled` ASF global config property til `true`i JSON syntaks:
 
 ```json
 {
-  "SteamTokenDumperPluginEnabled": true
+  "SteamTokenDumperPluginEnabled": sand
 }
 ```
 
-On the launch of the ASF program, the plugin will let you know whether it was enabled successfully through standard ASF logging mechanism. You can also enable the plugin through our web-based config generator.
+Ved lanceringen af ASF programmet, plugin vil lade dig vide, om det blev aktiveret med succes gennem standard ASF logning mekanisme. Du kan også aktivere plugin via vores web-baserede config generator.
 
 ---
 
-## Technical details
+## Tekniske detaljer
 
-Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
+Ved aktivering, plugin vil bruge de bots, du kører i ASF til dataindsamling i form af pakke tokens, app tokens og depot nøgler, som dine bots har adgang til. Dataindsamling modul omfatter passive og aktive rutiner, der formodes at minimere de ekstra overhead forårsaget af indsamling af data.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+For at opfylde den planlagte brugssag ud over den rutinemæssige dataindsamling forklaret ovenfor indsendelse rutinen initialiseres som ansvarlig for at afgøre, hvilke data der skal indsendes til SteamDB med jævne mellemrum. Denne rutine vil skyde i op til `1` time siden din ASF starter, og vil gentage sig hver `24` timer. Dette plugin vil gøre sit bedste for at minimere mængden af data, der skal sendes, derfor er det muligt, at nogle data, som plugin vil indsamle, vil blive bestemt som ubrugelig at indsende, og derfor sprunget over (for eksempel app-opdatering, som ikke ændrer adgangstegnet).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
+Dette plugin bruger en vedvarende cache database gemt i `config/SteamTokenDumper.cache` placering, som tjener et lignende formål som `config/ASF.db` til ASF. Filen bruges til at registrere de indsamlede og indsendte data og minimere mængden af arbejde, der skal gøres på tværs af forskellige ASF kører. Fjernelse af filen forårsager processen til at blive genstartet fra bunden, som bør undgås, hvis det er muligt.
 
 ---
 
 ## Data
 
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
+ASF inkluderer stilleren `steamID` i anmodningen som er bestemt som `SteamOwnerID` , du har angivet i ASF, eller i tilfælde af at du ikke gjorde det, Steam-ID'et på den bot, der ejer flest licenser. Den annoncerede bidragyder kan få ekstra frynsegoder fra SteamDB til kontinuerlig hjælp (f. eks. . donator rang på hjemmesiden), men det er helt op til SteamDB's skøn.
 
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+Under alle omstændigheder vil SteamDB medarbejdere gerne på forhånd takke dig for din hjælp. De indsendte data gør det muligt for SteamDB at fungere, især for at spore info om pakker, apps og depoter, som ikke længere ville være mulige uden din hjælp.
 
 ---
 
 ## Kommando
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+STD plugin leveres med en ekstra ASF kommando, `std [Bots]`, som giver dig mulighed for at udløse opdatering og indsendelse for udvalgte bots på efterspørgslen. Brug af kommandoen kræver ikke aktiveret config, som giver dig mulighed for at springe automatisk indsamling og indsendelse, og styre processen selv manuelt. Naturligvis kan det også udføres med aktiveret config, som blot vil udløse den sædvanlige indsamling og indsendelse procedurer tidligere end forventet.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Vi anbefaler `!std ASF` for at udløse opdatering for alle tilgængelige bots. Men du kan også udløse det for udvalgte dem, hvis du gerne vil.
 
 ---
 
-## Advanced config
+## Avanceret konfiguration
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Vores plugin understøtter avanceret config, som kan komme nyttigt for folk, der gerne vil justere de interne til deres præference.
 
-The advanced config has the following structure located within `ASF.json`:
+Den avancerede config har følgende struktur placeret i `ASF.json`:
 
 ```json
 {
   "SteamTokenDumperPlugin": {
-    "Enabled": false,
+    "Aktiveret": false,
     "SecretAppIDs": [],
     "SecretDepotIDs": [],
     "SecretPackageIDs": [],
@@ -62,57 +62,60 @@ The advanced config has the following structure located within `ASF.json`:
 }
 ```
 
-All options are explained below:
+Alle muligheder er forklaret nedenfor:
 
 ### `Enabled`
 
-`bool` type with default value of `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
+`bool` type med standardværdi af `false`. Denne egenskab fungerer på samme måde som `SteamTokenDumperPluginEnabled` root-level property forklaret ovenfor, og kan bruges i stedet dedikeret til folk, der foretrækker at have hele plugin-relaterede config i sin egen struktur (så sandsynligvis dem, der allerede bruger andre avancerede egenskaber forklaret nedenfor).
 
 ---
 
-### `SecretAppIDs`
+### `SecretAppID'er`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
-
----
-
-### `SecretDepotIDs`
-
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` type med standardværdi for at være tom. Denne egenskab angiver `appIDs` som plugin'et ikke vil løse, og hvis de allerede er løst, vil de ikke indsende token for. Denne egenskab kan være nyttig for personer med adgang til potentielt følsomme oplysninger om ikke-offentliggjorte emner, især udviklere, udgivere eller lukkede beta-testere.
 
 ---
 
-### `SecretPackageIDs`
+### `SecretDepotID'er`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` type med standardværdi for at være tom. Denne egenskab angiver `depotIDs` som plugin'et ikke vil løse, og hvis de allerede er løst, vil de ikke indsende nøglen til. Denne egenskab kan være nyttig for personer med adgang til potentielt følsomme oplysninger om ikke-offentliggjorte emner, især udviklere, udgivere eller lukkede beta-testere.
+
+---
+
+### `SecretPackageID'er`
+
+`ImmutableHashSet<uint>` type med standardværdi for at være tom. Denne egenskab angiver `packageIDs` (også kendt som `subIDs`) at plugin'et ikke vil blive løst og hvis de allerede er løst, vil de ikke indsende token for. Denne egenskab kan være nyttig for personer med adgang til potentielt følsomme oplysninger om ikke-offentliggjorte emner, især udviklere, udgivere eller lukkede beta-testere.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-`bool` type with default value of `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` type med standardværdi af `true`. Denne egenskab minder meget om `SecretPackageIDs` og når aktiveret, vil få pakker med `EPaymentMethod` af `AutoGrant` til at blive sprunget over under løse rutine forklaret nedenfor. `AutoGrant` betalingsmetode anvendes af **[Steamworks](https://partner.steamgames.com)** til automatisk at tildele pakker på udviklerkonti. Mens dette ikke er så eksplicit som andre `Secret` muligheder, og garanterer derfor ikke noget (da du måske har andre pakker end `AutoGrant` , som du stadig ikke ønsker at indsende) det bør være godt nok til at springe flertal, hvis ikke alle, af de hemmelige pakker. Denne indstilling er aktiveret som standard, som folk, der rent faktisk har adgang til `AutoGrant` pakker vil næsten aldrig ønske at lække dem til offentligheden og derfor er brugen af værdien `false` meget situationel.
 
 ---
 
-## Further explanation
+## Yderligere forklaring
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+På root-niveau ejer hver Steam-konto et sæt pakker (licenser, abonnementer), som er klassificeret ved deres `packageID` (også kendt som `subID`). Hver pakke kan indeholde flere apps, der er klassificeret af deres `appID`. Hver app kan derefter indeholde flere depoter klassificeret af deres `depotID`.
 
 ```text
-├── sub/124923
-│     ├── app/292030
-│     │     ├── depot/292031
-│     │     ├── depot/378648
-│     │     └── ...
-│     ├── app/378649
-│     └── ...
+- under/124923
+- 
+ - _ _ app/292030
+- - 
+ - och - depot/292031
+- - _ _ _ _ 378648
+_ _ _ _ ...
+- - app/378649
+- 
+ - _ ...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Vores plugin omfatter to rutiner, der tager hensyn til oversprungne elementer - løsning rutine og indsendelse rutine.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+Løsningen rutine er ansvarlig for at løse det træ, du kan se ovenfor. Ved at sortere pakker/apps/depoter på forhånd vil du effektivt skære træet i stedet for sortlistede grene / blad uden yderligere behov for at specificere de resterende dele af det. I vores eksempel ovenfor, hvis `124923` pakke blev ignoreret, enten af `SecretPackageIDs` eller `SkipAutoGrantPackages`, og det var den eneste pakke, du ejer, som er knyttet til `292030` appID, derefter appID `292030` ville heller ikke blive løst, og pr. definition hvis der ikke var nogen andre afklarede apps, der er knyttet til `292031` og `378648` depoter, så ville de heller ikke blive løst. Men, husk på, at hvis plugin allerede har løst træet, så effektivt dette vil kun stoppe givne element fra at blive opdateret (f.eks. nye apps tilføjet, det vil ikke gøre plugin "glemme" om de eksisterende elementer, der allerede er løst (f. eks. . apps fundet i denne pakke, før du besluttede at sortliste det). Hvis du lige har aktiveret nogle skipping muligheder, og vil gerne sikre, at ASF ikke krydser det allerede løste træ, kan du overveje en gang at fjerne `config/SteamTokenDumper. ache` -fil, hvor plugin'et holder sin cache.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+Indsendelse rutine er ansvarlig for at indsende pakke tokens, app tokens og depot nøgler af allerede løste elementer (ved løsning rutine ovenfor). Her har din sortliste øjeblikkelig virkning, som om plugin allerede har løst info, indsendelse rutine vil faktisk ikke sende det til SteamDB, hvis du har det sortlistet, uanset om det er blevet løst eller ej. Husk dog, at vi ikke taler om træet længere på dette tidspunkt, indsendelse rutine ved ikke, om oplysningerne om app kommer fra denne eller den pakke, så det kun springer oplysninger om bestemte sortlistede emner, uanset hvilken relation de er i med andre.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+For de fleste udviklere og udgivere bør det være nok til at aktivere `SkipAutoGrantPackages`, potentielt bemyndiget med `SecretPackageIDs` da det effektivt skærer træet i begyndelsen gren og garanterer, at de apps og depoter inkluderet yderligere ikke vil blive indsendt, så længe der ikke er nogen anden pakke, der forbinder til den samme app. Hvis du ønsker at være dobbeltsidig, kan du også bruge `SecretAppIDs`, som vil springe over løsningen af appen, selvom der er nogle andre licenser, du ikke blacklist linker til det. Brug af `SecretDepotIDs` bør ikke være nødvendig, medmindre du har en bestemt specifikt behov (såsom kun at springe over en bestemt depot mens du stadig indsender oplysninger om pakker og apps) eller hvis du ønsker at tilføje endnu et lag, der skal være tredobbelt sikkert.

@@ -10,13 +10,13 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, Plugin für ASF, das es dir erlaubt Steam Errungenschaften zu verwalten.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, Plugin für ASF Geburtstags-Glückwunsch.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, Plugin für ASF um Groß-/Kleinschreibung bei Bot Namen zu vermeiden.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, Plugin für ASF um benutzerdefinierte Befehlsaliase für ASF-Befehle einzurichten.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, Plugin für ASF um Schlüssel ohne Befehl wieder zu implementieren.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, Plugin damit ASF automatisch Handelsanfragen für bestimmte Artikel(e) akzeptiert.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, Plugin für ASF bietet erweiterte `Transfer` Befehl für die Übertragung von Steam Gegenständen.
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
@@ -42,7 +42,7 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ein in Python geschriebener Telegramm-Bot zur ASF-Integration.
 - **[ASF STM Skript](https://greasyfork.org/en/scripts/404754-asf-stm)**, für diejenigen, die automatisierte Handelsangebote an Bots in unsere **[ASF STM Liste](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-DE#publiclisting)** über Webbrowser versenden möchten, ohne die `MatchActively` Funktion von ASF zu verwenden.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ein weiterer (minimaler) Telegrammbot in Python mit ASF-Integration.
 
 ---
 
@@ -59,7 +59,7 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, erlaubt Ihnen eine einfache Installation von ASF auf macOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, erlaubt Ihnen eine simple ASF-Installation auf Distributionen mit Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, erlaubt es Ihnen ASF mit NixOS konfigurieren und installieren zu können.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**ermöglicht Ihnen die einfache Installation von ASF unter Windows.
 
 ---
 
@@ -72,4 +72,4 @@ Bitte beachten Sie, dass die folgenden Programme **nicht** von den ASF-Entwickle
 
 ## Möchten Sie mehr finden?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+Wir empfehlen **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** Thema auf GitHub für alle Projekte, die in ASF integriert sind. Beachten Sie jedoch, dass nicht mit ASF-Projekten in Verbindung stehende Projekte auch versuchen können, den Tag zu verwenden in der Regel für die Eigenwerbung, daher ist es immer eine gute Idee, zu überprüfen.

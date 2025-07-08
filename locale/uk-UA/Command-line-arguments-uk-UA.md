@@ -86,7 +86,11 @@ Linux/macOS:
 
 ---
 
-`--no-restart` - цей параметр використовується для контейнерів **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** і примусово задає параметру `AutoRestart` значення `false`. Якщо у вас немає особливої потреби, ви можете налаштувати властивість `AutoRestart` безпосередньо у вашому конфігураторі. Цей перемикач тут, щоб наш докер-скрипт не торкався вашого глобального конфігуратора, щоб адаптувати його до свого середовища. Звичайно, якщо ви запускаєте ASF всередині скрипта, ви також можете використовувати цей перемикач (в іншому випадку краще скористатися глобальною властивістю config).
+`--no-restart` - by default ASF follows **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** config property, which you can use for specifying whether restart is allowed when required. Деякі рішення, які ми надаємо заряд процесу управління і явно несумісні з автоматичним перезавантаженням ASF, такі, що запускають ASF у `docker` або `systemd`, так як вони потребують процесу лише виходу, тому що після цього вони несуть відповідальність перед перезапуском, якщо це вважається доречним. Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. Завдяки цьому, ASF може бути проінформований заздалегідь про роботу в такому середовищі, без вимог забезпечення сумісності `AutoRestart: false` конфігураційний файл.
+
+In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+
+Зазвичай ви можете (і мусите) керувати поясненнями тут у файлі конфігурації, Хоча якщо ви запускаєте ASF всередині власних сценаріїв або одного подібного середовища, вам також може знадобитися користування цим вимикачем, це заборонить ASF перезапустити себе.
 
 ---
 

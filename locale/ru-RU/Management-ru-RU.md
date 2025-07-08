@@ -21,7 +21,7 @@ useradd -m asf # Создать учетную запись, в которой �
 
 Во-первых, стоит убедиться в том, что наша папка по-прежнему принадлежит нашему пользователю `asf`, `chown -hR asf:asf /home/asf/ArchiSteamFarm` выполнен, как только это будет сделано. Разрешения могут быть неправильными, например, если вы загрузили и/или распаковали zip-файл в качестве `root`.
 
-Во-вторых, если вы используете generic вариант ASF, вы должны убедиться, что команда `dotnet` распознана и находится в одном из стандартных мест: `/usr/local/bin`, `/usr/bin` или `/bin`. Это необходимо для нашей службы systemd, которая выполняет команду `dotnet /path/to/ArchiSteamFarm.dll`. Проверьте, работает ли `dotnet --info` у вас: если да, введите `command -v dotnet`, чтобы узнать, где она находится. Если вы использовали официальный установщик, то она должна находиться в `/usr/bin/dotnet` или одном из двух других мест, что является правом. If it's in custom location such as `/usr/share/dotnet/dotnet`, create a **[symlink](https://wikipedia.org/wiki/Symbolic_link)** for it using `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Теперь `command -v dotnet` должна сообщать о `/usr/bin/dotnet`, что также приведет к работе systemd. Если вы используете платформо-специфичный вариант, то вам не нужно ничего делать в этом отношении.
+Во-вторых, если вы используете generic вариант ASF, вы должны убедиться, что команда `dotnet` распознана и находится в одном из стандартных мест: `/usr/local/bin`, `/usr/bin` или `/bin`. Это необходимо для нашей службы systemd, которая выполняет команду `dotnet /path/to/ArchiSteamFarm.dll`. Проверьте, работает ли `dotnet --info` у вас: если да, введите `command -v dotnet`, чтобы узнать, где она находится. Если вы использовали официальный установщик, то она должна находиться в `/usr/bin/dotnet` или одном из двух других мест, что является правом. Если это находится в пользовательском местоположении, например `/usr/share/dotnet/dotnet`, создайте символьную ссылку **[](https://wikipedia.org/wiki/Symbolic_link)** для нее с помощью `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Теперь `command -v dotnet` должна сообщать о `/usr/bin/dotnet`, что также приведет к работе systemd. Если вы используете платформо-специфичный вариант, то вам не нужно ничего делать в этом отношении.
 
 Next, execute `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@.service`, this will create a symbolic link to our service declaration and register it in `systemd`. Символьная ссылка позволит ASF автоматически обновлять ваш `systemd` в рамках обновления ASF - в зависимости от вашей ситуации, вы можете использовать этот подход, или просто `cp` файл и управлять им самостоятельно.
 
@@ -81,25 +81,25 @@ ASF_NETWORK_GROUP="my_network_group"
 В этом примере мы хотели бы изменить поведение юнита `systemd` ASF не только после перезапуска при успешном завершении, а также и при фатальных сбоях. Для этого мы переопределим свойство `Restart` в разделе `[Service]` с `on-success` по умолчанию на `always`. Просто запустите `systemctl edit ArchiSteamFarm@asf`, естественно, заменив `asf` целевым пользователем вашего сервиса. Затем добавьте ваши изменения, как указано `systemd` в нужном разделе:
 
 ```sh
-### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Anything between here and the comment below will become the new contents of the file
+### Редактирование /etc/systemd/ArchiSteamFarm@asf.service.d/override. onf
+### Все между этим и комментарием ниже станет новым содержимым файла
 
-[Service]
+
 Restart=always
 
-### Lines below this comment will be discarded
+### Строки ниже этого комментария будут удалены
 
-### /etc/systemd/system/ArchiSteamFarm@asf.service
+### /etc/systemd/system/ArchiSteamFarm@asf. ervice
 # [Install]
-# WantedBy=multi-user.target
+# WantedBy=multi-user. arget
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
-# Restart=on-success
-# RestartSec=1s
+# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm. ll --no-restart --service --system-required
+# Перезапустить =on-success
+# Перезапустить Sec=1s
 # SyslogIdentifier=asf-%i
-# User=%i
+# Пользователь=%i
 # (...)
 ```
 
@@ -113,7 +113,7 @@ Of course, alternative is to `cp` the file and manage it yourself, but this allo
 
 ASF включает в себя собственную проверку того, запускается ли процесс с правами администратора (`root`) или нет. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
 
-For further elaboration on *why* we discourage running ASF as `root`, refer to **[superuser](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** and other resources. Если вы все еще не убедились, спросите себя, что будет с вашей машиной, если ASF процесс выполнит команду `rm -rf /*` сразу после запуска (комментарий переводчика: трындец вашей операционке!).
+Для дальнейшей проработки *почему* не поощряем ASF как `root`, ссылается на **[суперпользователь](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** и другие ресурсы. Если вы все еще не убедились, спросите себя, что будет с вашей машиной, если ASF процесс выполнит команду `rm -rf /*` сразу после запуска (комментарий переводчика: трындец вашей операционке!).
 
 ### Я запустил ASF через `root` потому что он не может записывать файлы
 
@@ -134,7 +134,7 @@ su asf -c /path/to/ASF/ArchiSteamFarm # Или sudo -u asf /path/to/ASF/ArchiSte
 
 ### Я знаю лучше, и я все еще хочу запустить как `root`, БЕ!
 
-ASF doesn't forcefully stop you from doing so, only displays a warning with a short notice. Просто не удивляйтесь, если в один день из-за ошибки в программе он взорвет всю вашу ОС с полной потерей данных - вы были предупреждены. Развлекайтесь XD
+ASF не останавливает вас делать это, только показывает предупреждение с коротким уведомлением. Просто не удивляйтесь, если в один день из-за ошибки в программе он взорвет всю вашу ОС с полной потерей данных - вы были предупреждены. Развлекайтесь XD
 
 ---
 

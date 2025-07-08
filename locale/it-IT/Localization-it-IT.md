@@ -1,140 +1,140 @@
 # Localizzazione
 
-ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. For more detailed explanation how Crowdin works, please check out **[Crowdin introduction](https://support.crowdin.com/crowdin-intro)**.
+ASF è alimentato dal servizio Crowdin, che consente a tutti di aiutare a tradurre ASF in tutte le lingue parlate in tutto il mondo. Per spiegazioni più dettagliate su come funziona Crowdin, controlla **[Introduzione Crowdin](https://support.crowdin.com/crowdin-intro)**.
 
-If you're interested in what is currently going on, you can check **[ASF Crowdin activity](https://crowdin.com/project/archisteamfarm/activity_stream)**.
-
----
-
-## Scope
-
-Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. All of that is possible to translate through convenient crowdin interface.
+Se sei interessato a ciò che sta succedendo, puoi controllare le attività **[di ASF Crowdin](https://crowdin.com/project/archisteamfarm/activity_stream)**.
 
 ---
 
-## Signing up
+## Ambito
 
-If you'd like to help with ASF, either by translating, reviewing or approving translations, please sign up on our **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registration is easy and absolutely free! After logging in you can pick languages that you'd like to get assigned to, then proceed to ASF strings and help the rest of the community with translating ASF into all most popular languages!
-
----
-
-### Translating
-
-If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. This is especially important in RTL languages, such as Hebrew.
-
-For example, you could have a string like:
-
-> We have {0} games to farm.
-
-But based on your language, following sentence could make more sense:
-
-> The number of games to farm is equal to {0}.
-
-Or:
-
-> {0} is the number of games to farm.
-
-The flexibility is provided specially for you, so you can slightly reword ASF sentence to fit your language better and move ASF-provided number or other information in a place that fits your translation (instead of translating each part independently). This improves overall translation quality.
+La nostra piattaforma supporta la localizzazione del nostro programma ASF principale, così come l'intero contenuto localizzabile che offriamo insieme ad esso. Questo include in particolare il nostro ASF-WebConfigGenerator, ASF-ui, così come il nostro wiki. Tutto ciò è possibile tradurre attraverso una comoda interfaccia crowdin.
 
 ---
 
-### Reviewing
+## Registrazione in corso
 
-If your string was already translated by somebody else, you can vote for it. Voting makes it possible to choose the best variant of the translation, instead of sticking with initial suggestion - this enhances overall translation quality even further. You can vote on already available suggestions, or suggest your own translation, which will go through the same process. Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
+Se si desidera aiutare con ASF, traducendo, rivedere o approvare le traduzioni, per favore iscriviti alla nostra pagina **[del progetto Crowdin](https://crowdin.com/project/archisteamfarm)**. La registrazione è facile e assolutamente gratuita! Dopo aver effettuato l'accesso è possibile scegliere le lingue a cui si desidera assegnare poi procedere con le stringhe ASF e aiutare il resto della comunità con la traduzione di ASF in tutte le lingue più popolari!
 
-**You do not need approval to see your translated strings in ASF**. Approval simply means that somebody trusted from us has reviewed the content, as in - picked the final version of the translation. It's totally fine to have not-approved community-driven translations, where you vote for the best one. As long as it's translated, everything is fine! And if you think that current translation is bad, you can always vote for the better one, or suggest one yourself.
+---
+
+### Traducendo
+
+Se la lingua di vostra scelta manca ancora alcune stringhe, potete afferrarle e iniziare a lavorare sulla traduzione. Abbiamo cercato di fare del nostro meglio in termini di flessibilità delle traduzioni, quindi molte stringhe includono variabili extra che ASF fornirà durante il runtime - quelle sono racchiuse tra parentesi con un numero, come `{0}`. Questo ti permette di modificare il formato ASF predefinito della stringa, ad es. spostando la variabile ASF in un luogo che soddisfa la tua lingua e la tua traduzione, invece di essere costretto a un contesto e un formato rigorosi. Questo è particolarmente importante nelle lingue RTL, come l'ebraico.
+
+Ad esempio, potresti avere una stringa come:
+
+> Abbiamo giochi {0} da coltivare.
+
+Ma in base alla tua lingua, la seguente frase potrebbe avere più senso:
+
+> Il numero di partite da fattoria è uguale a {0}.
+
+Oppure:
+
+> {0} è il numero di partite da coltivare.
+
+La flessibilità è fornita appositamente per voi, così puoi riformulare leggermente la frase ASF per adattarla meglio alla tua lingua e spostare il numero fornito da ASF o altre informazioni in un luogo adatto alla tua traduzione (invece di tradurre ogni parte in modo indipendente). Questo migliora la qualità generale della traduzione.
+
+---
+
+### Revisione
+
+Se la tua stringa è già stata tradotta da qualcun altro, puoi votare a favore. Il voto consente di scegliere la migliore variante della traduzione, invece di attaccare con il suggerimento iniziale - questo migliora la qualità di traduzione generale ancora di più. È possibile votare i suggerimenti già disponibili, o suggerire la propria traduzione, che passerà attraverso lo stesso processo. Alla fine, verrà scelta la stringa finale in base alla maggior parte dei suggerimenti votati, o come revisore selezionato per quella lingua che approva personalmente la traduzione (sulla base anche dei vostri voti).
+
+**Non hai bisogno di approvazione per vedere le tue stringhe tradotte in ASF**. Approvazione significa semplicemente che qualcuno di fiducia da noi ha rivisto il contenuto, come in - scelto la versione finale della traduzione. Va benissimo avere traduzioni non approvate guidate dalla comunità, dove si vota per il migliore. Fintanto che è tradotto, tutto va bene! E se pensi che la traduzione corrente sia male, puoi sempre votare per quella migliore, o suggerirne uno tu.
 
 ---
 
 ### Proof-reading
 
-It's a good idea to have a consistent translation, even if it could potentially take freedom from community review/voting process explained above. This is mainly because incorrect translations that are not necessarily bad may get so many upvotes that it's no longer possible to suggest any better translation, even if somebody has such.
+È una buona idea avere una traduzione coerente, anche se potrebbe potenzialmente prendere la libertà dal processo di revisione / voto della comunità spiegato sopra. Questo è principalmente perché traduzioni errate che non sono necessariamente male possono ottenere così tanti upvotes che non è più possibile suggerire qualsiasi traduzione migliore, anche se qualcuno ha tale.
 
-If you have past history of contributions on Crowdin or any other localization platform/service that we can verify and assume trustworthy, we're happy to give you a proof-reader access to given language you're contributing to, so you'll be able to approve given translation and make it consistent. Proof-reading is not an easy task, especially because ASF can be very "technical" from time to time and really difficult to translate, but we understand that it's often needed for a perfect translation. Therefore if you can help by proof-reading given language, **[let us know](https://crowdin.com/messages/create/13177432/240376)**, but keep in mind that you'll need to back up your request with past localization contributions that we can verify (e.g. working with ASF localization on Crowdin, or with any other project). We may also allow more advanced users to pick up initial proof-reading, if we know them personally and they're capable of cooperating with the rest of the community in order to localize ASF in that language best.
+Se hai passato la cronologia dei contributi su Crowdin o su qualsiasi altra piattaforma di localizzazione/servizio che possiamo verificare e assumere affidabile, siamo felici di darti un accesso per un lettore di prova a una data lingua a cui stai contribuendo così sarete in grado di approvare la traduzione data e renderla coerente. La verifica della lettura non è un compito facile, soprattutto perché ASF può essere molto "tecnico" di tanto in tanto e molto difficile da tradurre, ma capiamo che è spesso necessario per una traduzione perfetta. Pertanto, se puoi aiutare con la proof-reading del linguaggio dato, **[fateci sapere](https://crowdin.com/messages/create/13177432/240376)**, ma tieni presente che dovrai eseguire il backup della tua richiesta con precedenti contributi di localizzazione che possiamo verificare (es. . lavorare con la localizzazione di ASF su Crowdin, o con qualsiasi altro progetto). Potremmo anche consentire agli utenti più avanzati di raccogliere la proof-reading iniziale, se li conosciamo personalmente e sono in grado di cooperare con il resto della comunità al fine di localizzare ASF in quel linguaggio migliore.
 
-General rules apply for proof-reading - do not rush, listen to your users, work as a project manager, resolve issues, ensure that you're making things better and not worse.
+Regole generali si applicano per la proof-reading - non fretta, ascoltare i tuoi utenti, lavorare come project manager, risolvere i problemi, assicurarsi che state rendendo le cose migliori e non peggio.
 
 ---
 
 ### Problemi
 
-If you have a problem with particular translation, e.g. you do not know how to translate it, approved translation is incorrect, you need more specific context, or likewise, please post a comment under specific string, and mark it with [X] Issue.
+Se hai un problema con una particolare traduzione, ad es. non sai come tradurlo, la traduzione approvata non è corretta, hai bisogno di un contesto più specifico, o anche, si prega di inviare un commento in una stringa specifica, e contrassegnarlo con [X] Problema.
 
-**Please avoid using issue mark if you do not need technical/development explanation or admin action**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**Si prega di evitare di utilizzare il marchio di errore se non hai bisogno di una spiegazione tecnica/di sviluppo o di un'azione di amministrazione**. Sei libero di utilizzare i commenti per la discussione relativa alla traduzione di una determinata stringa, ma il problema dovrebbe essere utilizzato solo quando avete bisogno di ulteriori spiegazioni tecniche o correzione amministrativa, e in genere coinvolgerà qualcuno che non parla nemmeno la lingua che stai traducendo, quindi si prega di bastone con l'inglese quando si scrive il commento del problema (così possiamo capire che cos'è il problema).
 
-There are currently 4 supported type of issues:
-- General question - for everything else that doesn't fit any issue below. In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. Still, this option is available here for all other cases.
-- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
-- Lack of contextual information  - this is what you should use if you're not sure what part of ASF you're translating, what is the context of given string, or its purpose. This type should be used for ASF development only, it means you need technical assistance as you're not sure how you should translate given string.
-- Mistake in the source string - this should be used only if you believe that original (English) string is incorrect. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. In alternativa, essendo ciò strettamente correlato allo sviluppo, potresti usare i nostri **[problemi di GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** per tale scopo, se vuoi.
-
----
-
-### Translation progress
-
-Every language has two states of completion - translation, and proof-reading.
-
-Language is considered **translated** when its translation progress reaches 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
-
-Selected languages may have appropriate proof-readers that validate translations and approve final versions. This is final pass after translation takes place and allows to further improve localization.
-
-ASF will include given language **as soon as possible**, which means that it doesn't need to be approved, or even 100% translated. The actual strings that will be used are always the most popular ones in terms of the votes, unless chosen proofreader decided otherwise (rarely). Therefore, you can see your efforts being included in the very next ASF release - our automation systems merge translations from Crowdin back to ASF repo on daily basis.
+Attualmente ci sono 4 tipi supportati di problemi:
+- Domanda generale - per tutto il resto che non si adatta a nessun problema qui sotto. In generale questo tipo **dovrebbe essere evitato**, come se il tuo problema non fosse adatto, allora è molto probabile che **non** un problema di traduzione. Tuttavia, questa opzione è disponibile qui per tutti gli altri casi.
+- La traduzione corrente è sbagliata - questo dovrebbe essere usato **solo** se la traduzione è già stata approvata dal proof-reader e credi che sia sbagliato, per esempio ha un errore di battitura o hai un valido suggerimento su come migliorarlo. Questo tipo non dovrebbe mai essere utilizzato in traduzioni alimentate dalla comunità (votazione), come in questo caso si dovrebbe contattare con l'utente di una data traduzione e chiedergli la correzione, o semplicemente votare per una migliore traduzione, come indicato nella revisione della sezione. Rimuoveremo l'approvazione della traduzione e notificheremo il proof-reader appropriato responsabile della lingua per tenere conto del tuo commento e verificare di nuovo.
+- Mancanza di informazioni contestuali - questo è ciò che dovresti usare se non sei sicuro di quale parte di ASF stai traducendo, qual è il contesto di una determinata stringa, o il suo scopo. Questo tipo dovrebbe essere utilizzato solo per lo sviluppo di ASF, significa che hai bisogno di assistenza tecnica in quanto non sei sicuro di come si dovrebbe tradurre la stringa data.
+- Errori nella stringa di origine - questo dovrebbe essere usato solo se credi che la stringa originale (inglese) non sia corretta. Molto raro, ma non tutti noi parlano nativamente inglese, quindi sentitevi liberi di usarlo se avete un'idea generale come potrebbe essere migliorato. In alternativa, essendo ciò strettamente correlato allo sviluppo, potresti usare i nostri **[problemi di GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** per tale scopo, se vuoi.
 
 ---
 
-## Missing languages
+### Avanzamento della traduzione
 
-By default ASF project has open translation only for top 30 languages that are spoken worldwide. If you'd like to add another one (or a local dialect to already available one), please **[let us know](https://crowdin.com/messages/create/13177432/240376)** and we'll add it ASAP. We don't want to open several hundred different languages if nobody is going to translate them, that's why we limited it to some fair number. Please don't hesitate to contact us if you'd like to translate some not-listed language, it's very easy for us to add another one. Just make sure that you have actual willings and determination to translate ASF into your language, before you decide to contact with us.
+Ogni lingua ha due stati di completamento - traduzione, e prova di lettura.
 
-For a complete list of all available languages that ASF can be translated to, **[click here](https://developer.crowdin.com/language-codes)**.
+La lingua è considerata **tradotta** quando il suo progresso di traduzione raggiunge il 100%. A questo punto ogni stringa localizzabile utilizzata da ASF ha un significato corretto, che è grande. Tuttavia, che non significa che non c'è spazio per il miglioramento - il voto della comunità è abilitato tutto il tempo e si può ancora suggerire una migliore traduzione per parti già tradotte, oltre a votare per quelli esistenti. Si prega di notare che le lingue completamente tradotte possono ancora scendere al di sotto del 100% quando modifichiamo le stringhe esistenti o aggiungerne di nuove durante lo sviluppo. È possibile impostare le notifiche di crowdin appropriate se si desidera ricevere e-mail quando ciò accade.
+
+Le lingue selezionate possono avere lettori di prova appropriati che convalidano le traduzioni e approvano le versioni finali. Questo è il passaggio finale dopo che la traduzione ha luogo e permette di migliorare ulteriormente la localizzazione.
+
+ASF includerà una data lingua **il più presto possibile**, il che significa che non deve essere approvata, o addirittura tradotta al 100%. Le stringhe che verranno utilizzate sono sempre le più popolari in termini di voti, a meno che il revisore scelto decida diversamente (raramente). Pertanto, puoi vedere i tuoi sforzi inclusi nella prossima versione di ASF - i nostri sistemi di automazione uniscono traduzioni da Crowdin di nuovo a ASF repo su base giornaliera.
 
 ---
 
-## Pluralization
+## Lingue mancanti
 
-Every language has its own rules in regards to pluralization. Those rules can be found on **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** which specifies their number and exact language conditions.
+Per impostazione predefinita, il progetto ASF ha una traduzione aperta solo per le prime 30 lingue parlate in tutto il mondo. Se vuoi aggiungere un altro (o un dialetto locale a quello già disponibile), per favore **[fateci sapere](https://crowdin.com/messages/create/13177432/240376)** e lo aggiungeremo al più presto. Non vogliamo aprire diverse centinaia di lingue diverse se nessuno le tradurrà, è per questo che l'abbiamo limitata ad un certo numero equo. Non esitate a contattarci se volete tradurre qualche lingua non elencata, è molto facile per noi aggiungerne un'altra. Basta assicurarsi di avere la volontà reale e la determinazione di tradurre ASF nella vostra lingua, prima di decidere di contattare con noi.
 
-We're doing our best to offer you flexible localization, and as long as possible, this will also include plural rules. For example, we'll translate following string into Polish today:
+Per un elenco completo di tutte le lingue disponibili in cui ASF può essere tradotto in **[clicca qui](https://developer.crowdin.com/language-codes)**.
 
-> Released {PLURAL:n|{n} month|{n} months} ago
+---
 
-`PLURAL` keyword here is treated in a special way as it allows you to include all plural forms that your language supports. If you take a look at CLDR, you'll see that in English there are only 2 cardinal forms - "one", and "other". And as you can see above, we have both of those defined - `{n} month` and `{n} months`.
+## Plurizzazione
 
-However, our Polish language actually includes 4 of them - "one", "few", "many" and "other". This means that we should define all of them for completion. Our localization tools are already smart enough to pick appropriate plural form based on language rules, therefore you only have to define all of them in the translation:
+Ogni lingua ha le proprie regole in materia di pluralizzazione. Queste regole possono essere trovate su **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** che ne specifica il numero e le condizioni linguistiche esatte.
 
-> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+Stiamo facendo del nostro meglio per offrirvi una localizzazione flessibile, e il più a lungo possibile, questo includerà anche le regole plurali. Ad esempio, oggi tradurremo la seguente stringa in polacco:
 
-This way we've defined all 4 plural forms for our Polish language, and since our localization library already knows the exact rules, it'll properly use the correct form for provided `{n}` number.
+> Rilasciato {PLURAL:n<unk>{n} mese{n} mesi} fa
 
-It's not mandatory to define all plural forms used by your language. If missing, our localization library will use last defined form in its place. It's a good idea to define all plural forms used by your language, but in some cases remaining plural forms could be the same as last one, in which case it's not needed to repeat them. In our example above it was mandatory, as "other" form in Polish for months is "miesiąca", and not "miesięcy" as in "many".
+La parola chiave `PLURAL` qui è trattata in modo speciale in quanto consente di includere tutte le forme plurali che il tuo linguaggio supporta. Se date un'occhiata a CLDR, vedrete che in inglese ci sono solo 2 forme cardinali - "uno ", e "l'altro". E come si può vedere sopra, abbiamo entrambi quelli definiti - `{n} mese` e `{n} mesi`.
+
+Tuttavia, la nostra lingua polacca in realtà include 4 di loro - "uno", "pochi", "molti" e "altro". Ciò significa che dovremmo definirne tutti per completamento. I nostri strumenti di localizzazione sono già abbastanza intelligenti per scegliere la forma plurale appropriata basata su regole linguistiche, quindi dovete solo definirli tutti nella traduzione:
+
+> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+
+In questo modo abbiamo definito tutte e 4 le forme plurali per la nostra lingua polacca, e poiché la nostra libreria di localizzazione conosce già le regole esatte, utilizzerà correttamente il modulo corretto per il numero `{n}`.
+
+Non è obbligatorio definire tutte le forme plurali utilizzate dalla tua lingua. Se mancante, la nostra libreria di localizzazione userà l'ultimo modulo definito al suo posto. È una buona idea definire tutte le forme plurali utilizzate dalla tua lingua, ma in alcuni casi le forme plurali rimanenti potrebbero essere le stesse dell'ultima, nel qual caso non è necessario ripeterle. Nel nostro esempio sopra è stato obbligatorio, come "altro" forma in polacco per mesi è "miesia<unk> ca", e non "miesie<unk> cy" come in "molti".
 
 ---
 
 ## Wiki
 
-Our crowdin platform also allows you to localize even the wiki itself. This is a very powerful tool, since it allows you to create a whole ASF documentation in your native language, effectively solving the very last issue when it comes to ASF localization. Together with translation of the program and all its parts, this makes localization complete.
+La nostra piattaforma crowdin permette anche di localizzare anche la wiki stessa. Questo è uno strumento molto potente, poiché consente di creare un'intera documentazione di ASF nella tua lingua madre, risolvere efficacemente l'ultimo problema quando si tratta di localizzazione di ASF. Insieme alla traduzione del programma e di tutte le sue parti, questo rende la localizzazione completa.
 
-Wiki is a bit special in this regard, since it's online help where you don't need to stick with original sentence too much. This means that you want to be as natural with your language as possible, and deliver original meaning and help - not necessarily stick with original string, used words and actual punctuation. Don't be afraid of rewriting the string into something far more natural for your language, as long as you keep the general direction and help included in the sentence.
+Wiki è un po 'speciale a questo proposito, dal momento che è aiuto online dove non è necessario attenersi con la frase originale troppo. Questo significa che si vuole essere il più naturale possibile con il vostro linguaggio, e consegnare il significato originale e l'aiuto - non necessariamente bastone con stringhe originali, parole usate e punteggiatura effettiva. Non abbiate paura di riscrivere la corda in qualcosa di molto più naturale per la vostra lingua, fino a quando si mantiene la direzione generale e l'aiuto incluso nella frase.
 
 ---
 
-### Global links
+### Link globali
 
-Our crowdin platform also allows you to adapt the original text in order to make it point to new (localized) locations.
+La nostra piattaforma crowdin ti permette anche di adattare il testo originale per farla puntare a nuove posizioni (localizzate).
 
-ASF includes links on almost every page for easier navigation, as well as sidebar on the right. The awesome fact is that you can edit all of that, "fixing" links to point to proper localized pages for your language. It requires to be a bit careful doing that, but it's possible.
+ASF include collegamenti su quasi tutte le pagine per una navigazione più semplice, così come la barra laterale sulla destra. Il fatto impressionante è che è possibile modificare tutto questo, "fissare" link per puntare a appropriate pagine localizzate per la vostra lingua. Richiede di essere un po 'attento a farlo, ma è possibile.
 
-For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** includes a text such as:
+Ad esempio, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** include un testo come:
 
 > Se sei un nuovo utente, ti suggeriamo di iniziare dalla guida per la **[configurazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
 
-Which is originally written as:
+Che è originariamente scritto come:
 
 ```markdown
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+Se sei un nuovo utente, ti consigliamo di iniziare con la guida **[installazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
 ```
 
-On the crowdin, first thing you should do is going to your editor settings and ensuring that HTML tags are set to "Show" for you. This is very important if you decide to localize the wiki.
+Sul crowdin, la prima cosa che dovresti fare è andare alle impostazioni dell'editor e garantire che i tag HTML siano impostati su "Mostra" per te. Questo è molto importante se si decide di localizzare la wiki.
 
 ---
 
@@ -142,12 +142,12 @@ On the crowdin, first thing you should do is going to your editor settings and e
 
 ---
 
-Now, during translating on the crowdin, depending on formatting, you'll see ASF links in the text either as:
+Ora, durante la traduzione sul crowdin, a seconda della formattazione, vedrete i collegamenti ASF nel testo come:
 
 * Stringa da tradurre con i tag HTML (gran parte delle stringhe, dove solo una parte della frase è un collegamento)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* Da una sola stringa da tradurre, con link incluso in `Testi Nascosti` -> `Indirizzi di collegamento` (raro, dove tutta la stringa è un collegamento, più comune nella barra laterale - quelli richiedono l'accesso del revisore per tradurre, tristemente)
 
-In our example above, it's the first case (since only "setting up" is a link), so in crowdin we'll see it as:
+Nel nostro esempio sopra, è il primo caso (poiché solo "l'installazione" è un link), così in crowdin lo vedremo come:
 
 ---
 
@@ -155,7 +155,7 @@ In our example above, it's the first case (since only "setting up" is a link), s
 
 ---
 
-Regardless of case, firstly you should copy the source string and translate it as usual, leaving entire HTML (if present) intact. This would be example of translation for Polish language:
+Indipendentemente dal caso, in primo luogo si dovrebbe copiare la stringa sorgente e tradurla come al solito, lasciando intatto l'intero HTML (se presente). Questo sarebbe un esempio di traduzione per la lingua polacca:
 
 ---
 
@@ -163,9 +163,9 @@ Regardless of case, firstly you should copy the source string and translate it a
 
 ---
 
-Now, if the link is a generic link that points outside of the wiki (e.g. to latest ASF release), you can leave it as it is since you don't want to edit it. You can save it and move forward.
+Ora, se il link è un link generico che punta al di fuori della wiki (ad es. all'ultima versione di ASF), puoi lasciarla come è perché non vuoi modificarla. Puoi salvarlo e andare avanti.
 
-However, if the link **does** point further inside the wiki, like the one above, you can actually correct it to point to new (localized) location. You do this by carefully appending `-locale` to target URL in `<a>` tag, like below:
+Tuttavia, se il link **fa** punta più lontano all'interno della wiki, come quello sopra, si può effettivamente correggere per puntare alla nuova posizione (localizzato). Lo fai aggiungendo attentamente `-locale` all'URL di destinazione nel tag `<a>` , come di seguito:
 
 ---
 
@@ -173,19 +173,19 @@ However, if the link **does** point further inside the wiki, like the one above,
 
 ---
 
-Be extremely careful about this, and ensure that your URL indeed exists, since if you make a mistake, that link will stop functioning. If you succeeded, you now have a fully functional translation with link pointing to translated (in our case `Setting-up-pl-PL`) page.
+Sii estremamente attento a questo, e assicurati che il tuo URL esista davvero, poiché se commetti un errore, quel link smetterà di funzionare. Se sei riuscito, ora hai una traduzione completamente funzionale con link che indica la traduzione (nel nostro caso `Setting-up-pl-PL`) pagina.
 
-Doing the steps above will properly translate our HTML back to markdown:
+Facendo i passi precedenti tradurrà correttamente il nostro HTML di nuovo in markdown:
 
 ```markdown
-Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-And finally into wiki text:
+E infine nel testo wiki:
 
-> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
-When no HTML is present (second case), this is even easier since you can just go to `Hidden texts` -> `Link addresses`.
+Quando non è presente HTML (secondo caso), questo è ancora più facile dal momento che si può solo andare a `testi nascosti` -> `Indirizzi di collegamento`.
 
 ---
 
@@ -193,7 +193,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ---
 
-From there you can easily correct the link to point to new location, without even bothering with HTML at all:
+Da lì si può facilmente correggere il link per puntare alla nuova posizione, senza nemmeno preoccuparsi con HTML a tutti:
 
 ---
 
@@ -201,13 +201,13 @@ From there you can easily correct the link to point to new location, without eve
 
 ---
 
-### Local links
+### Collegamenti locali
 
-Across the wiki you will also find local links that point to particular section of the document. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
+Attraverso la wiki troverete anche link locali che puntano a una particolare sezione del documento. Tali link includono il carattere `#` , indicando il browser web che dovrebbe muoversi verso quella sezione del documento.
 
-Now those are special cases, since those links are based on names of the sections of current document. While for URLs we have general convention of adding `-locale` to the URL, and it works everywhere, section names will be translated by you and other people, so you need to ensure that they point to proper location.
+Ora si tratta di casi particolari, poiché tali collegamenti si basano sui nomi delle sezioni del documento corrente. Mentre per gli URL abbiamo la convenzione generale di aggiungere `-locale` all'URL, e funziona ovunque, i nomi delle sezioni saranno tradotti da te e da altre persone, quindi è necessario assicurarsi che puntino alla posizione appropriata.
 
-For example you can find `#introduction` link in our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** section:
+Ad esempio puoi trovare il link `#introduction` nella nostra sezione **[di configurazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)**:
 
 ---
 
@@ -215,7 +215,7 @@ For example you can find `#introduction` link in our **[configuration](https://g
 
 ---
 
-Since we're going to translate "Introduction" word into "Wprowadzenie" for our Polish language, we'll need to correct this link since it'll stop functioning the moment we do this.
+Dal momento che stiamo per tradurre la parola "Introduzione" in "Wprowadzenie" per la nostra lingua polacca, avremo bisogno di correggere questo link dal momento che smetterà di funzionare nel momento in cui lo facciamo.
 
 ---
 
@@ -223,41 +223,41 @@ Since we're going to translate "Introduction" word into "Wprowadzenie" for our P
 
 ---
 
-This way our local link will keep working, since it'll now point to name of the section that we're using. You can correct links inside HTML tags in exactly the same way.
+In questo modo il nostro link locale continuerà a funzionare, poiché ora punterà a nome della sezione che stiamo usando. Puoi correggere i link all'interno dei tag HTML esattamente nello stesso modo.
 
 ---
 
-### Code blocks
+### Blocchi di codice
 
-Be extremely careful when you translate sentences with `<code></code>` blocks inside. Code block indicates fixed ASF code names or terms that should not be translated. Per esempio:
+Fai molta attenzione quando traduci frasi con blocchi `<code></code>` all'interno. Il blocco di codice indica nomi di codice ASF fissi o termini che non dovrebbero essere tradotti. Per esempio:
 
-> This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
+> Questo è particolarmente utile se hai un sacco di chiavi da riscattare e sei garantito di colpire lo stato <code>RateLimited</code> prima di aver finito con il tuo intero lotto.
 
-As you can see, `RateLimited` word here is inside a code block and indicates internal ASF code status that should not be translated. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Come puoi vedere, la parola `RateLimited` qui è all'interno di un blocco di codice e indica lo stato interno del codice ASF che non dovrebbe essere tradotto. Allo stesso modo, non dovresti tradurre altri blocchi di codice, come i nomi delle proprietà di configurazione (es. `TradingPreferences`), i membri enum (e. . `Stabile` e `PreRelease` opzioni di `UpdateChannel`e simili.
 
-However, just because those words should not be translated, doesn't mean that you can't add appropriate translation next to them, for example in brackets.
+Tuttavia, solo perché queste parole non dovrebbero essere tradotte, non significa che non è possibile aggiungere una traduzione appropriata accanto a loro, per esempio tra parentesi.
 
-> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
+> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+Come potete vedere sopra, abbiamo aggiunto "zbyt cze<unk> stej aktywacji", letteralmente "troppo spesso attivazione" accanto a `RateLimited` per tradurre questo stato in modo amichevole, mantenendo allo stesso tempo l'ASF originale significa che l'utente può vedere durante l'utilizzo del programma. Allo stesso modo è possibile tradurre/spiegare altri, casi simili di varie parole e frasi.
 
-If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. This also serves as a practical example of using a local link.
+Se credi che qualcosa di inappropriato sia incluso in un blocco di codice, o che c'è un testo che non è in un blocco di codice, ma dovrebbe essere al suo interno, sentitevi liberi di chiedere sul nostro crowdin creando il problema **[appropriato](#issues)**. Questo è anche un esempio pratico di utilizzo di un collegamento locale.
 
 ---
 
-## Hall of fame
+## Sala di fama
 
-We'd like to show our eternal gratitude to people that have spent a significant amount of their time and willings to make ASF localization better. Their effort is incredible, and you can enjoy complete translations, including the wiki, mostly thanks to them. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+Vorremmo mostrare la nostra eterna gratitudine alle persone che hanno speso una quantità significativa del loro tempo e la volontà di rendere migliore la localizzazione di ASF. Il loro sforzo è incredibile, e si può godere di traduzioni complete, compresa la wiki, soprattutto grazie a loro. Come segno di apprezzamento, a tutte le persone elencate qui viene offerto l'accesso gratuito alla funzionalità **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** su richiesta **[](https://crowdin.com/messages/create/13177432/240376)**.
 
-| Contributor                                                | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spagnolo   |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, Tedesco    |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| Collaboratore                                              | Lingue           |
+| ---------------------------------------------------------- | ---------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spagnolo |
+| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portoghese (BR)  |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Cinese (CN)      |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Cinese (TW)      |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | Tedesco          |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russo, Ucraino   |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, Tedesco  |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Cinese (HK)      |
 
-Thank you all for improving our ASF localization quality!
+Grazie a tutti per aver migliorato la nostra qualità di localizzazione di ASF!

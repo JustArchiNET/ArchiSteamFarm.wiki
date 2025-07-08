@@ -1,109 +1,109 @@
 # To-faktor autentificering
 
-Steam includes two-factor authentication system that requires extra details for various account-related activity. You can read more about it **[here](https://help.steampowered.com/faqs/view/2E6E-A02C-5581-8904)** and **[here](https://help.steampowered.com/faqs/view/34A1-EA3F-83ED-54AB)**. This page considers that 2FA system as well as our solution that integrates with it, called ASF 2FA.
+Steam indeholder to-faktor autentificeringssystem, der kræver ekstra detaljer til forskellige kontorelaterede aktiviteter. Du kan læse mere om det **[her](https://help.steampowered.com/faqs/view/2E6E-A02C-5581-8904)** og **[her](https://help.steampowered.com/faqs/view/34A1-EA3F-83ED-54AB)**. Denne side mener, at 2FA-system samt vores løsning, der integrerer med det, kaldet ASF 2FA.
 
 ---
 
 # ASF logik
 
-Regardless if you use ASF 2FA or not, ASF includes proper logic and is fully aware of accounts protected by 2FA on Steam. It will ask you for required details when they're needed (such as during logging in). While you can manually provide that information, certain ASF functionalities (such as `MatchActively`) require ASF 2FA to be operative on your bot account, which can automatically respond to 2FA prompts, automatically, whenever required by ASF.
+Uanset om du bruger ASF 2FA eller ej, ASF indeholder korrekt logik og er fuldt ud klar over konti, der er beskyttet af 2FA på Steam. Det vil bede dig om nødvendige detaljer, når de er nødvendige (såsom under logning ind). Mens du manuelt kan give disse oplysninger, visse ASF funktioner (såsom `MatchActively`) kræver, at ASF 2FA skal være operativ på din bot konto, som automatisk kan reagere på 2FA-prompter, automatisk, når det kræves af ASF.
 
 ---
 
 # ASF 2FA
 
-ASF 2FA is a built-in module responsible for providing 2FA features to the ASF process, such as generating tokens and accepting confirmations. It can work either in standalone mode, or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
+ASF 2FA er et indbygget modul, der er ansvarlig for at levere 2FA-funktioner til ASF-processen, såsom at generere tokens og acceptere bekræftelser. Det kan fungere enten i standalone tilstand, eller ved at duplikere dine eksisterende autentificeringsoplysninger (så du kan bruge din nuværende autentificering og ASF 2FA på samme tid).
 
-You can verify whether your bot account is using ASF 2FA already by executing `2fa` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Without setting up ASF 2FA, all standard `2fa` commands will be non-operative, which means that your bot is unavailable for advanced ASF features that require the module to be operative.
-
----
-
-# Recommendations
-
-There are a lot of ways to make ASF 2FA operative, here we include our recommendations based on your current situation:
-
-- If you're already using unofficial third-party app that allows you to extract 2FA details with ease, just **[import](#import)** those to ASF.
-- If you're using official app and you don't mind resetting your 2FA credentials, the best way is to disable 2FA, then **[create](#creation)** new 2FA credentials by using **[joint authenticator](#joint-authenticator)**, which will allow you to use official app and ASF 2FA. This method doesn't require root or advanced knowledge, barely following instructions written here, and is arguably superior for this scenario.
-- If you're using official app and don't want to recreate your 2FA credentials, your options are very limited, typically you'll need root and extra fiddling around to **[import](#import)** those details, and even with that it might be impossible.
-- If you're not using 2FA yet and don't care, we recommend you to use ASF 2FA with **[standalone authenticator](#standalone-authenticator)** or **[joint authenticator](#joint-authenticator)** with official app (same as above).
-
-Below we discuss all possible options and known to us methods.
+Du kan kontrollere, om din bot konto bruger ASF 2FA allerede ved at udføre `2fa` **[kommandoer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Uden opsætning af ASF 2FA, vil alle standard `2fa` kommandoer være ikke-operative, hvilket betyder, at din bot er utilgængelig for avancerede ASF funktioner, der kræver, at modulet skal være operativt.
 
 ---
 
-## Creation
+# Anbefalinger
 
-ASF comes with an official `MobileAuthenticator` **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that further extends ASF 2FA, allowing you to link a completely new 2FA authenticator. This can be useful in case you're unable or unwilling to use other tools and do not mind ASF 2FA becoming your main (and maybe only) authenticator. Creation process is also used in joint-authenticator method, naturally in this scenario your authenticator can co-exist in two places at once - both will generate the same codes and both will be able to confirm the same confirmations.
+Der er mange måder at gøre ASF 2FA operativ, her inkluderer vi vores anbefalinger baseret på din aktuelle situation:
 
-### Common steps for both scenarios
+- Hvis du allerede bruger uofficielle tredjeparts-app, der giver dig mulighed for at udtrække 2FA detaljer med lethed, bare **[importere](#import)** dem til ASF.
+- Hvis du bruger officiel app, og du ikke har noget imod at nulstille dine 2FA-legitimationsoplysninger, er den bedste måde at deaktivere 2FA, derefter **[oprette](#creation)** nye 2FA legitimationsoplysninger ved hjælp af **[joint authenticator](#joint-authenticator)**, som giver dig mulighed for at bruge den officielle app og ASF 2FA. Denne metode kræver ikke rod eller avanceret viden, knap at følge instruktionerne skrevet her, og er formentlig overlegen for dette scenario.
+- Hvis du bruger den officielle app og ikke ønsker at genskabe dine 2FA-legitimationsoplysninger, er dine muligheder meget begrænsede, typisk skal du bruge rod og ekstra fiddling rundt til **[importere](#import)** disse detaljer, og endda med, at det kunne være umuligt.
+- Hvis du ikke bruger 2FA endnu og pas på, Vi anbefaler, at du bruger ASF 2FA med **[standalone authenticator](#standalone-authenticator)** eller **[joint authenticator](#joint-authenticator)** med officiel app (samme som ovenfor).
 
-No matter if you plan to use ASF as the standalone or joint authenticator, you need to do those initialization steps:
+Nedenfor diskuterer vi alle mulige muligheder og kendt af os metoder.
 
-1. Create an ASF bot for the target account, start it, and log in, which you probably already did.
-2. Assign a working and operational phone number to the account **[here](https://store.steampowered.com/phone/manage)** to be used by the bot. This will allow you to receive SMS code and allow recovery if needed. This step is not mandatory in all scenarios, however, we recommend it unless you know what you're doing.
-3. Ensure you're not using 2FA yet for your account, if you do, disable it first. This **will** put your account on temporary trade-hold, there is no way around it, only **[import](#import)** process can skip it.
-4. Execute the `2fainit [Bot]` command, replacing `[Bot]` with your bot's name.
+---
 
-Assuming you got a successful reply, the following two things have happened:
+## Oprettelse
 
-- A new `<Bot>.maFile.PENDING` file was generated by ASF in your `config` directory.
-- SMS was sent from Steam to the phone number you have assigned for the account above. If you didn't set a phone number, then an email was sent instead to the account e-mail address.
+ASF leveres med et officielt `MobileAuthenticator` **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** , der yderligere udvider ASF 2FA, giver dig mulighed for at linke en helt ny 2FA autentificering. Dette kan være nyttigt, hvis du ikke er i stand til eller uvillig til at bruge andre værktøjer og ikke noget imod ASF 2FA bliver din vigtigste (og måske kun) autentificering. Oprettelse proces bruges også i joint-authenticator metode, I dette scenario kan din autentificering naturligt eksistere to steder på én gang - begge vil generere de samme koder og begge vil være i stand til at bekræfte de samme bekræftelser.
 
-The authenticator details are not operational yet, however, you can review the generated file if you'd like to. If you want to be double safe, you can, for example, already write down the revocation code. The next steps will depend on your selected scenario.
+### Fælles trin for begge scenarier
 
-### Standalone authenticator
+Uanset om du planlægger at bruge ASF som standalone eller joint authenticator, skal du gøre disse initialisering trin:
 
-If you want to use ASF as your main (or even only) authenticator, now you need to do the final finalization step:
+1. Opret en ASF bot til målkontoen, starte den og logge ind, hvilket du sandsynligvis allerede har gjort.
+2. Tildel et fungerende og operationelt telefonnummer til kontoen **[her](https://store.steampowered.com/phone/manage)** , der skal bruges af boten. Dette vil give dig mulighed for at modtage SMS kode og tillade inddrivelse hvis nødvendigt. Dette trin er ikke obligatorisk i alle scenarier, men vi anbefaler det, medmindre du ved, hvad du laver.
+3. Sørg for, at du endnu ikke bruger 2FA til din konto, hvis du gør det, deaktivere den først. Dette **vil** sætte din konto på midlertidig handels-hold, der er ingen vej rundt det, kun **[import](#import)** -processen kan springe den over.
+4. Udfør kommandoen `2fainit [Bot]` og erstatte `[Bot]` med din bots navn.
 
-5. Execute the `2fafinalize [Bot] <ActivationCode>` command, replacing `[Bot]` with your bot's name and `<ActivationCode>` with the code you've received through SMS or e-mail in the previous step.
+Forudsat at du fik et vellykket svar, er følgende to ting sket:
 
-### Joint authenticator
+- En ny `<Bot>.maFile.PENDING` fil blev genereret af ASF i din `config` mappe.
+- SMS blev sendt fra Steam til det telefonnummer, du har tildelt til kontoen ovenfor. Hvis du ikke har angivet et telefonnummer, blev der i stedet sendt en e-mail til kontoens e-mailadresse.
 
-If you want to have the same authenticator in both ASF and the official Steam mobile app, now you need to do the next, more tricky steps:
+Autorisationsoplysningerne er endnu ikke operationelle endnu, men du kan gennemgå den genererede fil, hvis du vil. Hvis du ønsker at være dobbelt sikker, kan du for eksempel allerede skrive tilbagekaldelseskoden ned. De næste trin vil afhænge af dit valgte scenario.
 
-5. Ignore the SMS or e-mail code that you've received in the previous step.
-6. Install the Steam mobile app if it's not installed yet, and open it. Navigate to the Steam Guard tab and add a new authenticator by following the app's instructions.
-7. After your authenticator in the mobile app is added and working, return to ASF. Now, instead of finalization, we only need to inform ASF that mobile app already activated our previously-generated details:
- - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app. If the code generated by ASF and the code you provided are equal, ASF will assume that an authenticator was added correctly and proceed with importing your newly created authenticator.
- - We strongly recommend to do the above in order to ensure that your credentials are valid. However, if you don't want to (or can't) check if codes are the same and you know what you're doing, you can instead use the command `2fafinalizedforce [Bot]`, replacing `[Bot]` with your bot's name. ASF will assume that the authenticator was added correctly and proceed with importing your newly created authenticator. Be aware that in this mode ASF is unable to verify if the codes match, which means that you can potentially import invalid (not activated) credentials.
+### Standalone autentificering
 
-### After finalization
+Hvis du ønsker at bruge ASF som din vigtigste (eller sågar kun) autentificering, nu skal du gøre det endelige afslutningstrin:
 
-Assuming everything worked properly, the previously generated `<Bot>.maFile.PENDING` file was renamed to `<Bot>.maFile.NEW`. This indicates that your 2FA credentials are now valid and active. We recommend that you move that file outside of `config` directory to **a secure and safe location**. In addition to that, if you've decided to use standalone authenticator, then we recommend you to open the file in your editor of choice and write down the `revocation_code`, which will allow you to, as the name implies, revoke the authenticator in case you lose it. In joint-authenticator method, you should've already done that in Steam mobile app, but feel free to do the same in case you need to.
+5. Udfør kommandoen `2fafinalize [Bot] <ActivationCode>` erstatte `[Bot]` med din bot's navn og `<ActivationCode>` med den kode, du har modtaget via SMS eller e-mail i det foregående trin.
 
-In regards to technical details, the generated `maFile` includes all details that we've received from the Steam server during linking the authenticator, and in addition to that, the `device_id` field, which may be needed for other (third-party) authenticators, if you ever decide to import that `maFile` into them.
+### Fælles autentificering
 
-ASF automatically imports your authenticator once the procedure is done, and therefore `2fa` and other related commands should now be operational for the bot account you linked the authenticator to. We recommend you to verify that.
+Hvis du vil have den samme autentificering i både ASF og den officielle Steam-mobil-app, nu skal du gøre de næste, mere vanskelige trin:
+
+5. Ignorer den SMS eller e-mail-kode, du har modtaget i det forrige trin.
+6. Installer Steam-mobilappen, hvis den ikke er installeret endnu, og åbn den. Naviger til fanen Steam Guard og tilføj en ny autentificering ved at følge appens instruktioner.
+7. Når din autentificering i mobilappen er tilføjet og fungerer, skal du vende tilbage til ASF. Nu, i stedet for afslutning, behøver vi kun at informere ASF om, at mobil app allerede aktiveret vores tidligere genererede detaljer:
+ - Vent til den næste 2FA-kode vises i Steam-mobil-appen, og brug kommandoen `2fafinalized [Bot] <2FACodeFromApp>` erstatter `[Bot]` med din bots navn og `<2FACodeFromApp>` med den kode, du ser i øjeblikket i Steam-mobil-appen. Hvis koden genereret af ASF og den kode, du har angivet, er lige, ASF vil antage, at en autentifikator blev tilføjet korrekt og fortsætte med at importere din nyoprettede autentifikator.
+ - Vi anbefaler kraftigt at gøre ovenstående for at sikre, at dine legitimationsoplysninger er gyldige. Men hvis du ikke ønsker at (eller ikke kan) kontrollere, om koderne er de samme, og du ved, hvad du gør, du kan i stedet bruge kommandoen `2fafinalizedforce [Bot]`, erstatter `[Bot]` med din bots navn. ASF vil antage, at autentifikatoren blev tilføjet korrekt og fortsætte med at importere din nyoprettede autentifikator. Vær opmærksom på, at ASF i denne tilstand ikke er i stand til at kontrollere, om koderne stemmer overens hvilket betyder, at du potentielt kan importere ugyldige (ikke aktiveret) legitimationsoplysninger.
+
+### Efter færdiggørelse
+
+Under forudsætning af at alt fungerede korrekt, blev filen tidligere genereret `<Bot>.maFile.PENDING` omdøbt til `<Bot>.maFile.NEW`. Dette indikerer, at dine 2FA-legitimationsoplysninger nu er gyldige og aktive. Vi anbefaler, at du flytter filen uden for mappen `config` og **gemmer den på en sikker placering**. Ud over det, hvis du har besluttet at bruge standalone authenticator, så anbefaler vi, at du åbner filen i din foretrukne editor og skriver `revocation_code`ned, som giver dig mulighed for, som navnet antyder, tilbagekalde autentifikatoren i tilfælde af, at du mister den. I metoden med fælles autentificering bør du allerede have gjort det i Steam-mobilappen, men du er velkommen til at gøre det samme, hvis du har brug for det.
+
+Med hensyn til tekniske detaljer den genererede `maFile` indeholder alle detaljer, som vi har modtaget fra Steam-serveren under sammenkædning af autentificeringen, og i tillæg hertil, feltet `device_id` , som kan være nødvendigt for andre (tredjepart) autentifikatorer hvis du nogensinde beslutter dig for at importere `maFile` til dem.
+
+ASF importerer automatisk din autentifikator, når proceduren er færdig, og derfor `2fa` og andre relaterede kommandoer bør nu være operationelle for den bot konto, du har knyttet autentificering til. Vi anbefaler dig at bekræfte det.
 
 ---
 
 ## Importer
 
-Import process requires already linked and operational authenticator that is supported by ASF. We have instructions for a few different official and unofficial sources of 2FA, on top of manual method which allows you to provide required credentials yourself. Please note that those instructions should be used **only** if you're already using given solution - since process here involves third-party apps and tools, **we do not recommend using them**, and we're mentioning it exclusively for people that already decided to use them and would like to import generated details into ASF 2FA.
+Import proces kræver allerede linket og operationel autentificering, der understøttes af ASF. Vi har instruktioner til et par forskellige officielle og uofficielle kilder til 2FA, oven i den manuelle metode, som giver dig mulighed for selv at give de nødvendige legitimationsoplysninger. Bemærk, at disse instruktioner kun skal bruges **** , hvis du allerede bruger given løsning - da processen her involverer tredjeparts-apps og -værktøjer, **vi anbefaler ikke at bruge dem**, og vi nævner det udelukkende for folk, der allerede besluttede at bruge dem, og vil gerne importere genererede detaljer i ASF 2FA.
 
-In general, import process involves dropping `maFile` in appropriate format to ASF's `config` directory, upon which ASF will pick up that file and automatically remove it for security reasons.
+Generelt indebærer importprocessen at droppe `maFile` i passende format til ASF's `config` mappe, på hvilken ASF vil afhente den pågældende fil og automatisk fjerne den af sikkerhedsmæssige årsager.
 
-All following guides require from you to already have **working and operational** authenticator being used with given tool/application. ASF 2FA will not operate properly if you import invalid data, therefore make sure that your authenticator works properly before attempting to import it. This does include testing and verifying that following authenticator functions work properly:
-- You can generate tokens and those tokens are accepted by Steam network (you can log in with them)
-- You can fetch confirmations, and they are arriving on your mobile authenticator
-- You can react to those confirmations, and they're properly recognized by Steam network as confirmed/rejected
+Alle følgende guider kræver fra dig, at **allerede har** -autentificering som bruges med et givet værktøj/program. ASF 2FA fungerer ikke korrekt, hvis du importerer ugyldige data, og sørg derfor for, at din autentificering fungerer korrekt, før du forsøger at importere den. Dette omfatter afprøvning og verifikation af, at følgende autentificeringsfunktioner fungerer korrekt:
+- Du kan generere tokens og disse tokens accepteres af Steam-netværket (du kan logge ind med dem)
+- Du kan hente bekræftelser, og de ankommer på din mobil autentificering
+- Du kan reagere på disse bekræftelser, og de er korrekt genkendt af Steam-netværket som bekræftet/afvist
 
-Ensure that your authenticator works by checking if above actions work - if they don't, then they won't work in ASF either.
+Sørg for, at din autentificering virker ved at tjekke, om ovenstående handlinger virker - hvis de ikke virker, så virker de heller ikke i ASF.
 
 ---
 
-### Android phone
+### Android telefon
 
-In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
+Generelt for at importere autentificering fra din Android-telefon, skal du bruge **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** adgang. Nedenstående instruktioner kræver fra dig temmelig anstændig viden i Android modding verden, vi er bestemt ikke kommer til at forklare hvert skridt her, besøg **[XDA](https://xdaforums.com)** og andre ressourcer til yderligere information/hjælp med nedenfor.
 
-Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (requires rooting your device):
+Antages det, at du har officiel **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** arbejder og fungerer (kræver rode din enhed):
 
-- Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
-- Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Install **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, a **[window with extracted details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** should pop up, click copy.
+- Installer **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** og aktivér Zygisk i indstillingerne.
+- Installer **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) og sørg for at det virker.
+- Installer **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed modul og aktiver det i LSPosed indstillinger.
+- Tving dræbe Steam app, og åbn den, et **[vindue med udtrukne detaljer](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** skal poppe op, klik kopiere.
 
-Now that you've successfully extracted required details, disable the module to prevent the window from showing each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+Nu, hvor du med held har udtrukket krævede detaljer, skal du deaktivere modulet for at forhindre vinduet i at vise hver gang, kopier derefter værdien af `shared_secret` og `identity_secret` af den konto, du har til hensigt at tilføje til ASF 2FA ind i en ny tekstfil med nedenstående struktur:
 
 ```json
 {
@@ -112,35 +112,35 @@ Now that you've successfully extracted required details, disable the module to p
 }
 ```
 
-Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
+Erstat hver `STRING` værdi med passende privat nøgle fra udtrukne detaljer. Når du gør det, omdøbe filen til `BotName. aFile`, hvor `BotName` er navnet på din bot du tilføjer ASF 2FA til, og placer den i ASF's `config` mappe, hvis du ikke har endnu.
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Start ASF, som skal bemærke din fil og importere den. Antages det, at du har importeret den korrekte fil med gyldige hemmeligheder, bør alt fungere korrekt, som du kan verificere ved hjælp af kommandoer `2fa`. Hvis du har lavet en fejl, kan du altid fjerne `Bot.db` og starte forfra, hvis det er nødvendigt.
 
 ---
 
 ### SteamDesktopAuthenticator
 
-If you have your authenticator running in SDA already, you should notice that there is `steamID.maFile` file available in `maFiles` folder. Make sure that `maFile` is in unencrypted form, as ASF can't decrypt SDA files - unencrypted file content should start with `{` and end with `}` character. If needed, you can remove the encryption from SDA settings first, and enable it again when you're done. Once the file is in unencrypted form, copy it to `config` directory of ASF.
+Hvis du allerede har din autentificering kører i SDA, skal du bemærke, at der er `steamID.maFile` fil tilgængelig i `maFiles` mappe. Sørg for, at `maFile` er i ukrypteret form, da ASF ikke kan dekryptere SDA filer - ukrypteret fil indhold skal starte med `{` og slutte med `}` tegn. Hvis det er nødvendigt, kan du fjerne krypteringen fra SDA indstillinger først, og aktivere det igen, når du er færdig. Når filen er i ukrypteret form, kopier den til `config` bibliotek af ASF.
 
-You can now rename `steamID.maFile` to `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. Alternatively you can leave it as it is, ASF will then pick it automatically after logging in. Renaming the file helps ASF by making it possible to use ASF 2FA before logging in, if you don't do that, then the file can be picked only after ASF successfully logs in (as ASF doesn't know `steamID` of your account before in fact logging in).
+Du kan nu omdøbe `steamID.maFile` til `BotName. aFile` i ASF config mappe, hvor `BotName` er navnet på din bot du tilføjer ASF 2FA til. Alternativt kan du lade det være, ASF vil derefter vælge det automatisk efter logning ind. Omdøbning af filen hjælper ASF ved at gøre det muligt at bruge ASF 2FA, før du logger ind, hvis du ikke gør det, så kan filen kun vælges, når ASF med succes logger ind (da ASF ikke kender `dampID` på din konto, før du rent faktisk logger ind).
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Start ASF, som skal bemærke din fil og importere den. Antages det, at du har importeret den korrekte fil med gyldige hemmeligheder, bør alt fungere korrekt, som du kan verificere ved hjælp af kommandoer `2fa`. Hvis du har lavet en fejl, kan du altid fjerne `Bot.db` og starte forfra, hvis det er nødvendigt.
 
 ---
 
 ### WinAuth
 
-Firstly create new empty `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. If you provide incorrect name, it won't be picked by ASF.
+Først skal du oprette nyt tomt `BotName. aFile` i ASF config mappe, hvor `BotName` er navnet på din bot, du tilføjer ASF 2FA til. Hvis du angiver forkert navn, vil det ikke blive plukket af ASF.
 
-Now launch WinAuth as usual. Right click on Steam icon and select "Show SteamGuard and Recovery Code". Then check "Allow copy". You should notice familiar to you JSON structure on the bottom of the window, starting with `{`. Copy whole text into a `BotName.maFile` file created by you in previous step.
+Nu starter WinAuth som sædvanlig. Højreklik på Steam-ikonet og vælg "Vis SteamGuard og Recovery Code". Tjek derefter "Tillad kopi". Du bør bemærke velkendte for dig JSON struktur i bunden af vinduet, startende med `{`. Kopier hele teksten til en `BotName.maFile` fil oprettet af dig i forrige trin.
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Start ASF, som skal bemærke din fil og importere den. Antages det, at du har importeret den korrekte fil med gyldige hemmeligheder, bør alt fungere korrekt, som du kan verificere ved hjælp af kommandoer `2fa`. Hvis du har lavet en fejl, kan du altid fjerne `Bot.db` og starte forfra, hvis det er nødvendigt.
 
 ---
 
-### Manual
+### Manuelt
 
-If you're advanced user, you can also generate maFile manually. This can be used in case you'd want to import authenticator from other sources than the ones we've described above. It should have a **[valid JSON structure](https://jsonlint.com)** of:
+Hvis du er avanceret bruger, kan du også generere maFile manuelt. Dette kan bruges, hvis du ønsker at importere autentificering fra andre kilder end dem, vi har beskrevet ovenfor. Det bør have en **[gyldig JSON struktur](https://jsonlint.com)** af:
 
 ```json
 {
@@ -149,42 +149,42 @@ If you're advanced user, you can also generate maFile manually. This can be used
 }
 ```
 
-Standard authenticator data has more fields - they're entirely ignored by ASF during import, as they're not needed. You don't need to remove them - ASF only requires valid JSON with 2 mandatory fields described above, and will ignore additional fields (if any). Of course, you need to replace `STRING` placeholder in the example above with valid values for your account. Each `STRING` should be base64-encoded representation of bytes the appropriate private key is made of.
+Standard authenticator data har flere felter - de er helt ignoreret af ASF under import, da de ikke er nødvendige. Du behøver ikke at fjerne dem - ASF kræver kun gyldig JSON med 2 obligatoriske felter beskrevet ovenfor, og vil ignorere yderligere felter (hvis nogen). Selvfølgelig skal du erstatte `STRING` pladsholder i eksemplet ovenfor med gyldige værdier for din konto. Hver `STRING` skal være base64-kodet repræsentation af bytes den passende private nøgle er lavet af.
 
 ---
 
 ## OSS
 
-### How is ASF making use of 2FA module?
+### Hvordan gør ASF brug af 2FA-modul?
 
-If ASF 2FA is available, ASF will use it for automatic confirmation of trades that are being sent/accepted by ASF. It will also be capable of automatically generating 2FA tokens on as-needed basis, for example in order to log in. In addition to that, having ASF 2FA also enables `2fa` commands for you to use.
-
----
-
-### How can I obtain 2FA token?
-
-You will need 2FA token to access 2FA-protected account, that includes every account with ASF 2FA as well. If you've decided to use standalone authenticator, then you should use `2fa <BotNames>` command to generate temporary token for given bot instances. In all other scenarios, we recommend to use original authenticator that you've used, although you can use the command as well if it's more convenient to you.
+Hvis ASF 2FA er tilgængelig, vil ASF bruge den til automatisk bekræftelse af handler, der bliver sendt/accepteret af ASF. Det vil også være i stand til automatisk at generere 2FA tokens på det nødvendige grundlag, for eksempel for at logge ind. Derudover gør det med ASF 2FA også muligt for `2fa` kommandoer for dig at bruge.
 
 ---
 
-### Can I use my original authenticator after importing it as ASF 2FA?
+### Hvordan får jeg 2FA-token?
 
-Yes, your original authenticator remains functional and you can use it together with using ASF 2FA. Keep in mind however that if you invalidate it through any method, then linked ASF 2FA credentials will also no longer be valid.
-
----
-
-### How to remove ASF 2FA?
-
-Simply stop ASF and remove associated `BotName.db` of the bot with linked ASF 2FA you want to remove. This option will remove associated imported 2FA with ASF, but will NOT invalidate (unlink) your authenticator. If you instead want to invalidate your authenticator, apart from removing it from ASF (firstly), you should unlink it in original authenticator of your choice. If you can't do that for some reason, for example because you're using ASF 2FA in standalone mode, then use revocation code that you've received during setup, on the Steam website. It's not possible to invalidate your authenticator through ASF.
+Du skal bruge 2FA-token for at få adgang til 2FA-beskyttet konto, der omfatter alle konti med ASF 2FA. Hvis du har besluttet at bruge standalone authenticator, så skal du bruge `2fa <BotNames>` kommando til at generere midlertidig token for givne bot forekomster. I alle andre scenarier anbefaler vi at bruge den originale autentificering, som du har brugt, selvom du kan bruge kommandoen så godt, hvis det er mere bekvemt for dig.
 
 ---
 
-### I linked authenticator in third-party app, then imported to ASF. Can I now link it again on my phone?
+### Kan jeg bruge min oprindelige autentificering efter at have importeret den som ASF 2FA?
 
-**No**. Doing so will invalidate the previously imported credentials and your ASF 2FA will stop functioning (by generating codes no longer being accepted by Steam). Firstly decide where you want to have your original or third-party authenticator located, then import it as ASF 2FA.
+Ja, din oprindelige autentificering forbliver funktionel, og du kan bruge den sammen med ASF 2FA. Husk dog, at hvis du ugyldiggør det via enhver metode, derefter linkede ASF 2FA legitimationsoplysninger vil også ikke længere være gyldige.
 
 ---
 
-### Is using ASF 2FA better than third-party authenticator set to accept all confirmations?
+### Sådan fjernes ASF 2FA?
 
-**Yes**, in several ways. First and most important one - using ASF 2FA **significantly** increases your security, as ASF 2FA module ensures that ASF will only accept automatically its own confirmations, so even if attacker does request a trade that is harmful, ASF 2FA will **not** accept such trade, as it was not generated by ASF. In addition to security part, using ASF 2FA also brings performance/optimization benefits, as ASF 2FA fetches and accepts confirmations immediately after they're generated, and only then, as opposed to inefficient polling for confirmations each X minutes which is achieved by other solutions. There is no reason to use third-party authenticator over ASF 2FA, if you plan on automating confirmations generated by ASF - that's exactly what ASF 2FA is for, and using it does not conflict with you confirming everything else in authenticator of your choice. We strongly recommend to use ASF 2FA for entire ASF activity.
+Stop ASF og fjern tilknyttede `BotName.db` af botten med linket ASF 2FA, du vil fjerne. Denne indstilling vil fjerne tilknyttet importeret 2FA med ASF, men vil IKKE ugyldiggøre (aflink) din autentificering. Hvis du i stedet ønsker at ugyldiggøre din autentifikator, bortset fra at fjerne den fra ASF (først), bør du fjerne linket i original autentificering efter eget valg. Hvis du ikke kan gøre det af en eller anden grund, for eksempel fordi du bruger ASF 2FA i standalone tilstand, derefter bruge tilbagekaldelseskode, som du har modtaget under opsætningen, på Steam-webstedet. Det er ikke muligt at ugyldiggøre din autentificering via ASF.
+
+---
+
+### Jeg linkede autentificering i tredjeparts-app, derefter importeret til ASF. Kan jeg nu linke det igen på min telefon?
+
+**Nr.**. Gør dette vil ugyldiggøre de tidligere importerede legitimationsoplysninger, og din ASF 2FA vil stoppe med at fungere (ved at generere koder ikke længere bliver accepteret af Steam). Først beslutte, hvor du vil have din oprindelige eller tredjeparts autentificering placeret, og derefter importere det som ASF 2FA.
+
+---
+
+### Bruger du ASF 2FA bedre end tredjeparts autentificering indstillet til at acceptere alle bekræftelser?
+
+**Ja**på flere måder. Første og vigtigste - ved hjælp af ASF 2FA **væsentligt** øger din sikkerhed, da ASF 2FA-modul sikrer, at ASF kun automatisk accepterer sine egne bekræftelser så selv hvis angriber anmoder om en handel, der er skadelig, ASF 2FA vil **ikke** acceptere en sådan handel, da den ikke blev genereret af ASF. Ud over sikkerhed del, ved hjælp af ASF 2FA også bringer ydeevne / optimering fordele, som ASF 2FA henter og accepterer bekræftelser umiddelbart efter de er genereret, og kun derefter, i modsætning til ineffektiv meningsmåling for bekræftelser hver X minutter, som opnås ved andre løsninger. Der er ingen grund til at bruge tredjeparts autentificering over ASF 2FA, hvis du planlægger at automatisere bekræftelser genereret af ASF - det er præcis, hvad ASF 2FA er for, og at bruge det ikke er i strid med dig bekræfter alt andet i autentificering efter eget valg. Vi anbefaler kraftigt at bruge ASF 2FA til hele ASF aktivitet.

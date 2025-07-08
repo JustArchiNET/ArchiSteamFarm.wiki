@@ -1,8 +1,8 @@
 # サードパーティー
 
-This section includes various third-party additions written exclusively (or mainly) for usage together with ASF. They range from ASF plugins, through simple web applications and internal libraries for integration, ending with fully-featured bots for other platforms. If you'd like to add something to the list, let us know on Discord or on our Steam group.
+このセクションには、ASFと一緒に使用するために排他的に(または主に)書かれたさまざまなサードパーティーの追加が含まれます。 ASFプラグインから、シンプルなWebアプリケーション、統合用の内部ライブラリまで、他のプラットフォーム向けの完全な機能を備えたボットで終了します。 リストに何かを追加したい場合は、DiscordまたはSteamグループでお知らせください。
 
-Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. This list is maintained for reference only. You should always ensure that the third-party utility you're about to use is safe and legit enough for you, as you're using all of them at your own risk.
+Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. このリストは参照のみでメンテナンスされます。 あなたが使用しようとしているサードパーティのユーティリティが安全で合法であることを常に確認する必要があります。 全てを自分の責任で使っているのです
 
 ---
 
@@ -10,66 +10,66 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, Steam の実績を管理できるASF用プラグイン.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, asfの誕生日おめでとうございます。
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, ボット名を大文字小文字を区別しないようにするためのASF用プラグイン.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, ASFコマンドのカスタムコマンドエイリアスをセットアップするためのASFプラグイン.
+- **[コマンド交換](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, コマンドなしで使用するキーを再実装するためのASFプラグイン.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, 特定の種類のアイテムに対する取引要求を自動的に受け入れるためのASF用プラグイン.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, Steamアイテムを転送するための高度な `transfer` コマンドを提供するASFプラグイン.
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, 宝石をブースターパックに変えるための使いやすいインターフェースを提供するASF用のプラグインや、在庫や市場上場を管理するためのさまざまな機能。
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** を使用してカウンターストライク2と対話できるASF用プラグイン.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, Steamで無料パッケージを見つけてアカウントに追加するASF用のプラグイン.
 
 ### **[Vita](https://github.com/ezhevita)**
 
-- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin for ASF to automatically accept all friend invites.
-- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin for ASF implementing a command to remove Steam licenses for selected bot instances.
-- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin for ASF implementing a command to fetch e-mail address of given bot instances directly from Steam.
-- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin for ASF implementing a command to reset API key for selected bot instances.
+- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, ASF用のプラグインがすべての友達招待を自動的に受け入れます。
+- **[GameRemover](https://github.com/ezhevita/GameRemover)**, 選択したボットインスタンスのSteamライセンスを削除するコマンドを実装するASF用プラグイン.
+- **[GetEmail](https://github.com/ezhevita/GetEmail)**, 与えられたボットインスタンスのメールアドレスをSteamから直接取得するコマンドを実装するASF用プラグイン.
+- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, 選択したボットインスタンスのAPIキーをリセットするコマンドを実装するASF用プラグイン.
 
 ### その他
 
-- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin for ASF enhancing it with various new features, especially commands.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
+- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, ASF向けのプラグイン, 特にコマンド.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, redditに投稿された無料の蒸気ゲームを自動的に収集できるASF用プラグイン.
 
 ---
 
-## Integrations
+## 統合
 
-- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, telegram bot written in python with ASF integration.
+- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, asF統合でPythonで書かれたテレグラムボット.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, for those who want to send automated trade offers to bots on our **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** through web browser, without using `MatchActively` feature provided by ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, asf-integrationを搭載したPythonで書かれた別の(最小)テレグラムボット.
 
 ---
 
-## Libraries
+## ライブラリ
 
-- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, python library for further integration with ASF's IPC interface.
-
----
-
-## Packaging
-
-- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, allowing you to easily install ASF on arch linux.
-- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, allowing you to easily install ASF on arch linux.
-- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, allowing you to easily install ASF on macOS.
-- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to easily install ASF on distros with Nix.
-- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to configure and install ASF with NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, ASFのIPCインターフェイスとのさらなる統合のためのPythonライブラリ.
 
 ---
 
-## Tools
+## パッケージ
 
-- **[Keys extractor](https://umaim.github.io/SKE)**, allows you to copy-paste keys in various formats and create `redeem` command for ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
-- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, which allows to manage multiple ASF configs more easily.
+- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, arch linux に簡単にASFをインストールできます。
+- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, arch linux に簡単にASFをインストールできます。
+- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, macOSに簡単にASFをインストールできます。
+- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**を使用すると、Nixのdistrosに簡単にASFをインストールできます。
+- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, NixOS でASFを設定してインストールすることができます。
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, Windows に ASF を簡単にインストールできます。
 
 ---
 
-## Want to find more?
+## ツール
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+- **[キー抽出器](https://umaim.github.io/SKE)**を使用すると、さまざまな形式のキーをコピー&ペーストし、ASF用の `` コマンドを作成できます。 詳細については、 **[GitHubリポジトリ](https://github.com/PixvIO/SKE)** を確認してください。
+- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, 複数のASF設定をより簡単に管理できます.
+
+---
+
+## もっと知りたいですか？
+
+We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. ただし、ASFプロジェクトとは無関係にタグを使用しようとすることもあることに留意してください。 通常は自己宣伝をするのでダブルチェックするのは良いアイデアです

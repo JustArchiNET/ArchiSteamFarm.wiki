@@ -1,38 +1,38 @@
 # Застаріле
 
-We're doing our best to follow consistent deprecation policy in order to make both development as well as usage far more consistent.
+Ми намагаємося домогтися дотримання послідовної політики заміщення, щоб зробити обидва розвитку та використання набагато послідовнішими.
 
 ---
 
-## What is deprecation?
+## Що таке застарілі?
 
-Deprecation is the process of smaller or bigger breaking changes that render previously used options, arguments, functionalities or usage cases obsolete. Deprecation usually means that given thing was simply rewritten into another (similar) form, and you should ensure in timely manner that you'll make appropriate switch to it. In this case, it's simply moving given functionality to more appropriate place.
+Застаріле - це процес менших або більших змін, які представляють раніше використовувані варіанти, аргументи, функціональності або використання випадків застарілі. Депрекація зазвичай означає, що дана річ є просто переписаною в іншу (подібну) форму, і ви повинні гарантувати своєчасно, щоб ви могли зробити відповідний перемикач на нього. В даному випадку, це просто рухома функціональність до більш відповідного місця.
 
-ASF changes rapidly and always strikes for becoming better. This sadly means that we may change or move some existing functionality into another segment of the program in order for it to benefit from new features, compatibility or stability. Thanks to that we don't need to stick with obsolete or simply painfully wrong development decisions that we made years ago. We're always trying to provide reasonable replacement that fits expected usage of previously-available functionality, which is why deprecation is mostly harmless and requires small fixes to previous usage.
+ASF швидко змінюється та завжди вражає, щоб стати кращими. Це сумно означає, що ми можемо змінити або перемістити деякі існуючі функціональні можливості на інший сегмент програми, щоб вона отримала користь від нових функцій, сумісність або стабільність. Завдяки цьому нам не потрібно дотримуватися застарілих або просто болісно неправильних рішень розвитку, які ми прийняли багато років тому. Ми завжди намагаємося забезпечити розумну заміну, що відповідає очікуваному використанню функціоналу, Ось чому застаріле є в основному нешкідливим і вимагає невеликих виправлень до попереднього використання.
 
 ---
 
-## Deprecation stages
+## Стадія Депрекації
 
-ASF will follow 2 stages of deprecation, making transition much easier and less troublesome.
+ASF буде слідувати 2 стадії застарілості, роблячи перехід набагато простішим та менш проблемним.
 
-### Stage 1
+### Етап 1
 
-Stage 1 happens once given feature becomes deprecated, with immediate availability of another solution (or none if there are no plans of re-introducing it).
+Етап 1, коли дана функція буде застарілою, з негайним доступністю для іншого рішення (або при цьому немає планів повторного введення).
 
-During this stage, ASF will print appropriate warning when deprecated function is being used. As long as it's possible, ASF will try to mimic the old behaviour and keep being compatible with it. ASF will keep being in stage 1 regarding that functionality at least until next stable version. This is the moment when, hopefully without breaking compatibility, you can make appropriate switch in all your tools and patterns to satisfy new behaviour. You can confirm whether you did all appropriate changes by no longer seeing the deprecation warning.
+Протягом цього етапу ASF виведе відповідну попередження, якщо використовується застаріла функція. Поки це можливо, ASF намагатиметься імітувати стару поведінку та підтримувати її сумісність. ASF залишиться на етапі 1 стосовно цієї функціональності принаймні до наступної стабільної версії. Це момент, коли надіятся без сумісності порушень, ви можете зробити відповідні перемикачі у всіх ваших інструментах та шаблонах для задовільнення нової поведінки. Ви можете підтвердити, чи внесені всі зміни, більше не переглядаючи попередження про виключення.
 
-### Stage 2
+### Етап 2
 
-Stage 2 is scheduled after stage 1 explained above takes place and gets released in a stable release. This stage introduces complete removal of deprecated feature existence, which means that ASF will not even acknowledge that you're attempting to use a deprecated feature, let alone respect it, since it simply doesn't exist in the current code. ASF will no longer print any warning, since it no longer recognizes what you're attempting to do.
+Етап 2 заплановано після того, як 1-й етап знаходиться вище і випускається в стабільній версії. Цей етап введення повного видалення застарілих функціональних можливостей, а це означає, що ASF навіть не визнає, що ви намагаєтеся використовувати застарілу функцію, не кажучи вже про повагу до цього, бо цього просто не існує в нинішньому коді. ASF більше не буде друкувати жодних попереджень, оскільки він більше не розпізнає те, що ви намагаєтесь робити.
 
 ---
 
 ## Підсумок
 
-You have more or less a **full month** in order to make appropriate switch, which should be more than enough even if you're a casual ASF user. After that period, ASF no longer guarantees that old settings will have any effect (stage 2), effectively making certain features to stop functioning altogether without you noticing. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
+You have more or less a **full month** in order to make appropriate switch, which should be more than enough even if you're a casual ASF user. Після цього періоду ASF більше не гарантує що старі налаштування матимуть будь-який ефект (рівень 2), ефективно зробивши певні особливості та припинивши функціонувати без помітки. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
 
-In most cases, disregarding deprecation warning will not render general ASF functionality unusable, but rather falling back to default behaviour (which may or may not match your personal preferences).
+У більшості випадків, невідповідність попереджень про застаріле попередження про роботу ASF не буде передавати використання загальної функціональності, але повернення до поведінки за замовчуванням (що може або не може відповідати вашим персональним уподобанням).
 
 ---
 
@@ -40,10 +40,10 @@ In most cases, disregarding deprecation warning will not render general ASF func
 
 We moved pre-V3.1.2.2 `--server` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** into `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
 
-### Stage 1
+### Етап 1
 
-Stage 1 happened in version V3.1.2.2 where we added appropriate warning to usage of `--server`. Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. This allowed everybody to do appropriate switch before ASF stops accepting old argument.
+Етап 1 трапився у версії V3.1.2.2, де ми додали відповідне попередження для використання `--server`. Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. Це дозволило всім робити відповідний перемикач, перш ніж ASF перестане приймати старий аргумент.
 
-### Stage 2
+### Етап 2
 
-Stage 2 happened in version V3.1.3.0, right after V3.1.2.9 stable with stage 1 explained above. Stage 2 caused ASF to stop recognizing the `--server` argument at all, treating it like every other invalid argument being passed, which no longer has any effect on the program. For people that still didn't change their usage of `--server` into `IPC: true`, it caused IPC to stop functioning altogether, as ASF no longer did appropriate mapping.
+Етап 2 сталося у версії V3.1.0, відразу після V3.1.2.9 стабільний етап 1 пояснив вище. Stage 2 caused ASF to stop recognizing the `--server` argument at all, treating it like every other invalid argument being passed, which no longer has any effect on the program. Для людей, які досі не змінювали використання `--server` на `IPC: true`це призвело до того, що IPC припиняє функціонування взагалі, і ASF більше не має належного зіставлення.

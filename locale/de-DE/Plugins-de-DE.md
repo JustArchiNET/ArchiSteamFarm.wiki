@@ -16,7 +16,7 @@ Wenn die Erweiterung erfolgreich geladen wurde, dann sehen Sie dessen Namen und 
 
 Sie finden einige der vorgestellten Erweiterungen in unserem Abschnitt **[Drittanbieter](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-de-DE#asf-plugins)**.
 
-**Bitte beachten Sie, dass ASF-Erweiterungen möglicherweise bösartig sein können**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. Es ist den ASF-Entwicklern nicht mehr möglich, Ihnen die üblichen ASF-Vorteile (z. B. Schutz vor Schadsoftware oder VAC-Freiheit) zu gewähren, sobald Sie sich dafür entscheiden, individuelle Erweiterungen einzusetzen. Sie müssen verstehen, dass Erweiterungen die volle Kontrolle über den ASF-Prozess haben, sobald diese geladen wurden. Wir können keine Installationen mit benutzerdefinierten Erweiterungen unterstützen, da Sie keinen »Vanilla« ASF Code mehr verwenden.
+**Bitte beachten Sie, dass ASF-Erweiterungen möglicherweise bösartig sein können**. Sie sollten immer sicherstellen, dass Sie Plugins von Entwicklern verwenden, denen Sie vertrauen können, auch solche aus dem oberen Abschnitt von Dritten. Es ist den ASF-Entwicklern nicht mehr möglich, Ihnen die üblichen ASF-Vorteile (z. B. Schutz vor Schadsoftware oder VAC-Freiheit) zu gewähren, sobald Sie sich dafür entscheiden, individuelle Erweiterungen einzusetzen. Sie müssen verstehen, dass Erweiterungen die volle Kontrolle über den ASF-Prozess haben, sobald diese geladen wurden. Wir können keine Installationen mit benutzerdefinierten Erweiterungen unterstützen, da Sie keinen »Vanilla« ASF Code mehr verwenden.
 
 ---
 

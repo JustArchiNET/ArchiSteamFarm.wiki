@@ -1,177 +1,177 @@
-# Plugins development
+# Udvikling af plugins
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF inkluderer understøttelse af brugerdefinerede plugins, der kan indlæses under runtime. Plugins giver dig mulighed for at tilpasse ASF adfærd, for eksempel ved at tilføje brugerdefinerede kommandoer, brugerdefineret handel logik eller hele integration med tredjeparts tjenester og API'er.
 
-This page describes ASF plugins from developers perspective - creating, maintaining, publishing and likewise. If you want to view user's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** instead.
+Denne side beskriver ASF plugins fra udviklere perspektiv - oprettelse, vedligeholdelse, udgivelse og ligeledes. Hvis du ønsker at se brugerens perspektiv, flyt **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** i stedet.
 
 ---
 
 ## Kerne
 
-Plugins are standard .NET libraries that define a class inheriting from common `IPlugin` interface declared in ASF. You can develop plugins entirely independently of mainline ASF and reuse them in current and future ASF versions, as long as internal ASF API remains compatible. Plugin system used in ASF is based on `System.Composition`, formerly known as **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** which allows ASF to discover and load your libraries during runtime.
+Plugins er standard .NET biblioteker, der definerer en klasse arvet fra almindelig `IPlugin` grænseflade erklæret i ASF. Du kan udvikle plugins helt uafhængigt af mainline ASF og genbruge dem i nuværende og fremtidige ASF versioner, så længe intern ASF API forbliver kompatibel. Plugin-system, der bruges i ASF, er baseret på `System. omposition`, tidligere kendt som **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** som tillader ASF at opdage og indlæse dine biblioteker under kørsel.
 
 ---
 
 ### Kom godt i gang
 
-We've prepared **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** for you, which you can (and should) use as a base for your plugin project. Using the template is **not a requirement** (as you can do everything from scratch), but we heavily recommend to pick it up as it can drastically kickstart your development and cut on time required to get all things right. Simply check out the **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** of the template and it'll guide you further. Regardless, we'll cover the basics below in case you wanted to start from scratch, or get to understand better the concepts used in the plugin template - you don't typically need to do any of that if you've decided to use our plugin template.
+Vi har udarbejdet **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** til dig, som du kan (og burde) bruge som base for dit plugin-projekt. Brug af skabelonen er **ikke et krav** (som du kan gøre alt fra bunden), men vi anbefaler stærkt at samle det op, da det kan drastisk kickstart din udvikling og skære på tid kræves for at få alle ting i orden. Bare tjek **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** af skabelonen, og det vil guide dig yderligere. Uanset hvad, vil vi dække det grundlæggende nedenfor, hvis du ønskede at starte fra bunden, eller få bedre at forstå de begreber, der anvendes i plugin skabelonen - du behøver normalt ikke at gøre noget af det, hvis du har besluttet at bruge vores plugin skabelon.
 
-Your project should be a standard .NET library targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
+Dit projekt bør være en standard . ET bibliotek targetting appropriate framework of your target ASF version, as specified in the **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** section.
 
-The project must reference main `ArchiSteamFarm` assembly, either its prebuilt `ArchiSteamFarm.dll` library that you've downloaded as part of the release, or the source project (e.g. if you decided to add ASF tree as a submodule). This will allow you to access and discover ASF structures, methods and properties, especially core `IPlugin` interface which you'll need to inherit from in the next step. The project must also reference `System.Composition.AttributedModel` at the minimum, which allows you to `[Export]` your `IPlugin` for ASF to use. In addition to that, you may want/need to reference other common libraries in order to interpret the data structures that are given to you in some interfaces, but unless you need them explicitly, that will be enough for now.
+Projektet skal henvise til main `ArchiSteamFarm` forsamling, enten dens forudbyggede `ArchiSteamFarm. ll` bibliotek, som du har hentet som en del af udgivelsen, eller kildeprojektet (f.eks. hvis du besluttede at tilføje ASF træ som et delmodul). Dette vil give dig adgang til og opdage ASF strukturer, metoder og egenskaber, især kernen `IPlugin` interface, som du skal arve fra i det næste trin. Projektet skal også referere `System.Composition.AttributedModel` som minimum, som giver dig mulighed for at `[Export]` din `IPlugin` for ASF at bruge. Ud over det, du kan ønske/behov for at henvise til andre almindelige biblioteker for at fortolke de datastrukturer, der er givet til dig i nogle grænseflader, men medmindre du har brug for dem udtrykkeligt, vil det være nok for nu.
 
-If you did everything properly, your `csproj` will be similar to below:
+Hvis du gjorde alt ordentligt, vil din `csproj` ligne nedenfor:
 
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net9.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Since you're loading plugin into the ASF process, which already includes this dependency, IncludeAssets="compile" allows you to omit it from the final output -->
+    <! - Da du indlæser plugin ind i ASF processen, som allerede omfatter denne afhængighed, IncludeAssets="compile" giver dig mulighed for at udelade det fra det endelige output -->
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
-    <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
+    <! - If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
+    <! - <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
 ```
 
-From the code side, your plugin class must inherit from `IPlugin` interface (either explicitly, or implicitly by inheriting from more specialized interface, such as `IASF`) and `[Export(typeof(IPlugin))]` in order to be recognized by ASF during runtime. The most bare example that achieves that would be the following:
+Fra kodesiden, skal din plugin klasse arve fra `IPlugin` grænseflade (enten eksplicit, eller implicit ved at arve fra mere specialiserede interface, såsom »IASF«) og »[Export(typeaf(IPlugin))]« for at blive anerkendt af ASF under kørsel. Det mest nøgne eksempel, der opnås, at det ville være følgende:
 
 ```csharp
-using System;
-using System.Composition;
-using System.Threading.Tasks;
-using ArchiSteamFarm;
-using ArchiSteamFarm.Plugins;
+brug af System;
+ved hjælp af System.Composition;
+ved hjælp af System.Threading.Tasks;
+ved hjælp af ArchiSteamFarm;
+ved hjælp af ArchiSteamFarm.Plugins;
 
-namespace YourNamespace.YourPluginName;
+namespace YourNamespace. ourPluginName;
 
 [Export(typeof(IPlugin))]
 public sealed class YourPluginName : IPlugin {
-	public string Name => nameof(YourPluginName);
-	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
+	evident public string Name => nameof(YourPluginName);
+	open, public Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Hello World!");
+	řpublic Task OnLoaded() {
+		řřřasF.ArchiLogger.LogGenericInfo("Hej Verden!");
 
-		return Task.CompletedTask;
-	}
+		řřřreturn Opgave.FuldførtOpgave;
+	ř}
 }
 ```
 
-In order to make use of your plugin, you must firstly compile it. You can do that either from your IDE, or from within the root directory of your project via a command:
+For at gøre brug af dit plugin, skal du først kompilere det. Du kan gøre det enten fra din IDE, eller fra rodmappen i dit projekt via en kommando:
 
 ```shell
-# If your project is standalone (no need to define its name since it's the only one)
-dotnet publish -c "Release" -o "out"
+# Hvis dit projekt er standalone (ingen grund til at definere sit navn, da det er den eneste)
+dotnet publicere -c "Release" -o "out"
 
-# If your project is part of ASF source tree (to avoid compiling unnecessary parts)
-dotnet publish YourPluginName -c "Release" -o "out"
+# Hvis dit projekt er en del af ASF kildetræ (for at undgå at kompilere unødvendige dele)
+dotnet publicere YourPluginName -c "Release" -o "out"
 ```
 
-Afterwards, your plugin is ready for deployment. It's up to you how exactly you want to distribute and publish your plugin, but we recommend creating a zip archive where you'll put your compiled plugin together with its **[dependencies](#plugin-dependencies)**. This way user will simply need to unpack your zip archive into a standalone subdirectory inside their `plugins` directory and do nothing else.
+Bagefter, dit plugin er klar til implementering. Det er op til dig, hvordan præcis du ønsker at distribuere og udgive dit plugin, men vi anbefaler at oprette et zip-arkiv, hvor du vil sætte dit kompilerede plugin sammen med dets **[dependencies](#plugin-dependencies)**. På denne måde vil brugeren blot nødt til at pakke din zip-arkiv ud i en standalone undermappe inde i deres `plugins` mappe og gøre intet andet.
 
-This is only the most basic scenario to get you started. We have **[`ExamplePlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** project that shows you example interfaces and actions that you can do within your own plugin, including helpful comments. Feel free to take a look if you'd like to learn from a working code, or discover `ArchiSteamFarm.Plugins` namespace yourself and refer to the included documentation for all available options. We'll also further elaborate on some core concepts below to explain them better.
+Dette er kun det mest grundlæggende scenarie for at få dig i gang. Vi har **[`EksempelPlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** projekt, der viser dig eksempel grænseflader og handlinger, som du kan gøre i dit eget plugin, herunder nyttige kommentarer. Du er velkommen til at tage et kig på, hvis du gerne vil lære af en arbejdskode, eller opdager `ArchiSteamFarm. selv lugins` namespace og referer til den medfølgende dokumentation for alle tilgængelige muligheder. Vi vil også uddybe nogle centrale begreber nedenfor for at forklare dem bedre.
 
-If instead of example plugin you'd want to learn from real projects, there are several official plugins developed by us, e.g. **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**, **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** or **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)**. In addition to that, there are also plugins developed by other developers, in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
+Hvis du i stedet for eksempel plugin ønsker at lære af virkelige projekter, er der flere officielle plugins udviklet af os, f.eks **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**, **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** eller **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)**. Derudover er der også plugins udviklet af andre udviklere, i vores **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** sektion.
 
 ---
 
-### API availability
+### API tilgængelighed
 
-ASF, apart from what you have access to in the interfaces themselves, exposes to you a lot of its internal APIs that you can make use of, in order to extend the functionality. For example, if you'd like to send some kind of new request to Steam web, then you do not need to implement everything from scratch, especially dealing with all the issues we've had to deal with before you. Simply use our `Bot.ArchiWebHandler` which already exposes a lot of `UrlWithSession()` methods for you to use, handling all the lower-level stuff such as authentication, session refresh or web limiting for you. Likewise, for sending web requests outside of Steam platform, you could use standard .NET `HttpClient` class, but it's much better idea to use `Bot.ArchiWebHandler.WebBrowser` that is available for you, which once again offers you a helpful hand, for example in regards to retrying failed requests.
+ASF, bortset fra hvad du har adgang til i grænsefladerne selv, udsætter for dig en masse af sine interne API'er, som du kan gøre brug af, for at udvide funktionaliteten. For eksempel, hvis du gerne vil sende en form for ny anmodning til Steam-web, så behøver du ikke at implementere alt fra bunden især beskæftiger sig med alle de problemer, vi har haft at håndtere før dig. Du skal blot bruge vores `Bot. rchiWebHandler` som allerede udsætter en masse `UrlWithSession()` metoder til at bruge håndtere alle de lavere niveauer ting såsom godkendelse, session refresh eller web begrænsning for dig. Ligeledes for at sende webanmodninger uden for Steam-platformen, kan du bruge standard .NET `HttpClient` klasse, men det er meget bedre at bruge `Bot. rchiWebHandler.WebBrowser` der er tilgængelig for dig, som igen tilbyder dig en nyttig hånd, for eksempel i forhold til at prøve mislykkede anmodninger.
 
-We have a very open policy in terms of our API availability, so if you'd like to make use of something that ASF code already includes, simply **[open an issue](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** and explain in it your planned use case of our ASF's internal API. We most likely won't have anything against, as long as your use case makes sense. This also includes all suggestions in regards to new `IPlugin` interfaces that could make sense to be added in order to extend existing functionality.
+Vi har en meget åben politik med hensyn til vores API-tilgængelighed, så hvis du gerne vil gøre brug af noget, ASF kode allerede omfatter, simpelthen **[åbne et problem](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** og forklare i det din planlagte brug tilfælde af vores ASF's interne API. Vi vil sandsynligvis ikke have noget imod, så længe din brug kasse giver mening. Dette omfatter også alle forslag i forhold til nye IPlugin-grænseflader, der kunne give mening at blive tilføjet for at udvide eksisterende funktionalitet.
 
-Regardless of ASF API availability however, nothing is stopping you from e.g. including `Discord.Net` library in your application and creating a bridge between your Discord bot and ASF commands, since your plugin can also have dependencies on its own. The possibilities are endless, and we made our best to give you as much freedom and flexibility as possible within your plugin, so there are no artificial limits on anything - your plugin is loaded into the main ASF process and can do anything that is realistically possible to do from within C# code.
+Uanset ASF API tilgængelighed er der dog intet, der forhindrer dig i f.eks. at inkludere `Discord. et` bibliotek i dit program og oprette en bro mellem din Discord bot og ASF kommandoer, da din plugin også kan have afhængigheder på sin egen. Mulighederne er uendelige, og vi gjorde vores bedste for at give dig så meget frihed og fleksibilitet som muligt inden for dit plugin, så der er ingen kunstige begrænsninger på noget - din plugin er indlæst i den vigtigste ASF proces og kan gøre alt, der er realistisk muligt at gøre fra inden for C # kode.
 
 ---
 
 ### API compatibility
 
-It's important to emphasize that ASF is a consumer application and not a typical library with fixed API surface that you can depend on unconditionally. This means that you can't assume that your plugin once compiled will keep working with all future ASF releases regardless, it's simply impossible if we want to keep developing the program further, and being unable to adapt to ever-ongoing Steam changes for the sake of backwards compatibility is just not appropriate for our case. This should be logical for you, but it's important to highlight that fact.
+Det er vigtigt at understrege, at ASF er et forbrugerprogram og ikke et typisk bibliotek med fast API-overflade, som du kan afhænge af betingelsesløst. Det betyder, at du ikke kan antage, at dit plugin når kompileret vil fortsætte med at arbejde med alle fremtidige ASF udgivelser uanset, det er simpelthen umuligt, hvis vi ønsker at fortsætte med at udvikle programmet yderligere, at være ude af stand til at tilpasse sig til stadigt igangværende Steam-ændringer af hensyn til baglæns kompatibilitet er bare ikke egnet til vores sag. Dette bør være logisk for jer, men det er vigtigt at fremhæve dette faktum.
 
-We'll do our best to keep public parts of ASF working and stable, but we'll not be afraid to break the compatibility if good enough reasons arise, following our **[deprecation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)** policy in the process. This is especially important in regards to internal ASF structures that are exposed to you as part of ASF infrastructure (e.g. `ArchiWebHandler`) which could be improved (and therefore rewritten) as part of ASF enhancements in one of the future versions. We'll do our best to inform you appropriately in the changelogs, and include appropriate warnings during runtime about obsolete features. We do not intend to rewrite everything for the sake of rewriting it, so you can be fairly sure that the next minor ASF version won't just simply destroy your plugin entirely only because it has a higher version number, but keeping an eye on changelogs and occasional verification if everything works fine is a very good idea.
-
----
-
-### Plugin dependencies
-
-Your plugin will include at least two dependencies by default, `ArchiSteamFarm` reference for internal API (`IPlugin` at the minimum), and `PackageReference` of `System.Composition.AttributedModel` that is required for being recognized as ASF plugin to begin with (`[Export]` clause). In addition to that, it may include more dependencies in regards to what you've decided to do in your plugin (e.g. `Discord.Net` library if you've decided to integrate with Discord).
-
-The output of your build will include your core `YourPluginName.dll` library, as well as all the dependencies that you've referenced. Since you're developing a plugin to already-working program, you don't have to, and even **shouldn't** include dependencies that ASF already includes, for example `ArchiSteamFarm`, `SteamKit2` or `AngleSharp`. Stripping down your build off dependencies shared with ASF is not the absolute requirement for your plugin to work, but doing so will dramatically cut the memory footprint and the size of your plugin, together with increasing the performance, due to the fact that ASF will share its own dependencies with you, and will load only those libraries that it doesn't know about itself.
-
-In general, it's a recommended practice to include only those libraries that ASF either doesn't include, or includes in the wrong/incompatible version. Examples of those would be obviously `YourPluginName.dll`, but for example also `Discord.Net.dll` if you decided to depend on it, as ASF doesn't include it itself. Bundling libraries that are shared with ASF can still make sense if you want to ensure API compatibility (e.g. being sure that `AngleSharp` which you depend on in your plugin will always be in version `X` and not the one that ASF ships with), but obviously doing that comes for a price of increased memory/size and worse performance, and therefore should be carefully evaluated.
-
-If you know that the dependency which you need is included in ASF, you can mark it with `IncludeAssets="compile"` as we showed you in the example `csproj` above. This will tell the compiler to avoid publishing referenced library itself, as ASF already includes that one. Likewise, notice that we reference the ASF project with `ExcludeAssets="all" Private="false"` which works in a very similar way - telling the compiler to not produce any ASF files (as the user already has them). This applies only when referencing ASF project, since if you reference a `dll` library, then you're not producing ASF files as part of your plugin.
-
-If you're confused about above statement and you don't know better, check which `dll` libraries are included in `ASF-generic.zip` package and ensure that your plugin includes only those that are not part of it yet. This will be only `YourPluginName.dll` for the most simple plugins. If you get any issues during runtime in regards to some libraries, include those affected libraries as well. If all else fails, you can always decide to bundle everything.
+Vi vil gøre vores bedste for at holde offentlige dele af ASF arbejde og stabil men vi vil ikke være bange for at bryde kompatibiliteten, hvis gode nok grunde opstår, følger vores **[deprecation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)** politik i processen. Dette er især vigtigt i forhold til interne ASF strukturer, der er udsat for dig som en del af ASF infrastruktur (f.eks. `ArchiWebHandler`) som kunne forbedres (og derfor omskrivning) som en del af ASF forbedringer i en af de fremtidige versioner. Vi vil gøre vores bedste for at informere dig korrekt i changelogs og inkludere passende advarsler under kørslen om forældede funktioner. Vi har ikke til hensigt at omskrive alt for at omskrive det, så du kan være temmelig sikker på, at den næste mindre ASF version ikke bare bare ødelægge dit plugin udelukkende fordi det har en højere version nummer, men at holde øje med changelogs og lejlighedsvis kontrol, hvis alt fungerer fint er en meget god idé.
 
 ---
 
-### Native dependencies
+### Plugin afhængigheder
 
-Native dependencies are generated as part of OS-specific builds, as there is no .NET runtime available on the host and ASF is running through its own .NET runtime that is bundled as part of OS-specific build. In order to minimize the build size, ASF trims its native dependencies to include only the code that can be possibly reached within the program, which effectively cuts the unused parts of the runtime. This can create a potential problem for you in regards to your plugin, if suddenly you find out yourself in a situation where your plugin depends on some .NET feature that isn't being used in ASF, and therefore OS-specific builds can't execute it properly, usually throwing `System.MissingMethodException` or `System.Reflection.ReflectionTypeLoadException` in the process. As your plugin grows in size and becomes more and more complex, sooner or later you'll hit the surface that is not covered by our OS-specific build.
+Dit plugin vil indeholde mindst to afhængigheder som standard, `ArchiSteamFarm` reference for intern API (`IPlugin` i det mindste), og `PackageReference` af `System. omposition.AttributedModel` der kræves for at blive genkendt som ASF plugin til at begynde med (`[Export]` klausul). Ud over det, kan det omfatte flere afhængigheder i forhold til, hvad du har besluttet at gøre i dit plugin (f. eks. . `Discord.Net` bibliotek, hvis du har besluttet at integrere med Discord).
 
-This is never a problem with generic builds, because those are never dealing with native dependencies in the first place (as they have complete working runtime on the host, executing ASF). This is why it's a recommended practice to **use your plugin in generic builds exclusively**, but obviously that has its own downside of cutting your plugin from users that are running OS-specific builds of ASF. If you're wondering if your issue is related to native dependencies, you can also use this method for verification, load your plugin in ASF generic build and see if it works. If it does, you have plugin dependencies covered, and it's the native dependencies causing issues.
+Outputtet fra din build vil omfatte din kerne `YourPluginName.dll` bibliotek, samt alle de afhængigheder, du har refereret til. Da du er ved at udvikle et plugin til allerede fungerende program, behøver du ikke, og selv **bør ikke** omfatte afhængigheder, som ASF allerede omfatter, for eksempel `ArchiSteamFarm`, `SteamKit2` eller `AngleSharp`. At fjerne dine afhængigheder, der deles med ASF, er ikke det absolutte krav for dit plugin til at fungere men gør det vil dramatisk skære hukommelsen fodaftryk og størrelsen af dit plugin, sammen med øget præstation, fordi ASF vil dele sine egne afhængigheder med dig, og vil kun indlæse de biblioteker, som det ikke kender til sig selv.
 
-Unfortunately, we had to make a hard choice between publishing whole runtime as part of our OS-specific builds, and deciding to cut it out of unused features, making the build over 80 MB smaller compared to the full one. We've picked the second option, and it's unfortunately impossible for you to include the missing runtime features together with your plugin. If your project requires access to runtime features that are left out, you have to include full .NET runtime that you depend on, and that means running your plugin in `generic` ASF flavour. You can't run your plugin in OS-specific builds, as those builds are simply missing a runtime feature that you need, and .NET runtime as of now is unable to "merge" native dependency that you could've provided with our own. Perhaps it'll improve one day in the future, but as of now it's simply not possible.
+Generelt er det en anbefalet praksis at medtage kun de biblioteker, som ASF enten ikke omfatter, eller inkluderer i den forkerte/inkompatible version. Eksempler på dem ville naturligvis `YourPluginName.dll`, men for eksempel også `Discord.Net.dll` hvis du besluttede at afhænge af det, da ASF ikke omfatter det selv. Bundtning biblioteker, der deles med ASF, kan stadig give mening, hvis du ønsker at sikre API-kompatibilitet (f.eks. være sikker på, at `AngleSharp` som du er afhængig af i dit plugin vil altid være i version `X` og ikke den, ASF skibe med), men selvfølgelig gør det kommer for en pris på øget hukommelse/størrelse og dårligere ydeevne, og derfor bør nøje evalueres.
 
-ASF's OS-specific builds include the bare minimum of additional functionality which is required to run our official plugins. Apart of that being possible, this also slightly extends the surface to extra dependencies required for the most basic plugins. Therefore not all plugins will need to worry about native dependencies to begin with - only those that go beyond what ASF and our official plugins directly need. This is done as an extra, since if we need to include additional native dependencies ourselves for our own use cases anyway, we can as well ship them directly with ASF, making them available, and therefore easier to cover, also for you. Unfortunately, this is not always enough, and as your plugin gets bigger and more complex, the likelihood of running into trimmed functionality increases. Therefore, we usually recommend you to run your custom plugins in `generic` ASF flavour exclusively. You can still manually verify that OS-specific build of ASF has everything that your plugin requires for its functionality - but since that changes on your updates as well as ours, it might be tricky to maintain.
+Hvis du ved, at den afhængighed, du har brug for, er inkluderet i ASF, du kan markere det med `IncludeAssets="compile"` som vi viste dig i eksemplet `csproj` ovenfor. Dette vil fortælle compileren for at undgå at offentliggøre refererede bibliotek selv, da ASF allerede omfatter denne. Ligeledes varsel om, at vi refererer til ASF projektet med `ExcludeAssets="all" Private="false"` som virker på en meget lignende måde - at fortælle compiler til ikke at producere nogen ASF filer (som brugeren allerede har dem). Dette gælder kun, når du refererer til ASF projekt, da hvis du refererer til et `dll` bibliotek, så du ikke producerer ASF filer som en del af dit plugin.
 
-Sometimes it may be possible to "workaround" missing features by either using alternative options or reimplementing them in your plugin. This is however not always possible or viable, especially if the missing feature comes from third-party dependencies that you include as part of your plugin. You can always try to run your plugin in OS-specific build and attempt to make it work, but it might become too much hassle in the long-run, especially if you want from your code to just work, rather than fight with ASF surface.
+Hvis du er forvirret over ovenstående erklæring, og du ikke ved bedre, skal du kontrollere, hvilke `dll` biblioteker der er inkluderet i `ASF-generic. ip` pakke og sikre, at dit plugin kun omfatter dem, der ikke er en del af det endnu. Dette vil kun være `YourPluginName.dll` for de mest enkle plugins. Hvis du får nogen problemer under runtime i forhold til nogle biblioteker, omfatter de berørte biblioteker samt. Hvis alt andet mislykkes, kan du altid beslutte at bundle alt.
 
 ---
 
-## Automatic updates
+### Indfødte afhængigheder
 
-ASF offers you two interfaces for implementing automatic updates in your plugin:
+Indfødte afhængigheder genereres som en del af OS-specifikke bygninger, da der ikke er nogen . ET runtime tilgængelig på værten og ASF kører gennem sin egen .NET runtime, der er bundtet som en del af OS-specifik bygning. For at minimere den byggestørrelse, ASF trimmer sine indfødte afhængigheder til at omfatte kun den kode, der kan nås inden for programmet, som effektivt skærer de ubrugte dele af driftstiden. Dette kan skabe et potentielt problem for dig i forhold til dit plugin, hvis pludselig du finder ud af dig selv i en situation, hvor dit plugin afhænger af nogle. ET-funktion, der ikke bruges i ASF, og derfor kan OS-specifikke builds ikke udføre det korrekt, normalt smide `System.Manglende MetodeUndtagelse` eller `System.ReflektionTypeLoadException` i processen. Som dit plugin vokser i størrelse og bliver mere og mere kompleks, Før eller senere vil du ramme den overflade, der ikke er dækket af vores OS-specifikke bygning.
 
-- `IGitHubPluginUpdates` providing you easy way to implement GitHub-based updates similar to general ASF update mechanism
-- `IPluginUpdates` providing you lower-level functionality that allows for custom update mechanism, if you require something more complex
+Dette er aldrig et problem med generiske bygninger, fordi de aldrig beskæftiger sig med indfødte afhængigheder i første omgang (som de har fuldført arbejdstiden på værten, udføre ASF). Det er derfor, det er en anbefalet praksis at \*\* bruge dit plugin i generiske builds eksklusivt\*\*, men naturligvis der har sin egen ulempe ved at skære dit plugin fra brugere, der kører OS-specifikke builds af ASF. Hvis du spekulerer på, om dit problem er relateret til indfødte afhængigheder, du kan også bruge denne metode til verifikation, indlæse dit plugin i ASF generisk build og se om det virker. Hvis det gør, har du plugin afhængigheder dækket, og det er de indfødte afhængigheder forårsager problemer.
+
+Desværre var vi nødt til at træffe et hårdt valg mellem at udgive hele driftstiden som en del af vores OS-specifikke bygninger, og beslutter at skære det ud af ubrugte funktioner, hvilket gør bygningen over 80 MB mindre i forhold til den hele. Vi har valgt den anden mulighed, og det er desværre umuligt for dig at inkludere de manglende runtime funktioner sammen med dit plugin. Hvis dit projekt kræver adgang til runtime funktioner, der er udeladt, skal du inkludere fuld . ET runtime, som du er afhængig af, og det betyder at køre dit plugin i `generisk` ASF smag. Du kan ikke køre din plugin i OS-specifikke bygninger, da disse builds simpelthen mangler en runtime funktion, som du har brug for, og. ET runtime fra nu er ude af stand til at "fusionere" indfødte afhængighed, som du kunne have forsynet med vores egen. Måske vil det blive forbedret en dag i fremtiden, men fra nu af er det simpelthen ikke muligt.
+
+ASF's OS-specifikke builds omfatter det minimum af ekstra funktionalitet, der er nødvendigt for at køre vores officielle plugins. Bortset fra dette er muligt, dette også lidt udvider overfladen til ekstra afhængigheder, der kræves for de mest grundlæggende plugins. Derfor behøver ikke alle plugins at bekymre sig om indfødte afhængigheder til at begynde med - kun dem, der går ud over, hvad ASF og vores officielle plugins direkte behov. Dette gøres som en ekstra, for hvis vi har brug for at medtage yderligere indfødte afhængigheder os selv til vores egen brug tilfælde alligevel, Vi kan lige så godt sende dem direkte med ASF, gøre dem tilgængelige, og derfor lettere at dække, også for dig. Desværre, dette er ikke altid nok, og som din plugin bliver større og mere kompleks, sandsynligheden for at løbe ind i trimmet funktionalitet stiger. Derfor anbefaler vi dig normalt at køre dine brugerdefinerede plugins i `generisk` ASF smag eksklusivt. Du kan stadig manuelt bekræfte, at OS-specifik build af ASF har alt, hvad dit plugin kræver for sin funktionalitet - men da der ændres på dine opdateringer samt vores, det kan være svært at vedligeholde.
+
+Nogle gange kan det være muligt at "løsning" manglende funktioner ved enten at bruge alternative muligheder eller genimplementere dem i dit plugin. Dette er dog ikke altid muligt eller levedygtig, især hvis den manglende funktion kommer fra tredjeparts afhængigheder, som du inkluderer som en del af dit plugin. Du kan altid forsøge at køre dit plugin i OS-specifikke bygge og forsøge at gøre det arbejde, men det kan blive for meget besvær i det lange løb, især hvis du ønsker fra din kode til bare at arbejde, i stedet for at kæmpe med ASF overflade.
+
+---
+
+## Automatiske opdateringer
+
+ASF tilbyder dig to grænseflader til implementering af automatiske opdateringer i dit plugin:
+
+- `IGitHubPluginopdateringer` giver dig nem måde at implementere GitHub-baserede opdateringer svarende til generelle ASF opdateringsmekanisme
+- `IPluginopdatering` giver dig et lavere niveau funktionalitet, der giver mulighed for brugerdefineret opdateringsmekanisme, hvis du har brug for noget mere kompliceret
 
 ---
 
 ### **[`IGithubPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs)**
 
-The minimum checklist of things that are required for updates to work:
+Den mindste tjekliste over ting, der er nødvendige for opdateringer til at fungere:
 
-- You need to declare `RepositoryName`, which defines where the updates are pulled from.
-- You need to make use of tags and releases provided by GitHub. Tag must be in format parsable to a plugin version, e.g. `1.0.0.0`.
-- `Version` property of the plugin must match tag that it comes from. This means that binary available under tag `1.2.3.4` must present itself as `1.2.3.4`.
-- Each tag should have appropriate release available on GitHub with zip file release asset that includes your plugin binary files. The binary files that include your `IPlugin` classes should be available in the root directory within the zip file.
+- Du skal deklarere `RepositoryName`, som definerer, hvor opdateringerne er trukket fra.
+- Du skal gøre brug af tags og udgivelser fra GitHub. Tag skal være i format parsable til en plugin version, fx `1.0.0.0`.
+- `Version` egenskaben for plugin skal matche tag som det kommer fra. Det betyder, at binært, der er tilgængeligt under mærket »1.2.3.4«, skal fremstå som »1.2.3.4«.
+- Hvert tag skal have passende udgivelse tilgængelig på GitHub med zip-fil frigivelse aktiv, der indeholder dine plugin binære filer. De binære filer som indeholder dine IPlugin\` klasser skal være tilgængelige i rodmappen i zip-filen.
 
-This will allow the mechanism in ASF to:
+Dette vil gøre det muligt for mekanismen i ASF at:
 
-- Resolve current `Version` of your plugin, e.g. `1.0.1`.
-- Use GitHub API to fetch latest `tag` available in `RepositoryName` repo, e.g. `1.0.2`.
-- Determine that `1.0.2` > `1.0.1`, check release of `1.0.2` tag to find `.zip` file with the plugin update.
-- Download that `.zip` file, extract it, and put its content in the directory that included `YourPlugin.dll` before.
-- Restart ASF to load your plugin in `1.0.2` version.
+- Løs nuværende `Version` af dit plugin, f.eks. `1.0.1`.
+- Brug GitHub API til at hente seneste `tag` tilgængelig i `RepositoryName` repo, f.eks. `1.0.2`.
+- Afgør at `1.0.2` > `1.0.1`, tjek udgivelsen af `1.0.2` tag for at finde `.zip` fil med pluginopdateringen.
+- Download denne `.zip` fil, uddrag den, og placer dens indhold i den mappe, der omfattede `YourPlugin.dll` før.
+- Genstart ASF for at indlæse dit plugin i `1.0.2` version.
 
-Additional notes:
+Supplerende bemærkninger
 
-- Plugin updates may require appropriate ASF config values, namely **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** and/or **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
-- Our plugin template already includes everything you need, simply **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** the plugin to proper values, and it'll work out of the box.
-- You can use combination of latest release as well as pre-releases, they'll be used as per `UpdateChannel` the user has defined.
-- There is `CanUpdate` boolean property you can override for disabling/enabling plugins update on your side, for example if you want to skip updates temporarily, or through any other reason.
-- It's possible to have multiple zip files in the release if you want to target different ASF versions. See `GetTargetReleaseAsset()` **[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**. For example, you can have `MyPlugin-V6-0.zip` as well as `MyPlugin.zip`, which will cause ASF in version `V6.0.x.x` to pick the first one, while all other ASF versions will use the second one.
-- If the above is not sufficient to you and you require custom logic for picking the correct `.zip` file, you can override `GetTargetReleaseAsset()` function and provide the artifact for ASF to use.
-- If your plugin needs to do some extra work before/after update, you can override `OnPluginUpdateProceeding()` and/or `OnPluginUpdateFinished()` methods.
+- Plugin opdateringer kan kræve passende ASF config værdier, nemlig **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** og/eller **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)**.
+- Vores plugin skabelon indeholder allerede alt, hvad du har brug for, simpelthen **[rename](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** plugin til rigtige værdier, og det vil arbejde ud af boksen.
+- Du kan bruge en kombination af nyeste udgivelse samt pre-releases, de vil blive brugt som pr `UpdateChannel` brugeren har defineret.
+- Der er `CanUpdate` boolske ejendom du kan tilsidesætte for deaktivering / aktivering plugins opdatering på din side, for eksempel, hvis du ønsker at springe opdateringer midlertidigt, eller gennem en anden grund.
+- Det er muligt at have flere zip-filer i udgivelsen, hvis du ønsker at målrette forskellige ASF-versioner. Se 'GetTargetReleaseAsset()`**[remarks](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IGitHubPluginUpdates.cs#L79-L106)**. For eksempel kan du have`MyPlugin-V6-0.zip`samt`MyPlugin.zip`, hvilket vil forårsage ASF i version `V6. .x.x\` til at vælge den første, mens alle andre ASF versioner vil bruge den anden.
+- Hvis ovenstående ikke er tilstrækkelig til dig, og du har brug for brugerdefineret logik til at plukke den korrekte `. ip` fil, kan du tilsidesætte funktionen 'GetTargetReleaseAsset()' og give artefakten for ASF at bruge.
+- Hvis dit plugin skal gøre nogle ekstra arbejde før/efter opdatering, kan du tilsidesætte `OnPluginUpdateProceeding()` og/eller `OnPluginUpdateFinished()` metoder.
 
 ---
 
 ### **[`IPluginUpdates`](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/ArchiSteamFarm/Plugins/Interfaces/IPluginUpdates.cs)**
 
-This interface allows you to implement custom logic for updates if by any reason `IGithubPluginUpdates` is not sufficient to you, for example because you have tags that do not parse to versions, or because you're not using GitHub platform at all.
+Denne grænseflade giver dig mulighed for at implementere brugerdefineret logik til opdateringer, hvis af en eller anden grund `IGithubPluginopdateringer` ikke er tilstrækkelig til dig, for eksempel, fordi du har tags, der ikke fortolker til versioner, eller fordi du ikke bruger GitHub platform overhovedet.
 
-There is a single `GetTargetReleaseURL()` function for you to override, which expects from you `Uri?` of target plugin update location. ASF provides you some core variables that relate to the context the function was called with, but other than that, you're responsible for implementing everything you need in that function and providing ASF the URL that should be used, or `null` if the update is not available.
+Der er en enkelt `GetTargetReleaseURL()` funktion for dig at tilsidesætte, som forventer af dig `Uri?` af målet plugin opdatering placering. ASF giver dig nogle centrale variabler, der relaterer til den kontekst, funktionen blev kaldt med, men andet end det, du er ansvarlig for at implementere alt hvad du behøver i denne funktion og give ASF den URL, der skal bruges, eller \`null', hvis opdateringen ikke er tilgængelig.
 
-Other than that, it's similar to GitHub updates, where the URL should point to a `.zip` file with the binary files available in the root directory. You also have `OnPluginUpdateProceeding()` and `OnPluginUpdateFinished()` methods available.
+Andet end det, det svarer til GitHub opdateringer, hvor webadressen skal pege på et `. ip` fil med de binære filer der er tilgængelige i rodmappen. Du har også `OnPluginUpdateProceeding()` og `OnPluginUpdateFinished()` tilgængelige metoder.

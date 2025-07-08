@@ -1,153 +1,153 @@
 # Zarządzanie
 
-This section covers subjects related to managing the ASF process in optimal way. While not strictly mandatory for usage, it includes bunch of tips, tricks and good practices that we'd like to share, especially for system administrators, people packaging the ASF for usage in third-party repositories, as well as advanced users and alike.
+Ta część obejmuje tematy związane z optymalnym zarządzaniem procesem ASF. Chociaż nie jest to bezwzględnie obowiązkowe do użycia, to obejmuje kilka wskazówek, sztuczek i dobrych praktyk, które chcielibyśmy podzielić, zwłaszcza dla administratorów systemów, osób pakujących ASF do użytku w repozytoriach zewnętrznych oraz zaawansowanych użytkowników i tak dalej.
 
 ---
 
-## `systemd` service for Linux
+## Usługa `systemd` dla Linux
 
-In `generic` and `linux` variants, ASF comes with `ArchiSteamFarm@.service` file, which is a configuration file of the service for **[`systemd`](https://systemd.io)**. If you'd like to run ASF as a service, for example in order to launch it automatically after startup of your machine, then a proper `systemd` service is arguably the best way to do it, therefore we highly recommend it instead of managing it on your own through `nohup`, `screen` or alike.
+W wariantach `general` i `linux` ASF występuje z `ArchiSteamFarm@. plik ervice` , który jest plikiem konfiguracyjnym usługi dla **[`systemd`](https://systemd.io)** Jeśli chcesz uruchomić ASF jako usługę, na przykład aby uruchomić go automatycznie po uruchomieniu urządzenia, następnie usługa `systemd` jest prawdopodobnie najlepszym sposobem na jej wykonanie, dlatego zalecamy go zamiast samodzielnie zarządzać nim przez `nohup`, `ekran` lub tak dalej.
 
-Firstly, create the account for the user you want to run ASF under, assuming it doesn't exist yet. We'll use `asf` user for this example, if you decided to use a different one, you'll need to substitute `asf` user in all of our examples below with your selected one. Our service does not allow you to run ASF as `root`, since it's considered a **[bad practice](#never-run-asf-as-administrator)**.
+Po pierwsze, utwórz konto dla użytkownika, który chcesz uruchomić ASF, zakładając, że jeszcze nie istnieje. Użyjemy użytkownika `asf` dla tego przykładu, jeśli zdecydowałeś się użyć innego, musisz zastąpić użytkownika `asf` we wszystkich naszych przykładach poniżej wybranym. Nasza usługa nie pozwala na uruchomienie ASF jako `root`, ponieważ jest uważana za **[złą praktykę](#never-run-asf-as-administrator)**.
 
 ```sh
-su # Or sudo -i, to get into root shell
-useradd -m asf # Create account you intend to run ASF under
+su # Lub sudo -i, aby dostać się do powłoki głównej
+useradd -m asf # Utwórz konto, które zamierzasz uruchomić ASF
 ```
 
-Next, unpack ASF to `/home/asf/ArchiSteamFarm` folder. The folder structure is important for our service unit, it should be `ArchiSteamFarm` folder in your `$HOME`, so `/home/<user>`. If you did everything correctly, there will be `/home/asf/ArchiSteamFarm/ArchiSteamFarm@.service` file existing. If you're using `linux` variant and didn't unpack the file on Linux, but for example used file transfer from Windows, then you'll also need to `chmod +x /home/asf/ArchiSteamFarm/ArchiSteamFarm`.
+Następnie rozpakuj ASF do folderu `/home/asf/ArchiSteamFarm`. The folder structure is important for our service unit, it should be `ArchiSteamFarm` folder in your `$HOME`, so `/home/<user>`. Jeśli wszystko zrobiłeś poprawnie, istnieje plik `/home/asf/ArchiSteamFarm/ArchiSteamFarm@.service`. Jeśli używasz wariantu `linux` i nie rozpakowałeś pliku na Linux, ale na przykład użyto transferu plików z systemu Windows, wtedy musisz również `chmod +x /home/asf/ArchiSteamFarm/ArchiSteamFarm`.
 
-We'll do all below actions as `root`, so get to its shell with `su` or `sudo -i`.
+Zrobimy wszystkie poniższe działania jako `root`, więc dotrzemy do jego powłoki z `su` lub `sudo -i`.
 
-Firstly it's a good idea to ensure that our folder still belongs to our `asf` user, `chown -hR asf:asf /home/asf/ArchiSteamFarm` executed once will do it. The permissions could be wrong e.g. if you've downloaded and/or unpacked the zip file as `root`.
+Po pierwsze, dobrym pomysłem jest zapewnienie, aby nasz folder nadal należał do naszego użytkownika `asf` , `zainstaluj -hR jako:asf /home/asf/ArchiSteamFarm` wykonany gdy to zrobisz. The permissions could be wrong e.g. if you've downloaded and/or unpacked the zip file as `root`.
 
-Secondly, if you're using generic variant of ASF, you need to ensure `dotnet` command is recognized and within one of the standard locations: `/usr/local/bin`, `/usr/bin` or `/bin`. This is required for our systemd service which executes `dotnet /path/to/ArchiSteamFarm.dll` command. Check if `dotnet --info` works for you, if yes, type `command -v dotnet` to find out where it's located. If you've used official installer, it should be in `/usr/bin/dotnet` or one of the two other locations, which is alright. If it's in custom location such as `/usr/share/dotnet/dotnet`, create a **[symlink](https://wikipedia.org/wiki/Symbolic_link)** for it using `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Now `command -v dotnet` should report `/usr/bin/dotnet`, which will also make our systemd unit work. If you're using OS-specific variant, you don't need to do anything in this regard.
+Po drugie, jeśli używasz ogólnego wariantu ASF, musisz upewnić się, że polecenie `dotnet` jest rozpoznawane i w jednym ze standardowych miejsc: `/usr/local/bin`, `/usr/bin` lub `/bin`. Jest to wymagane dla naszej usługi systemowej, która wykonuje polecenie `dotnet /path/to/ArchiSteamFarm.dll`. Sprawdź, czy `dotnet --info` działa dla Ciebie, jeśli tak, wpisz polecenie `-v dotnet` , aby dowiedzieć się, gdzie się znajduje. Jeśli używałeś oficjalnego instalatora, powinien być w `/usr/bin/dotnet` lub w jednym z dwóch innych miejsc, co jest w porządku. If it's in custom location such as `/usr/share/dotnet/dotnet`, create a **[symlink](https://wikipedia.org/wiki/Symbolic_link)** for it using `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Teraz `polecenie -v dotnet` powinno zgłosić `/usr/bin/dotnet`, co sprawi, że nasz system będzie działał. Jeśli używasz wariantu specyficznego dla OS, nie musisz nic robić w tym względzie.
 
-Next, execute `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@.service`, this will create a symbolic link to our service declaration and register it in `systemd`. Symbolic link will allow ASF to update your `systemd` unit automatically as part of ASF update - depending on your situation, you may want to use that approach, or simply `cp` the file and manage it yourself however you'd like.
+Następnie wykonaj `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@. ervice`, to stworzy link symboliczny do naszej deklaracji serwisowej i zarejestruje go w systemie ``. Link symboliczny pozwoli ASF na automatyczną aktualizację jednostki `systemd` w ramach aktualizacji ASF - w zależności od Twojej sytuacji, możesz użyć tego podejścia lub po prostu `cp` plik i zarządzaj nim samodzielnie, jakkolwiek chcesz.
 
-Afterwards, ensure that `systemd` recognizes our service:
+Następnie upewnij się, że `systemd` rozpoznaje naszą usługę:
+
+```
+Systemctl status ArchiSteamFarm@asf
+
+: ArchiSteamFarm@asf.service - ArchiSteamFarm Service (asf)
+     Załadowany: załadowane (/etc/systemd/system/ArchiSteamFarm@. ervice; wyłączona; preset dostawcy: włączony)
+     Aktywny: nieaktywny (martwy)
+       Dokumenty: https://github.com/JustArchiNET/ArchiSteamFarm/wiki
+```
+
+Zwróć szczególną uwagę na użytkownika, który deklarujemy po `@`, w naszym przypadku `asf`. Nasza jednostka usługowa systemowa oczekuje od Ciebie zgłoszenia użytkownika, ponieważ wpływa na dokładne miejsce binarnego `/home/<user>/ArchiSteamFarm`, a także system użytkownika spowoduje pojawienie się procesu.
+
+Jeśli system zwrócił dane wyjściowe podobne do powyższego, wszystko jest w porządku i prawie skończyliśmy. Pozostało już teraz uruchomienie naszej usługi jako wybranego użytkownika: `systemctl start ArchiSteamFarm@asf`. Poczekaj na sekundę lub dwie, a możesz sprawdzić status ponownie:
 
 ```
 systemctl status ArchiSteamFarm@asf
 
-○ ArchiSteamFarm@asf.service - ArchiSteamFarm Service (on asf)
-     Loaded: loaded (/etc/systemd/system/ArchiSteamFarm@.service; disabled; vendor preset: enabled)
-     Active: inactive (dead)
-       Docs: https://github.com/JustArchiNET/ArchiSteamFarm/wiki
-```
-
-Pay special attention to the user we declare after `@`, it's `asf` in our case. Our systemd service unit expects from you to declare the user, as it influences the exact place of the binary `/home/<user>/ArchiSteamFarm`, as well as the actual user systemd will spawn the process as.
-
-If systemd returned output similar to above, everything is in order, and we're almost done. Now all that is left is actually starting our service as our chosen user: `systemctl start ArchiSteamFarm@asf`. Wait a second or two, and you can check the status again:
-
-```
-systemctl status ArchiSteamFarm@asf
-
-● ArchiSteamFarm@asf.service - ArchiSteamFarm Service (on asf)
-     Loaded: loaded (/etc/systemd/system/ArchiSteamFarm@.service; disabled; vendor preset: enabled)
-     Active: active (running) since (...)
-       Docs: https://github.com/JustArchiNET/ArchiSteamFarm/wiki
+● ArchiSteamFarm@asf.service - ArchiSteamFarm Service (asf)
+     Załadowany: załadowany (/etc/systemd/system/ArchiSteamFarm@.service; wyłączony; ustawienie wykonawcze: włączone)
+     Aktywny: aktywny (uruchomiony) od (...)
+       Dokumenty: https://github.com/JustArchiNET/ArchiSteamFarm/wiki
    Main PID: (...)
 (...)
 ```
 
-If `systemd` states `active (running)`, it means everything went well, and you can verify that ASF process should be up and running, for example with `journalctl -r`, as ASF by default also writes to its console output, which is recorded by `systemd`. If you're satisfied with the setup you have right now, you can tell `systemd` to automatically start your service during boot, by executing `systemctl enable ArchiSteamFarm@asf` command. That's all.
+Jeśli `systemd` określa `jako aktywne (uruchomione)`, oznacza to, że wszystko poszło dobrze i możesz sprawdzić, czy proces ASF powinien być uruchomiony, np. z `journalctl -r`, ponieważ ASF domyślnie zapisuje również na jego wyjściu konsoli, który jest rejestrowany przez `systemd`. Jeśli jesteś zadowolony z konfiguracji, którą masz teraz, możesz powiedzieć `systemd` , aby automatycznie uruchomił usługę podczas uruchamiania, wykonując `system, włącz polecenie ArchiSteamFarm@asf`. To wszystko.
 
-If by any chance you'd like to stop the process, simply execute `systemctl stop ArchiSteamFarm@asf`. Likewise, if you want to disable ASF from being started automatically on boot, `systemctl disable ArchiSteamFarm@asf` will do that for you, it's very simple.
+Jeśli chcesz zatrzymać proces, po prostu wykonaj `systemctl stop ArchiSteamFarm@asf`. Podobnie, jeśli chcesz wyłączyć ASF uruchamiane automatycznie przy starcie, `systemctl wyłącz ArchiSteamFarm@asf` zrobi to dla ciebie, jest bardzo proste.
 
-Please note that, as there is no standard input enabled for our `systemd` service, you won't be able to input your details through the console in usual way. Running through `systemd` is equivalent to specifying **[`Headless: true`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** setting and comes with all its implications. Fortunately for you, it's very easy to manage your ASF through **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, which we recommend in case you need to supply additional details during login or otherwise manage your ASF process further.
+Pamiętaj, że ponieważ nie ma standardowego wejścia włączonego dla naszej usługi `systemd` , nie będziesz w stanie wprowadzać swoich danych za pośrednictwem konsoli w zwykły sposób. Uruchamianie przez `systemd` jest równoważne ze specyfikacją **[`Bez względu na: ustawienie`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** i zawiera wszystkie jego konsekwencje. Na szczęście dla ciebie, bardzo łatwo jest zarządzać ASF poprzez **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, które zalecamy w przypadku konieczności podania dodatkowych szczegółów podczas logowania lub dalszego zarządzania procesem ASF.
 
-### Environment variables
+### Zmienne środowiskowe
 
-It's possible to supply additional environment variables to our `systemd` service, which you'll be interested in doing in case you want to for example use a custom `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**, therefore specifying `ASF_CRYPTKEY` environment variable.
+Możliwe jest dostarczenie dodatkowych zmiennych środowiskowych do naszej usługi `systemd` , które będziesz zainteresowany na przykład użyć niestandardowego `--cryptkey` **[argumentu wiersza poleceń](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**, dlatego określenie zmiennej środowiskowej `ASF_CRYPTKEY`.
 
-In order to provide custom environment variables, create `/etc/asf` folder (in case it doesn't exist), `mkdir -p /etc/asf`. We recommend to `chown -hR root:root /etc/asf && chmod 700 /etc/asf` to ensure that only `root` user has access to read those files, because they might contain sensitive properties such as `ASF_CRYPTKEY`. Afterwards, write to a `/etc/asf/<user>` file, where `<user>` is the user you're running the service under (`asf` in our example above, so `/etc/asf/asf`).
+Aby dostarczyć niestandardowe zmienne środowiskowe, utwórz folder `/etc/asf` (w przypadku, gdy nie istnieje), `mkdir -p /etc/asf`. Zalecamy `chown -hR root:root /etc/asf && chmod 700 /etc/asf` aby upewnić się, że tylko użytkownik `root` ma dostęp do odczytu tych plików, ponieważ mogą zawierać wrażliwe właściwości, takie jak `ASF_CRYPTKEY`. Następnie napisz do pliku `/etc/asf/<user>` , gdzie `<user>` jest użytkownikiem świadczącym usługę (`asf` w naszym przykładzie powyżej, tak `/etc/asf/asf`).
 
-The file should contain all environment variables that you'd like to provide to the process. Those that do not have a dedicated environment variable, can be declared in `ASF_ARGS`:
+Plik powinien zawierać wszystkie zmienne środowiskowe, które chcesz przekazać do procesu. Te, które nie mają dedykowanej zmiennej środowiskowej, można zadeklarować w `ASF_ARGS`:
 
 ```sh
-# Declare only those that you actually need
+# Zgłoś tylko te, których naprawdę potrzebujesz
 ASF_ARGS="--no-config-migrate --no-config-watch"
 ASF_CRYPTKEY="my_super_important_secret_cryptkey"
 ASF_NETWORK_GROUP="my_network_group"
 
-# And any other ones you're interested in
+# I wszystkie inne, których jesteś zainteresowany
 ```
 
-### Overriding part of the service unit
+### Część nadrzędna jednostki usługowej
 
-Thanks to the flexibility of `systemd`, it's possible to overwrite part of ASF unit while still preserving the original unit file and allowing ASF to update it for example as part of auto-updates.
+Dzięki elastyczności `systemd`, możliwe jest nadpisanie części jednostki ASF przy jednoczesnym zachowaniu oryginalnego pliku jednostki i umożliwieniu ASF jej aktualizacji, na przykład w ramach automatycznej aktualizacji.
 
-In this example, we'd like to modify default ASF `systemd` unit behaviour from restarting only on success, to restarting also on fatal crashes. In order to do so, we'll override `Restart` property under `[Service]` from default of `on-success` to `always`. Simply execute `systemctl edit ArchiSteamFarm@asf`, naturally replacing `asf` with the target user of your service. Then add your changes as indicated by `systemd` in proper section:
+W tym przykładzie chcielibyśmy zmodyfikować domyślne zachowanie jednostki ASF `systemd` od restartu tylko po udanym uruchomieniu i ponownym uruchomieniu również po krytycznych awariach. Aby to zrobić, nadpiszemy właściwość `Restart` pod `[Service]` od domyślnego `do` do `zawsze`. Po prostu wykonaj `systemctl edit ArchiSteamFarm@asf`, naturalnie zastępując `asf` docelowym użytkownikiem usługi. Następnie dodaj zmiany, jak wskazano przez `systemd` we właściwej sekcji:
 
 ```sh
-### Editing /etc/systemd/system/ArchiSteamFarm@asf.service.d/override.conf
-### Anything between here and the comment below will become the new contents of the file
+### Edycja /etc/systemd/system/system/ArchiSteamFarm@asf.service.d/override. onf
+### Wszystko, co tutaj i komentarz poniżej stanie się nową zawartością pliku
 
-[Service]
-Restart=always
+format@@2
+Restart=zawsze
 
-### Lines below this comment will be discarded
+### Wiersze poniżej tego komentarza zostaną odrzucone
 
-### /etc/systemd/system/ArchiSteamFarm@asf.service
+### /etc/systemd/system/ArchiSteamFarm@asf. ervice
 # [Install]
-# WantedBy=multi-user.target
+# WantedBy=multi-user. arget
 # 
 # [Service]
 # EnvironmentFile=-/etc/asf/%i
-# ExecStart=dotnet /home/%i/ArchiSteamFarm/ArchiSteamFarm.dll --no-restart --service --system-required
-# Restart=on-success
+# ExecStart=dotnet /home/%i/ArchiSteamFarm. ll --no-restart --service --system-required
+# Restart=on-successful
 # RestartSec=1s
 # SyslogIdentifier=asf-%i
 # User=%i
 # (...)
 ```
 
-And that's it, now your unit acts the same as if it had only `Restart=always` under `[Service]`.
+I to jest, teraz twoja jednostka działa tak samo, jak gdyby miała tylko `Restart=zawsze` w `[Service]`.
 
 Of course, alternative is to `cp` the file and manage it yourself, but this allows you for flexible changes even if you decided to keep original ASF unit, for example with a **[symlink](https://wikipedia.org/wiki/Symbolic_link)**.
 
 ---
 
-## Never run ASF as administrator!
+## Nigdy nie uruchamiaj ASF jako administratora!
 
-ASF includes its own validation whether the process is being run as administrator (`root`) or not. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
+ASF zawiera własną walidację czy proces jest uruchamiany jako administrator (`root`) czy nie. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
 
-For further elaboration on *why* we discourage running ASF as `root`, refer to **[superuser](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** and other resources. If you're still not convinced, ask yourself what would happen to your machine if ASF process executed `rm -rf /*` command right after its launch.
+W celu dalszego opracowania na *dlaczego* zniechęcamy do uruchamiania ASF jako `root`, Odnosi się do **[superuser](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** i innych zasobów. Jeśli nadal nie jesteś przekonany, zapytaj samego siebie, co się stanie z twoim urządzeniem, jeśli ASF proces wykonał polecenie `rf /*` bezpośrednio po jego uruchomieniu.
 
-### I run as `root` because ASF can't write to its files
+### Używam jako `root` , ponieważ ASF nie może zapisać do swoich plików
 
-This means that you have wrongly configured permissions of the files ASF is trying to access. You should login as `root` account (either with `su` or `sudo -i`) and then **correct** the permissions by issuing `chown -hR asf:asf /path/to/ASF` command, substituting `asf:asf` with the user that you'll run ASF under, and `/path/to/ASF` accordingly. If by any chance you're using custom `--path` telling ASF user to use the different directory, you should execute the same command again for that path as well.
+Oznacza to, że masz błędnie skonfigurowane uprawnienia do plików, które ASF próbuje uzyskać. Powinieneś zalogować się jako konto `root` (albo za pomocą `su` lub `sudo -i`), a następnie **skorygować** poprzez wydanie polecenia `-hR asf:asf /path/to/ASF` , zastąp `jako:asf` użytkownikiem, że uruchomisz ASF pod nim oraz `/path/to/ASF`. Jeśli jakakolwiek szansa używasz niestandardowego `--path` informującego użytkownika ASF o używaniu innego katalogu, powinieneś ponownie wykonać to samo polecenie również dla tej ścieżki.
 
-After doing that, you should no longer get any kind of issue related to ASF not being able to write over its own files, as you've just changed the owner of everything ASF is interested in to the user the ASF process will actually run under.
+Po tym zrobieniu nie powinieneś już otrzymywać żadnych problemów związanych z ASF nie będąc w stanie pisać własnych plików, ponieważ właśnie zmieniłeś właściciela wszystkiego, co ASF jest zainteresowany użytkownikiem, proces ASF zostanie uruchomiony.
 
-### I run as `root` because I don't know how to do it otherwise
+### Używam jako `root` , ponieważ nie wiem jak to zrobić w innym przypadku
 
 ```sh
-su # Or sudo -i, to get into root shell
-useradd -m asf # Create account you intend to run ASF under
-chown -hR asf:asf /path/to/ASF # Ensure your new user has access to the ASF directory
-su asf -c /path/to/ASF/ArchiSteamFarm # Or sudo -u asf /path/to/ASF/ArchiSteamFarm, to actually start the program under your user
+su # lub sudo -i, aby dostać się do powłoki głównej
+useradd -m asf # Utwórz konto, które zamierzasz uruchomić ASF pod
+w asf:asf /path/to/ASF # Upewnij się, że nowy użytkownik ma dostęp do katalogu ASF
+su asf -c /path/to/ASF/ArchiSteamFarm # lub sudo -u asf /path/to/ASF/ArchiSteamFarm, aby faktycznie uruchomić program pod twoim użytkownikiem
 ```
 
 That would be doing it manually, it's much easier to use our **[`systemd` service](#systemd-service-for-linux)** explained above.
 
-### I know better and I still want to run as `root`
+### Wiem lepiej i nadal chcę działać jako `root`
 
-ASF doesn't forcefully stop you from doing so, only displays a warning with a short notice. Just don't be shocked if one day due to a bug in the program it'll blow up your whole OS with complete data loss - you've been warned.
+ASF nie przeszkadza ci w tym działaniu, wyświetla tylko ostrzeżenie z krótkim powiadomieniem. Po prostu nie być zszokowany, jeśli jakiś dzień z powodu błędu w programie, wysadzi cały system operacyjny z całkowitą utratą danych - zostałeś ostrzeżony.
 
 ---
 
-## Multiple instances
+## Wiele instancji
 
-ASF is compatible with running multiple instances of the process on the same machine. The instances can be completely standalone or derived from the same binary location (in which case, you want to run them with different `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**).
+ASF jest kompatybilny z uruchomieniem wielu instancji procesu na tym samym maszynie. Przypadki mogą być całkowicie niezależne lub pochodzić z tej samej lokalizacji binarnej (w takim przypadku chcesz uruchomić je z innym argumentem `--path` **format@@2[wiersza poleceń](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**).
 
-When running multiple instances from the same binary, keep in mind that you should typically disable auto-updates in all of their configs, as there is no synchronization between them in regards to auto-updates. If you'd like to keep having auto-updates enabled, we recommend standalone instances, but you can still make updates work, as long as you can ensure that all other ASF instances are closed.
+Podczas uruchamiania wielu instancji z tego samego binarnego, pamiętaj, że zwykle powinieneś wyłączyć automatyczne aktualizacje we wszystkich ich konfiguracjach, ponieważ nie ma synchronizacji między nimi w odniesieniu do automatycznej aktualizacji. Jeśli chcesz nadal włączać automatyczne aktualizacje, zalecamy samodzielne instancje, ale nadal możesz uruchomić aktualizacje, o ile możesz upewnić się, że wszystkie inne instancje ASF są zamknięte.
 
-ASF will do its best to maintain a minimum amount of OS-wide, cross-process communication with other ASF instances. This includes ASF checking its configuration directory against other instances, as well as sharing core process-wide limiters configured with `*LimiterDelay` **[global config properties](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, ensuring that running multiple ASF instances will not cause a possibility to run into a rate-limiting issue. In regards to technical aspects, all platforms use our dedicated mechanism of custom ASF file-based locks created in temporary directory, which is `C:\Users\<YourUser>\AppData\Local\Temp\ASF` on Windows, and `/tmp/ASF` on Unix.
+ASF dołoży wszelkich starań, aby utrzymać minimalną ilość komunikacji obejmującej cały system operacyjny z innymi instancjami ASF. Obejmuje to sprawdzenie katalogu konfiguracyjnego ASF w innych instancjach, oprócz dzielenia się kluczowymi ogranicznikami procesu skonfigurowanymi z `*LimiterDelay` **[globalne właściwości konfiguracyjne](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, zagwarantowanie, że korzystanie z wielu przypadków ASF nie spowoduje powstania problemu ograniczającego szybkość. Jeśli chodzi o aspekty techniczne, wszystkie platformy wykorzystują nasz dedykowany mechanizm niestandardowych bloków plików ASF tworzonych w katalogu tymczasowym, który jest `C:\Users\<YourUser>\AppData\Local\Temp\ASF` na Windows, oraz `/tmp/ASF` na Unix.
 
-It's not required for running ASF instances to share the same `*LimiterDelay` properties, they can use different values, as each ASF will add its own configured delay to the release time after acquiring the lock. If the configured `*LimiterDelay` is set to `0`, ASF instance will entirely skip waiting for the lock of given resource that is shared with other instances (that could potentially still maintain a shared lock with each other). When set to any other value, ASF will properly synchronize with other ASF instances and wait for its turn, then release the lock after configured delay, allowing other instances to continue.
+Nie jest wymagane dla uruchamiania instancji ASF aby dzielić te same właściwości `*LimiterDelay` , mogą użyć różnych wartości, ponieważ każdy ASF doda swoje skonfigurowane opóźnienie do czasu wydania po nabyciu blokady. Jeśli skonfigurowany `*LimiterDelay` jest ustawiony na `0`, instancja ASF całkowicie pominnie oczekiwanie na zablokowanie danego zasobu, które jest współdzielone z innymi instancjami (które mogą nadal utrzymywać współdzielony zamek ze sobą). Po ustawieniu na jakąkolwiek inną wartość, ASF poprawnie zsynchronizuje się z innymi instancjami ASF i czeka na jego obrót, następnie odblokuj blokadę po skonfigurowanym opóźnieniu, pozwalając na kontynuowanie innych instancji.
 
-ASF takes into account `WebProxy` setting when deciding about shared scope, which means that two ASF instances using different `WebProxy` configurations will not share their limiters with each other. This is implemented in order to allow `WebProxy` setups to operate without excessive delays, as expected from different network interfaces. This should be good enough for majority of use cases, however, if you have a specific custom setup in which you're e.g. routing requests yourself in a different way, you can specify network group yourself through `--network-group` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, which will allow you to declare ASF group that will be synchronized with this instance. Keep in mind that custom network groups are used exclusively, which means that ASF will no longer use `WebProxy` for determining the right group, as you're in charge of grouping in this case.
+ASF bierze pod uwagę ustawienie `WebProxy` przy podejmowaniu decyzji o wspólnym zakresie, co oznacza, że dwa instancje ASF używające różnych konfiguracji `WebProxy` nie będą współdzielić swoich ograniczników. Jest to zaimplementowane w celu umożliwienia `WebProxy` konfiguracji do działania bez nadmiernych opóźnień, zgodnie z oczekiwaniami z różnych interfejsów sieciowych. Powinno to być wystarczająco dobre dla większości przypadków użycia, jednak jeśli masz określoną konfigurację niestandardową, w której jesteś np. routing żąda siebie w inny sposób, możesz samodzielnie określić grupę sieciową poprzez argument `--network-group` **[wiersza poleceń](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, co pozwoli zadeklarować grupę ASF, która będzie zsynchronizowana z tą instancją. Pamiętaj, że niestandardowe grupy sieciowe są wykorzystywane wyłącznie, co oznacza, że ASF nie będzie już używał `WebProxy` do określania właściwej grupy, jako osoba odpowiedzialna za grupowanie w tym przypadku.
 
-If you'd like to utilize our **[`systemd` service](#systemd-service-for-linux)** explained above for multiple ASF instances, it's very simple, just use another user for our `ArchiSteamFarm@` service declaration and follow with the rest of the steps. This will be equivalent of running multiple ASF instances with distinct binaries, so they can also auto-update and operate independently of each other.
+Jeśli chcesz wykorzystać nasze **[`systemd` usługę](#systemd-service-for-linux)** objaśnioną powyżej dla wielu instancji ASF, jest bardzo proste, po prostu użyj innego użytkownika dla naszej deklaracji usługi `ArchiSteamFarm@` i podążaj za pozostałymi krokami. Będzie to równoznaczne z uruchomieniem wielu instancji ASF z różnymi binarami, dzięki czemu mogą one również automatycznie aktualizować i działać niezależnie od siebie.

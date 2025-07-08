@@ -1,266 +1,266 @@
-# FAQ
+# OSS
 
-Our basic FAQ covers standard questions and answers that you may have. For a less common matters, please visit our **[extended FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)** instead.
+Vår grunnleggende FAQ dekker vanlige spørsmål og svar du måtte ha. Se vår **[utvidet FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)** for en mindre vanlig problemstilling.
 
-# Table of contents
+# Tabell over innhold
 
-* [General](#general)
-* [Comparison with similar tools](#comparison-with-similar-tools)
-* [Security / Privacy / VAC / Bans / ToS](#security--privacy--vac--bans--tos)
-* [Misc](#misc)
-* [Issues](#issues)
-
----
-
-## General
-
-### What is ASF?
-### Why does the program claim that there is nothing to farm on my account?
-### Why ASF doesn't detect all of my games?
-### Why is my account limited?
-
-Before trying to understand what ASF is, you should make sure that you understand what Steam cards are, and how to obtain them, which is nicely described in official FAQ **[here](https://steamcommunity.com/tradingcards/faq)**.
-
-In short, Steam cards are collectible items that you're eligible for when owning particular game, and can be used for crafting badges, selling on Steam market or any other purpose of your choice.
-
-Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
-
-- **You need to own the game on your Steam account in order to be eligible for any card drops from it. Family sharing doesn't count.**
-- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
-- **You can't farm the game infinitely, every game has fixed number of card drops. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. It doesn't matter whether you've sold, traded, crafted or forgot what happened to those cards you've obtained, once you run out of card drops, the game is finished.**
-- **You can't drop cards from F2P games without spending any money in them. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
-- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games. It was possible in the past, but it's no longer the case.**
-- **Paid games that you've obtained for free during a promotion can't be farmed for card drops, regardless of what is displayed on the store page. It was possible in the past, but it's no longer the case.**
-
-So as you can see, Steam cards are awarded to you for playing a game that you bought, or F2P game that you've put money into. If you play such game long enough, all cards for that game will eventually drop to your inventory, making it possible for you to complete a badge (after obtaining the remaining half of the set), sell them, or do whatever else you want.
-
-Now that we've explained the basics of Steam, we can explain ASF. The program itself is quite complex to understand fully, so instead of digging into all the technical details, we'll offer a very simplified explanation below.
-
-ASF logs into your Steam account through our built-in, custom Steam client implementation using your provided credentials. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). After parsing all pages and constructing final list of games that are available, ASF chooses most efficient farming algorithm and starts the process. The process depends upon chosen **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** but usually it consists of playing eligible game and periodically (plus on each item drop) checking if game is fully farmed already - if yes, ASF can proceed with the next title, using the same procedure, until all games are fully farmed.
-
-Keep in mind that explanation above is simplified and doesn't describe dozen of extra features and functions that ASF offers. Visit the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)** if you want to know every ASF detail. I tried to make it simple enough to understand for everybody, without bringing in technical details - advanced users are encouraged to dig deeper.
-
-Now as a program - ASF offers some magic. Firsty, it doesn't have to download any of your game files, it can play games right away. Secondly, it's entirely independent of your normal Steam client - you don't need to have Steam client running or even installed at all. Thirdly, it's automated solution - which means that ASF automatically does everything behind your back, without a need of telling it what to do - which saves you hassle and time. Lastly, it doesn't have to trick Steam network by process emulation (which e.g. Idle Master is using), as it can communicate with it directly. It's also super fast and lightweight, being an amazing solution for everybody who wants to get cards easily without much hassle - it comes especially useful by leaving it running in the background while doing something else, or even playing in offline mode.
-
-All of the above is nice, but ASF also has some technical limitations that are enforced by Steam - we can't farm games that you don't own, we can't farm games forever in order to get extra drops past the enforced limit, and we can't farm games while you're playing. All of that should be "logical", considering the way how ASF works, but it's nice to note that ASF doesn't have super-powers and won't do something that is physically impossible, so keep that in mind - it's basically the same as if you told someone to log in on your account from another PC and farm those games for you.
-
-So to sum up - ASF is a program that helps you drop those cards you're eligible for, without much hassle. It also offers several other functions, but let's stick to this one for now.
+* [Generelt](#general)
+* [Sammenligning med lignende verktøy](#comparison-with-similar-tools)
+* [Sikkerhet / Personvern / VAC / Utestengelser / Tjenester](#security--privacy--vac--bans--tos)
+* [Diverse](#misc)
+* [Problemer](#issues)
 
 ---
 
-### Do I have to put my account credentials?
+## Generelt
 
-**Yes**. ASF requires your account credentials in the same way as official Steam client does, as it's using the same method for Steam network interaction. This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with `null`/empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). This way your details are not saved anywhere, but of course ASF can't autostart without your help. ASF also offers several other ways of increasing your **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**, so feel free to read that part of the wiki if you're advanced user. If you're not, and you don't want to put your account credentials in ASF configs, then simply don't do that, and instead input them as-needed when ASF asks for them.
+### Hva er ASF?
+### Hvorfor påstår programmet at det ikke er noen gårdsbruk på kontoen min?
+### Hvorfor ASF oppdager ikke alle mine spill?
+### Hvorfor er kontoen min begrenset?
 
-Keep in mind that ASF tool is for your personal use and your credentials are never leaving your computer. You're also not sharing them with anybody, which fulfills **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** - a very important thing that many people forget about. You're not sending your details to our servers or some third-party, only directly to Steam servers operated by Valve. We don't know your credentials and we're also unable to recover them for you, regardless if you put them in your configs or not.
+Før du prøver å forstå hva ASF er, bør du forsikre deg om at du forstår hva Steam-kort er, og hvordan man skaffer dem, som er pent beskrevet i offisielle FAQ **[her](https://steamcommunity.com/tradingcards/faq)**.
 
----
+Kort sagt, Steam-kort er samlbare objekter som du kvalifiserer for når du eier et bestemt spill, og kan brukes til å lage merker, selge på Steam-markedet eller andre formål med valget.
 
-### How long do I have to wait for cards to drop?
+Kjernepunkter oppgis igjen her fordi folk generelt ikke vil godta dem og foretrekker å late som at de ikke finnes:
 
-**As long as it takes** - seriously. Every game has different farming difficulty set by developer/publisher, and it's totally up to them how fast cards are being dropped. Majority of the games follow 1 drop per 30 minutes of playing, but there are also games requiring from you to play even several hours before dropping a card. In addition to that, your account could be restricted from receiving card drops from games you didn't play for enough time yet, as stated in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section. Do not attempt to make guesses how long ASF should farm given title - it's not up to you, neither ASF to decide. There is nothing you can do to make it faster, and there is no "bug" related to cards not being dropped in timely fashion - you do not control cards dropping process, neither does ASF. In the best case, you'll receive average of 1 drop per 30 minutes. In the worst case, you won't receive any card even for 4 hours since starting ASF. Both of those situations are normal and covered in our **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section.
+- **Du må eie spillet på Steam-kontoen din for å kunne motta kortslipp fra den. Familiedeling teller ikke.**
+- **Spillet ditt kan ikke merkes som [privat](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF vil automatisk hoppe over slike partier under farmen.**
+- **Du kan ikke bruke spillet uendelig, alle spill har fikset antall kort. Når du slipper alle disse (rundt halvparten av fullt sett), er spillet ikke en kandidat til oppdrett lenger. Det spiller ingen rolle om du har solgt, lagd eller glemt hva som har skjedd med kortene du har skaffet, Når du går tom for kortdroper, er spillet ferdig.**
+- **Du kan ikke slippe kort fra F2P-spill uten å bruke noen penger på dem. Dette betyr permanent F2P-spill som Team Fortress 2 eller Dota 2. Eier av F2P-spill gir ikke oppgavelapper til deg.**
+- **Du kan ikke slippe oppgavelapper på [begrenset konto](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), uavhengig av egne spill. Det var mulig tidligere, men det er ikke lenger tilfelle.**
+- **Betalt spill du har fått gratis under en kampanje kan ikke kjøpes av kortslipp, uansett hva som vises på butikksiden. Det var mulig tidligere, men det er ikke lenger tilfelle.**
 
----
+SÃ¥ som du kan se, blir Steam-kort tildelt deg for Ã¥ spille et spill du kjøpte eller F2P-spill du setter penger til. Hvis du spiller et slikt spill lenge nok, vil alle kort for det spillet til slutt droppe inventaret ditt. om du gjør det mulig å fullføre et merke (etter å ha fått igjen halvdelen av settet), selg dem eller gjør alt det du vil.
 
-### Farming takes too long, can I somehow speed it up?
+Nå som vi har forklart det grunnleggende ved Steam, kan vi forklare ASF. Programmet er ganske kompleks til å forstå fullt, så i stedet for å grave i alle de tekniske detaljene, gir vi en helt forenklet forklaring nedenfor.
 
-The only thing which heavily affects speed of farming is selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** for your bot instance. Everything else has negligible effect and will not make farming faster, while some actions such as launching ASF process several times will even **make it worse**. If you really have an urge of making every single second from farming process, then ASF allows you to fine-tune some core farming variables such as `FarmingDelay` - all of them are explained in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. However, as I said, the effect is negligible, and choosing proper cards farming algorithm for given account is one and the only crucial choice that can heavily affect speed of farming, everything else is pure cosmetic. Instead of worrying about farming speed, just launch ASF and let it do its job - I can assure you that it's doing it in the most effective way I could come up with. The less you care, the more you will be satisfied.
+ASF logger inn på din Steam konto gjennom vår innebygde og egendefinerte Steam-klient implementering ved hjelp av dine oppgitte legitimasjoner. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). Etter at du har analysert alle sider og satt opp en sluttliste over partier som er tilgjengelig, velger ASF den mest effektive algoritmen for oppdrett, og starter prosessen. Prosessen er avhengig av valgt **[-kort algoritme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** , men vanligvis består den av å spille kvalifisert spill og periodisk (pluss hver gjenstandsslipp) å sjekke om spillet er fullt besøkt allerede - hvis ja, ASF kan fortsette med neste tittel, bruk av den samme prosedyren, inntil alle partier er kommet til fart.
 
----
+Husk at forklaringen ovenfor er forenklet og ikke beskrive dusin ekstra funksjoner og funksjoner som ASF tilbyr. Besøk resten av **[vår wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)** hvis du vil vite alle ASF-detaljer. Jeg forsøkte å gjøre det enkelt nok å forstå for alle, uten å ta inn tekniske detaljer - oppfordres til å grave ut hyrder.
 
-### But ASF said that farming will take about X time!
+Nå som program - ASF tilbyr noe magi. Først må den ikke laste ned noen av dine spillfiler, den kan spille spill med en gang. For det andre: Det er helt uavhengig av din normale Steam-klient - du trenger ikke at Steam-klienten kjører eller til og med installeres i det hele tatt. For det tredje: Det er automatisert løsning - noe som betyr at ASF automatisk gjør alt bak ryggen din, uten å ha behov for å fortelle hva du skal gjøre – noe som sparer deg brått og tid. Til slutt må den ikke lure Steam-nettverk ved å behandle emulering (som f.eks Idle Master bruker), fordi den kan kommunisere med den direkte. Det er også superraskt og lett, det er en fantastisk løsning for alle som vil få kort lett uten å stresse - det kommer spesielt nyttig ved å la det løpe i bakgrunnen og gjøre noe annet eller spiller i frakoblet modus.
 
-ASF gives you rough approximation based on number of cards you need to drop, and your chosen algorithm - this is nowhere close to the actual time that you will spend on farming, which is usually longer than this, as ASF assumes best case only, and ignores all Steam Network quirks, internet disconnections, overload of Steam servers and likewise. It should be seen only as a general indicator how long you can expect ASF to be farming, very often in best case, as actual time will differ, even significantly in some cases. Like pointed out above, do not try to guess how long given game will be farmed, it's not up to you, neither ASF to decide.
+Alt det ovenfor er fint, men ASF har også tekniske begrensninger som håndheves av Steam - vi kan ikke dyrke ut spill du ikke eier, vi kan ikke kjøre gårdsspill for å få ekstra dråper forbi den håndhevede grensen, og vi kan ikke bruke spill mens du spiller. Alt dette bør være ”logisk”, og ta hensyn til hvordan ASF fungerer. men det er hyggelig å merke seg at ASF ikke har stormakter og ikke gjør noe fysisk umulig. så ha det i tankene – det er i utgangspunktet det samme som hvis du har fortalt noen å logge inn på kontoen din fra en annen PC og dyrk disse spillene for deg.
 
----
-
-### Can ASF work on my android/smartphone?
-
-ASF is a C# program that requires working implementation of .NET. Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making ASF happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. Even though there isn't a native option available, there are proper and working builds for GNU/Linux on ARM architecture, so it's totally possible to use something like **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** for installing Linux, then using ASF in such Linux chroot as usual.
-
-When/If all ASF requirements are satisfied, we'll consider releasing an official Android build.
-
----
-
-### Can ASF farm items from Steam games, such as CS:GO or Unturned?
-
-**No**, this is against **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and Valve clearly stated that with last wave of community bans for farming TF2 items. ASF is a Steam cards farming program, not game items farmer - it doesn't have any capability of farming game items, and it's not planned to add such feature in the future, ever, mainly because of violating Steam terms of use. Please do not ask about this - the best you can get is a report from some salty user and you having problems. The same goes for all other types of farming, such as farming drops from CS:GO broadcasts. ASF is focusing on Steam trading cards exclusively.
+Så for å oppsummere - ASF er et program som hjelper deg med å slippe kortene du er kvalifisert for, uten mye hersker. Den har også flere andre funksjoner, men la oss holde seg til denne for nå.
 
 ---
 
-### Can I choose which games should be farmed?
+### Må jeg legge ved mine kontoanvisninger?
 
-**Yes**, through several different ways. If you want to alter the default order of farming queue, then that's what `FarmingOrders` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** can be used for. If you want to manually blacklist given games from being farmed automatically, you can use idle blacklist which is available with `fb` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you'd like to farm everything but give some apps priority over everything else, that is what idle priority queue available with `fq` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** can be used for. And finally, if you want to farm specific games of your choice only, then you can declare `FarmPriorityQueueOnly` in bot's **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** in order to achieve this, together with adding your selected apps to idle priority queue.
+**Ja**. ASF krever dine kontoopplysninger på samme måte som den offisielle Steam-klienten gjør som den samme metoden for Steam-nettverksinteraksjon. Dette betyr ikke at du må sette dine kontodetaljer i ASF-konfigurasjoner, du kan fortsette å bruke ASF med `null`/tom `SteamLogin` og/eller `SteamPassword`, og skriv inn data i hvert ASF kjører, når det kreves (i tillegg til flere andre påloggingslegitimater, henviser til konfigurasjon). På denne måten lagres ikke detaljene dine hvor som helst, men selvfølgelig ASF kan ikke starte automatisk uten hjelp fra før. ASF tilbyr også flere andre måter å øke **[sikkerhet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**, så vær fri å lese den delen av wikien hvis du er avansert bruker. Hvis du ikke har det, og du ønsker ikke å sette dine kontoopplysninger i ASF-konfigurasjoner, gjør det ganske enkelt ikke, og setter dem i stedet selv ved når ASF ber om dem.
 
-In addition to managing automatic cards farming module which was described above, you can also switch ASF to manual farming mode with `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, or use some other misc external settings such as `GamesPlayedWhileIdle` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
-
----
-
-### I'm not interested in card drops, I'd like to farm hours played instead, is that possible?
-
-Yes, ASF allows you to do that through at least several ways.
-
-The best way to achieve that is to make use of **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** configuration property, which will play your chosen appIDs when ASF has no cards to farm. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
-
-You can also make use of the **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** command, which will cause ASF to play your selected games. However, keep in mind that `play` should be used only for games you want to play temporarily, as it's not a persistent state, causing ASF to revert back to default state e.g. upon disconnection from Steam network. Therefore, we recommend you to use `GamesPlayedWhileIdle`, unless you indeed want to start your selected games just for a short time period, and then revert back to general flow.
+Husk at ASF-verktøy er for din personlige bruk, og at innloggingsinformasjon aldri forlater din datamaskin. Du deler heller ikke dem med noen i kroppen, som oppfyller **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** - en veldig viktig ting som mange glemmer om. Du sender ikke dine detaljer til våre servere eller tredjepart. Du sender bare direkte til Steam-servere som drives av Radiatortermostat. Vi vet ikke din legitimasjon, og vi kan heller ikke gjenopprette dem for deg, uansett om du har satt dem i dine konfigurasjoner eller ikke.
 
 ---
 
-### I'm Linux / macOS user, will ASF farm games that are not available for my OS? Will ASF farm 64-bit games when I'm running it on 32-bit OS?
+### Hvor lenge må jeg vente på at kort skal slippe?
 
-Yes, ASF is not even bothering with downloading actual game files, so it will work with all your licenses tied to your Steam account, regardless of any platform or technical requirements. It should also work for games tied to specific region (region-locked games) even when you're not in the matching region, although we don't guarantee that (it worked last time we tried).
-
----
-
-## Comparison with similar tools
+**så lenge det tar** - på alvor. Hvert spill har forskjellige jordbruks vanskelighetsgrad satt av utvikler/publiserer, og det er helt opp til dem hvor fort kort blir slettet. Vanlig spill følger 1 dråpe per 30 minutter med spilling, men det er også spill som kreves fra deg til å spille enda flere timer før du dropper kort. I tillegg kan kontoen din bli begrenset fra å motta kortdråper fra spill du ikke spilte nok tid ennå, som angitt i **[ytelse](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** avsnitt. Ikke forsøk å gjøre gjetninger for hvor lang tid ASF skal gårde med tittelen - Det er ikke opp til deg, heller ikke ASF å bestemme. Det er ingenting du kan gjøre for å gjøre det raskere, og det finnes ingen "feil" relatert til oppgavelapper som ikke slippes rettidig - du kontrollerer ikke oppgavelappens prosess og gjør heller ikke så god som helhet. I beste fall får du i gjennomsnitt 1 dråpe per 30 minutter. I verste fall vil du ikke motta noe kort selv de første 4 timene siden du startet med ASF. Begge disse situasjonene er normale og dekkes i vår **[prestasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**.
 
 ---
 
-### Is ASF similar to Idle Master?
+### Jordbruk tar for lang tid, kan jeg nok øke farten på den?
 
-The only similarity is the general purpose of both programs, which is farming Steam games in order to receive card drops. Everything else, including the actual farming method, program structure, functionality, compatibility, used algorithms, especially the source code itself, is entirely different and those two programs have nothing common with each other, even the core foundation - IM is running on .NET Framework, ASF on .NET (Core). ASF was created to solve IM issues that were not possible to solve with a simple code edit - this is why ASF was written from scratch, without using a single code line or even general idea from IM, because that code and those ideas were entirely flawed to begin with. IM and ASF are like Windows and Linux - both are operating systems and both can be installed on your PC, but they share almost nothing with each other, apart from serving the similar purpose.
-
-This is also why you shouldn't compare ASF to IM based on IM expectations. You should treat ASF and IM as entirely independent programs with their own exclusive sets of features. Some of them indeed overlap and you can find a particular feature in both of them, but very rarely, as ASF is serving its purpose with entirely different approach compared to IM.
+Det eneste som i stor grad påvirker driftshastighet, er valgt **[-oppgavelappenes algoritme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** for botinstansen. Alt annet har ubetydelig effekt og vil ikke gjøre oppdrett raskere, mens noen handlinger som å starte ASF-prosessen flere ganger vil også **gjøre det verre**. Har du virkelig lyst til å ta hvert eneste sekund fra jordbruksprosessen, så ASF lar deg finjustere noen kjernevariabler som `FarmingDelay` - alle blir forklart i **[konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. Men som jeg sa, er effekten ubetydelig, å velge en god oppgavelappbruksalgoritme som skal hensyntas er ett og det eneste avgjørende valget som kan påvirke anleggets hastighet i stor grad, Alt annet er rent kosmetisk. I stedet for å bekymre seg om driftshastighet, bare kast ASF og la det gjøre sin jobb - Jeg kan forsikre deg om at det gjør det på den mest effektive måten jeg kan komme inn på. Jo mindre du bryr deg, desto mer vil du bli fornøyd.
 
 ---
 
-### Is it worth it to use ASF, if I'm currently using Idle Master and it works fine for me?
+### Men ASF sa at oppdrett vil ta omtrent X tid!
 
-**Yes**. ASF is much more reliable and includes many built-in functions that are **crucial** regardless of the way how you farm, that IM simply doesn't offer.
-
-ASF has proper logic for **unreleased games** - IM will attempt to farm games that have cards added already, even if they weren't released yet. Of course, it's not possible to farm those games until release date, so your farming process will be stuck. This will require you to either add it to the blacklist, wait for release, or skip manually. Neither of those solutions is good, and all of them require your attention - ASF automatically skips farming of unreleased games (temporarily), and returns back to them later when they are, completely avoiding the problem and dealing with it efficiently.
-
-ASF also has proper logic of **series** videos. There are many videos on Steam that have cards, yet are announced with wrong `appID` on the badges page, such as **[Double Fine Adventure](https://store.steampowered.com/app/402590)** - IM will falsely farm wrong `appID`, which will yield no drops and process being stuck. Once again, you'll need to either blacklist it or skip manually, both requiring your attention. ASF automatically discovers proper `appID` for farming which does result in card drops.
-
-In addition to that, ASF is **much more stable and reliable** when it comes to network problems and Steam quirks - it works most of the time and doesn't require your attention at all once configured, while IM often breaks for many people, requires extra fixes or simply doesn't work regardless. It's also fully dependent on your Steam client, which means that it can't work when your Steam client is experiencing any serious issues. ASF is working properly as long as it can connect to Steam network, and doesn't require Steam client running or even being installed.
-
-Those are 3 **very important** points why you should consider using ASF, as they directly affect everybody farming Steam cards and there is no way to say "this doesn't consider me", since Steam maintenances and quirks are happening to everybody. There are dozen of extra less and more important reasons which you may learn about in the rest of the FAQ. So shortly speaking, **yes**, you should use ASF even when you don't need any extra ASF feature that is available when compared to IM.
-
-In addition to that, IM is officially discontinued and can break completely in the future, without anybody bothering to fix it, considering existence of much more powerful solutions (not only ASF). IM already doesn't work for a lot of people, and that number is only going up, not down. You should avoid using obsolete software in the first place, not only IM but all other deprecated programs as well. No active maintainer means that nobody cares whether it works or not and **nobody is responsible for its functionality**, which is a crucial matter in terms of security. It's enough that there will be a critical bug causing actual problems to Steam infrastructure - with nobody fixing it, Steam can issue another ban wave in which you'll get hit without even being aware of this being an issue, as already happened to people using, guess what, obsolete version of ASF.
+ASF gir deg en grov tilnærming basert på antall oppgavelapper du må slippe, eller din valgte algoritme – dette er ikke noe sted nær den tiden du vil bruke på å dyrke og dyrke som vanligvis er lengre enn dette da ASF forutsetter kun beste tilfelle, og ignorerer alle Steam Network quirks, internett-frakobling, overbelastning av Steam-servere og på samme måte. Det bør ses på som en generell indikator hvor lenge du kan forvente at ASF vil være landbrukende, svært ofte i beste fall siden den faktiske tiden vil være forskjellig, selv i enkelte tilfeller. Som nevnt ovenfor, prøv ikke å gjette hvor lenge spillet vil bli framhatt, det er ikke opp til deg, heller ikke ASF å bestemme.
 
 ---
 
-### What interesting features ASF offers that Idle Master does not?
+### Kan ASF virke på min android/smarttelefon?
 
-It depends what you consider "interesting" for you. If you plan to farm more accounts than one then the answer is already obvious since ASF allows you to farm all of them with one superior solution, saving resources, hassle, and compatibility issues. However, if you're asking that question then most likely you don't have this particular need, so let's evaluate other benefits that apply to one single account used in ASF.
+ASF er et C# program som krever arbeidsgjennomføring av .NET. Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making ASF happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. Selv om det ikke er et naturlig alternativ tilgjengelig, er det ordentlige og fungerende bygg for GNU/Linux på ARM-arkitektur. så det er helt mulig å bruke noe som **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** for å installere Linux, så bruk ASF så Linux chroot som vanlig.
 
-First and foremost, you have some built-in features mentioned **[above](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** that are core for farming regardless of your end-goal, and very often that alone is already enough to consider using ASF. But you already know that, so let's move onto some more interesting features:
-
-- **You can farm offline** (`OnlineStatus` in `Offline` setting). Farming offline makes it possible for you to skip your Steam in-game status entirely, which allows you to farm with ASF while showing "Online" on Steam at the same time, without your friends even noticing that ASF is playing a game on your behalf. This is superior feature, since it allows you to remain online in your Steam client, while not annoying your friends with constant game changes, or misleading them into thinking that you're playing a game while in reality you're not. This point alone makes it worthwhile to use ASF if you respect your own friends, but it's only the beginning. It's also nice to note that this feature has nothing to do with Steam privacy settings - if you launch the game yourself, then you'll properly show as in-game to your friends, making only ASF part invisible and not affecting your account at all.
-
-- **You can skip refundable games** (`SkipRefundableGames` in bot's `FarmingPreferences` feature). ASF has proper built-in logic for refundable games and you can configure ASF to not farm refundable games automatically. This allows you to evaluate yourself if your newly-bought game from Steam store was worth your money, without ASF trying to drop cards from it as soon as possible. If you play it for 2+ hours, or 2 weeks pass since your purchase, then ASF will proceed with that game as it's not refundable anymore. Until then you have full control whether you enjoy it or not and you can easily refund it if needed, without having to manually blacklist that game or not use ASF for entire duration.
-
-- **You can skip unplayed games** (`SkipUnplayedGames` in bot's `FarmingPreferences` feature). ASF has proper built-in logic for hours in games and you can configure ASF to not farm unplayed games automatically. This allows you to control yourself the games you play and farm, without having to manually blacklist all of them or skip using ASF entirely.
-
-- **You can automatically mark new items as received** (`BotBehaviour` of `DismissInventoryNotifications` feature). Farming with ASF will result in your account receiving new card drops. You already know that this is going to happen, so let ASF clear that useless notification for you, ensuring that only important things will raise your attention. Of course, only if you want to.
-
-- **You can customize preferred farming order with more available options** (`FarmingOrders` feature). Perhaps you want to farm your newly bought games first? Or your oldest ones? According to number of card drops? Badge levels you already crafted? Played hours? Alphabetically? According to AppIDs? Or maybe fully random? That's entirely up to you to decide.
-
-- **ASF can help you complete your sets** (`TradingPreferences` with `SteamTradeMatcher` feature). With a bit more advanced tinkering, you can convert your ASF into fully-featured user-bot that will automatically accept **[STM](https://www.steamtradematcher.com)** offers, helping you each day to match your sets without any user interaction. ASF even includes its very own ASF 2FA module allowing you to import your Steam mobile authenticator and let you fully automate the entire process with accepting confirmations as well. Or, maybe you want to accept manually and let ASF only prepare those trades for you? That's once again, fully up to you to decide.
-
-- **ASF can redeem keys in background for you** (**[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** feature). Maybe you have a hundred of keys from various bundles that you're too lazy to redeem yourself, going through bunch of windows and agreeing to Steam terms and conditions over and over again. Why not copy-paste your list of keys into ASF and let it do its job? ASF will automatically redeem all of those keys in background, providing you with appropriate output to let you know how each redeem attempt turned out. Moreover, if you have hundreds of keys, you're guaranteed to get rate-limited by Steam sooner or later, and ASF also knows about that, it'll patiently wait for the rate-limit to go away, and resume where it left.
-
-We could now go on and on with entire **[ASF wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**, pointing out every single feature of the program, but we have to draw a line somewhere. This is it, this is a list of features that you can enjoy as ASF user, where just one of those could easily be considered a major reason to never look back, and we actually listed **a lot** of them, with even more you can learn about on the rest of our wiki. Ah yes, and we didn't even go into detail with things like ASF's API allowing you to script your own commands, or awesome bots management, since we wanted to keep it simple.
+Når/hvis alle ASF-krav er oppfylt, vil vi vurdere å utgi en offisiell Android-bygg.
 
 ---
 
-### Is ASF faster than Idle Master?
+### Kan ASF gårdsgjenstander fra Steam-spill, for eksempel CS:GO eller Unturned?
 
-**Yes**, although the explanation is rather complicated.
-
-On each new process spawned and terminated on your system, steam client automatically sends a request containing all of your games that you're currently playing - this way steam network can calculate hours and make cards drop. However, steam network counts your time played in 1-second intervals, and sending new request resets the current status. In other words, if you did spawn/kill new process every 0.5 second, you'd never drop any card because every 0.5 second steam client would send a new request and steam network would never count even 1 second of play time. Moreover, because of how operating system works, it's actually quite common to see new processes being spawned/terminated without you even doing anything, so even if you're doing nothing on your PC - there are many processes still working in the background, spawning/terminating other processes all the time. Idle master is based on steam client, so this mechanism affects you if you're using it.
-
-ASF is not based on steam client, it has its own steam client implementation. Thanks to that, what ASF is doing, is not spawning any process, but actually sending one, real request to steam network that we started playing a game. This is the same request that would be sent by steam client, but because we have actual control over the ASF steam client, we don't need to spawn new processes, and we're not mimicking steam client regarding send request on every process change, so the mechanism explained above doesn't affect us. Thanks to that, we never interrupt that 1 second interval on steam web side, and that enhances our farming speed.
+**No**, this is against **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and Valve clearly stated that with last wave of community bans for farming TF2 items. ASF er et Steam-kort-program, ikke spill bonden - den har ingen mulighet til å spille spill, og og det er ikke planlagt å legge til slike funksjoner i framtiden, først og fremst på grunn av at Steam bryter med bruksvilkårene. Vennligst ikke spør om dette - det beste du kan få er en rapport fra noen saltet bruker og du har problemer. Det samme gjelder for alle andre typer jordbruket, for eksempel dråper fra CS:GO sendinger. ASF har utelukkende fokus på Steam-handelskort.
 
 ---
 
-### But is the difference really noticeable?
+### Kan jeg velge hvilke spill som skal være farlig?
 
-No. The interrupts that are happening with normal steam client and idle master have negligible effect on the card drops, so it's not any noticeable difference that would make ASF superior.
+**Yes**, through several different ways. Hvis du ønsker å endre standardrekkefølgen i køen til oppdrett, da er det hva `FarmingOrders` **[bot konfigurasjon egenskap](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** kan brukes til. Hvis du ønsker å svarteliste spill manuelt fra å bli kjøpt automatisk, du kan bruke inaktiv svarteliste som er tilgjengelig med `fb` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Hvis du ønsker å dyrke alt, men gir noen apper prioritet over alt andre, som er hvilken hvilende prioritert kø tilgjengelig med `fq` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** kan brukes for. Og til slutt hvis du vil gårde spesifikke spill bare av ditt valg så kan du erklære `FarmPriorityQueueOnly` i bot's **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** for å oppnå dette, sammen med å legge til valgte apper til uvirksom prioritetskøen.
 
-However, there **is** a difference, and you can clearly notice that, as depending on how busy your OS is, cards **will** drop faster, from a few seconds to even a few minutes, if you're extremely unlucky. Although I wouldn't consider using ASF only because it drops cards faster, as both ASF and Idle Master are affected by how steam web works, ASF just interacts with steam web more effectively, while Idle Master can't control what steam client is actually doing (so it's not Idle Master's fault, but steam client's itself).
-
----
-
-### Can ASF farm multiple games at once?
-
-**Yes**, although ASF knows better when to use that feature, based on selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Card drops rate when farming multiple games is close to zero, this is why ASF is using multiple games farming exclusively for hours in order to overcome `HoursUntilCardDrops` faster, for up to `32` games at once. This is also why you should focus on configuration part of the ASF, and let algorithms decide what is the best way to achieve the goal - what you think is right, is not necessarily right in reality, farming multiple games at once will not provide you with any card drops.
+I tillegg til å administrere automatisk kortdriftsmodul, som er beskrevet ovenfor, du kan også bytte ASF til manuell Oppstillingsmodus med `play` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, eller bruk andre feilaktige eksterne innstillinger som `GamesPlayedWhileIdle` **[robotens konfigurasjonsegenskap](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
 ---
 
-### Can ASF skip through games fast?
+### Jeg er ikke interessert i kortdråper, jeg vil kaste ut timeverk som jeg har spilt istedet - er det mulig?
 
-**No**, ASF doesn't support, neither encourages usage of **[Steam glitches](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance#steam-glitches)**.
+Ja, ASF lar deg gjøre det på minst flere måter.
 
----
+Den beste måten å oppnå det på er å bruke **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** sin konfigurasjon eiendom som skal spille de valgte appIDene dine når ASF ikke har noen oppgavelapper å dyrke. Hvis du ønsker å spille spill hele tiden, selv om du får kort fra andre spill, så kan du kombinere den med **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**Derfor vil ASF kun bruke de spillene til kortslipp som du har satt eksplisitt eller alternativt **[`FarmingPausedByStandard`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**som vil forårsake at kortdriftsmodulen blir satt på pause før du lar pausere det selv.
 
-### Can ASF automatically play each game for X hours before cards are added?
-
-**No**, the whole point of Steam cards system change was to fight with false statistics and ghost players. ASF won't contribute towards that more than necessary, adding such feature is not planned and won't happen. If your game receives card drops in usual way, ASF will farm them as soon as possible.
+Du kan også bruke **[`spille`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** kommandoen, som vil føre til at ASF spiller dine valgte spill. Husk imidlertid at `spiller` bare bør brukes til spill du vil spille midlertidig, siden det ikke er en vedvarende tilstand, som får ASF til å gå tilbake til standardtilstanden. . På frakobling fra Steam-nettverket. Derfor anbefaler vi deg å bruke `GamesPlayedWhileIdle`, med mindre du virkelig ønsker å starte de valgte spillene dine for en kort periode, og deretter gå tilbake til den generelle flyten.
 
 ---
 
-### Can I play a game while ASF is farming?
+### Jeg er Linux / macOS bruker, vil ASF gårdsspill som ikke er tilgjengelig for mitt OS? Vil ASF gård 64-bit spill når jeg kjører den på 32-biters OS?
 
-**No**. ASF unlike IM has independent Steam client included, and Steam network allows only **one Steam client at a time** to play a game. You can however disconnect ASF any time you like by starting a game (and clicking "OK" when asked if Steam network should disconnect other client) - ASF will then patiently wait till you're done playing, and resume the process afterwards. Alternatively, you can still play in offline mode anytime you like, if that is satisfying for you.
-
-Keep in mind that cards drop rate when playing multiple games is close to 0 anyway, therefore there are no direct benefits from being able to do that with IM, while there are strong benefits of no interfering with other games launched with ASF, which is crucial e.g. VAC-wise.
+Ja, ASF bebutter ikke engang med å laste ned aktuelle spillfiler, så det fungerer med alle lisenser knyttet til din Steam-konto, uansett hvilken som helst plattform eller tekniske krav. Det bør også fungere for spill knyttet til bestemt region (regionlåste spill) selv når du ikke er i matchende regionen. Selv om vi ikke garanterer at (det fungerte sist vi prøvet).
 
 ---
 
-## Security / Privacy / VAC / Bans / ToS
+## Sammenligning med lignende verktøy
 
 ---
 
-### Can I get VAC ban for using this?
+### Er ASF lik Idle Master?
 
-No, it's not possible because ASF (unlike Idle Master or SAM) does not interfere in any way with steam client nor its processes. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+Den eneste likheten er generelt sett med begge programmene, som er dyrket Steam-spill for å motta kortfall. Alt annet, innbefattet selve oppdrettsmetoden, programstruktur, funksjonalitet, kompatibilitet, brukte algoritmer, spesielt kildekoden selv, er helt forskjellige og de to programmene har ikke noe vanlig med hverandre, selv kjernefundamentet - IM kjører på. ET Framework, ASF på .NET (Core). ASF ble opprettet for å løse i.m. problemer som ikke var mulig å løse med en enkel koderedigering - derfor er ASF skrevet fra bunnen av, uten å bruke en enkelt kodelinje eller til og med generell idé fra IM, fordi kode og ideene er helt feilaktige til å begynne med. IM og ASF er som Windows og Linux - begge operativsystemer kan installeres på din PC, men deler nesten ikke noe med hverandre, bortsett fra å tjene lignende formål.
 
----
-
-### Can using ASF prevent me from playing on VAC-secured servers, as stated **[here](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**?
-
-ASF does not require Steam client being running or even installed at all. According to this concept, it should **not** cause any VAC-related issues, because ASF guarantees lack of interfering with Steam client and all its processes - this is the main point when talking about VAC-free guarantee that ASF offers.
-
-According to users and best of my knowledge, this is the case right now, as nobody reported any issues like stated in the link above while using ASF. We couldn't reproduce the issue above with ASF as well, while clearly reproducing it with Idle Master.
-
-However, keep in mind that Valve could still add ASF to the blacklist at some point, but it's a complete nonsense as even if they do that, you could still play VAC-secured games from your PC, and use ASF at the same time e.g. on your server, so I'm pretty sure that they know very well that ASF should not be a suspect VAC-wise, and they won't make our lifes harder by blacklisting ASF for no reason. Still, in the worst case you'll be unable to play, like stated above, because VAC-free guarantee of ASF is still here regardless if Steam blacklists ASF binary, or not (and you can still launch ASF on any other machine without Steam client being installed at all). Right now there is no need to do any of that, and let's hope it stays like this.
+Dette er også hvorfor du ikke bør sammenligne ASF med i.m. forventninger. Du bør behandle ASF og IM som helt uavhengige programmer med egne eksklusive sett av funksjoner. Noen av dem overlappet veldig og du kan begge finne en bestemt egenskap i men svært sjelden fungerer siden ASF tjener formålet med en helt annen måte enn IM.
 
 ---
 
-### Is it safe?
+### Er det verdt å bruke ASF, hvis jeg for øyeblikket bruker Idle Master og det fungerer fint for meg?
 
-If you ask if ASF is safe as a software, which means that it won't cause any damage to your computer, won't steal your private data, install viruses or any other stuff like that - it is safe. ASF is free of malware, data stealing, cryptocurrency miners and any (and all) other doubtful behaviour that can be considered malicious or unwanted by the user. In addition to that we have a dedicated **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section which covers our privacy policy and ASF behaviour that goes beyond what you configured the program to do yourself.
+**Ja**. ASF er mye mer pålitelig og inkluderer mange innebygde funksjoner som er **crucial** uavhengig av hvordan du gårder, that IM simply simply not offer.
 
-Our code is open-source, and distributed binaries are always compiled from **[publicly available sources](https://en.wikipedia.org/wiki/Open-source_software)** by **[automated and trusted continuous integration systems](https://en.wikipedia.org/wiki/Build_automation)**, and not even developers themselves. Each build is reproducible by following our build script and will result in exactly the same, **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binary) code. If you for whatever reason don't trust our builds, you can always compile and use ASF from source, including all libraries that ASF is using (such as SteamKit2), which are open-source too.
+ASF har rett logikk for **upubliserte spill** - IM skal forsøke å bønde spill som har kort tilført allerede, selv om de ikke var frigitt ennå. Selvsagt er det ikke mulig å bruke disse partiene før de legger ut datoen, så driftsprosessen din blir sittende. Dette krever at du enten legger den til i svartelisten, venter på utgivelse eller hopp over manuelt. Ingen av disse løsningene er gode, og alle krever oppmerksomheten din - ASF går automatisk over i uutløste spill (midlertidig), og returnerer tilbake til dem senere når de er helt unngår problemene og håndterer problemet på en effektiv måte.
 
-In the end however, it's always a matter of trust to the developer(s) of your application, so you should decide yourself if you consider ASF safe or not, potentially supporting your decision with technical arguments specified above. Do not blindly believe something only because I said so - check yourself, as that's the only way to make sure.
+ASF har også korrekt logikk i **serie** videoer. Det er mange videoer på Steam som har kort, men annonseres ennå med feil `appID` på merkesiden som for eksempel **[Double Fine Adventure](https://store.steampowered.com/app/402590)** - IM vil falskt gård feil `appID`, som skal gi ingen dråper og en prosess som sitter fast. Igjen må du enten svarteliste det eller hoppe over manuelt, begge kreve din oppmerksomhet. ASF oppdager automatisk riktig `appID` for oppdrett, noe som fører til kortfall.
+
+I tillegg til det, ASF er **mye mer stabil og pålitelig** når det kommer til nettverksproblemer og Steam spørringer - det meste av tiden og krever ikke din oppmerksomhet til enhver tid konfigurert, Selv om IM ofte bryter for mange krever ekstra rettelser eller rett og slett ikke fungerer uansett. Det er også helt avhengig av Steam-klienten din, noe som betyr at den ikke kan fungere når Steam-klienten din opplever noen alvorlige problemer. ASF fungerer som det skal så lenge den kan koble seg til Steam-nettverk og krever ikke at Steam klient kjører eller blir installert.
+
+De er 3 **svært viktige** punkter hvorfor du bør vurdere å bruke ASF, siden de direkte berører alle gårdbrukere Steam-kort og det er ingen måte å si "dette betyr ikke for meg", da det skjer Steam-vedlikehold og virvler til alle. Det er dusin av ekstra mindre og viktigere grunner som du kan lære om i resten av FAQen. So shortly speaking, **yes**, du burde bruke ASF selv når du ikke trenger noen ekstra ASF-funksjon som er tilgjengelig sammenlignet med IM.
+
+I tillegg til dette avsluttes IM offisielt og kan brekke helt i fremtiden, uten noen genser for å fikse det, med tanke på mye kraftigere løsninger (ikke bare ASF). IM fungerer ikke for mange og det er bare tallet som går opp, ikke ned. Du bør unngå å bruke foreldet programvare på førsteplassen, ikke bare IM, men også andre avskrekkede programmer. Ingen aktiv vedlikeholder betyr at ingen bryr seg om hvorvidt den fungerer eller ikke, og **ingen er ansvarlig for sin funksjonalitet**, som er en viktig sak i sikkerheten. Det er nok at det kommer en kritisk feil, noe som forårsaker faktiske problemer med Steam-infrastrukturen - med ingen som fikser det, Steam kan gi en annen banebølge hvor du blir slått av uten at du er klar over at dette er et problem, da allerede har skjedd med folk som bruker, gjetter hva, foreldede versjoner av ASF.
 
 ---
 
-### Can I get banned for this?
+### Hvilke interessante funksjoner har ASF tilbud som Idle Master ikke om?
 
-In order to answer that question, we should take a closer look at **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam doesn't prohibit using of multiple accounts, in fact, **[it allows it](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** implying that you can use same mobile authenticator on more than one account. What it however doesn't allow is sharing accounts with other people, but we're not doing that here.
+Det kommer an på hva du anser som "interessant" for deg. Hvis du planlegger å bruke flere konti enn ett, så er svaret allerede åpenbart siden ASF lar deg drive alle med en overlegen løsning. redde ressurser, herjessering og kompatibilitetsspørsmål. Men hvis du spør dette spørsmålet, sannsynligvis ikke har du det angitte behovet, så la oss evaluere andre fordeler som gjelder for én enkelt konto i ASF.
 
-The only real point that considers ASF is the following:
-> You may not use Cheats, automation software (bots), mods, hacks, or any other unauthorized third-party software, to modify or automate any Subscription Marketplace process.
+Først og fremst du har noen innebygde funksjoner nevnt **[over](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** som er kjerne for oppdrett uavhengig av ditt sluttmål, svært ofte at det alene allerede er nok til å vurdere å bruke ASF. Men dere vet allerede at så la oss flytte på noen flere interessante trekk:
 
-The question is what in fact is Subscription Marketplace process. As we can read:
+- **Du kan gårde offline** (`OnlineStatus` i `Frakoblet` innstilling. Jordbruk offline gjør det mulig for deg å hoppe over din Steam status helt, hvilket lar deg drive med ASF mens du viser "Online" på Steam samtidig, uten vennene dine merker at ASF spiller et spill på dine vegne. Dette er overlegen funksjonen, siden det lar deg forbli pålogget i Steam-klienten din, og ikke irritere vennene dine med konstante spillendringer, eller misvisende dem til å tenke at du spiller et spill mens du i virkeligheten ikke er det. Dette punktet alene gjør det verdt å bruke ASF hvis du respekterer dine egne venner, men det er bare begynnelsen. Det er også fint å merke seg at denne funksjonen ikke har noe å gjøre med Steam personverninnstillinger - hvis du lanserer spillet selv, deretter vises du ordentlig når du er i spillet, noe som bare gjør ASF-del usynlig og ikke påvirker kontoen din i det hele tatt.
 
-> An example of a Subscription Marketplace is the Steam Community Market
+- **Du kan hoppe over refunderbare spill** (`SkipRefundableGames` i `FarmingPreferences` funksjon). ASF har riktig innebygd logikk for refunderbare spill og du kan konfigurere ASF for ikke å kjøre refunderbare spill automatisk. Dette gjør at du kan vurdere deg selv om ditt nykjøpte spill av Steam-butikken var verdt pengene dine. uten ASF som forsøker å slippe oppgavelapper fra dette så snart som mulig. Hvis du spiller det i 2+ timer eller 2 uker siden kjøpet, så ASF vil fortsette med det spillet siden det ikke kan refunderes lenger. Inntil du har full kontroll på om du har den eller ikke, og du enkelt kan refundere den hvis nødvendig, refundere den uten å måtte svarteliste manuelt at spillet eller ikke bruker ASF for hele varigheten.
 
-We're not modifying or automating subscription marketplace process, if by subscription marketplace we understand steam community market or steam store. However...
+- **Du kan hoppe over ikke-spilte spill** (`SkipUnplayedGames` i bot's `FarmingPreferences` funksjon). ASF har riktig innebygd logikk for timer i spill og du kan konfigurere ASF til ikke spill uten spill automatisk. Dette gjør at du kan kontrollere deg selv spillene du spiller og bruker uten å måtte svarteliste alle dem manuelt, eller hoppe over å bruke ASF helt.
 
-> Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).
+- **You can automatically mark new items as received** (`BotBehaviour` of `DismissInventoryNotifications` feature). Jordbruk med ASF vil resultere i at du får dråper på kontoen din. Du vet allerede at dette skjer, så la ASF tydelig fortelle deg at ubrukelig varsel, for at bare viktige ting skal gjøre oppmerksomheten igjen. Selvsagt bare hvis du vil.
 
-Therefore, as with every Steam software, ASF is not authorized by Valve and I cannot guarantee that you won't be suspended if Valve suddenly decides that they're banning accounts using ASF now. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
+- **Du kan tilpasse foretrukket driftsperiode med flere tilgjengelige alternativer** (`FarmingOrders` funksjoner. Kanskje vil du kaste ut de nykjøpte spillene dine først? Eller dine eldste enere? Ut fra antall kortfall? Merkenivåene du allerede er laget? Spilte timer? Alfabetically? I følge AppID? Eller kan kanskje være helt tilfeldig? Det er helt opp til deg å bestemme.
 
-Especially because:
-> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.
+- **ASF kan hjelpe deg med å fullføre settene** (`TradingPreferences` med `SteamTradeMatcher` -funksjonen). Med en litt mer avansert tinkering, du kan konvertere din ASF til helt utvalgte brukerbot som automatisk vil akseptere **[STM](https://www.steamtradematcher.com)** tilbud, hjelper deg hver dag til å matche dine sett uten noen brukerinteraksjon. ASF inkluderer også sin egen ASF 2FA-modul, slik at du kan importere din Steam mobile autentisering, og lar deg fullt ut automatisere hele prosessen med å motta bekreftelser. Eller du ønsker å godta manuelt og la ASF bare gjøre opp for disse handlene for deg? Det er igjen, helt opp til deg å bestemme.
 
-However, Valve clearly acknowledges "Steam idlers" existing, as stated **[here](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, so if you asked me, I'm pretty sure that if they weren't fine with them, they'd already do something instead of pointing out that they could cause problems VAC-wise. The key word here is **Steam** idlers, for example ASF, and not **game** idlers.
+- **ASF kan innløse nøkler i bakgrunnen for deg** (**[bakgrunnsspill løser inn](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** funksjonen). Du har kanskje hundre nøkler fra forskjellige bunter som du er for lat til å innløse deg selv. å gå gjennom haug med vinduer, og godkjenne Steam-vilkår om og om igjen. Hvorfor ikke kopiere og lime inn listen av nøkler i ASF og la den gjøre sin jobbet? ASF vil automatisk innløse alle disse nøklene i bakgrunnen, gi deg passende output for å gi deg beskjed om hvordan hvert innløsningsforsøk viser seg. Hvis du har hundrevis av nøkler er du dessuten garantert å bli takstbegrenset av Steam før eller senere, og ASF vet også om det, det vil tålmodig vente på at hastighetsgrensen skal gå bort, og gjenoppta der den er igjen.
 
-Please note that above is only our interpretation of **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and various points - ASF is licensed under Apache 2.0 License, which clearly states:
+Vi kunne nå gå på og på med hele **[ASF wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**, peker ut hver eneste funksjon i programmet, men vi må tegne en linje et sted. Det er det, det er en liste med funksjoner du kan nyte som ASF bruker, hvor bare ett av dem lett kunne anses som en stor grunn til å aldri se tilbake, og vi oppført **lot** av dem, med enda flere du kan lære om i resten av vår wiki. Vh ja, og vi gikk ikke engang i detalj med ting som ASFs API slik at du kunne skrive dine egne kommandoer, eller fantastiske bots administrasjon, siden vi ville ha det enkle.
+
+---
+
+### Er ASF raskere enn Ons Master?
+
+**Ja**, selv om forklaringen er ganske komplisert.
+
+På hver nye prosess ble spawnet og avsluttet i systemet, Steam-klienten sender automatisk en forespørsel som inneholder alle spillene du spiller nå - denne måten dampnettet kan beregne timer og gjøre oppgavelappene slipp. Men dampnettverket teller tiden din du spiller med ett sekunds intervall, og sende en ny forespørsel nullstiller gjeldende status. Hvis du kom inn/dreper ny prosess hvert 0,5 sekunder, vil du aldri slippe noe kort fordi hver 0. andre dampklient vil sende en ny forespørsel, og et dampnettverk vil aldri telle selv ett sekund av spilletiden. Dessuten på grunn av hvordan operativsystemet fungerer, er det faktisk ganske vanlig å se at nye prosesser blir oppstått/avsluttet uten at du gjør noe, selv så selv om du ikke gjør noe på PCen din - det er mange prosesser som fortsatt arbeider i bakgrunnen, og som avslutter andre prosesser hele tiden. Idle master er basert på dampklienten, så denne mekanismen påvirker deg hvis du bruker den.
+
+ASF er ikke basert på dampklient, og har sin egen implementering av dampklienter. Takket være det, hva ASF gjør, er det ikke å gyte noen prosesser, men sender faktisk en virkelig forespørsel om damp nettverk som vi begynte å spille et spill. Dette er samme forespørsel som skulle sendes av dampklient, men fordi vi har kontroll over ASF-damp klienten, trenger vi ikke sette i gang nye prosesser, og vi er ikke som etterligner dampklient etter å ha sendt forespørsel om hver prosessendring, så mekanismen som forklares ovenfor påvirker oss ikke. Takket være det er aldri at vi avbryter ett annet intervall på dampnettsiden, og det øker driftshastigheten vår.
+
+---
+
+### Men er forskjellen virkelig merkbar?
+
+Nr. Avbruddene som skjer med normal dampklient og inaktiv mester har ubetydelig effekt på kortfallene, Det er derfor ingen merkbar forskjell som vil gjøre ASF bedre.
+
+However, there **is** a difference, and you can clearly notice that, as depending on how busy your OS is, cards **will** drop faster, from a few seconds to even a few minutes, if you're extremely unlucky. Selv om jeg ikke ville vurdere å bruke ASF bare fordi det slipper kort fortere, siden både ASF og Idle Master blir påvirket av hvordan steam nett fungerer. ASF reagerer bare med dampnettet mer effektivt. Idle Master kan ikke styre hva damp klienten faktisk gjør (det er ikke inaktiv masterfeil, men damp klienten selv).
+
+---
+
+### Kan ASF gård ha flere partier på en gang?
+
+**Ja**, selv om ASF vet bedre når man skal bruke funksjonen, basert på valgte **[oppgavelapper Oppgavealgoritmen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Kortfall slippes når man jordbruker flere spill på nær null, dette er grunnen til at ASF bruker flere spill som oppdrett utelukkende for timer for å overvinne `HoursUntilCardDrops` raskere, i opptil `32` -spill på en gang. Dette er også grunnen til at du bør fokusere på konfigurasjonsdelen av ASF, og la algoritmer bestemme hva som er den beste måten å nå målet på – det du synes er riktig, er ikke nødvendigvis riktig i virkeligheten, så vil det på en gang ikke gi deg noen kortslipp.
+
+---
+
+### Kan ASF hoppe over spill raskt?
+
+**Ingen**, ASF støtter ikke og oppfordrer verken bruk av **[Steam glitches](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance#steam-glitches)**.
+
+---
+
+### Kan ASF automatisk spille hvert spill i X timer før oppgavelapper legges til?
+
+**Ingen**, hele punktet for Steam-kortsystemendringen var å kjempe med falsk statistikk og spøkelse av spillere. ASF vil ikke bidra til at det ikke er planlagt mer enn nødvendig, tilføyelse av en slik funksjon, og vil ikke skje. Hvis du får kortdråper på vanlig måte, vil ASF dyrke dem så snart som mulig.
+
+---
+
+### Kan jeg spille et spill mens ASF er bonde?
+
+**No**. ASF i motsetning til IM, har en uavhengig Steam-klient, og Steam-nettverk tillater bare **en Steam-klient på en tid** for å spille et spill. Du kan imidlertid koble fra ASF når du liker ved å starte et spill (og klikke "OK" når du spør om Steam-nettverket bør koble fra andre klienter) - ASF vil da vente til du er ferdig med å spille, og gjenoppta prosessen etterpå. Alternativt kan du fortsatt spille i frakoblet modus når du vil, hvis det er tilfredsstillende for deg.
+
+Husk at oppgavelappene mister raten når flere partier spilles nær 0 likevel. derfor finnes det ikke direkte fordeler av å kunne gjøre det med IM, mens det er en stor fordel med ingen forstyrring av andre spill som lanseres med ASF, som er helt avgjørende. . VAC-viser.
+
+---
+
+## Sikkerhet / Personvern / VAC / Utestengelser / Tjenester
+
+---
+
+### Kan jeg få forbud mot VAC til å bruke denne?
+
+Nei, det er ikke mulig fordi ASF (unlike Idle Master eller SAM) ikke forstyrrer på noen måte med dampklient eller prosessene. Det er fysisk umulig å få VAC forbud for å bruke ASF, selv når man leker på sikrede servere mens ASF kjører - dette er fordi **ASF ikke engang krever at Steam-klient installeres i hele** for å kunne fungere som de skal. ASF er ett av de bare få oppdrettsprogrammene som i dag kan garantere at VAC-gratis.
+
+---
+
+### Kan du bruke ASF forhindre meg å spille på VAC-sikrede servere, som oppgitt **[her](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**?
+
+ASF krever ikke at Steam-klienten kjører eller til og med installeres i det hele tatt. Ifølge dette begrepet skal det **ikke** forårsake VACrelaterte spørsmål. fordi ASF garanterer mangel på forstyrrende Steam-klient og alle dens prosesser - dette er hovedpunktet når vi snakker om VAC-free garantier som ASF tilbyr.
+
+Ifølge brukere og beste av min kunnskap er dette akkurat nå. siden ingen rapporterte eventuelle problemer som er angitt i koblingen ovenfor mens du bruker ASF. Vi kunne ikke reprodusere problemet ovenfor med ASF også, mens vi tydelig reproduserer det med Idle Master.
+
+Husk imidlertid at ventil fremdeles kan legge ASF til svartelisten på et bestemt tidspunkt, men det er helt tull som selv om de gjør det, du kan fortsatt spille VAC-sikrede spill fra PC'en din, og du kan bruke ASF samtidig . . på serveren din, så jeg er ganske sikker på at de vet veldig bra at ASF ikke bør være en mistenkt VAC-viser, De vil ikke gjøre våre løgn hardere ved å svarteliste ASF uten grunn. Men i verste fall vil du ikke være i stand til å spille, som angitt over, Siden VAC- fri garanti for ASF fortsatt er her uavhengig om Steam blacklists ASF-binær, eller ikke (og kan fortsatt starte ASF på en annen maskin uten at Steam-klienten blir installert i det hele tatt). Nå er det ikke behov for å gjøre noe av det, og la oss håpe det holder seg slik.
+
+---
+
+### Er det trygt?
+
+Hvis du spør om ASF er sikker som programvare, noe som betyr at det ikke vil forårsake noen skade på datamaskinen din, vil ikke stjele dine private data, installere virus eller andre ting som det - det er trygt. ASF er fri for malware, stealing, cryptocurrency miners og hvilken som helst (og alle) annen tvilsom kan anses som skadelige eller uønskede av brukeren. I tillegg til at vi har en dedikert **[fjernkommunikasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** -delen som dekker våre retningslinjer for personvern og ASF-oppførsel som går utover det du konfigurerte programmet selv å gjøre.
+
+Vår kode er åpen kildekode, og distribuerte binarer utarbeides alltid fra **[offentlig tilgjengelige kilder](https://en.wikipedia.org/wiki/Open-source_software)** av **[automatiserte og klarerte kontinuerlige integrasjonssystemer](https://en.wikipedia.org/wiki/Build_automation)**, og ikke engang utviklere selv. Hver versjon er reproduserbar av vårt build-skript og vil resultere i nøyaktig samme kode som **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binær). Hvis du av hvilken som helst grunn ikke stoler på bygningene våre, kan du alltid kompilere og bruke ASF fra kilden, inkludert alle biblioteker som ASF er i bruk (som SteamKit2), som er åpen kildekode også.
+
+Det er imidlertid hele tiden tillit til utvikler(ne) av søknaden din, så du bør avgjøre deg selv om du anser å være sikker eller ikke, og potensielt støtte beslutningen med tekniske argumenter beskrevet ovenfor. Ikke blindt tro på noe bare fordi jeg sa det - sjekk deg selv siden det er eneste måten å gjøre deg sikker på.
+
+---
+
+### Kan jeg bli utestengt for dette?
+
+For å svare på det spørsmålet, bør vi se nærmere på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam forbyr ikke ved bruk av flere kontoer, faktisk **[tillater det](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** , som innebærer at du kan bruke samme mobilautentisering på mer enn én konto. Det det det det derimot ikke tillater er, er å dele kontoer med andre personer, men det gjør vi ikke.
+
+Det eneste virkelige punktet som behandler ASF er følgende:
+> Du kan ikke bruke Cheat, automatiseringsprogramvare (botter), mods, hacks eller andre uautoriserte tredjeparts programvare, for å modifisere eller automatisere noen prosess for "Subscription Marketplace".
+
+Spørsmålet er hva som faktisk skjer med Subscription Marketplace . Som vi leser:
+
+> Et eksempel på et abonnement på markedet er Steam Community Market
+
+Vi endrer ikke eller automatiserer markedsprosessen for abonnementsplassering, hvis vi etter abonnementsmarkedsplassen forstår vi damp eller damp butikken. Likevel...
+
+> Ventiler kan avbryte kontoen eller alle bestemte abonnement(er) når som helst i tilfelle (a) ventiler slutter å gi slike abonnementer til samme sted generelt, eller (b) du bryter alle vilkår for denne avtalen (inkludert eventuelle abonnementsvilkår eller regler for bruk).
+
+Som for hver Steam-programvare, ASF er ikke godkjent av Radiatortermostat og jeg kan ikke garantere at du ikke blir suspendert hvis Radiatortermostat plutselig bestemmer at de utestenger kontoer som bruker ASF nå. Det er svært usannsynlig å tenke på at ASF brukes på mer enn noen få millioner av Steam-kontoer. men likevel en mulighet, uavhengig av faktisk sannsynlighet.
+
+Spesielt fordi:
+> Når det gjelder alle abonnementer, innhold og tjenester som ikke er bestilt av Radiatortermostat, Radiatortermostaten viser ikke noe tilsvarende tredjeparts innhold som er tilgjengelig på Steam eller gjennom andre kilder. Ventiler påtar seg ikke ansvar eller ansvar for slikt tredjepartsinnhold. En programvare for anvendelse fra tredjeparter kan imidlertid brukes av bedrifter til forretningsformål. du kan kun få slik programvare via Steam til privat privat bruk.
+
+Ventilen anerkjenner imidlertid tydelig "Steam idlers" og den er som nevnt i **[her](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, så hvis du spurte meg, Jeg er ganske sikker på at hvis de ikke var klare med dem, ville de allerede gjøre noe i stedet for å peke på at de kunne forårsake problemer VAC-vise. Hovedordet her er **Steam** idlers, for eksempel ASF og ikke **spill** -idlere.
+
+Vær oppmerksom på at over bare er vår tolkning av **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** og ulike punkter - ASF er lisensiert under Apache 2. Lisens, som tydelig sier:
 
 ```
 Unless required by applicable law or agreed to in writing, software
@@ -268,392 +268,392 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 ```
 
-You're using this software at your own risk. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
+Du bruker denne programvaren på egen risiko. Det er svært usannsynlig at du kan bli forbudt på det, men hvis du gjør det, kan du bare skylde på det.
 
 ---
 
-### Did anybody get banned for it?
+### Ble noen utestengt for det?
 
-**Yes**, we had at least a few incidents so far that resulted in some kind of Steam suspension. Whether ASF itself was the root cause or not is entirely different story that we'll probably never get to know.
+**Ja**hadde vi minst en del hendelser som til nå resulterte i en slags Steam-suspensjon. Og om ASF selv var rotårsaken eller ikke er helt annen historie som vi sannsynligvis aldri blir kjent med.
 
-First case involved a guy with over 1000+ bots getting trade banned (together with all bots), most likely due to excessive usage of `loot ASF` executed on all bots at once, or other suspicious one-side amount of trades in a very short time.
+Første tilfelle involverte en fyr med over 1000 + botter og får forbudt handel (sammen med alle botter), mest sannsynlig på grunn av overdreven bruk av `loot ASF` utført på alle bots samtidig, eller andre mistenkelige engangseffekter med handel i løpet av kort tid.
 
-> Hello XXX, Thank you for contacting Steam Support. It looks like this account was used to manage a network of bot accounts. Botting is a violation of the Steam Subscriber Agreement.
+> Hei XXX, Takk for at du kontaktet Steam støtte Det ser ut som denne kontoen ble brukt til å håndtere et nettverk av bot kontoer. Flytting bryter med Steam-abonnenten.
 
-Please, use some common sense and don't assume that you can do such crazy things only because ASF allows you to do that. Doing `loot ASF` on over 1k of bots can be easily considered a **[DDoS](https://en.wikipedia.org/wiki/DDoS)** attack, and personally I'm not shocked that somebody got banned for such a thing. Keep minimum of fair use in regards to Steam service, and **most likely** you'll be fine.
+Vennligst bruk noen fornuft og ikke anta at du kan gjøre såpass gal ting bare fordi ASF lar deg gjøre det. Å gjøre `loot ASF` på over 1k av bots kan enkelt betraktes som en **[DDoS](https://en.wikipedia.org/wiki/DDoS)** angrep, Jeg er selv ikke sjokkert over at noen ble forbudt for en slik ting. Behold minimum greit bruk i forhold til Steam-tjenesten, og **er mest sannsynlig** vil du være fin.
 
-Second case involved a guy with 170+ bots getting banned during Steam's 2017 Winter Sale.
+Andre tilfelle involverte en fyr med 170+ botter som fikk utestengelse under Steams salg 2017 Winter Sale.
 
-> Your account was blocked for violation of the agreement of the subscriber Steam. Judging by the exchanges and other factors, this account was used to illegally collect collectible cards on Steam, as well as related and not only commercial activities. The account has been permanently blocked and Steam Support can not provide additional support on this issue.
+> Kontoen din ble blokkert for brudd på avtalen om abonnentens Steam. Ved å dømme av utvekslinger og andre faktorer, ble denne kontoen brukt til ulovlig innsamling av samlingskort på Steam, så vel som relatert og ikke bare næringsvirksomhet. Kontoen er permanent blokkert, og Steam-støtte kan ikke gi ytterligere støtte på dette problemet.
 
-This case is once again very hard to analyze, because of vague response from Steam support that barely offers any details. Based on my personal thoughts, this user probably exchanged Steam cards for some kind of money (level up bot?) or in some other way tried to cash out on Steam. In case you were unaware, this is also illegal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
+Denne saken er igjen svært vanskelig å analysere, på grunn av uklar respons fra Steam støtte som knapt tilbyr noen detaljer. Basert på min personlige tankegang utvekslet denne brukeren Steam-kort for noen typer penger (havn i en bot? eller på annen måte prøvde å kontante ut på Steam. I tilfelle du var uskyldig vil dette også være ulovlig i følge **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Vi har ikke mulighet til å fortelle deg hva du kan gjøre med handelskortene innhentet gjennom ASF - men den aktuelle brukeren klarte ikke bare å lage distinksjoner med dem.
 
-Third case involved user with 120+ bots being banned for breach of **[Steam online conduct](https://store.steampowered.com/online_conduct?l=english)**.
+Tredje tilfelle involverte bruker med 120+ bots som er forbudt for brudd på **[Steam online conduct](https://store.steampowered.com/online_conduct?l=english)**.
 
-> Hello XXX, Thank you for contacting Steam Support. This and other accounts were used for flooding our network infrastructure, which is a violation of Steam online conduct. The account has been permanently blocked and Steam Support can not provide additional support on this issue.
+> Hei XXX, Takk for at du kontaktet Steam støtte Dette og andre regnskap er benyttet for flom nettinfrastrukturen vår, noe som bryter med Steam på nett. Kontoen er permanent blokkert, og Steam-støtte kan ikke gi ytterligere støtte på dette problemet.
 
-This case is a bit easier to analyze because of extra details provided by the user. Apparently the user was using **a very outdated ASF version** that included a bug causing ASF to send excessive number of requests to Steam servers. The bug itself did not exist at first but was activated due to Steam breaking change that was fixed in future version. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**. Software is written by humans, and humans tend to make mistakes. If the mistake has a global scope, it's quickly being patched up and released to all users as a bugfix. Valve won't suddenly ban over a million of ASF users due to my mistake, for obvious reasons. However, if you intentionally resign from using up-to-date ASF, then by definition you're in a very small minority of users that are **exposed to incidents like these** due to **no support**, as there is nobody watching over your outdated version of ASF, nobody fixing it and nobody ensuring that you won't get outright banned by just launching it. **Please use up-to-date software**, not only ASF, but all other applications as well.
+Dette tilfellet er litt enklere å analysere på grunn av ekstra detaljer fra brukeren. Det tilsynelatende var at brukeren brukte **en svært utdatert ASF-versjon** som inkluderte en feil som forårsaket ASF for å sende overdrevent antall forespørsler til Steam-tjenere. Feilen fantes ikke ved første gang, men ble aktivert på grunn av Steam-brytningsendring som ble løst i fremtidig versjon. **ASF støttes kun i [nyeste stabile versjon](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) utgitt på GitHub**. Programvare er skrevet av mennesker, og mennesker har en tendens til å gjøre feil. Hvis feilen har et globalt omfang, blir den raskt patchet opp og gitt ut til alle brukerne som en bugfix. Radiatortermostaten vil på grunn av feil, ikke med over en million AF-brukere plutselig forby over en million av Aforbundet av opplagte årsaker. Hvis du med vilje fraskriver deg fra å bruke oppdaterte ASF, deretter er du i et svært lite mindretall av brukere som er **eksponert for hendelser som denne** på grunn av **uten støtte**, siden det ikke ser på noen over din utdaterte versjon av ASF, ingen som fikser det og ingen påser at du ikke kommer til å fengsle utestengt ved bare å åpne det. **Vennligst bruk oppdatert programvare**, ikke bare ASF, men alle andre applikasjoner også.
 
-The most recent case happened around June of 2021, according to the user:
+Siste tilfelle skjedde rundt juni 2021, ifølge brukeren:
 
-> Using your program, I have been making booster packages with 28 accounts for 3 years and with 128 accounts for the last 6 months. I was online with maximum 15 accounts simultaneously to make booster packs and send them to the main account. Last month, I increased the number of online accounts simultaneously to 20, and 1 week after that, all of my accounts were banned. This email is not to blame you, on the contrary, I was always aware of the consequences. I wanted you to know what types of behavior result in a permanent ban.
+> Med bruk av programmet har jeg foretatt en boosterpakke med 28 regninger i 3 år og med 128 utgjør de siste 6 månedene. Jeg var på nett med maksimalt 15 kontoer samtidig som jeg skulle lage boosterpakker, og sende dem til hovedkontoen. I forrige måned økte jeg antall nettbaserte kontoer samtidig til 20 og 1 uke etter at alle kontoer ble utestengt. Denne eposten er ikke til å gi dere, tvert i mot var jeg alltid kjent med konsekvensene. Jeg ville at dere skulle vite hvilke typer adferd som resulterer i en permanent forbud.
 
-It's hard to say whether increase in concurrent accounts online was the direct reason for the ban, I wouldn't count on that, instead I believe that the number of accounts alone was the main culprit, increased concurrency of online accounts probably just drew attention to the user in question, as he clearly had far more bots than our recommendation.
-
----
-
-All of the incidents above have one thing in common - ASF is just a tool and it's **your** decision how you're going to make use of it. You do not get banned for using ASF directly, but for **how** you're using it. It can be a helper tool farming just one single account, or a massive farming network made from thousands of bots. In any case, I'm not offering legal advice, and you should decide yourself about your ASF usage in the first place. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
-
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendation and decided that they know better than us how many bots they can run. Whether it's just a coincidence or some actual factor, that's up to you to decide. I'm not offering any legal advice, only giving you my thoughts that you can find useful, or disregard them entirely and operate only on facts linked above.
+Det er vanskelig å si om økning i samtidige kontoer er den direkte årsaken til utestengelsen, Det ville jeg ikke telle til, istedet mener jeg at regnskapstall alene var hovedkularen, økte konsoller med nettbaserte kontoer førte sannsynligvis bare til at brukeren ble bedt om det, fordi han klart hadde langt flere bots enn anbefalingen.
 
 ---
 
-### What privacy information ASF discloses?
+All of the incidents above have one thing in common - ASF is just a tool and it's **your** decision how you're going to make use of it. Du blir ikke utestengt for å bruke ASF direkte, men for **hvordan** du bruker det. Det kan være ett redskap for hjelpere, bare én enkelt konto, eller et massivt oppdrettsnettverk laget av tusenvis av boter. Jeg tilbyr uansett ikke råd og du bør avgjøre om du skal bruke ASF i det første stedet. Jeg gjemmer ikke noe informasjon som kan hjelpe deg, f.eks. det faktum at ASF fikk noen personer forbudt (og i hvilken kontekst), siden jeg ikke har noen grunn til å - Det er ditt valg hva du vil gjøre med den informasjonen.
 
-You can find detailed explanation in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. You should review it if you care about your privacy, e.g. if you're wondering why accounts being used in ASF are joining our Steam group. ASF doesn't collect any sensitive information, and doesn't share it with any third-parties.
-
----
-
-## Misc
+Hvis du spør meg - bruk noe til felles, unngå å eie flere bots enn anbefalingen, ikke send hundrevis av fag samtidig. Alltid bruk oppdatert ASF versjon og du _skal_ være fin. Hver enkelt hendelse av denne naturen for **eller en eller annen grunn tilsier alltid** til mennesker som har sett bort fra vår anbefaling og bestemt at de vet bedre enn oss hvor mange botter de kan kjøre. Enten det bare er en tilfeldighet eller en faktisk faktor, er det opp til deg å bestemme. Jeg tilbyr ingen juridisk rådgivning, og bare tanker som du kan ha om nyttig, eller ser bort fra dem helt og opererer bare på fakta som er koblet ovenfor.
 
 ---
 
-### I'm using unsupported OS such as 32-bit Windows, can I still use the latest version of ASF?
+### Hvilken personverninformasjon ASF opplysninger?
 
-Yes, and that version is not unsupported in any way, just not officially built. Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF doesn't have any strong dependency upon the OS, and it can work anywhere where you can get a working .NET runtime, which includes 32-bit Windows, even if there is no `win-x86` OS-specific package from us.
-
----
-
-### ASF is great! Can I make a donation?
-
-Yes, and we're very happy to hear that you're enjoying our project! You can find various donation possibilities under every **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and also **[on the main page](https://github.com/JustArchiNET/ArchiSteamFarm)**. It's nice to note that in addition to generic money donations we also accept Steam items, so nothing is stopping you from donating skins, keys or a small part of the cards that you've farmed with ASF if you'd like to. Thank you in advance for your generosity!
+Du finner en detaljert forklaring i Avsnitt **[for fjernkommunikasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** Du bør gjennomgå det hvis du bryr deg om personvernet ditt, for eksempel hvis du lurer på hvorfor kontoer som brukes i ASF blir med i vår Steam-gruppe. ASF samler ikke inn noen sensitiv informasjon, og deler den ikke med noen tredjepart.
 
 ---
 
-### I'm using Steam parental PIN to protect my account, do I need to input it somewhere?
-
-Yes, you must set it in `SteamParentalCode` bot config property. This is mainly because ASF does access many protected parts of your Steam account and it's impossible for ASF to operate without it.
+## Diverse
 
 ---
 
-### I don't want ASF to farm any games by default, yet I want to use extra ASF features. Is this possible?
+### Jeg bruker ustøttet OS som 32-biters Windows, kan jeg fortsatt bruke siste versjon av ASF?
 
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. This will allow you to `resume` it during runtime.
-
-If you want to completely disable cards farming module and ensure that it'll never run without you explicitly telling it otherwise, then we recommend to set `FarmPriorityQueueOnly` in bot's `FarmingPreferences`, which instead of just pausing it, will disable the farming completely until you add the games to idle priority queue yourself.
-
-With cards farming module paused/disabled, you can make use of extra ASF features, such as `GamesPlayedWhileIdle`.
+Ja, og den versjonen støttes ikke på noen måte, bare ikke offisielt bygget. Sjekk ut **[kompatibilitet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** seksjonen for generisk variant. ASF har ingen sterk avhengighet av OS, og den kan jobbe hvor som helst der du får til. ET kjøretid, som inkluderer 32-bit Windows, selv om det ikke finnes noen `win-x86` OS-spesifikk pakke fra oss.
 
 ---
 
-### Can ASF minimize to tray?
+### ASF er god! Kan jeg gi en donasjon?
 
-ASF is a console app, there is no window to be minimized, because window is created for you by your OS. You can however use any third-party tool capable of doing so, such as **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[screen](https://linux.die.net/man/1/screen)** for Linux/macOS. Those are only examples, there are many other apps with similar functionality.
-
----
-
-### Does using ASF preserve eligibility for receiving booster packs?
-
-**Yes**. ASF is using the same method to log in to Steam network as the official client, therefore it also preserves ability to receive booster packs for accounts that are being used in ASF. Moreover, preserving that ability doesn't even require logging in into Steam community, so you can safely use `OnlineStatus` in `Offline` setting if you'd like to.
+Ja, og vi er svært glade for å høre at du har glede av prosjektet vårt! Du finner forskjellige donasjonsmuligheter under hver **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** og også **[på hovedsiden](https://github.com/JustArchiNET/ArchiSteamFarm)**. Det er hyggelig å merke seg at vi i tillegg til generiske pengedonasjoner også aksepterer Steam items, Så ingenting skal hindre deg i å donere skall, nøkler eller en liten del av kortene som du har kjøpt med ASF hvis du ønsker det. Takk på forhånd for din sjenerøsitet!
 
 ---
 
-### Is there any way to communicate with ASF?
+### Jeg bruker Steam foreldrePIN for å beskytte kontoen min, må jeg skrive inn noe sted?
 
-Yes, through several different ways. Check out **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** section for more info.
-
----
-
-### I'd like to help with ASF translation, what do I need to do?
-
-Thank you for your interest! You can find all details in our **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** section.
+Ja, du må sette det i `SteamParentalCode` bot konfigurasjonsegenskapen. Dette er hovedsakelig fordi ASF har tilgang til mange beskyttede deler av Steam-kontoen din og det er umulig for ASF å operere uten den.
 
 ---
 
-### I have only one (main) account added to ASF, can I still issue commands through steam chat?
+### Jeg ønsker ikke ASF å bruke noen spill som standard, men jeg ønsker å bruke ekstra ASF-funksjoner. Er dette mulig?
 
-**Yes**, it's explained in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** section. You can do so through Steam group chat, although using **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** could be easier for you.
+Ja, hvis du bare vil starte ASF med pausede oppgavelapper oppdrett, modul du kan angi `FarmingPausedByStandard` i `FarmingPreferences` bot config property for å oppnå det. This will allow you to `resume` it during runtime.
 
----
+Hvis du vil deaktivere kortoppdrett modulen fullstendig, og sørger for at den aldri vil kjøre uten å eksplisitt fortelle den annerledes. deretter anbefaler vi å angi `FarmPriorityQueueOnly` i bot's `FarmingPreferences`, som i stedet for bare pauser den, vil deaktivere gården helt inntil du legger til spillene i uvirksom prioritert kø selv.
 
-### ASF seems to be working, but I'm not receiving any card drops!
-
-Cards farming rate differs from game to game, as you can read in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. It takes a while, usually **several hours per game**, and you shouldn't expect cards to drop in a few minutes since launching a program. If you can see that ASF actively checks cards status, and switches the game after current one is fully farmed, then everything works fine. It's possible that you've enabled an option such as `DismissInventoryNotifications` of `BotBehaviour` which automatically dismisses inventory notifications. Check out **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for details.
+Med oppgavelappdriftsmodulen pauset/deaktivert, kan du bruke ekstra ASF-funksjoner, som `GamesPlayedWhileIdle`.
 
 ---
 
-### How to completely stop ASF process for my account?
+### Kan ASF minimere oppføringen?
 
-Simply shutdown the ASF process, for example by clicking [X] on Windows. If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
-
----
-
-### How many bots can I run with ASF?
-
-ASF as a program doesn't have any hard upper limit of bot instances, so you can run as much as you have memory on your machine, however, you're still being limited by the Steam network and other Steam services. Currently you can run up to 100-200 bots with a single IP and a single ASF instance. It's possible to run more bots with more IPs and more ASF instances, by working around IP limitations. Keep in mind that if you're using that big amount of bots, you should control their number yourself, such as making sure that all of them in fact are logging in and working at the same time. ASF was not tweaked for that huge number of bots, and the general rule applies that **the more bots you have, the more issues you'll encounter**. Also notice that the limit above in general depends on many internal factors, it's approximation rather than a strict limit - you will most likely be able to run more/less bots than specified above.
-
-ASF team suggests **owning** up to **10 Steam accounts in total**, and therefore also running up to **10 bots in total**. Anything above is not supported and done at your own risk, against our suggestion made here. This recommendation is based on internal Valve guidelines, as well as our own suggestions. Whether you're going to comply with this rule or not is your choice, ASF as a tool will not go against your own will, even if it'll result in your Steam accounts being suspended for doing so. Therefore, ASF will display you a warning if you'll go above what we recommend, but still allow you to run anything you want at your own risk and lack of our support.
+ASF er en konsollapp, det er ikke noe vindu som kan bli minimert, fordi OSs vindu lages for deg. Du kan imidlertid bruke et tredjepartsverktøy som kan gjøre dette, for eksempel **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[skjerm](https://linux.die.net/man/1/screen)** for Linux/macOS. Dette er bare eksempler, det finnes mange andre apper med liknende funksjonalitet.
 
 ---
 
-### Can I run more ASF instances then?
+### Hvis du bruker ASF, bevarer du muligheten for å motta boosterpakker?
 
-You can run as many ASF instances on one machine as you like, assuming every instance has its own directory and its own configs, and account used in one instance is not used in another one. However, ask yourself why you want to do that. ASF is optimized to handle more than a hundred of accounts at the same time, and launching that hundred of bots in their own ASF instances degrades performance, takes more OS resources (such as CPU and memory), and causes a potential synchronization issues between standalone ASF instances, as ASF is forced to share its limiters with other instances.
-
-Therefore, my **strong suggestion** is, always run maximum of one ASF instance per one IP/interface. If you have more IPs/interfaces, by all means you can run more ASF instances, with every instance using its own IP/interface or unique `WebProxy` setting. If you don't, launching more ASF instances is totally pointless, as you won't gain anything from launching more than 1 instance per a single IP/interface. Steam will not magically allow you to run more bots just because you've launched them in another ASF instance, and ASF doesn't limit you to begin with.
-
-Of course, there are still valid use cases for multiple ASF instances on the same network interface, such as hosting ASF service for your friends with each friend having its own unique ASF instance in order to guarantee isolation between bots and even the ASF processes themselves, however, you're not circumventing any Steam limitations this way, that's entirely different purpose.
+**Ja**. ASF bruker samme metode for å logge inn på Steam nettverk som den offisielle kunden, Det bevarer derfor også muligheten til å motta boosterpakker med konti som brukes i ASF. Dessuten krever ikke hensynet til å fornye evnen innlemme i Steam-samfunnet, så du trygt kan bruke `OnlineStatus` i `Tilkoblet` hvis du ønsker det.
 
 ---
 
-### What is the meaning of status when redeeming a key?
+### Er det noen måte å kommunisere med ASF?
 
-Status indicates how given redeem attempt turned out. There are many different statuses possible, most common ones include:
-
-| Status                  | Description                                                                                                                                                                                                                    |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| NoDetail                | "OK" status indicating success - the key was successfully redemeed.                                                                                                                                                            |
-| Timeout                 | Steam network didn't respond in given time, we don't know if the key was redeemed, or not (most likely was, but you can try again).                                                                                            |
-| BadActivationCode       | The provided key is invalid (not recognized as any valid key by Steam network).                                                                                                                                                |
-| DuplicateActivationCode | The provided key was already redeemed by some other account, or revoked by developer/publisher.                                                                                                                                |
-| AlreadyPurchased        | Your account already owns `packageID` that is connected with this key. Keep in mind that this does not indicate whether the key is `DuplicateActivationCode` or not - only that it's valid and it wasn't used in this attempt. |
-| RestrictedCountry       | This is region-locked key and your account is not in the valid region that is permitted to redeem it.                                                                                                                          |
-| DoesNotOwnRequiredApp   | You can't redeem that key as you're missing some other app - mainly base game when you're attempting to redeem DLC package.                                                                                                    |
-| RateLimited             | You made too many redeem attempts and your account was temporarily blocked. Try again in an hour.                                                                                                                              |
+Ja, gjennom flere ulike måter. Sjekk **[kommandoer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** -seksjonen for mer info.
 
 ---
 
-### Are you affiliated with any cards farming/idling service?
+### Jeg vil hjelpe med ASF-oversettelse, hva trenger jeg å gjøre?
 
-**No**. ASF is not affiliated with any service and all such claims are false. Your Steam account is your property and you can use your account in whatever way you wish, but Valve clearly stated in **[official ToS](https://store.steampowered.com/subscriber_agreement)** that:
-
-> You are responsible for the confidentiality of your login and password and for the security of your computer system. Valve is not responsible for the use of your password and Account or for all of the communication and activity on Steam that results from use of your login name and password by you, or by any person to whom you may have intentionally or by negligence disclosed your login and/or password in violation of this confidentiality provision.
-
-ASF is licensed on liberal Apache 2.0 License, which allows other developers to further integrate ASF with their own projects and services legally. However, such third-party projects utilizing ASF are not guaranteed to be secure, reviewed, appropriate or legal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. If you want to know our opinion, **we strongly encourage you to NOT share ANY of your account details with third-party services**. If such service turns out to be a **typical scam**, you'll be left alone with the problem, most likely without your Steam account and ASF won't take any responsibility for third-party services claiming to be safe and secure, because ASF team did not authorize neither reviewed any of those. In other words, **you're using them at your own risk, against our suggestion made above**.
-
-In addition to that, official **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** clearly states that:
-
-> You may not reveal, share or otherwise allow others to use your password or Account except as otherwise specifically authorized by Valve.
-
-It's your account and your choice. Just don't say that nobody warned you. ASF as a program meets all rules mentioned above, as you're not sharing your account details with anyone, and you're using the program for your own personal use, but any other "cards farming service" does require from you your account credentials, so it also violates the rule above (actually several of them). Like with **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** evaluation, we're not offering any legal advice, and you should decide yourself if you want to use those services, or not - according to us **it directly violates [Steam ToS](https://store.steampowered.com/subscriber_agreement)** and may result in suspension if Valve finds out. Like pointed out above, **we strongly recommend to NOT use any of such services**.
+Takk for din interesse! Du kan finne alle detaljene i vår **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** del.
 
 ---
 
-## Issues
+### Jeg har bare en (hoved) konto lagt til ASF, kan jeg likevel utstede kommandoer gjennom dampchat?
+
+**Ja**, den er forklart i **[kommandoer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** seksjonen. Du kan gjøre det ved å bruke Steam gruppe-chat, selv om du bruker **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** kan bli enklere for deg.
 
 ---
 
-### One of my games is being farmed for more than 10 hours now, but I still didn't get any cards from it!
+### ASF ser ut til å fungere, men jeg mottar ingen kortdrops!
 
-The reason for that could be related to known issue of Steam, which happens when you have two licenses for the same game, one of which has card drops limited. This usually happens when you activate game for free during a mass giveaway on Steam, and then activate a key for the same game (but without limitations), e.g. from a paid bundle. If such situation happens, Steam reports on badge page that game still has cards to drop, but no matter how much you play the game - cards will never drop due to free license on your account. Since it's not an ASF issue, but a Steam one, we can't somehow circumvent it on ASF's side, and you need to solve it yourself.
-
-There are two ways to solve the issue. Firstly, you can blacklist this game in ASF, either with `fbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. This will prevent ASF from trying to farm cards from this game, but will not solve the underlying issue which prevents you from obtaining card drops from the affected game. Secondly, you can use Steam support self-service tool to remove free license from your account, leaving only full license that includes the card drops. In order to do so, firstly visit your **[licenses and product key activations](https://store.steampowered.com/account/licenses)** page and locate both free and paid license for the affected game. Usually it's fairly easy - both have similar name, but free one has "limited free promotional package" or other "promo" in the license name, plus "complimentary" in "acquisition method" field. Sometimes it might be more tricky, for example if free package was in some bundle and has a different name. If you have found two licenses like that - then it's indeed the issue described here, and you can safely remove free license without losing the game.
-
-In order to remove the free license from your account, visit **[Steam support page](https://help.steampowered.com/wizard/HelpWithGame)** and put the affected game name into the search field, the game should be available in "products" section, click on it. Alternatively, you can just use `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` link and replace `<appID>` with appID of the game that causes troubles. Afterwards, click on "I want to permanently remove this game from my account" and then select the faulty free license that you've found above, usually the one with "limited free promotional package" in the name (or similar). After removal of the free license, ASF should be able to drop cards from the affected game without issues, you should restart the farming operation after the removal just to be sure that Steam picks up the right license this time.
+Oppdrett hastighet avviker fra spill til spill, som du kan lese i **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Det tar en stund, vanligvis **flere timer per spill**, oppgavelappen skal ikke slippe i løpet av noen få minutter siden programmet ble lansert Om du kan se at ASF aktivt sjekker kortstatusen, og brytere spillet etter at gjeldende er helt dyrket, så fungerer alt fint ut. Det er mulig at du har aktivert et alternativ som `DismissInventoryNotifications` av `BotBehaviour` som automatisk avviser inventarvarsler. Sjekk ut **[sin konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for detaljer.
 
 ---
 
-### ASF doesn't detect game `X` as available for farming, yet I know it includes Steam trading cards!
+### Hvordan helt stopper ASF-prosessen for min konto?
 
-There are two main reasons here. First and most obvious reason is the fact that you're referring to **Steam store** where given game is announced as card drops enabled game. This is **wrong** assumption, as it simply states that the game **has** card drops included, but not necessarily this function for that game is **enabled** right away. You can read more about this in **[official announcement](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
-
-In short, card drops icon in Steam store doesn't mean anything, check your **[badge pages](https://steamcommunity.com/my/badges)** for confirmation whether a game has card drops enabled or not - this is also what ASF is doing. If your game doesn't appear on the list as a game with cards possible to drop, then this game is **not** possible to farm, regardless of reason.
-
-Second issue is less obvious, and it's the situation when you can see that your game indeed is available with card drops on your badge page, yet it's not being farmed by ASF right away. Unless you're hitting some other bug, such as ASF being unable to check badge pages (described below), it's simply a cache effect and on ASF side Steam is still reporting outdated badges page. This issue should solve itself sooner or later, when cache gets invalidated. There is also no way to fix this on our side.
-
-Of course, all of that assumes that you're running ASF with default untouched settings, since you could also add this game to farming blacklist, use selected `FarmingPreferences` such as `FarmPriorityQueueOnly` or `SkipRefundableGames`, and so on.
+Bare skru av ASF-prosessen, for eksempel ved å klikke [X] i Windows. Hvis du i stedet ønsker å stoppe en bestemt bot ved ditt valg, men behold at andre kjører, ta en titt på `Aktivert` **[bot konfigurasjons egenskap](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, eller `stopp` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Dersom du i stedet ønsker å stoppe den automatiske jordbruksprosessen, men beholde ASF som kjører på kontoen din, deretter gjelder det feltet `FarmingPausedByStandard` alternativet `FarmingPreferences` i **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** og `pause` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** er for.
 
 ---
 
-### Why playtime of games farmed through ASF doesn't increase?
+### Hvor mange boter kan jeg løpe med ASF?
 
-It does, but **not in real-time**. Steam records your playtime in fixed intervals and schedules update for it, but you're not guaranteed to have it updated immediately the moment you quit the session, let alone during such. Just because the playtime isn't updated in real-time doesn't mean that it's not recorded, it's usually updated every 30 minutes or so.
+ASF som et program har ingen hard øvre grense i botten instanser, så du kan løpe så mye du har minnet på maskinen din, Men du er fortsatt begrenset av Steam-nettverket og andre Steam-tjenester. For tiden kan du løpe opp til 100-200 botter med én enkelt IP og én enkel ASF-forekomst. Det er mulig å kjøre flere botter med flere IP-adresser og flere ASF-tilfeller, ved å jobbe rundt IP-begrensninger. Husk at hvis du bruker en stor mengde bots, må du kontrollere tallet sitt selv. Som å sørge for at alle faktisk logger inn og arbeider samtidig. ASF ble ikke svekket for det enorme antallet botter, og hovedregelen gjelder at **de flere bots du har, jo flere problemer du vil støte på**. Man legger også merke til at grensen generelt avhenger av mange interne faktorer, det er ca. i stedet for en nøyaktig grense - du vil sannsynligvis kunne kjøre flere/mindre bots enn angitt ovenfor.
 
----
-
-### What is the difference between a warning and an error in the log?
-
-ASF writes to its log a bunch of information on various logging levels. Our objective is to explain **precisely** what ASF is doing, including what Steam issues it has to deal with, or other problems to overcome. Most of the time not everything is relevant, this is why we have two major levels being used in ASF in terms of problems - a warning level, and error level.
-
-General ASF rule is that warnings are **not** errors, therefore they should **not** be reported. A warning is an indicator to you that something potentially unwanted happen. Whether it was Steam not reacting, API throwing errors or your network connection being down - it's a warning, and it means we expected it to happen, so don't bother ASF development with it. Of course you're free to ask about them or get help by using our support, but you shouldn't assume that those are ASF errors worth reporting (unless we confirm otherwise).
-
-Errors on the other hand indicate a situation that should not happen, therefore they're worth reporting as long as you made sure that it's not you who is causing them. If it's a common situation that we expect to happen, then it'll be converted to a warning instead. Otherwise, it's possibly a bug that should be corrected, not silently ignored, assuming it's not a result of your own technical issue. For example, putting invalid content in `ASF.json` file will throw an error, as ASF won't be able to parse it, but it was you who put it there, so you should not report that error to us (unless you confirmed that ASF is wrong and your structure is in fact absolutely correct).
-
-In one TL;DR sentence - report errors, don't report warnings. You can still ask about warnings and receive help in our support sections.
+ASF team foreslår **owning** opp til **10 Steam-kontoer totalt**, og kjører derfor også opp til **10 botter totalt**. Alt over støttes ikke og gjøres for eget risiko, mot vårt forslag som er gjort her. Denne anbefalingen er basert på interne retningslinjer for ventiler, samt våre egne forslag. Om du skal følge denne regelen eller ikke er ditt valg, ASF som et verktøy vil ikke gå mot din egen vilje, selv om det vil føre til at Steam-kontoen din blir suspendert for å gjøre det. Derfor vil ASF vise deg en advarsel hvis du går over det vi anbefaler, men fortsatt la deg kjøre noe du vil ha på egen risiko og mangel på vår støtte.
 
 ---
 
-### ASF doesn't start, the program window closes immediately!
+### Kan jeg ha flere ASF-instanser da?
 
-In normal conditions, any ASF crash or exit will generate a `log.txt` in the program's directory for you to view, which can be used for finding the cause of that. In addition to that, a few last log files are also archived in `logs` directory, since the main `log.txt` file is overwritten with each ASF run.
+Du kan kjøre så mange ASF-forekomster på en maskin som du ønsker, forutsatt at hver instans har sin egen katalog og sine egne konfigurasjoner, og konto som brukes i én instans brukes ikke i en annen en. Spør deg imidlertid hvorfor du vil gjøre det. ASF er optimalisert for å kunne håndtere mer enn hundre kontoer samtidig, og som lanserer fra hundre botter i egne ASF-instanser bryter frem, tar flere OS-ressurser (som CPU og minne), og forårsaker en potensiell synkronisering problemer mellom frittstående ASF-tilfeller, Siden ASF tvinges til å dele sine grensebrytere med andre tilfeller.
 
-However, if even .NET runtime isn't able to boot on your machine, then `log.txt` will not be generated. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. Other common problems include trying to launch wrong ASF variant for your OS, or in other way missing native .NET runtime dependencies. If the console window closes too soon for you to read the message, then open independent console and launch ASF binary from there. For example on Windows, open ASF directory, hold `Shift`, right click inside the folder and choose "*open command window here*" (or *powershell*), then type into the console `.\ArchiSteamFarm.exe` and confirm with enter. This way you'll get precise message why ASF is not starting properly.
+Therefore, my **strong suggestion** is, always run maximum of one ASF instance per one IP/interface. Dersom du har flere IP/grensesnitt, så kan du likevel kjøre flere ASF-tilfeller, med hver forekomst bruker sin egen IP/interface eller unik `WebProxy` innstilling. Hvis du ikke gjør det, så lanserer du mer ASF-forekomster fullstendig mindre, siden du ikke får noe ved å starte mer enn 1 forekomst per enkelt IP/grensesnitt. På magisk vis vil Steam ikke la deg kjøre flere bots bare fordi du har lansert dem i en annen ASF-forekomst. og ASF begrenser deg ikke til å begynne med.
 
----
-
-### ASF is kicking my Steam Client session while I'm playing! / *This account is logged on another PC*
-
-This shows up as a message in Steam overlay that the account is being used somewhere else while you're playing. This issue can have two different reasons.
-
-One reason is caused by broken packages (games) that specifically don't hold a playing lock properly, yet expect that lock to be possesed by the client. An example of such package would be Skyrim SE. Your Steam client launches the game properly, but that game doesn't register itself as being used. Because of that, ASF sees that it's free to resume the process, which it does, and that kicks you out of Steam network, as Steam suddenly detects that the account is being used in another place.
-
-Second reason could come up if you're playing on your PC while ASF is waiting (especially on another machine) and you lose your network connection. In this case, Steam network marks you as offline and releases playing lock (like above), which triggers ASF (e.g. on another machine) into resuming farming. When your PC comes back online, Steam can't acquire playing lock anymore (that is now held by ASF, also similar to above) and shows the same message.
-
-Both causes on the ASF side are actually very hard to workaround, as ASF simply resumes farming once Steam network informs it that account is free to be used again. This is what is happening normally when you close the game, but with broken packages this can happen immediately, even if your game is still running. ASF has no way to know whether you got disconnected, stopped playing a game or that you're still playing a game that doesn't hold playing lock appropriately.
-
-The only proper solution to this problem is manually pausing your bot with `pause` before you start playing, and resuming it with `resume` once you're done. Alternatively you can just ignore the problem and act the same as if you played with offline Steam client.
+Selvsagt er det fortsatt gyldig brukstilfeller for flere ASF-forekomster på samme nettverksgrensesnitt, for eksempel å være vert for ASF-tjenester for dine venner med hver venn som har sin egen unike ASF-instans for å garantere isolasjon mellom bots og selv AF-prosessene selv, Men du unngår ikke å unnvike noen Steam begrensninger på denne måten, det er helt forskjellige formål.
 
 ---
 
-### `Disconnected from Steam!` - I can't establish connection with Steam servers.
+### Hva er betydningen av status når du innløser en nøkkel?
 
-ASF can only **try** to establish connection with Steam servers, and it can fail due to many reasons, including lack of internet connection, Steam being down, your firewall blocking connection, third-party tools, incorrectly configured routes or temporary failures. You can enable `Debug` mode to check out more verbose log stating exact failure reasons, although usually it's simply caused by your own actions, such as using "CS:GO MM Server Picker" that blacklists a lot of Steam IPs, making it very hard for you to actually reach Steam network.
+Statusen angir hvordan innløsningsforsøk har gått ut. Det finnes mange ulike statuser som er mulig, de fleste er:
 
-ASF will do its best to establish connection, which includes not only asking about updated list of servers but also trying another IP when last one fails, so if it's truly a temporary problem with some specific server or route, ASF will connect sooner or later. However, if you're behind firewall or in some other way unable to reach Steam servers, then obviously you need to fix it yourself, with potential help of `Debug` mode.
-
-It's also possible that your machine is not able to establish connection with Steam servers using default protocol in ASF. You can alter protocols that ASF is permitted to use by modifying `SteamProtocols` global configuration property. For example, if you have problems reaching Steam with `UDP` protocol (e.g. due to firewalls), perhaps you'll have more luck with `TCP` or `WebSocket`.
-
-In a very unlikely situation of having incorrect servers being cached, for example because of moving ASF `config` folder from one machine to another machine located in entirely different country, deleting `ASF.db` in order to refresh Steam servers on the next launch may help. Very often it's not needed and doesn't have to be done, as that list is automatically refreshed on first launch, as well as when the connection is established - we're just mentioning it as a way to purge anything related to list of Steam servers cached by ASF.
-
----
-
-### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
-
-As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
-
----
-
-### `Could not get badges information, will try again later!`
-
-Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
-
-Other reasons include temporary Steam problem, network issue or likewise. If issue won't solve itself after several hours and you're sure that you configured ASF appropriately, feel free to let us know about that.
+| Status:                 | Beskrivelse                                                                                                                                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NoDetaljene             | "OK" status som viser suksess - nøkkelen ble satt på nytt.                                                                                                                                                     |
+| Tidsavbrudd             | Steam-nettverk svarte ikke på gitt tid, vi vet ikke om nøkkelen ble innløst, eller ikke (mest sannsynlig var det, men du kan prøve igjen).                                                                     |
+| Badaktiveringskode      | Den oppgitte nøkkelen er ugyldig (ikke gjenkjent som en gyldig nøkkel av Steam-nettverk).                                                                                                                      |
+| Duplikataktiveringskode | Den oppgitte nøkkelen ble allerede innløst fra en annen konto, eller trukket tilbake av utvikler/utgiver.                                                                                                      |
+| Allerede Kjøpt          | Kontoen din eier allerede `pakkeID` som er koblet til denne nøkkelen. Husk at dette ikke indikerer om nøkkelen er `DuplicateActivationCode` eller ikke - kun at den er gyldig og ikke brukes i dette forsøket. |
+| Begrenset Land          | Dette er regionlåst nøkkel, og kontoen din er ikke i det gyldige området som har tillatelse til å innløse det.                                                                                                 |
+| DoesNotOwnRequiredApp   | Du kan ikke løse inn nøkkelen mens du mangler en annen app - det meste basespillet når du prøver å løse inn DLC pakken.                                                                                        |
+| Frekvensbegrenset       | Du har gjort for mange innløsningsforsøk og kontoen din er midlertidig blokkert. Prøv igjen om en time.                                                                                                        |
 
 ---
 
-### ASF is failing with `Request failed after 5 tries` errors!
+### Er du tilknyttet en oppgavelapp/innsats tjeneste?
 
-Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
+**No**. ASF er ikke knyttet til en tjeneste og alle slike krav er mangelfulle. Steam-kontoen din er din og du kan bruke kontoen din på hvilken som helst måte du ønsker, men ventilen som tydelig er oppgitt i **[offisiell ToS](https://store.steampowered.com/subscriber_agreement)**:
 
-If parental PIN is not the reason, then this is a most common error, and you should get used to that, it simply means that ASF sent a request to Steam Network, and didn't get a valid response, 5 times in a row. Usually it means that Steam is either down or is having some difficulties or maintenance - ASF is aware of such issues and you should not worry about them, unless they're happening constantly for longer than several hours, and other users do not have such problems.
+> Du er ansvarlig for konfidensialiteten av ditt brukernavn og passord og for sikkerheten til ditt datasystem. Venve er ikke ansvarlig for bruk av passord og konto eller all kommunikasjon og aktivitet på Steam på grunn av bruk av ditt brukernavn og passord hos deg, eller av enhver person som du med hensikt eller av uaktsomhet har forvist din pålogging og/eller passord i strid med denne fortrolighetsbestemmelsen.
 
-How to check if Steam is being down? **[Steam Status](https://steamstat.us)** is an excellent source of checking if Steam **should be** up, if you notice errors, especially related to Community or Web API, then Steam is having difficulties. You may want to leave ASF alone and let it do its job after a short while of downtime, or quit it and wait yourself.
+ASF er lisensiert på liberal Apache 2.0 License, som gir andre utviklere mulighet til å integrere ASF ytterligere med egne prosjekter og tjenester lovlig. Slike tredjepartsprosjekter som benytter ASF er imidlertid ikke garantert å være sikre, gjennomgått, relevante eller juridiske i henhold til **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Hvis du vil vite vår mening, **oppfordrer vi deg på det sterkeste til å IKKE dele informasjon om din konto med tredjepartstjenester**. Dersom en slik tjeneste viser seg å være en **typisk svindel**, vil du bli forlatt alene med problemet. mest sannsynlig uten Steam-kontoen din og ASF vil ikke ta noe ansvar for at tredjeparts tjenester hevder å være sikker og sikker, fordi ASF-teamet ikke autoriserte verken noe av disse. Med andre ord, **bruker du dem med din egen risiko, mot vårt forslag gjort over**.
 
-That's however not always the case, as in some situations Steam issues may not be detected by Steam Status, for example such case happened when Valve broke HTTPS support for Steam Community 7th June 2016 - accessing **[SteamCommunity](https://steamcommunity.com)** through HTTPS was throwing an error. Therefore, do not blindly trust Steam Status either, it's best to check yourself if everything works as supposed to.
+I tillegg til den offisielle **[fastslår Steam ToS](https://store.steampowered.com/subscriber_agreement)** tydelig at:
 
-In addition to that, Steam includes various rate-limiting measures which will temporarily ban your IP if you make excessive number of requests at once. ASF is aware of that and offers you several different limiters in the config, which you should make use of. Default settings were tweaked based on **sane** amount of bots, if you're using so huge amount that even Steam is telling you to go away, then you either tweak them until it no longer tells you to, or you do as you're told. I assume second way is not an option to you, so go read on that topic and pay special attention to `WebLimiterDelay` which is a general limiter that applies to all web requests.
+> Du kan ikke åpene, dele eller ellers tillate andre å bruke passord eller konto, unntatt som ellers spesifikt godkjent av Radiatortermostat.
 
-There is no "golden rule" that works for everybody, because blocks are heavily influenced by third-party factors, that's why you have to experiment yourself and find a value that works for you. You can also ignore what I say and use something like `10000` which is guaranteed to work correctly, but then don't complain how your ASF reacts to everything in 10 seconds and how badge parsing takes 5 minutes. In addition to that, it's entirely possible that no limiter will do anything because you have so huge amount of bots that you're hitting **[hard limit](#how-many-bots-can-i-run-with-asf)** that was mentioned above. Yes, it's entirely possible that you'll be able to log in without issues into Steam network (client), but Steam web (website) will refuse to listen to you if you have 100 sessions established at once. ASF requires both Steam network and Steam web to be cooperative, it takes just one down to make you issues you won't recover from.
+Det er din konto og ditt valg. Bare si at ingen advarte deg. ASF som program møter alle regler som er nevnt over, da du ikke deler detaljene dine med noen, og du bruker programmet for din egen personlige bruk, men alle andre "oppgavelappsdriftstjenester" krever fra deg dine kontoopplysninger, slik at den også bryter regelen ovenfor (faktisk flere av dem). Som med **[tilbyr vi](https://store.steampowered.com/subscriber_agreement)** evaluering, vi tilbyr ikke noe juridisk råd, og du må selv bestemme om du ønsker å bruke disse tjenestene, eller ikke - i henhold til oss **bryter det direkte med [Steam ToS](https://store.steampowered.com/subscriber_agreement)** og kan medføre suspensjon hvis Radiatortermostat finner ut. Like pointed out above, **we strongly recommend to NOT use any of such services**.
 
-If nothing helps and you have no clue what is broken, you can always enable `Debug` mode and see yourself in ASF log why exactly requests are failing. For example:
+---
+
+## Problemer
+
+---
+
+### Et av partiene mine har kjøpt i mer enn 10 timer nå, men jeg fikk fortsatt ingen kort fra den!
+
+Årsaken til det kan være knyttet til kjent Steam, noe som skjer når du har to lisenser for samme spill, hvor en av dem slipper kortet begrenset. Dette skjer vanligvis når du aktiverer spill gratis under en massegiveaway på Steam, og deretter aktiver en nøkkel for samme spill (men uten begrensninger), e. fra en betalt pakke. Hvis en slik situasjon inntreffer, rapporterer Steam på distinksjonssiden om at spillet fortsatt har oppgavelapper å falle, men uansett hvor mye du spiller spillet - oppgavelappene vil aldri slippe på grunn av gratis lisens på kontoen din. Siden det ikke er et ASF-problem, men en Steam en, kan vi ikke omgå den på ASFs side og du må løse den selv.
+
+Det er to måter å løse spørsmålet på. For det første kan du svarteliste dette spillet i ASF, enten med `fbadd` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** eller med `svarteliste` **[konfigurasjons egenskap](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. Dette forhindrer ASF fra å prøve ut i gårdskort fra dette spillet, men vil ikke løse det underliggende problemet som hindrer deg i å hente kortslipp fra det aktuelle spillet. For det andre: Du kan bruke Steam-støtte selvbetjeningsverktøy for å fjerne gratis lisens fra kontoen din, og la det kun stå i full lisens som inkluderer kortslippene. For å gjøre det, Først besøk din **[lisenser og produktviktige aktiveringer](https://store.steampowered.com/account/licenses)** siden og lokaliser både gratis og betalt lisens for det aktuelle spillet. Det er vanligvis ganske enkelt - begge har lignende navn, men gratis har "begrenset gratis pakke" eller annen "promo" i lisensnavnet, pluss "komplimentær" i "anskaffelsesmetode" feltet. Noen ganger er det kanskje mer lurt, for eksempel hvis gratispakken var i en pakke og har et annet navn. Hvis du har funnet to lisenser som den - er det virkelig problemet, beskrevet her. og du kan trygt fjerne fri lisens uten å miste spillet.
+
+In order to remove the free license from your account, visit **[Steam support page](https://help.steampowered.com/wizard/HelpWithGame)** and put the affected game name into the search field, the game should be available in "products" section, click on it. Alternativt kan du bare bruke `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` link og erstatt `<appID>` med appID for spillet som forårsaker feil. Etterpå vil du klikke på "Jeg ønsker å permanent fjerne dette spillet fra kontoen min og deretter velge den feilaktige lisensen som du har funnet ovenfor, vanligvis den med "begrenset gratis pakke" i navnet (eller lignende). Etter fjerning av fri lisens, bør ASF kunne slippe oppgavelapper fra det berørte spillet uten problemer, du skal starte jordbruksoperasjonen på nytt etter fjerningen for å være sikker på at Steam henter opp en riktig lisens denne gangen.
+
+---
+
+### ASF oppdager ikke spill `X` som tilgjengelig for gårdbruk, men vet jeg at den inkluderer Steam trading cards!
+
+Det er to grunner til dette. Først og fremst er det faktum at du refererer til **Steam store** hvor spillet er annonsert som kort slippes et. Dette er **feil** antagelse, siden det rett og slett sier at spillet **har** kortdråper inkludert men ikke nødvendigvis denne funksjonen for det spillet er **aktivert** umiddelbart. Du kan lese mer om dette i **[offisiell kunngjøring](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
+
+Kort og godt, kortslipp ikonet i Steam butikken betyr ikke noe. sjekk **[distinksjonsidene](https://steamcommunity.com/my/badges)** for bekreftelse på om et spill har kortdråper aktivert eller ikke - dette er også hva ASF gjør. Hvis spillet ditt ikke vises på listen som et spill med kort mulig å droppe så er dette spillet **ikke** som er mulig å dyrke, uansett årsak.
+
+Andre sak er mindre åpenbare, og det er situasjonen når du kan se at spillet ditt er tilgjengelig med kortdråper på din distinksjonside, Samtidig blir det ikke dyrket av ASF med en gang. Med mindre du treffer en annen feil, slik som ASF ikke kan sjekke merkesidene (beskrevet nedenfor), det er rett og slett en cache effekt på Steam siden ASF fortsatt rapporterer på utdaterte emblemer. Dette problemet bør løse seg selv før eller senere, når cachen blir ugyldig. Det er heller ingen måte å fikse dette på vår side.
+
+Selvsagt antar at du har ASF som standard uberørt innstillinger, siden du også kan legge dette spillet til i svartelisten, bruk valgte `FarmingPreferences` som `FarmPriorityQueueOnly` eller `SkipRefundableGames`, og så videre.
+
+---
+
+### Hvorfor spilltid av spill oppdrettet gjennom ASF øker ikke?
+
+Det gjør, men **er ikke i sanntid**. Steam registrerer spilltiden din i faste intervaller og tidsplaner for den, men du er ikke garantert å få den oppdatert umiddelbart øyeblikket du fjerner økten, la deg alene under da. Selv om spilltiden ikke er oppdatert i sanntid betyr ikke det at den ikke er registrert, oppdateres vanligvis hvert 30. minutt.
+
+---
+
+### Hva er forskjellen mellom en advarsel og en feil i loggen?
+
+ASF skriver i sin logg en haug med informasjon om ulike loggelister. Vårt mål er å forklare **nettopp** hva ASF gjør, blant annet hva Steam-spørsmål den må forholde seg til, eller andre problemer å løse. Det meste av tiden er ikke alt relevant, Derfor har vi to store nivåer i ASF når det gjelder problemer - et varslingsnivå og feilnivå.
+
+Generell ASF-regel er at advarsler er **ikke** feiler, og de bør derfor rapporteres **ikke**. En advarsel er en indikator for deg på at noe potensielt ikke ville skje. Uansett om den ikke reagerte, API ved å kaste feil eller nettverkstilkoblingen din er nede - det er en advarsel, – og det betyr at vi forventet at det skal skje, så ikke brer ASF-utviklingen med den. Selvfølgelig står du fritt til å spørre om dem eller få hjelp ved å bruke vår kundestøtte, men man bør ikke anta at dette er ASF-feil verdt rapportering (med mindre man bekrefter noe annet).
+
+Feil på den andre siden indikerer en situasjon som ikke skal skje, derfor er de verdt å rapportere så lenge du har sørget for at det ikke er du som forårsaker dem. Hvis det er en felles situasjon vi forventer å skje, konverteres det til en advarsel i stedet. Ellers er det en feil som burde korrigeres, ikke ignoreres stille, forutsatt at det ikke er et resultat av din egen tekniske feil. For eksempel sette ugyldig innhold i `ASF. sønn` -filen vil kaste en feil, siden ASF ikke kan analysere det, men du som putter den der, så du bør ikke rapportere at feilen til oss (med mindre du bekrefter at ASF er feil og at strukturen din faktisk er helt riktig).
+
+I en TL;DR setning – rapport feil, ikke rapporter advarsler. Du kan fortsatt spørre om advarsler og motta hjelp i våre kundestøtteseksjoner.
+
+---
+
+### ASF starter ikke, programvinduet lukkes umiddelbart!
+
+Under normale forhold vil ethvert ASF-krasj eller -avkjørsel skape en `log. xt` i programmets mappe for deg å vise, som kan brukes til å finne årsaken til det. I tillegg til at noen få siste loggfiler er arkivert i `logger` mappen, siden hovedkatalogen `for loggen. xt` -filen overskrives med hver ASF kjører.
+
+Hvis allikevel ikke kjøretiden for .NET er i stand til å starte på maskinen din, vil ikke `log.txt` bli generert. Hvis det skjer deg så har du sannsynligvis glemt å installere .NET forutsetningene som er beskrevet i **[og på](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guiden. Andre vanlige problemer inkluderer forsøk på å starte feil ASF-variant for OS, eller på annen måte manglende naturlig .NET kjøretidsavhengighet. Hvis konsollvinduet lukker for raskt for å lese meldingen, åpne den uavhengige konsollen og start ASF-binærfilen derfra. For eksempel på Windows, åpne ASF-katalog, hold `Shift`, høyre-klikk inne i mappen og velg "*åpne kommandolinduet her*" (eller *powershell*), deretter skriv inn konsollen `. ArchiSteamFarm.exe` og bekreft med enter. På denne måten får du presise meldinger om at ASF ikke starter ordentlig.
+
+---
+
+### ASF sparker min Steam-klient-økt mens jeg spiller! / *Denne kontoen er logget på en annen PC*
+
+Dette dukker opp som en melding i Steam overlegg om at kontoen blir brukt et annet sted mens du spiller. Det kan være to ulike grunner.
+
+En årsak er at ødelagte pakker (spill) som spesielt ikke holder en spillelås ordentlig, Like fullt regner kunden med at denne låsen er eiet. Et eksempel på en slik pakke vil være Skyrim SE. Steam-klienten lanserer spillet riktig, men at spillet ikke registrerer seg som det brukes. Som følge av dette ser ASF at det er fritt å gjenoppta prosessen, og slik den gjør det, og at sparker deg ut av Steam nettverk siden Steam plutselig oppdager at kontoen er i bruk på et annet sted.
+
+Andre grunn kan komme opp hvis du spiller på PCen din mens ASF venter (spesielt på en annen maskin), og du mister nettverkstilkoblingen. I dette tilfellet markerer Steam-nettverket deg som frakoblet og utgivelser spillelås (som over), som utløser ASF (f.eks. på en annen maskin) i å gjenoppta bønden. Når PCen kommer tilbake på nettet, kan ikke Steam hente spillelås lenger (det er nå holdt av ASF, også lik ovenfor) og viser samme melding.
+
+Begge årsakene på ASF-siden er faktisk veldig vanskelige å løse, siden ASF rett og slett gjenopptar oppdrett når Steam nettverk informerer om at kontoen er fri til å brukes igjen. Det er det som skjer normalt når du lukker spillet, men med ødelagte pakker kan dette skje umiddelbart, selv om spillet ditt fortsatt kjører. ASF har ingen måte å vite om du ble oppkoblet, sluttet å spille et spill eller at du fortsatt spiller et spill som ikke holder spille lås på riktig måte.
+
+Den eneste riktige løsningen på dette problemet er automatisk satt på pause `på pause` før du begynner å spille, for å gjenoppta det med `, gjenoppta` når du er ferdig. Alternativt kan du bare ignorere problemet og gjøre det samme som hvis du spiller med offline Steam-klient.
+
+---
+
+### `frakoblet fra Steam!` - Jeg kan ikke opprette forbindelse med Steam-servere.
+
+ASF har kun **prøv** for å etablere forbindelse med Steam-servere, og det er mange grunner til ikke å gjøre det, blant annet manglende internettforbindelse, Steam går ned, din brannmurblokkeringsforbindelse, tredjepartsverktøy, feil konfigurerte ruter eller midlertidige feil. Du kan aktivere `Feilsøk` modus for å sjekke ut mer detaljert logg som sier eksakte feilårsaker, Selv om det vanligvis bare er forårsaket av dine egne handlinger, som å bruke "CS:GO MM Server Picker" som svarteliste mange Steam IPer og gjøre det veldig vanskelig for deg å nå Steam nettverket.
+
+ASF vil gjøre sitt beste for å opprette forbindelse, som inkluderer ikke bare spør om den oppdaterte listen over servere, men også å prøve en annen IP når siste mislykkes, så hvis det virkelig er et midlertidig problem med en bestemt server eller rute, vil ASF koble til før eller senere. Men hvis du er bak en brannmur eller på en annen måte ikke kan nå Steam-servere, da trenger du åpenbart å fikse deg selv ved potensielt hjelp av `Debug` -modus.
+
+Det er også mulig at maskinen din ikke kan opprette forbindelse til Steam-servere ved hjelp av standardprotokoll i ASF. Du kan endre protokoller at ASF er tillatt å bruke ved å endre `SteamProtocols` globale konfigurasjonsegenskaper. For eksempel hvis du har problemer med å nå Steam med `UDP` protokollen (f.eks. På grunn av brannmurer, vil du kanskje ha mer lykke med `TCP` eller `WebSocket`.
+
+Situasjonen ved at en har feil servere blir cachet svært usannsynlig, for eksempel på grunn av flytting av ASF `config` mappe fra én maskin til en annen maskin plassert i helt forskjellige land, slette `ASF. b` for å oppdatere Steam-servere på neste start kan hjelpe deg. Veldig ofte er det ikke nødvendig og må ikke gjøres da denne listen oppdateres automatisk ved første lansering. I tillegg til når tilkoblingen er etablert - nevner vi bare det som en måte å rense alt i forbindelse med listen over Steam-servere bufret av ASF.
+
+---
+
+### `kan ikke logge inn på Steam: TryAnotherCM/Invalid`, `ServiceUtilgjengelig/ugyldig`
+
+I likhet med ovenfor, er serveren du har koblet til med, utilgjengelig. Vanligvis skjer under Steam vedlikeholdsvindu, det er ikke noe du kan gjøre med dette. ASF vil automatisk prøve med en annen server til det skjer med din forespørsel. Det bør ikke vare lenger enn en time maksimum.
+
+---
+
+### `Kunne ikke hente informasjon om emblemer, vil prøve igjen senere!`
+
+Vanligvis betyr det at du bruker Steam foreldrekode for å få tilgang til kontoen din, men du glemte å sette den i ASF konfigurasjon. Du må angi gyldig PIN-kode i `SteamParentalCode` bot config property, ellers vil ASF ikke kunne få tilgang til mesteparten av web-innholdet, derfor vil ikke kunne fungere skikkelig. Gå til **[sin konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for å lære mer om `SteamParentalCode`.
+
+Andre grunner er blant annet midlertidig Steam-problem, nettverksproblem eller lignende. Hvis problemet ikke løser seg etter flere timer og du er sikker på at du har konfigurert ASF på en riktig måte, kan du gjerne fortelle oss om det.
+
+---
+
+### ASF mislykkes med `Forespørsel feilet etter 5 forsøk` feil!
+
+Vanligvis betyr det at du bruker Steam foreldrekode for å få tilgang til kontoen din, men du glemte å sette den i ASF konfigurasjon. Du må angi gyldig PIN-kode i `SteamParentalCode` bot config property, ellers vil ASF ikke kunne få tilgang til mesteparten av web-innholdet, derfor vil ikke kunne fungere skikkelig. Gå til **[sin konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for å lære mer om `SteamParentalCode`.
+
+Hvis foreldrePIN-koden ikke er årsaken, er dette en den vanligste feilen, og du bør brukes til det, det betyr rett og slett at ASF sendte en forespørsel til Steam Network, og ikke fikk et gyldig svar, 5 ganger på rad. Vanligvis betyr det at Steam enten er nede eller har vanskeligheter med eller vedlikehold – ASF er klar over slike problemer og du bør ikke bekymre deg for dem, med mindre de kommer konstant lenger enn flere timer, og andre brukere har ikke slike problemer.
+
+Hvordan sjekker du om Steam er ute av gang? **[Steam-status](https://steamstat.us)** er en utmerket kilde til å sjekke om Steam **bør være** hvis du merker feil, spesielt relatert til samfunnet eller Web API, så har Steam vanskeligheter. Det kan hende du vil forlate ASF alene og la den gjøre jobben etter kort tid med nedadgående tid, eller slutte og vente selv.
+
+Det er imidlertid ikke alltid tilfellet, som i noen situasjoner vil Steam-problemer kanskje ikke oppdages av Steam Status, For eksempel skjedde det ved at ventilen brøt HTTPS-støtten for Steam-Community 7. juni 2016 - ved bruk av **[SteamCommunity](https://steamcommunity.com)** gjennom HTTPS kastet en feil. Derfor er det heller ikke åpenbart å stole på Steam status, så er det best å sjekke om alt fungerer som det skulle.
+
+I tillegg til det, inneholder Steam ulike frekvensbegrensende tiltak som midlertidig vil forby IP-en din hvis du gjør et stort antall forespørsler samtidig. ASF er klar over det og tilbyr deg flere forskjellige grensebrytere i konfigurasjonen, som du skal gjøre bruk av. Standard innstillinger ble endret basert på **sane** antall bots, hvis du bruker så stor mengde at selv Steam forteller deg at du skal gå, så takker du dem enten helt til det ikke lenger forteller deg, eller så gjør du som du har sagt. Jeg antar at en annen måte ikke er et alternativ for dere, så gå til det emnet og følg nøye med på `WebLimiterDelay` som er en generell begrenser som gjelder for alle nettforespørsler.
+
+Det finnes ingen "gullløv" som fungerer for alle, fordi blokker er sterkt påvirket av tredjeparts faktorer, Det er derfor du må eksperimentere deg selv og finne en verdi som fungerer for deg. Du kan også ignorere hva jeg sier og bruker noe som `10000` som er garantert å fungere riktig, men prøv ikke å klage på hvordan din ASF reagerer på alt på 10 sekunder og hvordan distinksjon tar 5 minutter. I tillegg til det, det er helt mulig at ingen begrenser vil gjøre noe som helst fordi du har så store mengder botter at du sitter på **[hard grense](#how-many-bots-can-i-run-with-asf)** som ble nevnt ovenfor. Ja, det er helt mulig at du kan logge inn uten problemer med Steam-nettverket (klienten), men Steam web (nettside) vil nekte å høre på deg dersom du har 100 økter etablert samtidig. ASF krever både Steam-nettverk og Steam web for å være samarbeid, det tar bare en nedover for å gjøre deg problemer du ikke kommer til å gjenvinne.
+
+Hvis ingenting hjelper og du ikke har anelse om hva som er ødelagt, du kan alltid aktivere `Debug` modus og se deg selv i ASF-loggen hvorfor nøyaktig forespørsler feiler. For eksempel:
 
 ```text
 InternalRequest() HEAD https://steamcommunity.com/my/edit/settings
 InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 ```
 
-See that `Forbidden` code? This means that you got temporarily banned for excessive amount of requests, because you didn't tweak `WebLimiterDelay` properly yet (assuming you get the same error code for all other requests as well). There could be other reasons listed there, such as `InternalServerError`, `ServiceUnavailable` and timeouts that indicate Steam maintenance/issues. You can always try to visit the link mentioned by ASF yourself and check if it works - if it doesn't, then you know why ASF can't access that either. If it does, and the same error doesn't go away after a day or two, it may be worth investigating and reporting.
+Se den `forbudte` koden? Dette betyr at du har blitt midlertidig utestengt for mye av forespørslene, fordi du ikke endret `WebLimiterDelay` som er riktig ennå (forutsetter at du har samme feilkode for alle andre forespørsler også). Det kan være andre grunner som er ført opp der, som `InternalServerFeil`, `TjenesteUnavailable` og timeouts som indikerer vedlikehold / problemer. Du kan alltid prøve å besøke lenken som nevnt av ASF selv, og kontrollere om den fungerer - hvis det ikke fungerer, så vet du hvorfor ASF ikke har tilgang til det heller. Dersom det gjør det, og samme feil ikke forsvinner etter en dag eller to, kan det være verdt å undersøke og rapportere.
 
-Before doing that you should **make sure that the error is worth reporting in the first place**. If it's mentioned in this FAQ, such as trading-related issue, then that's out. If it's temporary issue that happened once or twice, especially when your network was unstable or Steam was down - that's out. However, if you were able to reproduce your issue several times in a row, across 2 days, restarted ASF as well as your machine in the process and made sure that there is no FAQ entry here to help resolve it, then this may be worth asking about.
-
----
-
-### ASF seems to freeze and doesn't print anything on the console until I press a key!
-
-You're most likely using Windows and your console has QuickEdit mode enabled. Refer to **[this](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** question on StackOverflow for technical explanation. You should disable QuickEdit mode by right clicking your ASF console window, opening properties, and unchecking appropriate checkbox.
+Før du gjør det bør **forsikre deg om at feilen er verdt å rapportere på første sted**. Hvis det er nevnt i denne FAQ, for eksempel handelsrelatert problem, så er det ut. Hvis det er midlertidig problem som skjedde en eller to ganger, spesielt når nettverket ditt var ustabilt eller Steam var nede, - det er ute. Hvis du derimot kunne reprodusere problemet ditt flere ganger på rad, over 2 dager, restartet ASF så vel som maskinen din i prosessen og sørg for at det ikke er noen FAQ oppføring her for å hjelpe til med å løse det da kan det være verdt å spørre om.
 
 ---
 
-### ASF can't accept or send trades!
+### ASF ser ut til å fryse og ikke skrive ut noe på konsollen til jeg trykker på en nøkkel!
 
-Obvious thing first - new accounts start as limited. Until you unlock account by loading its wallet or spending $5 in the store, ASF can't accept neither send trades using this account. In this case, ASF will state that inventory seems empty, because every card that is in it is non-tradable.
-
-Next, if you do not use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, it's possible that ASF in fact accepted/sent trade, but you need to confirm it via your e-mail. Likewise, if you use classic 2FA, you need to confirm the trade via your authenticator. Confirmations are **mandatory** now, so if you don't want to accept them by yourself, consider importing your authenticator into ASF 2FA.
-
-Also notice that you can trade only with your friends, and people with known trade link. If you're trying to initiate *Bot -> Master* trade, such as `loot`, then you need to either have your bot on your friendlist, or your `SteamTradeToken` declared in Bot's config. Make sure that the token is valid - otherwise, you won't be able to send a trade.
-
-Lastly, remember that new devices have 7-days trade lock, so if you've just added your account to ASF, wait at least 7 days - everything should work after that period. That limitation includes **both** accepting **and** sending trades. It does not always trigger, and there are people who can send and accept trades instantly. Majority of the people are affected though, and the lock **will** happen, even if you can send and accept trades through your steam client on the same machine. Just wait patiently, there's nothing you can do to make it faster. Likewise, you may get similar lock for removing/changing various Steam security-related settings, such as 2FA, SteamGuard, password, e-mail and likewise. In general, check if you can send a trade from that account yourself, if yes, very likely it's classic 7-days lock from new device.
-
-And finally, keep in mind that one account can have only 5 pending trades to another one, so ASF will fail to send trades if you have 5 (or more) pending ones from that one bot to accept already. This is rarely a problem, but it's also worth mentioning, especially if you set ASF to auto-send trades, yet you're not using ASF 2FA and forgot to actually confirm them.
-
-If nothing helped, you can always enable `Debug` mode and check yourself why requests are failing. Please note that Steam talks nonsense most of the time, and provided reason may not make any logical sense, or can be even entirely incorrect - if you decide to interpret that reason, make sure you have decent knowledge about Steam and its quirks. It's also quite common to see that issue with no logical reason, and the only suggested solution in this case is to re-add account to ASF (and wait 7 days again). Sometimes this issue also fixes itself *magically*, the same way it breaks. However, usually it's just either 7-days trade lock, temporary steam problem, or both. It's best to give it a few days before manually checking what is wrong, unless you have some urge to debug the real cause (and usually you'll be forced to wait anyway, because error message won't make any sense, neither help you in the slightest).
-
-In any case, ASF can only **try** to send a proper request to Steam in order to accept/send trade. Whether Steam accepts that request, or not, is out of the scope of ASF, and ASF will not magically make it work. There's no bug related to that feature, and there is also nothing to improve, because logic is happening outside of ASF. Therefore, do not ask for fixing stuff that is not broken, and also do not ask why ASF can't accept or send trades - **I don't know, and ASF doesn't know either**. Either deal with it, or fix yourself, if you know better.
+Du bruker sannsynligvis Windows og konsollen har aktivert QuickEdit modus. Se **[denne](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** -spørsmålet på StackOverflow for teknisk forklaring. Du bør deaktivere QuickEdit modus ved å høyreklikke på ASF-konsollvinduet, åpne egenskaper og huke av i riktig rekkefølge.
 
 ---
 
-### Why do I have to put 2FA/SteamGuard code on each login? / *Removed expired login key*
+### ASF kan ikke akseptere eller sende handler!
 
-ASF uses login keys (if you kept `UseLoginKeys` enabled) for keeping credentials valid, the same mechanism that Steam uses - 2FA/SteamGuard token is required only once. However, due to Steam network issues and quirks, it's entirely possible that login key is not saved in the network, we've already seen such issues not only with ASF, but with regular steam client as well (a need to input login + password on each run, regardless of "remember me" option).
+Det åpenbare første - nye kontoer starter som begrenset. Inntil du låser opp konto ved å laste inn lommeboken eller ved å bruke $5 i butikken. ASF kan ikke godta verken sende trader ved å bruke denne kontoen. I dette tilfellet vil ASF opplyse at inventaret virker tomt, fordi alle kortene som er i det er ikke-handlbart.
 
-You could remove `BotName.db` and `BotName.bin` (if available) of affected account and try to link ASF to your account once again, but that likely won't do anything. Some users have reported that **[deauthorizing all devices](https://store.steampowered.com/twofactor/manage)** on Steam side should help, changing password will do the same. However, those are only workarounds that are not even guaranteed to work, the real ASF-based solution is to import your authenticator as **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** - this way ASF can generate tokens automatically when they're needed, and you don't have to input them manually. Usually the issue magically solves itself after some time, so you can simply wait for that to happen. Of course you can also ask Valve for solution, because I can't force Steam network to accept our login keys.
+Hvis du ikke bruker **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, Det er mulig at ASF faktisk akseptert/sendt handel, men du må bekrefte dette via din e-post. Hvis du bruker klassisk 2FA, må du også bekrefte handelen via din autentiserer. Bekreftelser er **obligatoriske** nå, så hvis du ikke vil akseptere dem av deg selv, vurder å importere autentiseringen til ASF 2FA.
 
-As a side note, you can also turn off login keys with `UseLoginKeys` config property set to `false`, but this will not solve the problem, only skip the initial login key failure. ASF is already aware of the issue explained here and will try its best to not use login keys if it can guarantee itself all login credentials, so there is no need to tweak `UseLoginKeys` manually if you can provide all login details together with using ASF 2FA.
+Legg også merke til at du kun kan handle med dine venner, og personer med kjent handelslenke. Hvis du prøver å starte *Bot -> Mestre* handel, slik som `loot`, da må du enten ha botten din på din venneliste eller din `SteamTradeToken` erklært i botens konfigurasjon. Sørg for at tokenet er gyldig - annet, du vil ikke kunne sende en byttehandel.
 
----
+Til slutt, husk at nye enheter har blitt låst med 7 dager i handel, så hvis du har lagt til kontoen din i ASF, Vent minst 7 dager – alt bør jobbe etter den perioden. Denne begrensningen inkluderer **** som godtar **og** som sender handel. Den utløser ikke, og det er personer som kan sende og ta imot trading umiddelbart. Majority of the people are affected though, and the lock **will** happen, even if you can send and accept trades through your steam client on the same machine. Bare vent tålmodig, det er ikke noe du kan gjøre for å gjøre det raskere. På samme måte kan du få en lignende lås for fjerning/bytte av diverse Steam-sikkerhetsrelaterte innstillinger, for eksempel 2FA, SteamGuard, passord, e-post og likeså. Generelt bør du sjekke om du kan sende en handel fra den kontoen du selv har, hvis ja, akkurat sannsynlig er det klassisk 7 dager lås fra ny enhet.
 
-### I'm getting error: *Unable to login to Steam: `InvalidPassword` or `RateLimitExceeded`*
+Og til slutt, husk at en konto kan ha bare 5 ventende fag til en annen, så ASF vil ikke kunne sende fag hvis du allerede har 5 (eller flere) ventende handler. Dette er sjelden et problem, men det er også verdt å nevne, spesielt hvis du angir ASF for å automatisk sende handler, enda du ikke bruker ASF 2FA og glemte å bekrefte dem.
 
-This error can mean a lot of things, some of them include:
+Hvis ingenting hjalp, kan du alltid aktivere `Debug` -modusen og sjekk hvorfor forespørsler feiler. Vær oppmerksom på at Steam snakker useriøst i det meste av tiden, og grunnen gir kanskje ikke noen logisk betydning, eller så er det helt feil - hvis du bestemmer deg for å tolke denne grunnen, må du forsikre deg om at du har god kunnskap om Steam og spørringene. Det er også ganske vanlig å se dette problemet uten noen logisk årsak, og eneste forslag til løsning i dette tilfellet er å tilføre konto på nytt til ASF (og vente 7 dager igjen). Noen ganger fikser dette problemet seg også *magisk*, på samme måte som det knuser. Vanligvis er det enten 7 dager handelslås, midlertidig dampproblem, eller begge deler. Det er best å gi det noen dager før du manuelt sjekker hva som er galt, med mindre du har lyst til å feilsøke den virkelige saken (og vil vanligvis bli tvunget til å vente uansett, Feilmelding vil ikke gi noen mening og heller ikke hjelpe deg i det minste sett).
 
-- Invalid Login/Password combination (obviously)
-- Expired login key used by ASF for logging in
-- Too many failed login attempts in short period of time (anti-bruteforce)
-- Too many login attempts in short period of time (rate-limiting)
-- Requirement of captcha to log in (very likely to be caused by two reasons above)
-- Any other reason Steam Network may have preventing you from logging in
-
-In case of anti-bruteforce and rate-limiting, problem will disappear after some time, so just wait and don't attempt to log in in the meantime. If you hit that issue frequently, perhaps it's wise to increase `LoginLimiterDelay` config property of ASF. Excessive program restarts and other intentional/non-intentional login requests definitely won't help with that issue, so try to avoid it if possible.
-
-In case of expired login key - ASF will remove old one and ask for new one on next login (which will require from you putting 2FA token if your account is 2FA-protected. If your account is using ASF 2FA, token will be generated and used automatically). This can naturally happen over time, but if you get this issue on each login, it's possible that Steam for some reason decided to ignore our login key save requests, as mentioned in the issue **[above](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**. You can of course disable `UseLoginKeys` entirely, but that won't solve the issue, only avoid a need of removing expired login keys each time. The real solution, as per the issue above, is to use ASF 2FA.
-
-And lastly, if you used wrong login + password combination, obviously you need to correct this, or disable bot that is attempting to connect using those credentials. ASF can't guess on its own whether `InvalidPassword` means invalid credentials, or any of the reasons listed above, therefore it'll keep trying until it succeeds.
-
-Keep in mind that ASF has its own built-in system to react accordingly to steam quirks, eventually it will connect and resume its job, therefore it's not required to do anything if the issue is temporary. Restarting ASF in order to magically fix problems will only make things worse (as new ASF won't know previous ASF state of not being able to log in, and try to connect instead of waiting), so avoid doing that unless you know what you're doing.
-
-Finally, as with every Steam request - ASF can only **try** to log in, using your provided credentials. Whether that request will succeed or not is out of the scope and logic of ASF - there is no bug, and nothing can be fixed neither improved in this regard.
+I alle tilfeller kan ASF bare **prøv** for å sende en riktig forespørsel til Steam for å godta/sende handel. Om Steam godtar den forespørselen, eller ikke, faller utenfor virkeområdet til ASF, og ASF vil ikke magisk gjøre den fungerer. Det er ingen bug knyttet til den funksjonen, og det er heller ikke noe å forbedre fordi logikk skjer utenfor ASF. Du må derfor ikke be om å fikse ting som ikke er ødelagt, og spør heller ikke hvorfor ASF ikke kan godta eller sende handler - **Jeg vet ikke, og ASF vet ikke hverken**. Enten gjør noe med det, eller reparer deg selv, hvis du vet det bedre.
 
 ---
 
-### I can't input login details that ASF is asking for
-### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
-### `System.IO.IOException: Input/output error`
-### `RequestInput() input is invalid!`
+### Hvorfor må jeg legge inn 2FA/SteamGuard koden på hver innlogging? / *Fjernet utløpte innloggingsnøkkel*
 
-If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). If ASF can't access its standard input, then you'll see this error logged and ASF's inability to use your details during runtime.
+ASF bruker innloggingsnøkler (hvis du holdt `UseLoginKeys` aktivert) for å beholde legitimasjon gyldig, samme mekanisme som Steam bruker - 2FA/SteamGuard token er kun nødvendig én gang. Men på grunn av Steam nettverksproblemer og spørringer, er det helt mulig at innloggingsnøkkel ikke er lagret i nettverket, vi har allerede sett slike problemer ikke bare med ASF, men med vanlig dampklient også (et behov for å skrive inn innloggings-+ passord ved hver kjøring, uavhengig av "husk meg"-alternativ).
 
-Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. This will tell ASF to never ask for user input under any circumstance, allowing you to run ASF in input-less environments safely. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+Du kan fjerne `BotName.db` og `BotName. i` (hvis tilgjengelig) av en berørt konto og prøv å koble ASF til kontoen en gang til, men det vil sannsynligvis ikke gjøre noe. Noen brukere har rapportert at **[ikke autoriserer alle enheter](https://store.steampowered.com/twofactor/manage)** på Steam-siden til å hjelpe, ved å endre passord gjør det samme. Men de er kun bekymret for at de ikke engang er garantert i arbeid. den virkelige ASF-baserte løsningen er å importere din autentifikator som **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** - på denne måten ASF kan generere tokens automatisk når de er nødvendig, og du trenger ikke legge inn dem manuelt. Vanligvis løser problemet seg på magisk måte etter en stund, så du kan bare vente på det å skje. Selvfølgelig kan du også spørre Radiatortermostat om løsning, fordi jeg ikke kan tvinge Steam-nettverk til å godta innloggingstastene våre.
 
----
-
-### `System.Net.Http.WinHttpException: A security error occurred`
-
-This error happens when ASF can't establish secure connection with given server, almost exclusively because of SSL certificate mistrust.
-
-In almost all cases this error is caused by **wrong date/time on your machine**. Every SSL certificate has issued date and expiry date. If your date is invalid and out of those two bounds then the certificate can't be trusted due to a potential **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** attack and ASF refuses to make a connection.
-
-Obvious solution is to set the date on your machine appropriately. It's highly recommended to use automatic date synchronization, such as native synchronization available on Windows, or `ntpd` on Linux.
-
-If you made sure that the date on your machine is appropriate and the error doesn't want to go away, SSL certificates that your system trusts could be out-of-date or invalid. In this case you should ensure that your machine can establish secure connections, for example by checking if you can access `https://github.com` with any browser of your choice, or CLI tool such as `curl`. If you confirmed that this works properly, feel free to ask us for support.
+Som side du kan også slå av innloggingsnøkler med `UseLoginKeys` config property satt til `false`, men dette vil ikke løse problemet, bare hoppe over den innledende innloggingsnøkkelfeilen. ASF er allerede klar over problemet som er forklart her og vil prøve det beste ikke bruke innloggingsnøkler hvis det kan garantere seg selv alle påloggingslegitimasjoner, så det er ikke nødvendig å justere `UseLoginKeys` manuelt hvis du kan oppgi alle innloggingsdetaljer sammen med ASF 2FA.
 
 ---
 
-### `System.Threading.Tasks.TaskCanceledException: A task was canceled`
+### Jeg får feil: *Kan ikke logge inn på Steam: `Invalidpassord` eller `RateLimitExceeded`*
 
-This warning means that Steam did not answer to ASF request in given time. Usually it's caused by Steam networking hiccups and does not affect ASF in any way. In other cases it's the same as request failing after 5 tries. Reporting this issue makes no sense most of the time, as we can't force Steam to respond to our requests.
+Det kan bety mye av dem, noen av dem omfatter:
+
+- Ugyldig innlogging/passordkombinasjon (åpenbart)
+- Utløpt innloggingsnøkkel som brukes av ASF for innlogging
+- For mange mislykkede påloggingsforsøk på kort tid (anti-brutestyrke)
+- For mange påloggingsforsøk på kort tid (frekvensbegrensning)
+- Krav om fastklemming for å logge inn (mest sannsynlig forårsaket av to grunner ovenfor)
+- Eventuelle andre grunner til Steam-nettverk kan ha forhindret deg i å logge inn
+
+Når det gjelder anti-brutekraft og hastighetsbegrensning, forsvinner problemet etter en stund, så bare vent og ikke prøver å logge inn i mellomtiden. Hvis du treffer dette problemet hyppig, kanskje er det klokt å øke `LoginLimiterDelay` config property of ASF. Overdreven oppstart av programmet og andre tilsiktede innloggingsforespørsler vil definitivt ikke hjelpe med det problemet, så prøv å unngå det hvis mulig.
+
+Ved utløpt innloggingsnøkkel - ASF vil gamle fjerne en og be om ny ved neste innlogging (som vil kreve fra deg å ha 2FA token hvis kontoen er 2FA-beskyttet. Hvis kontoen din bruker ASF 2FA, vil token bli generert og brukt automatisk). Dette kan skje naturlig over tid, men hvis du får dette problemet ved hver innlogging, det er mulig at Steam av en eller annen grunn bestemte seg for å ignorere lagerforespørsler i innloggingen, som nevnt i utgaven **[over](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**. Du kan selvfølgelig deaktivere `Bruktsnøkler` fullstendig, men som ikke løser problemet, bare unngå å fjerne utløpte innloggingsnøkler hver gang. Realløsningen, som i forhold til det ovenfor, er å bruke ASF 2FA.
+
+Og sist, hvis du brukte feil brukernavn og passord kombinasjon, helt klart at du må korrigere dette. eller deaktiver bot som prøver å koble til med disse legitimasjonene. ASF kan ikke gjette seg selv om `Invalidpassord` betyr ugyldige legitimasjoner, eller noen av grunnene ovenfor vil derfor fortsette å prøve til det lykkes.
+
+Husk at ASF har et eget innebygd system for å reagere slik at steam rykninger virker, Til slutt vil den koble til og fortsette sin jobb, og det er derfor ikke nødvendig å gjøre noe hvis problemet er midlertidig. Omstart av ASF for magisk å fikse problemer vil bare gjøre ting verre (siden ny ASF ikke vet tidligere ASF-tilstand om ikke å kunne logge inn, og prøv å koble til i stedet for venting), så unngå å gjøre det, med mindre du vet hva du gjør.
+
+Endelig kan som for hver Steam-forespørsel - ASF kun **prøve** for å logge inn med dine oppgitte legitimasjon. Om en anmodning vil lykkes eller ikke er utenfor virkeområdet og logikken til ASF - det finnes ingen feil, og ingenting kan fikses og ikke forbedres her.
 
 ---
 
-### `The type initializer for 'System.Security.Cryptography.CngKeyLite' threw an exception`
+### Jeg kan ikke fylle inn innloggingsdetaljer som ASF ber om
+### `System.Invalideringuttak: Kan ikke lese nøkler når programmet enten ikke har en konsoll eller når konsoll inngang er omdirigert`
+### `System.IOException: Innløp/ut-feil`
+### `RequestInput() input er ugyldig!`
 
-This problem is almost exclusively caused by disabled/stopped `CNG Key Isolation` Windows service, which provides core cryptography functionality for ASF, without which the program isn't able to run. You can fix this issue by launching `services.msc` and ensuring that `CNG Key Isolation` Windows service doesn't have disabled startup and is currently running.
+Dersom denne feilen skjedde under ASF inngang (f.eks. du kan se `GetUserInput()` i stacktracen) og dermed skyldes det miljø som forbyr ASF fra å lese standard inngang av din konsoll. Det kan oppstå på grunn av mange årsaker, men den vanligste er at du kjører ASF i feil miljø (f.eks. i `system d`, `node` eller `&` bakgrunn i stedet for `skjerm` i Linux). Hvis ASF ikke får tilgang til standardinnspillet, vil du se denne feilen logget og ASFs manglende mulighet til å bruke detaljene dine under kjøring.
+
+Normalt skal du korrigere det ovennevnte problemet, dvs. tillate at ASF får tilgang til standard innsats, slik at du kan oppgi detaljene. Hvis du **forventer at** likevel dette skjer, så du **har tenkt at** skal kjøre ASF i input-less environment, deretter bør du uttrykkelig fortelle ASF at det er tilfellet. ved angivelse av **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** modus godt. Dette vil fortelle ASF aldri å be om brukerinndata under noen omstendigheter, slik at du kan kjøre ASF i input-less environments på en sikker måte. Du kan svare på valgte ledetekster med andre midler i denne modus, for eksempel i ASF-ui.
 
 ---
 
-### ASF is being detected as a malware by my AntiVirus! What's going on?
+### `System.Net.Http.WinHttpException: En sikkerhetsfeil oppstod`
 
-**Ensure that you downloaded ASF from trusted source**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
+Denne feilen skjer når ASF ikke kan etablere sikker forbindelse med gitt server, nesten utelukkende på grunn av SSL-sertifikatfeil.
 
-If you confirmed that ASF is downloaded from trusted source, then very likely it's simply a false positive. This **happened in the past**, **is happening right now**, and **will happen in the future**. If you're worried about actual safety when using ASF, then I suggest scanning ASF with many different AVs for actual detection ratio, for example through **[VirusTotal](https://www.virustotal.com)** (or any other web service of your choice like this).
+I nesten alle tilfeller skyldes denne feilen **feil dato / tid på maskinen**. Hver SSL-sertifikat har utgått dato og utløpsdato. Hvis datoen er ugyldig og av de to grensene kan sertifikatet ikke klareres på grunn av en potensiell **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** angrep og ASF nekter å gjøre en forbindelse.
 
-If the AV that you're using falsely detects ASF as a malware, then **it's a good idea to send this file sample back to developers of your AV, so they can analyze it and improve their detection engine**, as clearly it's not working as good as you think it does. There is no issue in ASF code, and there is also nothing to fix for us, since we're not distributing malware in the first place, therefore it doesn't make any sense to report those false-positives to us. We highly recommend to send ASF sample for further analysis like stated above, but if you don't want to bother with it, then you can always add ASF to some kind of AV exceptions, disable your AV or simply use another one. Sadly, we're used to AVs being stupid, as every once in a while some AV detects ASF as a virus, which usually lasts very short and is being patched up quickly by the devs, but like we pointed out above - **it happened**, **happens** and **will happen** all the time. ASF doesn't include any malicious code, you can review ASF code and even compile from source yourself. We're not hackers to obfuscate ASF code in order to hide from AV heuristics and false positives, so do not expect from us to fix what is not broken - there is no "virus" for us to fix.
+Observerte løsninger er å angi datoen for din maskin på riktig måte. Det er sterkt anbefalt å bruke automatisk datosynkronisering, som naturlig synkronisering tilgjengelig i Windows, eller `ntpd` i Linux.
+
+Hvis du har sørget for at datoen på maskinen er passende og feilen ikke ønsker å forsvinne. SSL-sertifikater som systemet truster kan være utdaterte eller ugyldige. I så fall bør du sørge for at maskinen din kan opprette sikre tilkoblinger, for eksempel ved å sjekke om du kan få tilgang til `https://github. om` med alle nettlesere du velger, eller CLI-verktøy som `curl`. Dersom du bekrefter at dette fungerer ordentlig, kan du gjerne be oss om støtte.
+
+---
+
+### `System.Threading.Tasks.TaskCanceledException: En oppgave ble avbrutt`
+
+Denne advarselen innebærer at Steam ikke svarte på ASF-forespørsel i tide. Vanligvis forårsakes Steam-nettverket, og påvirker ikke ASF på noen måte. I andre tilfeller er det det samme som at forespørselen mislykkes etter 5 turer. Rapportering av dette problemet er ikke det meste av tiden, da vi ikke kan tvinge Steam til å svare på våre forespørsler.
+
+---
+
+### `Type initialiserer for 'System.Security.Cryptography.CngKeyLite' kastet et unntak`
+
+Dette problemet er nesten utelukkende forårsaket av deaktivert/stoppet `CNG Key Isolation` Windows service. som tilbyr kryptografiske kjernefunksjoner for ASF, uten at programmet ikke er i stand til å kjøre. Du kan fikse dette problemet ved å starte `tjenester. sc` og sørge for at `CNG nøkkelisolasjon` ikke har deaktivert oppstart og kjører for øyeblikket.
+
+---
+
+### ASF blir oppdaget som en skadelig programvare av mitt antivirus! Hva skjer?
+
+**Sørg for at du lastet ned ASF fra klarert kilde**. Den eneste offisielle og pålitelige kilden er **[ASF-utgivelser](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** side på GitHub (og dette er også kilden for ASF auto-oppdateringer) - **all annen kilde er ikke klarert av definisjonen og kan inneholde skadelig programvare lagt til av andre personer** - du skal ikke stole på andre nedlastingssteder, Kontroller at ASF alltid kommer fra oss.
+
+Hvis du bekreftet at ASF er lastet ned fra klarerte kilder, er det svært sannsynlig at det er en falsk positiv. Denne **skjedde tidligere**, **skjer akkurat nå**, og **vil skje i fremtiden**. Hvis du er bekymret for den faktiske sikkerheten ved bruk av ASF, foreslår jeg at ASF skannes med mange forskjellige AVs for faktisk deteksjonsratio, for eksempel gjennom **[VirusTotal](https://www.virustotal.com)** (eller annen webtjeneste ditt som denne).
+
+If the AV that you're using falsely detects ASF as a malware, then **it's a good idea to send this file sample back to developers of your AV, so they can analyze it and improve their detection engine**, as clearly it's not working as good as you think it does. Det er ingen problem i ASF-kode, og det er heller ikke noe å fikse for oss, siden vi ikke distribuerer skadelig programvare første sted, Derfor gir det ikke mening å rapportere falske-positiver til oss. Vi anbefaler på det varmeste å sende ASF-prøve for videre analyse, slik som angitt ovenfor, men hvis du ikke ønsker å forstyrre dem. da kan du alltid legge til ASF til noen typer AV-unntak, deaktivere AV-en eller bruke et annet. Likevel er vi vant til at AVs er dum. Dette skjer som hver og mens noen AV oppdager ASF som et virus, som vanligvis varer veldig kort og blir raskt patchet opp på en fortøyning, men som vi oppdaget ovenfor - **skjedde det**, **skjer alltid** og **vil skje** hele tiden. ASF mangler en ondsinnet kode, du kan gå gjennom ASF-kode og selv kompilere fra kilden selv. Vi er ikke hackere for å obfuskere ASF-kode for å skjule dem for AV-heuristikk og falske positive, Vi regner altså ikke med å rette opp hva som ikke er brutt - det finnes ingen "virus" for at vi skal fikse.

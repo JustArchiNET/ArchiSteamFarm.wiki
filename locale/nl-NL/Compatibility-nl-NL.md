@@ -1,55 +1,55 @@
 # Compatibiliteit
 
-ASF is a C# application that is running on .NET platform. This means that ASF is not compiled directly into **[machine code](https://en.wikipedia.org/wiki/Machine_code)** that is running on your CPU, but into **[CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)** that requires a CIL-compatible runtime for executing it.
+ASF is een C# toepassing die loopt op .NET platform. Dit betekent dat ASF niet direct in **[machinecode](https://en.wikipedia.org/wiki/Machine_code)** is gecompileerd die wordt uitgevoerd op je CPU, maar in **[CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)** vereist een CIL-compatibele runtime om het uit te voeren.
 
-This approach has gigantic amount of advantages, as CIL is platform-independent, which is why ASF can run natively on many available OSes, especially Windows, Linux and macOS. There is not only no emulation needed, but also support for all platform-related and hardware-related optimizations, such as CPU SSE instructions. Thanks to that, ASF can achieve superior performance and optimization, while still offering a perfect compatibility and reliability.
+Deze aanpak heeft gigantische hoeveelheden voordelen, omdat CIL platformonafhankelijk is, dit is de reden waarom ASF zelfstandig kan draaien op veel beschikbare besturen, met name Windows, Linux en macOS. Er is niet alleen geen emulatie nodig, maar ook ondersteuning voor alle platformgerelateerde en hardware-gerelateerde optimalisaties, zoals CPU SSE instructies. Hierdoor kan ASF betere prestaties en optimalisatie bereiken, terwijl het nog steeds een perfecte compatibiliteit en betrouwbaarheid biedt.
 
-This also means that ASF has **no specific OS requirement**, because it requires working **runtime** on that OS and not OS itself. As long as that runtime is executing ASF code properly, it does not matter whether underlying OS is Windows, Linux, macOS, BSD, Sony Playstation 4, Nintendo Wii or your toaster - as long as there is **[.NET for it](https://dotnet.microsoft.com/download/dotnet)**, there is **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** for it (in `generic` variant).
+Dit betekent ook dat ASF **geen specifieke OS-vereisten**heeft, omdat het werkende **runtime** vereist op dat OS en niet op OS zelf. Zolang die runtime de ASF-code correct uitvoert, maakt het niet uit of onderliggende OS Windows is, Linux, macOS, BSD, Sony Playstation 4, Nintendo Wii of je toaster - zolang er **[is. ET daarvoor](https://dotnet.microsoft.com/download/dotnet)**, **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** is er voor (in `generieke` variant).
 
-However, regardless of where you run ASF, you must ensure that your target platform has **[.NET prerequisites](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installed. Those are low-level libraries required for proper runtime functionality and absolutely core for ASF to work in the first place. Very likely you can have some of them (or even all) already installed.
+Ongeacht waar je ASF draait, moet je er echter voor zorgen dat er op het doelplatform **[.NET voorwaarden](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** geïnstalleerd is. Dit zijn bibliotheken die nodig zijn voor de juiste runtime functionaliteit en absoluut kern voor ASF om überhaupt te werken. Zeer waarschijnlijk kunt u sommige ervan (of zelfs alle) al geïnstalleerd hebben.
 
 ---
 
-## ASF packaging
+## ASF verpakking
 
-ASF comes in 2 main flavours - generic package and OS-specific. Functionality-wise both packages are exactly the same, they're both also capable of automatically updating themselves. The only difference between them is whether or not ASF **generic** package also comes with **OS-specific** runtime to power it.
+ASF komt in twee grote aroma's - generieke pakket en OS-specific. Functionaliteit-wijze beide pakketten zijn precies hetzelfde, ze zijn ook in staat zichzelf automatisch te updaten. Het enige verschil tussen hen is of ASF **generiek** pakket ook komt met **OS-specifieke** runtime om het te voeden.
 
 ---
 
 ### Generic
 
-Generic package is platform-agnostic build that doesn't include any machine-specific code. This setup requires from you to have .NET runtime already installed on your OS **in appropriate version**. We all know how troublesome it is to keep dependencies up-to-date, therefore this package is here mainly for people that **already use** .NET and don't want to duplicate their runtime solely for ASF if they can make use of what they have installed already. Generic package also allows you to run ASF **anywhere, as long as you can obtain working implementation of .NET runtime**, regardless if there exists OS-specific ASF build for it, or not.
+Generiek pakket is platform-agnostische build die geen machine-specifieke code bevat. Deze instelling vereist van je dat je .NET runtime al op je OS **hebt geïnstalleerd in de juiste versie**. We weten allemaal hoe moeilijk het is om afhankelijkheden up-to-date te houden. Daarom is dit pakket er vooral voor mensen die **al** gebruiken. ET en wil hun runtime niet alleen voor ASF dupliceren als ze kunnen gebruiken wat ze al hebben geïnstalleerd. Generic package stelt je ook in staat ASF **overal uit te voeren, zolang je maar werkimplementatie van . ET runtime**, ongeacht of er een OS-specifieke ASF versie voor bestaat of niet.
 
-It's not recommended to use generic flavour if you're casual or even advanced user that just wants to make ASF work and not dig into .NET technical details. In other words - if you know what this is, you can use it, otherwise it's much better to use OS-specific package explained below.
-
----
-
-### OS-specific
-
-OS-specific package, apart from managed code included in generic package, also includes native code for given platform. In other words, OS-specific package **already includes proper .NET runtime inside**, which allows you to entirely skip the whole installation mess and just launch ASF directly. OS-specific package, as you can guess from the name, is OS-specific and every OS requires its own version - for example Windows requires PE32+ `ArchiSteamFarm.exe` binary while Linux works with Unix ELF `ArchiSteamFarm` binary. As you may know, those two types are not compatible with each other.
-
-ASF is currently available in following OS-specific variants:
-
-- `linux-arm` works on 32-bit ARM-based (ARMv7+) GNU/Linux OSes with glibc 2.35/musl 1.2.2 and newer. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-arm64` works on 64-bit ARM-based (ARMv8+) GNU/Linux OSes with glibc 2.23/musl 1.2.2 and newer. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-x64` works on 64-bit GNU/Linux OSes with glibc 2.23/musl 1.2.2 and newer.
-- `osx-arm64` works on 64-bit ARM-based (Apple silicon) macOS OSes in version 13 and newer.
-- `osx-x64` works on 64-bit macOS OSes in version 13 and newer.
-- `win-arm64` works on 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
-- `win-x64` works on 64-bit Windows OSes in version 10, 11, Server 2012+ and newer.
-
-Of course, even if you don't have OS-specific package available for your OS-architecture combination, you can always install appropriate .NET runtime yourself and run generic ASF flavour, which is also the main reason why it exists in the first place. Generic ASF build is platform-agnostic and will run on any platform that has a working .NET runtime. This is important to note - ASF requires .NET runtime, not some specific OS or architecture. For example, if you're running 32-bit Windows then despite of no dedicated `win-x86` ASF version, you can still install .NET SDK in `win-x86` version and run generic ASF just fine. We simply can't target every OS-architecture combination that exists and is used by somebody, so we have to draw a line somewhere. x86 is a good example of that line, as it's obsolete architecture since at least 2004.
-
-For a complete list of all supported platforms and OSes by .NET 9.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Het is niet aanbevolen om algemene aroma's te gebruiken als je tijdelijk of zelfs geavanceerde gebruiker bent die ASF wil laten werken en niet graven in . ET technische details. Met andere woorden, - als je weet wat dit is, kun je het gebruiken, anders is het veel beter om OS-specifieke pakket hieronder te gebruiken.
 
 ---
 
-## Runtime requirements
+### OS-specifiek
 
-If you're using OS-specific package then you don't need to worry about runtime requirements, because ASF always ships with required and up-to-date runtime that will work properly as long as you have **[.NET prerequisites](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installed and up-to-date. In other words, **you don't need to install .NET runtime or SDK**, as OS-specific builds require only native OS dependencies (prerequisites) and nothing else.
+Het OS-specifieke pakket, afgezien van het beheer van de code die is opgenomen in het algemene pakket, omvat ook de innative code voor een bepaald platform. Met andere woorden, OS-specifieke **bevat al een juist pakket. ET runtime in**, waarmee je de hele installatieroutes volledig kunt overslaan en ASF direct kunt starten. OS-specifiek pakket, zoals je kunt raden uit de naam, is OS-specifiek en elke OS heeft een eigen versie nodig - bijvoorbeeld Windows heeft PE32+ `ArchiSteamFarm nodig. xe` binary terwijl Linux werkt met Unix ELF `ArchiSteamFarm` binary. Zoals u wellicht weet, zijn deze twee typen niet met elkaar te rijmen.
 
-However, if you're trying to run **generic** ASF package then you must ensure that your .NET runtime supports platform required by ASF.
+ASF is momenteel beschikbaar in de volgende OS-specifieke varianten:
 
-ASF as a program is targeting **.NET 9.0** (`net9.0`) right now, but it may target newer platform in the future. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Generic ASF variant may refuse to launch if your runtime is older than the specified minimum supported one during compilation.
+- `linux-arm` werkt op 32-bit ARMv7+) GNU/Linux OSes met glibc 2.35/musl 1.2.2 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 2 (en nieuwer), het zal **niet** werken met oudere ARM architecturen, zoals ARMv6 gevonden in de Raspberry Pi 0 & 1, het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
+- `linux-arm64` werkt op 64-bit ARMv8+) GNU/Linux OSes met glibc 2.23/musl 1.2.2 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 3 (en nieuwer), het zal **niet** werken met 32-bit besturingssystemen die geen 64-bit bibliotheken beschikbaar hebben (zoals 32-bit Raspberry Pi OS), het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
+- `linux-x64` werkt op 64-bit GNU/Linux OSes met glibc 2.23/musl 1.2.2 en nieuwer.
+- `osx-arm64` werkt op 64-bit ARM-based (Apple silicon) macOS OS in versie 13 en nieuwer.
+- `osx-x64` werkt op 64-bit macOS OSes in versie 13 en nieuwer.
+- `win-arm64` werkt op 64-bit ARMv8+) Windows besturingssystemen in versie 10, 11 en nieuwer.
+- `win-x64` werkt op 64-bit Windows besturingssystemen in versie 10, 11, Server 2012+ en nieuwer.
 
-If in doubt, check what our **[continuous integration uses](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** for compiling and deploying ASF releases on GitHub. You can find `dotnet --info` output in every build as part of .NET verification step.
+Natuurlijk, zelfs als je geen OS-specifieke pakket beschikbaar hebt voor jouw OS-architectuur-combinatie, kun je altijd de juiste installeren. ET maakt zelf gebruik van de smaak, generieke ASF-smaak, wat ook de belangrijkste reden is waarom het bestaat. Generieke ASF-build is platform-agnostisch en wordt uitgevoerd op elk platform dat een werkende .NET runtime heeft. Dit is belangrijk om op te merken dat ASF .NET runtime nodig heeft, niet sommige specifieke OS of architectuur. Bijvoorbeeld, als u 32-bit Windows gebruikt, dan kan u ondanks geen toegewijde `win-x86` ASF versie installeren . ET SDK in `win-x86` versie en voer de algemene ASF gewoon goed uit. We kunnen ons eenvoudigweg niet op elke OS-architectuur-combinatie richten die door iemand wordt gebruikt, dus we moeten ergens een grens trekken. x86 is een goed voorbeeld van die lijn, omdat het ten minste sinds 2004 verouderde architectuur is.
+
+Voor een volledige lijst van alle ondersteunde platforms en besturingssystemen door .NET 9.0, bezoek **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+
+---
+
+## Vereisten voor Runtime
+
+Als je OS-specifieke pakket gebruikt, hoef je je geen zorgen te maken over runtime vereisten. omdat ASF altijd met vereiste en up-to-date runtime die goed werkt zolang je **[hebt. ET voorwaarden](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** geïnstalleerd en bijgewerkt. Met andere woorden, **hoeft u niet te installeren. ET runtime of SDK**, omdat OS-specifieke builds alleen native OS afhankelijkheden vereisen (voorwaarden) en niets anders.
+
+Echter, als je **generieke** ASF pakket probeert uit te voeren, dan moet je ervoor zorgen dat het .NET runtime platform vereist is door ASF.
+
+ASF als een programma richt zich op **.NET 9.0** (`net9.`) op dit moment, maar het kan in de toekomst gericht zijn op een nieuwer platform. `net9.0` wordt ondersteund sinds 9.0.100 SDK (9.0. runtime), hoewel ASF de voorkeur kan geven aan de laatste runtime **op het moment van compilatie**, dus moet je ervoor zorgen dat je **[nieuwste SDK](https://dotnet.microsoft.com/download)** (of ten minste runtime) beschikbaar hebt voor je machine. Generieke ASF-variant kan weigeren om te starten als je runtime ouder is dan het gespecificeerde minimum ondersteund tijdens compilatie.
+
+Als je twijfelt, controleer wat onze continue **[integratie gebruikt als](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** voor het compileren en implementeren van ASF releases op GitHub. Je vindt `dotnet --info` uitvoer in elke build als onderdeel van .NET verificatie stap.

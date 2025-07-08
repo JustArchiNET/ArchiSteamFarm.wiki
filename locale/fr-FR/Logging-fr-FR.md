@@ -6,9 +6,9 @@ ASF vous permet de configurer votre propre module de connexion personnalisé qui
 
 ## Authentification par défaut
 
-By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `File` logging includes `log.txt` file in program's directory, and `logs` directory for archival purposes.
+Par défaut, ASF se connecte à `ColoredConsole` (sortie standard) et à `Fichier`. `La journalisation du fichier` inclut le fichier `log.txt` dans le répertoire du programme, et le répertoire `logs` à des fins d'archivage.
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. Cela vous permet non seulement d'ajouter des ** extra** cibles d'authentification, mais également de désactiver ou de modifier **les cibles par défaut**.
+L'utilisation de la configuration personnalisée NLog désactive automatiquement la configuration ASF par défaut, votre configuration remplace **complètement** la journalisation ASF par défaut, ce qui signifie que si vous voulez garder. . Notre cible `ColoredConsole` , alors vous devez la définir **vous-même**. Cela vous permet non seulement d'ajouter des ** extra** cibles d'authentification, mais également de désactiver ou de modifier **les cibles par défaut**.
 
 Si vous souhaitez utiliser l'authentification ASF par défaut sans aucune modification, vous n'avez rien à faire: vous n'avez pas non plus besoin de la définir dans la personnalisation `NLog.config`. Pour référence cependant, l’équivalent de l'authentification ASF codée en dur serait:
 
@@ -57,13 +57,13 @@ ASF inclut quelques astuces de code qui améliorent son intégration à NLog, vo
 
 La variable `${logger}` spécifique à NLog distinguera toujours la source du message - ce sera soit ` BotName` de l'un de vos bots, ou ` ASF` si le message provient directement du processus ASF. De cette façon, vous pouvez facilement intercepter des messages tenant compte de bots spécifiques ou de processus ASF (uniquement), et non de tous, en fonction du nom de l'enregistreur.
 
-ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. Bien sûr, le niveau d'authentification pour un message spécifique ne peut pas être personnalisé, car ASF décide clairement à quel point un message est sérieux, mais vous pouvez certainement rendre ASF moins / plus silencieux, comme bon vous semble.
+ASF tente de marquer les messages de manière appropriée en fonction des niveaux de journalisation fournis par NLog, qui vous permet de ne capturer que des messages spécifiques à partir de niveaux de log spécifiques au lieu de tous ceux-ci. Bien sûr, le niveau d'authentification pour un message spécifique ne peut pas être personnalisé, car ASF décide clairement à quel point un message est sérieux, mais vous pouvez certainement rendre ASF moins / plus silencieux, comme bon vous semble.
 
 ASF enregistre des informations supplémentaires, telles que des messages de l’utilisateur/discussion sur le niveau dâuthentification de `suivi`. L'authentification ASF par défaut ne consigne que les niveaux ` Debug` et supérieurs, masquant ces informations supplémentaires car inutiles pour la majorité des utilisateurs, ainsi qu'une sortie encombrante contenant des messages potentiellement plus importants. Vous pouvez toutefois utiliser ces informations en réactivant le niveau d'authentification ` suivi`, en particulier en combinaison avec l'authentification d'un seul bot spécifique de votre choix, avec l'événement particulier qui vous intéresse.
 
 En général, ASF essaie de vous rendre aussi facile et pratique que possible de consigner uniquement les messages souhaités au lieu de vous forcer à les filtrer manuellement au moyen d’outils tiers tels que `grep` et autres. Configurez simplement NLog correctement, comme indiqué ci-dessous, et vous devriez pouvoir spécifier des règles d'authentification même très complexes avec des cibles personnalisées telles que des bases de données complètes.
 
-En ce qui concerne la gestion des versions - ASF essaie de toujours utiliser la version la plus récente de NLog disponible sur **[ NuGet](https://www.nuget.org/packages/NLog)** au moment de la publication d'ASF. It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
+En ce qui concerne la gestion des versions - ASF essaie de toujours utiliser la version la plus récente de NLog disponible sur **[ NuGet](https://www.nuget.org/packages/NLog)** au moment de la publication d'ASF. Il ne devrait pas être problématique d'utiliser une fonctionnalité que vous pouvez trouver sur le wiki NLog dans ASF - assurez-vous simplement que vous utilisez également ASF à jour.
 
 Dans le cadre de l'intégration ASF, ASF prend également en charge d'autres cibles d'authentification ASF NLog, qui seront expliquées ci-dessous.
 
@@ -71,9 +71,9 @@ Dans le cadre de l'intégration ASF, ASF prend également en charge d'autres cib
 
 ## Exemples
 
-Examples below show you how you can customize logging to your liking.
+Des exemples ci-dessous vous montrent comment vous pouvez personnaliser la journalisation à votre goût.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Notre `NLog.config` initial ressemblera à ceci:
+Pour commencer, nous utiliserons la cible **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** uniquement. Notre `NLog.config` initial ressemblera à ceci:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ L’explication de la configuration ci-dessus est assez simple: nous définisson
 
 Si vous démarrez ASF avec `NLog.config` ci-dessus, seule la cible `ColoredConsole` sera active et ASF n'écrira pas dans le `Fichier`, indépendamment de configuration ASF NLog codée en dur.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Puisque nous n'avons pas défini beaucoup de propriétés, comme le layout ``, il a été initialisé à une valeur intégrée par défaut, dans ce cas `${longdate}|${level:uppercase=true}|${logger}|${message}`. Nous pouvons le personnaliser, par exemple en enregistrant uniquement les messages :
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -109,10 +109,10 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 
 Si vous lancez ASF maintenant, vous remarquerez que la date, le niveau et le nom de l'enregistreur ont disparu - vous laissant uniquement des messages ASF au format `Function() Message`.
 
-Nous pouvons également modifier la configuration pour vous connecter à plusieurs cibles. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Nous pouvons également modifier la configuration pour vous connecter à plusieurs cibles. Nous allons nous connecter à `ColoredConsole` et **[`Fichier`](https://github.com/nlog/nlog/wiki/File-target)** en même temps.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -128,10 +128,10 @@ Nous pouvons également modifier la configuration pour vous connecter à plusieu
 
 Une fois fait, nous allons maintenant tout enregistrer dans  `ColoredConsole` et `File`. Avez-vous remarqué que vous pouvez également spécifier des options personnalisées `fileName` et des options supplémentaires ?
 
-Enfin, ASF utilise différents niveaux de journalisation pour vous aider à comprendre ce qui se passe. Nous pouvons utiliser ces informations pour modifier la sévérité de la journalisation. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. Nous pouvons y parvenir en modifiant nos `règles`:
+Enfin, ASF utilise différents niveaux de journalisation pour vous aider à comprendre ce qui se passe. Nous pouvons utiliser ces informations pour modifier la sévérité de la journalisation. Disons que nous voulons tout enregistrer (`Trace`) à `Fichier`, mais seulement `Avertissement` et plus **[niveau](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** à la `ColoredConsole`. Nous pouvons y parvenir en modifiant nos `règles`:
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -150,7 +150,7 @@ Voilà, notre `ColoredConsole` n’affiche plus que les avertissements et plus, 
 Enfin, faites quelque chose d'un peu plus avancé et enregistrons tous les messages dans un fichier, mais seulement à partir du bot `LogBot`.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -199,7 +199,7 @@ ASF inclut une prise en charge étendue de la journalisation du tchat en enregis
 Cet exemple est basé sur notre exemple de base `ColoredConsole` ci-dessus. Avant d'essayer de le comprendre, je vous recommande vivement de jeter un coup d'oeil **[ci-dessus](#examples)** afin de vous familiariser d'abord avec les bases de la journalisation NLog.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -219,11 +219,11 @@ Cet exemple est basé sur notre exemple de base `ColoredConsole` ci-dessus. Avan
 
 Nous avons commencé notre exemple de base `ColoredConsole` et l'avons étendu. Tout d’abord, nous avons préparé un fichier journal de discussion pour chaque canal de groupe et chaque utilisateur de Steam. C’est possible grâce aux propriétés supplémentaires que ASF nous expose de manière élégante. Nous avons également décidé d’utiliser une disposition personnalisée qui n’écrit que la date du jour, le message, les informations envoyées / reçues et l’utilisateur Steam lui-même. Enfin, nous avons activé notre règle de journalisation de discussion uniquement pour le niveau `Trace`, uniquement pour notre bot `MaiinAccount` et uniquement pour les fonctions liées à la journalisation de discussion (`OnIncoming*` utilisé pour recevoir des messages et des échos et `SendMessage*` pour l’envoi de messages ASF).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+L'exemple ci-dessus générera le fichier `logs/chat/0-0-76561198069026042.txt` lorsque vous parlez avec **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
 2018-07-26 01:38:38 2018-07-26 01:38:38 comment allez-vous? -> 76561198069026042
-2018-07-26 01:38:38 I'm doing great, how about you? <- 76561198069026042
+2018-07-26 01:38:38 Je fais bien, et vous? <- 76561198069026042
 
 ```
 
@@ -279,9 +279,9 @@ _layout_ - Texte à restituer. [Mise en page](https://github.com/NLog/NLog/wiki/
 
 _chatGroupID_ - ID du groupe de discussion déclaré en tant qu'entier non signé en 64 bits. Non requis. La valeur par défaut est `0`, ce qui désactivera la fonctionnalité de discussion en groupe et utilisera la discussion privée. Lorsqu'elle est activée (définie sur une valeur autre que zéro), la fonctionnalité `steamID` ci-dessous agit en tant que `chatID` et spécifie l'ID du canal dans ce `chatGroupID</ 0> ou le bot devrait envoyer des messages.</p>
 
-<p spaces-before="0"><em x-id="4">steamID</em> - SteamID déclaré comme non signé en 64 bits par l'utilisateur Steam cible (comme <code>SteamOwnerID`) ou la cible `chatID</ > (lorsque <code>chatGroupID` est défini). Obligatoire. Defaults to `0` which disables logging target entirely.
+<p spaces-before="0"><em x-id="4">steamID</em> - SteamID déclaré comme non signé en 64 bits par l'utilisateur Steam cible (comme <code>SteamOwnerID`) ou la cible `chatID</ > (lorsque <code>chatGroupID` est défini). Obligatoire. La valeur par défaut est `0` qui désactive complètement la cible de journalisation.
 
-_botName_ - Name of the bot (as it's recognized by ASF, case-sensitive) that will be sending messages to `steamID` declared above. Non requis. La valeur par défaut est `null`, ce qui sélectionne automatiquement **n'importe quel** bot actuellement connecté. Il est recommandé de définir cette valeur correctement, car `SteamTarget` ne prend pas en compte de nombreuses limitations de Steam, telles que le fait que vous devez avoir `steamID` de la cible dans votre liste d'amis. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+_botName_ - Nom du bot (comme il est reconnu par ASF, sensible à la casse) qui enverra des messages à `steamID` déclaré ci-dessus. Non requis. La valeur par défaut est `null`, ce qui sélectionne automatiquement **n'importe quel** bot actuellement connecté. Il est recommandé de définir cette valeur correctement, car `SteamTarget` ne prend pas en compte de nombreuses limitations de Steam, telles que le fait que vous devez avoir `steamID` de la cible dans votre liste d'amis. Cette variable est définie comme le type [layout](https://github.com/NLog/NLog/wiki/Layouts) , vous pouvez donc utiliser une syntaxe spéciale, comme `${logger}` afin d'utiliser le bot qui a généré le message.
 
 ---
 

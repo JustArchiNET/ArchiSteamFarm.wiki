@@ -71,9 +71,9 @@ Im Rahmen der ASF-Integration bietet ASF auch Unterstützung für zusätzliche A
 
 ## Beispiele
 
-Examples below show you how you can customize logging to your liking.
+Untenstehende Beispiele zeigen Ihnen, wie Sie das Logging nach Ihren Wünschen anpassen können.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Unsere initiale `NLog.config` wird wie folgt aussehen:
+Als Starter verwenden wir nur **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** Ziel. Unsere initiale `NLog.config` wird wie folgt aussehen:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ Die Erklärung der obigen Konfiguration ist ziemlich einfach – wir definieren 
 
 Wenn Sie ASF jetzt mit obiger `NLog.config` starten, wird nur `ColoredConsole` target aktiv sein, und ASF wird nicht in `File` schreiben, unabhängig von der fest programmierten ASF NLog-Konfiguration.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Da wir nicht viele Eigenschaften definiert haben, wie zum Beispiel das `Layout`, wurde dieser auf einen eingebauten Standardwert initialisiert in diesem Fall `${longdate}|${level:uppercase=true}|${logger}|${message}`. Wir können es anpassen, zum Beispiel nur durch Protokollieren von Nachrichten:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -112,14 +112,17 @@ Wenn Sie ASF jetzt starten, werden Sie feststellen, dass Datum, Level und Logger
 Wir können die Konfiguration auch so ändern, dass sie mehr als ein Ziel protokolliert. Lasst uns gleichzeitig [`ColoredConsole`](https://github.com/NLog/NLog/wiki/ColoredConsole-target) und **[`File`](https://github.com/nlog/nlog/wiki/File-target)** protokollieren.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
     <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
+  
+
   <rules>
+    
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
     <logger name="*" minlevel="Debug" writeTo="File" />
   </rules>
@@ -131,14 +134,17 @@ Fertig! Wir werden jetzt alles in die `ColoredConsole` und `File` protokollieren
 Schließlich verwendet ASF verschiedene Protokollebenen, um es Ihnen leichter zu machen, zu verstehen, was vor sich geht. Wir können diese Informationen verwenden, um den Schweregrad des Protokolls zu ändern. Nehmen wir an, wir wollen alles (`Trace`) zur Datei (`File`) protokollieren, aber nur `Warning` und darüberliegende **[Protokollierungssufen](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** zur `ColoredConsole`. Wir können das erreichen, indem wir unsere `rules` modifizieren:
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
     <target xsi:type="File" name="File" fileName="${currentdir:cached=true}/NLog.txt" deleteOldFileOnStartup="true" />
   </targets>
 
+  
+
   <rules>
+    
     <logger name="*" minlevel="Warn" writeTo="ColoredConsole" />
     <logger name="*" minlevel="Trace" writeTo="File" />
   </rules>
@@ -150,14 +156,17 @@ Das war’s, jetzt zeigt unsere `ColoredConsole` nur noch Warnungen und darüber
 Lassen Sie uns zuletzt etwas weiter fortgeschrittenes tun und alle Nachrichten in einer Datei protokollieren, aber nur von einem Bot namens `LogBot`.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
     <target xsi:type="File" name="LogBotFile" fileName="${currentdir:cached=true}/LogBot.txt" deleteOldFileOnStartup="true" />
   </targets>
 
+  
+
   <rules>
+    
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
     <logger name="LogBot" minlevel="Trace" writeTo="LogBotFile" />
   </rules>
@@ -219,7 +228,7 @@ Dieses Beispiel basiert auf unserem `ColoredConsole` Basisbeispiel oben. Bevor S
 
 Wir haben mit unserem einfachen Beispiel `ColoredConsole` begonnen und es weiter ausgebaut. In erster Linie haben wir eine permanente Chat-Logdatei für jeden Gruppenkanal und Steam-Benutzer erstellt – dies ist möglich dank zusätzlicher Eigenschaften, die ASF uns auf ausgefallene Weise zur Verfügung stellt. Wir haben uns auch für ein benutzerdefiniertes Layout entschieden, das nur das aktuelle Datum, die Nachricht, die gesendet/empfangen Information und den Steam-Benutzer selbst schreibt. Schließlich haben wir unsere Chat-Protokollierungsregel nur für die Ebene `Trace` aktiviert, nur für unseren `MainAccount` Bot und nur für Funktionen im Zusammenhang mit der Chat-Protokollierung (`OnIncoming*`, der für den Empfang von Nachrichten und Echos verwendet wird, und `SendMessage*` für das Senden von ASF-Nachrichten).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+Das obige Beispiel generiert `logs/chat/0-0-76561198069026042.txt` Datei beim Gespräch mit **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
 2018-07-26 01:38:38 Wie geht es dir? -> 76561198069026042

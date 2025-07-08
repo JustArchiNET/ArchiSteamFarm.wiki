@@ -31,21 +31,21 @@
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
-- Наполегливо рекомендуємо переконатися, що усі оновлення Windows вже встановлені. If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. You don't need to install them if your Windows is up-to-date.
+- Наполегливо рекомендуємо переконатися, що усі оновлення Windows вже встановлені. If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. Вам не потрібно їх встановлювати, якщо ваша Windows цілком оновлена.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
 Назви пакетів залежать від обраного дистрибутиву Linux, тож ми наводимо найпоширеніші з них. Ви можете отримати усі з них через стандартний менеджер пакетів у вашій ОС (такий як `apt` для Debian чи `yum` для CentOS).
 
-- `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
+- `сертифікати ca-certificates` (стандартні надійні SSL сертифікати для з'єднання HTTPS)
 - `libc6` (`libc`)
-- `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu72`)
+- `libgc-s1` (`libgc1`, `libgcc`)
+- `libicu` (`icu-libs`, остання версія для вашого дистрибутиву, наприклад `libicu72`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
-- `libstdc++6` (`libstdc++`, in version `5.0` or higher)
+- `libstdc+6` (`libstdc++`, у версії `5.0` або вище)
 - `zlib1g` (`zlib`)
 
-At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
+Принаймні більшість з них мають бути вже нативно доступні у вашій системі. Мінімальне встановлення стабільного режиму Debian можливе лише `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
 - На даний час додаткових передумов немає, але у вас має бути встановлена остання версія macOS, якнайменше 12.0+
@@ -58,7 +58,7 @@ At least a majority of those should be already natively available on your system
 
 ![Файли](https://i.imgur.com/Ym2xPE5.png)
 
-Після завантаження, почніть з того щоб розпакувати файл zip до окремої папки. If you require specific tool for that, **[7-zip](https://www.7-zip.org)** will do it, but all standard utilities like `unzip` from Linux/macOS should work without problems as well.
+Після завантаження, почніть з того щоб розпакувати файл zip до окремої папки. Якщо вам знадобиться конкретний інструмент, **[7-zip](https://www.7-zip.org)** буде робити це, але всі стандартні комунальні послуги, такі як `unzip` з Linux/macOS також повинні працювати без проблем.
 
 Радимо розпакувати ASF до **його власної директорії**, а не до якоїсь вже існуючої директорії яка має у собі щось інше - функція автоматичного оновлення ASF видаліть усі старі та непов'язані з ASF файли під час оновлення, що може призвести до втрати будь чого, що ви поклали до директорії ASF. Якщо ви маєте якісь додаткові скрипти чи інші файли, які бажаєте використовувати разом з ASF, покладіть їх на одну папку вище.
 
@@ -137,7 +137,7 @@ ASF потребує ваші облікові дані бо він має вб�
 
 Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff ASF is programmed to do, including actions it'll take in your name, such as joining our Steam group.
 
-After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't change as of now:
+Після проходження початкового входу, якщо припустити, що ваші дані є вірними, ви успішно увійдете, і ASF почне фармити за допомогою типових налаштувань, з яких ви не змінилися як тепер:
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
@@ -149,9 +149,9 @@ After passing through initial login gate, assuming your details are correct, you
 
 ### Додаткова конфігурація
 
-#### Farming several accounts at once
+#### Фарм декількох облікових записів одразу
 
-ASF supports farming more than one account at a time, which is its primary function. Ви можете додати більше облікових записів до ASF просто згенерувавши більше конфігураційних файлів ботів, точно так само як ви згенерували перший кільки хвилин тому. Вам треба забезпечити лише дві речі:
+ASF підтримує фермерство декількох облікових записів за один раз, що є його основною функцією. Ви можете додати більше облікових записів до ASF просто згенерувавши більше конфігураційних файлів ботів, точно так само як ви згенерували перший кільки хвилин тому. Вам треба забезпечити лише дві речі:
 
 - Унікальне ім'я боту, якщо у вас уже є бот з ім'ям "MainAccount", ви не зможете створити ще одного з тим же ім'ям.
 - Вірні облікові дані, такі як `SteamLogin`, `SteamPassword` та `SteamParentalCode` (якщо ви користуєтесь налаштуваннями сімейного режиму)
@@ -162,9 +162,9 @@ ASF supports farming more than one account at a time, which is its primary funct
 
 #### Зміна налаштувань
 
-Щоб змінити налаштування ви робите те ж саме - генеруєте новий файл конфігурації. Якщо ви ще не закрили наш веб генератор конфігурацій, натисніть на "Відображення додаткових налаштувань" і подивіться, що ви там можете для себе знайти. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+Щоб змінити налаштування ви робите те ж саме - генеруєте новий файл конфігурації. Якщо ви ще не закрили наш веб генератор конфігурацій, натисніть на "Відображення додаткових налаштувань" і подивіться, що ви там можете для себе знайти. У рамках даного посібника ми змінимо Налаштування `CustomGamePlayedWhileFarming` яке дозволяє встановити яке ім'я користувача при роботі ASF замість відображення даної гри.
 
-So let's do that, if you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+Давайте зробимо це, якщо ви запустите ASF і розпочнете працювати над фармом у стандартних налаштуваннях, ви побачите, що ваш обліковий запис у грі:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
@@ -178,9 +178,9 @@ So let's do that, if you run ASF and start farming, in default settings you'll s
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
-This confirms that you've successfully edited your config. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+Це підтверджує що ви успішно відредагували вашу конфігурацію. Саме таким чином ви можете змінити глобальні параметри ASF, для цього перейдіть на вкладку "ASF", скачайте згенерований `ASF. son` файл конфігурації і помістивши його в каталог конфігурації ``.
 
-Editing your ASF configs can be done much easier by using our ASF-ui frontend, which will be explained further below.
+Редагування конфігурацій ASF можна зробити набагато легше за допомогою нашого інтерфейсу ASF-ua, що буде пояснюватися нижче.
 
 ---
 
@@ -188,7 +188,7 @@ Editing your ASF configs can be done much easier by using our ASF-ui frontend, w
 
 ASF це консольна програма, і не включає в себе графічний інтерфейс користувача. Однак ми активно парацюємо над інтерфейсом **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-uk-UA#asf-ui)** для нашого IPC, який може бути гідним та зручним способом скористатися різними можливостями ASF.
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
+Для використання ASF-ui, ви повинні увімкнути `IPC` , яка є опцією за замовчуванням. Як тільки ви запустите ASF, ви повинні мати можливість підтвердити, що він належним чином запустив інтерфейс IPC:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
@@ -200,7 +200,7 @@ You can access ASF's IPC interface under **[this](http://localhost:1242)** link,
 
 ### Підсумок
 
-Ви успішно налаштували використання у ASF ваших облікових записів, і навіть трошки настроїли додаткові опції. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. Якщо ви бажаєте дізнатися геть усе про ASF, і про те як воно може зробити ваше життя легшим, ознайомтеся й з рештою **[нашої wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-uk-UA)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. In any case, have fun!
+Ви успішно налаштували використання у ASF ваших облікових записів, і навіть трошки настроїли додаткові опції. Якщо ви дотримувалися усього нашого посібника, після цього вам також вдалося налаштувати ASF через наш інтерфейс ASF-ui і виявити, що ASF насправді має певний інтерфейс для сорту. Зараз саме час прочитати увесь наш **конфігурацію[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** розділу щоб дізнатися, що саме ви побачили - і те що ASF має запропонувати. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. Якщо ви бажаєте дізнатися геть усе про ASF, і про те як воно може зробити ваше життя легшим, ознайомтеся й з рештою **[нашої wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-uk-UA)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. У всякому разі, розважайтеся!
 
 ---
 
@@ -211,7 +211,7 @@ You can access ASF's IPC interface under **[this](http://localhost:1242)** link,
 Вам може знадобитися універсальний (`generic`) варіант налаштування у таких ситуаціях (хоча ви звичайно можете користуватися ним незважаючи на це):
 - Коли ви користуєтесь ОС, для якої ми не робимо пакунок під конкретну ОС (наприклад 32-розрядна Windows)
 - Коли у вас вже встановлено .NET Runtime/SDK, або ви плануєте його встановити й користуватися ним
-- When you want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
+- Коли ви бажаєте мінімізувати розмір структури ASF та дані про об'єм пам'яті шляхом обробки вимог середовища виконання виконання самостійно
 - Коли ви бажаєте використовувати якісь **[плаґіни](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-uk-UA)**, що потребують універсальний варіант ASF для коректної роботи (через відсутність нативних залежностей)
 
 Однак не забувайте, що у цьому разі ви відповідаєте за середовище виконання. Це означає, що якщо ваш .NET SDK (runtime) недоступний, застарілий чи зламаний - ASF не буде працювати. Саме тому ми не рекомендуємо це налаштування звичайним користувачам, оскільки вам потрібно буде забезпечити що ваш .NET SDK (runtime) відповідає потребам ASF й може запустити ASF, на відміну від ситуації коли **ми** забезпечуємо що .NET runtime у складі ASF може це зробити.

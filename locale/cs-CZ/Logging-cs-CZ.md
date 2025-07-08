@@ -1,16 +1,16 @@
 # Logování
 
-ASF allows you to configure your own custom logging module that will be used during runtime. You can do so by putting special file named `NLog.config` in application’s directory. You can read entire documentation of NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, but in addition to that you'll find some useful examples here as well.
+ASF vám umožňuje nakonfigurovat vlastní logovací modul, který bude použit během běhu jízdy. Můžete tak učinit vložením zvláštního souboru s názvem `NLog.config` do adresáře aplikace. Celou dokumentaci NLog na **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**si můžete přečíst ale kromě toho najdete i některé užitečné příklady.
 
 ---
 
-## Default logging
+## Výchozí logování
 
-By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `File` logging includes `log.txt` file in program's directory, and `logs` directory for archival purposes.
+Ve výchozím nastavení ASF zapisuje do `ColoredConsole` (standardní výstup) a `File`. `File` logování zahrnuje `log.txt` soubor v adresáři programu a `logy` pro účely archivace.
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. This allows you to not only add **extra** logging targets, but also disable or modify **default** ones.
+Použití vlastní konfigurace NLog automaticky zakáže výchozí konfiguraci ASF, vaše nastavení přepíše **kompletně** výchozí ASF logování, což znamená, že pokud chcete mít e. . náš cíl `ColoredConsole` , pak jej musíte definovat **sám**. This allows you to not only add **extra** logging targets, but also disable or modify **default** ones.
 
-If you want to use default ASF logging without any modifications, you don't need to do anything - you also don't need to define it in custom `NLog.config`. For reference though, equivalent of hardcoded ASF default logging would be:
+Pokud chcete použít výchozí protokolování ASF bez jakýchkoli úprav, nemusíte dělat nic - také to nemusíte definovat ve vlastním `NLog. onfig`. Pro referenční údaje by však ekvivalent standardního protokolu ASF byl tento:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -51,29 +51,29 @@ If you want to use default ASF logging without any modifications, you don't need
 
 ---
 
-## ASF integration
+## Integrace ASF
 
-ASF includes some nice code tricks that enhance its integration with NLog, allowing you to catch specific messages more easily.
+ASF obsahuje několik pěkných triků, které zlepšují jeho integraci s NLog, což vám umožní snadněji chytit konkrétní zprávy.
 
-NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. This way you can easily catch messages considering specific bot(s), or ASF process (only), instead of all of them, based on the name of the logger.
+Specifická proměnná `${logger}` bude vždy rozlišovat zdroj zprávy - bude to buď `BotName` jednoho z vašich botů, nebo `ASF` pokud zpráva pochází z postupu ASF přímo. Tímto způsobem můžete snadno chytat zprávy s ohledem na konkrétního bota, nebo ASF proces (pouze), místo všech na základě jména loggeru.
 
-ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. Of course, logging level for specific message can't be customized, as it's ASF hardcoded decision how serious given message is, but you definitely can make ASF less/more silent, as you see fit.
+ASF se pokouší vhodně označovat zprávy na základě úrovně protokolování poskytnutého NLog, který vám umožňuje chytat pouze konkrétní zprávy z konkrétních úrovní logu namísto všech těchto zpráv. Úroveň protokolování pro konkrétní zprávu samozřejmě nemůže být upravena, protože ASF tvrdě kódované rozhodnutí o tom, jak je daná zpráva vážná, ale jistě můžete aplikaci ASF ztišit/zticha, jak to považujete za vhodné.
 
-ASF logs extra info, such as user/chat messages on `Trace` logging level. Default ASF logging logs only `Debug` level and above, which hides that extra information, as it's not needed for majority of users, plus clutters output containing potentially more important messages. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
+ASF logy navíc, například uživatelské/chatové zprávy na `Trace` úrovni logování. Výchozí protokoly ASF pouze `Debug` úrovně a vyšší, což skrývá další informace, protože to není potřeba pro většinu uživatelů, plus spojovací výstupy obsahující potenciálně důležitější zprávy. Tyto informace však můžete využít opětovným povolením `Trace` logovací úrovně, zvláště v kombinaci s logováním pouze jednoho konkrétního bota dle vašeho výběru, s konkrétní událostí, o kterou se zajímáte.
 
-In general, ASF tries to make it as easy and convenient for you as possible, to log only messages you want instead of forcing you to manually filter it through third-party tools such as `grep` and alike. Simply configure NLog properly as written below, and you should be able to specify even very complex logging rules with custom targets such as entire databases.
+Obecně se ASF snaží udělat to pro vás co nejjednodušší a nejvýhodnější, pro zaznamenávání pouze zpráv, které chcete, namísto toho, abyste vás nutili ručně filtrovat pomocí nástrojů třetích stran, jako je `grep` a podobně. Jednoduše nakonfigurujte NLog správně, jak je uvedeno níže, a měli byste být schopni specifikovat i velmi složitá logovací pravidla s vlastními cíli, jako jsou celé databáze.
 
-Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
+Pokud jde o verzi - ASF se pokouší vždy dodávat s nejaktuálnější verzí NLog, která je k dispozici na **[NuGet](https://www.nuget.org/packages/NLog)** v době vydání ASF. Nemělo by být problém s použitím jakékoli funkce, kterou můžete najít na NLog wiki v ASF - jen se ujistěte, že používáte aktuální ASF.
 
-As part of ASF integration, ASF also includes support for additional ASF NLog logging targets, which will be explained below.
+V rámci integrace ASF obsahuje ASF také podporu pro další cíle ASF NLog logování, což bude vysvětleno níže.
 
 ---
 
 ## Příklady
 
-Examples below show you how you can customize logging to your liking.
+Příklady níže ukazují, jak si můžete přizpůsobit logování podle vašich představ.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Our initial `NLog.config` will look like this:
+Jako začátek použijeme pouze cíl **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**. Naše počáteční `NLog.config` bude vypadat takto:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -88,11 +88,11 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 </nlog>
 ```
 
-The explanation of above config is rather simple - we define one **logging target**, which is `ColoredConsole`, then we redirect **all loggers** (`*`) of level `Debug` and higher to `ColoredConsole` target we defined earlier.
+Vysvětlení výše uvedené konfigurace je poměrně jednoduché - definujeme jeden **logovací cíl**, což je `ColoredConsole`pak přesměrujeme **všechny logery** (`*`) z úrovně `Debug` a vyšší na `ColoredConsole` cíl, který jsme definovali dříve.
 
-If you start ASF with above `NLog.config` now, only `ColoredConsole` target will be active, and ASF won't write to `File`, regardless of hardcoded ASF NLog configuration.
+Pokud spustíte ASF s `NLog. onfig` nyní bude aktivní pouze `ColoredConsole` , a ASF nebude zapisovat do `souboru`bez ohledu na hardkódované ASF NLog.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Protože jsme nedefinovali mnoho vlastností, jako je `rozložení`, byla inicializována na výchozí vestavěnou hodnotu. v tomto případě `${longdate}|${level:uppercase=true}|${logger}|${message}` Můžeme jej upravit, například logováním pouze zprávy:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -107,9 +107,9 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 </nlog>
 ```
 
-If you launch ASF now, you'll notice that date, level and logger name disappeared - leaving you only with ASF messages in format of `Function() Message`.
+Pokud nyní spustíte aplikaci ASF, všimnete si toho data, úroveň a název logeru zmizel - zanechal jste pouze s ASF zprávami ve formátu `Funkční () zpráva`.
 
-We can also modify the config to log to more than one target. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Také můžeme upravit konfiguraci pro přihlášení na více než jeden cíl. Pojďme se přihlásit do `ColoredConsole` a **[`Soubor`](https://github.com/nlog/nlog/wiki/File-target)** současně.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -126,9 +126,9 @@ We can also modify the config to log to more than one target. Let's log to `Colo
 </nlog>
 ```
 
-And done, we'll now log everything to `ColoredConsole` and `File`. Did you notice that you can also specify custom `fileName` and extra options?
+A hotovo, budeme nyní zaznamenávat vše do `ColoredConsole` a `File`. Všimli jste si, že můžete také zadat vlastní `fileName` a další možnosti?
 
-Finally, ASF uses various log levels, to make it easier for you to understand what is going on. We can use that information for modifying severity logging. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
+A konečně, ASF používá různé úrovně logů, aby vám usnadnil pochopení toho, co se děje. Tyto informace můžeme použít pro úpravu zaznamenávání závažnosti. Řekněme, že chceme zaznamenat vše (`Trace`) do `File`, ale pouze `Varování` a nad **[úroveň logů](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** `ColoredConsole`. Toho můžeme dosáhnout změnou našich `pravidel`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -145,9 +145,9 @@ Finally, ASF uses various log levels, to make it easier for you to understand wh
 </nlog>
 ```
 
-That's it, now our `ColoredConsole` will show only warnings and above, while still logging everything to `File`. You can further tweak it to log e.g. only `Info` and below, and so on.
+To je to, nyní naše `ColoredConsole` zobrazí pouze upozornění a výše, zatímco stále vše zaznamenává do `File`. Můžete ho dále upravit, aby se protokolovalo např. pouze `Info` a níže a tak dále.
 
-Lastly, let's do something a bit more advanced and log all messages to file, but only from bot named `LogBot`.
+Konečně udělejme něco trochu pokročilejšího a zaznamenávejme všechny zprávy do souboru, ale pouze od bota s názvem `LogBot`.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -164,39 +164,39 @@ Lastly, let's do something a bit more advanced and log all messages to file, but
 </nlog>
 ```
 
-You can see how we used ASF integration above and easily distinguished source of the message based on `${logger}` property.
+Můžete vidět, jak jsme použili ASF integraci nad a snadno odlišitelný zdroj zprávy na základě vlastnosti `${logger}`.
 
 ---
 
-## Advanced usage
+## Pokročilé používání
 
-The examples above are rather simple and made to show you how easy it is to define your own logging rules that can be used with ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. I encourage you to read through entire **[NLog documentation](https://github.com/nlog/nlog/wiki/Configuration-file)** to learn about every option that is available to you, allowing you to fine-tune ASF logging module in the way you want. It's a really powerful tool and customizing ASF logging was never easier.
-
----
-
-## Limitations
-
-ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. Therefore, if you want to keep logging for other targets even when ASF expects user input, you should define those targets with their own rules, as shown in examples above, instead of putting many targets in `writeTo` of the same rule (unless this is your wanted behaviour). Temporary disable of console targets is done in order to keep console clean when waiting for user input.
+Příklady uvedené výše jsou poměrně jednoduché a ukázaly, jak snadné je definovat vlastní logovací pravidla, která lze použít s ASF. Můžete použít NLog pro různé věci, včetně složitých cílů (např. uchovávání logů v `Database`), rotace logů (jako například odstranění starých `souborů` logů), používání vlastního `rozložení`a vyhlašování vlastního `<when>` logovacích filtrů a mnohem více. Doporučuji vám, abyste si přečetli celou **[NLog dokumentaci](https://github.com/nlog/nlog/wiki/Configuration-file)** a zjistili všechny možnosti, které máte k dispozici. umožňuje doladit ASF logovací modul tak, jak chcete. Je to opravdu výkonný nástroj a přizpůsobení ASF logování nikdy nebylo snadné.
 
 ---
 
-## Chat logging
+## Omezení
 
-ASF includes extended support for chat logging by not only recording all received/sent messages on `Trace` logging level, but also exposing extra info related to them in **[event properties](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. This is because we need to handle chat messages as commands anyway, so it doesn't cost us anything to log those events in order to make it possible for you to add extra logic (such as making ASF your personal Steam chatting archive).
+ASF dočasně zakáže **všechna** pravidla, která zahrnují `ColoredConsole` nebo `Console` cíle pro očekávaný vstup uživatele. Proto pokud chcete pokračovat v logování pro jiné cíle, i když ASF očekává vstup uživatele, měli byste definovat tyto cíle s vlastními pravidly, jak je uvedeno v příkladech výše, místo vkládání mnoha cílů do `writeTo` stejného pravidla (pokud to není vaše chtěné chování). Dočasné vypnutí cílů konzole je prováděno, aby konzole byla při čekání na vstup uživatele čistá.
 
-### Event properties
+---
 
-| Jméno       | Description                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Echo        | `bool` type. This is set to `true` when message is being sent from us to the recipient, and `false` otherwise.                                                                                               |
-| Message     | `string` type. This is the actual sent/received message.                                                                                                                                                     |
-| ChatGroupID | `ulong` type. This is the ID of the group chat for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                             |
-| ChatID      | `ulong` type. This is the ID of the `ChatGroupID` channel for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                  |
-| SteamID     | `ulong` type. This is the ID of the Steam user for sent/received messages. Can be `0` when no particular user is involved in the message transmission (e.g. when it's us sending a message to a group chat). |
+## Logování chatu
+
+ASF zahrnuje rozšířenou podporu logování chatu tím, že nejen nahrává všechny přijaté a odeslané zprávy na úrovni logování `Trace` , ale také vystavování dalších informací o nich v **[vlastnostech události](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. Je to proto, že stejně musíme zpracovat zprávy v chatu jako příkazy, takže nám nic nestojí zaznamenávání těchto událostí, aby bylo možné přidat další logiku (jako například ASF váš osobní archiv chatování na Steamu).
+
+### Vlastnosti události
+
+| Jméno            | L 343, 22.12.2009, s. 1).                                                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Echo             | `bool typu`. Toto je nastaveno na `true` , když od nás odesílá zpráva příjemci, a `false` v opačném případě.                                                                                                 |
+| Zpráva           | `řetězec` typ. Jedná se o odeslanou/obdrženou zprávu.                                                                                                                                                        |
+| ID skupiny chatů | `ulong` type. Toto je ID skupinového chatu pro odeslané a přijaté zprávy. Bude `0` , když se pro přenos této zprávy nepoužívá žádný skupinový chat.                                                          |
+| ID chatu         | `ulong` type. Toto je ID kanálu `ChatGroupID` pro odeslané a přijaté zprávy. Bude `0` , když se pro přenos této zprávy nepoužívá žádný skupinový chat.                                                       |
+| SteamID          | `ulong` type. Toto je ID uživatele Steam pro odeslané a přijaté zprávy. Může být `0` , pokud není do přenosu zprávy zapojen žádný konkrétní uživatel (např. . když nám pošleme zprávu do skupinového chatu). |
 
 ### Příklad
 
-This example is based on our `ColoredConsole` basic example above. Before trying to understand it, I strongly recommend to take a look **[above](#examples)** in order to learn about basics of NLog logging firstly.
+Tento příklad vychází ze základního příkladu výše uvedeného `ColoredConsole`. Před pokusem se o pochopení, Důrazně doporučuji podívat se **[nad](#examples)** abyste se nejprve dozvěděli o základech NLog logování.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -217,36 +217,36 @@ This example is based on our `ColoredConsole` basic example above. Before trying
 </nlog>
 ```
 
-We've started from our basic `ColoredConsole` example and extended it further. First and foremost, we've prepared a permanent chat log file per each group channel and Steam user - this is possible thanks to extra properties that ASF exposes to us in a fancy way. We've also decided to go with a custom layout that writes only current date, the message, sent/received info and Steam user itself. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
+Začali jsme z našeho základního příkladu `ColoredConsole` a rozšířili jsme jej dále. V první řadě Připravili jsme trvalý chatový log soubor pro každý skupinový kanál a uživatele Steam - to je možné díky dalším vlastnostem, které nám ASF představí úžasným způsobem. Také jsme se rozhodli přejít s vlastním rozložením, které píše pouze aktuální datum, zprávu, odeslané informace a samotného uživatele Steamu. Nakonec jsme povolili naše logovací pravidlo pro chat pouze pro `Trace` , pouze pro náš `MainAccount` bota a pouze pro funkce související s logováním chatu (`OnIncoming*` , které se používají pro přijímání zpráv a echos, a `Odeslat zprávu*` pro odesílání zpráv ASF).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+Výše uvedený příklad vygeneruje soubor `logs/chat/0-0-76561198069026042.txt` , když mluví s **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
-2018-07-26 01:38:38 how are you doing? -> 76561198069026042
-2018-07-26 01:38:38 I'm doing great, how about you? <- 76561198069026042
+2018-07-26 01:38:38 jak to děláte? -> 76561198069026042
+2018-07-26 01:38:38 dělám skvělé? <- 76561198069026042
 ```
 
-Of course this is just a working example with a few nice layout tricks showed in practical manner. You can further expand this idea to your own needs, such as extra filtering, custom order, personal layout, recording only received messages and so on.
+Samozřejmě je to jen pracovní příklad s několika pěknými rozvrženými triky ukázané praktickým způsobem. Můžete dále rozšířit tuto myšlenku na své vlastní potřeby, jako je filtrování navíc, vlastní objednávka, osobní rozložení, záznam pouze přijatých zpráv atd.
 
 ---
 
-## ASF targets
+## Cíle ASF
 
-In addition to standard NLog logging targets (such as `ColoredConsole` and `File` explained above), you can also use custom ASF logging targets.
+Kromě standardních NLog logovacích cílů (jako je `ColoredConsole` a `soubor` vysvětlený výše), můžete také použít vlastní ASF logovací cíle.
 
-For maximum completeness, definition of ASF targets will follow NLog documentation convention.
+Pro maximální úplnost se definice cílů ASF řídí úmluvou NLog.
 
 ---
 
 ### SteamTarget
 
-As you can guess, this target uses Steam chat messages for logging ASF messages. You can configure it to use either a group chat, or private chat. In addition to specifying a Steam target for your messages, you can also specify `botName` of the bot that is supposed to send those.
+Jak můžete odhadnout, tento cíl používá Steam chat zprávy pro protokolování ASF zpráv. Můžete jej nakonfigurovat pro použití skupinového chatu nebo soukromého chatu. Kromě stanovení cíle Steamu pro vaše zprávy, můžete také zadat `botName` bota, který je má odeslat.
 
-Supported in all environments used by ASF.
+Podporováno ve všech prostředích využívaných ASF.
 
 ---
 
-#### Configuration Syntax
+#### Konfigurace syntaxe
 ```xml
 <targets>
   <target type="Steam"
@@ -258,35 +258,35 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Přečtěte si více o používání [konfiguračního souboru](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 ---
 
-#### Parameters
+#### Parametry
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${level:uppercase=true}|${logger}|${message}`
+##### Obecné možnosti
+_název_ - Název cíle.
 
 ---
 
-##### SteamTarget Options
-
-_chatGroupID_ - ID of the group chat declared as 64-bit long unsigned integer. Not required. Defaults to `0` which will disable group chat functionality and use private chat instead. When enabled (set to non-zero value), `steamID` property below acts as `chatID` and specifies ID of the channel in this `chatGroupID` that the bot should send messages to.
-
-_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Required. Defaults to `0` which disables logging target entirely.
-
-_botName_ - Name of the bot (as it's recognized by ASF, case-sensitive) that will be sending messages to `steamID` declared above. Not required. Defaults to `null` which will automatically select **any** currently connected bot. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+##### Možnosti rozvržení
+_rozložení_ - text, který má být vykreslen. [rozložení](https://github.com/NLog/NLog/wiki/Layouts) vyžadováno. Výchozí: `${level:uppercase=true}|${logger}|${message}`
 
 ---
 
-#### SteamTarget Examples
+##### Možnosti SteamTarget
 
-In order to write all messages of `Debug` level and above, from bot named `MyBot` to steamID of `76561198006963719`, you should use `NLog.config` similar to below:
+_chatGroupID_ - ID skupinového chatu deklarovaného jako 64bitové dlouhé celé číslo. Není nutné stanovit MRL. Výchozí hodnota je `0` , což zakáže funkci skupinového chatu a místo toho použije soukromý chat. Je-li povoleno (nastavit na nenulovou hodnotu), Vlastnost `steamID` funguje jako `chatID` a specifikuje ID kanálu v tomto `chatGroupID` , do kterého by měl bota posílat zprávy.
+
+_steamID_ - SteamID je deklarován jako 64bitové dlouhé celé číslo cílového uživatele Steam (jako `SteamOwnerID`) nebo cílový `chatID` (když je nastaveno `chatGroupID`) Povinné. Výchozí nastavení je `0` , které zcela zakáže logování.
+
+_botName_ - Název bota (jak je rozpoznán ASF, malá a velká písmena), který bude odesílat zprávy do `steamID` uvedené výše. Není nutné stanovit MRL. Výchozí nastavení je `null` , které automaticky vybere **jakýkoliv** aktuálně připojený bot. Doporučujeme tuto hodnotu nastavit, protože `SteamTarget` nebere v úvahu mnoho omezení ze Steamu, jako je skutečnost, že musíte mít `steamID` cíle na vašem seznamu přátel. Tato proměnná je definována jako typ [rozložení](https://github.com/NLog/NLog/wiki/Layouts) , proto v ní můžete použít speciální syntaxi, jako `${logger}` pro použití bota, který vytvořil zprávu.
+
+---
+
+#### Příklady SteamTarget
+
+pro zápis všech zpráv na úrovni `Debug` a vyšší, z bota jménem `MyBot` na steamID `76561198006963719`, měli byste použít `NLog. onfig` podobně jako níže:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -301,37 +301,37 @@ In order to write all messages of `Debug` level and above, from bot named `MyBot
 </nlog>
 ```
 
-**Notice:** Our `SteamTarget` is custom target, so you should make sure that you're declaring it as `type="Steam"`, NOT `xsi:type="Steam"`, as xsi is reserved for official targets supported by NLog.
+**Poznámka:** Náš `SteamTarget` je vlastní cíl, abyste se ujistili, že jej deklarujete jako `type="Steam"`, NENÍ `xsi:type="Steam"`, protože xsi je vyhrazen pro oficiální cíle podporované NLog.
 
-When you launch ASF with `NLog.config` similar to above, `MyBot` will start messaging `76561198006963719` Steam user with all usual ASF log messages. Keep in mind that `MyBot` must be connected in order to send messages, so all initial ASF messages that happened before our bot could connect to Steam network, won't be forwarded.
+Když spustíte ASF s `NLog. onfig` podobné výše `MyBot` začne zasílat zprávy `76561198006963719` uživatel Steam se všemi obvyklými protokoly ASF. Mějte na paměti, že `MyBot` musí být připojen, aby bylo možné posílat zprávy, takže všechny úvodní zprávy ASF, které se staly dříve, než se náš bot mohl připojit k síti Steam, nebudou předány.
 
-Of course, `SteamTarget` has all typical functions that you could expect from generic `TargetWithLayout`, so you can use it in conjunction with e.g. custom layouts, names or advanced logging rules. The example above is only the most basic one.
-
----
-
-#### Screenshots
-
-![Screenshot](https://i.imgur.com/5juKHMt.png)
+`SteamTarget` má samozřejmě všechny typické funkce, které byste mohli očekávat od generické `TargetWithLayout`, takže ho můžete použít společně s e. . vlastní rozvržení, jména nebo pravidla pokročilého logování. Výše uvedený příklad je pouze ten nejzákladnější.
 
 ---
 
-#### Caveats
+#### Snímek obrazovky
 
-Be careful when you decide to combine `Debug` logging level or below in your `SteamTarget` with `steamID` that is taking part in the ASF process. This can lead to potential `StackOverflowException` because you'll create an infinite loop of ASF receiving given message, then logging it through Steam, resulting in another message that needs to be logged. Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+![Snímek obrazovky](https://i.imgur.com/5juKHMt.png)
 
-In short, if your `steamID` is taking part in the same ASF process, then the `minlevel` logging level of your `SteamTarget` should be `Info` (or `Debug` if you're also not running ASF in `Debug` mode) and above. Alternatively you can define your own `<when>` logging filters in order to avoid infinite logging loop, if modifying level is not appropriate for your case. This caveat also applies to group chats.
+---
+
+#### Kavárna
+
+Buďte opatrní, když se rozhodnete kombinovat úroveň protokolování `ladění` nebo níže ve vašem `SteamTarget` s `steamID` , které se účastní procesu ASF. To může vést k možnému `StackOverflowException` , protože vytvoříte nekonečnou smyčku pro příjem dané zprávy, poté se přihlásí přes Steam, což vede k další zprávě, která musí být přihlášena. V současné době je jedinou možností, aby se to stalo, logování `Trace` úrovně (kde ASF nahrává své vlastní chatové zprávy), nebo `na úrovni Debug` při běhu ASF v režimu `Debug` (kde ASF nahrává všechny Steam pakety).
+
+Stručně řečeno, pokud se váš `steamID` účastní stejného procesu ASF, pak úroveň protokolování `min-level` v `SteamTarget` by měla být `Info` (nebo `ladění` , pokud také nepoužíváte ASF v režimu `Ladění` ) a výše. Případně můžete definovat vlastní `<when>` logovací filtry, aby se zabránilo nekonečné logovací smyčce, pokud není úprava úrovně pro váš případ vhodná. Tato výhrada platí i pro skupinové chaty.
 
 ---
 
 ### HistoryTarget
 
-This target is used internally by ASF for providing fixed-size logging history in `/Api/NLog` endpoint of **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** that can be afterwards consumed by ASF-ui and other tools. In general you should define this target only if you're already using custom NLog config for other customizations and you also want the log to be exposed in ASF API, e.g. for ASF-ui. It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
+Tento cíl používá interně ASF pro vytvoření fixní historie protokolování v `/Api/NLog` koncovém bodu **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** , který může být následně spotřebován ASF-ui a dalšími nástroji. Obecně byste měli definovat tento cíl pouze v případě, že již používáte vlastní NLog konfiguraci pro další přizpůsobení a také chcete, aby byl log zobrazen v ASF API, e. . pro ASF-ui. Může být také deklarován, pokud chcete změnit výchozí rozložení nebo `maxCount` uložených zpráv.
 
-Supported in all environments used by ASF.
+Podporováno ve všech prostředích využívaných ASF.
 
 ---
 
-#### Configuration Syntax
+#### Konfigurace syntaxe
 ```xml
 <targets>
   <target type="History"
@@ -341,22 +341,22 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Přečtěte si více o používání [konfiguračního souboru](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 ---
 
-#### Parameters
+#### Parametry
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}`
+##### Obecné možnosti
+_název_ - Název cíle.
 
 ---
 
-##### HistoryTarget Options
+##### Možnosti rozvržení
+_rozložení_ - text, který má být vykreslen. [rozložení](https://github.com/NLog/NLog/wiki/Layouts) vyžadováno. Výchozí: `${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}`
 
-_maxCount_ - Maximum amount of stored logs for on-demand history. Not required. Defaults to `20` which is a good balance for providing initial history, while still keeping in mind memory usage that comes out of storage requirements. Must be greater than `0`.
+---
+
+##### Možnosti HistoryTarget
+
+_maxCount_ - Maximální množství uložených logů pro historii na vyžádání. Není nutné stanovit MRL. Výchozí nastavení `20` , což je dobrý zůstatek pro poskytování počáteční historie, při současném vědomí využití paměti, které přichází z požadavků na úložiště. Musí být větší než `0`.

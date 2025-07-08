@@ -1,6 +1,6 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. Le informazioni estese sui dati raccolti e perché SteamDB li necessita si possono trovare sulla pagina di SteamDB **[Token Dumper](https://steamdb.info/tokendumper)**. I dati inoltrati non includono alcuna informazione potenzialmente sensibile e non possiedono rischi di sicurezza/privacy, come dichiarato nella descrizione sopra.
+`SteamTokenDumperPlugin` è il plugin ufficiale ASF **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** sviluppato da noi, che ti permette di contribuire al progetto **[SteamDB](https://steamdb.info)** condividendo i token dei pacchetti, app token e tasti depot a cui il tuo account Steam ha accesso. Le informazioni estese sui dati raccolti e perché SteamDB li necessita si possono trovare sulla pagina di SteamDB **[Token Dumper](https://steamdb.info/tokendumper)**. I dati inoltrati non includono alcuna informazione potenzialmente sensibile e non possiedono rischi di sicurezza/privacy, come dichiarato nella descrizione sopra.
 
 ---
 
@@ -36,19 +36,19 @@ In ogni caso, lo staff di SteamDB vorrebbe ringraziarti in anticipo per il tuo a
 
 ---
 
-## Command
+## Comando
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+Il plugin STD viene fornito con un comando ASF extra, `std [Bots]`, che consente di attivare l'aggiornamento e l'invio per i bot selezionati su richiesta. L'utilizzo del comando non richiede la configurazione abilitata, che consente di saltare la raccolta e l'invio automatici e controllare manualmente il processo. Naturalmente può anche essere eseguito con configurazione abilitata, che semplicemente attiverà le consuete procedure di raccolta e presentazione prima del previsto.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Consigliamo `!std ASF` per attivare l'aggiornamento per tutti i bot disponibili. Tuttavia, è anche possibile attivarlo per quelli selezionati, se si desidera.
 
 ---
 
-## Advanced config
+## Configurazione avanzata
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Il nostro plugin supporta la configurazione avanzata che potrebbe venire utile per le persone che vorrebbero modificare gli interni alla loro preferenza.
 
-The advanced config has the following structure located within `ASF.json`:
+La configurazione avanzata ha la seguente struttura situata all'interno di `ASF.json`:
 
 ```json
 {
@@ -64,55 +64,55 @@ The advanced config has the following structure located within `ASF.json`:
 
 Tutte le opzioni sono spiegate sotto:
 
-### `Enabled`
+### `Abilitato`
 
-`bool` type with default value of `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
+`bool` type with default value of `false`. Questa proprietà agisce come la proprietà `SteamTokenDumperPluginEnabled` spiegata sopra, e può essere utilizzata al suo posto, dedicato a persone che preferirebbero avere intere configurazioni relative al plugin nella propria struttura (quindi molto probabilmente quelli che utilizzano già altre proprietà avanzate spiegate di seguito).
 
 ---
 
 ### `SecretAppIDs`
 
-Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. Questa proprietà specifica `appID` che il plugin non si risolverà, e se sono già risolti, non invierà il token per. Questa proprietà può essere utile per le persone con accesso a informazioni potenzialmente sensibili su elementi non pubblicati, in particolare gli sviluppatori, gli editori o i beta tester chiusi.
 
 ---
 
-### `SecretDepotIDs`
+### `SecretDepotID`
 
-Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. Questa proprietà specifica `depotIDs` che il plugin non risolve, e se sono già risolti, non invierà la chiave per. Questa proprietà può essere utile per le persone con accesso a informazioni potenzialmente sensibili su elementi non pubblicati, in particolare gli sviluppatori, gli editori o i beta tester chiusi.
 
 ---
 
-### `SecretPackageIDs`
+### `SecretPackageID`
 
-Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. Questa proprietà specifica gli ID di pacchetto `` (noti anche come `sottoID`) che il plugin non risolverà, e se sono già risolti, non invierà il token per. Questa proprietà può essere utile per le persone con accesso a informazioni potenzialmente sensibili su elementi non pubblicati, in particolare gli sviluppatori, gli editori o i beta tester chiusi.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-`bool` tipo con valore predefinito `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` tipo con valore predefinito `true`. Questa proprietà agisce molto simile a `SecretPackageIDs` e quando abilitato, farà saltare i pacchetti con `EPaymentMethod` di `AutoGrant` durante la risoluzione di routine spiegata di seguito. Il metodo di pagamento `AutoGrant` è utilizzato da **[Steamworks](https://partner.steamgames.com)** per concedere automaticamente pacchetti sugli account sviluppatore. Anche se questo non è esplicito come altre opzioni `Secret` , e quindi non garantisce nulla (poiché potresti avere pacchetti diversi da `AutoGrant` che non vuoi ancora inviare), dovrebbe essere abbastanza buono per saltare la maggioranza, se non tutti, dei pacchetti segreti. Questa opzione è abilitata per impostazione predefinita, come le persone che hanno effettivamente accesso ai pacchetti `AutoGrant` non vorranno quasi mai perdere quelli al pubblico in generale, e quindi utilizzare il valore di `falso` è molto situazionale.
 
 ---
 
-## Further explanation
+## Ulteriori spiegazioni
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+Al livello root, ogni account Steam possiede una serie di pacchetti (licenze, abbonamenti), che sono classificati dal loro pacchetto `` (noto anche come `sottoID`). Ogni pacchetto può contenere diverse applicazioni classificate dal loro `appID`. Ogni app può quindi includere diversi depositi classificati dal loro depotID ``.
 
 ```text
-├── sub/124923
-│     ├── app/292030
-│     │     ├── depot/292031
-│     │     ├── depot/378648
-│     │     └── ...
-│     ├── app/378649
-│     └── ...
+├l’articolo 44923
+<unk> <unk> <unk> <unk> app/292030
+<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> depot/292031
+<unk> <unk> <unk> <unk> <unk> <unk> depot/378648
+<unk> <unk> <unk> <unk> <unk> ...
+ж├<unk> <unk> app/378649
+<unk> <unk> <unk> ...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Il nostro plugin include due routine che prendono in considerazione gli elementi saltati - la routine di risoluzione e la routine di presentazione.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+La routine di risoluzione è responsabile della risoluzione dell'albero che puoi vedere sopra. In blacklist i pacchetti/app/depositi in anticipo, taglierai efficacemente l'albero al posto di ramo/foglia della lista nera senza bisogno di specificare le parti rimanenti di esso. Nel nostro esempio sopra, se il pacchetto `124923` è stato ignorato, se da `SecretPackageIDs` o `SkipAutoGrantPackages`, ed è stato l'unico pacchetto che possiedi collegato all'appID `292030` , poi appID `292030` non si risolverebbe e per definizione, se non ci sono altre applicazioni risolte collegate ai depositi `292031` e `378648` , allora non si risolverebbero neanche. Tuttavia, tieni presente che se il plugin ha già risolto l'albero, in modo efficace questo impedirà solo l'aggiornamento dell'elemento dato (ad es. nuove applicazioni aggiunte), non renderà il plugin "dimentica" degli elementi esistenti che erano già risolti (e. . applicazioni trovate in quel pacchetto prima di decidere di blacklist). Se hai appena abilitato alcune opzioni di salto, e vorrei assicurarsi che ASF non attraversare l'albero già risolto, si può prendere in considerazione la rimozione una tantum di `config/SteamTokenDumper. ache` file dove il plugin mantiene la sua cache.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+La routine di presentazione è responsabile per l'invio di pacchetti di gettoni, token di app e chiavi di deposito di elementi già risolti (dalla routine di risoluzione sopra). Qui la blacklist ha effetto immediato, come anche se il plugin ha già risolto le informazioni, la routine di presentazione non lo invierà a SteamDB se lo hai inserito nella lista nera, indipendentemente dal fatto che sia stato risolto o meno. Tenete a mente però che non stiamo più parlando dell'albero a questo punto, la routine di invio non sa se le informazioni sull'app provengono da questo o quel pacchetto, quindi salta solo le informazioni su particolari articoli in blacklist, indipendentemente dalla relazione che sono in con gli altri.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+Per la maggior parte degli sviluppatori ed editori, dovrebbe essere sufficiente abilitare `SkipAutoGrantPackages`, potenzialmente abilitati solo con `SecretPackageIDs` , poichè taglia efficacemente l'albero al ramo iniziale e garantisce che le applicazioni e i depositi inclusi ulteriormente non verranno inviati fintanto che non c'è nessun altro pacchetto che collega alla stessa app. Se vuoi essere doppio sicuro, oltre a questo puoi anche utilizzare `SecretAppIDs`, che salterà la risoluzione dell'app anche se ci sono alcune altre licenze che non hai inserito nella blacklist. L'utilizzo di `SecretDepotIDs` non dovrebbe essere necessario, a meno che tu non abbia un particolare, esigenze specifiche (come saltare solo un deposito particolare durante l'invio di informazioni su pacchetti e app), o se vuoi aggiungere un altro livello per essere triplo sicuro.

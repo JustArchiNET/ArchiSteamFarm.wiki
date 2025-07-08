@@ -1,15 +1,15 @@
 # Início
 
-Welcome to ASF wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+Bem-vindo à wiki do ASF. Você pode alterar o idioma da wiki clicando no ícone de sinalização apropriado ou anexando o texto `-locale` a qualquer página visitada. Por exemplo, **[veja esta página em Espanhol](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+O ASF é uma ferramenta de energia Steam, que lhe permite automatizar certas atividades e gerenciar muitas de suas contas Steam ao mesmo tempo.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
-- Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
-- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+Enquanto o seu principal objetivo era e continua coletando cartas de trocas Steam, hoje em dia ele pode fazer muito mais por você, tais como:
+- Reivindicar licenças gratuitas e itens de pontos da loja do Steam, através da `addlicense` e `redeempoints` **[comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+- Aceitar confirmações 2FA e gerar códigos, através do módulo **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
+- Participando passiva ou ativamente do trading STM 1:1 para terminar seus conjuntos Steam (emblemas), através **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** e **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** propriedades de configuração.
+- Fazer uso do sistema de plugins **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, que permite que outros desenvolvedores melhorem o ASF com infinitos superpoderes.
 
-There are a lot more ASF functionalities to discover. If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide. You can find all other relevant wiki pages on our sidebar.
+Há muito mais funcionalidades do ASF para descobrir. Se você é um novo usuário, recomendamos começar com **[configurando o guia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**. Você pode encontrar todas as outras páginas relevantes da wiki na nossa barra lateral.
 
-If you need further help, please check out our **[support channels](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, which you can use for all the questions and technical difficulties.
+Se precisar de mais ajuda, por favor, verifique nossos canais **[de suporte](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, que você pode usar para todas as perguntas e dificuldades técnicas.

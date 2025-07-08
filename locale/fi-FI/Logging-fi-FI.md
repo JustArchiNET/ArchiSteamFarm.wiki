@@ -1,16 +1,16 @@
 # Kirjaus
 
-ASF allows you to configure your own custom logging module that will be used during runtime. You can do so by putting special file named `NLog.config` in application’s directory. You can read entire documentation of NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, but in addition to that you'll find some useful examples here as well.
+ASF sallii sinun määrittää oman mukautetun loggaus moduulin, jota käytetään suoritettaessa aikaa. Voit tehdä niin laittamalla erikoistiedoston nimeltä `NLog.config` sovelluksen hakemistoon. Voit lukea koko dokumentaation NLog **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, mutta sen lisäksi, että löydät joitakin hyödyllisiä esimerkkejä myös täältä.
 
 ---
 
-## Default logging
+## Oletusarvoinen loki
 
-By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `File` logging includes `log.txt` file in program's directory, and `logs` directory for archival purposes.
+Oletuksena ASF on kirjautumassa `ColoredConsole` (standardi lähtö) ja `File`. `Tiedosto` loggaus sisältää `log.txt` tiedoston ohjelman hakemistossa ja `lokit` hakemiston arkistointia varten.
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. This allows you to not only add **extra** logging targets, but also disable or modify **default** ones.
+Käyttämällä mukautettua NLog config poistaa automaattisesti ASF asetukset config ohittaa **täysin** oletuksena ASF logging, mikä tarkoittaa, että jos haluat pitää e. . meidän `värikonsoli` tavoite, sinun täytyy määritellä se **itse**. Tämän avulla voit paitsi lisätä **ylimääräistä** loggaus kohteita, myös poistaa käytöstä tai muokata **oletus** niitä.
 
-If you want to use default ASF logging without any modifications, you don't need to do anything - you also don't need to define it in custom `NLog.config`. For reference though, equivalent of hardcoded ASF default logging would be:
+Jos haluat käyttää ASF oletuskirjautumista ilman muutoksia sinun ei tarvitse tehdä mitään - sinun ei myöskään tarvitse määritellä sitä mukautetussa `NLogissa. onfig`. Viitteen osalta vastaava kovakoodattu ASF-oletuskirjaus olisi kuitenkin seuraava:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -51,29 +51,29 @@ If you want to use default ASF logging without any modifications, you don't need
 
 ---
 
-## ASF integration
+## ASF:n integrointi
 
-ASF includes some nice code tricks that enhance its integration with NLog, allowing you to catch specific messages more easily.
+ASF sisältää muutamia kivoja koodin temppuja, jotka parantavat sen integrointia NLog, jonka avulla voit saalis tiettyjä viestejä helpommin.
 
-NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. This way you can easily catch messages considering specific bot(s), or ASF process (only), instead of all of them, based on the name of the logger.
+NLog-specific `${logger}` muuttuja erottaa aina viestin lähteen - se on joko `BotName` yhdestä botistasi, tai `ASF` , jos viesti tulee suoraan ASF-prosessista. Näin voit helposti kiinni viestejä harkitsee tiettyjä botti(s), tai ASF prosessi (vain) sen sijaan, että ne kaikki perustuvat nimen logger.
 
-ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. Of course, logging level for specific message can't be customized, as it's ASF hardcoded decision how serious given message is, but you definitely can make ASF less/more silent, as you see fit.
+ASF yrittää merkitä viestit asianmukaisesti NLog-toimitettujen lokitasojen perusteella, joka mahdollistaa sen, että voit saalis vain tiettyjä viestejä tietyn lokitason sijasta kaikki niistä. Tietysti tietyn viestin lokitasoa ei voi muokata, koska se on ASF hardcoded päätös, kuinka vakava annettu viesti on, mutta voit varmasti tehdä ASF vähemmän / hiljaisempaa, kuten näet.
 
-ASF logs extra info, such as user/chat messages on `Trace` logging level. Default ASF logging logs only `Debug` level and above, which hides that extra information, as it's not needed for majority of users, plus clutters output containing potentially more important messages. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
+ASF kirjautuu ylimääräisiä tietoja, kuten käyttäjä-/chat-viestit `Trace` kirjautumistasolla. Oletus ASF kirjaaminen lokit vain `Debug` taso ja ylhäällä, joka piilottaa lisätietoja, koska sitä ei tarvita suurimmalle osalle käyttäjistä, plus kytkimien tuotos, joka sisältää mahdollisesti tärkeämpiä viestejä. Voit kuitenkin hyödyntää näitä tietoja ottamalla `Trace` -kirjaustason uudelleen käyttöön, erityisesti yhdessä kirjautumisen kanssa vain yksi tietty botti valintasi, ja erityinen tapahtuma olet kiinnostunut.
 
-In general, ASF tries to make it as easy and convenient for you as possible, to log only messages you want instead of forcing you to manually filter it through third-party tools such as `grep` and alike. Simply configure NLog properly as written below, and you should be able to specify even very complex logging rules with custom targets such as entire databases.
+Yleisesti ottaen ASF yrittää tehdä siitä mahdollisimman helppoa ja kätevää, lokiin vain haluamasi viestit sen sijaan, että pakotat manuaalisesti suodattamaan ne kolmannen osapuolen työkalujen, kuten `grep` ja niin edelleen. Määritä NLog oikein kuten alla on kirjoitettu, ja sinun pitäisi pystyä määrittämään jopa hyvin monimutkainen puunkorjuun säännöt mukautettuja kohteita, kuten koko tietokantoja.
 
-Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
+Versioinnin osalta ASF yrittää aina lähettää uusimman version NLog joka on saatavilla **[NuGet](https://www.nuget.org/packages/NLog)** ASF julkaisuhetkellä. Sen ei pitäisi olla ongelma käyttää mitään ominaisuuksia, jotka löydät NLog wiki ASF - vain varmista, että käytät myös ajan tasalla ASF.
 
-As part of ASF integration, ASF also includes support for additional ASF NLog logging targets, which will be explained below.
+ASF sisältää osana ASF:n integrointia myös tuen ASF:n NLog -lokitavoitteille, jotka selvitetään jäljempänä.
 
 ---
 
-## Examples
+## Esimerkkejä
 
-Examples below show you how you can customize logging to your liking.
+Alla olevat esimerkit näyttävät, miten voit muokata kirjautumista mieleesi.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Our initial `NLog.config` will look like this:
+Aloittajana käytämme vain **[värikonsoli](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** -tavoitetta. Alustava `NLog.config` näyttää tältä:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -88,11 +88,11 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 </nlog>
 ```
 
-The explanation of above config is rather simple - we define one **logging target**, which is `ColoredConsole`, then we redirect **all loggers** (`*`) of level `Debug` and higher to `ColoredConsole` target we defined earlier.
+Selitys edellä config on melko yksinkertainen - määrittelemme yhden **logging tavoite**, joka on `VäriKonsoli`, sitten ohjaamme uudelleen **kaikki** (`*`) tason `vianjäljitys` ja korkeammalle tasolle `Värikonsoli` tavoite me olemme määritelleet aikaisemmin.
 
-If you start ASF with above `NLog.config` now, only `ColoredConsole` target will be active, and ASF won't write to `File`, regardless of hardcoded ASF NLog configuration.
+Jos aloitat ASF:n yllä `NLog. onfig` nyt, vain `ColoredConsole` kohde on aktiivinen, ja ASF ei kirjoita `tiedostoon`, riippumatta kovakoodatuista ASF NLog -asetuksista.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Koska emme määrittäneet paljon ominaisuuksia, kuten `layout`, se oli alustettu oletusarvoon sisäänrakennettuun arvoon, tässä tapauksessa `${longdate}¶ ${level:uppercase=true}¶${logger}¶${message}`. Voimme muokata sitä, esimerkiksi kirjautumalla viesti vain:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -107,12 +107,12 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 </nlog>
 ```
 
-If you launch ASF now, you'll notice that date, level and logger name disappeared - leaving you only with ASF messages in format of `Function() Message`.
+Jos käynnistät ASF:n nyt, huomaat sen päivämäärän, taso ja loggerin nimi katosi - jättäen vain ASF viestit muodossa `Funktio () Viesti`.
 
-We can also modify the config to log to more than one target. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Voimme myös muokata config kirjautuaksesi useampaan kuin yhteen kohteeseen. Kirjaudutaan samaan aikaan `värikonsoliin` ja **[`tiedostoon`](https://github.com/nlog/nlog/wiki/File-target)**
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml versio ="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -126,12 +126,12 @@ We can also modify the config to log to more than one target. Let's log to `Colo
 </nlog>
 ```
 
-And done, we'll now log everything to `ColoredConsole` and `File`. Did you notice that you can also specify custom `fileName` and extra options?
+Ja tehty, me nyt kirjaamme kaiken `ColoredConsole` ja `File`. Huomasitko että voit myös määrittää mukautetun `fileName` ja lisävaihtoehtoja?
 
-Finally, ASF uses various log levels, to make it easier for you to understand what is going on. We can use that information for modifying severity logging. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
+Lopuksi, ASF käyttää eri lokitasoja, jotta voit helpommin ymmärtää, mitä on tekeillä. Voimme käyttää näitä tietoja muokataksemme vakavuuskirjautumista. Sanotaan, että haluamme kirjata kaiken (`Trace`) `File`, mutta vain `varoitus` ja yli **[lokitaso](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** `värikonsoli`. Voimme saavuttaa tämän muuttamalla `sääntöjä`:
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml versio ="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -145,12 +145,12 @@ Finally, ASF uses various log levels, to make it easier for you to understand wh
 </nlog>
 ```
 
-That's it, now our `ColoredConsole` will show only warnings and above, while still logging everything to `File`. You can further tweak it to log e.g. only `Info` and below, and so on.
+Se on se, nyt meidän `värikonsoli` näyttää vain varoitukset ja edellä, samalla kun kirjaat kaiken `tiedostoon`. Voit edelleen säätää sitä kirjautuaksesi esim. vain `Info` ja sen alla, ja niin edelleen.
 
-Lastly, let's do something a bit more advanced and log all messages to file, but only from bot named `LogBot`.
+Lopuksi tehkäämme jotain hieman edistyneempää ja kirjaudutaan kaikki viestit tiedostoon, mutta vain botti nimeltä `LogBot`.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml versio ="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -164,42 +164,42 @@ Lastly, let's do something a bit more advanced and log all messages to file, but
 </nlog>
 ```
 
-You can see how we used ASF integration above and easily distinguished source of the message based on `${logger}` property.
+Voit nähdä, miten käytämme ASF integraatiota edellä ja helposti erottaa viestin lähde perustuu `${logger}` ominaisuus.
 
 ---
 
-## Advanced usage
+## Edistynyt käyttö
 
-The examples above are rather simple and made to show you how easy it is to define your own logging rules that can be used with ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. I encourage you to read through entire **[NLog documentation](https://github.com/nlog/nlog/wiki/Configuration-file)** to learn about every option that is available to you, allowing you to fine-tune ASF logging module in the way you want. It's a really powerful tool and customizing ASF logging was never easier.
-
----
-
-## Limitations
-
-ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. Therefore, if you want to keep logging for other targets even when ASF expects user input, you should define those targets with their own rules, as shown in examples above, instead of putting many targets in `writeTo` of the same rule (unless this is your wanted behaviour). Temporary disable of console targets is done in order to keep console clean when waiting for user input.
+Yllä olevat esimerkit ovat melko yksinkertaisia ja ne on tehty näyttämään kuinka helppoa on määritellä omat puunkorjuusäännöt, joita voidaan käyttää ASF:llä. Voit käyttää NLog eri asioita, mukaan lukien monimutkaisia kohteita (kuten säilyttää lokit `tietokanta`), lokit kierto (kuten poistamalla vanhat `File` loki), käyttämällä mukautettuja `Asettelu`s, ilmoittamalla omat `<when>` kirjaussuodattimet ja paljon muuta. Kehotan sinua lukemaan koko **[NLog dokumentaatio](https://github.com/nlog/nlog/wiki/Configuration-file)** oppimaan jokaisesta käytettävissäsi olevasta vaihtoehdosta, jonka avulla voit hienosäätää ASF loggaus moduulin haluamallasi tavalla. Se on todella tehokas työkalu ja mukauttaminen ASF kirjaaminen ei ollut koskaan helpompaa.
 
 ---
 
-## Chat logging
+## Rajoitukset
 
-ASF includes extended support for chat logging by not only recording all received/sent messages on `Trace` logging level, but also exposing extra info related to them in **[event properties](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. This is because we need to handle chat messages as commands anyway, so it doesn't cost us anything to log those events in order to make it possible for you to add extra logic (such as making ASF your personal Steam chatting archive).
+ASF poistaa väliaikaisesti käytöstä **kaikki** säännöt, jotka sisältävät `värikonsolin` tai `konsolin` tavoitteet odotettaessa käyttäjän panosta. Siksi jos haluat pitää kirjautumisen muihin kohteisiin, vaikka ASF odottaa käyttäjän panosta, sinun pitäisi määritellä nämä tavoitteet omia sääntöjään, kuten edellä esitetyissä esimerkeissä sen sijaan asettaa monia kohteita `writeTo` saman säännön (ellei tämä ole haluttu käyttäytyminen). Konsolien kohteiden tilapäinen poistaminen käytöstä on tehty, jotta konsoli pysyy puhtaana odottaessaan käyttäjän syötettä.
 
-### Event properties
+---
 
-| Nimi        | Description                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Echo        | `bool` type. This is set to `true` when message is being sent from us to the recipient, and `false` otherwise.                                                                                               |
-| Message     | `string` type. This is the actual sent/received message.                                                                                                                                                     |
-| ChatGroupID | `ulong` type. This is the ID of the group chat for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                             |
-| ChatID      | `ulong` type. This is the ID of the `ChatGroupID` channel for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                  |
-| SteamID     | `ulong` type. This is the ID of the Steam user for sent/received messages. Can be `0` when no particular user is involved in the message transmission (e.g. when it's us sending a message to a group chat). |
+## Keskustelun kirjaaminen
+
+ASF sisältää laajennetun tuen chat-kirjautumiseen tallentamalla kaikki vastaanotetut / lähetetyt viestit `Trace` -loggaustasolla, mutta myös paljastaa niihin liittyviä lisätietoja **[tapahtuman ominaisuudet](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. Tämä johtuu siitä, että meidän täytyy käsitellä chat-viestejä komentoina joka tapauksessa, joten se ei maksa meille mitään kirjata näitä tapahtumia, jotta voit lisätä ylimääräistä logiikkaa (kuten tehdä ASF henkilökohtainen Steam chattailuarkisto).
+
+### Tapahtuman ominaisuudet
+
+| Nimi          | Kuvaus                                                                                                                                                                                                                           |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Echo          | `bool` tyyppi. Tämä on asetettu `true` kun viestiä lähetetään vastaanottajalle, ja `false` muuten.                                                                                                                               |
+| Viesti        | `merkkijono` tyyppi. Tämä on todellinen lähetetty tai vastaanotettu viesti.                                                                                                                                                      |
+| ChatGroupID   | `ulong` type. Tämä on ryhmäkeskustelun ID lähetettäville / vastaanotetuille viesteille. `0` kun mitään ryhmächattia ei käytetä tämän viestin lähettämiseen.                                                                      |
+| ChatID        | `ulong` type. Tämä on `ChatGroupID` -kanavan tunnus lähetettäville ja vastaanotetuille viesteille. `0` kun mitään ryhmächattia ei käytetä tämän viestin lähettämiseen.                                                           |
+| Höyrytunniste | `ulong` type. Tämä on Steam-käyttäjän tunnus lähetettäville / vastaanotetuille viesteille. Voi olla `0` kun mikään tietty käyttäjä ei ole mukana viestin lähetyksessä (e. . kun se on meidän lähettää viestin ryhmäkeskusteluun. |
 
 ### Esimerkki
 
-This example is based on our `ColoredConsole` basic example above. Before trying to understand it, I strongly recommend to take a look **[above](#examples)** in order to learn about basics of NLog logging firstly.
+Tämä esimerkki perustuu `ColoredConsole` -perusesimerkkiin. Ennen kuin yritämme ymmärtää sitä, Suosittelen ehdottomasti katsomaan **[edellä](#examples)** jotta voit tutustua NLog kirjautumisen perusteisiin ensin.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml versio ="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -217,36 +217,36 @@ This example is based on our `ColoredConsole` basic example above. Before trying
 </nlog>
 ```
 
-We've started from our basic `ColoredConsole` example and extended it further. First and foremost, we've prepared a permanent chat log file per each group channel and Steam user - this is possible thanks to extra properties that ASF exposes to us in a fancy way. We've also decided to go with a custom layout that writes only current date, the message, sent/received info and Steam user itself. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
+Olemme aloittaneet perusmallimme `värikonsoli` -esimerkistä ja laajentaneet sitä edelleen. Ennen kaikkea olemme laatineet pysyvän chat lokitiedoston kunkin ryhmän kanava ja Steam-käyttäjä - tämä on mahdollista ansiosta ylimääräisiä ominaisuuksia, jotka ASF paljastaa meille fancy tavalla. Olemme myös päättäneet mennä mukautetun asettelu, joka kirjoittaa vain nykyisen päivämäärän, viestin, lähettää/vastaanotetun tiedon ja Steam-käyttäjän itse. Lopuksi olemme ottaneet käyttöön chat-kirjaussääntömme vain `Trace` -tasolle, vain meidän `Päätili` botti ja vain toimintoja, jotka liittyvät chatin kirjautumiseen (`OnIncoming*` , jota käytetään viestien ja echosin vastaanottamiseen, ja `SendMessage*` ASF-viestien lähettämiseen).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+Yllä oleva esimerkki tuottaa `logs/chat/0-0-76561198069026042.txt` tiedoston puhuttaessa **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
-2018-07-26 01:38:38 how are you doing? -> 76561198069026042
-2018-07-26 01:38:38 I'm doing great, how about you? <- 76561198069026042
+2018-07-26 01:38:38 miten te teette? -> 76561198069026042
+2018-07-26 01:38:38 Teen paljon, miten sinusta? <- 76561198069026042
 ```
 
-Of course this is just a working example with a few nice layout tricks showed in practical manner. You can further expand this idea to your own needs, such as extra filtering, custom order, personal layout, recording only received messages and so on.
+Tietenkin tämä on vain toimiva esimerkki, jossa muutamia kivoja layout temppuja näkyi käytännössä. Voit laajentaa tätä ideaa edelleen omiin tarpeisiisi, kuten ylimääräiseen suodatukseen, mukautettuun järjestykseen, henkilökohtaiseen asetteluun, vain vastaanotettujen viestien tallentamiseen ja niin edelleen.
 
 ---
 
-## ASF targets
+## ASF:n tavoitteet
 
-In addition to standard NLog logging targets (such as `ColoredConsole` and `File` explained above), you can also use custom ASF logging targets.
+Tavallisten NLog lokikohteiden (kuten `ColoredConsole` ja `File` selitetään edellä), lisäksi voit myös käyttää mukautettuja ASF loggaus tavoitteita.
 
-For maximum completeness, definition of ASF targets will follow NLog documentation convention.
+Jotta ASF-tavoitteet olisivat mahdollisimman kattavia, ne määritellään NLog dokumentaatiosopimuksen mukaisesti.
 
 ---
 
 ### SteamTarget
 
-As you can guess, this target uses Steam chat messages for logging ASF messages. You can configure it to use either a group chat, or private chat. In addition to specifying a Steam target for your messages, you can also specify `botName` of the bot that is supposed to send those.
+Kuten voit arvata, tämä kohde käyttää Steam-chat-viestejä ASF-viestien kirjautumiseen. Voit määrittää sen käyttääksesi joko ryhmächattia tai yksityistä chattia. Sen lisäksi, että määrität Steam-kohteen viesteillesi, voit myös määrittää `botName` botti, joka on tarkoitus lähettää näille.
 
-Supported in all environments used by ASF.
+Tuetaan kaikissa ASF:n käyttämissä ympäristöissä.
 
 ---
 
-#### Configuration Syntax
+#### Asetukset Syntaksi
 ```xml
 <targets>
   <target type="Steam"
@@ -258,35 +258,35 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Lue lisää [Konfiguraatiotiedoston](https://github.com/NLog/NLog/wiki/Configuration-file) käytöstä .
 
 ---
 
-#### Parameters
+#### Parametrit
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${level:uppercase=true}|${logger}|${message}`
+##### Yleiset Asetukset
+_nimi_ - Kohteen nimi.
 
 ---
 
-##### SteamTarget Options
-
-_chatGroupID_ - ID of the group chat declared as 64-bit long unsigned integer. Not required. Defaults to `0` which will disable group chat functionality and use private chat instead. When enabled (set to non-zero value), `steamID` property below acts as `chatID` and specifies ID of the channel in this `chatGroupID` that the bot should send messages to.
-
-_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Required. Defaults to `0` which disables logging target entirely.
-
-_botName_ - Name of the bot (as it's recognized by ASF, case-sensitive) that will be sending messages to `steamID` declared above. Not required. Defaults to `null` which will automatically select **any** currently connected bot. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+##### Asettelun Asetukset
+_asettelu_ - renderoitava teksti. [Asettelu](https://github.com/NLog/NLog/wiki/Layouts) Vaaditaan. Oletus: `${level:uppercase=true}\${logger}-${message}`
 
 ---
 
-#### SteamTarget Examples
+##### SteamTarget Asetukset
 
-In order to write all messages of `Debug` level and above, from bot named `MyBot` to steamID of `76561198006963719`, you should use `NLog.config` similar to below:
+_chatGroupID_ - Ryhmäkeskustelun tunnus julistettu 64-bittiseksi pitkäksi allekirjoittamattomaksi kokonaislukuksi. Ei vaadita. Oletuksena on `0` , joka poistaa ryhmächatin toiminnon käytöstä ja käyttää sen sijaan yksityistä chattia. Kun käytössä (asetetaan ei-nolla-arvoksi), `steamID` -ominaisuus alla toimii `chatID` ja määrittää kanavan tunnuksen tässä `chatGroupID` johon botin pitäisi lähettää viestejä.
+
+_steamID_ - SteamID julistettu 64-bittiseksi allekirjoittamattomaksi kohdekäyttäjän kokonaislukuksi (kuten `SteamOwnerID`), tai kohde `chatID` (kun `chatGroupID` on asetettu). Pakollinen. Oletukset `0` , joka poistaa kirjautumisen kohteen kokonaan.
+
+_botName_ - Botin nimi (kuten ASF on tunnustanut, kirjainkoolla herkkä), joka lähettää viestejä `höyrytunnisteeseen` edellä. Ei vaadita. Oletuksena on `null` , joka valitsee automaattisesti **mikä tahansa** tällä hetkellä kytketty botti. On suositeltavaa määrittää tämä arvo oikein, koska `SteamTarget` ei ota huomioon monia Steam-rajoituksia, kuten se, että sinulla täytyy olla kohde `höyryID` ystävälistallasi. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+
+---
+
+#### SteamTarget Esimerkkejä
+
+Jotta voit kirjoittaa kaikki viestit `Debug` taso ja edellä, botti nimeltä `MyBot` ja `76561198006963719`höyrytunniste, sinun tulee käyttää `NLog. onfig` samanlainen kuin alla:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -301,15 +301,15 @@ In order to write all messages of `Debug` level and above, from bot named `MyBot
 </nlog>
 ```
 
-**Notice:** Our `SteamTarget` is custom target, so you should make sure that you're declaring it as `type="Steam"`, NOT `xsi:type="Steam"`, as xsi is reserved for official targets supported by NLog.
+**Huomautus:** Meidän `SteamTarget` on mukautettu tavoite, joten kannattaa varmistaa, että ilmoitat sen nimellä `type="Steam"`, EI `xsi:type="Steam"`, koska xsi on varattu NLogin tukemille virallisille kohteille.
 
-When you launch ASF with `NLog.config` similar to above, `MyBot` will start messaging `76561198006963719` Steam user with all usual ASF log messages. Keep in mind that `MyBot` must be connected in order to send messages, so all initial ASF messages that happened before our bot could connect to Steam network, won't be forwarded.
+Kun käynnistät ASF:n `NLogin avulla. onfig` samanlainen kuin edellä, `MyBot` aloittaa viestien lähettämisen `76561198006963719` Steam-käyttäjä kaikilla tavallisilla ASF lokiviesteillä. Muista, että `MyBot` on oltava yhteydessä viestien lähettämiseksi joten kaikkia ensimmäisiä ASF-viestejä, jotka tapahtuivat ennen kuin bottimme voisi muodostaa yhteyden Steam-verkkoon, ei siirretä.
 
-Of course, `SteamTarget` has all typical functions that you could expect from generic `TargetWithLayout`, so you can use it in conjunction with e.g. custom layouts, names or advanced logging rules. The example above is only the most basic one.
+Tietenkin `SteamTarget` on kaikki tyypilliset toiminnot, joita voit odottaa geneerisiltä `TargetWithLayout`, joten voit käyttää sitä yhdessä e. . mukautettuja asetteluja, nimiä tai kehittyneitä kirjautumissääntöjä. Yllä oleva esimerkki on vain kaikkein perusluonteisin esimerkki.
 
 ---
 
-#### Screenshots
+#### Kuvakaappaukset
 
 ![Kuvakaappaus](https://i.imgur.com/5juKHMt.png)
 
@@ -317,21 +317,21 @@ Of course, `SteamTarget` has all typical functions that you could expect from ge
 
 #### Caveats
 
-Be careful when you decide to combine `Debug` logging level or below in your `SteamTarget` with `steamID` that is taking part in the ASF process. This can lead to potential `StackOverflowException` because you'll create an infinite loop of ASF receiving given message, then logging it through Steam, resulting in another message that needs to be logged. Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+Ole varovainen, kun päätät yhdistää `Debug` -kirjaustason tai sen alapuolella `SteamTarget` -näppäimen `höyryID` -näppäimeen, joka osallistuu ASF-prosessiin. Tämä voi johtaa mahdolliseen `StackOverflowPoikkeus` , koska luot äärettömän silmukan ASF:lle annetusta viestistä, sitten kirjata se kautta Steam, jolloin toinen viesti, joka on kirjattava. Tällä hetkellä ainoa mahdollisuus sen tapahtumiseen on kirjautua `Trace` -tasolle (jossa ASF tallentaa omat chat-viestit), tai `Debug` -tason ollessa myös ASF `Debug` -tilassa (jossa ASF tallentaa kaikki Steam-paketit).
 
-In short, if your `steamID` is taking part in the same ASF process, then the `minlevel` logging level of your `SteamTarget` should be `Info` (or `Debug` if you're also not running ASF in `Debug` mode) and above. Alternatively you can define your own `<when>` logging filters in order to avoid infinite logging loop, if modifying level is not appropriate for your case. This caveat also applies to group chats.
+Lyhyesti sanottuna, jos `steamID` osallistuu samaan ASF-prosessiin, sitten `minitason` kirjautumistason `SteamTarget` pitäisi olla `Info` (tai `Debug` jos et myöskään käytä ASF:ää `Debug` -tilassa) ja edellä. Vaihtoehtoisesti voit määritellä omat `<when>` loggaus suodattimet välttääksesi äärettömän loggauksen jos tason muuttaminen ei sovi sinun tapauksessasi. Tämä mahdollisuus koskee myös ryhmäkeskusteluja.
 
 ---
 
 ### HistoryTarget
 
-This target is used internally by ASF for providing fixed-size logging history in `/Api/NLog` endpoint of **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** that can be afterwards consumed by ASF-ui and other tools. In general you should define this target only if you're already using custom NLog config for other customizations and you also want the log to be exposed in ASF API, e.g. for ASF-ui. It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
+ASF käyttää tätä kohdetta sisäisesti tarjotakseen kiinteäkokoisen kirjaushistorian `/Api/NLog` -päätepisteessä **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** , jota ASF-ui ja muut työkalut voivat käyttää jälkeenpäin. Yleensä sinun pitäisi määrittää tämä kohde vain, jos käytät jo mukautettua NLog config muita räätälöintiä ja haluat myös lokin olevan alttiina ASF API, e. . ASF-uille Se voidaan myös ilmoittaa, kun haluat muokata oletusasettelua tai `maxCount` tallennetuista viesteistä.
 
-Supported in all environments used by ASF.
+Tuetaan kaikissa ASF:n käyttämissä ympäristöissä.
 
 ---
 
-#### Configuration Syntax
+#### Asetukset Syntaksi
 ```xml
 <targets>
   <target type="History"
@@ -341,22 +341,22 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Lue lisää [Konfiguraatiotiedoston](https://github.com/NLog/NLog/wiki/Configuration-file) käytöstä .
 
 ---
 
-#### Parameters
+#### Parametrit
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}`
+##### Yleiset Asetukset
+_nimi_ - Kohteen nimi.
 
 ---
 
-##### HistoryTarget Options
+##### Asettelun Asetukset
+_asettelu_ - renderoitava teksti. [Asettelu](https://github.com/NLog/NLog/wiki/Layouts) Vaaditaan. Oletus: `${date:format=yy-MM-dd HH\:mm\:ss}${processname}-${processid}¶ ${level:uppercase=true}•${logger}¶${message}${onexception:inner= ${exception:format=toString,Data}}`
 
-_maxCount_ - Maximum amount of stored logs for on-demand history. Not required. Defaults to `20` which is a good balance for providing initial history, while still keeping in mind memory usage that comes out of storage requirements. Must be greater than `0`.
+---
+
+##### HistoriaKohteen Asetukset
+
+_maxCount_ - Maksimi määrä tallennettuja lokeja tilauksesta. Ei vaadita. Oletukset `20` , joka on hyvä tasapaino alkuperäisen historian, vaikka silti pitää mielessä muistin käyttö, joka tulee ulos tallennustilan vaatimukset. Täytyy olla suurempi kuin `0`.

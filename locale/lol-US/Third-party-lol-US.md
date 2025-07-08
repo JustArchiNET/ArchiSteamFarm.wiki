@@ -72,4 +72,4 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 ## WANTS 2 FIND MOAR?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+WE RECOMMEND **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** TOPIC ON GITHUB 4 ALL PROJECTS DAT INTEGRATE WIF ASF. KEEP IN MIND HOWEVR DAT UNRELATD 2 ASF PROJECTS CUD ALSO ATTEMPT 2 USE TEH TAG, USUALLY 4 SELF-PROMOSHUN, SO IZ ALWAYS GUD IDEA 2 DOUBLE-CHECK.

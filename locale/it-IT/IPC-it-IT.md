@@ -1,39 +1,39 @@
 # IPC
 
-ASF includes its own unique IPC interface that can be used for further interaction with the process. IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
+ASF include la propria interfaccia IPC unica che può essere utilizzata per ulteriori interazioni con il processo. IPC sta per **[comunicazione interprocesso](https://en.wikipedia.org/wiki/Inter-process_communication)** e nella definizione più semplice questa è "interfaccia web ASF" basata su **[Kestrel server HTTP](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** che può essere utilizzato per un'ulteriore integrazione con il processo, sia come frontend per l'utente finale (ASF-ui), sia come backend per integrazioni di terze parti (ASF API).
 
-IPC can be used for a lot of different things, depending on your needs and skills. For example, you can use it for fetching status of ASF and all bots, sending ASF commands, fetching and editing global/bot configs, adding new bots, deleting existing bots, submitting keys for **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** or accessing ASF's log file. All of those actions are exposed by our API, which means that you can code your own tools and scripts that will be able to communicate with ASF and influence it during runtime. In addition to that, selected actions (such as sending commands) are also implemented by our ASF-ui which allows you to easily access them through a friendly web interface.
+IPC può essere utilizzato per un sacco di cose diverse, a seconda delle vostre esigenze e abilità. Ad esempio, è possibile utilizzarlo per recuperare lo stato di ASF e tutti i bot, inviare comandi ASF, recuperare e modificare configurazioni globali/bot, aggiungendo nuovi bot, eliminando i bot esistenti, inviando le chiavi per **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** o accedendo al file di registro di ASF. Tutte queste azioni sono esposte dalla nostra API, che significa che è possibile codificare i propri strumenti e script che saranno in grado di comunicare con ASF e influenzarlo durante il runtime. Oltre a ciò, le azioni selezionate (come l'invio di comandi) sono implementate anche dal nostro ASF-ui che consente di accedervi facilmente attraverso un'interfaccia web amichevole.
 
 ---
 
 # Uso
 
-Unless you manually disabled IPC through `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's enabled by default. ASF will state IPC launch in its log, which you can use for verifying if IPC interface has started properly:
+A meno che tu non abbia disabilitato manualmente IPC `IPC` **[la proprietà globale di configurazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, è abilitata per impostazione predefinita. ASF indicherà il lancio di IPC nel suo registro, che puoi usare per verificare se l'interfaccia IPC è stata avviata correttamente:
 
 ```text
-INFO|ASF|Start() Starting IPC server...
-INFO|ASF|Start() IPC server ready!
+INFO<unk> ASF<unk> Start() Avvio del server IPC...
+Il server IPC INFO<unk> ASF<unk> Start() è pronto!
 ```
 
-ASF's http server is now listening on selected endpoints. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+Il server http di ASF sta ora ascoltando gli endpoint selezionati. Se non hai fornito un file di configurazione personalizzato per IPC, sarà `localhost`, entrambi basati su IPv4 **[127. .0.1](http://127.0.0.1:1242)** e basato su IPv6- **[[::1]](http://[::1]:1242)** sulla porta predefinita `1242`. È possibile accedere alla nostra interfaccia IPC tramite link sopra, ma solo dalla stessa macchina di quello che esegue il processo ASF.
 
-ASF's IPC interface exposes three different ways to access it, depending on your planned usage.
+L'interfaccia IPC di ASF espone tre diversi modi per accedervi, a seconda dell'utilizzo pianificato.
 
-On the lowest level there is **[ASF API](#asf-api)** that is the core of our IPC interface and allows everything else to operate. This is what you want to use in your own tools, utilities and projects in order to communicate with ASF directly.
+Al livello più basso c'è **[ASF API](#asf-api)** che è il nucleo della nostra interfaccia IPC e permette a tutto il resto di funzionare. Questo è ciò che si desidera utilizzare nei propri strumenti, utilità e progetti al fine di comunicare direttamente con ASF.
 
-On the medium ground there is our **[Swagger documentation](#swagger-documentation)** which acts as a frontend to ASF API. It features a complete documentation of ASF API and also allows you to access it more easily. This is what you want to check if you're planning on writing a tool, utility or other projects that are supposed to communicate with ASF through its API.
+Sul terreno medio c'è la nostra documentazione **[Swagger](#swagger-documentation)** che funge da frontend per ASF API. È dotato di una documentazione completa di ASF API e consente anche di accedervi più facilmente. Questo è ciò che si desidera controllare se si sta pianificando di scrivere uno strumento, utilità o altri progetti che dovrebbero comunicare con ASF attraverso la sua API.
 
-On the highest level there is **[ASF-ui](#asf-ui)** which is based on our ASF API and provides user-friendly way to execute various ASF actions. This is our default IPC interface designed for end-users, and a perfect example of what you can build with ASF API. If you'd like, you can use your own custom web UI to use with ASF, by specifying `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** and using custom `www` directory located there.
+Al livello più alto c'è **[ASF-ui](#asf-ui)** che si basa sulla nostra API ASF e fornisce un modo user-friendly per eseguire varie azioni ASF. Questa è la nostra interfaccia IPC predefinita progettata per gli utenti finali e un perfetto esempio di cosa puoi costruire con ASF API. Se lo desideri, è possibile utilizzare la propria interfaccia web personalizzata per utilizzare con ASF, specificando `--path` **[argomento a riga di comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** e utilizzando la directory `personalizzata www` situata lì.
 
 ---
 
 # ASF-ui
 
-ASF-ui is a community project that aims to create user-friendly graphical web interface for end-users. In order to achieve that, it acts as a frontend to our **[ASF API](#asf-api)**, allowing you to do various actions with ease. This is the default UI that ASF comes with.
+ASF-ui è un progetto di community che mira a creare un'interfaccia grafica user-friendly per gli utenti finali. Per raggiungere questo obiettivo, agisce come un frontend alla nostra **[ASF API](#asf-api)**, che consente di fare varie azioni con facilità. Questa è l'interfaccia utente predefinita con cui ASF viene fornita.
 
-As stated above, ASF-ui is a community project that isn't maintained by core ASF developers. It follows its own flow in **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** which should be used for all related questions, issues, bug reports and suggestions.
+Come detto sopra, ASF-ui è un progetto di community che non è mantenuto dagli sviluppatori di ASF di base. Segue il proprio flusso in **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** che dovrebbe essere utilizzato per tutte le domande correlate, problemi, segnalazioni di bug e suggerimenti.
 
-You can use ASF-ui for general management of ASF process. It allows for example to manage bots, modify settings, send commands, and achieve selected other functionality normally available through ASF.
+È possibile utilizzare ASF-ui per la gestione generale del processo ASF. Permette ad esempio di gestire bot, modificare le impostazioni, inviare comandi e ottenere altre funzionalità selezionate normalmente disponibili tramite ASF.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -41,82 +41,82 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 # ASF API
 
-Our ASF API is typical **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API that is based on JSON as its primary data format. We're doing our best to precisely describe response, using both HTTP status codes (where appropriate), as well as a response you can parse yourself in order to know whether the request succeeded, and if not, then why.
+La nostra API ASF è tipica API web **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** che si basa su JSON come formato di dati primario. Stiamo facendo del nostro meglio per descrivere con precisione la risposta, utilizzando entrambi i codici di stato HTTP (se del caso), oltre a una risposta puoi analizzare te stesso per sapere se la richiesta è riuscita, e in caso contrario, allora perché.
 
-Our ASF API can be accessed by sending appropriate requests to appropriate `/Api` endpoints. You can use those API endpoints to make your own helper scripts, tools, GUIs and alike. This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
+È possibile accedere alle nostre API ASF inviando richieste appropriate agli endpoint `/Api` appropriati. È possibile utilizzare questi endpoint API per creare i propri script, strumenti, GUI e simili. Questo è esattamente ciò che il nostro ASF-ui raggiunge sotto il cofano, e ogni altro strumento può ottenere lo stesso. ASF API è ufficialmente supportato e mantenuto dal team di ASF di base.
 
-For complete documentation of available endpoints, descriptions, requests, responses, http status codes and everything else considering ASF API, please refer to our **[swagger documentation](#swagger-documentation)**.
+Per la documentazione completa di endpoint disponibili, descrizioni, richieste, risposte, codici di stato http e tutto il resto considerando ASF API, fare riferimento alla nostra documentazione **[swagger](#swagger-documentation)**.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 
 
 ---
 
-# Custom configuration
+# Configurazione personalizzata
 
-Our IPC interface supports extra config file, `IPC.config` that should be put in standard ASF's `config` directory.
+La nostra interfaccia IPC supporta il file di configurazione extra, `IPC.config` che dovrebbe essere inserito nella directory `di ASF standard config`.
 
-When available, this file specifies advanced configuration of ASF's Kestrel http server, together with other IPC-related tuning. Unless you have a particular need, there is no reason for you to use this file, as ASF is already using sensible defaults in this case.
+Se disponibile, questo file specifica la configurazione avanzata del server http di Kestrel di ASF, insieme ad altri tuning relativi a IPC. A meno che non si ha una particolare necessità, non c'è motivo per utilizzare questo file, poiché ASF sta già utilizzando valori predefiniti ragionevoli in questo caso.
 
-The configuration file is based on following JSON structure:
+Il file di configurazione si basa sulla seguente struttura JSON:
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "example-http4": {
-                "Url": "http://127.0.0.1:1242"
+                "Url": "http://127. .0. :1242"
             },
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
-            "example-https4": {
-                "Url": "https://127.0.0.1:1242",
+            "example-ж4": {
+                "Url": "https://127. .0.1:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
+                    "Path": "/path/to/certificate. fx",
                     "Password": "passwordToPfxFileAbove"
                 }
             },
-            "example-https6": {
+            "example-ж6": {
                 "Url": "https://[::1]:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
+                    "Path": "/path/to/certificate. fx",
                     "Password": "passwordToPfxFileAbove"
                 }
             }
         },
         "KnownNetworks": [
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16"
+            "10. .0.0/8",
+            "172.16.0. /12",
+            "192.168.0. /16"
         ],
         "PathBase": "/"
     }
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included 4 example ones above so you can edit them easier.
+`Endpoints` - Questa è una raccolta di endpoint, ogni endpoint con il proprio nome univoco (come `example-http4`) e `proprietà Url` che specifica `Protocol://Host:Port` indirizzo di ascolto. Per impostazione predefinita, ASF ascolta gli indirizzi IPv4 e IPv6 http, ma abbiamo aggiunto esempi https da usare, se necessario. Dovresti dichiarare solo gli endpoint di cui hai bisogno, abbiamo incluso 4 esempi sopra in modo da poterli modificare più facilmente.
 
-`Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. Doing so will enable access to ASF's IPC interface from other machines, which may pose a security risk. We strongly recommend to use `IPCPassword` (and preferably your own firewall too) **at a minimum** in this case.
+`Host` accetta o `localhost`, un indirizzo IP fisso dell'interfaccia su cui dovrebbe ascoltare (IPv4/IPv6), o `*` valore che lega il server http di ASF a tutte le interfacce disponibili. Utilizzando altri valori come `mydomain.com` o `192.168.0.` agisce come `*`, non è stato implementato alcun filtro IP, quindi fai molta attenzione quando usi i valori `Host` che consentono l'accesso remoto. In questo modo sarà possibile accedere all'interfaccia IPC di ASF da altre macchine, il che potrebbe comportare un rischio per la sicurezza. Raccomandiamo vivamente di utilizzare `IPCPassword` (e preferibilmente anche il tuo firewall) **ad un minimo di** in questo caso.
 
-`KnownNetworks` - This **optional** variable specifies network addresses which we consider trustworthy. By default, ASF is configured to trust loopback interface (`localhost`, same machine) **only**. This property is used in two ways. Firstly, if you omit `IPCPassword`, then we'll allow only machines from known networks to access ASF's API, and deny everybody else as a security measure. Secondly, this property is crucial in regards to reverse-proxies accessing ASF, as ASF will honor its headers only if the reverse-proxy server is from within known networks. Honoring the headers is crucial in regards to ASF's anti-bruteforce mechanism, as instead of banning the reverse-proxy in case of a problem, it'll ban the IP specified by the reverse-proxy as the source of the original message. Be extremely careful with the networks you specify here, as it allows a potential IP spoofing attack and unauthorized access in case the trusted machine is compromised or wrongly configured.
+`KnownNetworks` - Questa variabile **opzionale** specifica gli indirizzi di rete che riteniamo affidabili. Per impostazione predefinita, ASF è configurato per fidarsi dell'interfaccia di loopback (`localhost`, stessa macchina) **solo**. Questa proprietà è utilizzata in due modi. In primo luogo, se si omette `IPCPassword`, quindi consentiremo solo alle macchine di reti conosciute di accedere alle API di ASF, e negheremo a tutti gli altri come misura di sicurezza. In secondo luogo, questa proprietà è fondamentale per quanto riguarda il reverse-proxy di accesso a ASF, come ASF onorerà le sue intestazioni solo se il server proxy inverso è da all'interno di reti conosciute. Onorare le intestazioni è fondamentale per quanto riguarda il meccanismo anti-bruteforce di ASF, come invece di vietare il reverse-proxy in caso di problema, vieterà l'IP specificato dal proxy inverso come sorgente del messaggio originale. Fai molta attenzione con le reti che specifichi qui, in quanto consente un potenziale attacco di spoofing IP e accesso non autorizzato nel caso in cui la macchina fidata sia compromessa o configurata in modo errato.
 
-`PathBase` - This is **optional** base path that will be used by IPC interface. Defaults to `/` and shouldn't be required to modify for majority of use cases. By changing this property you'll host entire IPC interface on a custom prefix, for example `http://localhost:1242/MyPrefix` instead of `http://localhost:1242` alone. Using custom `PathBase` may be wanted in combination with specific setup of a reverse proxy where you'd like to proxy a specific URL only, for example `mydomain.com/ASF` instead of entire `mydomain.com` domain. Normally that would require from you to write a rewrite rule for your web server that would map `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X`, but instead you can define a custom `PathBase` of `/ASF` and achieve easier setup of `mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
+`PathBase` - Questo è il percorso di base **opzionale** che verrà utilizzato dall'interfaccia IPC. Il valore predefinito è `/` e non dovrebbe essere richiesto di modificare per la maggior parte dei casi d'uso. Modificando questa proprietà ospiterai tutta l'interfaccia IPC su un prefisso personalizzato, ad esempio `http://localhost:1242/MyPrefix` invece di `http://localhost:1242` da solo. L'utilizzo di una `PathBase` personalizzata può essere desiderato in combinazione con una specifica configurazione di un proxy inverso dove si desidera eseguire il proxy solo con un URL specifico, per esempio il miodino `. om/ASF` invece dell'intero dominio `mydomain.com`. Normalmente che richiederebbe da voi di scrivere una regola di riscrittura per il vostro server web che avrebbe mappato il miododomino `. om/ASF/Api/X` -> `localhost:1242/Api/X`, ma puoi invece definire una `PathBase` personalizzata di `/ASF` e ottenere una più facile configurazione del mydomain `. om/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
 
-Unless you truly need to specify a custom base path, it's best to leave it at default.
+A meno che non sia veramente necessario specificare un percorso di base personalizzato, è meglio lasciarlo come predefinito.
 
-## Example configs
+## Esempio di configurazione
 
-### Changing default port
+### Modifica della porta predefinita
 
-The following config simply changes default ASF listening port from `1242` to `1337`. You can pick any port you like, but we recommend `1024-32767` range, as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, and may for example require `root` access on Linux.
+La seguente configurazione cambia semplicemente la porta di ascolto ASF predefinita da `1242` a `1337`. Puoi scegliere qualsiasi porta che ti piace, ma ti consigliamo la gamma `1024-32767` , as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, e può ad esempio richiedere l'accesso `root` su Linux.
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. .0. :1337"
             },
             "HTTP6": {
                 "Url": "http://[::1]:1337"
@@ -128,7 +128,7 @@ The following config simply changes default ASF listening port from `1242` to `1
 
 ---
 
-### Enabling access from all IPs
+### Abilitare l'accesso da tutti gli IP
 
 The following config will allow remote access from all sources, therefore you should **ensure that you read and understood our security notice about that**, available above.
 
@@ -144,103 +144,103 @@ The following config will allow remote access from all sources, therefore you sh
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Se non si richiede l'accesso da tutte le fonti, ma per esempio solo la LAN, allora è molto meglio controllare l'indirizzo IP locale della macchina che ospita ASF, ad esempio `192. 68.0.10` e usalo invece di `*` nell'esempio di configurazione sopra. Purtroppo è possibile solo se il tuo indirizzo LAN è sempre lo stesso, come altrimenti probabilmente avrai risultati più soddisfacenti con `*` e il tuo firewall in aggiunta a quello che consente solo sottoreti locali per accedere alla porta di ASF.
 
 ---
 
-# Authentication
+# Autenticazione
 
-ASF IPC interface by default does not require any sort of authentication, as `IPCPassword` is set to `null`. However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. If you omit authentication or input wrong password, you'll get `401 - Unauthorized` error. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
+L'interfaccia ASF IPC per impostazione predefinita non richiede alcun tipo di autenticazione, poiché `IPCPassword` è impostato su `null`. Tuttavia, se `IPCPassword` è abilitato impostando a qualsiasi valore non vuoto, ogni chiamata all'API di ASF richiede la password che corrisponde al set `IPCPassword`. Se ometti l'autenticazione o inserisci una password errata, otterrai un errore `401 -` non autorizzato. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
 
-Authentication can be done through two separate ways.
+L'autenticazione può essere effettuata in due modi separati.
 
 ## `Authentication` header
 
-In general you should use **[HTTP request headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, by setting `Authentication` field with your password as a value. The way of doing that depends on the actual tool you're using for accessing ASF's IPC interface, for example if you're using `curl` then you should add `-H 'Authentication: MyPassword'` as a parameter. This way authentication is passed in the headers of the request, where it in fact should take place.
+In generale dovresti usare le intestazioni **[HTTP request](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**impostando il campo `Authentication` con la tua password come valore. Il modo di farlo dipende dallo strumento che stai usando per accedere all'interfaccia IPC di ASF, per esempio se stai usando `curl` allora dovresti aggiungere `-H 'Authentication: MyPassword'` come parametro. In questo modo l'autenticazione è passata nelle intestazioni della richiesta, dove dovrebbe effettivamente aver luogo.
 
-## `password` parameter in query string
+## Parametro `password` nella stringa di query
 
-Alternatively you can append `password` parameter to the end of the URL you're about to call, for example by calling `/Api/ASF?password=MyPassword` instead of `/Api/ASF` alone. This approach is good enough, but obviously it exposes password in the open, which is not necessarily always appropriate. In addition to that it's extra argument in the query string, which complicates the look of the URL and makes it feel like it's URL-specific, while password applies to entire ASF API communication.
-
----
-
-Both ways are supported and it's totally up to you which one you want to choose. We recommend to use HTTP headers everywhere where you can, as usage-wise it's more appropriate than query string. However, we support query string as well, mainly because of various limitations related to request headers. A good example includes lack of custom headers while initiating a websocket connection in javascript (even though it's completely valid according to the RFC). In this situation query string is the only way to authenticate.
+In alternativa, puoi aggiungere il parametro `password` alla fine dell'URL che stai per chiamare, ad esempio chiamando `/Api/ASF? assword=MyPassword` invece di `/Api/ASF` da solo. Questo approccio è sufficiente, ma ovviamente espone la parola d'ordine all'aperto, il che non è necessariamente sempre appropriato. In aggiunta a questo è un argomento extra nella stringa di query, che complica l'aspetto dell'URL e lo fa sentire come è specifico per URL, mentre la password si applica a tutta la comunicazione API di ASF.
 
 ---
 
-# Swagger documentation
+Entrambi i modi sono supportati ed è totalmente a voi che uno che si desidera scegliere. Si consiglia di utilizzare intestazioni HTTP ovunque è possibile, come usage-wise è più appropriato della stringa di interrogazione. Tuttavia, supportiamo anche la stringa di query, principalmente a causa di varie limitazioni relative alle intestazioni di richiesta. Un buon esempio include la mancanza di intestazioni personalizzate durante l'avvio di una connessione websocket in javascript (anche se è completamente valida secondo l'RFC). In questa situazione la stringa di query è l'unico modo per autenticarsi.
 
-Our IPC interface, in additon to ASF API and ASF-ui also includes swagger documentation, which is available under `/swagger` **[URL](http://localhost:1242/swagger)**. Swagger documentation serves as a middle-man between our API implementation and other tools using it (e.g. ASF-ui). It provides a complete documentation and availability of all API endpoints in **[OpenAPI](https://swagger.io/resources/open-api)** specification that can be easily consumed by other projects, allowing you to write and test ASF API with ease.
+---
 
-Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. Since our swagger documentation is generated automatically from ASF code, you have a guarantee that the documentation will always be up-to-date with the API endpoints that your version of ASF includes.
+# Documentazione di Swagger
 
-![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+La nostra interfaccia IPC, in aggiunta ad ASF API e ASF-ui include anche la documentazione swagger, che è disponibile sotto `/swagger` **[URL](http://localhost:1242/swagger)**. La documentazione Swagger funge da medio-uomo tra la nostra implementazione API e altri strumenti che la utilizzano (ad esempio ASF-ui). Fornisce una documentazione completa e la disponibilità di tutti gli endpoint API nelle specifiche **[OpenAPI](https://swagger.io/resources/open-api)** che possono essere facilmente consumati da altri progetti, consente di scrivere e testare ASF API con facilità.
+
+Oltre a utilizzare la nostra documentazione swagger come una specifica completa di ASF API, è anche possibile utilizzarlo come modo user-friendly per eseguire vari endpoint API, principalmente quelli che non sono implementati da ASF-ui. Dal momento che la nostra documentazione swagger viene generata automaticamente dal codice ASF, hai la garanzia che la documentazione sarà sempre aggiornata con gli endpoint API che la tua versione di ASF include.
+
+![Documentazione di Swagger](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
 
 
 ---
 
 # Domande frequenti
 
-### Is ASF's IPC interface secure and safe to use?
+### L'interfaccia IPC di ASF è sicura e sicura da usare?
 
-ASF by default listens only on `localhost` addresses, which means that accessing ASF IPC from any other machine but your own **is impossible**. Unless you modify default endpoints, attacker would need a direct access to your own machine in order to access ASF's IPC, therefore it's as secure as it can be and there is no possibility of anybody else accessing it, even from your own LAN.
+ASF di default ascolta solo sugli indirizzi `localhost` , il che significa che l'accesso a ASF IPC da qualsiasi altra macchina ma la tua **è impossibile**. A meno che non modifichi gli endpoint predefiniti, l'attaccante avrebbe bisogno di un accesso diretto alla propria macchina per accedere all'IPC di ASF, quindi è sicuro come può essere e non c'è possibilità di chiunque altro accedervi, anche dalla propria LAN.
 
-However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. In addition to doing that, you will need to set up `IPCPassword`, as ASF will refuse to let other machines access ASF API without one, which adds another layer of extra security. You may also want to run ASF's IPC interface behind a reverse proxy in this case, which is further explained below.
+Tuttavia, se decidi di cambiare gli indirizzi `localhost` predefiniti a qualcosa d'altro, allora dovresti impostare le regole del firewall appropriate **te stesso** per consentire solo agli IP autorizzati di accedere all'interfaccia IPC di ASF. Oltre a farlo, dovrai impostare `IPCPassword`, poiché ASF si rifiuterà di consentire ad altre macchine l'accesso API ASF senza uno, che aggiunge un altro livello di sicurezza extra. Potresti anche voler eseguire l'interfaccia IPC di ASF dietro un proxy inverso in questo caso, che è ulteriormente spiegato di seguito.
 
-### Can I access ASF API through my own tools or userscripts?
+### Posso accedere alle API di ASF tramite i miei strumenti o userscript?
 
-Yes, this is what ASF API was designed for and you can use anything capable of sending a HTTP request to access it. Local userscripts follow **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, and we allow access from all origins for them (`*`), as long as `IPCPassword` is set, as an extra security measure. This allows you to execute various authenticated ASF API requests, without allowing potentially malicious scripts to do that automatically (as they'd need to know your `IPCPassword` to do that).
+Sì, questo è ciò per cui ASF API è stato progettato e puoi usare qualsiasi cosa in grado di inviare una richiesta HTTP per accedervi. Gli userscript locali seguono la logica **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** , e consentiamo loro l'accesso da tutte le origini (`*`), finché `IPCPassword` è impostata, come misura di sicurezza supplementare. Questo ti permette di eseguire varie richieste API di ASF autenticate, senza permettere agli script potenzialmente dannosi di farlo automaticamente (come avrebbero bisogno di conoscere la tua `IPCPassword` per farlo).
 
-### Can I access ASF's IPC remotely, e.g. from another machine?
+### Posso accedere in remoto a IPC di ASF, ad esempio da un'altra macchina?
 
-Yes, we recommend to use a reverse proxy for that. This way you can access your web server in typical way, which will then access ASF's IPC on the same machine. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. For example, if your machine is in a VPN with `10.8.0.1` address, then you can set `http://10.8.0.1:1242` listening URL in IPC config, which would enable IPC access from within your private VPN, but not from anywhere else.
+Sì, si consiglia di utilizzare un proxy inverso. In questo modo è possibile accedere al server web in modo tipico, che quindi accederà IPC di ASF sulla stessa macchina. In alternativa, se non si desidera eseguire con un proxy inverso, è possibile utilizzare la configurazione **[personalizzata](#enabling-access-from-all-ips)** con URL appropriato per questo. Ad esempio, se la tua macchina è in una VPN con un indirizzo `10.8.0.1` , puoi impostare `http://10.8.0. :1242` URL in ascolto nella configurazione IPC, che permetterebbe l'accesso IPC dall'interno della tua VPN privata, ma non da qualsiasi altra parte.
 
-### Can I use ASF's IPC behind a reverse proxy such as Apache or Nginx?
+### Posso usare l'IPC di ASF dietro un proxy inverso come Apache o Nginx?
 
-**Yes**, our IPC is fully compatible with such setup, so you're free to host it also in front of your own tools for extra security and compatibility, if you'd like to. In general ASF's Kestrel http server is very secure and possesses no risk when being connected directly to the internet, but putting it behind a reverse-proxy such as Apache or Nginx could provide extra functionality that wouldn't be possible to achieve otherwise, such as securing ASF's interface with a **[basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
+**Yes**, il nostro IPC è pienamente compatibile con tale configurazione, quindi sei libero di ospitarlo anche di fronte ai tuoi strumenti per una maggiore sicurezza e compatibilità, se vuoi. In general ASF's Kestrel http server is very secure and possesses no risk when being connected directly to the internet, but putting it behind a reverse-proxy such as Apache or Nginx could provide extra functionality that wouldn't be possible to achieve otherwise, such as securing ASF's interface with a **[basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
+Esempio di configurazione Nginx può essere trovato sotto. Abbiamo incluso il blocco completo `server` , anche se sei interessato principalmente a quello `posizione`. Si prega di fare riferimento alla documentazione **[nginx](https://nginx.org/en/docs)** se avete bisogno di ulteriori spiegazioni.
 
 ```nginx
 server {
     listen *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/fullchain.pem;
-    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_certificate /path/to/your/fullchain. em;
+    ssl_certificate_key /path/to/your/privkey. em;
 
     location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://127.0.0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Solo se è necessario sostituire l'host predefinito
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # X-headers dovrebbe essere sempre specificato quando le richieste di proxy di ASF
+        # Sono cruciali per la corretta identificazione dell'IP originale, consentendo ad ASF di es. bandisci i trasgressori effettivi invece che il tuo server nginx
+        # Specificare che essi permette a ASF di risolvere correttamente gli indirizzi IP degli utenti che fanno richieste - facendo funzionare nginx come proxy inverso
+        # Non specificarli farà sì che ASF tratti il tuo nginx come client - nginx agirà come proxy tradizionale in questo caso
+        # Se non sei in grado di ospitare il servizio nginx sulla stessa macchina di ASF, è molto probabile che tu voglia impostare KnownNetworks in modo appropriato oltre a quelli
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
-        proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
-        proxy_set_header Upgrade $http_upgrade;
+        # Aggiungiamo queste 3 opzioni extra per il proxy dei websockets, vedi https://nginx. rg/en/docs/http/websocket.html
+        proxy_http_version 1. ;
+        Connessione proxy_set_header "Upgrade";
+        Upgrade proxy_set_header $http_upgrade;
     }
 
     location / {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://127. .0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Solo se è necessario sostituire l'host predefinito
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # X-headers dovrebbero essere sempre specificati quando le richieste di proxy di ASF
+        # Sono fondamentali per una corretta identificazione dell'IP originale, consentendo ad ASF di es. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to resolve properly IP address of users making requests - making nginx work as a reverse proxy
+        # Not specifthem will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you unable to host nginx service on the same machine as ASF, è molto probabile che tu voglia impostare KnownNetworks in modo appropriato oltre a quelli
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -249,46 +249,46 @@ server {
 }
 ```
 
-Example Apache configuration can be found below. Please refer to **[apache documentation](https://httpd.apache.org/docs)** if you need further explanation.
+Esempio di configurazione Apache può essere trovato qui sotto. Si prega di fare riferimento alla documentazione **[apache](https://httpd.apache.org/docs)** se avete bisogno di ulteriori spiegazioni.
 
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
+        ServerName asf.mydomain. om
 
         SSLEngine On
-        SSLCertificateFile /path/to/your/fullchain.pem
-        SSLCertificateKeyFile /path/to/your/privkey.pem
+        SSLCertificateFile /path/to/your/fullchain. em
+        SSLCertificateKeyFile /path/to/your/privkey. em
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
-        ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
+        # TODO: Apache non può fare la corrispondenza caso-insensibile correttamente, così abbiamo hardcode due casi più comunemente usati
+        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
 ```
 
-### Can I access IPC interface through HTTPS protocol?
+### Posso accedere all'interfaccia IPC tramite protocollo HTTPS?
 
-**Yes**, you can achieve it through two different ways. A recommended way would be to use a reverse proxy for that, where you can access your web server through https like usual, and connect through it with ASF's IPC interface on the same machine. This way your traffic is fully encrypted and you don't need to modify IPC in any way to support such setup.
+**Sì**, puoi raggiungerlo in due modi diversi. Un modo consigliato sarebbe quello di utilizzare un proxy inverso, dove è possibile accedere al server web tramite https come al solito, e collegarsi attraverso di esso con l'interfaccia IPC di ASF sulla stessa macchina. In questo modo il traffico è completamente crittografato e non è necessario modificare IPC in alcun modo per supportare tale configurazione.
 
-Second way includes specifying a **[custom config](#custom-configuration)** for ASF's IPC interface where you can enable https endpoint and provide appropriate certificate directly to our Kestrel http server. This way is recommended if you're not running any other web server and don't want to run one exclusively for ASF. Otherwise, it's much easier to achieve a satisfying setup by using a reverse proxy mechanism.
-
----
-
-### During startup of IPC I'm getting an error: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
-
-This error indicates that something else on your machine is either already using that port, or reserved it for future use. This could be you if you're attempting to run second ASF instance on the same machine, but most often that's Windows excluding port `1242` from your usage, therefore you'll have to move ASF to another port. In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
-
-Of course you could also try to find out what is blocking port `1242` from ASF usage, and remove that, but that's usually far more troublesome than simply instructing ASF to use another port, so we'll skip elaborating further on that here.
+Il secondo modo include specificare una configurazione **[personalizzata](#custom-configuration)** per l'interfaccia IPC di ASF dove è possibile abilitare l'endpoint https e fornire un certificato appropriato direttamente al nostro server http di Kestrel. In questo modo è consigliabile se non si esegue alcun altro web server e non si desidera eseguirne uno esclusivamente per ASF. In caso contrario, è molto più facile ottenere un setup soddisfacente utilizzando un meccanismo di reverse proxy.
 
 ---
 
-### Why am I getting `403 Forbidden` error when not using `IPCPassword`?
+### Durante l'avvio di IPC sto ricevendo un errore: `System.IO. Eccezione: Impossibile collegarsi all'indirizzo, È stato fatto un tentativo di accedere a un socket in un modo proibito dai suoi permessi di accesso`
 
-ASF includes additional security measure that, by default, allows only loopback interface (`localhost`, your own machine) to access ASF API without `IPCPassword` set in the config. This is because using `IPCPassword` should be a **minimum** security measure set by everybody who decides to expose ASF interface further.
+Questo errore indica che qualcos'altro sulla tua macchina sta già usando quella porta, o l'ha riservata per un uso futuro. Questo potrebbe essere se si sta tentando di eseguire la seconda istanza di ASF sulla stessa macchina, ma il più delle volte che Windows esclude la porta `1242` dal tuo utilizzo, quindi dovrai spostare ASF in un'altra porta. Per farlo, segui l'esempio di configurazione **[](#changing-default-port)** sopra, e semplicemente cercare di scegliere un altro porto, come `12420`.
 
-The change was dictated by the fact that massive amount of ASFs hosted globally by unaware users were being taken over for malicious intents, usually leaving people without accounts and without items on them. Now we could say "they could read this page before opening ASF to the entire world", but instead it makes more sense to disallow insecure ASF setups by default, and require from users an action if they explicitly want to allow it, which we elaborate about below.
+Naturalmente si potrebbe anche cercare di scoprire che cosa sta bloccando la porta `1242` dall'uso di ASF, e rimuovere che, ma di solito è molto più fastidioso che semplicemente istruire ASF di utilizzare un'altra porta, quindi salteremo ulteriormente elaborando su questo qui.
 
-In particular, you're able to override our decision by specifying the networks which you trust to reach ASF without `IPCPassword` specified, you can set those in `KnownNetworks` property in custom config. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. We're serious, people were already shooting themselves in the foot believing their reverse proxies and iptables rules were secure, but they weren't, `IPCPassword` is the first and sometimes the last guardian, if you decide to opt out of this simple, yet very effective and secure mechanism, you'll have only yourself to blame.
+---
+
+### Perché sto ottenendo l'errore `403 Proibito` quando non uso `IPCPassword`?
+
+ASF include una misura di sicurezza aggiuntiva che, per impostazione predefinita, consente solo l'interfaccia di loopback (`localhost`, la tua macchina) per accedere a ASF API senza `IPCPassword` impostata nella configurazione. Questo perché l'utilizzo di `IPCPassword` dovrebbe essere una misura di sicurezza **minima** impostata da tutti coloro che decidono di esporre ulteriormente l'interfaccia ASF.
+
+Il cambiamento è stato dettato dal fatto che massiccia quantità di ASF ospitati globalmente da utenti inconsapevoli sono stati presi in consegna per intenzioni maligne, di solito lasciando le persone senza account e senza elementi su di loro. Ora potremmo dire "potrebbero leggere questa pagina prima di aprire ASF a tutto il mondo", ma invece ha più senso non consentire impostazioni ASF non sicure per impostazione predefinita, e richiedono agli utenti un'azione se vogliono esplicitamente consentirlo, che abbiamo elaborato su qui sotto.
+
+In particolare, sei in grado di ignorare la nostra decisione specificando le reti che ti fidi di raggiungere ASF senza che sia specificato `IPCPassword` , è possibile impostare quelli in `KnownNetworks` proprietà in configurazione personalizzata. Tuttavia, a meno che tu **davvero** sappia cosa stai facendo e capisca pienamente i rischi, si dovrebbe invece utilizzare `IPCPassword` come dichiara `KnownNetworks` permetterà a tutti di accedere a ASF API incondizionatamente. Siamo seri, le persone si stavano già sparando al piede credendo che i loro proxy inverso e le regole iptables fossero sicure, ma erano, `IPCPassword` è il primo e talvolta l'ultimo guardiano, se si decide di optare per questo meccanismo semplice, ma molto efficace e sicuro, avrete solo voi stessi da incolpare.

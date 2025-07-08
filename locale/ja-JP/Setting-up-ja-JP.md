@@ -56,7 +56,7 @@ OS固有ビルドの場合、.NET SDKやランタイムのインストールな�
 
 前の節で必要な依存関係はすべて揃っているはずので、本節では&#8203;**[最新の ASF リリース](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;をダウンロードします。 ASF には多くの種類がありますが、ご利用の OS やアーキテクチャに合うパッケージを選んで下さい。 例えば、`64` ビット `Win`dows を使用している場合、`ASF-win-x64` パッケージをダウンロードして下さい。 利用可能なバリアントの詳細については、&#8203;**[互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ja-JP)**&#8203;セクションを参照してください。 ASFは **32ビットWindows** のような、我々がOS固有パッケージを提供していないOSでも動作することができます。詳しくは、&#8203;**[汎用設定](#generic-setup)**&#8203;を参照して下さい。
 
-![Assets](https://i.imgur.com/Ym2xPE5.png)
+![アセット](https://i.imgur.com/Ym2xPE5.png)
 
 ダウンロードしたら、まずは zip ファイルをお好きなフォルダに解凍して下さい。 特定のツールが必要な場合は、**[7-zip](https://www.7-zip.org)**が使えますが、Linux/macOSの`unzip`のような標準ユーティリティでも問題なく動作するはずです。
 
@@ -119,7 +119,7 @@ ASF には Steam クライアントの独自の実装が含まれているため
 
 `config` ディレクトリはこのようになります。
 
-![Structure 2](https://i.imgur.com/crWdjcp.png)
+![ストラクチャー2](https://i.imgur.com/crWdjcp.png)
 
 ヨシッ！ これで ASF ボットの基本的な設定が完了しました。 このあとで詳しく説明するが、今のところこれで大丈夫です。
 
@@ -168,7 +168,7 @@ ASFは複数アカウントの同時ファーミングをサポートしてい�
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-変えてみましょう。 Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. そうしたら、好きなテキスト（例："Idling cards"）を入力します。
+変えてみましょう。 Web設定ジェネレータの高度な設定を切り替え、 `CustomGamePlayedWhileFarming` を見つけます。 そうしたら、好きなテキスト（例："Idling cards"）を入力します。
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 

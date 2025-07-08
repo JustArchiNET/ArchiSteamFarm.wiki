@@ -100,9 +100,9 @@ Zusätzlich zur Verwaltung des oben erläuterten Moduls für das automatische Ka
 
 Ja, ASF erlaubt es Ihnen, dies auf mehrere Arten zu tun.
 
-Der beste Weg, um dies zu erreichen, ist die Nutzung der **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#gamesplayedwhileidle)** -Konfigurationseigenschaft, welche ASF dazu veranlasst, (zuvor von Ihnen definierte) appIDs zu „spielen“, sobald keine Karten mehr sammelbar sind (Leerlauf). If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
+Der beste Weg, um dies zu erreichen, ist die Nutzung der **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#gamesplayedwhileidle)** -Konfigurationseigenschaft, welche ASF dazu veranlasst, (zuvor von Ihnen definierte) appIDs zu „spielen“, sobald keine Karten mehr sammelbar sind (Leerlauf). Wenn du deine Spiele die ganze Zeit spielen möchtest, auch wenn du Karten von anderen Spielen hast dann können Sie es mit **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**kombinieren so dass ASF nur die Spiele für Kartendrops bewirtschaftet, die Sie explizit gesetzt haben, oder alternativ **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, , was dazu führt, dass das Modul der Karten-Landwirtschaft pausiert wird, bis man es selbst wieder aufnimmt.
 
-You can also make use of the **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** command, which will cause ASF to play your selected games. Beachten Sie jedoch, dass `play` nur für Spiele verwendet werden sollte, die Sie vorübergehend sammeln möchten, da es kein persistenter Status ist, weshalb ASF in den Standardzustand (beispielsweise bei der Trennung vom Steam-Netzwerk) wechselt. Daher empfehlen wir Ihnen, `GamesPlayedWhileIdle`zu verwenden, es sei denn, Sie möchten Ihre ausgewählten Spiele tatsächlich nur für einen kurzen Zeitraum starten und dann zum allgemeinen Vorgehen zurückkehren.
+Sie können auch den **[`Befehl`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** verwenden, was dazu führt, dass ASF Ihre ausgewählten Spiele abspielt. Beachten Sie jedoch, dass `play` nur für Spiele verwendet werden sollte, die Sie vorübergehend sammeln möchten, da es kein persistenter Status ist, weshalb ASF in den Standardzustand (beispielsweise bei der Trennung vom Steam-Netzwerk) wechselt. Daher empfehlen wir Ihnen, `GamesPlayedWhileIdle`zu verwenden, es sei denn, Sie möchten Ihre ausgewählten Spiele tatsächlich nur für einen kurzen Zeitraum starten und dann zum allgemeinen Vorgehen zurückkehren.
 
 ---
 
@@ -214,7 +214,7 @@ Beachten Sie, dass die Drop-Rate der Karten, wenn Sie mehrere Spiele spielen, oh
 
 ### Kann ich eine VAC-Sperre bekommen, wenn ich ASF nutze?
 
-Nein, das ist nicht möglich, da ASF (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+Nein, das ist nicht möglich, da ASF (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF ist eines der wenigen landwirtschaftlichen Programme, die derzeit eine VAC-freie Landwirtschaft garantieren können.
 
 ---
 
@@ -253,7 +253,7 @@ Wir ändern oder automatisieren den Prozess des Abonnenten-Marktplatzes nicht, w
 
 > Valve ist berechtigt, Ihr Benutzerkonto oder ein bestimmtes Abonnement/bestimmte Abonnements in den folgenden Fällen jederzeit zu löschen: (a) Valve stellt generell die Bereitstellung von Abonnements für Abonnenten in einer vergleichbaren Situation ein, oder (b) Sie verstoßen gegen Bedingungen der vorliegenden Vereinbarung (einschließlich etwaiger Abonnementbedingungen oder Nutzungsrichtlinien).
 
-Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
+Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. Dies ist angesichts der Tatsache, dass ASF für mehr als ein paar Millionen Steam Accounts verwendet wird, äußerst unwahrscheinlich. aber immer noch eine Möglichkeit, unabhängig von der tatsächlichen Wahrscheinlichkeit.
 
 Besonders weil:
 > Hinsichtlich jeglicher Abonnements sowie vertragsgegenständlichen Inhalte und Leistungen, die nicht der Urheberschaft von Valve entstammen, nimmt Valve keine Überwachung derartiger Inhalte von Drittanbietern, die auf der Steam-Plattform oder über sonstige Quellen verfügbar sind, vor. Valve übernimmt in Bezug auf derartige Inhalte von Drittanbietern keinerlei Verantwortung oder Haftung. Bestimmte Anwendungssoftware von Drittanbietern kann von Unternehmen für geschäftliche Zwecke verwendet werden – Sie dürfen derartige Software über die Steam-Plattform jedoch ausschließlich für Ihren privaten Gebrauch erwerben.
@@ -268,11 +268,11 @@ distributed under the License is distributed on an „AS IS“ BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 ```
 
-Sie verwenden diese Software auf eigene Gefahr. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
+Sie verwenden diese Software auf eigene Gefahr. Es ist sehr unwahrscheinlich, dass du dafür gebannt werden kannst, aber wenn du dies tust, kannst du nur dir selbst dafür die Schuld geben.
 
 ---
 
-### Did anybody get banned for it?
+### Hat jemand dafür gebannt?
 
 **Ja**, wir hatten bereits ein paar Vorfälle, die gewissermaßen zu einer Steam-Sperre führten. Ob ASF selbst die Ursache war oder nicht, ist eine ganz andere Geschichte, die wir wahrscheinlich nie erfahren werden.
 
@@ -286,7 +286,7 @@ Der zweite Fall handelt von jemandem mit 170+ Bots, der während des Steam Winte
 
 > Ihr Account wurde wegen Verletzung der Steam-Abonnementvereinbarung gesperrt. Nach den Handelsanfragen und anderen Faktoren zu urteilen, wurde dieser Benutzeraccount verwendet, um auf illegale Weise Steam-Sammelkarten zu horten und weitere damit verbundene nicht nur kommerzielle Aktivitäten durchzuführen. Der Account wurde dauerhaft gesperrt und der Steam-Support kann keinen zusätzlichen Support diesbezüglich anbieten.
 
-Dieser Fall ist wieder einmal sehr schwer zu analysieren, da diese vage Reaktion des Steam-Supports kaum Details bietet. Basierend auf meinen persönlichen Ansichten hat dieser Benutzer wahrscheinlich Steam-Karten gegen irgendeine Art von Geld eingetauscht (Level-up-Bot?) oder auf andere Weise versucht, bei Steam Geld auszuzahlen. Im Falle, dass Sie sich dessen nicht bewusst sind – es ist ebenfalls in den **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** untersagt. We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
+Dieser Fall ist wieder einmal sehr schwer zu analysieren, da diese vage Reaktion des Steam-Supports kaum Details bietet. Basierend auf meinen persönlichen Ansichten hat dieser Benutzer wahrscheinlich Steam-Karten gegen irgendeine Art von Geld eingetauscht (Level-up-Bot?) oder auf andere Weise versucht, bei Steam Geld auszuzahlen. Im Falle, dass Sie sich dessen nicht bewusst sind – es ist ebenfalls in den **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** untersagt. Wir sind nicht in der Lage, Ihnen zu sagen, was Sie mit den über ASF erhaltenen Handelskarten tun können - aber der betreffende Benutzer hat definitiv nicht nur Abzeichen mit ihnen gemacht.
 
 Im dritten Fall, bei dem ein Benutzer mit 120+ Bots wegen Verletzung von **[Steam-Online-Verhalten](https://store.steampowered.com/online_conduct?l=english)** gesperrt wurde.
 
@@ -302,7 +302,7 @@ Es ist schwer zu sagen, ob die Erhöhung der gleichzeitigen Konten der direkte G
 
 ---
 
-Alle oben genannten Vorfälle haben eines gemeinsam – ASF ist nur ein Programm und es ist **Ihre** Entscheidung, wie Sie es verwenden möchten. Sie bekommen keine Sperre für die Verwendung von ASF allein, aber es kommt darauf an **wie** Sie ASF verwenden. Es kann ein Hilfsprogramm sein, das nur ein einziges Konto sammelt, oder ein riesiges Sammel-Netzwerk aus Tausenden von Bots. Ich biete in keinem Fall eine rechtliche Beratung an, und Sie sollten sich zunächst erst selbst über Ihre ASF-Nutzung entscheiden. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
+Alle oben genannten Vorfälle haben eines gemeinsam – ASF ist nur ein Programm und es ist **Ihre** Entscheidung, wie Sie es verwenden möchten. Sie bekommen keine Sperre für die Verwendung von ASF allein, aber es kommt darauf an **wie** Sie ASF verwenden. Es kann ein Hilfsprogramm sein, das nur ein einziges Konto sammelt, oder ein riesiges Sammel-Netzwerk aus Tausenden von Bots. Ich biete in keinem Fall eine rechtliche Beratung an, und Sie sollten sich zunächst erst selbst über Ihre ASF-Nutzung entscheiden. Ich verstecke keine Informationen, die Ihnen helfen könnten, z. die Tatsache, dass ASF einige Leute verboten hat (und in welchem Kontext), da ich keinen Grund habe - es ist Ihre Wahl, was Sie mit diesen Informationen tun wollen.
 
 Wenn Sie mich fragen – verwenden Sie Ihren gesunden Menschenverstand und vermeiden Sie es, ein massives Sammel-Netzwerk von Bots zu betreiben oder gar hunderte Handelsangebote gleichzeitig zu senden und verwenden Sie immer die aktuellste ASF-Version und alles _sollte_ gut sein. Jeder einzelne Vorfall dieser Art ist aus **irgendeinem Grund** immer Leuten passiert, die unsere Empfehlung missachtet und entschieden haben, dass sie es besser wissen, wie viele Bots sie betreiben können. Ob es nur ein Zufall oder ein tatsächlicher Faktor ist, das liegt bei Ihnen zu entscheiden. Ich biete keine rechtliche Beratung an, sondern gebe Ihnen nur meine Gedanken, die Sie nützlich finden können, oder ganz und gar ignorieren, und arbeite nur mit den oben genannten Fakten.
 
@@ -338,7 +338,7 @@ Ja, Sie müssen ihn in der `SteamParentalCode` Bot-Konfigurationseigenschaft set
 
 ### Ich möchte nicht, dass ASF standardmäßig irgendwelche Spiele sammelt, aber ich möchte zusätzliche ASF-Funktionen verwenden. Ist das möglich?
 
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
+Ja, wenn Sie nur ASF mit pausiertem Kartenzuchtmodul starten wollen, Sie können `FarmingPausedByDefault` in `FarmingPreferences` Bot config Eigenschaft setzen, um dies zu erreichen. Dies ermöglicht Ihnen die Fortsetzung (`resume`) während der Ausführung.
 
 Wenn Sie das Karten-Sammelmodul vollständig deaktivieren und sicherstellen möchten, dass es nie ohne Ihre explizite Erlaubnis ausgeführt wird, dann empfehlen wir, `FarmPriorityQueueOnly` in den Bot-`FarmingPreferences` auf `true`, welche dieses komplett anhält, anstatt diesen nur zu pausieren, bis Sie die Spiele selbst in die priorisierte Warteschlange aufnehmen.
 
@@ -384,7 +384,7 @@ Die Sammelrate der Karten ist von Spiel zu Spiel unterschiedlich, wie Sie in **[
 
 ### Wie kann ich den ASF-Prozess für mein Konto vollständig stoppen?
 
-Beenden Sie einfach den ASF-Prozess, z. B. durch Anklicken von [X] unter Windows. Wenn Sie stattdessen einen bestimmten Bot Ihrer Wahl stoppen, aber andere weiter ausführen möchten, dann schauen Sie sich die `Enabled` **[Bot-Konfigurationsvariable](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)** an, oder den **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `stop`. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
+Beenden Sie einfach den ASF-Prozess, z. B. durch Anklicken von [X] unter Windows. Wenn Sie stattdessen einen bestimmten Bot Ihrer Wahl stoppen, aber andere weiter ausführen möchten, dann schauen Sie sich die `Enabled` **[Bot-Konfigurationsvariable](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)** an, oder den **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `stop`. Wenn Sie stattdessen die automatische Landwirtschaft stoppen möchten, aber ASF weiterhin für Ihr Konto nutzen wollen dann ist das was `FarmingPausedByDefault` Option `FarmingPreferences` in **[Bot config Eigenschaft](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** und `Pause` **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** ist für
 
 ---
 
@@ -392,7 +392,7 @@ Beenden Sie einfach den ASF-Prozess, z. B. durch Anklicken von [X] unter Window
 
 ASF als Programm hat keine unmittelbare Obergrenze für Bot-Instanzen, sodass Sie so viele Bot-Instanzen ausführen können, wie Sie Speicher auf Ihrem Computer haben, aber Sie sind immer noch durch das Steam-Netzwerk und andere Steam-Dienste limitiert. Derzeit können Sie bis zu 100-200 Bots mit einer einzigen IP und einer einzelnen ASF-Instanz ausführen. Es ist möglich, mehr Bots mit mehr IPs und mehr ASF-Instanzen auszuführen, indem man die IP-Beschränkungen umgeht. Beachten Sie, dass, wenn Sie diese große Anzahl von Bots verwenden, deren Anzahl Sie selbst kontrollieren sollten (z. B. sicherstellen, dass sich alle tatsächlich anmelden und zur gleichen Zeit arbeiten). ASF wurde nicht für diese große Anzahl an Bots optimiert und die allgemeine Regel gilt, dass **je mehr Bots Sie haben, desto mehr Probleme werden Sie bekommen**. Außerdem ist zu beachten, dass das obige Limit im Allgemeinen von vielen internen Faktoren abhängt – es ist eher eine Annäherung als ein strenges Limit – Sie werden höchstwahrscheinlich in der Lage sein, mehr/weniger Bots als oben erläutert auszuführen.
 
-ASF team suggests **owning** up to **10 Steam accounts in total**, and therefore also running up to **10 bots in total**. Anything above is not supported and done at your own risk, against our suggestion made here. Diese Empfehlung basiert auf den internen Valve-Richtlinien, sowie unseren eigenen Empfehlungen. Ob Sie diese Regel einhalten oder nicht, ist Ihre Entscheidung, ASF als Werkzeug wird nicht gegen Ihren eigenen Willen handeln, auch wenn es dazu führen sollte, dass Ihre Steam-Konten dafür gesperrt werden. Daher wird ASF Ihnen eine Warnung anzeigen, wenn Sie über das hinausgehen, was wir empfehlen. Trotzdem erfolgt alles, auf Ihr eigenes Risiko und ohne unseren Support.
+ASF Team schlägt vor, **** bis **10 Steam Konten insgesamt**zu besitzen und läuft damit auch bis zu **10 Bots insgesamt**. Alles, was oben gesagt wird, wird nicht unterstützt und auf eigene Gefahr, gegen unsere Anregung hier gemacht. Diese Empfehlung basiert auf den internen Valve-Richtlinien, sowie unseren eigenen Empfehlungen. Ob Sie diese Regel einhalten oder nicht, ist Ihre Entscheidung, ASF als Werkzeug wird nicht gegen Ihren eigenen Willen handeln, auch wenn es dazu führen sollte, dass Ihre Steam-Konten dafür gesperrt werden. Daher wird ASF Ihnen eine Warnung anzeigen, wenn Sie über das hinausgehen, was wir empfehlen. Trotzdem erfolgt alles, auf Ihr eigenes Risiko und ohne unseren Support.
 
 ---
 
@@ -517,9 +517,9 @@ In einer sehr unwahrscheinlichen Situation, in der falsche Server zwischengespei
 
 ---
 
-### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+### `Anmeldung bei Steam nicht möglich: TryAnotherCM/Ungültige`, `ServiceNicht verfügbar/Ungültige`
 
-As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+Wie oben, aber diesmal ist der Server, mit dem Sie verbunden sind, explizit nicht verfügbar. Normalerweise geschieht dies während des Steam-Wartungsfensters, es gibt nichts, was du tun kannst ASF versucht mit einem anderen Server automatisch, bis er seine Anfrage annimmt. Sie sollte nicht länger als eine Stunde dauern.
 
 ---
 
@@ -616,13 +616,13 @@ Abschließend kann sich ASF, wie bei jeder Steam-Anfrage, nur **versuchen** mit 
 ---
 
 ### Ich kann keine Anmeldedaten eingeben, die ASF verlangt
-### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
+### `System.InvalidOperationException: Schlüssel können nicht gelesen werden, wenn eine Anwendung keine Konsole hat oder wenn die Konsoleneingabe umgeleitet wurde`
 ### `System.IO.IOException: Input/output error`
 ### `RequestInput() input is invalid!`
 
-If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). Wenn ASF nicht auf die StandarIhrgabe zugreifen kann, wird dieser Fehler protokolliert und ASF kann Ihre Daten während der Ausführung nicht verwenden.
+Wenn dieser Fehler während der ASF-Eingabe auftrat (z. Sie können `GetUserInput()` im Stacktrace sehen, dann wird es durch Ihre Umgebung verursacht, die ASF das Lesen von Standardeingaben Ihrer Konsole verbietet. Das kann aus vielen Gründen passieren, aber der häufigste ist der Einsatz von ASF in der falschen Umgebung (z. in `System`, `nohup` oder `&` Hintergrund statt `Bildschirm` unter Linux). Wenn ASF nicht auf die StandarIhrgabe zugreifen kann, wird dieser Fehler protokolliert und ASF kann Ihre Daten während der Ausführung nicht verwenden.
 
-Normalerweise sollten Sie das obige Problem korrigieren, d.h. ASF den Zugriff auf die Standardeingabe erlauben, um die Details anzugeben. Wenn Sie jedoch **erwarten**, dass dies geschieht, dann **möchten** Sie ASF in einer eingabefreien Umgebung ausführen; daher sollten Sie ASF ausdrücklich sagen, dass dies der Fall ist, indem Sie den **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#headless)**-Modus entsprechend einstellen. Um für Sie ein sicheres Ausführen in eingabefreien Umgebungen zu gewährleisten, wird ASF damit angehalten, niemals nach weiteren Benutzereingaben zu fragen. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+Normalerweise sollten Sie das obige Problem korrigieren, d.h. ASF den Zugriff auf die Standardeingabe erlauben, um die Details anzugeben. Wenn Sie jedoch **erwarten**, dass dies geschieht, dann **möchten** Sie ASF in einer eingabefreien Umgebung ausführen; daher sollten Sie ASF ausdrücklich sagen, dass dies der Fall ist, indem Sie den **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#headless)**-Modus entsprechend einstellen. Um für Sie ein sicheres Ausführen in eingabefreien Umgebungen zu gewährleisten, wird ASF damit angehalten, niemals nach weiteren Benutzereingaben zu fragen. Ausgewählte Eingabeaufforderungen können Sie in diesem Modus mit anderen Mitteln beantworten, z.B. in ASF-ui.
 
 ---
 
@@ -634,7 +634,7 @@ In fast allen Fällen wird dieser Fehler durch ein **falsches Datum/Uhrzeit auf 
 
 Eine offensichtliche Lösung ist das Datum auf Ihrer Maschine entsprechend einzustellen. Es wird dringend empfohlen, eine automatische Datumssynchronisation zu verwenden, z. B. die unter Windows verfügbare native Synchronisation oder `ntpd` unter Linux.
 
-Sobald Sie sich sicher sind, dass das Datum auf Ihrem Gerät korrekt ist und der Fehler nicht verschwinden will, dann könnten SSL-Zertifikate, denen Ihr System vertraut, veraltet oder ungültig sein. In diesem Fall sollten Sie sicherstellen, dass Ihr Gerät sichere Verbindungen herstellen kann, z. B. indem Sie über einen beliebigen Browser oder mit einem CLI-Tool wie `curl` überprüfen, ob Sie auf `https://github.com` zugreifen können. If you confirmed that this works properly, feel free to ask us for support.
+Sobald Sie sich sicher sind, dass das Datum auf Ihrem Gerät korrekt ist und der Fehler nicht verschwinden will, dann könnten SSL-Zertifikate, denen Ihr System vertraut, veraltet oder ungültig sein. In diesem Fall sollten Sie sicherstellen, dass Ihr Gerät sichere Verbindungen herstellen kann, z. B. indem Sie über einen beliebigen Browser oder mit einem CLI-Tool wie `curl` überprüfen, ob Sie auf `https://github.com` zugreifen können. Wenn Sie bestätigt haben, dass dies richtig funktioniert, können Sie uns um Unterstützung bitten.
 
 ---
 
@@ -652,7 +652,7 @@ Dieses Problem wird fast ausschließlich durch einem deaktivierten/gestoppten `C
 
 ### ASF wird von meinem AntiVirus als Schadsoftware erkannt! Was ist hier los?
 
-**Stellen Sie sicher, dass Sie ASF von einer vertrauenswürdigen Quelle heruntergeladen haben**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
+**Stellen Sie sicher, dass Sie ASF von einer vertrauenswürdigen Quelle heruntergeladen haben**. Die einzige offizielle und vertrauenswürdige Quelle ist **[ASF veröffentlicht](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** Seite auf GitHub (und dies ist auch die Quelle für ASF Auto-Updates) - **jede andere Quelle ist per Definition nicht vertrauenswürdig und kann Malware enthalten, die von anderen Leuten** hinzugefügt wurde - Sie sollten keinem anderen Downloadort vertrauen stellen Sie sicher, dass Ihre ASF immer von uns kommt.
 
 Wenn Sie überprüft haben, dass ASF von einer vertrauenswürdigen Quelle heruntergeladen wurde, dann ist es höchstwahrscheinlich nur ein Fehlalarm. Dies **passierte in der Vergangenheit**, **passiert gerade jetzt**, und **wird auch in der Zukunft passieren**. Wenn Sie sich um die tatsächliche Sicherheit bei der Verwendung von ASF Sorgen machen, dann schlage ich vor, ASF mit vielen verschiedenen AVs nach der tatsächlichen Erkennungsrate zu scannen, zum Beispiel durch **[VirusTotal](https://www.virustotal.com)** (oder einem anderen Webdienst Ihrer Wahl).
 

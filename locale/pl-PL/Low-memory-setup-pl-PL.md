@@ -42,13 +42,13 @@ Which means that memory will spike the most when ASF is dealing with reading bad
 
 ---
 
-## Runtime tuning (advanced)
+## Dostosowywanie czasu pracy (zaawansowane)
 
 Below tricks **involve performance degradation** and should be used with caution.
 
 The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. Udokumentowaliśmy poniżej właściwości, które w naszej opinii są szczególnie ważne.
 
 ### [`GCHeapHardLimitPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#heap-limit-percent)
 
@@ -84,7 +84,7 @@ This offers little improvement, but may make GC even more aggressive when system
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
+Możesz włączyć wybrane właściwości poprzez ustawienie odpowiednich zmiennych środowiskowych. For example, on Linux (shell):
 
 ```shell
 # Don't forget to tune those if you're planning to make use of them

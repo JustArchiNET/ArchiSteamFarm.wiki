@@ -86,7 +86,11 @@ Due to the nature of this property, it's also possible to set the value by decla
 
 ---
 
-`--no-restart` - 이 스위치는 주로 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-KR)** 컨테이너에서 사용하며 `AutoRestart` 값을 `false`로 강제합니다. Unless you have a particular need, you should instead configure `AutoRestart` property directly in your config. This switch is here so our docker script won't need to touch your global config in order to adapt it to its own environment. 물론 ASF를 스크립트 내부에서 실행하고 있다면 이 스위치를 활용할 수 있습니다. (그렇지 않다면 일반 환경설정 항목이 낫습니다)
+`--no-restart` - by default ASF follows **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** config property, which you can use for specifying whether restart is allowed when required. Some solutions that we provide take charge of process management and are explicitly incompatible with auto-restart function of ASF, such as running ASF in `docker` or `systemd`, as they require process to exit only, since it's their responsibility to restart it afterwards, if deemed appropriate. Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. Thanks to that, ASF can be informed in advance about running in such environment, without a requirement of providing a compatible `AutoRestart: false` config file.
+
+In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+
+Normally you can (and should) control the behaviour explained here in the config file, although if you're running ASF inside a custom script or other similar environment, you may also want to make use of this switch, that will forbid ASF from restarting itself.
 
 ---
 

@@ -1,27 +1,27 @@
 # Utvidelser
 
-ASF includes support for custom plugins that can be loaded during runtime. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF inkluderer støtte for egendefinerte plugins som kan lastes inn under kjøretiden. Programtillegg lar deg tilpasse ASF-atferd, for eksempel ved å legge til egendefinerte kommandoer, egendefinert handelslogikk eller hele integrasjon med tredjepartstjenester og APIer.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Denne siden beskriver ASF-programtillegg fra bruker- forklaring, bruk og lignende. Hvis du vil vise utviklerens perspektiv kan du flytte **[her](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** i stedet.
 
 ---
 
-## Usage
+## Bruk
 
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
+ASF laster plugins fra `tillegg` mappe, som ligger i ASF-mappen. Det er en anbefalt praksis (som blir obligatorisk med plugin auto-oppdateringer) for å vedlikeholde en egen mappe for hver plugin som du ønsker å bruke, som kan baseres på dets navn, så som `MyPlugin`. Dette vil resultere i den siste trestrukturen til `plugins/MyPlugin`. Til slutt bør alle binære filer i utvidelsen legges inn i den dedikerte mappen, og ASF vil oppdage og bruke utvidelsen etter å ha startet på nytt.
 
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
+Vanligvis vil pluginutviklere publisere sine plugins som en `zip` -fil med binærfiler inni, hvilket betyr at du skal pakke ut zip-filen til sin egen egen undermappe inne i `programtillegg` mappen.
 
-If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
+Hvis utvidelsen ble lastet inn, vil du se dens navn og versjon i loggen. Du bør kontakte pluginutviklerne ved spørsmål, problemer eller bruk relatert til programtilleggene som du har bestemt å bruke.
 
-You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
+Du kan finne noen utvalgte plugins i vår **[tredjeparts](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** del.
 
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+**Vær oppmerksom på at ASF plugins kan være skadelig**. Du bør alltid forsikre deg om at du bruker plugins laget av utviklere at du kan stole på, selv de fra tredjeparts delen over. ASF-utviklere kan ikke lenger garantere deg vanlige ASF-fordeler (for eksempel mangel på ødeleggende programvare eller være VAC-gratis) hvis du bestemmer deg for å bruke egendefinerte tillegg. Du må forstå at plugins har full kontroll over ASF-prosessen når de er lastet, på grunn av at vi heller ikke kan støtte oppsett som bruker egendefinerte plugins, siden du ikke lenger kjører standard ASF kode.
 
 ---
 
 ## Kompatibilitet
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Avhengig av plugins kompleksitet, omfang og mange andre faktorer, det er helt mulig at det krever fra deg for å bruke **[generisk](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF-variant, i stedet for vanligvis anbefalt **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Det er fordi OS-spesifikk variant bare kommer med kjernefunksjonalitet som er nødvendig for selve ASF, og utvidelsen din krever kanskje deler som faller utenfor hovedomfanget av ASF, noe som kan resultere i at trimmet OS-spesifikke bygninger ikke er kompatibel.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Ved bruk av pluginer fra tredjepart anbefaler vi å bruke ASF-generisk variant for maksimal kompatibilitet. Men ikke alle plugins kan kreve den - vennligst referer til din plugins informasjon for å finne ut om du trenger generisk ASF-variant eller ikke.

@@ -6,80 +6,80 @@ En mode automatique, ASF ne vous permet pas de choisir les jeux à exploiter ni 
 
 ---
 
-Il y a quelque temps, Valve a modifié l'algorithme pour l'obtention de cartes. À partir de ce moment, nous pouvons classer les comptes Steam en deux catégories: les **avec** obtention de carte restreintes et les **sans**. The only difference between those two types is the fact that accounts with restricted card drops can't get any card from given game until they play given game for at least `X` hours. It seems that older accounts that never asked for refund have **unrestricted card drops**, while new accounts and those who did ask for refund have **restricted card drops**. This is however only theory, and should not be taken as a rule. That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
+Il y a quelque temps, Valve a modifié l'algorithme pour l'obtention de cartes. À partir de ce moment, nous pouvons classer les comptes Steam en deux catégories: les **avec** obtention de carte restreintes et les **sans**. La seule différence entre ces deux types est le fait que les comptes avec des cartes restreintes ne peuvent pas obtenir de carte à partir du jeu donné avant qu'ils ne jouent à un jeu donné pendant au moins `X` heures. Il semble que les anciens comptes qui n'ont jamais demandé de remboursement ont **des cartes sans restriction**, alors que les nouveaux comptes et ceux qui ont demandé le remboursement ont **des cartes restreintes**. Il ne s'agit toutefois que d'une théorie, et elle ne doit pas être considérée comme une règle. That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
 
 ---
 
-ASF currently includes two farming algorithms:
+ASF comprend actuellement deux algorithmes de farming :
 
-**`Simple`** algorithm works best for accounts that have unrestricted card drops. This is primary algorithm used by ASF. Bot finds games to farm, and farms them one-by-one until all cards are dropped. This is because card drops rate when farming more than one game is close to zero and totally ineffective.
+L'algorithme **`Simple`** fonctionne mieux pour les comptes qui ont des cartes sans restriction. Il s'agit de l'algorithme primaire utilisé par ASF. Bot trouve des jeux à la ferme, et les ferme un par un jusqu'à ce que toutes les cartes soient abandonnées. Cela est dû au fait que le taux de baisse des cartes est proche de zéro et totalement inefficace lorsque plusieurs jeux sont cultivés.
 
-**`Complex`** is new algorithm that has been implemented to help restricted accounts to maximize their profits as well. ASF will firstly use standard **`Simple`** algorithm on all games that passed `HoursUntilCardDrops` hours of playtime, then, if no games with >= `HoursUntilCardDrops` hours are left, it will farm all games (up to `32` limit) with < `HoursUntilCardDrops` hours left simultaneously, until any of them hits `HoursUntilCardDrops` hours mark, then ASF will continue the loop from beginning (use **`Simple`** on that game, return to simultaneous on < `HoursUntilCardDrops` and so on). We can use multiple games farming in this case for bumping hours of the games we need to farm to appropriate value firstly. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
+**`Complexe`** est un nouvel algorithme qui a été mis en œuvre pour aider les comptes restreints à maximiser leurs profits également. ASF utilisera d'abord l'algorithme standard **`Simple`** sur tous les jeux qui ont passé `HoursUntilCardDrops` heures de jeu, alors, si aucune partie avec >= `HoursUntilCardDrops` heures sont restantes, elle fermera tous les jeux (jusqu'à `limite de 32` ) avec < `HoursUntilCardDrops` heures restantes simultanément, jusqu'à ce que l'un d'entre eux touche `HoursUntilCardDrops` heures, alors ASF poursuivra la boucle depuis le début (utilisez **``** Simple sur ce jeu, retour simultané sur < `HoursUntilCardDrops` et ainsi de suite). Nous pouvons utiliser l'agriculture de jeux multiples dans ce cas pour des heures de bump des jeux que nous avons besoin de cultiver à la valeur appropriée d'abord. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
 
-Currently, ASF chooses cards farming algorithm based purely on `HoursUntilCardDrops` config property (which is  set by **you**). If `HoursUntilCardDrops` is set to `0`, **`Simple`** algorithm will be used, otherwise, **`Complex`** algorithm will be used instead - configured to bump playtime in all games to given amount of hours before farming them for card drops.
+Actuellement, ASF choisit un algorithme de farming de cartes basé uniquement sur la propriété de configuration `HoursUntilCardDrops` (qui est défini par **vous**). Si `HoursUntilCardDrops` est défini à `0`, **`algorithme simple`** sera utilisé, sinon, **`Algorithme`** sera utilisé à la place - configuré pour augmenter le temps de jeu dans tous les jeux pour un nombre d'heures donné avant de les gérer pour les gouttes de cartes.
 
 ---
 
 ### **There is no obvious answer which algorithm is better for you**.
 
-This is one of the reasons why you do not choose cards farming algorithm, instead, you tell ASF if account has restricted drops or not. If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. On the other hand, if your account has card drops restricted, **`Complex`** algorithm will be better for you, as there's no point in farming solo if game didn't reach `HoursUntilCardDrops` hours yet - so we'll farm **playtime** first, **then** cards in solo mode.
+C'est l'une des raisons pour lesquelles vous ne choisissez pas l'algorithme de farming des cartes, au lieu de cela, vous dites à ASF si le compte a des drops restreints ou non. If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. Par contre, si votre compte a des pertes de carte, il est restreint, **`algorithme complexe`** sera meilleur pour vous, comme il est inutile de cultiver en solo si le jeu n'a pas atteint `HoursUntilCardDrops` heures - donc nous fermerons **temps de jeu** en premier, **puis** cartes en mode solo.
 
-Don't blindly set `HoursUntilCardDrops` only because somebody told you to - do tests, compare results, and based on data you get, decide which option should be better for you. If you put some minimal effort into that, you'll ensure that ASF is working with maximum possible efficiency for your account, which is probably what you want, considering that you're reading this wiki page right now. If there was a solution that works for everybody, you'd not be given a choice - ASF would decide itself.
-
----
-
-### What is the best way to find out if your account is restricted?
-
-Make sure you have some games with **no playtime recorded** to farm, preferably 5+, and run ASF with `HoursUntilCardDrops` of `0`. It would be a good idea if you didn't play anything during farming period for more accurate results (best to run ASF during the night). Let ASF farm those 5 games, and after that check out the log for results.
-
-ASF clearly states when a card for given game was dropped. You're interested in fastest card drop achieved by ASF. For example, if your account is unrestricted then a first card drop should happen after around 30 minutes since you started farming. If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
-
-On the other hand, if you notice that **every** game is taking at least `X` amount of hours before it drops its first card, then this is an indicator to you what you should set `HoursUntilCardDrops` to. Majority (if not all) of restricted users require at least `3` hours of playtime for cards to drop, and this is also the default value for `HoursUntilCardDrops` setting.
-
-Remember that games can have different drop rate, this is why you should test if your theory is right with **at least** 3 games, preferably 5+ to ensure that you're not running into false results by a coincidence. A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
-
-It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2`, and this is why ASF had a single `CardDropsRestricted` property that allowed to switch between those two values. With recent changes we noticed that not only majority of users require `3` hours in place of previous `2` now, but also that `HoursUntilCardDrops` is now dynamic and can hit any value on per-account basis.
-
-In the end, of course, decision is up to you.
-
-And to make it even worse - I experienced cases when people switched from restricted to unrestricted state and vice versa - either because of Steam bug (oh yeah, we have many of those), or because of some logic adjustments by Valve. So even if you confirmed that your account is restricted (or not), do not believe that it'll stay like that - in order to switch from unrestricted to restricted it's enough to ask for a refund. If you feel like previously set value is no longer appropriate, you can always do a re-test and update it accordingly.
+Ne définissez pas aveuglément `HoursUntilCardDrops` uniquement parce que quelqu'un vous a dit de - faire des tests, comparez les résultats, et en fonction des données que vous obtenez, décidez quelle option devrait être la meilleure pour vous. Si vous déployez un effort minimal dans ce sens, vous vous assurerez qu'ASF fonctionne avec une efficacité maximale pour votre compte, qui est probablement ce que vous voulez, étant donné que vous lisez cette page wiki en ce moment. S'il y avait une solution qui fonctionne pour tout le monde, on ne vous donnerait pas le choix: ASF se déciderait.
 
 ---
 
-By default, ASF assumes that `HoursUntilCardDrops` is `3`, as the negative effect of setting this to `3` when it should be less is smaller than done the other way. This is because, in the worst possible case, we'll waste `3` hours of farming per `32` games, compared to wasting `3` hours of farming per every single game if `HoursUntilCardDrops` was set to `0` by default. However, you should still tune this variable to match your account for maximum efficiency, as this is only a blind guess based on potential drawbacks and majority of users (so we're trying to choose "lesser evil" by default).
+### Quelle est la meilleure façon de savoir si votre compte est restreint?
 
-At the moment two above algorithms are enough for all currently possible account scenarios, in order to farm as effectively as possible, therefore it's not planned to add any other ones.
+Assurez-vous d'avoir quelques parties avec **sans temps de jeu enregistré** pour fermer, de préférence 5+, et exécutez ASF avec `HoursUntilCardDrops` de `0`. Ce serait une bonne idée si vous ne jouiez rien pendant la période de farming pour des résultats plus précis (mieux vaut exécuter ASF pendant la nuit). Laissez ASF exploiter ces 5 jeux, et après cela, consultez le journal pour obtenir des résultats.
 
-It's nice to note that ASF also includes manual farming mode that can be activated by `play` command. You can read more about it in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+ASF indique clairement quand une carte pour un jeu donné a été abandonnée. Vous êtes intéressé par la baisse de la carte la plus rapide atteinte par ASF. Par exemple, si votre compte est illimité, une première baisse de carte devrait avoir lieu après environ 30 minutes depuis le début de la ferme. If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
+
+Par contre, si vous remarquez que **chaque partie** prend au moins `X` nombre d'heures avant de lâcher sa première carte, alors c'est un indicateur pour vous ce que vous devez définir `HoursUntilCardDrops`. La majorité des utilisateurs restreints requièrent au moins `3` heures de temps de jeu pour les cartes, et c'est aussi la valeur par défaut pour `HoursUntilCardDrops`.
+
+Rappelez-vous que les jeux peuvent avoir un taux de drop différent c'est pourquoi vous devriez tester si votre théorie est correcte avec **au moins** 3 parties, de préférence 5+ pour vous assurer que vous ne rencontrez pas de faux résultats par une coïncidence. A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
+
+Il est important de noter que dans le passé `HoursUntilCardDrops` était seulement `0` ou `2`, et c'est pourquoi ASF avait une seule propriété `CardDropsRestricted` qui permettait de basculer entre ces deux valeurs. Avec les changements récents, nous avons remarqué que la majorité des utilisateurs ont non seulement besoin de `3` heures à la place des `2` précédents maintenant, mais aussi que `HoursUntilCardDrops` est maintenant dynamique et peut toucher n'importe quelle valeur par compte.
+
+En fin de compte, bien sûr, la décision vous appartient.
+
+Et pour le rendre encore pire - j'ai vécu des cas où des gens sont passés d'un état restreint à un état sans restriction et vice versa - soit à cause d'un bug Steam (oh oui, oui, nous en avons plusieurs), ou à cause de quelques ajustements logiques par Valve. Donc, même si vous avez confirmé que votre compte est restreint (ou pas), ne croyez pas qu'il restera comme ça - afin de passer de sans restriction à restreint, il suffit de demander un remboursement. Si vous avez l'impression que la valeur précédemment définie n'est plus appropriée, vous pouvez toujours effectuer un re-test et la mettre à jour en conséquence.
 
 ---
 
-## Steam glitches
+Par défaut, ASF suppose que `HoursUntilCardDrops` est `3`, comme l'effet négatif de la mise à `3` quand elle devrait être moins petite que celle qui a été faite. C'est parce que, dans le pire des cas, nous allons gaspiller `3` heures de farming par partie `32` par rapport à la perte de `3` heures de farming pour chaque jeu si `HoursUntilCardDrops` a été réglé sur `0` par défaut. Cependant, vous devriez toujours affiner cette variable pour qu'elle corresponde à votre compte pour une efficacité maximale, car il ne s'agit que d'une hypothèse aveugle basée sur les inconvénients potentiels et la majorité des utilisateurs (donc nous essayons de choisir "moindre mal" par défaut).
 
-Cards drop algorithm does not always work the way it should, and it's entirely possible for various Steam glitches to happen, such as cards being dropped on restricted accounts, cards being dropped on closing/switching the game, cards not dropping at all when game is being played, and likewise.
+Pour le moment, deux algorithmes ci-dessus sont suffisants pour tous les scénarios de compte actuellement possibles, afin d'exploiter le plus efficacement possible, il n'est donc pas prévu d'en ajouter d'autres.
 
-This section is mainly for people that are wondering why ASF doesn't do **X**, such as rapidly switching games to farm cards faster.
+Il est agréable de noter qu'ASF inclut également un mode de farming manuel qui peut être activé par la commande `play`. Vous pouvez en savoir plus à ce sujet dans les commandes **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
-What is a **Steam glitch** - a specific action triggering **undefined** behaviour, which is **not intended, undocumented, and considered as a logic flaw**. It's **unreliable by definition**, which means that it can't be reproduced reliably with clean testing environment, and therefore, coded without resorting to hacks that are supposed to guess when glitch is happening and how to fight with it / abuse it. Typically it's temporary until developers fix the logic flaw, although some misc glitches can go unnoticed for a very long period of time.
+---
 
-A good example of what is considered as a **Steam glitch** is not that uncommon situation of dropping a card when game is being closed, which can be abused to some degree with idle master's game skip function.
+## Problèmes de vapeur
+
+L'algorithme d'abandon de cartes ne fonctionne pas toujours comme il le devrait, et il est tout à fait possible que divers bugs de Steam se produisent, comme les cartes sont supprimées sur les comptes restreints, les cartes sont abandonnées lors de la fermeture/changement de jeu, les cartes ne tombent pas du tout lorsque la partie est jouée, et de même.
+
+Cette section s'adresse principalement aux personnes qui se demandent pourquoi ASF ne fait pas **X**, comme passer rapidement aux cartes de ferme plus rapidement.
+
+Qu'est-ce qu'un bug **Steam** - une action spécifique déclenchant un comportement **indéfini** , qui est **non intentionné, non documenté, et considéré comme une faille logique**. It's **unreliable by definition**, which means that it can't be reproduced reliably with clean testing environment, and therefore, coded without resorting to hacks that are supposed to guess when glitch is happening and how to fight with it / abuse it. Généralement, il est temporaire jusqu'à ce que les développeurs corrigent les défauts de la logique, bien que certains bugs divers puissent passer inaperçus pendant une très longue période.
+
+Un bon exemple de ce qui est considéré comme un bug **Steam** n'est pas si rare que de lâcher une carte lorsque le jeu est fermé, qui peut être abusé dans une certaine mesure avec la fonction de saut de jeu du maître inactif.
 
 - **Undefined behaviour** - you can't say if there will be 0 or 1 cards being dropped when you trigger the glitch.
-- **Not intended** - based on past experience and behaviour of Steam network that doesn't result in same behaviour when sending a single request.
-- **Undocumented** - it's clearly documented on Steam website how cards are being obtained, and **in every single place** it's clearly stated that it's obtained through **playing**, NOT closing games, getting achievements, games switching or launching 32 games concurrently.
+- **Non prévu** - basé sur l'expérience passée et le comportement du réseau Steam qui ne donne pas le même comportement lors de l'envoi d'une seule requête.
+- **Non documenté** - il est clairement documenté sur le site Web Steam comment les cartes sont obtenues, et **à chaque endroit** il est clairement indiqué qu'il est obtenu par **jouant à**, PAS de fermeture des jeux, d'obtenir des accomplissements, de changer ou de lancer 32 jeux simultanément.
 - **Considered as a logic flaw** - closing game(s) or switching them should have no outcome on cards being dropped which are clearly stated to be obtained through **gaining playtime**.
-- **Unreliable by definition, can't be reproduced reliably** - it doesn't work for everybody, and even if it did work for you once, it could no longer work for the second time.
+- **Non fiable par définition, ne peut pas être reproduit de manière fiable** - cela ne fonctionne pas pour tout le monde, et même s'il fonctionnait pour vous une fois, il ne pouvait plus fonctionner pour la deuxième fois.
 
-Now once we realized what Steam glitch is, and the fact that cards being dropped when game gets closed **is** one, we can move on to the second point - **ASF is not abusing Steam network in any way by definition, and it's doing its best to comply with Steam ToS, its protocols and what is generally accepted**. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
+Maintenant une fois que nous avons réalisé quel est le problème de Steam, et le fait que les cartes soient abandonnées lorsque le jeu est fermé, **est** un, nous pouvons passer au deuxième point - **ASF n'abuse pas du réseau Steam par définition, et il fait de son mieux pour se conformer à Steam ToS, à ses protocoles et à ce qui est généralement accepté**. Spammer le réseau Steam avec des requêtes constantes d'ouverture et de fermeture de jeu peut être considéré comme une attaque **[DoS](https://en.wikipedia.org/wiki/Denial-of-service_attack)** et **viole directement [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
 
-> As a Steam subscriber you agree to abide by the following conduct rules.
+> En tant qu'abonné à Steam, vous acceptez de respecter les règles de conduite suivantes.
 > 
-> You will not:
+> Vous ne le ferez pas:
 > 
-> Institute attacks upon a Steam server or otherwise disrupt Steam.
+> Instituer des attaques sur un serveur Steam ou perturber par ailleurs Steam.
 
-It doesn't matter whether you're able to trigger Steam glitch with other programs (such as IM), and it also doesn't matter if you agree with us and consider such behaviour as DoS attack, or not - it's up to Valve to judge this, but if we consider it as exploiting/abusing non-intended behaviour through excessive Steam network requests, then you can be pretty sure that Valve will have similar view on this.
+Peu importe si vous êtes capable de déclencher un bug de Steam avec d'autres programmes (comme IM), et peu importe que vous soyez d'accord avec nous et que vous considériez un comportement comme une attaque DoS, ou non - Il revient à Valve de juger ceci, mais si nous le considérons comme un comportement explosif ou abusif par le biais de demandes excessives de réseau Steam, alors vous pouvez être assez sûr que Valve aura un point de vue similaire à ce sujet.
 
 ASF is **never** going to take advantage of Steam exploits, abuses, hacks or any other activity that we see as **illegal or unwanted** according to Steam ToS, Steam Online Conduct or any other trusted source that could indicate that ASF activity is unwanted by Steam network, as stated in **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** section.
 
-If you want at all cost to risk your Steam account for farming a few cent cards faster than usual, then sadly ASF will never offer something like this in automatic mode, although you still have `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** that can be used as a tool for doing whatever you want in terms of Steam network interaction. We do not recommend taking advantage of Steam glitches and exploiting them for your own gain - not only with ASF, but with any other tool as well. In the end however, it's your account, and your choice what you want to do with it - just keep in mind that we warned you.
+Si vous voulez à tout prix risquer votre compte Steam pour cultiver quelques cartes de quelques centimes plus rapidement que d'habitude, alors malheureusement, ASF ne proposera jamais quelque chose comme ça en mode automatique, bien que vous ayez toujours `jouer à la commande` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** qui peut être utilisée comme outil pour faire ce que vous voulez en termes d'interaction avec le réseau Steam. Nous ne recommandons pas de profiter des bugs de Steam et de les exploiter pour votre propre gain - pas seulement avec ASF, mais aussi avec tout autre outil. En fin de compte, c'est votre compte, et votre choix de ce que vous voulez en faire - gardez à l'esprit que nous vous avons averti.

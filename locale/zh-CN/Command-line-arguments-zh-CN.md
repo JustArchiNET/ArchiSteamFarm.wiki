@@ -86,7 +86,11 @@ Linux/macOS：
 
 ---
 
-`--no-restart`——此开关主要用于 **[Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-zh-CN)** 容器并将 `AutoRestart` 强制设置为 `false`。 除非有特殊的需要，否则您应该直接在配置中配置 `AutoRestart` 属性。 这个开关作用是使 Docker 脚本不需要修改您的全局配置来适应它的环境。 当然，如果是在脚本中运行 ASF，您也可以使用此开关（否则您最好使用全局配置属性）。
+`--no-重启` - 默认ASF 跟随 **[`自动重启`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** 配置属性 您可以用来指定是否允许在需要时重启。 我们提供的一些解决方案负责流程管理，与ASF的自动重启功能明显不相容。 例如在 `Docker` 或 `systemd`中运行 ASF 因为他们只需要退出程序，因为他们有责任事后在认为适当的情况下重新启动这一程序。 Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. 由于这种情况，可以事先向ASF通报在这种环境中运行的情况。 无需提供兼容的 `自动重启: false` 配置文件。
+
+除了上述之外， `--no-reading`, 与 `AutoRestart: false`, 还将禁止您使用 `重启` 命令或以其他方式发布ASF 进程以重启， 因为开关明确表示与这种设置不兼容，而 `AutoRestart` 属性仅指定默认行为。
+
+通常您可以(并应该)控制配置文件中解释的动作， 虽然如果您在自定义脚本内运行ASF或其他类似环境， 您也可能想要使用此开关，这将禁止ASF重启自己。
 
 ---
 

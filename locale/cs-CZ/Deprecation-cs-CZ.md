@@ -1,49 +1,49 @@
 # Zastaralé
 
-We're doing our best to follow consistent deprecation policy in order to make both development as well as usage far more consistent.
+Děláme vše, co je v našich silách, abychom dodržovali konzistentní politiku deprese a učinili tak rozvoj i používání mnohem důslednější.
 
 ---
 
-## What is deprecation?
+## Co je zastaralé?
 
-Deprecation is the process of smaller or bigger breaking changes that render previously used options, arguments, functionalities or usage cases obsolete. Deprecation usually means that given thing was simply rewritten into another (similar) form, and you should ensure in timely manner that you'll make appropriate switch to it. In this case, it's simply moving given functionality to more appropriate place.
+Deprese je proces menších nebo větších průlomových změn, které způsobují, že dříve používané možnosti, argumenty, funkce nebo případy použití jsou zastaralé. Deprese obvykle znamená, že daná věc byla jednoduše přepsána do jiné (podobné) podoby. a měli byste se včas ujistit, že na něj uděláte vhodný přepínač. V tomto případě se jednoduše přesouvá na vhodnější místo.
 
-ASF changes rapidly and always strikes for becoming better. This sadly means that we may change or move some existing functionality into another segment of the program in order for it to benefit from new features, compatibility or stability. Thanks to that we don't need to stick with obsolete or simply painfully wrong development decisions that we made years ago. We're always trying to provide reasonable replacement that fits expected usage of previously-available functionality, which is why deprecation is mostly harmless and requires small fixes to previous usage.
+ASF se mění rychle a vždy stává, že se zlepšuje. To bohužel znamená, že můžeme změnit nebo přesunout některé existující funkce do jiného segmentu programu, abychom mohli využívat nových funkcí, slučitelnost nebo stabilita. Díky tomu se nemusíme držet zastaralých ani bolestně špatných rozvojových rozhodnutí, která jsme učinili před lety. Vždy se snažíme poskytnout přiměřenou náhradu, která odpovídá očekávanému použití dříve dostupné funkce. Proto je deprese většinou neškodná a vyžaduje drobné opravy k předchozímu použití.
 
 ---
 
-## Deprecation stages
+## Stupně zpomalení
 
-ASF will follow 2 stages of deprecation, making transition much easier and less troublesome.
+ASF bude následovat 2 fáze deprese a přechod bude mnohem jednodušší a méně obtížný.
 
-### Stage 1
+### Fáze 1
 
-Stage 1 happens once given feature becomes deprecated, with immediate availability of another solution (or none if there are no plans of re-introducing it).
+První fáze se stane, jakmile se daná funkce stane zastaralou, s okamžitou dostupností jiného řešení (nebo žádnou, pokud neexistují plány na její znovuzavedení).
 
-During this stage, ASF will print appropriate warning when deprecated function is being used. As long as it's possible, ASF will try to mimic the old behaviour and keep being compatible with it. ASF will keep being in stage 1 regarding that functionality at least until next stable version. This is the moment when, hopefully without breaking compatibility, you can make appropriate switch in all your tools and patterns to satisfy new behaviour. You can confirm whether you did all appropriate changes by no longer seeing the deprecation warning.
+Během této fáze bude ASF při použití zastaralé funkce vytisknout příslušné varování. Dokud to bude možné, ASF se pokusí napodobit staré chování a zůstat s ním kompatibilní. ASF bude nadále ve fázi 1 týkající se této funkčnosti alespoň do další stabilní verze. Toto je okamžik, kdy - doufejme, aniž byste porušili kompatibilitu - můžete ve všech svých nástrojích a vzorech provést vhodný přepínač, abyste uspokojili nové chování. Můžete potvrdit, zda jste udělali všechny příslušné změny, když již nevidíte varování o zastaralosti.
 
-### Stage 2
+### Fáze 2
 
-Stage 2 is scheduled after stage 1 explained above takes place and gets released in a stable release. This stage introduces complete removal of deprecated feature existence, which means that ASF will not even acknowledge that you're attempting to use a deprecated feature, let alone respect it, since it simply doesn't exist in the current code. ASF will no longer print any warning, since it no longer recognizes what you're attempting to do.
+Fáze 2 je naplánována po etapě 1, která je vysvětlena výše, a je uvolněna ve stabilním uvolnění. Tato fáze zavádí úplné odstranění zastaralých funkcí, což znamená, že ASF nebude ani uznávat, že se pokoušíte použít zastaralou funkci, natož jej respektovat, protože v aktuálním kódu jednoduše neexistuje. Aplikace ASF již nebude vytisknout žádné varování, protože již nerozpozná, co se snažíte udělat.
 
 ---
 
 ## Summary
 
-You have more or less a **full month** in order to make appropriate switch, which should be more than enough even if you're a casual ASF user. After that period, ASF no longer guarantees that old settings will have any effect (stage 2), effectively making certain features to stop functioning altogether without you noticing. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
+Máte více či méně **celý měsíc** , abyste mohli provést vhodný přepínač, která by měla být více než dostatečná, i když jste náhodný uživatel ASF. Po uplynutí této doby ASF již nezaručuje, že stará nastavení budou mít jakýkoli účinek (etapa 2), efektivně provádět určité funkce tak, aby zcela nefungovaly, aniž byste si toho všimli. Pokud spustíte ASF po více než měsíci nečinnosti, je doporučeno pro **[začít od začátku](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** znovu, nebo si přečtěte všechny seznamy změn, které jste zmeškali a ručně přizpůsobte své použití stávajícímu.
 
-In most cases, disregarding deprecation warning will not render general ASF functionality unusable, but rather falling back to default behaviour (which may or may not match your personal preferences).
+Ve většině případů nezohlednění výstražného upozornění nezpůsobí nepoužitelnost obecné funkce ASF ale spíše se vracet do výchozího chování (které může nebo nemusí odpovídat vašim osobním preferencímům).
 
 ---
 
 ## Příklad
 
-We moved pre-V3.1.2.2 `--server` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** into `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
+Přesunuli jsme pre-V3.1.2.2 `--server` **[argument příkazové řádky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** do `IPC` **[vlastnosti globální konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
 
-### Stage 1
+### Fáze 1
 
-Stage 1 happened in version V3.1.2.2 where we added appropriate warning to usage of `--server`. Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. This allowed everybody to do appropriate switch before ASF stops accepting old argument.
+1. etapa se stala ve verzi V3.1.2.2, kde jsme přidali odpovídající varování pro použití `--server`. Argument Now-obsolete `--server` byl automaticky namapován do `IPC: true` global config property, efektivně jednat přesně stejně jako starý `--server` přepínat na čas. To všem umožnilo provést vhodný přepínač dříve, než ASF přestane přijímat starý argument.
 
-### Stage 2
+### Fáze 2
 
-Stage 2 happened in version V3.1.3.0, right after V3.1.2.9 stable with stage 1 explained above. Stage 2 caused ASF to stop recognizing the `--server` argument at all, treating it like every other invalid argument being passed, which no longer has any effect on the program. For people that still didn't change their usage of `--server` into `IPC: true`, it caused IPC to stop functioning altogether, as ASF no longer did appropriate mapping.
+Fáze 2 se stala ve verzi V3.1.3.0, hned po verzi V3.1.2.9 stabilní, s druhou fází vysvětlenou výše. 2. fáze způsobila, že ASF vůbec přestala rozpoznávat argument `--server` , s ním zachází jako se všemi ostatními neplatnými argumenty, které již nemají žádný vliv na program. Pro lidi, kteří stále nezměnili své používání `--server` na `IPC: true`, způsobil, že IPC přestal fungovat úplně, neboť ASF již neprováděla vhodné mapování.

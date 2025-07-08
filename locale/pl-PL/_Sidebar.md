@@ -40,7 +40,7 @@
 * **[🌐 Tłumaczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 Logowanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 Konfiguracja pod zmniejszone zużycie pamięci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[:man_detective_średnie_skin_tone: Dodatek Monitorujący](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Wtyczki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Zabezpieczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
@@ -53,5 +53,5 @@
 * **[🏗️ Kompilacja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-pl-PL)**
 * **[🤝 Zasady współpracy](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licencja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-pl-PL)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 Rozwój wtyczek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 Cykl wydań](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-pl-PL)**

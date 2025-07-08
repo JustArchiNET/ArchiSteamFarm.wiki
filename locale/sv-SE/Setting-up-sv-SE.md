@@ -1,198 +1,202 @@
-# Setting up
+# Ställa in
 
-If you arrived here for the first time, welcome! We're very happy to see yet another traveler that is interested in our project, although bear in mind that with great power comes great responsibility - ASF is capable of doing a lot of different Steam-related things, but only as long as you **care enough to learn how to use it**. There is a steep learning curve involved here, and we expect from you to read the wiki in this regard, which explains in detail how everything operates.
+Om du kom hit för första gången, välkommen! Vi är mycket glada över att se ännu en resenär som är intresserad av vårt projekt, även om komma ihåg att med stor kraft kommer stort ansvar - ASF är kapabel att göra en hel del olika Steam-relaterade saker, men bara så länge du **bryr dig tillräckligt för att lära dig att använda det**. Det finns en brant inlärningskurva involverad här, och vi förväntar oss att du läser wikin i detta avseende, vilket förklarar i detalj hur allt fungerar.
 
-If you're still here then it means that you endured our text above, which is nice. Unless you skipped over it, then you're going to have a **[bad time](https://www.youtube.com/watch?v=WJgt6m6njVw)** soon enough... Anyway, ASF is a console app, which means that the program itself doesn't have a friendly GUI that you're in general used to, at least out of the box. ASF was mainly supposed to be run on servers, so it acts as a service (daemon) and not a desktop app.
+Om du fortfarande är här betyder det att du har utstått vår text ovan, vilket är trevligt. Om du inte hoppade över det, då du kommer att ha en **[dålig tid](https://www.youtube.com/watch?v=WJgt6m6njVw)** snart nog... ASF är i alla fall en konsolapp, vilket innebär att programmet i sig inte har en vänlig GUI som du i allmänhet är van vid, åtminstone ur lådan. ASF var främst tänkt att köras på servrar, så det fungerar som en tjänst (daemon) och inte en skrivbordsapp.
 
-This however doesn't mean that you can't use it on your PC or using it is in some way more complicated than usual, nothing like that. ASF is a standalone program that doesn't need installation, and works out of the box right away, but requires configuration prior to becoming useful. Configuration is telling ASF what it should in fact do after you launch it. If you launch it without configuration, then ASF won't do anything, simple.
-
----
-
-## OS-specific setup
-
-In general, here is what we'll do in the next few minutes:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
-- Extract the archive into new location.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Launch ASF and see the magic.
-
-Sounds simple enough, right? So let's get through it.
+Detta betyder dock inte att du inte kan använda det på datorn eller använda det på något sätt mer komplicerat än vanligt, inget sånt. ASF är ett fristående program som inte behöver installeras, och fungerar direkt ur lådan, men kräver konfiguration innan det blir användbart. Konfiguration talar om för ASF vad den faktiskt ska göra efter att du har startat den. Om du startar den utan konfiguration, då ASF kommer inte att göra något, enkelt.
 
 ---
 
-### .NET prerequisites
+## OS-specifik konfiguration
 
-First step is ensuring that your OS can even launch ASF properly. ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Depending on whether you use Windows, Linux or macOS, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. This is our reference material that should be used, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read the full document.
+I allmänhet är här vad vi ska göra under de närmaste minuterna:
+- Installera **[.NET-förutsättningar](#net-prerequisites)**.
+- Ladda ner **[senaste ASF utgåva](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** i lämplig OS-specifik variant.
+- Extrahera arkivet till ny plats.
+- **[Konfigurera ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- Starta ASF och se magin.
 
-It's perfectly normal that some (or even all) dependencies already exist on your system due to being installed by third-party software that you're using. Still, you should ensure that it's truly the case by running appropriate installer for your OS - without those dependencies ASF won't launch at all.
+Låter det enkelt nog, eller hur? Så låt oss gå igenom det.
 
-Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF.
+---
+
+### .NET förutsättningar
+
+Första steget är att se till att ditt OS kan även starta ASF ordentligt. ASF är skriven i C#, baserat på .NET-plattformen och kan kräva inbyggda bibliotek som inte är tillgängliga på din plattform ännu. Beroende på om du använder Windows, Linux eller macOS kommer du att ha olika krav, även om alla av dem är listade i **[. ET-förutsättningar](https://docs.microsoft.com/dotnet/core/install)** dokument som du ska följa. Detta är vårt referensmaterial som bör användas. men för enkelhetens skull har vi även detaljerat alla nödvändiga paket nedan, så du behöver inte läsa hela dokumentet.
+
+Det är helt normalt att vissa (eller till och med alla) beroenden redan finns på ditt system på grund av att installeras av programvara från tredje part som du använder. Fortfarande, du bör se till att det verkligen är fallet genom att köra lämpligt installationsprogram för ditt OS - utan dessa beroenden ASF kommer inte starta alls.
+
+Tänk på att du inte behöver göra något annat för OS-specifika byggen, särskilt att installera . ET SDK eller till och med runtime, eftersom OS-specifika paket redan innehåller allt detta. Du behöver endast .NET förutsättningar (beroenden) för att köra .NET runtime ingår i ASF.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
-- It's highly recommended to ensure that all Windows updates are already installed. If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. You don't need to install them if your Windows is up-to-date.
+- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** för 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** för 32-bit eller **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** för 64-bitars ARM)
+- Det rekommenderas starkt att se till att alla Windows-uppdateringar redan är installerade. Om du inte har dem aktiverade, då åtminstone behöver du **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** och **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, men fler uppdateringar kan behövas. Du behöver inte installera dem om ditt Windows är uppdaterat.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
-Package names depend on the Linux distribution that you're using, we've listed the most common ones. You can obtain all of them with native package manager for your OS (such as `apt` for Debian or `yum` for CentOS).
+Paketnamn beror på den Linuxdistribution som du använder, vi har listat de vanligaste. Du kan få alla med pakethanterare för ditt operativsystem (t.ex. `apt` för Debian eller `yum` för CentOS).
 
-- `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
+- `ca-certificates` (standard betrodda SSL-certifikat för att göra HTTPS-anslutningar)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu72`)
+- `libicu` (`icu-libs`, senaste versionen för din distribution, till exempel `libicu72`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
-- `libstdc++6` (`libstdc++`, in version `5.0` or higher)
+- `libssl3` (`libssl`, `openssl-libs`, senaste versionen för din distribution, åtminstone `1.1.X`)
+- `libstdc++6` (`libstdc++`, i version `5.0` eller högre)
 - `zlib1g` (`zlib`)
 
-At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
+Åtminstone en majoritet av dessa bör redan vara direkt tillgängliga på ditt system. Den minimala installationen av Debians stabila utgåva krävde endast `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- None for now, but you should have latest version of macOS installed, at least 12.0+
+- Ingen för nu, men du bör ha senaste versionen av macOS installerad, minst 12.0+
 
 ---
 
-### Downloading
+### Hämtar
 
-Since we have all required dependencies already, the next step is downloading **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF is available in many variants, but you're interested in package that matches your operating system and architecture. For example, if you're using `64`-bit `Win`dows, then you want `ASF-win-x64` package. For more information about available variants, visit **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section. ASF is also able to run on OSes that we're not building OS-specific package for, such as **32-bit Windows**, head over to **[generic setup](#generic-setup)** for that.
+Eftersom vi redan har alla nödvändiga beroenden laddar vi ner **[senaste ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF finns i många varianter, men du är intresserad av paket som matchar ditt operativsystem och arkitektur. Till exempel, om du använder `64`-bit `Win`dows, så vill du ha `ASF-win-x64` paket. För mer information om tillgängliga varianter, besök **[kompatibilitet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** sektionen. ASF kan också köras på operativsystem som vi inte bygger OS-specifika paket för, till exempel **32-bitars Windows**, bege dig till **[generiska inställningar](#generic-setup)** för det.
 
-![Assets](https://i.imgur.com/Ym2xPE5.png)
+![Tillgångar](https://i.imgur.com/Ym2xPE5.png)
 
-After download, start from extracting the zip file into its own folder. If you require specific tool for that, **[7-zip](https://www.7-zip.org)** will do it, but all standard utilities like `unzip` from Linux/macOS should work without problems as well.
+Efter nedladdning, börja från att extrahera zip-filen i sin egen mapp. Om du behöver ett specifikt verktyg för det, kommer **[7-zip](https://www.7-zip.org)** att göra det, men alla standardverktyg som `packa upp` från Linux/macOS bör fungera utan problem.
 
-Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - ASF's auto-updates feature will delete all old and unrelated files when upgrading, which may lead to you losing anything unrelated you put in ASF directory. If you have any extra scripts or files that you want to use with ASF, put them in one folder above.
+Var klokt att packa upp ASF till **sin egen katalog** och inte till någon befintlig katalog du redan använder för något annat - ASFs funktion för automatiska uppdateringar kommer att ta bort alla gamla och orelaterade filer vid uppgradering, vilket kan leda till att du förlorar något orelaterat du sätter i ASF-katalogen. Om du har några extra skript eller filer som du vill använda med ASF, lägg dem i en mapp ovan.
 
-An example structure would look like this:
+En exempelstruktur skulle se ut så här:
 
 ```text
-C:\ASF (where you put your own things)
-    ├── ASF shortcut.lnk (optional)
-    ├── Config shortcut.lnk (optional)
-    ├── Commands.txt (optional)
-    ├── MyExtraScript.bat (optional)
-    ├── (...) (any other files of your choice, optional)
-    └── Core (dedicated to ASF only, where you extract the archive)
-         ├── ArchiSteamFarm(.exe)
-         ├── config
-         ├── logs
-         ├── plugins
-         └── (...)
+C:\ASF (där du sätter dina egna saker)
+    <unk> ─ ASF shortcut.lnk (valfritt)
+    <unk> <unk> Config genväg. nk (valfritt)
+    <unk> ─ Commands.txt (valfritt)
+    <unk> ─ MyExtraScript.bat (valfritt)
+    <unk> ─ (... (alla andra filer som du väljer, frivilligt)
+    <unk> ● ─ Core (tillägnad endast ASF, där du extraherar arkivet)
+         ─ ArchiSteamFarm(. xe)
+         
+
+         
+
+         
+
+         -plugins 
+ <unk> ─ (...)
 ```
 
 ---
 
-### Configuration
+### Konfiguration
 
-We're now ready to do the very last step, the configuration. This is by far the most complicated step, since it involves a lot of new information you're not familiar with yet, so we'll try to provide some easy to understand examples and simplified explanation here.
+Vi är nu redo att göra det allra sista steget, konfigurationen. Detta är det överlägset mest komplicerade steget, eftersom det innebär en hel del ny information som du inte känner till ännu, så vi ska försöka ge några lättförståeliga exempel och förenklad förklaring här.
 
-First and foremost, there is **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page that explains **everything** that relates to configuration, but it's a massive amount of new information, a lot of which we don't need to know right away. Instead, we'll teach you how to get the information you're actually looking for.
+Först och främst det finns **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sida som förklarar **allt** som relaterar till konfiguration, men det är en massiv mängd ny information, en hel del som vi inte behöver veta direkt. Istället lär vi dig hur du får den information du letar efter.
 
-ASF configuration can be done in at least three ways - through our web config generator, ASF-ui or manually. This is explained in-depth in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, so refer to that if you want more detailed information. We'll use web config generator as a starting point.
+ASF-konfiguration kan göras på minst tre sätt - via vår web config generator, ASF-ui eller manuellt. Detta förklaras ingående i **[-konfigurationen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** -sektionen, så se till att om du vill ha mer detaljerad information. Vi kommer att använda web config generator som utgångspunkt.
 
-Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser, you'll need to have javascript enabled in case you manually disabled it. We recommend Chrome or Firefox, but it should work on all most popular browsers.
+Navigera till vår **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** sida med din favorit webbläsare, du måste ha javascript aktiverat om du manuellt inaktiverat det. Vi rekommenderar Chrome eller Firefox, men det bör fungera på alla mest populära webbläsare.
 
-After opening the page, switch to "Bot" tab. You should now see a page similar to the one below:
+Efter att ha öppnat sidan, byt till "Bot" flik. Du bör nu se en sida som liknar den nedan:
 
 ![Bot tab](https://i.imgur.com/aF3k8Rg.png)
 
-If by any chance the version of ASF that you've just downloaded is older than what config generator is set to use by default, simply choose your ASF version from the dropdown menu. This can happen as the config generator can be used for generating configs to newer (pre-release) ASF versions that weren't marked as stable yet. You've downloaded latest stable release of ASF that is verified to work reliably.
+Om av någon chans den version av ASF som du just har hämtat är äldre än vilken config generator är inställd att använda som standard, välj bara din ASF-version från rullgardinsmenyn. Detta kan hända som konfigurationsgeneratorn kan användas för att generera konfigurationer till nyare (pre-release) ASF-versioner som inte har markerats som stabila ännu. Du har hämtat senaste stabila utgåvan av ASF som är verifierad för att fungera tillförlitligt.
 
-Start from putting name for your bot into the field highlighted as red. This can be any name you'd like to use, such as your nickname, account name, a number, or anything else. There is only one word that you can't use, `ASF`, as that keyword is reserved for global config file. In addition to that your bot name can't start with a dot (ASF intentionally ignores those files). We also recommend that you avoid using spaces, you can use `_` as a word separator if needed.
+Börja från att sätta namn på din bot i fältet markeras som röd. Detta kan vara vilket namn du vill använda, till exempel ditt smeknamn, kontonamn, ett nummer eller något annat. Det finns bara ett ord som du inte kan använda, `ASF`, eftersom det nyckelordet är reserverat för global konfigurationsfil. Utöver det kan ditt bot namn inte börja med en punkt (ASF ignorerar avsiktligt dessa filer). Vi rekommenderar också att du undviker att använda mellanslag, du kan använda `_` som en ordavgränsare om det behövs.
 
-After you decided about your name, change `Enabled` switch to be on, this defines whether your bot is supposed to be started by ASF automatically after launch (of the program).
+Efter att du bestämt ditt namn, ändra `Aktiverat` att vara på, detta definierar om din bot ska startas av ASF automatiskt efter lanseringen (av programmet).
 
-Now you can decide upon two things:
-- You can put your login in `SteamLogin` field and your password in `SteamPassword` field
-- Or you can leave them empty
+Nu kan du bestämma dig för två saker:
+- Du kan sätta din inloggning i fältet `SteamLogin` och ditt lösenord i fältet `SteamPassword`
+- Eller så kan du lämna dem tomma
 
-Doing the first thing will allow ASF to automatically use your account credentials during startup, so you won't need to input them manually each time ASF needs them. You can however decide to omit them, in which case they're not being saved, so ASF won't be able to automatically start without your help and you'll need to input them during runtime.
+Att göra det första kommer att tillåta ASF att automatiskt använda dina kontouppgifter under uppstart, så att du inte behöver mata in dem manuellt varje gång ASF behöver dem. Du kan dock bestämma dig för att utelämna dem, i vilket fall de inte räddas, ASF kommer inte att kunna starta automatiskt utan din hjälp och du måste mata in dem under körtid.
 
-ASF requires your login credentials because it includes its own implementation of Steam client and needs the same details to log in as the one that you use yourself. Your login credentials are not saved anywhere but on your PC in ASF `config` directory only, our web config generator is client-based which means that the code is run locally in your browser to generate valid ASF configs, without details you're inputting ever leaving your PC in the first place, so there is no need to worry about any possible sensitive data leak. Still, if you for whatever reason don't want to put your credentials there, we understand that, and you can put them manually later in generated files, or omit them entirely and put them only in ASF command prompt. More on security matter can be found in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section.
+ASF kräver dina inloggningsuppgifter eftersom det innehåller en egen implementering av Steam-klienten och behöver samma uppgifter för att logga in som den du använder dig av. Dina inloggningsuppgifter sparas inte någonstans men på din dator i ASF `config` katalogen bara, vår web config generator är klientbaserad vilket innebär att koden körs lokalt i din webbläsare för att generera giltiga ASF-konfigurationer, utan detaljer du mata in någonsin lämnar din dator i första hand, så det finns ingen anledning att oroa sig för eventuella känsliga data läcka. Fortfarande, om du av någon anledning inte vill sätta dina referenser där, förstår vi att, och du kan lägga dem manuellt senare i genererade filer, eller utelämna dem helt och bara i ASF-kommandotolken. Mer om säkerhetsfrågor finns i **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sektionen.
 
-You can also decide to leave just one field empty, such as `SteamPassword`, ASF will then be able to use your login automatically, but will still ask for password (similar to Steam Client). If you're using Steam parental to unlock the account, you'll need to put it into `SteamParentalCode` field.
+Du kan också välja att lämna bara ett fält tomt, såsom `SteamPassword`, ASF kommer då att kunna använda din inloggning automatiskt, men kommer fortfarande att be om lösenord (liknande Steam-klienten). Om du använder Steam-förälder för att låsa upp kontot måste du lägga in det i fältet `SteamParentalCode`.
 
-After the decision and optional details, your web page will now look similar to the one below:
+Efter beslutet och valfria detaljer, din webbsida kommer nu att se liknande ut som den nedan:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
-You can now hit "download" button and our web config generator will generate new `json` file based on your chosen name. Save that file into `config` directory which is located in the folder where you've extracted our zip file in the previous step.
+Du kan nu trycka på "download" knappen och vår web config generator kommer att generera en ny `json` fil baserat på ditt valda namn. Spara den filen i `config` katalogen som finns i mappen där du har extraherat vår zip-fil i föregående steg.
 
-Your `config` directory will now look like this:
+Din `config` -katalog kommer nu att se ut så här:
 
-![Structure 2](https://i.imgur.com/crWdjcp.png)
+![Struktur 2](https://i.imgur.com/crWdjcp.png)
 
-Congratulations! You've just finished the very basic ASF bot configuration. We'll extend this shortly, for now this is everything that you need.
+Grattis! Du har precis avslutat den mycket grundläggande ASF bot konfigurationen. Vi kommer att förlänga detta inom kort, för nu är detta allt som du behöver.
 
 ---
 
-### Running ASF
+### Kör ASF
 
-You're now ready to launch the program for the first time. Simply double-click `ArchiSteamFarm` binary in ASF directory. You can also start it from the console.
+Du är nu redo att starta programmet för första gången. Dubbelklicka på `ArchiSteamFarm` binär i ASF-katalogen. Du kan också starta den från konsolen.
 
-After doing so, assuming you installed all required dependencies in the first step, ASF should launch properly, notice your first bot (if you didn't forget to put generated config in `config` directory), and attempt to log in:
+Efter att ha gjort det, förutsatt att du har installerat alla nödvändiga beroenden i det första steget, ASF bör starta ordentligt, märka din första bot (om du inte glömde att sätta genererad konfiguration i `config` -katalogen) och försök att logga in:
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-If you supplied `SteamLogin` and `SteamPassword` for ASF to use, you'll be asked for your SteamGuard token only (e-mail, 2FA or none, depending on your Steam settings). If you didn't, you'll also be asked for your Steam login and password.
+Om du har angivit `SteamLogin` och `SteamPassword` för ASF att använda, Du kommer bli ombedd att endast få din SteamGuard-token (e-post, 2FA eller ingen, beroende på dina Steam-inställningar). Om du inte gjorde det kommer du också bli ombedd om din Steam-inloggning och ditt lösenord.
 
-Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff ASF is programmed to do, including actions it'll take in your name, such as joining our Steam group.
+Nu skulle vara en bra tid att granska vår **[fjärrkommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** avsnitt om du är bekymrad över saker ASF är programmerad att göra, inklusive åtgärder som kommer att ta i ditt namn, till exempel att gå med i vår Steam-grupp.
 
-After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't change as of now:
+Efter att ha passerat den första inloggningsgaten, förutsatt att dina uppgifter är korrekta, kommer du att logga in, och ASF kommer att börja odla med standardinställningar som du inte ändrade nu:
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-This proves that ASF is now successfully doing its job on your account, so you can now minimize the program and do something else. After enough of time (depending on **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), you'll see Steam trading cards slowly being dropped. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
+Detta bevisar att ASF nu framgångsrikt gör sitt jobb på ditt konto, så att du nu kan minimera programmet och göra något annat. Efter tillräckligt med tid (beroende på **[prestanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), kommer du att se Steam-handelskort långsamt släppas. Naturligtvis, för att det ska hända måste du ha giltiga spel till gården, visar som "du kan få X fler kort droppar från att spela detta spel" på din **[märken sida](https://steamcommunity.com/my/badges)** - om det inte finns spel på gården, då ASF kommer att uppge att det inte finns något att göra, som anges i vår **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
 
-This concludes our very basic setting up guide. You can now decide whether you want to configure ASF further, or let it do its job in default settings. We'll cover a few more basic details, then leave you entire wiki for discovery.
-
----
-
-### Extended configuration
-
-#### Farming several accounts at once
-
-ASF supports farming more than one account at a time, which is its primary function. You can add more accounts to ASF by generating more bot config files, in exactly the same way as you've generated your first one just a few minutes ago. You need to ensure only two things:
-
-- Unique bot name, if you already have your first bot named "MainAccount", you can't have another one with the same name.
-- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if using Steam parental settings)
-
-In other words, simply jump to configuration again and do exactly the same, just for your second or third account. Remember to use unique names for all of your bots.
+Detta avslutar vår mycket grundläggande installationsguide. Du kan nu bestämma om du vill konfigurera ASF ytterligare, eller låta det göra sitt jobb i standardinställningar. Vi kommer att täcka några mer grundläggande detaljer, sedan lämna dig hela wiki för upptäckt.
 
 ---
 
-#### Changing settings
+### Utökad konfiguration
 
-You change existing settings in exactly the same way - by generating a new config file. If you didn't close our web config generator yet, click on "toggle advanced settings" and see what is there for you to discover. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+#### Jordbruk flera konton samtidigt
 
-So let's do that, if you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+ASF stöder jordbruket mer än en hänsyn åt gången, vilket är dess primära funktion. Du kan lägga till fler konton till ASF genom att generera fler bot konfigurationsfiler, på exakt samma sätt som du har genererat din första för bara några minuter sedan. Du behöver bara se till två saker:
 
-![Steam](https://i.imgur.com/1VCDrGC.png)
+- Unikt bot namn, om du redan har din första bot som heter "MainAccount", kan du inte ha en annan med samma namn.
+- Giltiga inloggningsuppgifter som `SteamLogin`, `SteamPassword` och `SteamParentalCode` (om du använder Steam föräldrainställningar)
 
-Let's change that then. Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. Once you do that, put your own custom text there that you want to display, such as "Idling cards":
+Med andra ord, helt enkelt hoppa till konfigurationen igen och göra exakt samma sak, bara för ditt andra eller tredje konto. Kom ihåg att använda unika namn för alla dina robotar.
+
+---
+
+#### Ändrar inställningar
+
+Du ändrar befintliga inställningar på exakt samma sätt - genom att generera en ny konfigurationsfil. Om du inte stängde vår web config generator ännu, klicka på "växla avancerade inställningar" och se vad som finns där för dig att upptäcka. För den här övningen kommer vi att ändra `CustomGamePlayedWhileFarming` inställning, vilket gör att du kan ställa in anpassade namn som visas när ASF är jordbruk, istället för att visa faktiska spelet.
+
+Så låt oss göra det, om du kör ASF och börjar odla, i standardinställningarna ser du att ditt Steam-konto är i spel nu:
+
+![Ånga](https://i.imgur.com/1VCDrGC.png)
+
+Låt oss ändra det då. Växla avancerade inställningar i web config generator och hitta `CustomGamePlayedWhileFarming`. När du gör det, lägg din egen anpassade text där som du vill visa, såsom "Idling kort":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-Now download the new config file in exactly the same way, then **overwrite** your old config file with new one. You can also delete your old config file and put new one in its place of course.
+Ladda nu ner den nya konfigurationsfilen på exakt samma sätt, sedan skriver **över** din gamla konfigurationsfil med en ny. Du kan också ta bort din gamla konfigurationsfil och sätta en ny i dess ställe förstås.
 
-Once you do that and start ASF again, you'll notice that ASF now displays your custom text in previous place:
+När du gör det och starta ASF igen, kommer du att märka att ASF nu visar din anpassade text på tidigare plats:
 
-![Steam 2](https://i.imgur.com/vZg0G8P.png)
+![Ånga 2](https://i.imgur.com/vZg0G8P.png)
 
-This confirms that you've successfully edited your config. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+Detta bekräftar att du har redigerat din konfiguration. På exakt samma sätt kan du ändra globala ASF-egenskaper, genom att byta från bot flik till "ASF" flik, ladda ner genererade `ASF. son` konfigurationsfil och sätta den i din `config` katalog.
 
-Editing your ASF configs can be done much easier by using our ASF-ui frontend, which will be explained further below.
+Redigering av dina ASF-konfigurationer kan göras mycket enklare genom att använda vår ASF-ui skal som kommer att förklaras vidare nedan.
 
 ---
 
-#### Using ASF-ui
+#### Använder ASF-ui
 
-ASF is a console app and doesn't include a graphical user interface. However, we're actively working on **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend to our IPC interface, which can be a very decent and user-friendly way to access various ASF features.
+ASF är en konsolapp och innehåller inte ett grafiskt användargränssnitt. Vi arbetar dock aktivt med **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend till vårt IPC-gränssnitt, som kan vara ett mycket anständigt och användarvänligt sätt att komma åt olika ASF-funktioner.
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
+För att använda ASF-ui måste du ha `IPC` aktiverat, vilket är standardalternativet. När du startar ASF, bör du kunna bekräfta att det startade korrekt IPC-gränssnittet automatiskt:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-You can access ASF's IPC interface under **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. You can use ASF-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Feel free to take a look around in order to find out all ASF-ui functionalities.
+Du kan komma åt ASF:s IPC-gränssnitt under **[denna](http://localhost:1242)** -länk, så länge ASF körs, från samma maskin. Du kan använda ASF-ui för olika ändamål, t.ex. redigera konfigurationsfilerna på plats eller skicka kommandon **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Ta gärna en titt runt för att ta reda på alla ASF-ui funktioner.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -200,30 +204,30 @@ You can access ASF's IPC interface under **[this](http://localhost:1242)** link,
 
 ### Summary
 
-You've successfully set up ASF to use your Steam accounts and you've already customized it to your liking a little. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. If you want to learn everything about ASF and how it can make your life easier, head over to the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. In any case, have fun!
+Du har framgångsrikt konfigurerat ASF för att använda ditt Steam-konto och du har redan anpassat det efter dina önskemål. Om du följde hela vår guide, sedan lyckades du också justera ASF genom vårt ASF-ui gränssnitt och fick reda på att ASF faktiskt har ett GUI av något slag. Nu är det en bra tid att läsa hela vår **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sektion för att lära sig vad alla de olika inställningar du har sett faktiskt gör, och vad ASF har att erbjuda. Om du har snubblat på någon fråga eller om du har någon generisk fråga, läs vår **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** istället som ska omfatta alla, eller åtminstone en stor majoritet av frågor som du kan ha. Om du vill lära dig allt om ASF och hur det kan göra ditt liv enklare, bege dig till resten av **[vår wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Om du fick reda på vårt program för att vara användbart för dig och du uppskattar den massiva mängd arbete som lades in i det, Du kan också överväga en **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** till vår sak. Hursomhelst ha kul!
 
 ---
 
-## Generic setup
+## Generisk inställning
 
-This setup is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, they also come with additional benefits.
+Denna inställning är för avancerade användare som vill ställa in ASF att köra i **[generisk](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** -variant. Samtidigt som de är mer besvärliga i användning än **[OS-specifika varianter](#os-specific-setup)**kommer de också med ytterligare fördelar.
 
-You want to use `generic` variant mainly in those situations (but of course you can use it regardless):
-- When you're using OS that we don't build OS-specific package for (such as 32-bit Windows)
-- When you already have .NET Runtime/SDK, or want to install and use one
-- When you want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
-- When you want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+Du vill använda `generisk` variant främst i dessa situationer (men naturligtvis kan du använda den oavset):
+- När du använder OS som vi inte bygger OS-specifika paket för (till exempel 32-bitars Windows)
+- När du redan har .NET Runtime/SDK, eller vill installera och använda en
+- När du vill minimera ASF strukturstorlek och minnesavtryck genom att hantera körtidskrav själv
+- När du vill använda en anpassad **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** som kräver en `generisk` inställning av ASF för att köras korrekt (på grund av saknade inhemska beroenden)
 
-However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, ASF won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+Men tänk på att du är ansvarig för .NET runtime i detta fall. Detta innebär att om din .NET SDK (körtid) är otillgänglig, föråldrad eller trasig, ASF kommer inte att fungera. Det är därför vi inte rekommenderar denna inställning för casual användare, eftersom du nu måste se till att din . ET SDK (runtime) matchar ASF krav och kan köra ASF, i motsats till **oss** se till att vår . ET runtime tillsammans med ASF kan göra det.
 
-For `generic` package, you can follow entire OS-specific guide above, with two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Everything else is exactly the same.
+För `generiska` -paket kan du följa hela OS-specifika guide ovan, med två små ändringar. Förutom att installera .NET förutsättningar, du vill också installera .NET SDK, och istället för att ha OS-specifika `ArchiSteamFarm(. xe)` körbar fil, har du nu en generisk `ArchiSteamFarm.dll` binärt format. Allt annat är exakt detsamma.
 
-With extra steps:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core and .NET runtimes) appropriate for your OS. You most likely want to use an installer. Refer to **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** if you're not sure which version to install.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in `generic` variant.
-- Extract the archive into new location.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Launch ASF by either using a helper script or executing `dotnet /path/to/ArchiSteamFarm.dll` manually from your favourite shell.
+Med extra steg:
+- Installera **[.NET-förutsättningar](#net-prerequisites)**.
+- Installera **[.NET SDK](https://www.microsoft.com/net/download)** (eller åtminstone ASP.NET Core och .NET runtimes) som är lämpliga för ditt OS. Du vill troligtvis använda ett installationsprogram. Se **[körtidskrav](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** om du inte är säker på vilken version du ska installera.
+- Ladda ner **[senaste ASF utgåva](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** i `generisk` variant.
+- Extrahera arkivet till ny plats.
+- **[Konfigurera ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- Starta ASF genom att antingen använda ett hjälpskript eller köra `dotnet /path/to/ArchiSteamFarm.dll` manuellt från ditt favoritskal.
 
-Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. You can use them if you don't want to execute `dotnet` command manually. Obviously helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. Helper scripts are entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually.
+Hjälper skript (såsom `ArchiSteamFarm.cmd` för Windows och `ArchiSteamFarm. h` för Linux/macOS) finns bredvid `ArchiSteamFarm. ll` binär - de ingår i `generisk` variant endast. Du kan använda dem om du inte vill köra kommandot `dotnet` manuellt. Självklart fungerar inte hjälparskript om du inte installerade. ET SDK och du har inte `dotnet` körbar i din `PATH`. Hjälpskript är helt valfria att använda, kan du alltid `dotnet /path/to/ArchiSteamFarm.dll` manuellt.

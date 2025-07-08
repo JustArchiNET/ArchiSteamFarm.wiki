@@ -1,6 +1,6 @@
-# MonitoringPlugin
+# Πρόσθετο Παρακολούθησης
 
-`MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
+Το `MonitoringPlugin` είναι μια επίσημη ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, η οποία σας επιτρέπει να παρακολουθείτε τη διαδικασία ASF μέσω **[Prometheus](https://prometheus.io)** της βάσης δεδομένων χρονοσειρών.
 
 ---
 
@@ -15,36 +15,36 @@
 
 ---
 
-## Requirements
+## Απαιτήσεις
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Λόγω του **[τεχνικών περιορισμών](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, αυτό το πρόσθετο απαιτεί την "γενική" παραλλαγή του ASF.
 
 ---
 
 ## Ενεργοποίηση της πρόσθετης λειτουργίας
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+Το ASF **δεν** έρχεται με το `MonitoringPlugin` ομαδοποιημένο από προεπιλογή, ωστόσο, περιλαμβάνεται ως προαιρετική προσθήκη σε κάθε έκδοση ASF. Κατεβάστε το πρόσθετο από το επίσημο **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** που ταιριάζει με την έκδοση ASF και στη συνέχεια δημιουργήστε ένα ειδικό `plugins/ArchiSteamFarm. fficialPlugins.Monitoring` directory για το plugin, και τελικά εξαγάγετε την αρχειοθήκη εκεί.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+Στην επόμενη εκκίνηση του ASF, τα αρχεία καταγραφής θα υποδηλώνουν ότι το plugin έχει φορτωθεί με επιτυχία μέσω του τυπικού μηχανισμού καταγραφής ASF. Μπορείτε επίσης να το επιβεβαιώσετε αυτό μεταβαίνοντας στο URL `/Api/metrics` στη διεπαφή IPC. Αν χρησιμοποιείτε κωδικό πρόσβασης IPC, θα χρειαστείτε κατάλληλη εξουσιοδότηση, π.χ. προσάρτηση `?password=<YourIPCPassword>` στο URL `/Api/metrics`. Το περιεχόμενο που βλέπετε θα πρέπει να μοιάζει με το παρακάτω:
 
 ```text
 # TYPE asf_build_info gauge
-# HELP asf_build_info Build information about ASF in form of label values
-asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+# HELP asf_build_info Κατασκευάστε πληροφορίες σχετικά με το ASF σε μορφή τιμών ετικετών
+asf_build_info{variant="source",version="6.0.2. "} 1 1713715703686
 
-# TYPE asf_runtime_info gauge
-# HELP asf_runtime_info Runtime information about ASF in form of label values
-asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
+# TYPE asf_ runtime_info gauge
+# HELP asf_ runtime_info Πληροφορίες για το ASF σε μορφή ετικετών
+asf_runtime_info{framework=". ET 8. 0. 4",operating_system="Debian GNU/ Linux trixie/sid",runtime="linux- x64"} 1 1713715703686
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+Οι μετρήσεις σχετικά με το ASF και τα bots έχουν αφιερώσει το πρόθεμα `asf_` στο όνομά τους. Άλλες μετρήσεις, π.χ. σχετικά με το χρόνο εκτέλεσης .NET ή το `HttpClient` του ASF δημιουργούνται αυτόματα με βάση καθολικούς κανόνες .NET διεργασιών και δεν φέρουν τέτοιο πρόθεμα.
 
 ---
 
 ## Prometheus config
 
-Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
+Μόλις επαληθεύσετε ότι το πρόσθετο λειτουργεί σωστά, μπορείτε να προσθέσετε μια παραμετροποίηση απόξεσης στην παρουσία **[Prometheus](https://prometheus.io)** ως έχει:
 
 ```yaml
 scrape_configs:
@@ -54,14 +54,14 @@ scrape_configs:
       password:
         - YourIPCPassword
     static_configs:
-      - targets:
+      - στόχοι:
           - 127.0.0.1:1242
 ```
 
-Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
+Φυσικά, πρέπει να διασφαλίσετε ότι η παρουσία σας φιλοξενείται **[Prometheus](https://prometheus.io)** είναι σε θέση να φτάσει στη διεπαφή IPC του ASF, προσαρμόζει αναλόγως τους «κωδικούς» και τους «στόχους» στη χρήση σας. Εάν δεν έχετε ορίσει κωδικό πρόσβασης IPC (το οποίο δεν συνιστάται), μπορείτε να παραλείψετε την προσθήκη της ενότητας `params`. Σε περίπτωση που εκτελείτε πολλαπλές παρουσίες ASF με διαφορετικούς κωδικούς πρόσβασης IPC, μπορείτε να προσθέσετε πρόσθετες ρυθμίσεις απόξεσης, ένα ανά παράδειγμα, καθώς οι παράμετροι του ερωτήματος δεν μπορούν να οριστούν ανά στόχο. Διαφορετικά, μπορείτε να δηλώσετε αρκετούς `targets` αν έχουν τον ίδιο κωδικό πρόσβασης.
 
 ---
 
-## Grafana dashboard
+## Πίνακας εργαλείων Grafana
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. Το plugin έρχεται με `/grafana-ταμπλό. son` αρχείο που εξυπηρετείται από τυπικούς μηχανισμούς IPC, οπότε υποθέτοντας ότι εκτελείτε την παρουσία σας ASF με προεπιλεγμένες ρυθμίσεις, μπορείτε να το κατεβάσετε **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.

@@ -86,7 +86,11 @@ Bu özelliğin doğası gereği, değeri `ASF_NETWORK_GROUP` çevre değişkenin
 
 ---
 
-`--no-restart` - bu anahtar, **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** konteynerlerimiz tarafından kullanılır ve `AutoRestart`'ı `false` olarak zorlar. Özel bir ihtiyacınız yoksa, bunun yerine `AutoRestart` özelliğini doğrudan yapılandırmanızda yapılandırmalısınız. Bu anahtar, docker betiğimizin genel yapılandırmanızı dokunmadan kendi ortamına uyarlayabilmesi için burada. Elbette, ASF'yi bir betik içinde çalıştırıyorsanız, bu anahtarı da kullanabilirsiniz (aksi takdirde genel yapılandırma özelliğiyle daha iyisiniz).
+`--no-restart` - by default ASF follows **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** config property, which you can use for specifying whether restart is allowed when required. Some solutions that we provide take charge of process management and are explicitly incompatible with auto-restart function of ASF, such as running ASF in `docker` or `systemd`, as they require process to exit only, since it's their responsibility to restart it afterwards, if deemed appropriate. Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. Thanks to that, ASF can be informed in advance about running in such environment, without a requirement of providing a compatible `AutoRestart: false` config file.
+
+In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+
+Normally you can (and should) control the behaviour explained here in the config file, although if you're running ASF inside a custom script or other similar environment, you may also want to make use of this switch, that will forbid ASF from restarting itself.
 
 ---
 

@@ -1,12 +1,12 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin` є офіційним ASF **[плагін](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** розроблений нами, який дозволяє вам надавати свій внесок в **[SteamDB](https://steamdb.info)** маркерами проекту, поділившись токенами пакету, маркери додатку і ключі сховища, до яких у вашому акаунті Steam є доступ. Узагальнена інформація про зібрані дані і чому SteamDB потребує його можна знайти у системі SteamDB **[Токен заглушити](https://steamdb.info/tokendumper)** На сторінці "Заглушка. Представлені дані не містять потенційно-чутливої інформації, і не мають ризику безпеки/конфіденційності, як зазначено вище опису.
 
 ---
 
-## Enabling the plugin
+## Увімкнення плагіна
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF поставляється з `SteamTokenDumperPlugin` разом з випуском, але сам плагін відключений за замовчуванням. Ви можете увімкнути плагін, встановивши `SteamTokTokenDumperPluginEnabled` Загальной налаштування ASF на `true`, у форматі JSON:
 
 ```json
 {
@@ -14,41 +14,41 @@ ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but t
 }
 ```
 
-On the launch of the ASF program, the plugin will let you know whether it was enabled successfully through standard ASF logging mechanism. You can also enable the plugin through our web-based config generator.
+Після запуску програми ASF плагін дасть вам знати чи було увімкнено його успішно за допомогою стандартного механізму логування ASF. Ви також можете увімкнути плагін за допомогою нашого генератора конфігурацій на базі веб .
 
 ---
 
-## Technical details
+## Технічні деталі
 
-Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
+Після включення, плагін буде використовувати ботів, які ви використовуєте у ASF для збору даних у вигляді токенів пакетів, маркери програми та ключі сховища, до яких ваші боти мають доступ. Модуль збору даних включає пасивні та активні процедури, які повинні мінімізувати додаткові накладні витрати від збору даних.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+Щоб виконати заплановане використання, на додаток до підпрограми збору даних, описано вище, процедура подання ініціалізована як відповідальність за визначення того, які дані мають бути надіслані в SteamDB в періодичній основі. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. Плагін зробить якнайкраще, щоб мінімізувати кількість даних, які потрібно понадати, Тому можливо, що деякі дані, які плагін буде збиратися буде визначений як марний для сабміту, і тому пропущено (наприклад, оновлення застосунку, який не змінює маркер доступу).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
-
----
-
-## Data
-
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
-
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+Плагін використовує збережену в базі даних `config/SteamTokenDumper.cache` яка виконує аналогічну мету для `config/ASF.db` для ASF. Файл використовується для того, щоб записати зібрані та мінімізувати кількість роботи, яка повинна бути виконана різними силами ASF. Видалення файлу спричиняє перезапуск процесу з нуля, що слід уникати, якщо це можливо.
 
 ---
 
-## Command
+## Дані
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+ASF має виконавця `steamID` в запиті, який визначається як `SteamOwnerID` що ви встановили ASF, або якщо ви не зробили, Steam ID бота, який володіє найбільшою ліцензією. Повідомлений учасник може отримати додаткові привілеї SteamDB для постійної допомоги (наприклад . донатор, що є на сайті), але це повністю відповідає розсуду SteamDB.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+У будь-якому випадку, SteamDB персонал хоче подякувати вам заздалегідь за вашу допомогу. Ці дані дозволяють SteamDB обробляти, зокрема відстежувати інформацію про пакети, додатки й додатки, які більше не можливі без вашої допомоги.
 
 ---
 
-## Advanced config
+## Команда
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+STD плагін поставляється з додатковою командою ASF, `std [Bots]`, що дозволяє викликати оновлення та подання для вибраних ботів за запитом. Використання команди не вимагає увімкнених config, яка дозволяє пропустити автоматичний збір і сабміт, і самостійно контролювати процес вручну. Природно, він також може бути виконаний з увімкненими налаштуваннями, що спровокує звичні процедури збору та подання раніше ніж очікувалося.
 
-The advanced config has the following structure located within `ASF.json`:
+Ми рекомендуємо `!std ASF` аби оновити всі наявні боти. Проте, ви також можете викликати додаток для обраних, якщо забажаєте.
+
+---
+
+## Розширені налаштування
+
+Наш плагін підтримує розширену конфігурацію, яка може стати корисною для людей, які б хотіли налаштувати інтернали на їх налаштуваннях.
+
+Розширена конфігурація має розташовану наступну структуру в межах `ASF.json`:
 
 ```json
 {
@@ -64,55 +64,55 @@ The advanced config has the following structure located within `ASF.json`:
 
 Усі параметри описані нижче:
 
-### `Enabled`
+### `Увімкнено`
 
-параметр типу `bool` зі значенням за замовчуванням `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
-
----
-
-### `SecretAppIDs`
-
-параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+параметр типу `bool` зі значенням за замовчуванням `false`. Ця властивість виконує те саме, що й `SteamTokTokTokenDumperPluginenabled` властивість кореневого рівня, поясненого вище, та може бути використаний замість цього, присвячена людям, які б воліли мати повну конфігурацію, пов'язану з плаґінами у власній структурі (тому найімовірніше, тих, хто вже використовує інші просунуті параметри, пояснені нижче).
 
 ---
 
-### `SecretDepotIDs`
+### `Секретапіди`
 
-параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. Цей параметр вказує, що `appIDs` що плагін не буде вирішений, якщо він вже вирішений, не буде посилатися на цей токен. Ця властивість може бути корисною для людей, які мають доступ до потенційно-чутливої інформацією про неопубліковані предмети, особливо розробників, видавців або закритих бета-тестерів.
 
 ---
 
-### `SecretPackageIDs`
+### `Секретне поле`
 
-параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. Цей параметр задає `depotIDs` , що плагін не буде розв'язуватись і якщо він вже вирішений, не буде запитувати ключ. Ця властивість може бути корисною для людей, які мають доступ до потенційно-чутливої інформацією про неопубліковані предмети, особливо розробників, видавців або закритих бета-тестерів.
+
+---
+
+### `Секретарські пакети`
+
+параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. Ця властивість може бути корисною для людей, які мають доступ до потенційно-чутливої інформацією про неопубліковані предмети, особливо розробників, видавців або закритих бета-тестерів.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-параметр типу `bool` зі значенням за замовчуванням `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+параметр типу `bool` зі значенням за замовчуванням `true`. Цей параметр діє дуже схожим на `SecretageIDs` і при включенні призведе до того, що пакунки з `EPaymentMethod` з `AutoGrant` будуть пропущені під час усунення процедури, описані нижче. `Автогрант` метод оплати використовується **[Steamworks](https://partner.steamgames.com)** для автоматичного надання пакетів на рахунках розробника. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
 
 ---
 
-## Further explanation
+## Подальше пояснення
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Потім кожна програма може включати кілька сховищ, класифікованих через `депо`.
 
 ```text
-├── sub/124923
-│     ├── app/292030
-│     │     ├── depot/292031
-│     │     ├── depot/378648
-│     │     └── ...
-│     ├── app/378649
-│     └── ...
+Допоміжні модифікації sub/124923
+──app/292030
+─── depot/292031
+datetime@@─ depot/378648
+Наскільки тонкі 54 54 в бітрейтах в інструкціях. ...
+────app/378649
+────...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Наш плагін включає в себе два процедури, які приймають у обліковому записі пропущені пункти - підпрограми розв'язку та підчас виконання.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+Функція розпорядок є відповідальною за вирішення дерева, яке ви можете побачити вище. Чорним списком пакунків/додатків/депотів заздалегідь, ви фактично розрізаєте дерево на місці гілки чорного списку, не потребуючи додаткових потреб вказати решту частини нього. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. Однак, пам'ятайте, що якщо плагін вже вирішив дерево, то фактично це зупинить тільки даний елемент в разі оновлення (наприклад, нові додатки додані), цей плагін не "забуде" про існуючі товари, які вже вирішили (e. . додатки, які знаходяться в пакеті, перед тим, як прийняти до чорного списку). Якщо ви щойно увімкнули деякі параметри для скачування, і хотіли б переконатися, що ASF не рушить вже вирішене дерево, ви можете розглянути можливість одноразове видалення `config/SteamTokenDumper. кеш` файлу де плагін зберігає свій кеш.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+Підручник сабміту відповідає за надсилання токенів пакетів, маркерів програми та ключів для репозиторію уже вирішених файлів (згідно пункту призначення вище). Тут ваш чорний список має негайний ефект, як навіть якщо плагін вже вирішив інформацію, підпрограми не будуть фактично відправляти його в SteamDB якщо ви включили його в чорний список, незалежно від того, чи було воно вирішене чи ні. Запам'ятайте тепер, коли ми більше не говоримо про дерево, процедура подання не знає, чи інформація про програму походить від цього чи цього пакету, так що він тільки пропускає інформацію про конкретні, елементи чорного списку, незалежно від відношення між собою.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+Для більшості розробників та видавців має бути достатньо, щоб увімкнути `SkipAutoGrantPackages`потенційно наданий лише `SecretPackageIDs` оскільки воно ефективно скорочує дерево на початку гілки та гарантує, що додатки та сховища, що включені до них більше не будуть надсилатися, доки немає іншого пакету, що посилається на той же додаток. Якщо ви хочете подвійно впевнитися, що на додаток ви можете також використати `Секретне поле`, яка пропустить проблему додатку, навіть якщо там є інші ліцензії, які не були додані до чорного списку. Використання `Секретацій` DepotIDs </code> не слід вказувати, якщо у вас немає конкретного конкретна потреба (наприклад, пропускаючи тільки певний сховище під час передачі інформації про пакети та додатки), або якщо ви хочете додати ще один шар, щоб бути потрійним у безпеці.

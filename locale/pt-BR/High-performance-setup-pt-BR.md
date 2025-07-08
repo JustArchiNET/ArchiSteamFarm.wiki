@@ -10,7 +10,7 @@ O ASF tenta preferir desempenho quando se trata equilíbrio, portanto não há m
 
 ## Ajuste do tempo de execução (avançado)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+As dicas abaixo **envolvem um aumento significativo no uso de memória** e, portanto, devem ser usados com cautela.
 
 A maneira recomendada de aplicar estas configurações é por meio das propriedades de ambiente `DOTNET_`. Claro, você também pode usar outros métodos, p. ex.: `runtimeconfig.json`, mas é impossível definir algumas configurações desta maneira e, além disso, o ASF substituirá o seu arquivo personalizado `runtimeconfig.json` pelo arquivo próprio do ASF, portanto recomendamos propriedades de ambiente que você possa definir facilmente antes de iniciar o processo.
 
@@ -37,8 +37,8 @@ Você pode habilitar propriedades selecionadas ao definir variáveis de ambiente
 ```shell
 export DOTNET_gcServer=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # Para build específica do Sistema Operacional
+./ArchiSteamFarm.sh # Para build genérica
 ```
 
 Ou no Windows (powershell):
@@ -46,8 +46,8 @@ Ou no Windows (powershell):
 ```powershell
 $Env:DOTNET_gcServer=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Para build específica do Sistema Operacional
+.\ArchiSteamFarm.cmd # Para build genérica
 ```
 
 ---
@@ -58,4 +58,4 @@ $Env:DOTNET_gcServer=1
 - Habilitar coletor de lixo no servidor. A ativação da coleta de lixo do servidor pode ser percebida imediatamente por um aumento significativo de memória em comparação com o coletor de lixo de estação de trabalho. Isso gerará uma thread de coleta de lixo para cada thread de CPU que sua máquina possui para conseguir executar operações de coleta de lixo em paralelo com velocidade máxima.
 - Se você não puder arcar com o aumento de memória devido a coleta de lixo do servidor, considere ajustar **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-pt-BR#gclatencylevel)** e/ou **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-pt-BR#gcheaphardlimitpercent)** para aproveitar "o melhor dos dois mundos". No entanto, se sua memória não aguenta é melhor manter tudo nos valores padrão; o coletor de lixo de servidor se auto-ajusta durante o tempo de execução e é inteligente o bastante para usar menos memória quando seu sistema operacional necessita dela.
 
-Usando as recomendações acima permite que você tenha um desempenho superior para o ASF que deverá ficar muito mais rápido mesmo com centenas ou milhares de bots habilitados. O CPU não deverá mais ser um gargalo, já que o ASF pode usar todo o desempenho do seu CPU caso necessário, reduzindo o tempo necessário ao mínimo possível. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+Usando as recomendações acima permite que você tenha um desempenho superior para o ASF que deverá ficar muito mais rápido mesmo com centenas ou milhares de bots habilitados. O CPU não deverá mais ser um gargalo, já que o ASF pode usar todo o desempenho do seu CPU caso necessário, reduzindo o tempo necessário ao mínimo possível. O próximo passo seria fazer upgrades de CPU e RAM ou dividir a carga de trabalho entre vários servidores e instâncias do ASF.

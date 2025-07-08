@@ -1,15 +1,15 @@
 # Startpagina
 
-Welkom op de ASF-wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+Welkom op de ASF-wiki. U kunt de wiki-taal wijzigen door op het juiste vlagpictogram te klikken of `-locale` tekenreeks toe te voegen aan elke bezochte pagina. Bijvoorbeeld, **[zie deze pagina in Spaans](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+ASF is een Steam-power-tool waarmee je bepaalde activiteiten kunt automatiseren en veel van je Steam accounts op hetzelfde moment kunt beheren.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+Hoewel het primaire doel was en blijft om Steam-handelskaarten te keren, kan het tegenwoordig veel meer voor u doen, zoals:
 - Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
+- Accepteren van 2FA bevestigingen en genererende codes, via **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
 - Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+- Gebruik van unieke **[plugins systeem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, waardoor andere ontwikkelaars ASF kunnen verbeteren met oneindige supermachten.
 
-There are a lot more ASF functionalities to discover. Als je een nieuwe gebruiker bent, raden we aan om te beginnen met **[het opzetten van](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** handleiding. You can find all other relevant wiki pages on our sidebar.
+Er zijn veel meer ASF-functionaliteiten te ontdekken. Als je een nieuwe gebruiker bent, raden we aan om te beginnen met **[het opzetten van](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** handleiding. Alle andere relevante wiki-pagina's zijn beschikbaar op onze zijbalk.
 
 Als je meer hulp nodig hebt, bekijk dan onze **[ondersteuningskanalen](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, die je kunt gebruiken voor alle vragen en technische problemen.

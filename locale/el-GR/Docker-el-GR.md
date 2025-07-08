@@ -1,73 +1,73 @@
 # Docker
 
-ASF is available as **[docker container](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+Το ASF είναι διαθέσιμο ως docker container **[](https://www.docker.com/what-container)**. Τα πακέτα docker μας είναι επί του παρόντος διαθέσιμα σε **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** καθώς και **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
 
-It's important to note that running ASF in Docker container is considered **advanced setup**, which is **not needed** for vast majority of users, and typically gives **no advantages** over container-less setup. If you're considering Docker as a solution for running ASF as a service, for example making it start automatically with your OS, then you should consider reading **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** section instead and set up a proper `systemd` service which will be **almost always** a better idea than running ASF in a Docker container.
+Είναι σημαντικό να σημειωθεί ότι η εκτέλεση του ASF στο Docker container θεωρείται **προηγμένη ρύθμιση**, το οποίο είναι **δεν χρειάζεται** για τη συντριπτική πλειοψηφία των χρηστών, και συνήθως δίνει **δεν πλεονεκτήματα** σε σχέση με τη ρύθμιση χωρίς περιέκτες. Εάν θεωρείτε το Docker ως λύση για την εκτέλεση του ASF ως υπηρεσία, για παράδειγμα κάνοντας το να ξεκινήσει αυτόματα με το λειτουργικό σας σύστημα, τότε θα πρέπει να εξετάσει την ανάγνωση **[διαχείριση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** ενότητα και να δημιουργήσει μια σωστή υπηρεσία `systemd` η οποία θα είναι **σχεδόν πάντα** μια καλύτερη ιδέα από την εκτέλεση του ASF σε ένα δοχείο Docker.
 
-Running ASF in Docker container usually involves **several new problems and issues** that you'll have to face and resolve yourself. This is why we **strongly** recommend you to avoid it unless you already have Docker knowledge and don't need help understanding its internals, about which we won't elaborate here on ASF wiki. This section is mostly for valid use cases of very complex setups, for example in regards to advanced networking or security beyond standard sandboxing that ASF comes with in `systemd` service (which already ensures superior process isolation through very advanced security mechanics). For those handful amount of people, here we explain better ASF concepts in regards to its Docker compatibility, and only that, you're assumed to have adequate Docker knowledge yourself if you decide to use it together with ASF.
+Running ASF in Docker container usually involves **several new problems and issues** that you'll have to face and resolve yourself. Αυτός είναι ο λόγος για τον οποίο **strongly** σας προτείνουμε να το αποφύγετε εκτός αν έχετε ήδη γνώση Docker και δεν χρειάζεστε βοήθεια για την κατανόηση των εσωτερικών της οργάνων, about which we will elaborate here on ASF wiki. Αυτή η ενότητα είναι ως επί το πλείστον για έγκυρες περιπτώσεις χρήσης πολύ σύνθετων ρυθμίσεων, για παράδειγμα, όσον αφορά την προηγμένη δικτύωση ή την ασφάλεια πέρα από το πρότυπο sandboxing με το οποίο έρχεται το ASF στην υπηρεσία `systemd` (η οποία ήδη εξασφαλίζει ανώτερη απομόνωση της διαδικασίας μέσω πολύ προηγμένων μηχανικών ασφαλείας). Για αυτά τα χούφτα ποσά, εδώ εξηγούμε καλύτερες έννοιες ASF σε σχέση με τη συμβατότητα του Docker, and only that, you assumed to have adequate Docker knowledge yourself if you decide to use it together with ASF.
 
 ---
 
-## Tags
+## Ετικέτες
 
-ASF is available through 4 main types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
-
-
-### `main`
-
-This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Typically you should avoid this tag, as it's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). It's here for us to mark current state of ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. This tag should not be used in any production environment.
+Το ASF είναι διαθέσιμο μέσω 4 κύριων τύπων ετικετών **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
-### `released`
+### `κύριο`
 
-Very similar to the above, this tag always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, this image is being updated each time a new GitHub tag is pushed. Dedicated to advanced/power users that love to live on the edge of what can be considered stable and fresh at the same time. This is what we'd recommend if you don't want to use `latest` tag. In practice, it works the same as rolling tag pointing to the most recent `A.B.C.D` release at the time of pulling. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Συνήθως θα πρέπει να αποφύγετε αυτή την ετικέτα, καθώς είναι το υψηλότερο επίπεδο σφαλμάτων λογισμικού αφιερωμένο στους προγραμματιστές και τους προχωρημένους χρήστες για λόγους ανάπτυξης. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). Είναι εδώ για μας να σηματοδοτήσουμε την τρέχουσα κατάσταση του έργου ASF, η οποία δεν είναι απαραίτητα εγγυημένη για να είναι σταθερή ή δοκιμασμένη, ακριβώς όπως επισημάνθηκε στον κύκλο απελευθέρωσής μας. Αυτή η ετικέτα δεν πρέπει να χρησιμοποιείται σε κανένα περιβάλλον παραγωγής.
 
 
-### `latest`
+### `απελευθερώθηκε`
 
-This tag in comparison with others, is the only one that includes ASF auto-updates feature and points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. The objective of this tag is to provide a sane default Docker container that is capable of running self-updating, OS-specific build of ASF. Because of that, the image doesn't have to be updated as often as possible, as included ASF version will always be capable of updating itself if needed. Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. Likewise, you can modify default `UpdateChannel` in order to make auto-updating `released` tag instead.
+Πολύ παρόμοια με τα παραπάνω, αυτή η ετικέτα δείχνει πάντα την τελευταία έκδοση **[που κυκλοφόρησε](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, συμπεριλαμβανομένων των προ-απελευθερώσεων. Σε σύγκριση με την ετικέτα `main` , αυτή η εικόνα ενημερώνεται κάθε φορά που ωθείται μια νέα ετικέτα GitHub. Αφιερωμένο σε προχωρημένους/προχωρημένους χρήστες που αγαπούν να ζουν στην άκρη του τι μπορεί να θεωρηθεί σταθερό και φρέσκο ταυτόχρονα. Αυτό θα συνιστούσαμε αν δεν θέλετε να χρησιμοποιήσετε την τελευταία ετικέτα ``. Στην πράξη, λειτουργεί το ίδιο με την πινακίδα κύλισης που δείχνει την πιο πρόσφατη έκδοση `A.B.C.D` κατά τη στιγμή της έλξης. Παρακαλώ σημειώστε ότι η χρήση αυτής της ετικέτας ισούται με τη χρήση προ-απελευθερώσεων **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
-Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. This is because newer (updated) ASF version might also require newer runtime than the one the image could possibly be built with, which would otherwise require image to be re-built from scratch, nullifying the planned use-case.
+
+### `τελευταία`
+
+Αυτή η ετικέτα σε σύγκριση με άλλους, είναι η μόνη που περιλαμβάνει τη λειτουργία αυτόματης ενημέρωσης ASF και σημεία στην τελευταία έκδοση **[σταθερής](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. Ο στόχος αυτής της ετικέτας είναι να παρέχει ένα λογικό προεπιλεγμένο δοχείο Docker που είναι σε θέση να τρέχει αυτο-ενημέρωση, OS-συγκεκριμένη κατασκευή του ASF. Εξαιτίας αυτού, η εικόνα δεν πρέπει να ενημερώνεται όσο το δυνατόν συχνότερα, όπως περιλαμβάνεται έκδοση του ASF θα είναι πάντα σε θέση να ενημερώνεται, εάν είναι απαραίτητο. Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. Ομοίως, μπορείτε να τροποποιήσετε το προεπιλεγμένο `UpdateChannel` προκειμένου να κάνετε την αυτόματη ενημέρωση `να απελευθερωθεί η ετικέτα`.
+
+Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. Αυτό συμβαίνει επειδή η νεότερη (ενημερωμένη) έκδοση ASF μπορεί επίσης να απαιτεί νεότερο χρόνο εκτέλεσης από αυτή με την οποία θα μπορούσε ενδεχομένως να κατασκευαστεί η εικόνα, whichοι οποίες would otherwise require image to be re-buildingανακατασκευάστηκε from scratch, ακυρώνοντας the planned use-caseπερίπτωση .
 
 ### `A.B.C.D`
 
-In comparison with above tags, this tag is completely frozen, which means that the image won't be updated once published. This works similar to our GitHub releases that are never touched after the initial release, which guarantees you stable and frozen environment. Typically you should use this tag when you want to use some specific ASF release and you don't want to use any kind of auto-updates (e.g. those offered in `latest` tag).
+Σε σύγκριση με τις παραπάνω ετικέτες, αυτή η ετικέτα είναι πλήρως παγωμένη, πράγμα που σημαίνει ότι η εικόνα δεν θα ενημερωθεί μόλις δημοσιευθεί. Αυτό λειτουργεί παρόμοια με τις κυκλοφορίες του GitHub που δεν αγγίζονται ποτέ μετά την αρχική έκδοση, η οποία σας εγγυάται σταθερό και παγωμένο περιβάλλον. Συνήθως θα πρέπει να χρησιμοποιείτε αυτήν την ετικέτα όταν θέλετε να χρησιμοποιήσετε κάποια συγκεκριμένη έκδοση ASF και δεν θέλετε να χρησιμοποιήσετε οποιοδήποτε είδος αυτόματων ενημερώσεων (π. χ. . εκείνοι που προσφέρονται στην `τελευταία ετικέτα`.
 
 ---
 
-## Which tag is the best for me?
+## Ποια ετικέτα είναι η καλύτερη για μένα?
 
-That depends on what you're looking for. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. People that are rebuilding their images quite often and would instead prefer full control with ASF version tied to given release are welcome to use `released` tag. If you instead want to use some specific frozen ASF version that will never change without your clear intention, `A.B.C.D` releases are available for you as fixed ASF milestones you can always fall back to.
+Αυτό εξαρτάται από αυτό που ψάχνετε. Για την πλειοψηφία των χρηστών, `τελευταία ετικέτα` θα πρέπει να είναι η καλύτερη καθώς προσφέρει ακριβώς τι κάνει η επιφάνεια εργασίας ASF, ακριβώς σε ειδικό δοχείο Docker ως υπηρεσία. Οι άνθρωποι που ξαναχτίζουν τις εικόνες τους αρκετά συχνά και θα προτιμούσαν τον πλήρη έλεγχο με την έκδοση ASF που συνδέεται με δεδομένη κυκλοφορία είναι ευπρόσδεκτοι να χρησιμοποιήσουν την ετικέτα `που κυκλοφόρησε`. Αν αντί αυτού θέλετε να χρησιμοποιήσετε κάποια συγκεκριμένη παγωμένη έκδοση ASF που δεν θα αλλάξει ποτέ χωρίς σαφή πρόθεση σας, `A. .C.D` κυκλοφορίες είναι διαθέσιμες για εσάς ως σταθερά ορόσημα ASF μπορείτε πάντα να πέσει πίσω.
 
-We generally discourage trying `main` builds, as those are here for us to mark current state of ASF project. Nothing guarantees that such state will work properly, but of course you're more than welcome to give them a try if you're interested in ASF development.
+Αποθαρρύνουμε γενικά προσπαθώντας `κύρια` κτίρια, καθώς αυτοί είναι εδώ για μας να σηματοδοτήσουμε την τρέχουσα κατάσταση του έργου ASF. Τίποτα δεν εγγυάται ότι το κράτος αυτό θα λειτουργήσει σωστά, αλλά φυσικά είστε περισσότερο από ευπρόσδεκτοι να τους δώσετε μια δοκιμή, αν ενδιαφέρεστε για την ανάπτυξη του ASF.
 
 ---
 
 ## Αρχιτεκτονικές
 
-ASF docker image is currently built on `linux` platform targetting 3 architectures - `x64`, `arm` and `arm64`. You can read more about them in **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section.
+Η εικόνα του ASF είναι χτισμένη στην πλατφόρμα `linux` για αρχιτεκτονικές 3 - `x64`, `σκέλος` και `arm64`. Μπορείτε να διαβάσετε περισσότερα για αυτούς στην ενότητα **[συμβατότητας](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**.
 
-Our tags are using multi-platform manifest, which means that Docker installed on your machine will automatically select the proper image for your platform when pulling the image. If by any chance you'd like to pull a specific platform image which doesn't match the one you're currently running, you can do that through `--platform` switch in appropriate docker commands, such as `docker run`. See docker documentation on **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** for more info.
+Οι ετικέτες μας χρησιμοποιούν διακήρυξη πολλαπλών πλατφορμών, που σημαίνει ότι το Docker που είναι εγκατεστημένο στο μηχάνημά σας θα επιλέξει αυτόματα την κατάλληλη εικόνα για την πλατφόρμα σας όταν τραβάτε την εικόνα. Αν κατά πάσα πιθανότητα θα θέλατε να τραβήξετε μια συγκεκριμένη εικόνα πλατφόρμας που δεν ταιριάζει με αυτή που εκτελείτε, μπορείτε να το κάνετε αυτό μέσω εναλλαγής `--platform` σε κατάλληλες εντολές docker, όπως το `docker τρέχει`. Δείτε την τεκμηρίωση docker στο δηλωτικό εικόνας **[](https://docs.docker.com/registry/spec/manifest-v2-2)** για περισσότερες πληροφορίες.
 
 ---
 
 ## Χρήση
 
-For complete reference you should use **[official docker documentation](https://docs.docker.com/engine/reference/commandline/docker)**, we'll cover only basic usage in this guide, you're more than welcome to dig deeper.
+Για πλήρη αναφορά θα πρέπει να χρησιμοποιήσετε την επίσημη τεκμηρίωση docker **[](https://docs.docker.com/engine/reference/commandline/docker)**, θα καλύψουμε μόνο τη βασική χρήση σε αυτόν τον οδηγό, είστε περισσότερο από ευπρόσδεκτοι να σκάψετε βαθύτερα.
 
 ### Hello ASF!
 
-Firstly we should verify if our docker is even working correctly, this will serve as our ASF "hello world":
+Πρώτον, θα πρέπει να επαληθεύσουμε αν ο docker μας λειτουργεί σωστά, αυτό θα χρησιμεύσει ως ASF μας "γέλο κόσμο":
 
 ```shell
-docker run -it --name asf --pull always --rm justarchi/archisteamfarm
+docker τρέχει -it --name asf --pull always --rm justarchi/archisteamfarm
 ```
 
-`docker run` creates a new ASF docker container for you and runs it in the foreground (`-it`). `--pull always` ensures that up-to-date image will be pulled first, and `--rm` ensures that our container will be purged once stopped, since we're just testing if everything works fine for now.
+Το `docker τρέχει` δημιουργεί ένα νέο ASF docker container για εσάς και το τρέχει στο προσκήνιο (`-it`). `--pull always` ensures that up-to-date image will be pulled first και το `--rm` εξασφαλίζει ότι το δοχείό μας θα καθαριστεί μόλις σταματήσει, αφού απλά δοκιμάζουμε αν όλα λειτουργούν καλά για τώρα.
 
-If everything ended successfully, after pulling all layers and starting container, you should notice that ASF properly started and informed us that there are no defined bots, which is good - we verified that ASF in docker works properly. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+Αν όλα τελείωσαν με επιτυχία, μετά το τράβηγμα όλα τα στρώματα και το αρχικό δοχείο, θα πρέπει να παρατηρήσετε ότι η ASF ξεκίνησε σωστά και μας ενημέρωσε ότι δεν υπάρχουν καθορισμένα bots, που είναι καλό - επαληθεύσαμε ότι το ASF στο docker λειτουργεί σωστά. Hit `CTRL+C` για τον τερματισμό της διαδικασίας ASF και επομένως και της δεξαμενής.
 
-If you take a closer look at the command then you'll notice that we didn't declare any tag, which automatically defaulted to `latest` one. If you want to use other tag than `latest`, for example `released`, then you should declare it explicitly:
+Αν ρίξετε μια πιο προσεκτική ματιά στην εντολή, τότε θα παρατηρήσετε ότι δεν δηλώσαμε καμία ετικέτα, που αυτόματα προκαθόρισε το `πιο πρόσφατο`. Αν θέλετε να χρησιμοποιήσετε άλλη ετικέτα από το `πιο πρόσφατο`, για παράδειγμα το `κυκλοφόρησε`, τότε θα πρέπει να το δηλώσετε ρητά:
 
 ```shell
 docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
@@ -75,103 +75,103 @@ docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
 
 ---
 
-## Using a volume
+## Χρήση έντασης ήχου
 
-If you're using ASF in docker container then obviously you need to configure the program itself. You can do it in various different ways, but the recommended one would be to create ASF `config` directory on local machine, then mount it as a shared volume in ASF docker container.
+Αν χρησιμοποιείτε το ASF σε docker container τότε προφανώς θα πρέπει να ρυθμίσετε το ίδιο το πρόγραμμα. Μπορείτε να το κάνετε με διάφορους τρόπους, αλλά το συνιστώμενο θα ήταν να δημιουργηθεί ο κατάλογος ASF `config` στην τοπική μηχανή, στη συνέχεια τοποθετήστε τον ως κοινόχρηστο όγκο σε εμπορευματοκιβώτιο αποβάθρας ASF.
 
-For example, we'll assume that your ASF config folder is in `/home/archi/ASF/config` directory. This directory contains core `ASF.json` as well as bots that we want to run. Now all we need to do is simply attaching that directory as shared volume in our docker container, where ASF expects its config directory (`/app/config`).
+Για παράδειγμα, θα υποθέσουμε ότι ο φάκελος ρυθμίσεων ASF είναι στον κατάλογο `/home/archi/ASF/config`. Αυτός ο κατάλογος περιέχει πυρήνα `ASF.json` καθώς και bots που θέλουμε να τρέξουμε. Τώρα το μόνο που χρειάζεται να κάνουμε είναι απλά να επισυνάψουμε αυτόν τον κατάλογο ως κοινόχρηστο όγκο στο docker δοχείο μας, όπου το ASF αναμένει τον κατάλογο ρυθμίσεων (`/app/config`).
 
 ```shell
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-And that's it, now your ASF docker container will use shared directory with your local machine in read-write mode, which is everything you need for configuring ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+Και αυτό είναι, τώρα το ASF docker container σας θα χρησιμοποιήσει κοινόχρηστο κατάλογο με την τοπική μηχανή σας σε λειτουργία ανάγνωσης-εγγραφής, που είναι όλα όσα χρειάζεστε για τη διαμόρφωση ASF. Με παρόμοιο τρόπο, μπορείτε να τοποθετήσετε άλλους τόμους που θα θέλατε να μοιραστείτε με το ASF, όπως `/app/logs` ή `/app/plugins`.
 
-Of course, this is just one specific way to achieve what we want, nothing is stopping you from e.g. creating your own `Dockerfile` that will copy your config files into `/app/config` directory inside ASF docker container. We're only covering basic usage in this guide.
+Φυσικά, αυτός είναι μόνο ένας συγκεκριμένος τρόπος για να επιτύχουμε αυτό που θέλουμε, τίποτα δεν σας εμποδίζει π.χ. δημιουργώντας το δικό σας `Dockerfile` που θα αντιγράψει τα αρχεία ρυθμίσεων σας στον κατάλογο `/app/config` μέσα στο docker container. Σε αυτόν τον οδηγό καλύπτουμε μόνο τη βασική χρήση.
 
-### Volume permissions
+### Δικαιώματα έντασης
 
-ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
+ASF container by default is initialized with `root` user, που του επιτρέπει να χειριστεί τα εσωτερικά δικαιώματα και στη συνέχεια να μεταβείτε στο χρήστη `asf` (UID `1000`) για το υπόλοιπο μέρος της κύριας διεργασίας. Αν και αυτό θα πρέπει να ικανοποιεί τη συντριπτική πλειοψηφία των χρηστών, επηρεάζει τον κοινό τόμο καθώς τα νεοδημιουργούμενα αρχεία θα ανήκουν κανονικά στον χρήστη `asf` , που μπορεί να μην είναι επιθυμητή κατάσταση αν θέλετε κάποιον άλλο χρήστη για τον κοινόχρηστο όγκο σας.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+Υπάρχουν δύο τρόποι με τους οποίους μπορείτε να αλλάξετε το ASF του χρήστη. Η πρώτη, συνιστάται, είναι να δηλώσετε την περιβάλλουσα μεταβλητή `ASF_USER` με στόχο UID στο οποίο θέλετε να εκτελέσετε. Δεύτερον, εναλλακτικό, είναι να περάσει `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, το οποίο υποστηρίζεται άμεσα από το docker.
 
-You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
+You can check your `uid` for example with `id -u` command, then declare it as specified above. Για παράδειγμα, εάν ο χρήστης προορισμού σας έχει `uid` 1001:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
-docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+# Εναλλακτικά, αν καταλάβετε τους περιορισμούς κάτω από το σημείο
+docker τρέχει -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+Η διαφορά μεταξύ `ASF_USER` και `--user` είναι λεπτή, αλλά σημαντική. `ASF_USER` είναι προσαρμοσμένος μηχανισμός που υποστηρίζεται από το ASF, σε αυτό το σενάριο docker container ξεκινά ακόμα ως `root`, και στη συνέχεια το σενάριο εκκίνησης ASF ξεκινά το κύριο δυαδικό κάτω από `ASF_USER`. Όταν χρησιμοποιείτε σημαία `--user` , ξεκινάτε όλη τη διαδικασία, συμπεριλαμβανομένου του σεναρίου εκκίνησης ASF ως δοσμένου χρήστη. Η πρώτη επιλογή επιτρέπει στο σενάριο εκκίνησης ASF να χειρίζεται αυτόματα δικαιώματα και άλλα πράγματα για εσάς, επιλύοντας κάποια κοινά ζητήματα που μπορεί να προκαλέσετε, για παράδειγμα εξασφαλίζει ότι οι κατάλογοι `/app` και `/asf` ανήκουν στην πραγματικότητα σε `ASF_USER`. Σε δεύτερο σενάριο, αφού δεν λειτουργούμε ως `root`, δεν μπορούμε να το κάνουμε αυτό, και αναμένεται να χειριστείτε όλοι σας εκ των προτέρων.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
+Αν έχετε αποφασίσει να χρησιμοποιήσετε σημαία `--user` , θα πρέπει να αλλάξετε την ιδιοκτησία όλων των αρχείων ASF από προεπιλογή `asf` στον νέο προσαρμοσμένο χρήστη σας. Μπορείτε να το κάνετε εκτελώντας την εντολή παρακάτω:
 
 ```shell
-# Execute only if you're not using ASF_USER
+# Εκτέλεση μόνο αν δεν χρησιμοποιείτε ASF_USER
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 
-This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
+Αυτό πρέπει να γίνει μόνο μία φορά αφού έχετε δημιουργήσει το δοχείό σας με `docker τρέχει`, και μόνο αν αποφασίσατε να χρησιμοποιήσετε προσαρμοσμένο χρήστη μέσω της σημαίας docker `--user`. Επίσης μην ξεχάσετε να αλλάξετε το όρισμα `1001` στην παραπάνω εντολή στο `UID` που πραγματικά θέλετε να εκτελέσετε το ASF κάτω.
 
-### Volume with SELinux
+### Ένταση με SELinux
 
-If you're using SELinux in enforced state on your OS, which is the default for example on RHEL-based distros, then you should mount the volume appending `:Z` option, which will set correct SELinux context for it.
+Αν χρησιμοποιείτε SELinux σε επιβεβλημένη κατάσταση στο λειτουργικό σύστημα σας, η οποία είναι η προεπιλογή για παράδειγμα στις διανομές RHEL, τότε θα πρέπει να τοποθετήσετε την επιλογή τόμος που προσαρτά `:Z` , η οποία θα ορίσει το σωστό πλαίσιο SELinux γι 'αυτό.
 
 ```
 docker run -it -v /home/archi/ASF/config:/app/config:Z --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will allow ASF to create files targetting the volume while inside docker container.
+Αυτό θα επιτρέψει στο ASF να δημιουργήσει αρχεία targetting την ένταση ενώ βρίσκεται μέσα στο docker container.
 
 ---
 
-## Multiple instances synchronization
+## Συγχρονισμός πολλαπλών παρουσιών
 
-ASF includes support for multiple instances synchronization, as stated in **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** section. When running ASF in docker container, you can optionally "opt-in" into the process, in case you're running multiple containers with ASF and you'd like for them to synchronize with each other.
+Το ASF περιλαμβάνει υποστήριξη για συγχρονισμό πολλαπλών περιπτώσεων, όπως αναφέρεται στην ενότητα **[διαχείρισης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)**. Όταν τρέχετε το ASF σε docker container, μπορείτε προαιρετικά να "opt-in" στη διαδικασία, σε περίπτωση που εκτελείτε πολλαπλά εμπορευματοκιβώτια με ASF και θα θέλατε να συγχρονιστούν μεταξύ τους.
 
-By default, each ASF running inside a docker container is standalone, which means that no synchronization takes place. In order to enable synchronization between them, you must bind `/tmp/ASF` path in every ASF container that you want to synchronize, to one, shared path on your docker host, in read-write mode. This is achieved exactly the same as binding a volume which was described above, just with different paths:
+Από προεπιλογή, κάθε ASF τρέχει μέσα σε ένα δοχείο προσάρτησης είναι στάσιμο, πράγμα που σημαίνει ότι δεν πραγματοποιείται συγχρονισμός. Για να ενεργοποιήσετε τον συγχρονισμό μεταξύ τους, πρέπει να δεσμεύσετε την διαδρομή `/tmp/ASF` σε κάθε εμπορευματοκιβώτιο ASF που θέλετε να συγχρονίσετε, σε ένα, κοινόχρηστη διαδρομή στον υπολογιστή docker σας, σε λειτουργία ανάγνωσης-εγγραφής. Αυτό επιτυγχάνεται ακριβώς το ίδιο με τη δέσμευση ενός όγκου που περιγράφηκε παραπάνω, ακριβώς με διαφορετικές διαδρομές:
 
 ```shell
 mkdir -p /tmp/ASF-g1
 docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/archi/ASF/config:/app/config --name asf1 --pull always justarchi/archisteamfarm
-docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/john/ASF/config:/app/config --name asf2 --pull always justarchi/archisteamfarm
-# And so on, all ASF containers are now synchronized with each other
+docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/john/ASF/config:/app/config --name asf2 --pull always justarchi/archtarchi/archisteamfarm
+# Και ούτω καθεξής, όλα τα εμπορευματοκιβώτια ASF είναι τώρα συγχρονισμένα μεταξύ τους
 ```
 
-We recommend to bind ASF's `/tmp/ASF` directory also to a temporary `/tmp` directory on your machine, but of course you're free to choose any other one that satisfies your usage. Each ASF container that is expected to be synchronized should have its `/tmp/ASF` directory shared with other containers that are taking part in the same synchronization process.
+Συνιστούμε να δεσμεύσετε τον κατάλογο `/tmp/ASF` του ASF επίσης σε έναν προσωρινό κατάλογο `/tmp` στον υπολογιστή σας, αλλά φυσικά είστε ελεύθεροι να επιλέξετε οποιοδήποτε άλλο που ικανοποιεί τη χρήση σας. Κάθε περιέκτης ASF που αναμένεται να συγχρονιστεί θα πρέπει να έχει τον κοινόχρηστο κατάλογο `/tmp/ASF` με άλλους περιέκτες που συμμετέχουν στην ίδια διαδικασία συγχρονισμού.
 
-As you've probably guessed from example above, it's also possible to create two or more "synchronization groups", by binding different docker host paths into ASF's `/tmp/ASF`.
+Όπως έχετε πιθανώς μαντέψει από το παράδειγμα παραπάνω, είναι επίσης δυνατό να δημιουργήσετε δύο ή περισσότερες «ομάδες συγχρονισμού», με τη δέσμευση διαφορετικών διαδρομών υποδοχής docker σε `/tmp/ASF`.
 
-Mounting `/tmp/ASF` is completely optional and actually not recommended, unless you explicitly want to synchronize two or more ASF containers. We do not recommend mounting `/tmp/ASF` for single-container usage, as it brings absolutely no benefits if you expect to run just one ASF container, and it might actually cause issues that could otherwise be avoided.
+Η τοποθέτηση `/tmp/ASF` είναι εντελώς προαιρετική και στην πραγματικότητα δεν συνιστάται, εκτός αν θέλετε ρητά να συγχρονίσετε δύο ή περισσότερα δοχεία ASF. Δεν συνιστούμε την τοποθέτηση `/tmp/ASF` για χρήση ενός εμπορευματοκιβωτίου, καθώς δεν φέρνει απολύτως κανένα όφελος αν περιμένετε να τρέξετε μόνο ένα εμπορευματοκιβώτιο ASF, and it mightθα μπορούσε actuallyπράγματι cause issues that could otherwise be avoidedαποφεύγεται .
 
 ---
 
 ## Εντολές γραμμής εντολών
 
-ASF allows you to pass **[command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** in docker container through environment variables. You should use specific environment variables for supported switches, and `ASF_ARGS` for the rest. This can be achieved with `-e` switch added to `docker run`, for example:
+Το ASF σας επιτρέπει να περάσετε **[ορίσματα γραμμής εντολών](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** σε docker container μέσω μεταβλητών περιβάλλοντος. Θα πρέπει να χρησιμοποιήσετε συγκεκριμένες μεταβλητές περιβάλλοντος για τους υποστηριζόμενους διακόπτες και `ASF_ARGS` για τα υπόλοιπα. Αυτό μπορεί να επιτευχθεί με τον διακόπτη `-e` που προστίθεται σε λειτουργία προσάρτησης ``, για παράδειγμα:
 
 ```shell
 docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will properly pass your `--cryptkey` argument to ASF process being run inside docker container, as well as other args. Of course, if you're advanced user, then you can also modify `ENTRYPOINT` or add `CMD` and pass your custom arguments yourself.
+Αυτό θα περάσει σωστά το επιχείρημα `-- cryptkey` στη διαδικασία ASF που εκτελείται μέσα στο docker container, καθώς και άλλα args. Φυσικά, αν είστε προχωρημένος χρήστης, τότε μπορείτε επίσης να τροποποιήσετε `ENTRYPOINT` ή να προσθέσετε `CMD` και να περάσετε μόνοι σας τις προσαρμοσμένες παραμέτρους σας.
 
-Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default options of `--no-restart` `--system-required`, so those flags do not need to be specified explicitly in `ASF_ARGS`.
+Εκτός αν θέλετε να παρέχετε προσαρμοσμένο κλειδί κρυπτογράφησης ή άλλες προηγμένες επιλογές, συνήθως δεν χρειάζεται να συμπεριλάβετε οποιεσδήποτε ειδικές μεταβλητές περιβάλλοντος, καθώς τα docker containers είναι ήδη ρυθμισμένα να τρέξουν με τις συνετές αναμενόμενες προεπιλεγμένες επιλογές του `--no-restart` `--system-required`, έτσι ώστε οι σημαίες αυτές να μην χρειάζεται να καθορίζονται ρητά στο `ASF_ARGS`.
 
 ---
 
 ## IPC
 
-Assuming you didn't change the default value for `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's already enabled. However, you must do two additional things for IPC to work in Docker container. Firstly, you must use `IPCPassword` or modify default `KnownNetworks` in custom `IPC.config` to allow you to connect from the outside without using one. Unless you really know what you're doing, just use `IPCPassword`. Secondly, you have to modify default listening address of `localhost`, as docker can't route outside traffic to loopback interface. An example of a setting that will listen on all interfaces would be `http://*:1242`. Of course, you can also use more restrictive bindings, such as local LAN or VPN network only, but it has to be a route accessible from the outside - `localhost` won't do, as the route is entirely within guest machine.
+Υποθέτοντας ότι δεν αλλάξατε την προεπιλεγμένη τιμή για την ολική ιδιότητα διαμόρφωσης `IPC` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, είναι ήδη ενεργοποιημένη. Ωστόσο, θα πρέπει να κάνετε δύο επιπλέον πράγματα για IPC να εργαστούν στο δοχείο Docker. Πρώτον, πρέπει να χρησιμοποιήσετε `IPCPassword` ή να τροποποιήσετε την προεπιλογή `KnownNetworks` σε προσαρμοσμένο `IPC. onfig` για να σας επιτρέψει να συνδεθείτε από το εξωτερικό χωρίς να χρησιμοποιήσετε ένα. Εκτός αν ξέρετε πραγματικά τι κάνετε, απλά χρησιμοποιήστε `IPCPassword`. Δεύτερον, θα πρέπει να τροποποιήσετε την προεπιλεγμένη διεύθυνση ακρόασης του `localhost`, καθώς ο docker δεν μπορεί να κάνει δρομολόγηση εκτός της κυκλοφορίας στη διεπαφή loopback. Ένα παράδειγμα μιας ρύθμισης που θα ακούει σε όλες τις διεπαφές θα ήταν το `http://*:1242`. Φυσικά, μπορείτε επίσης να χρησιμοποιήσετε πιο περιοριστικούς δεσμούς, όπως το τοπικό δίκτυο LAN ή VPN μόνο, αλλά πρέπει να είναι μια διαδρομή προσβάσιμη από το εξωτερικό - δεν θα κάνει ο `localhost` , καθώς η διαδρομή είναι εξ ολοκλήρου μέσα σε μηχανή επισκεπτών.
 
-For doing the above you should use **[custom IPC config](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** such as the one below:
+Για να κάνετε τα παραπάνω θα πρέπει να χρησιμοποιήσετε **[προσαρμοσμένη ρύθμιση IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** όπως αυτή που ακολουθεί:
 
 ```json
-{
+◆
     "Kestrel": {
-        "Endpoints": {
+        "Τελικά Σημεία": {
             "HTTP": {
                 "Url": "http://*:1242"
             }
@@ -180,32 +180,32 @@ For doing the above you should use **[custom IPC config](https://github.com/Just
 }
 ```
 
-Once we set up IPC on non-loopback interface, we need to tell docker to map ASF's `1242/tcp` port either with `-P` or `-p` switch.
+Μόλις δημιουργήσουμε IPC σε μη κυκλική διασύνδεση, πρέπει να πούμε στο docker να χαρτογραφήσει τη θύρα `1242/tcp` είτε με τον διακόπτη `-P` είτε `-p`.
 
-For example, this command would expose ASF IPC interface to host machine (only):
+Για παράδειγμα, αυτή η εντολή θα εκθέσει τη διεπαφή ASF IPC σε υπολογιστή (μόνο):
 
 ```shell
 docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull always justarchi/archisteamfarm
 ```
 
-If you set everything properly, `docker run` command above will make **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface work from your host machine, on standard `localhost:1242` route that is now properly redirected to your guest machine. It's also nice to note that we do not expose this route further, so connection can be done only within docker host, and therefore keeping it secure. Of course, you can expose the route further if you know what you're doing and ensure appropriate security measures.
+Αν ρυθμίσετε τα πάντα σωστά, `docker τρέχει την παραπάνω εντολή` θα κάνει **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** διεπαφή από τον υπολογιστή σας, στο πρότυπο `localhost:1242` διαδρομή που τώρα ανακατευθύνεται σωστά στον επισκέπτη σας. Είναι επίσης ωραίο να σημειώσουμε ότι δεν εκθέτουμε περαιτέρω αυτή τη διαδρομή, έτσι η σύνδεση μπορεί να γίνει μόνο εντός docker host, και ως εκ τούτου τη διατήρηση ασφαλής. Φυσικά, μπορείτε να εκθέσετε τη διαδρομή περαιτέρω αν γνωρίζετε τι κάνετε και να εξασφαλίσετε τα κατάλληλα μέτρα ασφαλείας.
 
 ---
 
-### Complete example
+### Πλήρες παράδειγμα
 
-Combining whole knowledge above, an example of a complete setup would look like this:
+Συνδυάζοντας όλη τη γνώση παραπάνω, ένα παράδειγμα μιας πλήρους εγκατάστασης θα μοιάζει κάπως έτσι:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+εκτέλεση docker -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
 ```
 
-Αυτό υποθέτει ότι θα χρησιμοποιήσετε ένα μόνο ASF container, με όλα τα ASF config αρχεία σε `/home/archi/ASF/config`. You should modify the config path to the one that matches your machine. It's also possible to provide custom plugins for ASF, which you can put in `/home/archi/ASF/plugins`. This setup is also ready for optional IPC usage if you've decided to include `IPC.config` in your config directory with a content like below:
+Αυτό υποθέτει ότι θα χρησιμοποιήσετε ένα μόνο ASF container, με όλα τα ASF config αρχεία σε `/home/archi/ASF/config`. Θα πρέπει να τροποποιήσετε τη διαδρομή διαμόρφωσης σε αυτή που ταιριάζει με τον υπολογιστή σας. Είναι επίσης δυνατό να παρέχετε προσαρμοσμένα plugins για το ASF, το οποίο μπορείτε να βάλετε σε `/home/archi/ASF/plugins`. Αυτή η ρύθμιση είναι επίσης έτοιμη για προαιρετική χρήση IPC εάν έχετε αποφασίσει να συμπεριλάβετε `IPC. onfig` στον κατάλογο ρυθμίσεων σας με ένα περιεχόμενο όπως παρακάτω:
 
 ```json
-{
+◆
     "Kestrel": {
-        "Endpoints": {
+        "Τελικά Σημεία": {
             "HTTP": {
                 "Url": "http://*:1242"
             }
@@ -218,8 +218,8 @@ docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/
 
 ## Pro tips
 
-When you already have your ASF docker container ready, you don't have to use `docker run` every time. You can easily stop/start ASF docker container with `docker stop asf` and `docker start asf`. Keep in mind that if you're not using `latest` tag then using up-to-date ASF will still require from you to `docker stop`, `docker rm` and `docker run` again. This is because you must rebuild your container from fresh ASF docker image every time you want to use ASF version included in that image. In `latest` tag, ASF has included capability to auto-update itself, so rebuilding the image is not necessary for using up-to-date ASF (but it's still a good idea to do it from time to time in order to use fresh .NET runtime dependencies and the underlying OS, which might be needed when jumping across major ASF version updates).
+Όταν έχετε ήδη το ASF docker container έτοιμο, δεν χρειάζεται να χρησιμοποιείτε το `docker εκτελέσετε το` κάθε φορά. Μπορείτε εύκολα να σταματήσετε/ξεκινήσετε το δοχείο προσάρτησης ASF με το docker `να σταματήσει asf` και `docker να ξεκινήσει asf`. Keep in mind that if you're not using `latest` tag then using up-to-date ASF will still require from you to `docker stop`, `docker rm` and `docker run` again. Αυτό οφείλεται στο γεγονός ότι πρέπει να ξαναχτίσετε το δοχείο σας από τη φρέσκια εικόνα προσάρτησης ASF κάθε φορά που θέλετε να χρησιμοποιήσετε την έκδοση ASF που περιλαμβάνεται σε αυτή την εικόνα. Στο `πιο πρόσφατο` tag, το ASF έχει συμπεριλάβει την ικανότητα αυτόματης ενημέρωσης, έτσι η ανοικοδόμηση της εικόνας δεν είναι απαραίτητη για τη χρήση up-to-ημερομηνία ASF (αλλά εξακολουθεί να είναι μια καλή ιδέα να το κάνετε από καιρό σε καιρό για να χρησιμοποιήσετε φρέσκο. ET εξαρτήσεις χρόνου εκτέλεσης και το υποκείμενο λειτουργικό σύστημα, το οποίο μπορεί να χρειάζεται όταν πηδά σε σημαντικές ενημερώσεις έκδοσης ASF).
 
-As hinted by above, ASF in tag other than `latest` won't automatically update itself, which means that **you** are in charge of using up-to-date `justarchi/archisteamfarm` repo. This has many advantages as typically the app should not touch its own code when being run, but we also understand convenience that comes from not having to worry about ASF version in your docker container. If you care about good practices and proper docker usage, `released` tag is what we'd suggest instead of `latest`, but if you can't be bothered with it and you just want to make ASF both work and auto-update itself, then `latest` will do.
+Όπως υπαινίχθηκε από τα παραπάνω, το ASF σε ετικέτα άλλη από το `πιο πρόσφατο` δεν θα ενημερωθεί αυτόματα, που σημαίνει ότι **εσείς** είστε υπεύθυνοι για τη χρήση up-to-date `justarchi/archisteamfarm` repo. Αυτό έχει πολλά πλεονεκτήματα, όπως συνήθως η εφαρμογή δεν θα πρέπει να αγγίξει το δικό της κώδικα κατά την εκτέλεση, αλλά κατανοούμε επίσης την ευκολία που προέρχεται από το να μην χρειάζεται να ανησυχείτε για την έκδοση ASF στο δοχείο docker σας. Αν ενδιαφέρεστε για τις καλές πρακτικές και τη σωστή χρήση docker, `κυκλοφόρησε το` tag είναι αυτό που θα προτείνουμε αντί για το `τελευταίο`, αλλά αν δεν μπορείτε να ενοχληθείτε με αυτό και απλά θέλετε να κάνετε το ASF τόσο την εργασία όσο και την αυτόματη ενημέρωση, τότε θα κάνει το `τελευταίο`.
 
-You should typically run ASF in docker container with `Headless: true` global setting. This will clearly tell ASF that you're not here to provide missing details and it should not ask for those. Of course, for initial setup you should consider leaving that option at `false` so you can easily set up things, but in long-run you're typically not attached to ASF console, therefore it'd make sense to inform ASF about that and use `input` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** if need arises. This way ASF won't have to wait infinitely for user input that will not happen (and waste resources while doing so). It will also allow ASF to run in non-interactive mode inside container, which is crucial e.g. in regards to forwarding signals, making it possible for ASF to gracefully close on `docker stop asf` request.
+Συνήθως θα πρέπει να εκτελέσετε το ASF σε docker container με `Headless: true` global setting. Αυτό θα πει σαφώς ASF ότι δεν είστε εδώ για να παρέχετε τα στοιχεία που λείπουν και δεν θα πρέπει να τα ζητήσετε. Φυσικά, για την αρχική ρύθμιση θα πρέπει να εξετάσει αφήνοντας αυτή την επιλογή στο `false` ώστε να μπορείτε εύκολα να ρυθμίσετε τα πράγματα, αλλά μακροπρόθεσμα δεν είστε συνήθως συνδεδεμένοι με την κονσόλα ASF, Ως εκ τούτου, θα είχε νόημα να ενημερώσετε το ASF σχετικά με αυτό και να χρησιμοποιήσετε την εντολή `εισόδου` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** εάν προκύψει ανάγκη. Με αυτόν τον τρόπο το ASF δεν θα χρειαστεί να περιμένει απείρως για την είσοδο του χρήστη που δεν θα συμβεί (και σπατάλη πόρων ενώ το κάνετε). Θα επιτρέψει επίσης την εκτέλεση της ASF σε μη διαδραστική λειτουργία εντός εμπορευματοκιβωτίου, η οποία είναι κρίσιμη π.χ. όσον αφορά τα σήματα προώθησης, καθιστώντας δυνατό για την ASF να κλείσει χαριτωμένα στο `docker stop asf` request.

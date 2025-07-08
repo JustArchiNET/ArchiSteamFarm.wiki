@@ -10,7 +10,7 @@ ASF încearcă deja să prefere performanța în ceea ce privește reglarea gene
 
 ## Reglaj Runtime (avansat)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+Sub trucurile **implică creşterea gravă a memoriei** şi de aceea trebuie folosit cu precauţie.
 
 Modul recomandat de aplicare a acestor setări este prin proprietățile de mediu `DOTNET_`. Bineînțeles, ați putea folosi și alte metode, de ex. `runtimeconfig.json`, dar unele setări sunt imposibil de stabilit în acest fel, și pe deasupra ASF va înlocui fișierul personalizat `runtimeconfig.json` cu cel propriu la următoarea actualizare, de aceea recomandăm proprietățile de mediu pe care le puteți seta cu ușurință înainte de a lansa procesul.
 
@@ -46,8 +46,8 @@ Sau pe Windows (powershell):
 ```powershell
 $Env:DOTNET_gcServer=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Pentru proiectul OSspecific construiește
+.\ArchiSteamFarm.cmd # Pentru construcția generică
 ```
 
 ---
@@ -58,4 +58,4 @@ $Env:DOTNET_gcServer=1
 - Activează GC server. GC server poate fi imediat observat ca fiind activ prin creșterea semnificativă a memoriei comparativ cu GC-ul de stație de lucru. Aceasta va lansa un thread GC pentru fiecare thread CPU pe care îl are mașina ta, pentru a efectua operațiuni GC în paralel, cu viteză maximă.
 - Dacă nu îți permiți creșterea memoriei din cauza GC server, ia în considerare ajustarea **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** și/sau **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** pentru a obține „ceea ce este mai bun din ambele lumi”. Cu toate acestea, dacă memoria ta își permite, este mai bine să o lași la valoarea implicită – GC server se ajustează deja în timpul execuției și este suficient de inteligent pentru a folosi mai puțină memorie atunci când sistemul tău de operare o va necesita cu adevărat.
 
-Aplicarea recomandărilor de mai sus îți va permite să obții o performanță superioară a ASF, care ar trebui să fie extrem de rapidă chiar și cu sute sau mii de boți activi. CPU-ul nu ar trebui să mai fie un punct de blocaj, deoarece ASF este capabil să utilizeze întreaga putere a CPU-ului tău atunci când este necesar, reducând timpul necesar la minimul absolut. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+Aplicarea recomandărilor de mai sus îți va permite să obții o performanță superioară a ASF, care ar trebui să fie extrem de rapidă chiar și cu sute sau mii de boți activi. CPU-ul nu ar trebui să mai fie un punct de blocaj, deoarece ASF este capabil să utilizeze întreaga putere a CPU-ului tău atunci când este necesar, reducând timpul necesar la minimul absolut. Următorul pas ar fi actualizarea procesorului și a RAM sau împărțirea volumului de lucru pe mai multe servere și instanțe ASF.

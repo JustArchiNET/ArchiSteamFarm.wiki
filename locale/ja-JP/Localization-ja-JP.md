@@ -24,15 +24,15 @@ ASFはCrowdinのサービスを利用しており、世界中で話されてい�
 
 例えば、次のような文字列を持つことができます：
 
-> We have {0} games to farm.
+> 農場には {0} のゲームがあります。
 
 しかし、あなたの言語に基づいて、以下の文がより意味をなす可能性があります：
 
-> The number of games to farm is equal to {0}.
+> ファームするゲームの数は {0} に等しいです。
 
 または：
 
-> {0} is the number of games to farm.
+> {0} は農場に必要なゲームの数です。
 
 柔軟性はあなたのために特別に提供されています。 そうすることで、ASFの文章を少しだけ言葉を変えて、ASFが提供する数字やその他の情報を翻訳に適した場所に移動することができます(それぞれの部分を個別に翻訳するのではなく)。 これにより、全体的な翻訳品質が向上します。
 
@@ -64,7 +64,7 @@ Crowdinまたは信頼できるその他のローカライズプラットフォ�
 
 現在サポートされている4種類の問題があります：
 - 一般的な質問 - 以下の任意の問題に適合しない他のすべてのために。 In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. それでも、このオプションは他のすべてのケースで使用できます。
-- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. 私たちは、翻訳の承認を削除し、あなたのコメントを考慮し、再度検証するために言語を担当する適切な校正リーダーに通知します。
+- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. このタイプは、コミュニティが提供する翻訳では使用しないでください (投票) この場合のように特定の翻訳者に連絡して 修正を求めるべきです またはレビュー欄に記載されているより良い翻訳に投票してください 私たちは、翻訳の承認を削除し、あなたのコメントを考慮し、再度検証するために言語を担当する適切な校正リーダーに通知します。
 - 文脈情報の不足 - 翻訳しているASFのどの部分がわからない場合は、これを使用する必要があります。 与えられた文字列の文脈や目的は何でしょうか。 このタイプは、ASF開発のみに使用する必要があります。これは、与えられた文字列をどのように翻訳すべきかわからないため、技術支援が必要であることを意味します。
 - 元の文字列に間違いがあります。元の文字列が間違っていると思われる場合にのみ使用してください。 かなりまれですが、私たち全員が英語を母国語で話しているわけではありません。 どうすれば改善できるか一般的なアイデアがあれば自由に使えます。 あるいは、これは厳密に開発に関連しているので。 **[GitHub Issue](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** をその目的に使用することができます。
 
@@ -74,7 +74,7 @@ Crowdinまたは信頼できるその他のローカライズプラットフォ�
 
 すべての言語には、翻訳と読書の証明という2つの完了状態があります。
 
-Language is considered **translated** when its translation progress reaches 100%. この時点で、ASFによって使用されるすべてのローカライズ可能な文字列には、適切な意味があります。 However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. 既存の文字列を変更したり、開発中に新しい言語を追加したりすると、完全な翻訳言語が100%以下になることがありますのでご注意ください。 これが起こったときに電子メールを受け取りたい場合は、適切なcrowdin通知を設定することができます。
+Language is considered **translated** when its translation progress reaches 100%. この時点で、ASFによって使用されるすべてのローカライズ可能な文字列には、適切な意味があります。 ただし、 それは改善の余地がないことを意味するわけではありません - コミュニティ投票は常に有効になっており、すでに翻訳された部分に対してより良い翻訳を提案することができます 既存のものに投票することができます 既存の文字列を変更したり、開発中に新しい言語を追加したりすると、完全な翻訳言語が100%以下になることがありますのでご注意ください。 これが起こったときに電子メールを受け取りたい場合は、適切なcrowdin通知を設定することができます。
 
 選択された言語には、翻訳を検証し、最終版を承認する適切な校正リーダーがあります。 これは翻訳後の最終パスであり、ローカライゼーションをさらに改善することができます。
 
@@ -100,19 +100,19 @@ ASFが翻訳可能なすべての言語の完全なリストは、**
 
 多元化に関してはすべての言語に独自のルールがあります。 これらのルールは、 **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** で見つけることができます。
 
-柔軟なローカライゼーションを提供するために最善を尽くしています。可能な限り、これには複数のルールも含まれます。 For example, we'll translate following string into Polish today:
+柔軟なローカライゼーションを提供するために最善を尽くしています。可能な限り、これには複数のルールも含まれます。 例えば、以下の文字列をポーランド語に翻訳します。
 
 
 
-> Released {PLURAL:n|{n} month|{n} months} ago
+> {PLURAL:n|{n} month|{n} months} 前
 
-`PLURAL` キーワードは、言語がサポートするすべての複数形を含めることができるため、特別な方法で扱われます。 If you take a look at CLDR, you'll see that in English there are only 2 cardinal forms - "one", and "other". 上記のように、 `{n} ヶ月` と `{n} ヶ月` という定義があります。
+`PLURAL` キーワードは、言語がサポートするすべての複数形を含めることができるため、特別な方法で扱われます。 CLDRを見てみると、英語では「1」と「その他」の2つの基本的なフォームしかないことがわかります。 上記のように、 `{n} ヶ月` と `{n} ヶ月` という定義があります。
 
 しかし、私たちのポーランド語には、実際には4つの言語が含まれています - 「1つ」、「少数」、「多く」、「その他」。 つまり、私たちはそれらのすべてを完了のために定義する必要があります。 私たちのローカリゼーションツールは、言語ルールに基づいて適切な複数形を選択するのに十分なスマートさを持っています。 したがって、それらのすべてを翻訳で定義するだけで済みます：
 
 
 
-> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
 
 これにより、ポーランド語に対して4つの複数形すべてを定義し、ローカライズライブラリはルールを正確に知っているためです。 `{n}` 番号に正しいフォームを使用します。
 
@@ -172,9 +172,9 @@ ASFには、ナビゲーションを容易にするために、ほぼすべて�
 さて、クラウド上の翻訳中に、以下のようなテキストにASFリンクが表示されます：
 
 * HTML タグと一緒に翻訳する文字列 (ほとんどの文字列、文の一部のみがリンク)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* `Hidden text` -> `Link addresses` (rarare) ここでは、文字列全体がリンクであり、サイドバーで最も一般的です - これらは翻訳への校正者のアクセスを必要とします。
 
-In our example above, it's the first case (since only "setting up" is a link), so in crowdin we'll see it as:
+上記の例では、最初のケースです (「設定」はリンクですので) ですので、crowdinでは次のようになります:
 
 
 
@@ -219,7 +219,7 @@ In our example above, it's the first case (since only "setting up" is a link), s
 
 
 ```markdown
-Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
 
@@ -227,7 +227,7 @@ Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[p
 
 
 
-> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
 HTMLが存在しない場合 (2番目のケース) これは、 `隠しテキスト` -> `リンクアドレス` に行くことができるので、さらに簡単です。
 
@@ -307,11 +307,11 @@ Wiki上には、ドキュメントの特定のセクションを指すローカ�
 
 
 
-> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
+> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+上記のとおり、「zbyt cze<unk> stej aktywacji」を追加しました。 `RateLimited` の隣に文字通り「頻繁に起動」することで、そのステータスをフレンドリーな方法で翻訳することができます 同時に、ユーザーがプログラムの使用中に見ることができることを意味し、元のASFを維持します。 同じように、さまざまな単語や文章の類似したケースを翻訳/説明することができます。
 
-If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. これはローカルリンクを使用する実用的な例でもあります。
+コードブロックに不適切なものが含まれていると思われる場合 あるいはコードブロックには含まれず内側にあるべきテキストがあることを示しています 適切な **[問題](#issues)** を作成することで、私たちのクラウドインに質問してください。 これはローカルリンクを使用する実用的な例でもあります。
 
 
 
@@ -323,16 +323,16 @@ If you believe that something inappropriate is included in a code block, or that
 
 ASFローカリゼーションをより良くするために多くの時間と意欲を費やしてきた人々に、私たちの永遠の感謝を示したいと思います。 彼らの努力は信じられないほどで、Wikiを含めた完全な翻訳を楽しむことができます。 感謝の印として ここにリストされているすべての人々は、 **[``](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** **[リクエスト](https://crowdin.com/messages/create/13177432/240376)** の機能に無料でアクセスできます。
 
-| 貢献者                                                        | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish    |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German     |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| 貢献者                                                        | 言語            |
+| ---------------------------------------------------------- | ------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, スペイン語 |
+| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | ポルトガル語 (BR)   |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | 中国語 (CN)      |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | 中国語 (TW)      |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | ドイツ語          |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | ロシア ウクライナ語    |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, ドイツ語  |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | 中国語 (HK)      |
 
 
 ASFローカリゼーションの品質を向上させていただきありがとうございます！

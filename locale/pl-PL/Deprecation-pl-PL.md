@@ -1,49 +1,49 @@
 # Elementy przestarzałe
 
-We're doing our best to follow consistent deprecation policy in order to make both development as well as usage far more consistent.
+Robimy wszystko, co w naszej mocy, aby stosować konsekwentną politykę deprekacji, aby zarówno rozwój, jak i stosowanie były znacznie bardziej spójne.
 
 ---
 
-## What is deprecation?
+## Czym jest deprecjacja?
 
-Deprecation is the process of smaller or bigger breaking changes that render previously used options, arguments, functionalities or usage cases obsolete. Deprecation usually means that given thing was simply rewritten into another (similar) form, and you should ensure in timely manner that you'll make appropriate switch to it. In this case, it's simply moving given functionality to more appropriate place.
+Deprecjacja to proces mniejszych lub większych zmian powodujących przestarzałe wcześniej używane opcje, argumenty, funkcjonalności lub przypadki wykorzystania. Deprecjacja zazwyczaj oznacza, że dany element został po prostu przekształcony w inną (podobną) formę, i powinieneś zapewnić w odpowiednim czasie, aby odpowiednio przełączyć. W takim przypadku po prostu przesuwa się daną funkcjonalność do bardziej odpowiedniego miejsca.
 
-ASF changes rapidly and always strikes for becoming better. This sadly means that we may change or move some existing functionality into another segment of the program in order for it to benefit from new features, compatibility or stability. Thanks to that we don't need to stick with obsolete or simply painfully wrong development decisions that we made years ago. We're always trying to provide reasonable replacement that fits expected usage of previously-available functionality, which is why deprecation is mostly harmless and requires small fixes to previous usage.
+ASF zmienia się szybko i zawsze uderza o poprawę sytuacji. To niestety oznacza, że możemy zmienić lub przenieść niektóre istniejące funkcje do innego segmentu programu, aby skorzystać z nowych funkcji, kompatybilność lub stabilność. Dzięki temu nie musimy trzymać się przestarzałych lub po prostu bolesnych decyzji rozwojowych, które podjęliśmy wiele lat temu. Zawsze staramy się zapewnić rozsądną wymianę, która odpowiada oczekiwanemu wykorzystaniu wcześniej dostępnej funkcjonalności, Z tego względu przestarzałość jest w większości nieszkodliwa i wymaga drobnych poprawek do poprzedniego użycia.
 
 ---
 
-## Deprecation stages
+## Etapy amortyzacji
 
-ASF will follow 2 stages of deprecation, making transition much easier and less troublesome.
+ASF będzie przechodził dwa etapy deprekacji, co będzie znacznie łatwiejsze i mniej kłopotliwe.
 
 ### Etap 1
 
-Stage 1 happens once given feature becomes deprecated, with immediate availability of another solution (or none if there are no plans of re-introducing it).
+Etap 1 ma miejsce, gdy dana funkcja staje się przestarzała, przy natychmiastowej dostępności innego rozwiązania (lub jeśli nie ma planów jej ponownego wprowadzenia).
 
-During this stage, ASF will print appropriate warning when deprecated function is being used. As long as it's possible, ASF will try to mimic the old behaviour and keep being compatible with it. ASF will keep being in stage 1 regarding that functionality at least until next stable version. This is the moment when, hopefully without breaking compatibility, you can make appropriate switch in all your tools and patterns to satisfy new behaviour. You can confirm whether you did all appropriate changes by no longer seeing the deprecation warning.
+Na tym etapie ASF wydrukuje odpowiednie ostrzeżenie w przypadku użycia przestarzałej funkcji. Tak długo, jak będzie to możliwe, ASF spróbuje naśladować stare zachowanie i zachowuje zgodność z nim. ASF pozostanie na etapie 1 w odniesieniu do tej funkcjonalności co najmniej do następnej stabilnej wersji. Jest to moment, w którym - miejmy nadzieję - bez naruszania kompatybilności możesz odpowiednio zmienić wszystkie swoje narzędzia i wzorce, aby zaspokoić nowe zachowanie. Możesz potwierdzić, czy zrobiłeś wszystkie odpowiednie zmiany, nie widząc już ostrzeżenia o przestarzałości.
 
 ### Etap 2
 
-Stage 2 is scheduled after stage 1 explained above takes place and gets released in a stable release. This stage introduces complete removal of deprecated feature existence, which means that ASF will not even acknowledge that you're attempting to use a deprecated feature, let alone respect it, since it simply doesn't exist in the current code. ASF will no longer print any warning, since it no longer recognizes what you're attempting to do.
+Etap 2 jest zaplanowany po zakończeniu etapu 1 wyjaśnionego powyżej i zostaje uwolniony w stabilnym uwalnianiu. Ten etap wprowadza całkowite usunięcie przestarzałych funkcji, co oznacza, że ASF nie będzie nawet uznawać, że próbujesz używać przestarzałych funkcji, niech się to uszanuje, ponieważ po prostu nie istnieje w bieżącym kodzie. ASF nie będzie już drukować żadnych ostrzeżeń, ponieważ nie rozpoznaje tego, co próbujesz zrobić.
 
 ---
 
 ## Podsumowanie
 
-You have more or less a **full month** in order to make appropriate switch, which should be more than enough even if you're a casual ASF user. After that period, ASF no longer guarantees that old settings will have any effect (stage 2), effectively making certain features to stop functioning altogether without you noticing. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
+Masz mniej więcej **pełny miesiąc** aby wykonać odpowiedni przełącznik, który powinien być więcej niż wystarczający, nawet jeśli jesteś przypadkowym użytkownikiem ASF. Po tym okresie ASF nie gwarantuje, że stare ustawienia będą miały jakikolwiek wpływ (etap 2), skutecznie sprawić, by niektóre funkcje przestały działać bez zauważenia. Jeśli uruchamiasz ASF po ponad miesiącu bezczynności, rekomendowane jest dla Ciebie **[zacznij od podstaw](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** ponownie, lub przeczytaj wszystkie dzienniki zmian, które przegapiłeś i dostosuj ręcznie do aktualnych.
 
-In most cases, disregarding deprecation warning will not render general ASF functionality unusable, but rather falling back to default behaviour (which may or may not match your personal preferences).
+W większości przypadków pominięcie ostrzeżenia o deprekacji nie spowoduje nieprzydatności ogólnej funkcji ASF, ale raczej powrót do domyślnego zachowania (co może lub może nie odpowiadać Twoim preferencjom).
 
 ---
 
 ## Przykład
 
-We moved pre-V3.1.2.2 `--server` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** into `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
+Przenieśliśmy preV3.1.2.2 `--server` **[argument linii poleceń](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** do `IPC` **[globalna właściwość konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**
 
 ### Etap 1
 
-Stage 1 happened in version V3.1.2.2 where we added appropriate warning to usage of `--server`. Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. This allowed everybody to do appropriate switch before ASF stops accepting old argument.
+Etap 1 miał miejsce w wersji V3.1.2.2, gdzie dodaliśmy odpowiednie ostrzeżenie o użyciu `--server`. Nieaktualny argument `--server` został automatycznie zamapowany na `IPC: prawdziwa` globalna właściwość konfiguracji, skuteczne działanie dokładnie tak samo jak stary `--server` przełącza się na czas. Umożliwiło to wszystkim dokonanie odpowiedniego przełączania, zanim ASF przestanie akceptować stary argument.
 
 ### Etap 2
 
-Stage 2 happened in version V3.1.3.0, right after V3.1.2.9 stable with stage 1 explained above. Stage 2 caused ASF to stop recognizing the `--server` argument at all, treating it like every other invalid argument being passed, which no longer has any effect on the program. For people that still didn't change their usage of `--server` into `IPC: true`, it caused IPC to stop functioning altogether, as ASF no longer did appropriate mapping.
+Etap 2 miał miejsce w wersji V3.1.3.0, bezpośrednio po wersji V3.1.2.9 stabilnej w etapie 1 wyjaśnionym powyżej. Etap 2 spowodował przerwanie rozpoznawania argumentu `--server` w ogóle, traktowanie go jak każdego innego nieważnego argumentu, który nie ma już żadnego wpływu na program. Dla osób, które nadal nie zmieniły użycia `--server` na `IPC: true`, spowodowało to, że IPC przestała funkcjonować całkowicie, ponieważ ASF nie stosowała już odpowiedniego mapowania.

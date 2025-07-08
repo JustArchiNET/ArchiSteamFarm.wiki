@@ -1,79 +1,79 @@
 # Compilação
 
-Compilation is the process of creating executable file. This is what you want to do if you want to add your own changes to ASF, or if you for whatever reason don't trust executable files provided in official **[releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**. If you're user and not a developer, most likely you want to use already precompiled binaries, but if you'd like to use your own ones, or learn something new, continue reading.
+Compilação é o processo de criação de arquivo executável. É isso que você quer fazer se você quiser adicionar suas próprias alterações ao ASF, ou se você, por qualquer motivo, não confia em arquivos executáveis fornecidos no Oficial **[releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**. Se você é usuário e não um desenvolvedor, provavelmente você vai querer usar binários já pré-compilados, mas se você quiser usar os seus, ou aprender algo novo, continue a leitura.
 
-ASF can be compiled on any currently supported platform, as long as you have all needed tools to do so.
+O ASF pode ser compilado em qualquer plataforma suportada atualmente, contanto que você tenha todas as ferramentas necessárias.
 
 ---
 
-## .NET SDK
+## SDK .NET
 
-Regardless of platform, you need full .NET SDK (not just runtime) in order to compile ASF. Installation instructions can be found on **[.NET download page](https://dotnet.microsoft.com/download)**. You need to install appropriate .NET SDK version for your OS. After successful installation, `dotnet` command should be working and operative. You can verify if it works with `dotnet --info`. Also ensure that your .NET SDK matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**.
+Independente da plataforma, você precisa do .NET SDK completo (não apenas o tempo de execução) para compilar o ASF. Instruções de instalação podem ser encontradas na página de download **[.NET](https://dotnet.microsoft.com/download)**. Você precisa instalar a versão apropriada do .NET SDK para seu sistema operacional. Após a instalação bem-sucedida, o comando `dotnet` deve estar funcionando e operativo. Você pode verificar se ele funciona com `dotnet --info`. Também certifique-se de que o seu .NET SDK corresponde aos requisitos **[de tempo de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**.
 
 ---
 
 ## Compilação
 
-Assuming you have .NET SDK operative and in appropriate version, simply navigate to source ASF directory (cloned or downloaded and unpacked ASF repo) and execute:
+Supondo que você tenha o .NET SDK na versão apropriada, simplesmente navegue para o diretório de origem do ASF (clonado ou baixado e descompactado o repositório do ASF) e execute:
 
 ```shell
 dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
 ```
 
-If you're using Linux/macOS, you can instead use `cc.sh` script which will do the same, in a bit more complex manner.
+Se você estiver usando Linux/macOS, em vez disso você pode usar o script `cc.sh` que fará o mesmo, de uma forma um pouco mais complexa.
 
-If compilation ended successfully, you can find your ASF in `source` flavour in `out/generic` directory. This is the same as official `generic` ASF build, but it has forced `UpdateChannel` and `UpdatePeriod` of `0`, which is appropriate for self-builds.
+Se a compilação terminou com sucesso, você pode encontrar sua fonte `fonte` na pasta `fora / genérico`. Isso é o mesmo que a compilação oficial `genérica` do ASF, mas força `UpdateChannel` e `UpdatePeriod` of `0`, o que é apropriado para construir por conta própria.
 
-### OS-specific
+### Sistema Operacional específico
 
-You can also generate OS-specific .NET package if you have a specific need. In general you shouldn't do that because you've just compiled `generic` flavour that you can run with your already-installed .NET runtime that you've used for the compilation in the first place, but just in case you want to:
+Você também pode gerar um pacote .NET específico para Sistema Operacional se você tiver uma necessidade específica. In general you shouldn't do that because you've just compiled `generic` flavour that you can run with your already-installed .NET runtime that you've used for the compilation in the first place, but just in case you want to:
 
 ```shell
-dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
+dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --autocontain
 ```
 
-Of course, replace `linux-x64` with OS-architecture that you want to target, such as `win-x64`. This build will also have updates disabled. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Claro, substitua `linux-x64` com a arquitetura de SO que você quer atingir, como `win-x64`. Essa compilação também terá as atualizações desabilitadas. Ao construir `--self-contained` você também pode opcionalmente declarar mais dois interruptores: `-p:PublishTrimmed=true` irá produzir compilação cortada, enquanto `-p:PublishSingleFile=true` irá produzir um único arquivo. Adicionar ambas resultará nas mesmas configurações que usamos para as nossas próprias compilações.
 
 ### ASF-ui
 
-While the above steps are everything that is required to have a fully working build of ASF, you may *also* be interested in building **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, our graphical web interface. From ASF side, all you need to do is dropping ASF-ui build output in standard `ASF-ui/dist` location, then building ASF with it (again, if needed).
+Enquanto os passos acima são tudo o que é necessário para ter uma compilação totalmente funcional do ASF, você pode também ** estar interessado em construir a **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, nossa interface gráfica da web. Do lado do ASF, tudo o que você precisa fazer é colocar a compilação ASF-ui no local padrão `ASF-ui/dist` , então compilar o ASF com ele (novamente, se necessário).
 
-ASF-ui is part of ASF's source tree as a **[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**, ensure that you've cloned the repo with `git clone --recursive`, as otherwise you'll not have the required files. You'll also need a working NPM, **[Node.js](https://nodejs.org)** comes with it. If you're using Linux/macOS, we recommend our `cc.sh` script, which will automatically cover building and shipping ASF-ui (if possible, that is, if you're meeting the requirements we've just mentioned).
+ASF-ui is part of ASF's source tree as a **[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**, ensure that you've cloned the repo with `git clone --recursive`, as otherwise you'll not have the required files. Você também precisará de um NPM funcional, **[Node.js](https://nodejs.org)** vem com ele. Se você estiver usando Linux/macOS, recomendamos o nosso `cc. h` script, que vai cobrir automaticamente a criação e envio da ASF-ui (se possível, isto é, se você estiver respeitando os requisitos que acabamos de mencionar).
 
-In addition to the `cc.sh` script, we also attach the simplified build instructions below, refer to **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** for additional documentation. From ASF's source tree location, so as above, execute the following commands:
+Além do `cc. h` script, também anexamos as instruções de compilação simplificadas abaixo, consulte a **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** para obter documentação adicional. Do local da árvore de origem do ASF, então execute os seguintes comandos:
 
 ```shell
-rm -rf "ASF-ui/dist" # ASF-ui doesn't clean itself after old build
+rm -rf "ASF-ui/dist" # ASF-ui não se limpa após a antiga compilação
 
 npm ci --prefix ASF-ui
 npm run-script deploy --prefix ASF-ui
 
-rm -rf "out/generic/www" # Ensure that our build output is clean of the old files
-dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Or accordingly to what you need as per the above
+rm -rf "out/generic/www" # Certifique-se de que a saída da nossa compilação está limpa os arquivos antigos
+dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Ou de acordo com o que você precisa conforme o acima
 ```
 
-You should now be able to find the ASF-ui files in your `out/generic/www` folder. ASF will be able to serve those files to your browser.
+Agora você deve ser capaz de encontrar os arquivos da ASF-ui na pasta `out/generic/www`. O ASF será capaz de servir esses arquivos para o seu navegador.
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing fancy.
-
----
-
-## Development
-
-If you'd like to edit ASF code, you can use any .NET compatible IDE for that purpose, although even that is optional, since you can as well edit with a notepad and compile with `dotnet` command described above.
-
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+Como alternativa, você pode simplesmente construir o ASF-ui, seja manualmente ou com a ajuda do nosso repositório, então copie a saída de compilação para a pasta `${OUT}/www` manualmente, onde `${OUT}` é a pasta de saída do ASF que você especificou com o parâmetro `-o`. É exatamente isso que o ASF faz como parte do processo de compilação. ela copia `ASF-ui/dist` (se existir) para `${OUT}/www`, nada chique.
 
 ---
 
-## Tags
+## Desenvolvimento
 
-`main` branch is not guaranteed to be in a state that allows successful compilation or flawless ASF execution in the first place, since it's development branch just like stated in our **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. If you want to compile or reference ASF from source, then you should use appropriate **[tag](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** for that purpose, which guarantees at least successful compilation, and very likely also flawless execution (if build was marked as stable release). In order to check the current "health" of the tree, you can use our CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
+Se você gostaria de editar o código ASF, você pode usar qualquer um. ET IDE compatível para esse fim, embora até mesmo isso seja opcional, já que você também pode editar com um bloco de notas e compilar com o comando `dotnet` descrito acima.
+
+Se você não tem uma opção melhor, podemos recomendar **[mais recente Visual Studio Code](https://code.visualstudio.com/download)**, que é suficiente para as necessidades ainda mais avançadas. É claro que você pode usar o que quiser, para referência nós usamos **[JetBrains Rider](https://www.jetbrains.com/rider)** para desenvolvimento do ASF, embora não seja uma solução gratuita.
 
 ---
 
-## Official releases
+## Etiquetas
 
-Official ASF releases are compiled by **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, with latest .NET SDK that matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. After passing tests, all packages are deployed as the release, also on GitHub. This also guarantees transparency, since GitHub always uses official public source for all builds, and you can compare checksums of GitHub artifacts with GitHub release assets. ASF developers do not compile or publish builds themselves, except for private development process and debugging.
+`principal` não é garantido que esteja em um estado que permita uma compilação bem sucedida ou uma execução sem falhas do ASF, em primeiro lugar, já que é ramo de desenvolvimento como mencionado em nosso ciclo de lançamento **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. Se você deseja compilar ou fazer referência ao ASF da fonte, então você deve usar a tag **[apropriada](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** para essa finalidade, o que garante pelo menos uma compilação bem sucedida, e muito provavelmente uma execução perfeita (se a compilação foi marcada como versão estável). Para verificar a "saúde" atual da árvore, você pode usar nossa CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
 
-In addition to the above, ASF maintainers manually validate and publish build checksums on independent from GitHub, remote ASF server, as additional security measure. This step is mandatory for existing ASFs to consider the release as a valid candidate for auto-update functionality.
+---
+
+## Versões oficiais
+
+As versões oficiais do ASF são compiladas pela **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, com a última versão . ET SDK que corresponde ao ASF **[requisitos de execução](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. Depois de passar nos testes, todos os pacotes são implantados como release, também no GitHub. Isso também garante transparência, uma vez que o GitHub sempre usa fonte pública oficial para todas as compilações, e você pode comparar as somas de verificação dos artefatos do GitHub com os arquivos de lançamento do GitHub. Os desenvolvedores do ASF não compilam ou publicam as compilações por conta própria, exceto para o processo de desenvolvimento privado e depuração.
+
+Além disso, o ASF mantém a validação manual e publica as somas de verificação de compilação independentes do GitHub, um servidor remoto do ASF, como medida adicional de segurança. Esta etapa é obrigatória para que ASFs existentes considerem a liberação como um candidato válido para a funcionalidade de atualização automática.

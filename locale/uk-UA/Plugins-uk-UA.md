@@ -1,27 +1,27 @@
 # Плаґіни
 
-ASF має підтримку для користувацьких плагінів, які можуть бути завантажені протягом роботи. Plugins allow you to customize ASF behaviour, for example by adding custom commands, custom trading logic or whole integration with third-party services and APIs.
+ASF має підтримку для користувацьких плагінів, які можуть бути завантажені протягом роботи. Плагіни дозволяють вам налаштувати поведінку ASF, наприклад, додавши власні команди, власну торговельну логіку або всю інтеграцію із сторонніми сервісами та API.
 
-This page describes ASF plugins from users perspective - explanation, usage and likewise. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Ця сторінка описує плагіни ASF з погляду користувачів — пояснення, використання і таке ж. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
 
 ---
 
 ## Використання
 
-ASF loads plugins from `plugins` directory located in your ASF folder. It's a recommended practice (which becomes mandatory with plugin auto-updates) to maintain a dedicated directory for each plugin that you want to use, which can be based off its name, such as `MyPlugin`. Doing so will result in the final tree structure of `plugins/MyPlugin`. Finally, all binary files of the plugin should be put inside that dedicated folder, and ASF will properly discover and use your plugin after restart.
+ASF завантажує плагіни з `плагінів` у вашій теці ASF. Це рекомендована практика (яка стає обов'язковою для автооновлення плагінів) для збереження виділеного каталогу для кожного плагіна, який ви хочете використовувати, який може бути базовий на основі його імені, наприклад `MyPlugin`. Це призведе до остаточної структури дерева `плагінів MyPlugin`. Нарешті, всі двійкові файли плагіна повинні бути поміщені всередині цієї окремої теки, і ASF буде належним чином виявляти та використовувати ваш плагін після перезапуску.
 
-Usually plugin developers will publish their plugins in form of a `zip` file with binaries inside, which means that you should unpack that zip file to its own dedicated subdirectory inside `plugins` directory.
+Зазвичай, розробники плагінів публікують свої плагіни у вигляді `zip` файлу з двійковими файлами всередині, що значить, що вам потрібно розпакувати цей zip-файл на свій окремий підкаталог всередині каталогу `плагінів`.
 
-If the plugin was loaded successfully, you'll see its name and version in your log. You should consult your plugin developers in case of questions, issues or usage related to the plugins that you've decided to use.
+Якщо плагін був успішно завантажений, ви побачите його ім'я та версію у журналі. Ви повинні звернутися з розробниками плагінів у разі запитань, проблем або використання, пов'язаних з плагінами, які ви вирішували використовувати.
 
 You can find some featured plugins in our **[third-party](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** section.
 
-**Please note that ASF plugins could be malicious**. You should always ensure that you're using plugins made by developers that you can trust, even those from the third-party section above. ASF developers can no longer guarantee you usual ASF benefits (such as lack of malware or being VAC-free) if you decide to use any custom plugins. You need to understand that plugins have full control over ASF process once loaded, due to that we're also unable to support setups that utilize custom plugins, since you're no longer running vanilla ASF code.
+**Please note that ASF plugins could be malicious**. Ви повинні завжди бути впевнені, що ви використовуєте плагіни, зроблені розробниками, які ви можете довіряти, навіть ті, що знаходяться з третьої секції вище. Розробники ASF більше не можуть гарантувати вам звичні переваги ASF (такі як відсутність шкідливих програм чи без VAC-free) якщо ви вирішите використовувати будь-які користувацькі плагіни. Вам необхідно зрозуміти, що плагіни мають повний контроль над процесом ASF після завантаження, через це ми також не в змозі підтримати установки, які використовують користувацькі плагіни, бо ви більше не використовуєте оригінальний код ASF.
 
 ---
 
 ## Сумісність
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. This is because OS-specific variant comes only with core functionality required for ASF itself, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
+Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Це тому, що варіант для конкретної ОС подається лише з функціями базового функціоналу для ASF і ваш плагін може вимагати частини, що не входять до головного обсягу ASF, що є несумісними з обрізаними збірками для конкретної ОС.
 
-In general, when using third-party plugins, we recommend using ASF generic variant for maximum compatibility. However, not all plugins may require it - please refer to your plugin's information in order to find out whether you need to use generic ASF variant or not.
+Загалом, коли використовуються сторонні плагіни, ми рекомендуємо використовувати універсальний варіант ASF для максимальної сумісності. Проте, не всі плагіни можуть вимагати цього – будь ласка, зверніться до інформації вашого плагіна, щоб дізнатися, чи потрібно вам користуватися універсальним варіантом ASF, чи ні.

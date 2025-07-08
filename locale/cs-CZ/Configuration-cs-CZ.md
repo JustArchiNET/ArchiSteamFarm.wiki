@@ -1,77 +1,77 @@
 # Konfigurace
 
-This page is dedicated for ASF configuration. It serves as a complete documentation of `config` directory, allowing you to tune ASF to your needs.
+Tato stránka je určena pro konfiguraci ASF. Slouží jako úplná dokumentace adresáře `config` , která vám umožní přizpůsobit ASF vašim potřebám.
 
-* **[Introduction](#introduction)**
-* **[Web-based ConfigGenerator](#web-based-configgenerator)**
-* **[ASF-ui configuration](#asf-ui-configuration)**
-* **[Manual configuration](#manual-configuration)**
+* **[Úvod](#introduction)**
+* **[Webový konfigurační generátor](#web-based-configgenerator)**
+* **[ASF-ui konfigurace](#asf-ui-configuration)**
+* **[Ruční konfigurace](#manual-configuration)**
 * **[Globální konfigurace](#global-config)**
 * **[Konfigurace bota](#bot-config)**
 * **[Struktura souboru](#file-structure)**
-* **[JSON mapping](#json-mapping)**
-* **[Compatibility mapping](#compatibility-mapping)**
-* **[Configs compatibility](#configs-compatibility)**
-* **[Auto-reload](#auto-reload)**
+* **[Mapování JSON](#json-mapping)**
+* **[Mapování kompatibility](#compatibility-mapping)**
+* **[Konfigurace kompatibility](#configs-compatibility)**
+* **[Automatické znovunačtení](#auto-reload)**
 
 ---
 
-## Introduction
+## Úvod
 
-ASF configuration is divided into two major parts - global (process) configuration, and configuration of every bot. Every bot has its own bot configuration file named `BotName.json` (where `BotName` is the name of the bot), while global ASF (process) configuration is a single file named `ASF.json`.
+ASF konfigurace je rozdělena do dvou hlavních částí - globální (procesní) konfigurace a konfigurace každého bota. Každý bot má vlastní konfigurační soubor bota s názvem `BotName. syn` (kde `BotName` je název bota), zatímco globální ASF (proces) konfigurace je jeden soubor s názvem `ASF. syn`.
 
-A bot is a single steam account that is taking part in ASF process. In order to work properly, ASF needs at least **one** defined bot instance. There is no process-enforced limit of bot instances, so you can use as many bots (steam accounts) as you want to.
+Bot je jeden párový účel, který se účastní procesu ASF. Aby ASF správně fungoval, potřebuje alespoň **jednu** definovanou instanci. Neexistuje žádný limit položek vynuceného procesem, takže můžete použít tolik botů (Steam účet), kolik chcete.
 
-ASF is using **[JSON](https://en.wikipedia.org/wiki/JSON)** format for storing its config files. It's human-friendly, readable and very universal format in which you can configure the program. Don't worry though, you don't need to know JSON in order to configure ASF. I just mentioned it in case you'd already want to mass-create ASF configs with some sort of bash script.
+ASF používá formát **[JSON](https://en.wikipedia.org/wiki/JSON)** pro ukládání svých konfiguračních souborů. Je to lidsky přívětivé, čitelné a velmi univerzální formát, ve kterém můžete konfigurovat program. Nebojte se však, nemusíte znát JSON, abyste mohli konfigurovat ASF. Právě jsem to zmínil v případě, že byste již chtěli mas-vytvořit ASF konfigurace s nějakým bash skriptem.
 
-Configuration can be done in several ways. You can use our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**, which is a local app independent of ASF. You can use our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC frontend for configuration done directly in ASF. Lastly, you can always generate config files manually, as they follow fixed JSON structure specified below. We'll explain shortly the available options.
-
----
-
-## Web-based ConfigGenerator
-
-The purpose of our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** is to provide you with a friendly frontend that is used for generating ASF configuration files. Web-based ConfigGenerator is 100% client-based, which means that the details you're inputting are not being sent anywhere, but processed locally only. This guarantees security and reliability, as it can even work **[offline](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** if you'd like to download all the files and run `index.html` in your favourite browser.
-
-Web-based ConfigGenerator is verified to run properly on Chrome and Firefox, but it should work properly in all most popular javascript-enabled browsers.
-
-The usage is quite simple - select whether you want to generate `ASF` or `Bot` config by switching to proper tab, ensure that chosen version of config file matches your ASF release, then input all details and hit "download" button. Move this file to ASF `config` directory, overwriting existing files if needed. Repeat for all eventual further modifications and refer to the rest of this section for explanation of all available options to configure.
+Konfiguraci lze provést několika způsoby. Můžete použít náš **[Webový ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**, což je místní aplikace nezávislá na ASF. Můžete použít naši **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC frontend pro konfiguraci provedenou přímo v ASF. Konečně můžete vždy generovat konfigurační soubory ručně, protože postupují podle opravené struktury JSON uvedené níže. Brzy vysvětlíme dostupné možnosti.
 
 ---
 
-## ASF-ui configuration
+## Webový konfigurační generátor
 
-Our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC interface allows you to configure ASF as well, and is superior solution for reconfiguring ASF after generating the initial configs due to the fact that it can edit the configs in-place, as opposed to Web-based ConfigGenerator which generates them statically.
+Účelem našeho **[Webového konfiguračního generátoru](https://justarchinet.github.io/ASF-WebConfigGenerator)** je poskytnout vám přátelské rozhraní, které se používá pro generování konfiguračních souborů ASF. Webový konfigurační generátor je stoprocentně založen na klientech, což znamená, že detaily, které vkládáte, se nikde neodesílají, ale zpracovávají pouze lokálně. To zaručuje bezpečnost a spolehlivost, protože může fungovat i **[offline](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** , pokud chcete stáhnout všechny soubory a spustit `index. tml` ve vašem oblíbeném prohlížeči.
 
-In order to use ASF-ui, you must have our **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface enabled itself. `IPC` is enabled by default, therefore you can access it right away, as long as you didn't disable it yourself.
+Webový generátor konfigurací je ověřen správným spuštěním na prohlížečích Chrome a Firefox, ale měl by fungovat správně ve všech nejpopulárnějších prohlížečích javascript.
 
-After launching the program, simply navigate to ASF's **[IPC address](http://localhost:1242)**. If everything worked properly, you can change ASF configuration from there as well.
+Použití je poměrně jednoduché - vyberte zda chcete vygenerovat konfiguraci `ASF` nebo `Bot` přepnutím na správnou záložku, ujistěte se, že vybraná verze konfiguračního souboru odpovídá vaší verzi ASF, poté vložte všechny podrobnosti a stiskněte tlačítko "download". Přesuňte tento soubor do adresáře ASF `config` a v případě potřeby přepište existující soubory. Pro všechny další případné změny opakujte a pro vysvětlení všech dostupných možností nastavení se podívejte na zbytek tohoto oddílu.
 
 ---
 
-## Manual configuration
+## ASF-ui konfigurace
 
-In general we strongly recommend using either our ConfigGenerator or ASF-ui, as it's much easier and ensures you won't make a mistake in the JSON structure, but if for some reason you don't want to, then you can also create proper configs manually. Check JSON examples below for a good start in proper structure, you can copy the content into a file and use it as a base for your config. Since you're not using any of our frontends, ensure that your config is **[valid](https://jsonlint.com)**, as ASF will refuse to load it if it can't be parsed. Even if it's a valid JSON, you also have to ensure that all the properties have the proper type, as required by ASF. For proper JSON structure of all available fields, refer to **[JSON mapping](#json-mapping)** section and our documentation below.
+Naše rozhraní **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC vám umožňuje také konfigurovat ASF. a je nadřazené řešení pro změnu konfigurace ASF po vygenerování počátečních konfigurací vzhledem k tomu, že může upravovat konfigurace na místě, na rozdíl od webového konfiguračního generátoru, který je staticky generuje.
+
+Abyste mohli používat ASF-ui, musíte mít vlastní **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**. `IPC` je ve výchozím nastavení povoleno, proto k němu můžete přistupovat okamžitě, pokud jste jej sami nezakázali.
+
+Po spuštění programu jednoduše přejděte na ASF adresu **[IPC](http://localhost:1242)**. Pokud vše funguje správně, můžete také změnit konfiguraci ASF.
+
+---
+
+## Ruční konfigurace
+
+Obecně důrazně doporučujeme použití našeho generátoru konfigurací nebo ASF-ui, jak je to mnohem snazší a zajistí, že se neuděláte chybu ve struktuře JSON, ale pokud z nějakého důvodu nechcete, můžete také vytvořit správné konfigurace ručně. Podívejte se na příklady JSON níže pro dobrý začátek ve správné struktuře, můžete zkopírovat obsah do souboru a použít jej jako základ pro konfiguraci. Protože nepoužíváte žádnou z našich stránek, ujistěte se, že vaše konfigurace je **[platná](https://jsonlint.com)**protože aplikace ASF ji odmítne načíst, pokud ji nelze analyzovat. I když je to platný JSON, musíte také zajistit, aby všechny vlastnosti měly správný typ, jak vyžaduje ASF. Pro správnou strukturu JSON všech dostupných polí, viz **[JSON mapování](#json-mapping)** a naše dokumentace níže.
 
 ---
 
 ## Globální konfigurace
 
-Global config is located in `ASF.json` file and has following structure:
+Global config se nachází v `ASF.json` souboru a má následující strukturu:
 
 ```json
 {
     "AutoRestart": true,
     "Blacklist": [],
-    "CommandPrefix": "!",
+    "CommandPrefix": "! ,
     "ConfirmationsLimiterDelay": 10,
     "ConnectionTimeout": 90,
-    "CurrentCulture": null,
+    "Aktuální kultura": null,
     "Debug": false,
     "DefaultBot": null,
     "FarmingDelay": 15,
     "FilterBadBots": true,
     "GiftsLimiterDelay": 1,
-    "Headless": false,
+    "Bez hlavy": false,
     "IdleFarmingPeriod": 8,
     "InventoryLimiterDelay": 4,
     "IPC": true,
@@ -82,7 +82,7 @@ Global config is located in `ASF.json` file and has following structure:
     "MaxFarmingTime": 10,
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
-    "OptimizationMode": 0,
+    "Optimalizace Mode": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
@@ -100,306 +100,306 @@ Global config is located in `ASF.json` file and has following structure:
 
 ---
 
-All options are explained below:
+Všechny možnosti jsou vysvětleny níže:
 
-### `AutoRestart`
+### `Automatický restart`
 
-`bool` type with default value of `true`. This property defines if ASF is allowed to perform a self-restart when needed. There are a few events that will require from ASF a self-restart, such as ASF update (done with `UpdatePeriod` or `update` command), as well as `ASF.json` config edit, `restart` command and likewise. Typically, restart includes two parts - creating new process, and finishing current one. Most users should be fine with it and keep this property with default value of `true`, however - if you're running ASF through your own script and/or with `dotnet`, you may want to have full control over starting the process, and avoid a situation such as having new (restarted) ASF process running somewhere silently in the background, and not in the foreground of the script, that exited together with old ASF process. This is especially important considering the fact that new process will no longer be your direct child, which would make you unable e.g. to use standard console input for it.
+`bool` type with default value of `true`. Tato vlastnost definuje, zda ASF může v případě potřeby provést automatický restart. Existuje několik událostí, které budou od ASF vyžadovat vlastní restart, jako je aktualizace ASF (provedena pomocí `UpdatePeriod` nebo `aktualizovat příkaz` ) a `ASF. syn` konfigurace, `restartujte` příkaz a podobně. Restartovat obvykle obsahuje dvě části - vytvoření nového procesu a dokončení aktuální. Většina uživatelů by měla být v pořádku a zachovat tuto vlastnost s výchozí hodnotou `true`, Nicméně, pokud používáte ASF skrz svůj vlastní skript a/nebo `dotnet`, možná budete chtít mít plnou kontrolu nad zahájením procesu, a vyhýbat se situaci, kdy nový (restarturový) proces ASF probíhá někde v pozadí, a nikoli v popředí skriptu, který prošel spolu se starým procesem ASF. To je obzvláště důležité vzhledem ke skutečnosti, že nový proces již nebude Vaším přímým dítětem, což by vás přimělo k tomu, abyste nemohli. . použít pro něj standardní vstup konzoly.
 
-If that's the case, this property if specially for you and you can set it to `false`. However, keep in mind that in such case **you** are responsible for restarting the process. This is somehow important as ASF will only exit instead of spawning new process (e.g. after update), so if there is no logic added by you, it'll simply stop working until you start it again. ASF always exits with proper error code indicating success (zero) or non-success (non-zero), this way you're able to add proper logic in your script which should avoid auto-restarting ASF in case of failure, or at least make a local copy of `log.txt` for further analysis. Also keep in mind that `restart` command will always restart ASF regardless of how this property is set, as this property defines default behaviour, while `restart` command always restarts the process. Unless you have a reason to disable this feature, you should keep it enabled.
-
----
-
-### `Blacklist`
-
-`ImmutableHashSet<uint>` type with default value of being empty. As the name suggests, this global config property defines appIDs (games) that will be entirely ignored by automatic ASF farming process. Unfortunately Steam loves to flag summer/winter sale badges as "available for cards drop", which confuses ASF process by making it believe that it's a valid game that should be farmed. If there was no any kind of blacklist, ASF would eventually "hang" at farming a game which is in fact not a game, and wait infinitely for cards drop that will not happen. ASF blacklist serves a purpose of marking those badges as not available for farming, so we can silently ignore them when deciding what to farm, and not fall into the trap.
-
-ASF includes two blacklists by default - `SalesBlacklist`, which is hardcoded into the ASF code and not possible to edit, and normal `Blacklist`, which is defined here. `SalesBlacklist` is updated together with ASF version and typically includes all "bad" appIDs at the time of release, so if you're using up-to-date ASF then you do not need to maintain your own `Blacklist` defined here. The main purpose of this property is to allow you blacklisting new, not-known at the time of ASF release appIDs, which should not be farmed. Hardcoded `SalesBlacklist` is being updated as fast as possible, therefore you're not required to update your own `Blacklist` if you're using latest ASF version, but without `Blacklist` you'd be forced to update ASF in order to "keep running" when Valve releases new sale badge - I don't want to force you to use latest ASF code, therefore this property is here to allow you "fixing" ASF yourself if you for some reason don't want to, or can't, update to new hardcoded `SalesBlacklist` in new ASF release, yet you want to keep your old ASF running. Unless you have a **strong** reason to edit this property, you should keep it at default.
-
-If you're looking for bot-based blacklist instead, take a look at `fb`, `fbadd` and `fbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+Pokud je tomu tak, tato vlastnost, pokud je speciálně pro vás a můžete ji nastavit na `false`. Ale mějte na paměti, že v takovém případě **jste** zodpovědní za restartování procesu. To je nějakým způsobem důležité, protože ASF skončí pouze místo toho, aby se vytvořil nový proces (např. Po aktualizaci), takže pokud jste nepřidali žádnou logiku, jednoduše přestane pracovat dokud ji nespustíte. ASF vždy končí řádným chybovým kódem označujícím úspěch (nula) nebo neúspěch (nenulová), tímto způsobem můžete do vašeho skriptu přidat správnou logiku, která by se v případě selhání měla vyhnout automatickému restartování ASF, nebo alespoň vytvořit místní kopii `záznamu. xt` pro další analýzu. Také mějte na paměti, že `restartuj` příkaz vždy restartuje ASF bez ohledu na to, jak je tato vlastnost nastavena, protože tato vlastnost definuje výchozí chování, zatímco `restartuje` příkaz vždy restartuje proces. Pokud nemáte důvod tuto funkci zakázat, měli byste ji ponechat v zapnutí.
 
 ---
 
-### `CommandPrefix`
+### `Černá listina`
 
-`string` type with default value of `!`. This property specifies **case-sensitive** prefix used for ASF **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. In other words, this is what you need to prepend to each ASF command in order to make ASF listen to you. It's possible to set this value to `null` or empty in order to make ASF use no command prefix, in which case you input commands with their plain identifiers. However, doing so will potentially decrease ASF's performance as ASF is optimized to not parse message further if it doesn't start with `CommandPrefix` - if you intentionally decide to not use it, ASF will be forced to read all messages and respond to them, even if they're not ASF commands. Therefore it's recommended to keep using some `CommandPrefix`, such as `/` if you don't like default value of `!`. For consistency, `CommandPrefix` affects the entire ASF process. Unless you have a reason to edit this property, you should keep it at default.
+`ImmutableHashSet<uint>` type with default value of be prázdný. Jak napovídá název, tato globální vlastnost konfigurace definuje aplikace (hery), které budou automaticky ASF farmářským procesem zcela ignorovány. Bohužel, Steam miluje vlajku léta/zimní prodejní odznaky jako "k dispozici pro shození karet", který zmatuje proces ASF tím, že se domnívá, že je to platná hra, která by měla být chována. Pokud by neexistovala nějaká černá listina, ASF by nakonec "visel" na farmě hru, která ve skutečnosti není hrou, a počkejte nekonečně na upuštění karet, k čemuž nedojde. černá listina ASF slouží k označení těchto průkazů za nedostupné pro účely chovu, abychom je mohli při rozhodování o tom, co chovat a nespadnout do pasti, mohli tiše ignorovat.
 
----
+ASF ve výchozím nastavení obsahuje dvě černé listiny - `SalesBlacklist`, který je pevně kódován do kódu ASF a není možné upravit, a normální `Blacklist`, což je definováno zde. `SalesBlacklist` je aktualizován společně s ASF verzí a v době vydání obvykle obsahuje všechny "špatné" aplikace, takže pokud používáte aktuální ASF, nemusíte udržovat vlastní `Blacklist` definovaný. Hlavním účelem této vlastnosti je umožnit vytvoření nové černé listiny v době vydání aplikace ASF, která by neměla být zachována. Hardcoded `SalesBlacklist` je aktualizován co nejrychleji, proto nemusíte aktualizovat svůj vlastní `Černou listinu` , pokud používáte nejnovější verzi ASF, ale bez `Blacklist` byste byli nuceni aktualizovat ASF pro "pokračovat v běhu", když Valve uvolní nový prodejní odznak - nechci vás nutit používat nejnovější ASF kód, proto je zde tato vlastnost, která vám umožní "opravit" aplikaci ASF sama, pokud z nějakého důvodu nechcete nebo nemůžete, aktualizujte na nový tvrdý kód `SalesBlacklist` v nové verzi ASF, přesto chcete zachovat svůj starý ASF běh. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
-### `ConfirmationsLimiterDelay`
-
-`byte` type with default value of `10`. ASF will ensure that there will be at least `ConfirmationsLimiterDelay` seconds in between of two consecutive 2FA confirmations fetching requests to avoid triggering rate-limit - those are being used by **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** during e.g. `2faok` command, as well as on as-needed basis when performing various trading-related operations. Default value was set based on our tests and should not be lowered if you don't want to run into issues. Unless you have a **strong** reason to edit this property, you should keep it at default.
+Pokud namísto toho hledáte černou listinu založenou na botách, podívejte se na `fb`, `fbadd` a `fbrm` **[příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
 ---
 
-### `ConnectionTimeout`
+### `Prefix příkazu`
 
-`byte` type with default value of `90`. This property defines timeouts for various network actions done by ASF, in seconds. In particular, `ConnectionTimeout` defines timeout in seconds for HTTP and IPC requests, `ConnectionTimeout / 10` defines maximum number of failed heartbeats, while `ConnectionTimeout / 30` defines number of minutes we allow for initial Steam network connection request. Default value of `90` should be fine for majority of people, however, if you have rather slow network connection or PC, you may want to increase this number to something higher (like `120`). Keep in mind that bigger values will not magically fix slow or even inaccessible Steam servers, so we shouldn't infinitely wait for something that won't happen and simply try again later. Setting this value too high will result in excessive delay in catching network issues, as well as in decrease of overall performance. Setting this value too low will decrease overall stability and performance as well, as ASF will abort valid request still being parsed. Therefore setting this value lower than default has no advantage in general, as Steam servers tend to be super slow from time to time, and could require more time for parsing ASF requests. Default value is a balance between believing that our network connection is stable, and doubting in Steam network to handle our request in given timeout. If you want to detect issues sooner and make ASF reconnect/respond faster, default value should do (or very slightly below, like `60`, making ASF less patient). If you instead notice that ASF is running into network issues, such as failing requests, heartbeats being lost or connection to Steam interrupted, it probably makes sense to increase this value if you're sure that it's **not** caused by your network, but by Steam itself, as increasing timeouts makes ASF more "patient" and not deciding to reconnect right away.
-
-An example situation that may require increase of this property is letting ASF to deal with a very huge trade offers that can take good 2+ minutes to be fully accepted and handled by Steam. By increasing default timeout, ASF will be more patient and wait longer before deciding that the trade is not going through and abandon the initial request.
-
-Another situation could be caused by very slow machine or internet connection that requires more time to handle the data being transmitted. This is pretty rare condition, as the CPU/network bandwidth is almost never a bottleneck, but still a possibility worth mentioning.
-
-In short, default value should be decent for most cases, but you may want to increase it if needed. Still, going far above the default value doesn't make much sense either, since bigger timeouts won't magically fix inaccessible Steam servers. Unless you have a reason to edit this property, you should keep it at default.
+`string` type with default value of `!`. Tato vlastnost specifikuje **case sensitive** prefix pro ASF **[příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Jinými slovy, toto je to, co potřebujete k každému příkazu ASF přidat, abyste vám ASF naslouchali. Je možné nastavit tuto hodnotu na `null` nebo prázdnou, aby ASF nepoužívala žádné prefixy příkazu, v tom případě zadáte příkazy s jejich jednoduchými identifikátory. Ovšem tak potenciálně sníží výkon ASF, protože ASF je optimalizován tak, aby dále neanalyzoval zprávu, pokud nezačne s `CommandPrefixem` - pokud se rozhodnete ji nepoužít, ASF bude nucen číst všechny zprávy a reagovat na ně, i když to nejsou příkazy ASF. Proto je doporučeno pokračovat v používání `CommandPrefix`, například `/` pokud se vám nelíbí výchozí hodnota `!`. `CommandPrefix` ovlivňuje celý proces ASF. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `CurrentCulture`
+### `PotvrzeníLimiterDelay`
 
-`string` type with default value of `null`. By default ASF attempts to use your operating system language, and will prefer to use translated strings in that language if available. This is possible thanks to our community that tries to **[localize](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** ASF in all most popular languages. If for some reason you don't want to use your OS native language, you can use this config property to pick any valid language you'd want to use instead. For a list of all available cultures, please visit **[MSDN](https://msdn.microsoft.com/en-us/library/cc233982.aspx)** and look for `Language tag`. It's nice to note that ASF accepts both specific cultures, such as `"en-GB"`, but also neutral ones, such as `"en"`. Specifying current culture will also affect other culture-specific behaviour, such as currency/date format and alike. Please note that you may need additional font/language packs for displaying language-specific characters properly, if you picked non-native culture that makes use of them. Typically you want to make use of this config property if you prefer ASF in English instead of your native language.
+`byte` type with default value of `10`. ASF zajistí, že budou existovat alespoň `ConfirmationsLimiterDelay` vteřin mezi dvěma po sobě jdoucími 2FA potvrzenými požadavky, aby se zabránilo spuštění limitu rychlosti - ty jsou používány **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** během e. . `2faok` velení, stejně jako podle potřeby, při provádění různých operací souvisejících s obchodováním. Výchozí hodnota byla nastavena na základě našich testů a neměla by být snížena, pokud nechcete běžet do problémů. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
+
+---
+
+### `Časový limit připojení`
+
+`byte` type with default value of `90`. Tato vlastnost definuje časové limity pro různé akce sítě provedené ASF v sekundách. `ConnectionTimeout` definuje časový limit v sekundách pro HTTP a IPC požadavky, `ConnectionTimeout / 10` definuje maximální počet selhání služby heartbeats, zatímco `ConnectionTimeout / 30` definuje počet minut, povolujeme počáteční požadavek na připojení k síti Steam. Výchozí hodnota `90` by měla být v pořádku pro většinu lidí, ale pokud máte poměrně pomalé připojení k síti nebo PC, možná budete chtít zvýšit toto číslo na něco vyšší (jako `120`). Mějte na paměti, že větší hodnoty nebudou magicky opravovat pomalé, nebo dokonce nedostupné servery Steamu, takže bychom neměli nekonečně čekat na něco, co se nestane, a prostě to zkuste znovu později. Nastavení této hodnoty bude mít za následek nadměrné zpoždění při chytání síťových problémů a také snížení celkového výkonu. Nastavení této hodnoty příliš nízké sníží celkovou stabilitu a výkon, protože ASF přeruší platný požadavek, který je stále analyzován. Stanovení této hodnoty nižší, než je výchozí hodnota, proto nemá žádnou výhodu obecně. protože Steam servery bývají čas od času super pomalu a mohou vyžadovat více času na zpracování požadavků ASF. Výchozí hodnota je rovnováha mezi přesvědčením, že naše síťové připojení je stabilní, a pochybnostmi v síti Steam při vyřizování našeho požadavku v daném časovém limitu. Pokud chcete rozpoznat problémy dříve a urychlit připojení a reakci aplikace ASF, výchozí hodnota by měla udělat (nebo velmi mírně níže, jako `60`, což ASF sníží pacienta). Pokud si naopak všimnete, že ASF běží v síťových problémech, jako například v případě nevyřešených žádostí, ztráta srsti nebo přerušení připojení ke Steamu, pravděpodobně má smysl zvýšit tuto hodnotu, pokud jste si jisti, že je to **ne** způsobeno vaší sítí, ale samotným Steamem, protože kvůli rostoucímu časovému limitu se ASF stává "pacientovou" a ne se ihned rozhodnout se znovu připojit.
+
+Příkladem situace, která může vyžadovat zvýšení této nemovitosti, je umožnit ASF vypořádat se s velmi velkými obchodními nabídkami, které mohou trvat 2 + minuty, než je Steam plně přijme a bude s nimi nakládat. Zvýšením výchozího časového limitu ASF bude trpělivější a čeká déle, než se rozhodne, že obchod neproběží a původní žádost se vzdá.
+
+Další situaci by mohlo zapříčinit velmi pomalý stroj nebo internetové připojení, které vyžaduje více času na zpracování předávaných údajů. Jedná se o poměrně vzácný stav, protože CPU/síť téměř nikdy není úzkým místem, ale stále stojí za zmínku.
+
+Stručně řečeno, výchozí hodnota by měla být pro většinu případů přiměřená, ale v případě potřeby ji budete chtít zvýšit. Ani zdaleka nad výchozí hodnotou však nedává velký smysl, protože větší časová lhůta nebude magicky opravovat nedostupné Steam servery. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
+
+---
+
+### `Současná kultura`
+
+Typ `string` s výchozí hodnotou `null`. Ve výchozím nastavení se ASF pokouší použít váš operační systémový jazyk a bude raději používat přeložené řetězce v tomto jazyce, pokud jsou k dispozici. To je možné díky naší komunitě, která se snaží **[lokalizovat](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** ASF ve všech nejpopulárnějších jazycích. Pokud z nějakého důvodu nechcete používat svůj rodný jazyk operačního systému, můžete použít tuto vlastnost konfigurace, abyste si vybrali platný jazyk, který chcete použít. Pro seznam všech dostupných kultur navštivte **[MSDN](https://msdn.microsoft.com/en-us/library/cc233982.aspx)** a vyhledejte `Language tag`. Je hezké poznamenat, že ASF přijímá obě specifické kultury, jako je `"en-GB"`. ale také neutrální, jako je `"en"`. Upřesnění současné kultury ovlivní také jiné chování specifické pro kulturu, jako je formát měny/data a podobně. Vezměte prosím na vědomí, že budete potřebovat další balíčky písem a jazyků pro zobrazení znaků specifických pro daný jazyk, pokud jste si vybrali nepůvodní kulturu, která je používá. Typically you want to use of this config property if you prefer ASF in Czech instead of your native language.
 
 ---
 
 ### `Ladění`
 
-`bool` type with default value of `false`. This property defines if process should run in debug mode. When in debug mode, ASF creates a special `debug` directory next to the `config`, which keeps track of whole communication between ASF and Steam servers. Debug information can help spotting nasty issues related to networking and general ASF workflow. In addition to that, some program routines will be far more verbose, such as `WebBrowser` stating exact reason why some requests are failing - those entries are written to normal ASF log. **You should not run ASF in Debug mode, unless asked by developer**. Running ASF in debug mode **decreases performance**, **affects stability negatively** and is **far more verbose in various places**, so it should be used **only** intentionally, in short-run, for debugging particular issue, reproducing the problem or getting more info about a failing request, and alike, but **not** for normal program execution. You will see **a lot** of new errors, issues, and exceptions - make sure that you have a decent knowledge about ASF, Steam and its quirks if you decide to analyze all of that yourself, as not everything is relevant.
+`bool` type with default value of `false`. Tato vlastnost definuje, zda by měl proces běžet v režimu ladění. When in debug mode, ASF creates a special `debug` directory next to the `config`, which keeps track of whole communication between ASF and Steam servers. Ladící informace mohou pomoci odhalit ošklivé problémy týkající se vytváření sítí a obecného postupu ASF. Kromě toho některé programy budou mnohem více verbální jako `WebBrowser` uvádí přesný důvod, proč některé požadavky selhávají - tyto záznamy jsou zapsány do normálního ASF logu. **Neměli byste spouštět ASF v režimu ladění, pokud jste jej nedotázali vývojář**. Spuštění ASF v režimu ladění **snižuje výkon**, **negativně ovlivňuje stabilitu** a je **mnohem více na různých místech**, aby měl být používán pouze **záměrně a v krátkodobém horizontu pouze** pro ladění konkrétního problému, reprodukovat problém nebo získat více informací o selhávajícím požadavku a stejně tak **ne** pro normální spuštění programu. Uvidíte **hodně** nových chyb, úkolů, a výjimky - ujistěte se, že máte slušné znalosti o ASF, Steam a jeho dotazy, pokud se rozhodnete vše analyzovat sám, protože ne všechno je důležité.
 
-**WARNING:** enabling this mode includes logging of **potentially sensitive** information such as logins and passwords that you're using for logging in to Steam (due to network logging). That data is written to both `debug` directory, as well as standard `log.txt` (that is now intentionally much more verbose to log this info). You should not post debug content generated by ASF in any public location, ASF developer should always remind you of sending it to his e-mail, or other secure location. We're not storing, neither making use of those sensitive details, they're written as part of debug routines since their presence could be relevant to the issue that is affecting you. We'd prefer if you didn't alter ASF logging in any way, but if you're worried, you're free to redact those sensitive details appropriately.
+**VAROVÁNÍ:** povolení tohoto režimu zahrnuje logování **potenciálně citlivých** informací, jako jsou přihlášení a hesla, která používáte pro přihlášení do Steamu (kvůli protokolování o síti). Tato data jsou zapsána do adresáře `ladění` i do standardního `. xt` (to je nyní záměrně mnohem více podrobností k logování těchto informací). Neměli byste vkládat ladící obsah generovaný aplikací ASF do žádného veřejného umístění, ASF vývojář by vám měl vždy připomínat odeslání e-mailu nebo jiného zabezpečeného místa. Neukládáme, ani nevyužíváme tyto citlivé detaily, jsou napsány jako součást ladících rutinů, protože jejich přítomnost může být relevantní pro problém, který se vás dotýká. Byli bychom raději, kdybyste nezměnili logování ASF jakýmkoliv způsobem, ale pokud máte obavy, můžete tyto citlivé údaje opravit odpovídajícím způsobem.
 
-> Redacting involves replacing sensitive details, for example with stars. You should refrain from removing sensitive lines entirely, as their pure existence could be relevant and should be preserved.
-
----
-
-### `DefaultBot`
-
-`string` type with default value of `null`. In some scenarios ASF functions with a concept of a default bot responsible for handling something - for example IPC commands or interactive console when you don't specify target bot. This property allows you to choose default bot responsible for handling such scenarios, by putting its `BotName` here. If given bot doesn't exist, or you use a default value of `null`, ASF will pick first registered bot sorted alphabetically instead. Typically you want to make use of this config property if you want to omit `[Bots]` argument in IPC and interactive console commands, and always pick the same bot as the default one for such calls.
+> Čištění zahrnuje nahrazení citlivých detailů, například hvězdami. Měli byste se zdržet úplného odstranění citlivých linií, protože jejich čistá existence by mohla být relevantní a měla by být zachována.
 
 ---
 
-### `FarmingDelay`
+### `Výchozí Bot`
 
-`byte` type with default value of `15`. In order for ASF to work, it will check currently farmed game every `FarmingDelay` minutes, if it perhaps dropped all cards already. Setting this property too low can result in excessive amount of steam requests being sent, while setting it too high can result in ASF still "farming" given title for up to `FarmingDelay` minutes after it's fully farmed. Default value should be excellent for most users, but if you have many bots running, you may consider increasing it to something like `30` minutes in order to limit steam requests being sent. It's nice to note that ASF uses event-based mechanism and checks game badge page on each Steam item dropped, so in general **we don't even need to check it in fixed time intervals**, but as we don't fully trust Steam network - we check game badge page anyway, if we didn't check it through card being dropped event in last `FarmingDelay` minutes (in case Steam network didn't inform us about item dropped or stuff like that). Assuming that Steam network is working properly, decreasing this value **will not improve farming efficiency in any way**, while **increasing network overhead significantly** - it's recommended only to increase it (if needed) from default of `15` minutes. Unless you have a **strong** reason to edit this property, you should keep it at default.
+Typ `string` s výchozí hodnotou `null`. V některých scénářích funkce ASF s koncepcí výchozího bota, který je zodpovědný za zvládnutí něčeho - například IPC příkazy nebo interaktivní konzole, když nespecifikujete cílového bota. Tato vlastnost vám umožňuje zvolit výchozího bota zodpovědného za řešení takových scénářů tak, že sem umístíte `BotName`. Pokud daný bota neexistuje, nebo použijete výchozí hodnotu `null`, ASF místo toho vybere první registrovaný bota seřazený abecedně. Typicky chcete použít tuto vlastnost konfigurace, pokud chcete vynechat `[Bots]` argument v příkazech IPC a interaktivní konzole, a vždy vyberte stejného bota jako výchozí pro takové volání.
+
+---
+
+### `Zpoždění chovu`
+
+`byte` type with default value of `15`. Aby ASF fungoval, zkontroluje aktuálně farmovou zvěř každou `FarmingDelay` minuty, pokud možná všechny karty již vynechá. Příliš nízké nastavení této vlastnosti může mít za následek zaslání nadměrného množství požadavků na páru, zatímco je nastavení příliš vysoké, může mít za následek stále "farmaření" název až do `FarmingDelay` minut po kompletním farmě. Výchozí hodnota by měla být skvělá pro většinu uživatelů, ale pokud máte mnoho botů běžících, můžete zvážit zvýšení na něco jako je `30` minut, aby se omezily posílané požadavky na páru. Je hezké poznamenat, že ASF používá mechanismus založený na událostech a kontroluje stránku s odznakem na každé Steam položce, takže obecně **není třeba ji kontrolovat ani v pevně stanovených časových intervalech**, ale protože plně nevěříme síti Steam - přesto kontrolujeme stránku s odznakem hry, Pokud jsme to neověřili skrze odpojenou kartu v poslední `FarmingDelay` minuty (v případě, že by nás síť Steam neinformovala o položce, která byla upuštěna, nebo o věci, jako je tat). Za předpokladu, že síť Steam funguje správně, snížení této hodnoty **nijak nezlepší účinnost zemědělství**, zatímco **výrazně zvyšuje režijní náklady sítě** - je doporučeno je zvýšit pouze v případě potřeby z výchozí hodnoty `15` minut. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `FilterBadBots`
 
-`bool` type with default value of `true`. This property defines whether ASF will automatically decline trade offers that are received from known and marked bad actors. In order to do that, ASF will communicate with our server on as-needed basis to fetch a list of blacklisted Steam identificators. The bots listed are operated by people that are classified as harmful towards ASF initiative by us, such as those that violate our **[code of conduct](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**, use provided functionality and resources by us such as **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to abuse and exploit other people, or are doing outright criminal activity such as launching DDoS attacks on the server. Since ASF has strong stance on overall fairness, honesty and cooperation between its users in order to make the whole community thrive, this property is enabled by default, and therefore ASF filters bots that we've classified as harmful from services offered. Unless you have a **strong** reason to edit this property, such as disagreeing with our statement and intentionally allowing those bots to operate (including exploiting your accounts), you should keep it at default.
+`bool` type with default value of `true`. Tato vlastnost definuje, zda ASF automaticky odmítne obchodní nabídky, které obdrží od známých a značných špatných aktérů. Za tímto účelem bude ASF komunikovat s naším serverem podle potřeby, aby mohl získat seznam identifikátorů Steam na černé listině. Vyjmenovaní boti provozují lidé, kteří jsou naší iniciativou označováni za škodlivé, jako ty, které porušují náš **[kodex chování](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**, používat poskytovanou funkčnost a zdroje, jako je **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** , abychom zneužívali a zneužívali jiné lidi, nebo provádějí otevřenou trestnou činnost, jako je zahájení útoků DDoS na serveru. Vzhledem k tomu, že ASF má silný postoj k celkové spravedlnosti, poctivosti a spolupráci mezi svými uživateli, aby se zlepšila prosperita celé komunity, Tato vlastnost je ve výchozím nastavení povolena, a proto ASF filtruje boty, které jsme označili za škodlivé z nabízených služeb. Pokud nemáte **silný** důvod pro editaci této vlastnosti, například nesouhlasí s naším prohlášením a záměrně dovolí těmto botům fungovat (včetně využívání vašich účtů), měli byste ho držet ve výchozím nastavení.
 
 ---
 
 ### `GiftsLimiterDelay`
 
-`byte` type with default value of `1`. ASF will ensure that there will be at least `GiftsLimiterDelay` seconds in between of two consecutive gift/key/license handling (redeeming) requests to avoid triggering rate-limit. In addition to that it'll also be used as global limiter for game list requests, such as the one issued by `owns` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` type with default value of `1`. ASF zajistí, že bude existovat alespoň `GiftsLimiterDelay` vteřin mezi dvěma po sobě jdoucími požadavky na dárek/klíč/licenci, aby se zabránilo spuštění limitu rychlosti. Kromě toho bude také použit jako globální limiter pro požadavky na seznam her, jako je příkaz `vlastní` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `Headless`
+### `Bez hlav`
 
-`bool` type with default value of `false`. This property defines if process should run in headless mode. When in headless mode, ASF assumes that it's running on a server or in other non-interactive environment, therefore it will not attempt to read any information through console input. This includes on-demand details (account credentials such as 2FA code, SteamGuard code, password or any other variable required for ASF to operate) as well as all other console inputs (such as interactive command console). In other words, `Headless` mode is equal to making ASF console read-only. This setting is useful mainly for users running ASF on their servers, as instead of asking e.g. for 2FA code, ASF will silently abort the operation by stopping an account. Unless you're running ASF on a server, and you previously confirmed that ASF is able to operate in non-headless mode, you should keep this property disabled. Any user interaction will be denied when in headless mode, and your accounts will not run if they require **any** console input during starting. This is useful for servers, as ASF can abort trying to log onto the account when asked for credentials, instead of waiting (infinitely) for user to provide those.
+`bool` type with default value of `false`. Tato vlastnost definuje, zda by měl proces běžet v bezhlavém režimu. ASF předpokládá, že v režimu bez hlav běží na serveru nebo v jiném neinteraktivním prostředí, se proto nebude pokoušet číst žádné informace prostřednictvím vstupu do konzoly. To zahrnuje detaily na vyžádání (údaje o účtu, jako je kód 2FA, kód SteamGuard, heslo nebo jakákoli jiná proměnná potřebná pro fungování ASF) a všechny ostatní vstupy konzole (např. interaktivní konzole). Jinými slovy, režim `bez hlav` je roven tomu, aby se ASF konzole stala pouze pro čtení. Toto nastavení je užitečné zejména pro uživatele, kteří používají ASF na svých serverech, namísto dotazu. . pro 2FA kód aplikace ASF operaci tiše zruší zastavením účtu. Pokud nepoužíváte ASF na serveru, a dříve jste potvrdili, že ASF je schopen fungovat v režimu bez hlasu, Tato vlastnost by měla být zakázána. Jakákoliv uživatelská interakce bude odepřena v bezhlavém režimu, a vaše účty se nespustí, pokud vyžadují **libovolný** vstup při spuštění. To je užitečné pro servery, protože ASF může přerušit přihlášení na účet, když je požádán o pověření, místo čekání (nekonečně) na to, aby je uživatel poskytl.
 
-Enabling this mode will allow you to supply required console input through other means, i.e. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. If you're not sure how to set this property, leave it with default value of `false`.
+Povolení tohoto režimu vám umožní dodávat požadovaný vstup do konzole jinými prostředky, tj. ASF-ui (ASF API) nebo prostřednictvím **[`vložte`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** příkaz. Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `false`.
 
 ---
 
 ### `IdleFarmingPeriod`
 
-`byte` type with default value of `8`. When ASF has nothing to farm, it will periodically check every `IdleFarmingPeriod` hours if perhaps account got some new games to farm. This feature is not needed when talking about new games we're getting, as ASF is smart enough to automatically check badge pages in this case. `IdleFarmingPeriod` is mainly for situations such as old games we already have having trading cards added. In this case there is no event, so ASF has to periodically check badge pages if we want to have this covered. Value of `0` disables this feature. Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+`byte` type with default value of `8`. Pokud ASF nemá co dělat, bude pravidelně kontrolovat všechny `IdleFarmingPeriod` hodiny, pokud si možná vyúčtuje nějaké nové hry pro zemědělství. Tato funkce není nutná, když hovoříme o nových hrách, které dostáváme, protože ASF je dostatečně chytrý na automatické ověření stránek s odznaky v tomto případě. `IdleFarmingPeriod` slouží především k situacím, jako jsou staré hry, které již byly přidány obchodními kartami. V tomto případě není žádná událost, takže pokud chceme, aby to pokrylo, musí ASF pravidelně kontrolovat stránky s odznaky. Hodnota `0` zakáže tuto funkci. Také zaškrtnout: `ShutdownOnFarmingFinished` v `FarmingPreferences`.
 
 ---
 
-### `InventoryLimiterDelay`
+### `Zpoždění inventáře`
 
-`byte` type with default value of `4`. ASF will ensure that there will be at least `InventoryLimiterDelay` seconds in between of two consecutive web inventory requests to avoid triggering rate-limit - those are being used for example during marking inventory notifications as read, might also be used by third-party plugins fetching inventory of other users. This property is not used for fetching our own inventory, as ASF is using much more efficient internal network call for that, so it'll not affect commands like `loot` or `transfer` in any way. Default value of `4` was set based on marking inventories of over 100 consecutive bot instances, and should satisfy most (if not all) of the users. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. You also may need to increase this value if you're running a lot of bots with a lot of inventory requests, although in this case you should probably try to limit number of those requests instead. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` type with default value of `4`. ASF zajistí, aby mezi dvěma po sobě jdoucími požadavky na webovou inventuru existovaly alespoň `InventoryLimiterDelay` sekundy, aby se zabránilo spuštění limitu sazeb - ty se používají například při označení oznámení inventury jako přečtené, mohou být také použity pluginy třetích stran, které načítají inventář jiných uživatelů. Tato vlastnost se nepoužívá k načítání našeho vlastního seznamu, protože ASF k tomu využívá mnohem účinnější vnitřní síťový požadavek. takže to žádným způsobem neovlivní příkazy jako `loot` nebo `transfer`. Výchozí hodnota `4` byla nastavena na základě označování zásob nad 100 po sobě jdoucích botů, a měla by uspokojit většinu uživatelů (pokud ne všechny). Pokud máte velmi malé množství botů, můžete jej snížit, nebo dokonce změnit na `0` , takže ASF bude ignorovat zpoždění a označit Steam inventáře mnohem rychleji. Buďte však varováni, protože jeho nastavení příliš nízkého **** povede k dočasnému zákazu vaší IP adresy, a to vám zabrání v tom, abyste vůbec mohli volat. Také budete muset zvýšit tuto hodnotu, pokud máte spoustu robotů s mnoha požadavky na inventář, i když v tomto případě byste se raději měli pokusit omezit počet těchto žádostí. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `IPC`
 
-`bool` type with default value of `true`. This property defines if ASF's **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** server should start together with the process. IPC allows for inter-process communication, including usage of **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, by booting a local HTTP server. If you do not intend to use any third-party IPC integration with ASF, including our ASF-ui, you can safely disable this option. Otherwise, it's a good idea to keep it enabled (default option).
+`bool` type with default value of `true`. Tato vlastnost definuje, zda by server **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** měl začít společně s procesem. IPC umožňuje komunikaci mezi procesy, včetně využití **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, spuštěním místního HTTP serveru. Pokud nemáte v úmyslu používat žádnou IPC integraci třetích stran s ASF, včetně našeho ASF-ui, můžete tuto možnost bezpečně zakázat. V opačném případě je dobrý nápad, aby byl povolen (výchozí možnost).
 
 ---
 
 ### `IPCPassword`
 
-`string` type with default value of `null`. This property defines mandatory password for every API call done via IPC and serves as an extra security measure. When set to non-empty value, all IPC requests will require extra `password` property set to the password specified here. Default value of `null` will skip a need of the password, making ASF respect all queries. In addition to that, enabling this option also enables built-in IPC anti-bruteforce mechanism which will temporarily ban given `IPAddress` after sending too many unauthorized requests in a very short time. Unless you have a reason to edit this property, you should keep it at default.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje povinné heslo pro každý API hovor uskutečněný prostřednictvím IPC a slouží jako další bezpečnostní opatření. Pokud je nastaveno na neprázdnou hodnotu, všechny IPC požadavky budou vyžadovat navíc `heslo` nastaveno na zadané heslo. Výchozí hodnota `null` přeskočí potřebu hesla, čímž ASF respektuje všechny dotazy. Kromě toho povolení této možnosti také umožňuje vestavěný IPC anti-bruteforce mechanismus, který dočasně zakáže `IPAddress` poté, co za velmi krátkou dobu odešle příliš mnoho nepovolených požadavků. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `IPCPasswordFormat`
+### `Formát IPCPasswordu`
 
-`byte` type with default value of `0`. This property defines the format of `IPCPassword` property and uses `EHashingMethod` as underlying type. Please refer to **[Security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section if you want to learn more, as you'll need to ensure that `IPCPassword` property indeed includes password in matching `IPCPasswordFormat`. In other words, when you change `IPCPasswordFormat` then your `IPCPassword` should be **already** in that format, not just aiming to be. Unless you know what you're doing, you should keep it with default value of `0`.
+`byte` type with default value of `0`. Tato vlastnost definuje formát vlastnosti `IPCPassword` a jako základní typ používá `EHashingMethod`. Pokud se chcete dozvědět více, podívejte se na **[Security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** . protože budete muset zajistit, aby vlastnost `IPCPassword` skutečně obsahovala heslo ve shodě s `IPCPasswordFormat`. Jinými slovy, když změníte `IPCPasswordFormat` , pak váš `IPCPassword` by měl být **již** v tomto formátu, nezaměřovat se jen na to. Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `0`.
 
 ---
 
 ### `LicenseID`
 
-`Guid?` type with default value of `null`. This property allows our **[sponsors](https://github.com/sponsors/JustArchi)** to enhance ASF with optional features that require paid resources to work. For now, this allows you to make use of **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature in `ItemsMatcher` plugin.
+`Guide?` type with default value of `null`. Tato vlastnost umožňuje našim **[sponzorům](https://github.com/sponsors/JustArchi)** vylepšit ASF s volitelnými funkcemi, které vyžadují placenou práci. Prozatím můžete využít **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** v pluginu `ItemsMatcher`.
 
-While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. See **[this post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** for instructions on how to donate using other methods in order to get a manual license valid for given period.
+Zatímco doporučujeme používat GitHub, protože nabízí měsíční i jednorázové úrovně, stejně jako umožňuje plnou automatizaci a poskytuje vám okamžitý přístup, **také** podporujeme všechny další aktuálně dostupné možnosti daru **[](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Podívejte se na **[tento příspěvek](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** pro pokyny, jak darovat pomocí jiných metod, abyste získali manuální licenci platnou pro dané období.
 
-Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User/Status)**. You'll need to sign in with GitHub for confirming your identity, we ask only for read-only public information, which is your username. `LicenseID` is made out of 32 hexadecimal characters, such as `f6a0529813f74d119982eb4fe43a9a24`.
+Bez ohledu na použitou metodu, pokud jste sponzor ASF, můžete získat licenci **[zde](https://asf.justarchi.net/User/Status)**. Budete se muset přihlásit pomocí GitHub pro potvrzení Vaší totožnosti. Žádáme pouze o veřejné informace pouze pro čtení, což je vaše uživatelské jméno. `LicenseID` je vyroben z 32 hexadecimálních znaků, jako je `f6a0529813f74d119982eb4fe43a9a24`.
 
-**Ensure that you do not share your `LicenseID` with other people**. Since it's issued on personal basis, it might get revoked if it's leaked. If by any chance this happened to you accidentally, you can generate a new one from the same place.
+**Zajistěte, že nesdílíte `LicenseID` s ostatními lidmi**. Vzhledem k tomu, že je vydán na osobním základě, může být odvolán, pokud unikne. Pokud se vám to náhodou stane, můžete vytvořit nový z téhož místa.
 
-Unless you want to enable extra ASF functionalities, there is no need for you to provide the license.
+Pokud nechcete povolit další funkce ASF, není nutné zadávat licenci.
 
 ---
 
-### `LoginLimiterDelay`
+### `LimiterDelay přihlášení`
 
-`byte` type with default value of `10`. ASF will ensure that there will be at least `LoginLimiterDelay` seconds in between of two consecutive connection attempts to avoid triggering rate-limit. Default value of `10` was set based on connecting over 100 bot instances, and should satisfy most (if not all) of the users. You may however want to increase/decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and connect to Steam much faster. Be warned though, as setting it too low while having too many bots **will** result in Steam temporarily banning your IP, and that will prevent you from logging in **at all**, with `InvalidPassword/RateLimitExceeded` error - and that also includes your normal Steam client, not only ASF. Likewise, if you're running excessive number of bots, especially together with other Steam clients/tools using the same IP address, most likely you'll need to increase this value in order to spread logins across longer period of time.
+`byte` type with default value of `10`. ASF zajistí, že bude existovat alespoň `LoginLimiterDelay` vteřin mezi dvěma po sobě jdoucími pokusy o připojení, aby se zabránilo spuštění limitu rychlosti. Výchozí hodnota `10` byla nastavena na základě připojení přes 100 instancí bota a měla by uspokojit většinu uživatelů (pokud ne všechny). Pokud máte velmi malé množství botů, můžete jej zvýšit/snížit, nebo dokonce změnit na `0` , takže ASF bude ignorovat zpoždění a připojit se k Steamu mnohem rychleji. Buďte však varováni, protože nastavení příliš nízké, zatímco budete mít příliš mnoho botů **** způsobí dočasný zákaz vaší IP adresy, a to vám zabrání v přihlášení **ve všech**, s chybou `InvalidPassword/RateLimitExceeded` - a to také zahrnuje vašeho běžného Steam klienta, nejen ASF. Stejně tak pokud používáte příliš velký počet robotů, zejména společně s ostatními klienty/nástroji Steamu, které používají stejnou IP adresu, s největší pravděpodobností budete muset zvýšit tuto hodnotu, aby se mohly přihlásit na delší dobu.
 
-As a side note, this value is also used as load-balancing buffer in all ASF-scheduled actions, such as trades in `SendTradePeriod`. Unless you have a **strong** reason to edit this property, you should keep it at default.
+Tato hodnota se také používá jako vyrovnávací paměť zatížení ve všech akcích naplánovaných ASF, jako jsou obchody v `SendTradePeriod`. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `MaxFarmingTime`
 
-`byte` type with default value of `10`. As you should know, Steam is not always working properly, sometimes weird situations can happen such as our playtime not being recorded, despite of, in fact, playing a game. ASF will allow farming a single game in solo mode for maximum of `MaxFarmingTime` hours, and consider it fully farmed after that period. This is required to not freeze farming process in case of weird situations happening, but also if for some reason Steam released a new badge that would stop ASF from progressing further (see: `Blacklist`). Default value of `10` hours should be enough for dropping all steam cards from one game. Setting this property too low can result in valid games being skipped (and yes, there are valid games taking even up to 9 hours to farm), while setting it too high can result in farming process being frozen. Please note that this property affects only a single game in a single farming session (so after going through entire queue ASF will return to that title), also it's not based on total playtime but internal ASF farming time, so ASF will also return to that title after a restart. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` type with default value of `10`. Jak byste měli vědět, Steam ne vždy pracuje správně, někdy se mohou stát podivné situace, jako například naše hry, které nejsou zaznamenány, a to navzdory hraní hry. ASF umožní chovu jediné zvěře v samostatném režimu maximálně pro `MaxFarmingTime` hodin a po tomto období ho vezmou v úvahu plně farmy. V případě podivných situací je nutné nezmrazit zemědělský proces, ale také pokud Steam z nějakého důvodu uvolnil nový odznak, který by ASF zabránil v dalším postupu (viz: `Blacklist`). Výchozí hodnota `10` hodin by měla být dostatečná pro vypuštění všech parních karet z jedné hry. Nastavení této vlastnosti může vést k přeskočení platných her (a ano, jsou zde platné hry trvající až 9 hodin, přičemž příliš vysoké nastavení může vést k zmrazení zemědělského procesu. Vezměte prosím na vědomí, že tato vlastnost ovlivňuje pouze jednu hru v jediné zemědělské relaci (takže se po procházení celou frontou ASF vrátí do tohoto názvu), také není založen na celkovém objemu, ale interním čase hospodaření ASF, takže se ASF po restartu vrátí do tohoto titulu. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `MaxTradeHoldDuration`
 
-`byte` type with default value of `15`. This property defines maximum duration of trade hold in days that we're willing to accept - ASF will reject trades that are being held for more than `MaxTradeHoldDuration` days, as defined in **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section. This option makes sense only for bots with `TradingPreferences` of `SteamTradeMatcher`, as it doesn't affect `Master`/`SteamOwnerID` trades, neither donations. Trade holds are annoying for everyone, and nobody really wants to deal with them. ASF is supposed to work on liberal rules and help everyone, regardless if on trade hold or not - that's why this option is set to `15` by default. However, if you'd instead prefer to reject all trades affected by trade holds, you can specify `0` here. Please consider the fact that cards with short lifespan are not affected by this option and automatically rejected for people with trade holds, as described in **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section, so there is no need to globally reject everybody only because of that. Unless you have a reason to edit this property, you should keep it at default.
+`byte` type with default value of `15`. Tato vlastnost definuje maximální dobu držení obchodu ve dnech, které jsme ochotni přijmout - ASF odmítne obchody, které jsou drženy déle než `MaxTradeHoldDuration` dny, jak je definováno v části **[obchodování](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**. Tato možnost má smysl pouze pro boty s `TradingPreferences` `SteamTradeMatcher`protože nemá vliv na `Master`/`SteamOwnerID` , neobchoduje ani dary. Obchody jsou pro každého obtěžující a nikdo se s nimi opravdu nechce vypořádat. ASF má pracovat na liberálních pravidlech a pomáhat každému, bez ohledu na to, zda je obchod držen nebo ne - proto je tato možnost ve výchozím nastavení nastavena na `15`. Pokud byste však raději odmítli všechny obchody ovlivněné obchodními podíly, můžete zde zadat `0`. Vezměte prosím v úvahu skutečnost, že karty s krátkou životností nejsou touto možností dotčeny a automaticky odmítnuty pro lidi s držbami, jak je popsáno v oddíle **[obchodování](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** , takže není třeba odmítnout všechny na celém světě jen kvůli tomu. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 
 ---
 
 ### `MinFarmingDelayAfterBlock`
 
-`byte` type with default value of `60`. This property defines minimum amount of time, in seconds, which ASF will wait before resuming cards farming if it got previously disconnected with `LoggedInElsewhere`, which happens when you decide to forcefully disconnect currently-farming ASF by launching a game. This delay exists mainly for convenience and overhead reasons, for example it allows you to restart the game without having to fight with ASF occupying your account again only because playing lock was available for a split second. Due to the fact that reclaiming the session causes `LoggedInElsewhere` disconnect, ASF has to go through whole reconnect procedure, which puts additional pressure on the machine and Steam network, therefore avoiding additional disconnects, if possible, is preferable. By default, this is configured at `60` seconds, which should be enough to allow you restart the game without much hassle. However, there are scenarios when you could be interested in increasing it, for example if your network disconnects often and ASF is taking over too soon, which causes being forced to go through the reconnect process yourself. We allow a maximum value of `255` for this property, which should be enough for all common scenarios. In addition to the above, it's also possible to decrease the delay, or even remove it entirely with a value of `0`, although that is usually not recommended due to reasons stated above. Unless you have a reason to edit this property, you should keep it at default.
+`byte` type with default value of `60`. Tato vlastnost definuje minimální čas v sekundách, které ASF bude čekat před pokračováním v obdělávání karet, pokud bylo dříve odpojeno s `LoggedInElsewhere`, k čemu dochází, když se rozhodnete násilně odpojit současný zemědělský systém ASF spuštěním hry. Toto zpoždění existuje především z důvodů pohodlí a režijních nákladů, například umožňuje restartovat hru, aniž byste museli bojovat s ASF okupací vašeho účtu jen proto, že přehrávání bylo k dispozici po rozdělení sekundy. Vzhledem ke skutečnosti, že vrácení relace způsobí, že `LoggedInElsewhere` odpojí, ASF musí projít celou cestou opětovného připojení, který vyvíjí další tlak na síť strojů a Steamu, a proto je vhodnější vyhnout se dalšímu odpojení, pokud je to možné. Ve výchozím nastavení je nastaveno na `60` vteřin, což by mělo stačit k tomu, abyste mohli restartovat hru bez mnoha potíží. Existují však scénáře, kdy byste se mohli zajímat o jeho zvýšení, například pokud se vaše síť často odpojuje a aplikace ASF přebírá příliš brzy, což způsobí, že bude nuceno procházet procesem opětovného připojení. Pro tuto nemovitost povolujeme maximální hodnotu `255` , což by mělo stačit pro všechny běžné scénáře. Kromě výše uvedeného je také možné snížit zpoždění, nebo jej zcela odeberte s hodnotou `0`, i když se to z výše uvedených důvodů obvykle nedoporučuje. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `OptimizationMode`
+### `Optimalizační režim`
 
-`byte` type with default value of `0`. This property defines optimization mode which ASF will prefer during runtime. Currently ASF supports two modes - `0` which is called `MaxPerformance`, and `1` which is called `MinMemoryUsage`. By default ASF prefers to run as many things in parallel (concurrently) as possible, which enhances performance by load-balancing work across all CPU cores, multiple CPU threads, multiple sockets and multiple threadpool tasks. For example, ASF will ask for your first badge page when checking for games to farm, and then once request arrived, ASF will read from it how many badge pages you actually have, then request each other one concurrently. This is what you should want **almost always**, as the overhead in most cases is minimal and benefits from asynchronous ASF code can be seen even on the oldest hardware with a single CPU core and heavily limited power. However, with many tasks being processed in parallel, ASF runtime is responsible for their maintenance, e.g. keeping sockets open, threads alive and tasks being processed, which can result in increased memory usage from time to time, and if you're extremely constrained by available memory, you may want to switch this property to `1` (`MinMemoryUsage`) in order to force ASF into using as little tasks as possible, and typically running possible-to-parallel asynchronous code in a synchronous manner. You should consider switching this property only if you previously read **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and you intentionally want to sacrifice gigantic performance boost, for a very small memory overhead decrease. Usually this option is **much worse** than what you can achieve with other possible ways, such as by limiting your ASF usage or tuning runtime's garbage collector, as explained in **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**. Therefore, you should use `MinMemoryUsage` as a **last resort**, right before runtime recompilation, if you couldn't achieve satisfying results with other (much better) options. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` type with default value of `0`. Tato vlastnost definuje optimalizační režim, který ASF bude preferován během jízdy. V současné době ASF podporuje dva režimy - `0` , které se nazývá `MaxPerformance`a `1` , které se nazývá `MinMemoryUsage`. ASF ve výchozím nastavení dává přednost používání co největšího počtu věcí paralelně (současně) což zvyšuje výkon vyrovnáváním zatížení ve všech procesorech, více procesorových nití, více zásuvek a více úloh. Například ASF se bude ptát na vaši první stránku s odznakem při kontrole her pro farmy a poté po obdržení žádosti, ASF si z ní přečte, kolik odznakových stránek ve skutečnosti máte, a poté se o sebe požádá souběžně. Toto byste měli chtít **téměř vždy**, protože režijní náklady ve většině případů jsou minimální a výhody asynchronního ASF kódu lze vidět i na nejstarším hardwaru s jedním jádrem procesoru a velmi omezenou spotřebou energie. Avšak vzhledem k tomu, že mnoho úkolů je zpracováno souběžně, za jejich údržbu odpovídá runtime ASF, např. ponechání otevřené zásuvky, naživu vlákna a zpracování úkolů, což může čas od času vést ke zvýšení využití paměti a pokud jste extrémně omezeni dostupnou paměťí, možná budete chtít přepnout tuto vlastnost na `1` (`MinMemoryUsage`) aby aplikace ASF mohla používat co nejmenší úkoly, a obvykle synchronně propojeným způsobem funguje možný asynchronní kód. Přepnutí této vlastnosti byste měli zvážit pouze v případě, že jste dříve četli **[nastavení nízké paměti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** a záměrně chcete obětovat gigantické výkony, pro velmi malou paměť úbytku. Obvykle je tato možnost **mnohem horší** než to, čeho lze dosáhnout jinými možnými způsoby, jako je omezení využití ASF nebo ladění garbage collector, jak je vysvětleno v **[nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**. Proto byste měli použít `MinMemoryUsage` jako **poslední možnost**, pokud jste nemohli dosáhnout uspokojení výsledků s jinými (mnohem lepšími) možnostmi. Pokud nemáte **silný** důvod k editaci této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `PluginsUpdateList`
 
-`ImmutableHashSet<string>` type with default value of being empty. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+`ImmutableHashSet<string>` type with default value of be prázdný. Tato vlastnost definuje seznam názvů pluginů, které jsou buď na černé listině nebo na bílé listině pro to, aby byly zváženy pro automatické aktualizace, podle `PluginsUpdateMode` definované níže.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `PluginsUpdateMode`
 
-`byte` type with default value of `0`. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+`byte` type with default value of `0`. Tato vlastnost definuje mód aktualizace pluginů, který dává význam `PluginsUpdateList` definovaný výše. Určením této vlastnosti můžete snadno zapnout/vypnout automatické aktualizace pro všechny pluginy s výjimkou těch, které jsou deklarovány.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- Hodnota `0`s názvem `Whitelist` **zakáže** automatickou aktualizaci všech pluginů s výjimkou pluginů definovaných v `PluginsUpdateList`.
+- Hodnota `1`s názvem `Blacklist` **umožňuje automatické aktualizace všech pluginů** s výjimkou pluginů definovaných v `PluginsUpdateList`.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF tým by vám rád připomněl, že z důvodu vlastní bezpečnosti byste měli povolit automatické aktualizace pouze od důvěryhodných stran**. Mějte na paměti, že škodlivé pluginy se mohou rozhodnout aktualizovat sami sebe nebo spustit vzdálené příkazy **bez ohledu na** tohoto nastavení. z tohoto důvodu se toto nastavení vztahuje na funkce aktualizace doplňků poskytovaných ASF, a měli byste se ujistit, že jste vhodně ověřili každý plugin, který jste se rozhodli používat.
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
+Aktualizace pluginů jsou prováděny ve výchozím nastavení společně s routinem aktualizace ASF - **[`UpdateChannel`](#updatechannel)** a **[`UpdatePeriod`](#updateperiod)**. Standardní mechanismy aktualizace ASF, jako je `update` , spustí také volitelnou aktualizaci pluginů. Pokud namísto toho chcete ručně aktualizovat pluginy bez aktualizace ASF verze, příkaz `updateplugins` nabízí takovou možnost.
 
-Unless you have a reason to edit this property, you should keep it at default.
-
----
-
-### `ShutdownIfPossible`
-
-`bool` type with default value of `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
-
-Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `SteamMessagePrefix`
+### `Vypnutí`
 
-`string` type with default value of `"/me "`. This property defines a prefix that will be prepended to all Steam messages being sent by ASF. By default ASF uses `"/me "` prefix in order to distinguish bot messages more easily by showing them in different color on Steam chat. Another worthy mention is `"/pre "` prefix which achieves similar result, but uses different formatting. You can also set this property to empty string or `null` in order to disable using prefix entirely and output all ASF messages in a traditional way. It's nice to note that this property affects Steam messages only - responses returned through other channels (such as IPC) are not affected. Unless you want to customize standard ASF behaviour, it's a good idea to leave it at default.
+`bool` type with default value of `false`. Pokud je povoleno, ASF se pokusí vypnout proces, pokud je to možné, tedy když jsou zastaveni všichni vaši registrovaní roboti. To může být užitečné zejména v kombinaci s `ShutdownOnFarmingFinished` na všech instancích bota, protože tímto způsobem bude možné ASF automaticky vypnout, až poslední z vašich botů dokončí farmování.
+
+Vzhledem k tomu, že většina uživatelů očekává, že proces bude vždy běžet, např. . pro použití `IPC` je tato možnost ve výchozím nastavení zakázána.
+
+---
+
+### `Prefix SteamMessageprefix`
+
+`string` type with default value of `"/me "`. Tato vlastnost definuje prefix, který bude předplacen ke všem Steam zprávám odesílaným ASF. Ve výchozím nastavení ASF používá `"/me "` prefix pro snadnější rozlišení zpráv bota tím, že je zobrazuje jinou barvou na Steam chatu. Další cenná zmínka je `"/pre "` prefix, který dosahuje podobného výsledku, ale používá jiné formátování. Tuto vlastnost můžete také nastavit na prázdný řetězec nebo `null` , abyste zakázali použití prefixu zcela a tradiční výstup všech ASF zpráv. Je hezké poznamenat, že tato vlastnost se týká pouze zpráv Steam - reakce vrácené prostřednictvím jiných kanálů (např. IPC) nejsou dotčeny. Pokud nechcete přizpůsobit standardní ASF chování, je dobré ponechat ji ve výchozím nastavení.
 
 ---
 
 ### `SteamOwnerID`
 
-`ulong` type with default value of `0`. This property defines Steam ID in 64-bit form of ASF process owner, and is very similar to `Master` permission of given bot instance (but global instead). You almost always want to set this property to ID of your own main Steam account. `Master` permission includes full control over his bot instance, but global commands such as `exit`, `restart` or `update` are reserved for `SteamOwnerID` only. This is convenient, as you may want to run bots for your friends, while not allowing them to control ASF process, such as exiting it via `exit` command. Default value of `0` specifies that there is no owner of ASF process, which means that nobody will be able to issue global ASF commands. Keep in mind that this property applies to Steam chat exclusively. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**, as well as interactive console, will still allow you to execute `Owner` commands even if this property is not set.
+`ulong` type with default value of `0`. Tato vlastnost definuje Steam ID v 64bitové formě majitele procesu ASF, a je velmi podobná `Master` oprávnění dané instance bota (ale spíše globální). Téměř vždy chcete nastavit tuto vlastnost na ID vašeho vlastního hlavního Steam účtu. Oprávnění `Master` obsahuje plnou kontrolu nad jeho instancí bota, ale globální příkazy jako `exit` `restartujte` nebo `aktualizaci` jsou vyhrazeny pouze pro `SteamOwnerID`. Je to pohodlné, protože budete chtít spouštět boty pro své přátele, aniž by jim bylo dovoleno kontrolovat proces ASF, jako je jeho opuštění prostřednictvím příkazu `exit`. Výchozí hodnota `0` specifikuje, že není žádný vlastník procesu ASF, což znamená, že nikdo nebude moci vydávat globální příkazy ASF. Mějte na paměti, že tato vlastnost se vztahuje výhradně na Steam chat. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**a také interaktivní konzola, stále vám umožní provést `Owner` příkazy, i když tato vlastnost není nastavena.
 
 ---
 
 ### `SteamProtocols`
 
-`byte flags` type with default value of `7`. This property defines Steam protocols that ASF will use when connecting to Steam servers, which are defined as below:
+`byte flags` type with default value of `7`. Tato vlastnost definuje Steam protokoly, které ASF použije při připojení k Steam serverům, které jsou definovány níže:
 
-| Value | Jméno     | Description                                                                                      |
-| ----- | --------- | ------------------------------------------------------------------------------------------------ |
-| 0     | Žádný     | No protocol                                                                                      |
-| 1     | TCP       | **[Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)** |
-| 2     | UDP       | **[User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**               |
-| 4     | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                         |
+| Hodnota | Jméno     | L 343, 22.12.2009, s. 1).                                                                       |
+| ------- | --------- | ----------------------------------------------------------------------------------------------- |
+| 0       | Žádný     | No protocol                                                                                     |
+| 1       | TCP       | **[Přenosový kontrolní protokol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)** |
+| 2       | UDP       | **[Protokol pro uživatele Datagramu](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**    |
+| 4       | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                        |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option, and that option is invalid by itself.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Nepovolením žádného z příznaků vyústí v `Žádná možnost` a tato možnost je sama o sobě neplatná.
 
-By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+Ve výchozím nastavení bude ASF používat všechny dostupné Steam protokoly jako měřítko pro boj s výpadky a dalšími podobnými problémy se Steamem. Typicky chcete změnit tuto vlastnost, pokud chcete omezit ASF na použití pouze jednoho nebo dvou specifických protokolů. Taková opatření by mohla být nezbytná v různých situacích, například pokud jste zablokovali UDP provoz na firewallu a chcete zajistit, aby procházel pouze TCP provozem, nebo pokud používáte `WebProxy` a chcete jej použít také pro připojení klienta Steamu, protože to podporuje pouze `protokol WebSocket`.
 
-Unless you have a reason to edit this property, you should keep it at default.
-
----
-
-### `UpdateChannel`
-
-`byte` type with default value of `1`. This property defines update channel which is being used, either for auto-updates (if `UpdatePeriod` is greater than `0`), or update notifications (otherwise). Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. `Stable` channel is the default release channel, which should be used by majority of users. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. If you don't consider yourself advanced user, please stay with default `1` (`Stable`) update channel. `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. Check out ASF **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** if you'd like to learn more. You can also set `UpdateChannel` to `0` (`None`), if you want to completely remove all version checks. Setting `UpdateChannel` to `0` will entirely disable entire functionality related to updates, including `update` command. Using `None` channel is **strongly discouraged** due to exposing yourself to all sort of problems (mentioned in `UpdatePeriod` description below).
-
-**Unless you know what you're doing**, we **strongly** recommend to keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `UpdatePeriod`
+### `Aktualizovat kanál`
 
-`byte` type with default value of `24`. This property defines how often ASF should check for auto-updates. Updates are crucial not only to receive new features and critical security patches, but also to receive bugfixes, performance enhancements, stability improvements and more. When a value greater than `0` is set, ASF will automatically download, replace, and restart itself (if `AutoRestart` permits) when new update is available. In order to achieve this, ASF will check every `UpdatePeriod` hours if new update is available on our GitHub repo. A value of `0` disables auto-updates, but still allows you to execute `update` command manually. You may also be interested in setting appropriate `UpdateChannel` that `UpdatePeriod` should follow.
+`byte` type with default value of `1`. Tato vlastnost definuje kanál aktualizace, který se používá, buď pro automatické aktualizace (pokud `UpdatePeriod` je větší než `0`), nebo aktualizovat oznámení (jiné). V současné době ASF podporuje tři aktualizační kanály - `0` , které se nazývá `Nic`, `1`, který se nazývá `Stabilní`a `2`, nazvané `PreRelease`. `Stabilní` kanál je výchozím uvolňovacím kanálem, který by měl být používán většinou uživatelů. `PreRelease` kanál kromě `stabilních` zahrnuje také **předběžné verze** vyhrazené pro pokročilé uživatele a další vývojáře za účelem testování nových funkcí, potvrdit opravy chyb nebo poskytnout zpětnou vazbu k plánovaným vylepšením. **PreRelease verze často obsahují neupravené chyby, funkce work-in-progress nebo přepsané implementace**. Pokud se nepovažujete za pokročilého uživatele, zůstaňte v aktualizačním kanálu `1` (`Stable`. `PreRelease` kanál je vyhrazen uživatelům, kteří vědí, jak hlásit chyby, řeší otázky a poskytuje zpětnou vazbu - nebude poskytnuta žádná technická podpora. Check out ASF **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** if you'd like to learn more. Můžete také nastavit `UpdateChannel` na `0` (`Žádný`), pokud chcete úplně odstranit všechny kontroly verzí. Nastavení `UpdateChannel` na `0` zcela zakáže celou funkčnost související s aktualizacemi, včetně `příkazu Aktualizace`. Pomocí `Žádný` kanál je **silně odraden** kvůli vystavení všem problémům (zmíněným v popisu `UpdatePeriod` ) níže).
 
-Update process of ASF involves update of entire folder structure that ASF is using, but without touching your own configs or databases located in `config` directory - this means that any extra files unrelated to ASF in its directory can be lost during update. Default value of `24` is a good balance between unnecessary checks, and ASF that is fresh enough.
+**Pokud nevíte, co děláte**, my **důrazně** doporučujeme ponechat ho ve výchozím nastavení.
 
-Unless you have a **strong** reason to disable this feature, you should keep auto-updates enabled within reasonable `UpdatePeriod` **for your own good**. This is not only because we don't support anything but latest stable ASF release, but also because **we give our security guarantee only for latest version**. If you're using outdated ASF version then you're intentionally exposing yourself to all kind of issues, from small bugs, through broken functionality, ending with **[permanent Steam account suspensions](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#did-somebody-get-banned-for-it)**, so we **strongly recommend**, for your own good, to always ensure that your ASF version is up to date. Auto-updates allow us to react quickly to all kind of issues by disabling or patching problematic code before it can escalate - if you opt out of it, you lose all of our security guarantees and risk consequences from running code that could be potentially harmful, not only to Steam network, but also (by definition) to your own Steam account.
+---
+
+### `Aktualizovat Period`
+
+`byte` type with default value of `24`. Tato vlastnost definuje, jak často by aplikace ASF měla kontrolovat automatické aktualizace. Aktualizace jsou klíčové nejen pro získání nových funkcí a kritických bezpečnostních záplat, ale také pro přijímání oprav, vylepšení výkonu, vylepšení stability a dalších. Když je nastavena hodnota větší než `0` , ASF se automaticky stáhne, nahradí, a restartovat sám (pokud `Automatický restart` dovoluje), pokud je k dispozici nová aktualizace. Abychom toho dosáhli, ASF zkontroluje každou `UpdatePeriod` hodinu, pokud je k dispozici nová aktualizace v našem úložišti GitHub. Hodnota `0` zakáže automatické aktualizace, ale stále umožňuje provést příkaz `update` ručně. Můžete se také zajímat o nastavení vhodné `UpdateChannel` , kterou by `UpdatePeriod` měla sledovat.
+
+Proces aktualizace ASF zahrnuje aktualizaci celé struktury složek, kterou používá ASF, ale bez dotyku s vlastními konfiguracemi nebo databázemi umístěnými v adresáři `config` - to znamená, že všechny další soubory, které nesouvisejí s ASF v jeho adresáři, mohou být ztraceny během aktualizace. Výchozí hodnota `24` je dobrá rovnováha mezi zbytečnými kontrolami a ASF, která je dost čerstvá.
+
+Pokud nemáte **silný** důvod pro vypnutí této funkce, měli byste mít povoleno automatické aktualizace v rozumném `UpdatePeriod` **pro vaše dobré**. Není to jen proto, že nepodporujeme nic jiného než nejnovější stabilní vydání ASF, ale také proto, že **poskytujeme naši bezpečnostní záruku pouze pro nejnovější verzi**. Pokud používáte zastaralou verzi ASF, tak se úmyslně vystavujete všem problémům, od malých chyb přes porušenou funkčnost, končící **[trvalým pozastavením účtu Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#did-somebody-get-banned-for-it)**takže my **důrazně doporučujeme**, pro své vlastní dobro, abychom zajistili, že vaše ASF verze je aktuální. Automatické aktualizace nám umožňují rychle reagovat na všechny druhy problémů vypnutím nebo záplatováním problematického kódu dříve, než bude možné jej eskalovat - pokud se z něj nerozhodnete, ze všech našich bezpečnostních záruk a rizikových důsledků ztrácíte díky běžícím kódům, které by mohly být potenciálně škodlivé, nejenom do sítě Steam, ale také (z definice) na váš vlastní Steam účet.
 
 ---
 
 ### `WebLimiterDelay`
 
-`ushort` type with default value of `300`. This property defines, in miliseconds, the minimum amount of delay between sending two consecutive requests to the same Steam web-service. Such delay is required as **[AkamaiGhost](https://www.akamai.com)** service that Steam uses internally includes rate-limiting based on global number of requests sent across given time period. In normal circumstances akamai block is rather hard to achieve, but under very heavy workloads with a huge ongoing queue of requests, it's possible to trigger it if we keep sending too many requests across too short time period.
+Typ `ushort` s výchozí hodnotou `300`. Tato vlastnost definuje v milisekundách minimální dobu zpoždění mezi odesláním dvou po sobě jdoucích žádostí na stejnou webovou službu Steam. Toto zpoždění je vyžadováno jako služba **[AkamaiGhost](https://www.akamai.com)** , kterou Steam interně používá, zahrnuje omezení sazby na základě celkového počtu žádostí odeslaných v daném časovém období. Za normálních okolností je akamai blok poměrně těžko dosažitelný, ale pod velmi těžkým pracovním zatížením s obrovskou frontou žádostí, je možné spustit, pokud stále posíláme příliš mnoho požadavků po příliš krátkou dobu.
 
-Default value was set based on assumption that ASF is the only tool accessing Steam web-services, in particular `steamcommunity.com`, `api.steampowered.com` and `store.steampowered.com`. If you're using other tools sending requests to the same web-services then you should make sure that your tool includes similar functionality of `WebLimiterDelay` and set both to double of default value, which would be `600`. This guarantees that under no circumstance you'll exceed sending more than 1 request per `300` ms.
+Výchozí hodnota byla nastavena na základě předpokladu, že ASF je jediným nástrojem pro přístup ke Steam webovým službám, zejména `Steamcommunity. om`, `api.steampowered.com` a `store.steampowered.com`. Pokud používáte jiné nástroje posílající požadavky na stejné webové služby, pak byste se měli ujistit, že váš nástroj obsahuje podobnou funkčnost `WebLimiterDelay` a nastaví se na dvojnásobek výchozí hodnoty, což by bylo `600`. To zaručuje, že za žádných okolností nebudete posílat více než 1 požadavek na `300` ms.
 
-In general, lowering `WebLimiterDelay` under default value is **strongly discouraged** as it could lead to various IP-related blocks, some of which are possible to be permanent. Default value is good enough for running a single ASF instance on the server, as well as using ASF in normal scenario along with original Steam client. It should be correct for majority of usages, and you should only increase it (never lower it). In short, global number of all requests sent from a single IP to a single Steam domain should never exceed more than 1 request per `300` ms.
+Obecně snížení `WebLimiterDelay` pod výchozí hodnotou je **silně odradeno** , protože by mohlo vést k různým blokům souvisejícím s IP, z nichž některé mohou být trvalé. Výchozí hodnota je dostatečně dobrá pro spuštění jediné instance ASF na serveru, stejně jako používání ASF v normálním scénáři společně s originálním Steam klientem. Měla by být správná pro většinu použití a měli byste ji pouze zvýšit (nikdy ji nesnižovat). Stručně řečeno, globální počet všech požadavků odeslaných z jediné IP domény Steam by nikdy neměl přesáhnout 1 požadavek na `300` ms.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `WebProxy`
 
-`string` type with default value of `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje webovou proxy adresu, která bude použita pro interní komunikaci související s httpem, zejména pro služby jako `github. om`, `api.steampowered.com`, `steamcommunity.com` a `store.steampowered.com`. Platí pro obecnou komunikaci (non-bot specifice), stejně jako pro komunikaci specifickou pro bot, pokud není nastavena jejich ekvivalentní vlastnost konfigurace `WebProxy`. Prošlapávání požadavků ASF by mohlo být mimořádně užitečné pro obcházení různých typů firewallů, zejména velkých firewallů v Číně.
 
-This property is defined as uri string:
+Tato vlastnost je definována jako uri řetězec:
 
-> A URI string is composed of a scheme (supported: http/https/socks4/socks4a/socks5), a host, and an optional port. An example of a complete uri string is `"http://contoso.com:8080"`.
+> Řetězec URI se skládá ze systému (podporovaného: http/https/socks4/socks4a/socks5), hostitele a volitelného portu. Příkladem kompletního uri řetězce je `"http://contoso.com:80"`.
 
-If your proxy requires user authentication, you will also need to set up `WebProxyUsername` and/or `WebProxyPassword`. If there is no such need, setting up this property alone is sufficient.
+Pokud vaše proxy vyžaduje ověření uživatele, musíte také nastavit `WebProxyUsername` a/nebo `WebProxyPassword`. Neexistuje-li žádná taková potřeba, postačuje samotné založení tohoto majetku.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Pokud potřebujete i proxying interní síťovou komunikaci na Steamu (CM), pak byste se měli ujistit, že nakonfigurujete **[`SteamProtocols`](#steamprotocols)** bota na hodnotu, která umožňuje pouze přepravu socketu. . hodnota `4`, protože pro proxying jsou podporovány pouze webové sockety.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `WebProxyPassword`
 
-`string` type with default value of `null`. This property defines password field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje pole pro heslo používané v základním, digestu, NTLM, a Kerberos ověřování, které je podporováno cílovým počítačem `WebProxy` , poskytuje proxy funkci. Pokud vaše proxy nevyžaduje přihlašovací údaje, není potřeba nic zde zadat. Použití této možnosti má smysl pouze v případě, že `WebProxy` je také použito, protože jinak nemá žádný účinek.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `WebProxyUsername`
 
-`string` type with default value of `null`. This property defines username field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje pole uživatelského jména používané v základním, digestu, NTLM, a Kerberos ověřování, které je podporováno cílovým počítačem `WebProxy` , poskytuje proxy funkci. Pokud vaše proxy nevyžaduje přihlašovací údaje, není potřeba nic zde zadat. Použití této možnosti má smysl pouze v případě, že `WebProxy` je také použito, protože jinak nemá žádný účinek.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ## Konfigurace bota
 
-As you should know already, every bot should have its own config based on example JSON structure below. Start from deciding how you want to name your bot (e.g. `1.json`, `main.json`, `primary.json` or `AnythingElse.json`) and head over to configuration.
+Jak byste již měli vědět, každý bot by měl mít vlastní konfiguraci založenou na příkladu JSON struktuře níže. Začněte rozhodnout, jak chcete pojmenovat svého bota (např. `1.json`, `main. syn`, `primary.json` nebo `AnythingElse.json`) a přejděte do konfigurace.
 
-**Notice:** Bot can't be named `ASF` (as that keyword is reserved for global config), ASF will also ignore all configuration files starting with a dot.
+**Poznámka:** Bot nemůže být pojmenován `ASF` (protože toto klíčové slovo je vyhrazeno pro globální nastavení), ASF bude také ignorovat všechny konfigurační soubory začínající tečkou.
 
-The bot config has following structure:
+Konfigurace bota má následující strukturu:
 
 ```json
 {
@@ -408,17 +408,17 @@ The bot config has following structure:
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Enabled": false,
+    "Povoleno": false,
     "FarmingOrders": [],
-    "FarmingPreferences": 0,
-    "GamesPlayedWhileIdle": [],
+    "Předvolby zemědělství": 0,
+    "Herní PlayedWhileIdle": [],
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "Typy Matchable": [5]
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
+    "Nastavení online": 0,
     "OnlineStatus": 1,
-    "PasswordFormat": 0,
+    "PasswordFormmat": 0,
     "RedeemingPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
@@ -429,8 +429,8 @@ The bot config has following structure:
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
     "TradeCheckPeriod": 60,
-    "TradingPreferences": 0,
-    "TransferableTypes": [1, 3, 5],
+    "Předvolby obchodování": 0,
+    "Převoditelné Types": [1, 3, 5],
     "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
@@ -441,536 +441,536 @@ The bot config has following structure:
 
 ---
 
-All options are explained below:
+Všechny možnosti jsou vysvětleny níže:
 
-### `AcceptGifts`
+### `Přijímat dárky`
 
-`bool` type with default value of `false`. When enabled, ASF will automatically accept and redeem all steam gifts (including wallet gift cards) sent to the bot. This includes also gifts sent from users other than those defined in `SteamUserPermissions`. Keep in mind that gifts sent to e-mail address are not directly forwarded to the client, so ASF won't accept those without your help.
+`bool` type with default value of `false`. Pokud je povoleno, ASF automaticky přijme a vyplatí všechny Steam dárky (včetně dárkových karet) odeslané botu. To zahrnuje také dárky odeslané od jiných uživatelů než těch, které jsou definovány v `SteamUserPermissions`. Nezapomeňte, že dárky zaslané na e-mailovou adresu nejsou přímo předány klientovi, takže ASF je bez vaší pomoci nepřijímá.
 
-This option is recommended only for alt accounts, as it's very likely that you don't want to automatically redeem all gifts sent to your primary account. If you're unsure whether you want this feature enabled or not, keep it with default value of `false`.
+Tato možnost je doporučena pouze pro alt účty, protože je velmi pravděpodobné, že nechcete automaticky vyplatit všechny dárky odeslané na váš primární účet. Pokud si nejste jisti, zda chcete tuto funkci povolit, nebo ne, ponechte ji s výchozí hodnotou `false`.
 
 ---
 
-### `BotBehaviour`
+### `Chování Bothaviour`
 
-`byte flags` type with default value of `0`. This property defines ASF bot-like behaviour during various events, and is defined as below:
+`byte flags` type with default value of `0`. Tato vlastnost definuje chování aplikace ASF při různých událostech a je definována takto:
 
-| Value | Jméno                         | Description                                                                                              |
-| ----- | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 0     | Žádný                         | No special bot behaviour, sane default settings                                                          |
-| 1     | RejectInvalidFriendInvites    | Will cause ASF to reject (instead of ignoring) invalid friend invites                                    |
-| 2     | RejectInvalidTrades           | Will cause ASF to reject (instead of ignoring) invalid trade offers                                      |
-| 4     | RejectInvalidGroupInvites     | Will cause ASF to reject (instead of ignoring) invalid group invites                                     |
-| 8     | DismissInventoryNotifications | Will cause ASF to automatically dismiss all inventory notifications                                      |
-| 16    | MarkReceivedMessagesAsRead    | Will cause ASF to automatically mark all received messages as read                                       |
-| 32    | MarkBotMessagesAsRead         | Will cause ASF to automatically mark messages from other ASF bots (running in the same instance) as read |
-| 64    | DisableIncomingTradesParsing  | Will cause ASF to never process incoming trade offers                                                    |
+| Hodnota | Jméno                                | L 343, 22.12.2009, s. 1).                                                                                     |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| 0       | Žádný                                | Žádné speciální chování bota, nastavte výchozí nastavení                                                      |
+| 1       | Odmítnout InvalidFriendFriendInvites | Bude způsobit, že ASF odmítne (místo ignorace) neplatné pozvánky přítele                                      |
+| 2       | Odmítnout neplatné obchody           | Bude způsobeno, že ASF odmítne (místo ignorace) neplatné obchodní nabídky                                     |
+| 4       | Odmítnout Invalidní pozvánky skupiny | Bude způsobeno odmítnutí ASF (místo ignorace) neplatných pozvánek skupiny                                     |
+| 8       | Oznámení o odstranění inventáře      | způsobí, že ASF automaticky odmítne všechna oznámení inventáře                                                |
+| 16      | MarkPřijaté zprávy                   | způsobí, že ASF automaticky označí všechny přijaté zprávy jako přečtené                                       |
+| 32      | MarkBotMessagesAsRead                | způsobí, že aplikace ASF automaticky označí zprávy od jiných ASF botů (běží ve stejné instanci) jako přečtené |
+| 64      | DisableIncomingTradesParsing         | způsobí, že ASF nikdy nezpracovává příchozí obchodní nabídky                                                  |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+Obecně chcete změnit tuto vlastnost, pokud chcete změnit různá nastavení automatizace vztahující se k aktivitě bota. Výchozí nastavení zahrnuje ASF běžící v neinvazivním režimu, který umožňuje pouze výhodnou automatizaci, která není proti vůli uživatele.
 
-Invalid friend invite is an invite that doesn't come from user with `FamilySharing` permission (defined in `SteamUserPermissions`) or above. ASF in normal mode ignores those invites, as you'd expect, giving you free choice whether to accept them, or not. `RejectInvalidFriendInvites` will cause those invites to be automatically rejected, which will practically disable option for other people to add you to their friend list (as ASF will deny all such requests, apart from people defined in `SteamUserPermissions`). Unless you want to outright deny all friend invites, you shouldn't enable this option.
+Neplatná pozvánka přítele je pozvánka, která nepochází od uživatele s oprávněním `Rodina Sdílení` (definováno v `SteamUserPermissions`nebo vyšší. ASF v normálním režimu ignoruje tyto pozvánky, jak byste očekávali, což vám dává volnou volbu, zda je přijmout, či nikoli. `OdmítectInvalidFriendInvites` způsobí, že tyto pozvánky budou automaticky odmítnuty, což prakticky zakáže ostatním lidem možnost přidat vás do jejich seznamu přátel (protože ASF odmítne všechny takové požadavky, kromě lidí definovaných v `SteamUserPermissions`). Pokud nechcete otevřeně odepřít všechny pozvánky kamarádů, neměli byste tuto možnost povolit.
 
-Invalid trade offer is an offer that isn't accepted through built-in ASF module. More on this matter can be found in **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section which explicitly defines what types of trade ASF is willing to accept automatically. Valid trades are also defined by other settings, especially `TradingPreferences`. `RejectInvalidTrades` will cause all invalid trade offers to be rejected, instead of being ignored. Unless you want to outright deny all trade offers that aren't automatically accepted by ASF, you shouldn't enable this option.
+Neplatná obchodní nabídka je nabídka, která není přijata přes vestavěný modul ASF. Více v této záležitosti naleznete v sekci **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** , která výslovně definuje, jaké typy obchodu ASF jsou ochotny přijímat automaticky. Platné obchody jsou také definovány v jiných nastaveních, zejména `TradingPreferences`. `RejectInvalidTrades` způsobí, že všechny neplatné obchodní nabídky budou zamítnuty, místo aby byly ignorovány. Pokud nechcete otevřeně odepřít všechny obchodní nabídky, které nejsou automaticky přijaty ASF, neměli byste tuto možnost povolit.
 
-Invalid group invite is an invite that doesn't come from `SteamMasterClanID` group. ASF in normal mode ignores those group invites, as you'd expect, allowing you to decide yourself if you want to join particular Steam group or not. `RejectInvalidGroupInvites` will cause all those group invites to be automatically rejected, effectively making it impossible to invite you to any other group than `SteamMasterClanID`. Unless you want to outright deny all group invites, you shouldn't enable this option.
+Neplatná skupinová pozvánka je pozvánka, která nepochází ze skupiny `SteamMasterClanID`. ASF v normálním režimu ignoruje pozvánky skupiny, jak byste očekávali, můžete se sami rozhodnout, jestli se chcete připojit k určité skupině Steam, nebo ne. `RejectInvalidGroupInvites` způsobí, že všechny pozvánky skupiny budou automaticky odmítnuty, efektivně znemožňuje pozvání vás do jiné skupiny než `SteamMasterClanID`. Pokud nechcete otevřeně odepřít všechny pozvánky skupiny, neměli byste tuto možnost povolit.
 
-`DismissInventoryNotifications` is extremely useful when you start getting annoyed by constant Steam notification about receiving new items. ASF can't get rid of the notification itself, as that's built-in into your Steam client, but it's able to automatically clear the notification after receiving it, which will no longer leave "new items in inventory" notification hanging around. If you expect to evaluate yourself all received items (especially cards farmed with ASF), then naturally you shouldn't enable this option. When you start going crazy, remember this is offered as an option.
+`Zrušení inventáře` je velmi užitečné, když se začnete obtěžovat neustálým Steam oznámením o přijímání nových položek. ASF se nemůže zbavit samotného oznámení, jak je zabudováno ve vašem Steam klientovi, ale je schopen automaticky vymazat oznámení po jeho přijetí, což již nezanechá oznámení "nové položky v inventáři". Pokud chcete vyhodnotit všechny přijaté položky (zejména karty farmované pomocí ASF), pak byste samozřejmě neměli tuto možnost povolit. Když začnete šíleně, nezapomeňte, že je to nabízeno jako možnost.
 
-`MarkReceivedMessagesAsRead` will automatically mark **all** messages being received by the account on which ASF is running, both private and group, as read. This typically should be used by alt accounts only in order to clear "new message" notification coming e.g. from you during executing ASF commands. We do not recommend this option for primary accounts, unless you want to cut yourself from any kind of new messages notifications, **including** those that happened while you were offline, assuming that ASF was still left open dismissing it.
+`MarkReceivedMessagesAsRead` automaticky označí **všechny** zprávy, které obdrží účet, na kterém ASF běží, jak soukromé, tak skupinové, podle čtení. Toto by obvykle mělo být používáno alt účty pouze pro vymazání příchozího "nové zprávy", např. při provádění příkazů ASF. Nedoporučujeme tuto možnost pro primární účty, pokud se nechcete snížit z jakéhokoliv druhu oznámení o nových zprávách, **včetně** ty, které se staly, když jste byli v režimu offline, za předpokladu, že ASF stále zůstává otevřená a odmítne ji.
 
-`MarkBotMessagesAsRead` works in a similar manner by marking only bot messages as read. However, keep in mind that when using that option on group chats with your bots and other people, Steam implementation of acknowledging chat message **also** acknowledges all messages that happened **before** the one you decided to mark, so if by any chance you don't want to miss unrelated message that happened in-between, you typically want to avoid using this feature. Obviously, it's also risky when you have multiple primary accounts (e.g. from different users) running in the same ASF instance, as you can also miss their normal out-of-ASF messages.
+`MarkBotMessagesAsRead` funguje podobným způsobem tím, že označuje pouze zprávy bota jako přečtené. Ale mějte na paměti, že při použití této možnosti na skupinových chatech s vašimi boty a jinými lidmi, Steam implementace potvrzení zprávy **také** uznává všechny zprávy, které se staly **před** tím, co jste se rozhodli označit. takže pokud s jakoukoli šancí nechcete uniknout nesouvisející zprávě, která se odehrála mezi nimi, obvykle se chcete vyhnout používání této funkce. Je samozřejmě také riskantní, když máte více primárních účtů (např. od různých uživatelů) běžících ve stejné instanci ASF, protože můžete také uniknout jejich normální zprávy mimo ASF.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing` zabrání ASF analyzovat příchozí obchodní nabídky, to znamená, že celá funkce obchodování související s tím bude nefunkční. Vzhledem k tomu, že ASF pracuje ve výchozím nastavení v nejméně invazivním režimu, přijímá pouze obchodní nabídky od uživatelů `Master` a výše, se nikdy nedotkne jiných obchodních nabídek - příchozí obchody jsou ve výchozím nastavení povoleny. Toto nastavení má největší smysl pro lidi, kteří by chtěli zajistit žádné další požadavky/režijní náklady spojené s parsováním obchodů, znemožňování celé logiky v procesu, například proto, že vědí, že jejich boti nikdy neobdrží žádosti o mistrovský obchod, a proto nevyžadují vůbec účast ASF na své obchodní činnosti. Mějte na paměti, že tato volba zakáže také všechny další možnosti, které závisejí na příchozích obchodech. jako `Přijímání darů` nebo `SteamTradeMatcher` - vlastní pluginy také nebudou moci běžně zpracovávat příchozí obchodní nabídky.
 
-If you're unsure how to configure this option, it's best to leave it at default.
+Pokud si nejste jisti, jak nakonfigurovat tuto možnost, je nejlepší ponechat ji ve výchozím nastavení.
 
 ---
 
 ### `CompleteTypesToSend`
 
-`ImmutableHashSet<byte>` type with default value of being empty. When ASF is done with completing a given set of item types specified here, it can automatically send steam trade with all finished sets to the user with `Master` permission, which is very convenient if you'd like to utilize given bot account for e.g. STM matching, while moving finished sets to some other account. This option works the same as `loot` command, therefore keep in mind that it requires user with `Master` permission set, you may also need a valid `SteamTradeToken`, as well as using an account that is eligible for trading in the first place.
+`ImmutableHashSet<byte>` type with default value of be prázdný. Pokud se ASF provádí s vyplněním zadané sady typů položek, které jsou zde uvedeny, může automaticky odeslat páru se všemi dokončenými nastaveními uživateli s oprávněním `Master` , které je velmi pohodlné, pokud chcete použít daný účet bota pro e. . STM odpovídá, zatímco přesouvá nastavení na jiný účet. Tato volba funguje stejně jako `loot` , proto mějte na paměti, že vyžaduje uživatele s oprávněním `Master` , můžete také potřebovat platnou `SteamTradeToken`, a také používat účet, který je způsobilý k obchodování na prvním místě.
 
-As of today, the following item types are supported in this setting:
+Od dneška jsou v tomto nastavení podporovány následující typy položek:
 
-| Value | Jméno           | Description                                                   |
-| ----- | --------------- | ------------------------------------------------------------- |
-| 3     | FoilTradingCard | Foil variant of `TradingCard`                                 |
-| 5     | TradingCard     | Steam trading card, being used for crafting badges (non-foil) |
+| Hodnota | Jméno           | L 343, 22.12.2009, s. 1).                                                    |
+| ------- | --------------- | ---------------------------------------------------------------------------- |
+| 3       | FoilTradingCard | Varianta půdy `TradingCard`                                                  |
+| 5       | TradingCard     | Karta pro parní obchodování, která se používá pro výrobu odznaků (bez fólie) |
 
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
+Vezměte prosím na vědomí, že bez ohledu na výše uvedené nastavení. ASF se zeptá pouze na **[Steam komunitní položky](https://steamcommunity.com/my/inventory/#753_6)** (`appID` z 753, `kontextID` z 6) takže všechny herní předměty, dárky a podobně, jsou z obchodní nabídky vyloučeny podle definice.
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+Vzhledem k dodatečnému režijnímu riziku použití této možnosti, je doporučeno jej použít pouze na účtech botů, které mají reálnou šanci na vlastní dokončení - například: nemá smysl aktivovat, pokud již používáte předvolbu `SendOnFarmingFinished` v `FarmingPreferences`Příkaz `SendTradePeriod` nebo `loot` obvyklým způsobem.
 
-If you're unsure how to configure this option, it's best to leave it at default.
-
----
-
-### `CustomGamePlayedWhileFarming`
-
-`string` type with default value of `null`. When ASF is farming, it can display itself as "Playing non-steam game: `CustomGamePlayedWhileFarming`" instead of currently farmed game. This can be useful if you would like to let your friends know that you're farming, yet you don't want to use `OnlineStatus` of `Offline`. Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. In particular, custom name will not display in `Complex` farming algorithm if ASF fills all `32` slots with games requiring hours to be bumped. Default value of `null` disables this feature.
-
-ASF provides a few special variables that you can optionally use in your text. `{0}` will be replaced by ASF with `AppID` of currently farmed game(s), while `{1}` will be replaced by ASF with `GameName` of currently farmed game(s).
+Pokud si nejste jisti, jak nakonfigurovat tuto možnost, je nejlepší ponechat ji ve výchozím nastavení.
 
 ---
 
-### `CustomGamePlayedWhileIdle`
+### `Vlastní HráčWhileFarmení`
 
-`string` type with default value of `null`. Similar to `CustomGamePlayedWhileFarming`, but for the situation when ASF has nothing to do (as account is fully farmed). Please note that ASF cannot guarantee the actual display order of Steam network, therefore this is only a suggestion that may, or may not, display properly. If you're using `GamesPlayedWhileIdle` together with this option, then keep in mind that `GamesPlayedWhileIdle` get priority, therefore you can't declare more than `31` of them, as otherwise `CustomGamePlayedWhileIdle` will not be able to occupy the slot for custom name. Default value of `null` disables this feature.
+Typ `string` s výchozí hodnotou `null`. Když ASF farmí a může se zobrazovat jako "Hraj neparní hru: `CustomGamePlayedWhileFarming`" namísto současné farmové hry. To může být užitečné, pokud chcete dát svým přátelům vědět, že se chováte, přesto nechcete používat `OnlineStatus` of `Offline`. Vezměte prosím na vědomí, že ASF nemůže zaručit aktuální pořadí zobrazení sítě Steam, je to tedy pouze návrh, který může, nebo nemusí být správně zobrazen. Zejména vlastní jméno se nezobrazí v `Complex` farmářském algoritmu, pokud ASF vyplní všechny sloty `32` hrami, které vyžadují vyčerpání. Výchozí hodnota `null` zakáže tuto funkci.
 
----
-
-### `Enabled`
-
-`bool` type with default value of `false`. This property defines if bot is enabled. Enabled bot instance (`true`) will automatically start on ASF run, while disabled bot instance (`false`) will need to be started manually. By default every bot is disabled, so you probably want to switch this property to `true` for all of your bots that should be started automatically.
+ASF poskytuje několik speciálních proměnných, které můžete volitelně použít ve svém textu. `{0}` bude nahrazeno ASF pomocí `AppID` současné farmové zvěře (farmových her), zatímco `{1}` bude nahrazeno ASF pomocí `GameName` aktuálně chovaných her.
 
 ---
 
-### `FarmingOrders`
+### `Vlastní GamePlayedWhileIdle`
 
-`ImmutableList<byte>` type with default value of being empty. This property defines the **preferred** farming order used by ASF for given bot account. Currently there are following farming orders available:
-
-| Value | Jméno                     | Description                                                                      |
-| ----- | ------------------------- | -------------------------------------------------------------------------------- |
-| 0     | Unordered                 | No sorting, slightly improving CPU performance                                   |
-| 1     | AppIDsAscending           | Try to farm games with lowest `appIDs` first                                     |
-| 2     | AppIDsDescending          | Try to farm games with highest `appIDs` first                                    |
-| 3     | CardDropsAscending        | Try to farm games with lowest number of card drops remaining first               |
-| 4     | CardDropsDescending       | Try to farm games with highest number of card drops remaining first              |
-| 5     | HoursAscending            | Try to farm games with lowest number of hours played first                       |
-| 6     | HoursDescending           | Try to farm games with highest number of hours played first                      |
-| 7     | NamesAscending            | Try to farm games in alphabetical order, starting from A                         |
-| 8     | NamesDescending           | Try to farm games in reverse alphabetical order, starting from Z                 |
-| 9     | Random                    | Try to farm games in totally random order (different on each run of the program) |
-| 10    | BadgeLevelsAscending      | Try to farm games with lowest badge levels first                                 |
-| 11    | BadgeLevelsDescending     | Try to farm games with highest badge levels first                                |
-| 12    | RedeemDateTimesAscending  | Try to farm oldest games on our account first                                    |
-| 13    | RedeemDateTimesDescending | Try to farm newest games on our account first                                    |
-| 14    | MarketableAscending       | Try to farm games with unmarketable card drops first                             |
-| 15    | MarketableDescending      | Try to farm games with marketable card drops first                               |
-
-Since this property is an array, it allows you to use several different settings in your fixed order. For example, you can include values of `15`, `11` and `7` in order to sort by marketable games first, then by those with highest badge level, and finally alphabetically. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). Majority of people will probably use just one order out of all of them, but in case you want to, you can also sort further by extra parameters.
-
-Also notice the word "try" in all above descriptions - the actual ASF order is heavily affected by selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** and sorting will affect only results that ASF considers same performance-wise. For example, in `Simple` algorithm, selected `FarmingOrders` should be entirely respected in current farming session (as every game has the same performance value), while in `Complex` algorithm actual order is affected by hours first, and then sorted according to chosen `FarmingOrders`. This will lead to different results, as games with existing playtime will have a priority over others, so effectively ASF will prefer games that already passed required `HoursUntilCardDrops` firstly, and only then sorting those games further by your chosen `FarmingOrders`. Likewise, once ASF runs out of already-bumped games, it'll sort remaining queue by hours first (as that will decrease time required for bumping any of remaining titles to `HoursUntilCardDrops`). Therefore, this config property is only a **suggestion** that ASF will try to respect, as long as it doesn't affect performance negatively (in this case, ASF will always prefer farming performance over `FarmingOrders`).
-
-There is also farming priority queue that is accessible through `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If it's used, actual farming order is sorted firstly by performance, then by farming queue, and finally by your `FarmingOrders`.
+Typ `string` s výchozí hodnotou `null`. Podobně jako `CustomGamePlayedWhileFarming`, ale pro situaci, kdy ASF nemá co dělat (účet je plně propracovaný). Vezměte prosím na vědomí, že ASF nemůže zaručit aktuální pořadí zobrazení sítě Steam, je to tedy pouze návrh, který může, nebo nemusí být správně zobrazen. Pokud používáte `GamesPlayedWhileIdle` spolu s touto možností, pak mějte na paměti, že `GamesPlayedWhileIdle` má prioritu, proto nemůžete deklarovat více než `31` , jako jinak `CustomGamePlayedWhileIdle` nebude moci tento slot obsadit pro vlastní název. Výchozí hodnota `null` zakáže tuto funkci.
 
 ---
 
-### `FarmingPreferences`
+### `Povoleno`
 
-`byte flags` type with default value of `0`. This property defines ASF behaviour related to farming, and is defined as below:
-
-| Value | Jméno                     |
-| ----- | ------------------------- |
-| 0     | Žádný                     |
-| 1     | FarmingPausedByDefault    |
-| 2     | ShutdownOnFarmingFinished |
-| 4     | SendOnFarmingFinished     |
-| 8     | FarmPriorityQueueOnly     |
-| 16    | SkipRefundableGames       |
-| 32    | SkipUnplayedGames         |
-| 64    | EnableRiskyCardsDiscovery |
-| 256   | AutoUnpackBoosterPacks    |
-
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
-
-All of the options are described below.
-
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-
-`ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. When given account is done with farming, ASF periodically checks it (every `IdleFarmingPeriod` hours), if perhaps some new games with steam cards were added in the meantime, so it can resume farming of that account without a need to restart the process. This is useful for majority of people, as ASF can automatically resume farming when needed. However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. When enabled, ASF will proceed with logging off when account is fully farmed, which means that it won't be periodically checked or occupied anymore. You should decide yourself if you prefer ASF to work on given bot instance for the whole time, or if perhaps ASF should stop it when farming process is done.
-
-This option makes the most sense to be combined with `ShutdownIfPossible`, so when all accounts are stopped, ASF will shutdown as well, putting your machine at rest and allowing you to schedule other actions, such as sleep or shutdown at the same moment of last card dropping.
-
-`SendOnFarmingFinished` allows you to automatically send steam trade containing everything farmed up to this point to user with `Master` permission, which is very convenient if you don't want to bother with trades yourself. This option works the same as `loot` command, therefore keep in mind that it requires user with `Master` permission set, you may also need a valid `SteamTradeToken`, as well as using an account that is eligible for trading in the first place. In addition to initiating `loot` after finishing farming, ASF will also initiate `loot` on each new items notification (when not farming), and after completing each trade that results in new items (always) when this option is active. This is especially useful for "forwarding" items received from other people to our account. Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion.
-
-`FarmPriorityQueueOnly` defines if ASF should consider for automatic farming only apps that you added yourself to priority farming queue available with `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. When this option is enabled, ASF will skip all `appIDs` that are missing on the list, effectively allowing you to cherry-pick games for automatic ASF farming. Keep in mind that if you didn't add any games to the queue then ASF will act as if there is nothing to farm on your account.
-
-`SkipRefundableGames` defines if ASF should skip games that are still refundable from automatic farming. A refundable game is a game that you bought in last 2 weeks through Steam Store and didn't play for longer than 2 hours yet, as stated on **[Steam refunds](https://store.steampowered.com/steam_refunds)** page. By default, ASF ignores Steam refunds policy entirely and farms everything, as most people would expect. However, you can use this flag if you want to ensure that ASF won't farm any of your refundable games too soon, allowing you to evaluate those games yourself and refund if needed without worrying about ASF affecting playtime negatively. Please note that if you enable this option then games you purchased from Steam Store won't be farmed by ASF for up to 14 days since redeem date, which will show as nothing to farm if your account doesn't own anything else.
-
-`SkipUnplayedGames` defines if ASF should skip games that you didn't launch yet. Unplayed game in this context means that you have exactly no playtime recorded for it on Steam. If you use this flag, then such games will be skipped until Steam registers any playtime for them. This allows you to control better which games ASF is eligible to farm, skipping those that you didn't have a chance of trying out yet, keeping selected Steam features more useful - such as suggesting unplayed games to play.
-
-`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. In particular, some accounts with massive amount of card drops might cause a situation where loading badge pages is no longer possible (due to overhead), and those accounts are impossible for farming purely because we can't load the information based on which we can start the process. For those handful cases, this option allows alternative algorithm to be used, which uses a combination of boosters possible to craft and booster packs the account is eligible for, in order to find potentially available games to idle, then spending excessive amount of resources for verifying and fetching required information, and attempting to start the process of farming on limited amount of data and information in order to eventually reach a situation when badge page loads and we'll be able to use normal approach. Please note that when this fallback is used, ASF operates only with limited data, therefore it's completely normal for ASF to find much less drops than in reality - other drops will be found at later stage of farming process.
-
-This option is called "risky" for a very good reason - it's extremely slow and requires significant amount of resources (including network requests) for operation, therefore it's **not recommended** to be enabled, and especially in long-term. You should use this option only if you previously determined that your account suffers from being unable to load badge pages and ASF can't operate on it, always failing to load necessary information to start the process. Even if we made our best to optimize the process as much as possible, it's still possible for this option to backfire, and it might cause unwanted outcomes, such as temporary and maybe even permanent bans from Steam side for sending too many requests and otherwise causing overhead on Steam servers. Therefore, we warn you in advance and we're offering this option with absolutely no guarantees, you're using it at your own risk.
-
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`bool` type with default value of `false`. Tato vlastnost definuje, zda je bota povolena. Povolená instance bota (`true`) se automaticky spustí při spuštění aplikace ASF, zatímco zakázaná instance bota (`false`) bude muset být spuštěna ručně. Ve výchozím nastavení je každý bot zakázán, takže pravděpodobně chcete přepnout tuto vlastnost na `true` pro všechny své boty, které by měly být spuštěny automaticky.
 
 ---
 
-### `GamesPlayedWhileIdle`
+### `Zemědělské objednávky`
 
-`ImmutableHashSet<uint>` type with default value of being empty. If ASF has nothing to farm it can play your specified steam games (`appIDs`) instead. Playing games in such manner increases your "hours played" of those games, but nothing else apart of it. In order for this feature to work properly, your Steam account **must** own a valid license to all the `appIDs` that you specify here, this includes F2P games as well. This feature can be enabled at the same time with `CustomGamePlayedWhileIdle` in order to play your selected games while showing custom status in Steam network, but in this case, like in `CustomGamePlayedWhileFarming` case, the actual display order is not guaranteed. Please note that Steam allows ASF to play only up to `32` `appIDs` total, therefore you can put only as many games in this property.
+`ImmutableList<byte>` type with default value of be empty. Tato vlastnost definuje **preferovanou** objednávku aplikovanou ASF pro daný účet bota. V současné době jsou k dispozici následující zemědělské objednávky:
 
----
+| Hodnota | Jméno                         | L 343, 22.12.2009, s. 1).                                                         |
+| ------- | ----------------------------- | --------------------------------------------------------------------------------- |
+| 0       | Neobjednané                   | Žádné třídění, mírně zlepšující výkon CPU                                         |
+| 1       | AppIDsvzestupně               | Zkuste nejdříve farmit hry s nejnižšími `aplikacemi`                              |
+| 2       | AppIDssestupně                | Zkuste nejdříve farmit hry s nejvyššími `aplikacemi`                              |
+| 3       | CardDropsAscending            | Zkuste farmit hry s nejnižším počtem karet, které zbývají první                   |
+| 4       | CardDropsDescending           | Zkuste farmit hry s nejvyšším počtem karet, které zbývají jako první              |
+| 5       | HodinaVzestupně               | Zkuste farmové hry s nejnižším počtem hodin jako první                            |
+| 6       | Hodiny sestupně               | Zkuste farmit hry s nejvyšším počtem hodin jako první                             |
+| 7       | Názvy vzestupně               | Zkus farmit hry v abecedním pořadí od A                                           |
+| 8       | Jména sestupně                | Zkuste farmit hry v obráceném abecedním pořadí, počínaje Z                        |
+| 9       | Náhodný                       | Snažte se farmovat hry v naprosto náhodném pořadí (různé na každém běhu programu) |
+| 10      | BadgeLevelsAscending          | Zkuste nejdříve farmit hry s nejnižší úrovní odznaku                              |
+| 11      | BadgeLevelsDescending         | Pokuste se nejdříve farmovat hry s nejvyšší úrovní odznaku                        |
+| 12      | Uplatnit datumTimesAscending  | Zkuste nejdříve farmit nejstarší hry na našem účtu                                |
+| 13      | Uplatnit datumTimesDescending | Zkuste nejdříve farmit nejnovější hry na našem účtu                               |
+| 14      | MarketableAscending           | Zkuste nejdříve farmit hry s neprodejnými kartami                                 |
+| 15      | MarketableSestupně            | Zkuste nejdříve farmit hry s tržními kartami                                      |
 
-### `HoursUntilCardDrops`
+Vzhledem k tomu, že tato vlastnost je pole, umožňuje použít v pevném pořadí několik různých nastavení. Například můžete zahrnout hodnoty `15`, `11` a `7` nejprve seřadit podle obchodovatelných her, pak těmi s nejvyšší úrovní odznaku a nakonec abecedně. Jak se dá odhadnout, pořadí ve skutečnosti záleží na obráceném pořadí (`7`, `11` a `15`) dosáhne něčeho úplně jiného (seřadí hry nejprve abecedně, a protože jména her jsou jedinečná, ostatní dva jsou fakticky zbytečné). Většina lidí pravděpodobně využije jen jeden pořádek ze všech z nich, ale v případě, že chcete, můžete také seřadit podle dalších parametrů.
 
-`byte` type with default value of `3`. This property defines if account has card drops restricted, and if yes, for how many initial hours. Restricted card drops means that account is not receiving any card drops from given game until the game is played for at least `HoursUntilCardDrops` hours. Unfortunately there is no magical way to detect that, so ASF relies on you. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Setting this property properly will maximize profits and minimize time required for cards to be farmed. Remember that there is no obvious answer whether you should use one or another value, since it fully depends on your account. It seems that older accounts which never asked for refund have unrestricted card drops, so they should use a value of `0`, while new accounts and those who did ask for refund have restricted card drops with a value of `3`. This is however only theory, and should not be taken as a rule. The default value for this property was set based on "lesser evil" and majority of use cases.
+Také si všimněte slova "try" ve všech výše uvedených popisech - aktuální pořadí ASF je silně ovlivněno vybraným algoritmem **[karet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** a třídění ovlivní pouze výsledky, které ASF považuje za stejný výkon. Například v `Jednoduchém` algoritmu, vybrané `FarmingOrders` by měly být plně respektovány v aktuální farmové relaci (protože každá hra má stejnou výkonnost) zatímco v `složitém` algoritmu je skutečný pokyn ovlivněn nejprve hodinami, a poté seřazeno podle zvolené `Objednávky chovu`. To povede k různým výsledkům, neboť hry s existujícím časem budou mít přednost před ostatními, tak efektivně ASF preferuje nejdříve hry, které již prošly požadovaným `HoursUntilCardDrops` , a pouze pak tyto hry dále třídíte podle Vámi zvolené `FarmingOrders`. Obdobně platí, že jakmile se ASF vymkne z již vyčerpaných her, se nejprve seřadí zbývající fronta podle hodin (protože to sníží čas potřebný pro vyčerpání všech zbývajících titulků na `HoursUntilCardDrops`). Tato vlastnost konfigurace je proto pouze **návrh** , který se ASF pokusí respektovat, pokud to nemá nepříznivý vliv na výkon (v tomto případě bude ASF vždy upřednostňovat výkon zemědělství před `FarmingOrders`).
 
----
-
-### `LootableTypes`
-
-`ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam item types. This property defines ASF behaviour when looting - both manual, using a **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, as well as automatic one, through one or more configuration properties. ASF will ensure that only items from `LootableTypes` will be included in a trade offer, therefore this property allows you to choose what you want to receive in a trade offer that is being sent to you.
-
-| Value | Jméno                 | Popis                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
-
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
-
-Default ASF setting is based on the most common usage of the bot, with looting only booster packs, and trading cards (including foils). The property defined here allows you to alter that behaviour in whatever way that satisfies you. Please keep in mind that all types not defined above will show as `Unknown` type, which is especially important when Valve releases some new Steam item, that will be marked as `Unknown` by ASF as well, until it's added here (in the future release). That's why in general it's not recommended to include `Unknown` type in your `LootableTypes`, unless you know what you're doing, and you also understand that ASF will send your entire inventory in a trade offer if Steam Network gets broken again and reports all your items as `Unknown`. My strong suggestion is to not include `Unknown` type in the `LootableTypes`, even if you expect to loot everything (else).
+Také je k dispozici fronta priorit, která je přístupná pomocí `fq` **[příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Pokud se používá, skutečná zemědělská objednávka je nejprve seřazena podle výkonu, pak podle farmové fronty a nakonec podle `FarmingOrders`.
 
 ---
 
-### `MatchableTypes`
+### `Předvolby chovu`
 
-`ImmutableHashSet<byte>` type with default value of `5` Steam item types. This property defines which Steam item types are permitted to be matched when `SteamTradeMatcher` option in `TradingPreferences` is enabled. Types are defined as below:
+`byte flags` type with default value of `0`. Tato vlastnost definuje chování ASF v souvislosti s chovem a je definována takto:
 
-| Value | Jméno                 | Popis                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
+| Hodnota | Jméno                     |
+| ------- | ------------------------- |
+| 0       | Žádný                     |
+| 1       | FarmingPausedBydefault    |
+| 2       | Vypnutí ukončeno          |
+| 4       | SendonFarmingFined        |
+| 8       | Pouze pro FarmPrioritu    |
+| 16      | Přeskočit vratné hry      |
+| 32      | Přeskočit nehrané hry     |
+| 64      | EnableRiskyCardsDiscovery |
+| 256     | AutoUnpackBoosterPacks    |
 
-Of course, types that you should use for this property typically include only `2`, `3`, `4` and `5`, as only those types are supported by STM. ASF includes proper logic for discovering rarity of the items, therefore it's also safe to match emoticons or backgrounds, as ASF will properly consider fair only those items from the same game and type, that also share the same rarity.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-Please note that **ASF is not a trading bot** and **will NOT care about the market price**. If you don't consider items of the same rarity from the same set to be the same price-wise, then this option is NOT for you. Please evaluate twice if you understand and agree with this statement before you decide to change this setting.
+Všechny možnosti jsou popsány níže.
 
-Unless you know what you're doing, you should keep it with default value of `5`.
+`FarmingPausedBydefault` definuje počáteční stav modulu `CardsFarmer`. Obvykle bot automaticky spustí farmení po jeho spuštění, buď z důvodu `zapnuto` nebo `spustit`. Pomocí `FarmingPausedBydefault` lze použít, pokud chcete ručně `obnovit` automatický zemědělský proces, například proto, že chcete vždy používat `play` a nikdy nepoužívat automatický `modul CardsFarmer` - to funguje přesně stejně jako `pause` **[příkaz](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+`VypínáníOnFarmingFinished` vám umožní vypnout bota, jakmile bude farmář. Aplikace ASF je obvykle "obsazena" účet pro celou dobu činnosti, který je aktivní. Pokud je daný účet veden u chovu, ASF jej pravidelně kontroluje (každý `IdleFarmingPeriod` hodin), pokud byly mezitím přidány některé nové hry s parními kartami, aby mohl pokračovat v zemědělství tohoto účtu, aniž by musel proces restartovat. Je to užitečné pro většinu lidí, protože ASF může v případě potřeby automaticky pokračovat v zemědělství. Možná však budete chtít zastavit proces, pokud je daný účet plně obhospodařován, můžete toho dosáhnout použitím této vlajky. Pokud je povoleno, ASF bude pokračovat s odhlášením při úplném hospodaření, což znamená, že již nebude pravidelně kontrolován nebo obsazen. Měli byste se sami rozhodnout, zda dáváte přednost aplikaci ASF před prací na daném botě po celou dobu, nebo pokud by to možná měla ASF zastavit, když se uskutečňuje zemědělský proces.
+
+Tato volba dává největší smysl kombinovat s `ShutdownIfMožsible`, takže jakmile budou všechny účty zastaveny, ASF se také ukončí, dát stroj do klidu a umožnit vám naplánovat další akce, jako je spánek nebo vypnutí ve stejný okamžik posledního shození karty.
+
+`SendOnFarmingFinished` vám umožňuje automaticky odeslat obchod s párou obsahující vše farmované až na tento bod uživateli s oprávněním `Master` , které je velmi pohodlné, pokud se nechcete obtěžovat se svými obchody. Tato volba funguje stejně jako `loot` , proto mějte na paměti, že vyžaduje uživatele s oprávněním `Master` , můžete také potřebovat platnou `SteamTradeToken`, a také používat účet, který je způsobilý k obchodování na prvním místě. Kromě zahájení činnosti `loot` po dokončení chovu, ASF bude také iniciovat `loot` na každé nové oznámení (když není zemědělství), a po dokončení každého obchodu, který má za následek nové položky (vždy), když je tato možnost aktivní. To je užitečné zejména pro "přeposílání" položek obdržených od ostatních lidí na náš účet. Typicky budete chtít používat **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** spolu s touto funkcí, i když to není požadavek, pokud máte v úmyslu včas zpracovat 2FA potvrzení.
+
+`FarmityQueueOnly` definuje, zda by ASF měla zvážit pouze automatické farmování aplikací, které jste si přidali do prioritní farmové fronty dostupné s `fq` **[příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Pokud je tato volba povolena, ASF přeskočí všechny `aplikace` , které v seznamu chybí, efektivně vám umožňuje cherry-pick-games pro automatické zemědělství. Mějte na paměti, že pokud jste do fronty nepřidali žádné hry, ASF se bude chovat, jako by na vašem účtu nebylo nic na farmě.
+
+`SkipRefundableGames` definuje, zda by ASF měl přeskočit hry, které jsou stále vratné z automatického zemědělství. Vratná hra je hra, kterou jste zakoupili za poslední 2 týdny přes Steam Store a ještě nehráli déle než 2 hodiny, jak je uvedeno na stránce **[Steam refunds](https://store.steampowered.com/steam_refunds)**. ASF standardně přehlíží politiku vracení Steamu zcela a farmy, jak by většina lidí očekávala. Můžete však použít tuto vlajku, pokud chcete zajistit, že ASF nebude v brzké době obhospodařovat žádné z Vašich vratných her, abyste mohli tyto hry sami vyhodnotit a v případě potřeby vrátit, aniž byste se museli obávat ASF negativně ovlivňovat hry. Vezměte prosím na vědomí, že pokud tuto možnost povolíte, hry, které jste zakoupili ze Steam Store, nebudou od data splatnosti farmovány pomocí ASF až po 14 dní. který se neprojeví jako nic, pokud váš účet nevlastní nic jiného.
+
+`SkipUnplayedGames` definuje, zda by ASF měl přeskočit hry, které jste ještě nespustili. Nehraná hra v tomto kontextu znamená, že nemáte žádné nahrávání na Steamu. Pokud použijete tuto vlajku, pak budou tyto hry přeskočeny, dokud se Steam pro ně nezaregistruje. To vám umožní lépe kontrolovat, které hry má ASF nárok na farmu a přeskočit ty, které jste ještě neměli šanci vyzkoušet, udržuje vybrané Steam funkce užitečnější - například navrhování nehraných her pro hraní.
+
+`EnableRiskyCardsDiscovery` umožňuje další záložní aktivaci, která se spustí, když ASF nemůže načíst jednu nebo více stránek s odznaky, a proto není schopen najít hry pro farmování. Zejména některé účty s obrovským množstvím karet mohou způsobit situaci, kdy již není možné načíst stránky s odznaky (kvůli režijním nákladům), a tyto účty nejsou pro zemědělství možné jen proto, že nemůžeme načíst informace, na jejichž základě můžeme proces zahájit. Pro tyto několik případů tato možnost umožňuje použít alternativní algoritmus. který využívá kombinaci přídavných zařízení pro výrobu a sliznic, pro které je účet způsobilý, za účelem nalezení potenciálně dostupných her k nečinnosti, pak utratí nadměrné množství prostředků na ověřování a získávání požadovaných informací, a pokusy o zahájení výrobního procesu s omezeným množstvím údajů a informací, abychom nakonec dosáhli situace, kdy stránka s odznakem načítá a my budeme moci použít normální přístup. Vezměte prosím na vědomí, že při použití tohoto záložního systému ASF funguje pouze s omezenými daty, Proto je zcela běžné, aby ASF našla mnohem méně kapek než ve skutečnosti - jiné kapky se objeví v pozdější fázi zemědělského procesu.
+
+Tato možnost se nazývá "rizikový" z velmi dobrého důvodu - je velmi pomalá a vyžaduje pro provoz značné množství zdrojů (včetně síťových požadavků), Proto je **nedoporučil** povolit a zejména z dlouhodobého hlediska. Tuto možnost byste měli použít pouze v případě, že jste dříve zjistili, že váš účet není schopen načíst stránky s odznaky, a ASF na tom nemůže fungovat, vždy, když se nenačte potřebné informace, aby mohl být proces zahájen. I kdybychom udělali vše, co je v našich silách, abychom proces co nejvíce optimalizovali, je stále možné, aby se tato možnost nevypala a mohla by způsobit nežádoucí výsledky, jako dočasné a možná i trvalé zákazy ze strany Steamu, které by posílaly příliš mnoho požadavků a jinak způsobily režijní náklady na servery Steamu. Proto vás upozorňujeme předem a nabízíme tuto možnost s naprosto nulovými zárukami, používáte ji na vlastní riziko.
+
+`AutoUnpackBoosterPacks` automaticky rozbalí všechny balíčky booster při obdržení oznámení o nových položkách. To vám umožní okamžitě získat další karetní kapky, které by mohly být požadovány zejména v kombinaci s jinými možnostmi (např. . `SteamTradeMatcher` nebo `CompleteTypesToSend`).
+
+---
+
+### `Herní PlayedWhileIdle`
+
+`ImmutableHashSet<uint>` type with default value of be prázdný. Pokud ASF nemá co farmit, může místo toho hrát zadané parní hry (`appIDs`). Přehrávání her takovým způsobem zvyšuje vaše "hodiny hrané" z těchto her, ale nic jiného kromě toho ne. Aby tato funkce fungovala správně, váš Steam účet **musí vlastnit** platnou licenci pro všechny `appIDs` , které zde specifikujete. To zahrnuje také F2P hry. Tato funkce může být současně povolena s `CustomGamePlayedWhileIdle` pro přehrávání vašich vybraných her při zobrazení vlastního stavu ve Steam síti. ale v tomto případě, jako v případě `CustomGamePlayedWhileFarming` , není aktuální pořadí zobrazení garantováno. Vezměte prosím na vědomí, že Steam umožňuje ASF hrát pouze až do výše `32` `aplikací` celkem, Proto můžete v této nemovitosti vložit pouze tolik her.
+
+---
+
+### `HodinaUntilCardDrops`
+
+`byte` type with default value of `3`. Tato vlastnost definuje, pokud je účet omezen, a pokud ano, na kolik počátečních hodin. Omezené kapky karet znamenají, že účet nepřijímá žádné kapky z dané hry, dokud se hra nehraje alespoň na `HoursUntilCardDrops` hodiny. Bohužel neexistuje žádný kouzelný způsob, jak to zjistit, takže ASF spoléhá na vás. Tato vlastnost ovlivňuje **[karetní algoritmus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** , který bude použit. Nastavení tohoto majetku maximalizuje zisky a minimalizuje čas potřebný k tomu, aby se karty chovaly. Nezapomeňte, že neexistuje žádná zřejmá odpověď, zda byste měli použít nějakou či jinou hodnotu, protože to plně závisí na vašem účtu. Zdá se, že starší účty, které nikdy nepožádaly o vrácení daně, mají neomezené karty, proto by měli použít hodnotu `0`, zatímco nové účty a ti, kteří požádali o vrácení daně, omezili karetní kapky o hodnotu `3`. To je však jen teorie a nemělo by se považovat za pravidlo. Výchozí hodnota pro tuto vlastnost byla nastavena na základě "menší zla" a většiny případů použití.
+
+---
+
+### `Lootable Typy`
+
+`ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam items. Tato vlastnost definuje chování ASF při lootování - obě ruční, pomocí **[příkazu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**stejně jako automatická, pomocí jedné nebo více vlastností konfigurace. ASF zajistí, že do obchodní nabídky budou zahrnuty pouze položky z `LootableTypy` , Proto vám tato vlastnost umožňuje zvolit si, co chcete dostávat v obchodní nabídce, která je vám zasílána.
+
+| Hodnota | Jméno               | Popis                                                                        |
+| ------- | ------------------- | ---------------------------------------------------------------------------- |
+| 0       | Neznámý             | Každý typ, který neodpovídá žádnému z níže uvedených                         |
+| 1       | BoosterPack         | Booster balíček obsahující 3 náhodné karty ze hry                            |
+| 2       | Emotikon            | Emotikon pro použití v Steam Chat                                            |
+| 3       | FoilTradingCard     | Varianta půdy `TradingCard`                                                  |
+| 4       | Profilové pozadí    | Pozadí profilu, které se má použít na Vašem Steam profilu                    |
+| 5       | TradingCard         | Karta pro parní obchodování, která se používá pro výrobu odznaků (bez fólie) |
+| 6       | SteamGemy           | Parní kameny používané pro výtvarné nebo stavební účely                      |
+| 7       | Prodejní položka    | Speciální předměty oceněné při prodeji na Steamu                             |
+| 8       | Spotřební materiál  | Speciální spotřební zboží, které po použití zmizí                            |
+| 9       | Modifikátor profilu | Speciální položky, které mohou změnit vzhled profilu Steam                   |
+| 10      | Samolepka           | Speciální položky, které lze použít na Steam chatu                           |
+| 11      | ChatEffect          | Speciální položky, které lze použít na Steam chatu                           |
+| 12      | MiniProfilePozadí   | Speciální pozadí pro profil Steam                                            |
+| 13      | AvatarProfileFrame  | Speciální rám avataru pro Steam profil                                       |
+| 14      | AnimatedAvatar      | Speciální animovaný avatar pro Steam profil                                  |
+| 15      | Skin klávesnice     | Speciální vzhled klávesnice pro parní balíček                                |
+| 16      | Spouštěcí video     | Speciální spouštěcí video pro Steam deck                                     |
+
+Vezměte prosím na vědomí, že bez ohledu na výše uvedené nastavení. ASF se zeptá pouze na **[Steam komunitní položky](https://steamcommunity.com/my/inventory/#753_6)** (`appID` z 753, `kontextID` z 6) takže všechny herní předměty, dárky a podobně, jsou z obchodní nabídky vyloučeny podle definice.
+
+Výchozí ASF nastavení je založeno na nejběžnějším používání bota, s lootováním balíčků pouze booster a obchodních karet (včetně fólií). Zde definovaná vlastnost vám umožňuje změnit toto chování jakýmkoli způsobem, který vám vyhovuje. Mějte prosím na paměti, že všechny typy nedefinované výše budou zobrazeny jako `Neznámý` typ. což je zvláště důležité, když Valve uvolní nějakou novou Steam položku, který bude také označen jako `Neznámý` ASF, dokud nebude přidán zde (v budoucí verzi). To je důvod, proč obecně není doporučeno zahrnout `Neznámý` typ do `LootableTypy`, pokud nevíte, co děláte, a také chápete, že ASF odešle celý váš inventář v obchodní nabídce, pokud Steam Network znovu rozbije a nahlásí všechny vaše předměty jako `Neznámý`. Můj silný návrh je nezahrnout `Neznámý` typ do `LootableTypy`, i když očekáváte, že vše (jinak).
+
+---
+
+### `Typy odpovídající`
+
+`ImmutableHashSet<byte>` type with default value `5` Item Tato vlastnost definuje, které typy položek Steam mohou být porovnány, když je povolena možnost `SteamTradeMatcher` v `TradingPreferences`. Typy jsou definovány takto:
+
+| Hodnota | Jméno               | Popis                                                                        |
+| ------- | ------------------- | ---------------------------------------------------------------------------- |
+| 0       | Neznámý             | Každý typ, který neodpovídá žádnému z níže uvedených                         |
+| 1       | BoosterPack         | Booster balíček obsahující 3 náhodné karty ze hry                            |
+| 2       | Emotikon            | Emotikon pro použití v Steam Chat                                            |
+| 3       | FoilTradingCard     | Varianta půdy `TradingCard`                                                  |
+| 4       | Profilové pozadí    | Pozadí profilu, které se má použít na Vašem Steam profilu                    |
+| 5       | TradingCard         | Karta pro parní obchodování, která se používá pro výrobu odznaků (bez fólie) |
+| 6       | SteamGemy           | Parní kameny používané pro výtvarné nebo stavební účely                      |
+| 7       | Prodejní položka    | Speciální předměty oceněné při prodeji na Steamu                             |
+| 8       | Spotřební materiál  | Speciální spotřební zboží, které po použití zmizí                            |
+| 9       | Modifikátor profilu | Speciální položky, které mohou změnit vzhled profilu Steam                   |
+| 10      | Samolepka           | Speciální položky, které lze použít na Steam chatu                           |
+| 11      | ChatEffect          | Speciální položky, které lze použít na Steam chatu                           |
+| 12      | MiniProfilePozadí   | Speciální pozadí pro profil Steam                                            |
+| 13      | AvatarProfileFrame  | Speciální rám avataru pro Steam profil                                       |
+| 14      | AnimatedAvatar      | Speciální animovaný avatar pro Steam profil                                  |
+| 15      | Skin klávesnice     | Speciální vzhled klávesnice pro parní balíček                                |
+| 16      | Spouštěcí video     | Speciální spouštěcí video pro Steam deck                                     |
+
+Samozřejmě, typy, které byste měli použít pro tuto vlastnost, obvykle zahrnují pouze `2`, `3`, `4` a `5`, protože pouze tyto typy jsou podporovány STM. ASF obsahuje řádnou logiku pro objevování rarity předmětů, proto je také bezpečné porovnat emotikony nebo pozadí, protože ASF bude řádně zvažovat férové pouze ty položky ze stejné hry a typu, které také sdílejí stejnou raritu.
+
+Vezměte prosím na vědomí, že **ASF není obchodní bot** a **se nebude zajímat o tržní cenu**. Pokud nepovažujete předměty stejné rarity ze stejné sady za stejný kurz, pak tato možnost není pro vás. Před tím, než se rozhodnete změnit toto nastavení, vyhodnoťte prosím dvakrát a pokud rozumíte tomuto příkazu a souhlasíte s ním.
+
+Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `5`.
 
 ---
 
 ### `OnlineFlags`
 
-`ushort flags` type with default value of `0`. This property works as supplement to **[`OnlineStatus`](#onlinestatus)** and specifies additional online presence features announced to Steam network. Requires **[`OnlineStatus`](#onlinestatus)** other than `Offline`, and is defined as below:
+`ushort flags` type with default value of `0`. Tato vlastnost funguje jako doplněk **[`OnlineStatus`](#onlinestatus)** a specifikuje další funkce online oznámené síti Steam. Vyžaduje **[`OnlineStatus`](#onlinestatus)** jiný než `Offline`a je definován jako níže:
 
-| Value | Jméno             | Popis                                     |
-| ----- | ----------------- | ----------------------------------------- |
-| 0     | Žádný             | No special online presence flags, default |
-| 256   | ClientTypeWeb     | Client is using web interface             |
-| 512   | ClientTypeMobile  | Client is using mobile app                |
-| 1024  | ClientTypeTenfoot | Client is using big picture               |
-| 2048  | ClientTypeVR      | Client is using VR headset                |
+| Hodnota | Jméno             | Popis                                                 |
+| ------- | ----------------- | ----------------------------------------------------- |
+| 0       | Žádný             | Žádné zvláštní indikátory přítomnosti online, výchozí |
+| 256     | ClientTypeWeb     | Klient používá webové rozhraní                        |
+| 512     | ClientTypeMobile  | Klient používá mobilní aplikaci                       |
+| 1024    | ClientTypeTenfoot | Klient používá velký obrázek                          |
+| 2048    | ClientTypeVR      | Klient používá VR sluchátka                           |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+Základní `EPersonaStateFlag` typu, že tato vlastnost je založena na více dostupných vlajkách, podle našeho nejlepšího vědomí však od dnešního dne nemají absolutně žádný účinek, a proto se jim podařilo zviditelnit.
 
-If you're not sure how to set this property, leave it with default value of `0`.
+Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
 
 ---
 
-### `OnlinePreferences`
+### `Nastavení onlinePreference`
 
-`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+`byte flags` type with default value of `0`. Tato vlastnost může povolit další online funkce na platformě Steam a je definována níže:
 
-| Value | Jméno       | Popis                                  |
-| ----- | ----------- | -------------------------------------- |
-| 0     | Žádný       | No special online preferences, default |
-| 1     | IsSteamDeck | Present itself as Steam Deck           |
+| Hodnota | Jméno       | Popis                                     |
+| ------- | ----------- | ----------------------------------------- |
+| 0       | Žádný       | Žádné speciální online předvolby, výchozí |
+| 1       | IsSteamdeck | Vytvářejte se jako Steam balíček          |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-If you're not sure how to set this property, leave it with default value of `0`.
+Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
 
 ---
 
 ### `OnlineStatus`
 
-`byte` type with default value of `1`. This property specifies Steam community status that the bot will be announced with after logging in to Steam network. Currently you can choose one of below statuses:
+`byte` type with default value of `1`. Tato vlastnost specifikuje status komunity Steam, se kterým bude bota po přihlášení do sítě Steam oznámen. V současné době si můžete vybrat jeden z níže uvedených stavů:
 
-| Value | Jméno          |
-| ----- | -------------- |
-| 0     | Offline        |
-| 1     | Online         |
-| 2     | Busy           |
-| 3     | Away           |
-| 4     | Snooze         |
-| 5     | LookingToTrade |
-| 6     | LookingToPlay  |
-| 7     | Invisible      |
+| Hodnota | Jméno             |
+| ------- | ----------------- |
+| 0       | Offline           |
+| 1       | Online            |
+| 2       | Busy              |
+| 3       | Mimo              |
+| 4       | Odložit           |
+| 5       | Pohled na ToTrade |
+| 6       | Vyhledat ToPlay   |
+| 7       | Neviditelné       |
 
-`Offline` status is extremely useful for primary accounts. As you should know, farming a game actually shows your steam status as "Playing game: XXX", which can be misleading to your friends, confusing them that you're playing a game while actually you're only farming it. Using `Offline` status solves that issue - your account will never be shown as "in-game" when you're farming steam cards with ASF. This is possible thanks to the fact that ASF does not have to sign in into Steam Community in order to work properly, so we're in fact playing those games, connected to Steam network, but without announcing our online presence at all. Keep in mind that played games using offline status will still count towards your playtime, and show as "recently played" on your profile.
+`Offline` stav je velmi užitečný pro primární účty. Jak byste měli vědět, farmení hry skutečně ukazuje váš stav páry jako "Hraj hru: XXX", které mohou být pro své přátele zavádějící, matou je, že hrajete hru, zatímco ve skutečnosti jste pouze farmí. Pomocí `Offline` se tento problém řeší - váš účet se nikdy nezobrazí jako "in-her", když se chováte parní karty s ASF. To je možné díky skutečnosti, že se ASF nemusí přihlásit do Steam komunity, aby fungovala správně, tak ve skutečnosti hrajeme tyto hry, napojené na Steam síť, ale bez oznámení naší online přítomnosti vůbec. Mějte na paměti, že hrané hry používající offline status budou stále počítány do vaší skladby a zobrazí se jako "nedávno přehrávané" ve vašem profilu.
 
-In addition to that, this feature is also important if you want to receive notifications and unread messages when ASF is running, while not keeping Steam client open at the same time. This is because ASF acts as a Steam client itself, and whether ASF would like it or not, Steam broadcasts all those messages and other events to it. This is not a problem if you have both ASF and your own Steam client running, as both clients receive exactly the same events. However, if just ASF is running, Steam network could mark certain events and messages as "delivered", despite of your traditional Steam client not receiving it due to not being present. Offline status also solves this problem, as ASF is never considered for any community events in this case, so all unread messages and other events will be properly marked as unread when you come back.
+Kromě toho je tato funkce také důležitá, pokud chcete dostávat oznámení a nepřečtené zprávy při spuštění aplikace ASF, aniž by byl Steam klient otevřen současně. Je tomu tak proto, že ASF působí jako samotný Steam klient a zda si to ASF přeje nebo ne, Steam vysílá všechny tyto zprávy a další události. Toto není problém, pokud máte spuštěn váš vlastní klient ASF i Steam, protože oba klienti dostávají přesně tytéž události. Pokud však běží jen ASF, síť Steam by mohla označit některé události a zprávy jako „doručené“, navzdory tomu, že ho váš tradiční Steam klient nepřijal, protože není přítomen. Offline status také řeší tento problém, protože ASF není nikdy zvažován pro události komunity v tomto případě, takže všechny nepřečtené zprávy a další události budou po návratu řádně označeny jako nepřečtené.
 
-It's important to note that ASF running on `Offline` mode will **not** be able to receive commands in usual Steam chat way, as the chat, as well as entire community presence is in fact, entirely offline. A solution to this issue is using `Invisible` mode instead which works in a similar way (not exposing status), but keeps the ability to receive and respond to messages (so also a potential to dismiss notifications and unread messages as stated above). `Invisible` mode makes the most sense on alt accounts that you don't want to expose (status-wise), but still be able to send commands to.
+Je důležité si uvědomit, že ASF běžící v režimu `Offline` nebude **** schopen přijímat příkazy obvyklým Steam chatem, jako chat, stejně jako celá komunita je ve skutečnosti zcela offline. Řešením tohoto problému je použití `Nviditelného` režimu, který funguje podobným způsobem (který nevystavuje stav), ale zachovává schopnost přijímat zprávy a reagovat na ně (tak také možnost zrušit oznámení a nepřečtené zprávy, jak je uvedeno výše). `Režim neviditelné` dává největší smysl na alt účtech, které nechcete odhalit (status -wise), ale stále je možné posílat příkazy.
 
-However, there is one catch with `Invisible` mode - it doesn't go well with primary accounts. This is because **any** Steam session that is currently online **exposes** the status, even if ASF itself does not. This is caused by the current limitation/bug of the Steam network that isn't possible to be fixed on ASF side, so if you want to use `Invisible` mode you will also need to ensure that **all** other sessions to the same account use `Invisible` mode as well. This will be the case on alt accounts where ASF is hopefully the only active session, but on primary accounts you'll almost always prefer to show as `Online` to your friends, hiding only ASF activity, and in this case `Invisible` mode will be entirely useless for you (we recommend to use `Offline` mode instead). Hopefully this limitation/bug will be eventually solved in the future by Valve, but I wouldn't expect that to happen anytime soon...
+Existuje však jeden úlovek s režimem `Neviditelný` - nefunguje dobře s primárními účty. Je to proto, že **jakákoliv** Steam relace, která je v současné době online **odhaluje** status, i když ASF sama nikoli. To je způsobeno aktuálním omezením/chybou sítě Steam, kterou nelze opravit na straně aplikace ASF, takže pokud chcete použít režim `Invisible` , musíte také zajistit, aby **všechny** další relace ke stejnému účtu použil režim `Nviditelný`. Tak tomu bude na alt účtech, kde ASF je, doufejme, jedinou aktivní relací, ale na primárních účtech budete téměř vždy dávat přednost před Vašimi přáteli jako `Online` , skrývá pouze aktivitu ASF, a v tomto případě `Neviditelný režim` bude pro vás zcela zbytečný (namísto toho doporučujeme použít `Offline` ) režim). Doufejme, že toto omezení/chyba bude v budoucnu vyřešena Valvem, ale neočekávám, že se to brzy stane...
 
-If you're unsure how to set up this property, it's recommended to use a value of `0` (`Offline`) for primary accounts, and default `1` (`Online`) otherwise.
-
----
-
-### `PasswordFormat`
-
-`byte` type with default value of `0` (`PlainText`). This property defines the format of `SteamPassword` property, and currently supports values specified in the **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. You should follow the instructions specified there, as you'll need to ensure that `SteamPassword` property indeed includes password in matching `PasswordFormat`. In other words, when you change `PasswordFormat` then your `SteamPassword` should be **already** in that format, not just aiming to be. Unless you know what you're doing, you should keep it with default value of `0`.
-
-If you decide to change `PasswordFormat` of a bot that has already logged in to Steam network at least once, it's possible that you'll get one-time decrypt error on the next bot's start - this is caused by the fact that `PasswordFormat` is also used in regards to automatic encryption/decryption of sensitive properties in `Bot.db` database file. You can safely ignore that error, as ASF will be able to recover from this situation on its own. If it's happening on constant basis though, e.g. each restart, it should be investigated.
+Pokud si nejste jisti, jak nastavit tuto vlastnost, doporučujeme použít hodnotu `0` (`Offline`) pro primární účty, a výchozí `1` (`Online`).
 
 ---
 
-### `RedeemingPreferences`
+### `Formát hesla`
 
-`byte flags` type with default value of `0`. This property defines ASF behaviour when redeeming cd-keys, and is defined as below:
+`byte` typ s výchozí hodnotou `0` (`PlainText`). Tato vlastnost definuje formát vlastnosti `SteamPassword` a v současné době podporuje hodnoty specifikované v sekci **[bezpečnost](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**. Měli byste se řídit zadanými instrukcemi, protože budete muset zajistit, aby vlastnost `SteamPassword` skutečně obsahovala heslo v souladu s `heslem`. Jinými slovy, když změníte `PasswordFormat` , pak váš `SteamPassword` by měl být **již** v tomto formátu, nezaměřovat se jen na to. Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `0`.
 
-| Value | Jméno                              | Popis                                                                                                                           |
-| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Žádný                              | No special redeeming preferences, default                                                                                       |
-| 1     | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
-| 2     | Distributing                       | Distribute all keys among itself and other bots                                                                                 |
-| 4     | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
-| 8     | AssumeWalletKeyOnBadActivationCode | Assume that `BadActivationCode` keys are equal to `CannotRedeemCodeFromClient`, and therefore try to redeem them as wallet keys |
-
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
-
-`Forwarding` will cause bot to forward a key that is not possible to redeem, to another connected and logged on bot that is missing that particular game (if possible to check). The most common situation is forwarding `AlreadyPurchased` game to another bot that is missing that particular game, but this option also covers other scenarios, such as `DoesNotOwnRequiredApp`, `RateLimited` or `RestrictedCountry`.
-
-`Distributing` will cause bot to distribute all received keys among itself and other bots. This means that every bot will get a single key from the batch. Typically this is used only when you're redeeming many keys for the same game, and you want to evenly distribute them among your bots, as opposed to redeeming keys for various different games. This feature makes no sense if you're redeeming only one key in a single `redeem` action (as there are no extra keys to be distributed).
-
-`KeepMissingGames` will cause bot to skip `Forwarding` when we can't be sure if key being redeemed is in fact owned by our bot, or not. This basically means that `Forwarding` will apply **only** to `AlreadyPurchased` keys, instead of covering also other cases such as `DoesNotOwnRequiredApp`, `RateLimited` or `RestrictedCountry`. Typically you want to use this option on primary account, to ensure that keys being redeemed on it won't be forwarded further if your bot for example becomes temporarily `RateLimited`. As you can guess from the description, this field has absolutely no effect if `Forwarding` is not enabled.
-
-`AssumeWalletKeyOnBadActivationCode` will cause `BadActivationCode` keys to be treated as `CannotRedeemCodeFromClient`, and therefore result in ASF trying to redeem them as wallet keys. This is needed because Steam might announce wallet keys as `BadActivationCode` (and not `CannotRedeemCodeFromClient` as it used to), resulting in ASF never attempting to redeem them. However, we recommend **against** using this preference, as it'll result in ASF trying to redeem every invalid key as a wallet code, resulting in excessive amount of (potentially invalid) requests sent to the Steam service, with all the potential consequences. Instead, we recommend to use `ForceAssumeWalletKey` **[`redeem^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#redeem-modes)** mode while knowingly redeeming wallet keys, which will enable the needed workaround only when it's required, on as-needed basis.
-
-Enabling both `Forwarding` and `Distributing` will add distributing feature on top of forwarding one, which makes ASF trying to redeem one key on all bots firstly (forwarding) before moving to the next one (distributing). Typically you want to use this option only when you want `Forwarding`, but with altered behaviour of switching the bot on key being used, instead of always going in-order with every key (which would be `Forwarding` alone). This behaviour can be beneficial if you know that majority or even all of your keys are tied to the same game, because in this situation `Forwarding` alone would try to redeem everything on one bot firstly (which makes sense if your keys are for unique games), and `Forwarding` + `Distributing` will switch the bot on the next key, "distributing" the task of redeeming new key onto another bot than the initial one (which makes sense if keys are for the same game, skipping one pointless attempt per key).
-
-The actual bots order for all of the redeeming scenarios is alphabetical, excluding bots that are unavailable (not connected, stopped or likewise). Please keep in mind that there is per-IP and per-account hourly limit of redeeming tries, and every redeem try that didn't end with `OK` contributes to failed tries. ASF will do its best to minimize number of `AlreadyPurchased` failures, e.g. by trying to avoid forwarding a key to another bot that already owns that particular game, but it's not always guaranteed to work due to how Steam is handling licenses. Using redeeming flags such as `Forwarding` or `Distributing` will always increase your likelyhood to hit `RateLimited`.
-
-Also keep in mind that you can't forward or distribute keys to bots that you do not have access to. This should be obvious, but ensure that you're at least `Operator` of all the bots you want to include in your redeeming process, for example with `status ASF` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+Pokud se rozhodnete změnit `PasswordFormat` bota, který se již alespoň jednou přihlásil do sítě Steam, je možné, že při dalším spuštění bota dojde k jednorázové dešifrování chyby - to je způsobeno tím, že `PasswordFormat` je také používán pro automatické šifrování/dešifrování citlivých vlastností v `Botě. b` soubor databáze. Tuto chybu můžete bezpečně ignorovat, protože ASF se bude moci z této situace zotavit sama. Pokud se to však děje na neustálém základě, např. každý restart, měl by být prošetřen.
 
 ---
 
-### `RemoteCommunication`
+### `Uplatnit předvolby`
 
-`byte flags` type with default value of `3`. This property defines per-bot ASF behaviour when it comes to communication with remote, third-party services, and is defined as below:
+`byte flags` type with default value of `0`. Tato vlastnost definuje chování ASF při použití cd-klíčů a je definována takto:
 
-| Value | Jméno         | Popis                                                                                                                                                                                                                                                             |
-| ----- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Žádný         | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
-| 1     | SteamGroup    | Allows communication with **[ASF's Steam group](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                     |
-| 2     | PublicListing | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
+| Hodnota | Jméno                              | Popis                                                                                                                                      |
+| ------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0       | Žádný                              | Žádné zvláštní předvolby pro splacení, výchozí                                                                                             |
+| 1       | Přeposílání                        | Přeposlat klávesy pro použití jiným botům                                                                                                  |
+| 2       | Distribuce                         | Distribuovat všechny klíče mezi sebe a ostatní boty                                                                                        |
+| 4       | KeepMissinghry                     | Zachovat klíče pro (potenciálně) chybějící hry při přesměrování a ponechat nepoužité                                                       |
+| 8       | AssumeWalletKeyOnBadActivationCode | Předpokládejte, že klávesy `BadActivationCode` jsou stejné jako `CannotRedeemCodeFromClient`, a proto se je snažte vyplatit jako peněženku |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-This option doesn't include every third-party communication offered by ASF, only those that are not implied by other settings. For example, if you've enabled ASF's auto-updates, ASF will communicate with both GitHub (for downloads) and our server (for checksum verification), as per your configuration. Likewise, enabling `MatchActively` in **[`TradingPreferences`](#tradingpreferences)** implies communication with our server to fetch listed bots, which is required for that functionality.
+`Přeposlání` způsobí, že bota přeposílá klíč, který není možné použít, na jiného spojeného a přihlášeného bota, který chybí konkrétní hru (pokud je to možné ke kontrole). Nejběžnější situace je přesměrování hry `Již zakoupené` jinému botovi, kterému chybí tato konkrétní hra, ale tato možnost zahrnuje i jiné scénáře, jako `DoesNotOwnRequiredApp`, `RateLimited` nebo `RestrictedCountry`.
 
-Further explanation on this subject is available in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. Unless you have a reason to edit this property, you should keep it at default.
+`Distribuce` způsobí, že bota rozdělí všechny přijaté klíče mezi sebe a další boty. To znamená, že každý bot získá z dávky jediný klíč. Obvykle se používá pouze v případě, že používáte mnoho klíčů pro stejnou hru, a chcete je rovnoměrně rozdělit mezi své boty, na rozdíl od vyhrávání klíčů pro různé hry. Tato funkce nedává smysl, pokud sdílíte pouze jeden klíč v jedné akci `redeem` (protože neexistují žádné další klíče, které by měly být distribuovány).
+
+`KeepMissingGames` způsobí, že bota přeskočí `přesměrování` , když si nemůžeme být jisti, zda je klíč vyměněn ve skutečnosti vlastněn naším botem, nebo ne. This basically means that `Forwarding` will apply **only** to `AlreadyPurchased` keys, instead of covering also other cases such as `DoesNotOwnRequiredApp`, `RateLimited` or `RestrictedCountry`. Typicky chcete použít tuto možnost na primárním účtu, pro zajištění, že klíče na ně budou vyměněny, pokud se váš bot stane například dočasně `RateLimited`. Jak můžete odhadnout z popisu, toto pole nemá absolutně žádný účinek, pokud `Přeposlání` není povoleno.
+
+`AssumeWalletKeyOnBadActivationCode` způsobí, že klíče `BadActivationCode` budou považovány za `CannotRedeemCodeFromClient`, a proto vyústí v ASF snahu o jejich vyplacení jako peněženky klíče. To je potřeba, protože Steam může oznámit klíče peněženky jako `BadActivationCode` (a ne `CannotRedeemCodeFromClient` , jak byl použit), v důsledku toho se společnost ASF nikdy nepokouší je vyplatit. However, we recommend **against** using this preference, as it'll result in ASF trying to redeem every invalid key as a wallet code, resulting in excessive amount of (potentially invalid) requests sent to the Steam service, with all the potential consequences. Místo toho doporučujeme použít `ForceAssumeWalletKey` **[`Slevy ^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#redeem-modes)** režim, zatímco vědomě vyhráváme klíče peněženky, které umožní potřebné zpracování pouze v případě, že je vyžadováno podle potřeby.
+
+Povolení jak `přesměrování` , tak `distribuce` přidá funkci distribuce nad rámec přesměrování, čímž se ASF snaží vyplatit jeden klíč na všech botech nejprve (přesouvá) před přechodem na další (distribuce). Typicky chcete tuto možnost použít pouze v případě, že chcete `přesměrování`, ale se změněným chováním přepínání bota na klíči, místo vždy v pořadí s každým klíčem (který by byl `přesměrování`). Toto chování může být prospěšné, pokud víte, že většina nebo dokonce všechny vaše klíče jsou vázány na stejnou hru, protože v této situaci `Přeposlání` pouze by se pokusilo všechno vyplatit na jednom botovi (což má smysl, pokud jsou vaše klíče pro jedinečné hry), a `přesměrování` + `Distribuce` přepne bota na další klíč, "distribuovat" úkol zaměřit nový klíč na jiného bota než prvotní (což má smysl, pokud jsou klíče pro stejnou hru, přeskakuji jeden bezbodový pokus na klíč).
+
+Aktuální pořadí robotů pro všechny scénáře je abecední, s výjimkou robotů, kteří nejsou k dispozici (nejsou připojeni, zastaveni ani podobně). Mějte prosím na paměti, že existuje limit pro každý IP a každý účet na hodinový výběr, a každé pokusy o opravu, které neskončily s `OK` přispějí k neúspěšným pokusům. ASF udělá vše pro minimalizaci počtu selhání `AlreadyPurchased` , např. pokusem se vyhnout přesměrování klíče k jinému botu, který již vlastní tuto hru, ale není vždy zaručeno pracovat kvůli tomu, jak Steam manipuluje s licencemi. Použití označení jako `Forwarding` nebo `Distributing` vždy zvýší vaši pravděpodobnost, že hit `RateLimited`.
+
+Také mějte na paměti, že klíče k botům, ke kterým nemáte přístup, nemůžete předávat ani distribuovat. To by mělo být zřejmé, ale ujistěte se, že jste alespoň `Operátor` všech botů, které chcete zahrnout do vašeho procesu odměňování, například s `status ASF` **[příkazem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
 ---
 
-### `SendTradePeriod`
+### `Vzdálená komunikace`
 
-`byte` type with default value of `0`. This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. This is useful if you want to `loot` your alt accounts on usual basis instead of waiting for it to finish farming. Default value of `0` disables this feature, if you want your bot to send you trade e.g. every day, you should put `24` here.
+`byte flags` type with default value of `3`. Tato vlastnost definuje chování pro každý bot ASF, pokud jde o komunikaci s dálkovými službami třetí strany a je definována takto:
 
-Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion. If you're not sure how to set this property, leave it with default value of `0`.
+| Hodnota | Jméno              | Popis                                                                                                                                                                                                                                                       |
+| ------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Žádný              | Žádné povolené komunikace třetích stran, vykreslování vybraných funkcí ASF nepoužitelných                                                                                                                                                                   |
+| 1       | Skupina SteamGroup | Umožňuje komunikaci s **[ASF skupinou](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                        |
+| 2       | PublicListing      | Umožňuje komunikaci s STM **[ASF seznamem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** pro uvedení do seznamu, pokud uživatel také povolil `SteamTradeMatcher` v **[`Nastavení obchodu`](#tradingpreferences)** |
+
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
+
+Tato možnost nezahrnuje všechny komunikace třetích stran nabízené ASF, pouze ty, které nejsou implicitní v jiném nastavení. Například, pokud jste povolili automatické aktualizace ASF, ASF bude komunikovat jak s GitHub (pro stažení), tak s naším serverem (pro ověření kontrolního součtu) podle vaší konfigurace. Obdobně povolení `MatchActively` v **[`TradingPreferences`](#tradingpreferences)** znamená komunikaci s naším serverem k načítání uvedených botů, která je nezbytná pro tuto funkci.
+
+Další vysvětlení k tomuto tématu je k dispozici v sekci **[dálková komunikace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**. Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
-### `SteamLogin`
+### `Období odeslání`
 
-`string` type with default value of `null`. This property defines your steam login - the one you use for logging in to steam. In addition to defining steam login here, you may also keep default value of `null` if you want to enter your steam login on each ASF startup instead of putting it in the config. This may be useful for you if you don't want to save sensitive data in config file.
+`byte` type with default value of `0`. Tato vlastnost funguje velmi podobně jako `SendOnFarmingFinished` v `FarmingPreferences`s jedním rozdílem - namísto zasílání obchodu při uskutečňování zemědělství, Můžeme ji také poslat každou hodinu `SendTradePeriod` bez ohledu na to, kolik musíme farmit zbývá. To je užitečné, pokud chcete `loot` vaše alt účty obvykle namísto čekání na dokončení farmování. Výchozí hodnota `0` tuto funkci zakáže pokud chcete, aby váš bot odeslal obchodování. . každý den byste měli dát `24` zde.
+
+Typicky budete chtít používat **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** spolu s touto funkcí, i když to není požadavek, pokud máte v úmyslu včas zpracovat 2FA potvrzení. Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
+
+---
+
+### `Přihlášení přes Steamin`
+
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje vaše Steam přihlašovací jméno - které používáte pro přihlášení do páry. Kromě definování přihlášení přes Steam zde, také můžete zachovat výchozí hodnotu `null` , pokud chcete zadat své Steam přihlašovací údaje při každém startu ASF místo vložení do konfigurace. To může být pro vás užitečné, pokud nechcete ukládat citlivá data do konfiguračního souboru.
 
 ---
 
 ### `SteamMasterClanID`
 
-`ulong` type with default value of `0`. This property defines the steamID of the steam group that bot should automatically join, including its group chat. You can check steamID of your group by navigating to its **[page](https://steamcommunity.com/groups/archiasf)**, then adding `/memberslistxml?xml=1` to the end of the link, so the link will look like **[this](https://steamcommunity.com/groups/archiasf/memberslistxml?xml=1)**. Then you can get steamID of your group from the result, it's in `<groupID64>` tag. In above example it would be `103582791440160998`. In addition to trying to join given group at startup, the bot will also automatically accept group invites to this group, which makes it possible for you to invite your bot manually if your group has private membership. If you don't have any group dedicated for your bots, you should keep this property with default value of `0`.
+`ulong` type with default value of `0`. Tato vlastnost definuje páru skupiny pára, ke které by se měl bot automaticky připojit, včetně skupinového chatu. Můžete zkontrolovat steamID vaší skupiny navigací na stránku **[](https://steamcommunity.com/groups/archiasf)**a přidat `/memberslistxml? ml=1` na konec odkazu, takže odkaz bude vypadat jako **[tento](https://steamcommunity.com/groups/archiasf/memberslistxml?xml=1)**. Pak můžete získat steamID vaší skupiny z výsledku, je v `<groupID64>` tagu. Například, bylo by to `103582791440160998`. Kromě pokusu připojit se k dané skupině při startu bude bot automaticky přijímat skupinové pozvánky do této skupiny, což vám umožňuje ručně pozvat svého bota, pokud má vaše skupina soukromé členství. Pokud nemáte žádnou skupinu určenou pro své boty, měli byste tuto vlastnost zachovat s výchozí hodnotou `0`.
 
 ---
 
 ### `SteamParentalCode`
 
-`string` type with default value of `null`. This property defines your steam parental PIN. ASF requires an access to resources protected by steam parental, therefore if you use that feature, you should provide ASF with parental unlock PIN, so it can operate normally. Default value of `null` means that there is no steam parental PIN required to unlock this account, and this is probably what you want if you don't use steam parental functionality.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje PIN pro parní rodiče. ASF vyžaduje přístup ke zdrojům chráněným parní párou, proto pokud používáte tuto funkci, byste měli poskytnout ASF rodičovskému odemknutí PIN, aby mohl fungovat normálně. Výchozí hodnota `null` znamená, že pro odemknutí tohoto účtu není vyžadován žádný PIN pro parní rodiče, a to je pravděpodobně to, co chcete, pokud nepoužíváte parní funkčnost.
 
-In limited circumstances, ASF is also able to generate a valid Steam parental code itself, although that requires excessive amount of OS resources and additional time to complete, not to mention that it's not guaranteed to succeed, therefore we recommend to not rely on that feature and instead put valid `SteamParentalCode` in the config for ASF to use. If ASF determines that PIN is required, and it'll be unable to generate one on its own, it'll ask you for input.
+Za omezených okolností je ASF také schopen vygenerovat platný kód rodičů na Steamu samotném i když to vyžaduje nadměrné množství zdrojů OS a dodatečný čas na jejich dokončení, nemluvě o tom, že není zaručeno, že uspěje, proto doporučujeme nespolehnout se na tuto funkci a místo toho vložit platnou `SteamParentalCode` v konfiguraci ASF. Pokud ASF určí, že PIN je vyžadován a nebude schopen vygenerovat jeden sám o sobě, bude vás žádat o vstup.
 
 ---
 
 ### `SteamPassword`
 
-`string` type with default value of `null`. This property defines your steam password - the one you use for logging in to steam. In addition to defining steam password here, you may also keep default value of `null` if you want to enter your steam password on each ASF startup instead of putting it in the config. This may be useful for you if you don't want to save sensitive data in config file.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje vaše Steam heslo - které používáte pro přihlášení do páry. Kromě definování Steam hesla zde také můžete zachovat výchozí hodnotu `null` , pokud chcete při každém startu aplikace ASF zadat vaše heslo pro Steam heslo. To může být pro vás užitečné, pokud nechcete ukládat citlivá data do konfiguračního souboru.
 
 ---
 
 ### `SteamTradeToken`
 
-`string` type with default value of `null`. When you have your bot on your friend list, then bot can send a trade to you right away without worrying about trade token, therefore you can leave this property at default value of `null`. If you however decide to NOT have your bot on your friend list, then you will need to generate and fill a trade token as the user that this bot is expecting to send trades to. In other words, this property should be filled with trade token of the account that is defined with `Master` permission in `SteamUserPermissions` of **this** bot instance.
+Typ `string` s výchozí hodnotou `null`. Když máte bot na seznamu přátel, pak vám bot může okamžitě poslat obchod, aniž byste se obávali obchodního tokenu, proto můžete ponechat tuto vlastnost ve výchozím nastavení `null`. Pokud se však rozhodnete NENÍ mít svého bota ve vašem seznamu přátel, pak budete muset vygenerovat a vyplnit obchodní token jako uživatele, kterému tento bot očekává odeslání obchodů. Jinými slovy, tato vlastnost by měla být vyplněna obchodním tokenem účtu, který je definován s `Master` oprávněním v `SteamUserPermissions` z **instance tohoto**.
 
-In order to find your token, as logged in user with `Master` permission, navigate **[here](https://steamcommunity.com/my/tradeoffers/privacy)** and take a look at your trade URL. The token we're looking for is made out of 8 characters after `&token=` part in your trade URL. You should copy and put those 8 characters here, as `SteamTradeToken`. Do not include whole trading URL, neither `&token=` part, only the token itself (8 characters).
-
----
-
-### `SteamUserPermissions`
-
-`ImmutableDictionary<ulong, byte>` type with default value of being empty. This property is a dictionary property which maps given Steam user identified by his 64-bit steam ID, to `byte` number that specifies his permission in ASF instance. Currently available bot permissions in ASF are defined as:
-
-| Value | Jméno         | Popis                                                                                                                                                                                              |
-| ----- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Žádný         | No special permission, this is mainly a reference value that is assigned to steam IDs missing in this dictionary - there is no need to define anybody with this permission                         |
-| 1     | FamilySharing | Provides minimum access for family sharing users. Once again, this is mainly a reference value since ASF is capable of automatically discovering steam IDs that we permitted for using our library |
-| 2     | Operator      | Provides basic access to given bot instances, mainly adding licenses and redeeming keys                                                                                                            |
-| 3     | Master        | Provides full access to given bot instance                                                                                                                                                         |
-
-In short, this property allows you to handle permissions for given users. Permissions are important mainly for access to ASF **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, but also for enabling many ASF features, such as accepting trades. For example you may want to set your own account as `Master`, and give `Operator` access to 2-3 of your friends so they can easily redeem keys for your bot with ASF, while **not** being eligible e.g. for stopping it. Thanks to that you can easily assign permissions to given users and let them use your bot to some specified by you degree.
-
-We recommend to set exactly one user as `Master`, and any amount you wish as `Operators` and below. While it's technically possible to set multiple `Masters` and ASF will work correctly with them, for example by accepting all of their trades sent to the bot, ASF will use only one of them (with lowest steam ID) for every action that requires a single target, for example a `loot` request, so also properties like `SendOnFarmingFinished` preference in `FarmingPreferences` or `SendTradePeriod`. If you perfectly understand those limitations, especially the fact that `loot` request will always send items to the `Master` with lowest steam ID, regardless of the `Master` that actually executed the command, then you can define multiple users with `Master` permission here, but we still recommend a single master scheme.
-
-It's nice to note that there is one more extra `Owner` permission, which is declared as `SteamOwnerID` global config property. You can't assign `Owner` permission to anybody here, as `SteamUserPermissions` property defines only permissions that are related to the bot instance, and not ASF as a process. For bot-related tasks, `SteamOwnerID` is treated the same as `Master`, so defining your `SteamOwnerID` here is not necessary.
+Chcete-li najít váš token jako přihlášený uživatel s oprávněním `Master` , navigujte **[zde](https://steamcommunity.com/my/tradeoffers/privacy)** a podívejte se na vaši obchodní URL. Token, který hledáme, je vyroben z 8 znaků po `&token=` části ve vašem obchodě URL. Tyto 8 znaků byste měli zkopírovat a dát sem jako `SteamTradeToken`. Nezahrnujte celou adresu URL obchodování, ani `&token=` , pouze token samotný (8 znaků).
 
 ---
 
-### `TradeCheckPeriod`
+### `SteamUserPermissions (Automatic Copy)`
 
-`byte` type with default value of `60`. Normally ASF handles incoming trade offers right after receiving notification about one, but sometimes because of Steam glitches it can't do it at that time, and such trade offers remain ignored until next trade notification or bot restart occurs, which may lead to trades being cancelled or items not available at that later time. If this parameter is set to a non-zero value, ASF will additionally check for such outstanding trades every `TradeCheckPeriod` minutes. Default value is selected with balance between additional requests to steam servers and losing incoming trades in mind. However, if you are just using ASF to farm cards, and don't plan to automatically process any incoming trades, you may set it to `0` to disable this feature completely. On the other hand, if your bot participates in public [ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting) or provides other automated services as a trade bot, you may want to decrease this parameter to `15` minutes or so, to process all trades in a timely manner.
+`ImmutableDictionary<ulong, byte>` type with default value of be empty. Tato vlastnost je slovníková vlastnost, která mapuje daného uživatele Steam identifikovaného jeho 64bitovým ID pary. `byte` číslo, které specifikuje jeho oprávnění v instanci ASF. V současné době dostupná oprávnění bota v ASF jsou definována jako:
+
+| Hodnota | Jméno          | Popis                                                                                                                                                                                                           |
+| ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Žádný          | žádné zvláštní oprávnění, Toto je především referenční hodnota, která je přiřazena k ID Steam chybí v tomto slovníku - není třeba nikoho definovat s tímto oprávněním                                           |
+| 1       | Sdílení rodiny | Poskytuje minimální přístup uživatelům sdílení rodin. Znovu opakuji, jedná se hlavně o referenční hodnotu, protože ASF je schopen automaticky objevit ID Steam, které jsme povolili pro používání naší knihovny |
+| 2       | Operátor       | Poskytuje základní přístup k daným instancím bota, hlavně přidávání licencí a vykoupením klíčů                                                                                                                  |
+| 3       | Mistr          | Poskytuje plný přístup k dané instanci bota                                                                                                                                                                     |
+
+Stručně řečeno, tato vlastnost umožňuje zpracovat oprávnění pro dané uživatele. Permissions are important mainly for access to ASF **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, but also for enabling many ASF features, such as accepting trades. Například můžete nastavit svůj vlastní účet jako `Master`, a umožněte `Operátorovi` přístup k 2-3 vašim přátelům, aby mohli snadno použít klíče pro váš bota s ASF, zatímco **není** způsobilý. . k jeho zastavení. Díky tomu můžete snadno přiřadit oprávnění k danému uživateli a nechat je použít bota k něčemu určenému Vámi.
+
+Doporučujeme nastavit přesně jednoho uživatele jako `Master`a libovolnou částku, kterou si přejete jako `Operator` a níže. Zatímco je technicky možné nastavit více `Masters` a ASF bude fungovat správně, například přijetím všech obchodů zaslaných botovi, ASF použije pouze jeden z nich (s nejnižším identifikátorem páry) pro každou akci, která vyžaduje jediný cíl, například žádost `o loot` , tak také vlastnosti jako `SendOnFarmingFinished` v `FarmingPreferences` nebo `SendTradePeriod`. Pokud plně rozumíte těmto omezením, zejména skutečnost, že `loot` požadavek vždy odešle položky do `Master` s nejnižším ID pary, bez ohledu na `Master` , který příkaz skutečně provedl, pak zde můžete definovat více uživatelů s oprávněním `Master` , ale přesto doporučujeme jedno hlavní schéma.
+
+Je hezké poznamenat, že existuje ještě jedno další `vlastník` , které je deklarováno jako `SteamOwnerID` globální vlastnictví. Pro nikoho zde nemůžete přiřadit `vlastník` . jako `Vlastnost SteamUserPermissions` definuje pouze oprávnění, která se vztahují k instanci bota, a ne ASF jako proces. `SteamOwnerID` se pro úkoly související s boty zachází stejně jako `Master`, takže definování `SteamOwnerID` zde není nutné.
+
+---
+
+### `Období kontroly obchodu`
+
+`byte` type with default value of `60`. Normálně ASF zpracovává příchozí obchodní nabídky hned po obdržení oznámení o jedné, ale někdy to kvůli Steam závitům v té době nemůže, a tyto obchodní nabídky zůstávají ignorovány, dokud nedojde k dalšímu obchodnímu oznámení nebo k restartu bota, které mohou vést k tomu, že obchody budou zrušeny nebo že nebudou k dispozici v tomto pozdějším čase. Pokud je tento parametr nastaven na nenulovou hodnotu, ASF dodatečně zkontroluje tyto zbývající obchody každou minutu `TradeCheckPeriod`. Výchozí hodnota je vybrána s rovnováhou mezi dodatečnými požadavky na Steam servery a ztrátou příchozích obchodů. Pokud však pouze používáte ASF na farmové karty a neplánujete automatické zpracování žádných příchozích obchodů, můžete nastavit na `0` pro úplné vypnutí této funkce. Na druhé straně, pokud se váš bot účastní veřejného systému [ASF se seznamem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting) nebo poskytuje jiné automatizované služby jako obchodní bot, můžete chtít snížit tento parametr na `15` minut nebo tak včas zpracovat všechny obchody.
 
 ---
 
 ### `TradingPreferences`
 
-`byte flags` type with default value of `0`. This property defines ASF behaviour when in trading, and is defined as below:
+`byte flags` type with default value of `0`. Tato vlastnost definuje chování ASF při obchodování a je definována níže:
 
-| Value | Jméno               | Popis                                                                                                                                                                                                                 |
-| ----- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Žádný               | No special trading preferences, default                                                                                                                                                                               |
-| 1     | AcceptDonations     | Accepts trades in which we're not losing anything                                                                                                                                                                     |
-| 2     | SteamTradeMatcher   | Passively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** for more info                  |
-| 4     | MatchEverything     | Requires `SteamTradeMatcher` to be set, and in combination with it - also accepts bad trades in addition to good and neutral ones                                                                                     |
-| 8     | DontAcceptBotTrades | Doesn't automatically accept `loot` trades from other bot instances                                                                                                                                                   |
-| 16    | MatchActively       | Actively participates in **[STM](https://www.steamtradematcher.com)**-like trades. Visit **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** for more info |
+| Hodnota | Jméno               | Popis                                                                                                                                                                                                                     |
+| ------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0       | Žádný               | Žádné zvláštní obchodní předvolby, výchozí                                                                                                                                                                                |
+| 1       | Přijímání darů      | Přijmout obchody, ve kterých nic neztrácíme                                                                                                                                                                               |
+| 2       | SteamTradeMatcher   | Pasivně se účastní obchodů typu **[STM](https://www.steamtradematcher.com)**. Navštivte **[obchodování](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** pro více informací               |
+| 4       | Vše shody           | Vyžaduje, aby byl nastaven `SteamTradeMatcher` a v kombinaci s ním - také přijímá špatné obchody vedle těch dobrých a neutrálních                                                                                         |
+| 8       | DontAcceptBotTrades | Nepřijímá automaticky `loot` obchody z jiných instancí bota                                                                                                                                                               |
+| 16      | Aktivní zápas       | Aktivně se účastní obchodů typu **[STM](https://www.steamtradematcher.com)**. Navštivte **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** pro více informací |
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
-For further explanation of ASF trading logic, and description of every available flag, please visit **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section.
-
----
-
-### `TransferableTypes`
-
-`ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam item types. This property defines which Steam item types will be considered for transfering between bots, during `transfer` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. ASF will ensure that only items from `TransferableTypes` will be included in a trade offer, therefore this property allows you to choose what you want to receive in a trade offer that is being sent to one of your bots.
-
-| Value | Jméno                 | Popis                                                         |
-| ----- | --------------------- | ------------------------------------------------------------- |
-| 0     | Unknown               | Every type that doesn't fit in any of the below               |
-| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7     | SaleItem              | Special items awarded during Steam sales                      |
-| 8     | Consumable            | Special consumable items that disappear after being used      |
-| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10    | Sticker               | Special items that can be used on Steam chat                  |
-| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12    | MiniProfileBackground | Special background for Steam profile                          |
-| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16    | StartupVideo          | Special startup video for Steam deck                          |
-
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
-
-Default ASF setting is based on the most common usage of the bot, with transfering only booster packs, and trading cards (including foils). The property defined here allows you to alter that behaviour in whatever way that satisfies you. Please keep in mind that all types not defined above will show as `Unknown` type, which is especially important when Valve releases some new Steam item, that will be marked as `Unknown` by ASF as well, until it's added here (in the future release). That's why in general it's not recommended to include `Unknown` type in your `TransferableTypes`, unless you know what you're doing, and you also understand that ASF will send your entire inventory in a trade offer if Steam Network gets broken again and reports all your items as `Unknown`. My strong suggestion is to not include `Unknown` type in the `TransferableTypes`, even if you expect to transfer everything.
+Pro další vysvětlení obchodní logiky ASF a popisu každé dostupné vlajky navštivte sekci **[obchodování](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**.
 
 ---
 
-### `UseLoginKeys`
+### `Přenosné typy`
 
-`bool` type with default value of `true`. This property defines if ASF should use login keys mechanism for this Steam account. Login keys mechanism works very similar to official Steam client's "remember me" option, which makes it possible for ASF to store and use temporary one-time use login key for next logon attempt, effectively skipping a need of providing password, Steam Guard or 2FA code as long as our login key is valid. Login key is stored in `BotName.db` file and updated automatically. This is why you don't need to provide password/SteamGuard/2FA code after logging in successfully with ASF just once.
+`ImmutableHashSet<byte>` type with default value of `1, 3, 5` steam items. Tato vlastnost definuje, které typy položek Steam budou zváženy pro přenos mezi boty, během `transfer` **[příkazu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. ASF zajistí, aby do obchodní nabídky byly zahrnuty pouze položky z `Přenosných typů` , Proto vám tato vlastnost umožňuje vybrat, co chcete obdržet v obchodní nabídce, která se zasílá jednomu z vašich botů.
 
-Login keys are used by default for your convenience, so you don't need to input `SteamPassword`, SteamGuard or 2FA code (when not using **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**) on each login. It's also superior alternative since login key can be used only for a single time and does not reveal your original password in any way. Exactly the same method is being used by your original Steam client, which saves your account name and login key for your next logon attempt, effectively being the same as using `SteamLogin` with `UseLoginKeys` and empty `SteamPassword` in ASF.
+| Hodnota | Jméno               | Popis                                                                        |
+| ------- | ------------------- | ---------------------------------------------------------------------------- |
+| 0       | Neznámý             | Každý typ, který neodpovídá žádnému z níže uvedených                         |
+| 1       | BoosterPack         | Booster balíček obsahující 3 náhodné karty ze hry                            |
+| 2       | Emotikon            | Emotikon pro použití v Steam Chat                                            |
+| 3       | FoilTradingCard     | Varianta půdy `TradingCard`                                                  |
+| 4       | Profilové pozadí    | Pozadí profilu, které se má použít na Vašem Steam profilu                    |
+| 5       | TradingCard         | Karta pro parní obchodování, která se používá pro výrobu odznaků (bez fólie) |
+| 6       | SteamGemy           | Parní kameny používané pro výtvarné nebo stavební účely                      |
+| 7       | Prodejní položka    | Speciální předměty oceněné při prodeji na Steamu                             |
+| 8       | Spotřební materiál  | Speciální spotřební zboží, které po použití zmizí                            |
+| 9       | Modifikátor profilu | Speciální položky, které mohou změnit vzhled profilu Steam                   |
+| 10      | Samolepka           | Speciální položky, které lze použít na Steam chatu                           |
+| 11      | ChatEffect          | Speciální položky, které lze použít na Steam chatu                           |
+| 12      | MiniProfilePozadí   | Speciální pozadí pro profil Steam                                            |
+| 13      | AvatarProfileFrame  | Speciální rám avataru pro Steam profil                                       |
+| 14      | AnimatedAvatar      | Speciální animovaný avatar pro Steam profil                                  |
+| 15      | Skin klávesnice     | Speciální vzhled klávesnice pro parní balíček                                |
+| 16      | Spouštěcí video     | Speciální spouštěcí video pro Steam deck                                     |
 
-However, some people could be concerned even about this little detail, therefore this option is available here for you if you'd like to ensure that ASF won't store any kind of token that would allow resuming previous session after being closed, which will result in full authentication being mandatory on each login attempt. Disabling this option will work exactly the same as not checking "remember me" in official Steam client. Unless you know what you're doing, you should keep it with default value of `true`.
+Vezměte prosím na vědomí, že bez ohledu na výše uvedené nastavení. ASF se zeptá pouze na **[Steam komunitní položky](https://steamcommunity.com/my/inventory/#753_6)** (`appID` z 753, `kontextID` z 6) takže všechny herní předměty, dárky a podobně, jsou z obchodní nabídky vyloučeny podle definice.
+
+Výchozí ASF nastavení je založeno na nejběžnějším používání bota, s převodem pouze přídavných balíčků a obchodních karet (včetně fólií). Zde definovaná vlastnost vám umožňuje změnit toto chování jakýmkoli způsobem, který vám vyhovuje. Mějte prosím na paměti, že všechny typy nedefinované výše budou zobrazeny jako `Neznámý` typ. což je zvláště důležité, když Valve uvolní nějakou novou Steam položku, který bude také označen jako `Neznámý` ASF, dokud nebude přidán zde (v budoucí verzi). To je důvod, proč obecně není doporučeno zahrnout `Neznámý` typ do `přenositelné typy`, pokud nevíte, co děláte, a také chápete, že ASF odešle celý váš inventář v obchodní nabídce, pokud Steam Network znovu rozbije a nahlásí všechny vaše předměty jako `Neznámý`. Můj silný návrh je nezahrnout `Neznámý` typ do `Přenositelné typy`, i když očekáváte přenos všech.
 
 ---
 
-### `UserInterfaceMode`
+### `UseLoginKey`
 
-`byte` type with default value of `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
+`bool` type with default value of `true`. Tato vlastnost definuje, zda by ASF měla pro tento Steam účet používat mechanismus přihlašovacích klíčů. Mechanismus klíčů pro přihlášení funguje velmi podobně, jako je oficiální nastavení Steam klienta "remember me", což umožňuje aplikaci ASF ukládat a používat dočasný jednorázový přihlašovací klíč pro další pokus o přihlášení, účinně přeskočit potřebu poskytnout heslo, Steam Guard nebo 2FA kód, pokud je náš přihlašovací klíč platný. Přihlašovací klíč je uložen v souboru `BotName.db` a automaticky aktualizován. Proto není nutné zadávat heslo/SteamGuard/2FA kód po úspěšném přihlášení pomocí ASF jen jednou.
 
-| Value | Jméno          | Popis                     |
-| ----- | -------------- | ------------------------- |
-| `0`   | VGUI           | Default Steam client mode |
-| `1`   | Tenfoot        | Big picture mode          |
-| `2`   | Mobile         | Steam mobile app          |
-| `3`   | Web            | Web browser session       |
-| `4`   | ClientUI       |                           |
-| `5`   | MobileChat     | Steam mobile chat app     |
-| `6`   | EmbeddedClient |                           |
+Přihlašovací klíče jsou ve výchozím nastavení použity pro vaše pohodlí, takže nemusíte zadávat `SteamPassword`, SteamGuard nebo 2FA kód (pokud nepoužívejte **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**) na každém přihlášení. Je to také nadřazená alternativa, protože přihlašovací klíč může být použit pouze jednorázově a nijak nezobrazuje vaše původní heslo. Přesně stejnou metodu používá váš originální Steam klient, který ukládá vaše jméno účtu a přihlašovací klíč pro váš další pokus o přihlášení. být stejný jako `SteamLogin` s `UseLoginKeys` a prázdný `SteamPassword` v ASF.
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
+Někteří lidé by se však mohli obávat i tohoto malého detailu, tato možnost je zde k dispozici, pokud chcete zajistit, aby aplikace ASF neukládala žádný token umožňující obnovení předchozí relace po uzavření, což povede k tomu, že při každém pokusu o přihlášení bude úplná autentizace povinná. Vypnutí této možnosti bude fungovat stejně jako nekontrola "pamatujte mě" v oficiálním Steam klientu. Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `true`.
+
+---
+
+### `Režim uživatelského rozhraní`
+
+`byte` type with default value of `0`. Tato vlastnost specifikuje režim uživatelského rozhraní, se kterým bude bota po přihlášení do sítě Steam oznámen. Může to ovlivnit, jak je účet viditelný např. na Steam chatu, pokud to vaše přítomnost dovoluje prostřednictvím `OnlineStatus`. Momentálně si můžete vybrat jeden z níže uvedených režimů:
+
+| Hodnota | Jméno          | Popis                          |
+| ------- | -------------- | ------------------------------ |
+| `0`     | VGUI           | Výchozí režim Steam klienta    |
+| `1`     | Tenfoot        | Velký režim obrazu             |
+| `2`     | Mobil          | Mobilní aplikace Steam         |
+| `3`     | Webová         | Relace webového prohlížeče     |
+| `4`     | ClientUI       |                                |
+| `5`     | MobileChat     | Steam mobilní chatová aplikace |
+| `6`     | EmbeddedClient |                                |
+
+Ne všechny režimy mohou mít efekt. Také vás může zajímat kontrola `OnlinePreferences`, protože zde jsou povoleny některé další funkce. Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
 
 ---
 
 ### `WebProxy`
 
-`string` type with default value of `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje webovou proxy adresu, která bude použita pro interní komunikaci související s httpem, zejména pro služby jako `api. teampowered.com`, `steamcommunity.com` a `store.steampowered.com`. Pokud není nastaveno, ASF použije globální nastavení `WebProxy` uvedené výše. Prošlapávání požadavků ASF by mohlo být mimořádně užitečné pro obcházení různých typů firewallů, zejména velkých firewallů v Číně.
 
-This property is defined as uri string:
+Tato vlastnost je definována jako uri řetězec:
 
-> A URI string is composed of a scheme (supported: http/https/socks4/socks4a/socks5), a host, and an optional port. An example of a complete uri string is `"http://contoso.com:8080"`.
+> Řetězec URI se skládá ze systému (podporovaného: http/https/socks4/socks4a/socks5), hostitele a volitelného portu. Příkladem kompletního uri řetězce je `"http://contoso.com:80"`.
 
-If your proxy requires user authentication, you will also need to set up `WebProxyUsername` and/or `WebProxyPassword`. If there is no such need, setting up this property alone is sufficient.
+Pokud vaše proxy vyžaduje ověření uživatele, musíte také nastavit `WebProxyUsername` a/nebo `WebProxyPassword`. Neexistuje-li žádná taková potřeba, postačuje samotné založení tohoto majetku.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Pokud potřebujete i proxying interní síťovou komunikaci na Steamu (CM), pak byste se měli ujistit, že nakonfigurujete **[`SteamProtocols`](#steamprotocols)** bota na hodnotu, která umožňuje pouze přepravu socketu. . hodnota `4`, protože pro proxying jsou podporovány pouze webové sockety.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `WebProxyPassword`
 
-`string` type with default value of `null`. This property defines password field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje pole pro heslo používané v základním, digestu, NTLM, a Kerberos ověřování, které je podporováno cílovým počítačem `WebProxy` , poskytuje proxy funkci. Pokud vaše proxy nevyžaduje přihlašovací údaje, není potřeba nic zde zadat. Použití této možnosti má smysl pouze v případě, že `WebProxy` je také použito, protože jinak nemá žádný účinek.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ### `WebProxyUsername`
 
-`string` type with default value of `null`. This property defines username field used in basic, digest, NTLM, and Kerberos authentication that is supported by a target `WebProxy` machine providing proxy functionality. If your proxy doesn't require user credentials, there is no need for you to input anything here. Using this option makes sense only if `WebProxy` is used as well, as it has no effect otherwise.
+Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje pole uživatelského jména používané v základním, digestu, NTLM, a Kerberos ověřování, které je podporováno cílovým počítačem `WebProxy` , poskytuje proxy funkci. Pokud vaše proxy nevyžaduje přihlašovací údaje, není potřeba nic zde zadat. Použití této možnosti má smysl pouze v případě, že `WebProxy` je také použito, protože jinak nemá žádný účinek.
 
-Unless you have a reason to edit this property, you should keep it at default.
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 
 ## Struktura souboru
 
-ASF is using quite simple file structure.
+ASF používá poměrně jednoduchou strukturu souborů.
 
 ```text
 ├── 📁 config
@@ -986,149 +986,149 @@ ASF is using quite simple file structure.
 └── ...
 ```
 
-In order to move ASF to new location, for example another PC, it's enough to move/copy `config` directory alone, and that's the recommended way of doing any form of "ASF backups", since you can always download the remaining (program) part from the GitHub, while not risking corrupting internal ASF files, e.g. through a faulty backup.
+Chcete-li přesunout ASF do nového umístění, například do jiného PC, stačí přesunout/kopírovat adresář `config` , a to je doporučený způsob provádění jakékoli formy "ASF zálohy", protože můžete vždy stáhnout zbývající část (program) z GitHubu, aniž byste riskovali poškozování interních souborů ASF, např. . pomocí chybné zálohy.
 
-`log.txt` file holds the log generated by your last ASF run. This file doesn't contain any sensitive information, and is extremely useful when it comes to issues, crashes or simply as an information to you what happened in last ASF run. We will very often ask about this file if you run into issues or bugs. ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
+`log.txt` soubor obsahuje protokol generovaný vaším posledním spuštěním ASF. Tento soubor neobsahuje žádné citlivé informace a je velmi užitečný, pokud jde o problémy, selhává nebo jednoduše jako informace pro vás, co se stalo v posledním běhu aplikace ASF. Tento soubor se bude velmi často ptát, pokud narazíte na problémy nebo chyby. ASF automaticky spravuje tento soubor pro vás, ale pokud jste pokročilý uživatel, můžete dále upravovat ASF **[logování](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**.
 
-`config` directory is the place that holds configuration for ASF, including all of its bots.
+Adresář `config` je místo, které používá konfiguraci ASF, včetně všech jeho robotů.
 
-`ASF.json` is a global ASF configuration file. This config is used for specifying how ASF behaves as a process, which affects all of the bots and program itself. You can find global properties there, such as ASF process owner, auto-updates or debugging.
+`ASF.json` je globální ASF konfigurační soubor. Tato konfigurace se používá ke specifikaci, jak se ASF chová jako proces, který ovlivňuje všechny boty a program samotný. Zde můžete najít globální vlastnosti jako vlastník procesu ASF, automatické aktualizace nebo ladění.
 
-`BotName.json` is a config of given bot instance. This config is used for specifying how given bot instance behaves, therefore those settings are specific to that bot only and not shared across other ones. This allows you to configure bots with various different settings and not necessarily all of them working in exactly the same way. Every bot is named using unique identifier, chosen by you in place of `BotName`.
+`BotName.json` je konfigurace dané instance bota. Tato konfigurace se používá pro definování chování dané instance bota, a proto jsou tato nastavení specifická pouze pro tohoto bota a nejsou sdílena mezi jinými. To vám umožní konfigurovat boty s různými nastaveními a ne nutně všechny fungují přesně stejným způsobem. Každý bot je pojmenován jedinečným identifikátorem místo `BotName`.
 
-Apart from config files, ASF also uses `config` directory for storing databases.
+Kromě konfiguračních souborů používá ASF také `config` adresář pro ukládání databází.
 
-`ASF.db` is a global ASF database file. It acts as a global persistent storage and is used for saving various information related to ASF process, such as IPs of local Steam servers. **You should not edit this file**.
+`ASF.db` je globální soubor databáze ASF. Působí jako globální trvalé úložiště a používá se k ukládání různých informací souvisejících s procesem ASF, jako jsou IP lokální Steam servery. **Neměli byste upravovat tento soubor**.
 
-`BotName.db` is a database of given bot instance. This file is used for storing crucial data about given bot instance in persistent storage, such as login keys or ASF 2FA. **You should not edit this file**.
+`BotName.db` je databáze dané instance bota. Tento soubor se používá pro ukládání důležitých dat o dané instanci bota v trvalém úložišti, jako jsou přihlašovací klíče nebo ASF 2FA. **Neměli byste upravovat tento soubor**.
 
-`BotName.keys` is a special file that can be used for importing keys into **[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. It's not mandatory and not generated, but recognized by ASF. This file is automatically deleted after keys are successfully imported.
+`BotName.keys` je speciální soubor, který může být použit pro import klíčů do **[na pozadí hry](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. Není povinné a nevygenerované, ale uznané ASF. Tento soubor je automaticky odstraněn po úspěšném importu klíčů.
 
-`BotName.maFile` is a special file that can be used for importing **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. It's not mandatory and not generated, but recognized by ASF if your `BotName` does not use ASF 2FA yet. This file is automatically deleted after ASF 2FA is successfully imported.
-
----
-
-## JSON mapping
-
-Every configuration property has its type. Type of the property defines values that are valid for it. You can only use values that are valid for given type - if you use invalid value, then ASF won't be able to parse your config.
-
-**We strongly recommend to use ConfigGenerator for generating configs** - it handles most of the low-level stuff (such as types validation) for you, so you only need to input proper values, and you also don't need to understand variable types specified below. This section is mainly for people generating/editing configs manually, so they know what values they can use.
-
-Types used by ASF are native C# types, which are specified below:
+`BotName.maFile` je speciální soubor, který lze použít pro import **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. Není to povinné a nevygenerované, ale rozpoznáno ASF, pokud vaše `BotName` ještě nepoužívá ASF 2FA. Tento soubor je automaticky smazán po úspěšném importu aplikace ASF 2FA.
 
 ---
 
-`bool` - Boolean type accepting only `true` and `false` values.
+## Mapování JSON
 
-Example: `"Enabled": true`
+Každá konfigurace má svůj typ. Typ vlastnosti definuje hodnoty, které jsou pro něj platné. Můžete použít pouze hodnoty, které jsou platné pro daný typ - pokud používáte neplatnou hodnotu, pak ASF nebude schopen zpracovat konfiguraci.
 
----
+**Důrazně doporučujeme použít ConfigGenerator pro generování konfigurací** - zpracovává většinu nízkoúrovňových věcí (např. validaci typů) pro vás, takže stačí pouze vkládat správné hodnoty a také nemusíte rozumět níže uvedeným typům proměnných. Tato sekce je určena především pro ručně generovající/upravování konfigurací, takže vědí, jaké hodnoty mohou používat.
 
-`byte` - Unsigned byte type, accepting only integers from `0` to `255` (inclusive).
-
-Example: `"ConnectionTimeout": 90`
+Typy používané ASF jsou nativní typy C# specifikované níže:
 
 ---
 
-`ushort` - Unsigned short type, accepting only integers from `0` to `65535` (inclusive).
+`bool` - Booleovský typ přijímá pouze `true` a `false`.
 
-Example: `"WebLimiterDelay": 300`
-
----
-
-`uint` - Unsigned integer type, accepting only integers from `0` to `4294967295` (inclusive).
+Příklad: `"Povoleno": true`
 
 ---
 
-`ulong` - Unsigned long integer type, accepting only integers from `0` to `18446744073709551615` (inclusive).
+`byte` - Nepodepsaný typ byte, přijímá pouze celá čísla od `0` do `255` (včetně).
 
-Example: `"SteamMasterClanID": 103582791440160998`
-
----
-
-`string` - String type, accepting any sequence of characters, including empty sequence `""` and `null`. Empty sequence and `null` value are treated the same by ASF, so it's up to your preference which one you want to use (we stick with `null`).
-
-Examples: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountName"`
+Příklad: `"ConnectionTimeout": 90`
 
 ---
 
-`Guid?` - Nullable UUID type, in JSON encoded as string. UUID is made out of 32 hexadecimal characters, in range from `0` to `9` and `a` to `f`. ASF accepts variety of valid formats - lowercase, uppercase, with and without dashes. In addition to valid UUID, since this property is nullable, a special value of `null` is accepted to indicate lack of UUID to provide.
+`ushort` - Nepodepsaný krátký typ, který přijímá pouze celá čísla od `0` do `65535` (včetně).
 
-Examples: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
-
----
-
-`ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. In JSON, it's defined as array of elements in given `valueType`. ASF uses `List` to indicate that given property supports multiple values and that their order might be relevant.
-
-Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Příklad: `"WebLimiterDelay": 300`
 
 ---
 
-`ImmutableHashSet<valueType>` - Immutable collection (set) of unique values in given `valueType`. In JSON, it's defined as array of elements in given `valueType`. ASF uses `HashSet` to indicate that given property makes sense only for unique values and that their order doesn't matter, therefore it'll intentionally ignore any potential duplicates during parsing (if you happened to supply them anyway).
-
-Example for `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
+`uint` - Nepodepsané celé číslo, které přijímá pouze celá čísla od `0` do `4294967295` (včetně).
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` - Immutable dictionary (map) that maps a unique key specified in its `keyType`, to value specified in its `valueType`. In JSON, it's defined as an object with key-value pairs. Keep in mind that `keyType` is always quoted in this case, even if it's value type such as `ulong`. There is also a strict requirement of the key being unique across the map, this time enforced by JSON as well.
+`ulong` - Nepodepsané dlouhé celé číslo, které přijímá pouze celá čísla od `0` do `18446744073709551615` (včetně).
 
-Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
+Příklad: `"SteamMasterClanID": 103582791440160998`
 
 ---
 
-`flags` - Flags attribute combines several different properties into one final value by applying bitwise operations. This allows you to choose any possible combination of various different allowed values at the same time. The final value is constructed as a sum of values of all enabled options.
+`string` - typ řetězce, přijímá jakoukoli posloupnost znaků, včetně prázdné posloupnosti `""` a `null`. Prázdná sekvence a hodnota `null` je upravena pomocí ASF, takže je až do vašeho nastavení, které chcete použít (držíme se `null`).
 
-For example, given following values:
+Příklady: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountName"`
 
-| Value | Jméno |
-| ----- | ----- |
-| 0     | Žádný |
-| 1     | A     |
-| 2     | B     |
-| 4     | C     |
+---
 
-Using `B + C` would result in value of `6`, using `A + C` would result in value of `5`, using `C` would result in value of `4` and so on. This allows you to create any possible combination of enabled values - if you decided to enable all of them, making `None + A + B + C`, you'd get value of `7`. Also notice that flag with value of `0` is enabled by definition in all other available combinations, therefore very often it's a flag that doesn't enable anything specifically (such as `None`).
+`Průvodce?` - Neullable UUID type v JSON kódované jako řetězec. UUID je vyrobeno ze 32 hexadecimálních znaků, v rozsahu od `0` do `9` a `` do `f`. ASF přijímá celou škálu platných formátů - malá písmena, velká písmena, s pomlčkami a bez nich. Kromě platného UUID, protože tato vlastnost je nullab, je přijata speciální hodnota `null` pro indikaci nedostatku UID.
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
-- `None -> 0`
+Příklady: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
+
+---
+
+`ImmutableList<valueType>` - Nemutovatelná kolekce (seznam) hodnot v dané `hodnotěTyp`. V JSON, je definováno jako pole prvků v zadané `valueType`. ASF používá `List` k označení toho, že daná vlastnost podporuje více hodnot a že jejich pokyn může být relevantní.
+
+Příklad pro `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+
+---
+
+`ImmutableHashSet<valueType>` - Nemutovatelná kolekce (sada) jedinečných hodnot v dané `hodnotěTyp`. V JSON, je definováno jako pole prvků v zadané `valueType`. ASF používá `HashSet` k určení, že daná vlastnost má smysl pouze pro jedinečné hodnoty a že na jejich objednávce nezáleží, Proto bude záměrně ignorovat jakékoliv možné duplikáty během parsování (pokud se vám to tak stalo).
+
+Příklad pro `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
+
+---
+
+`ImmutableDictionary<keyType, valueType>` - Immutable dictionary (mapa), který mapuje jedinečný klíč specifikovaný v jeho `keyType`, pro hodnotu uvedenou v jeho `hodnotěTyp`. V JSON, je definován jako objekt s dvojicemi klíčů a hodnot. Mějte na paměti, že `keyType` je vždy citován v tomto případě, i když je hodnota typu jako `ulong`. Existuje také přísný požadavek, aby byl klíč jedinečný na celé mapě, tentokrát prosazován také JSON.
+
+Příklad pro `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "765611981748137": 1 }`
+
+---
+
+`flags` - Atribut vlajky kombinuje několik různých vlastností do jedné konečné hodnoty použitím operací bitwise. To vám umožní vybrat jakoukoliv možnou kombinaci různých povolených hodnot zároveň. Konečná hodnota je sestavena jako součet hodnot všech povolených možností.
+
+Uvádí se například následující hodnoty:
+
+| Hodnota | Jméno |
+| ------- | ----- |
+| 0       | Žádný |
+| 1       | A     |
+| 2       | B     |
+| 4       | C     |
+
+Použití `B + C` by vedlo k hodnotě `6`, používání `A + C` by vedlo k hodnotě `5`použití `C` by vedlo k hodnotě `4` a tak dále. To vám umožní vytvořit jakoukoliv možnou kombinaci povolených hodnot - pokud jste se rozhodli povolit všechny tyto hodnoty, `Nic + A + B + C`, získáte hodnotu `7`. Všimněte si také, že vlajka s hodnotou `0` je povolena definicí ve všech ostatních dostupných kombinacích, Proto se velmi často jedná o vlajku, která neumožňuje nic specificky (například `Žádný`).
+
+Jak vidíte, ve výše uvedeném příkladu máme 3 dostupné vlajky pro zapnutí/vypnutí (`A`, `B`, `C`) a `8` možné hodnoty celkově:
+- `Žádný -> 0`
 - `A -> 1`
 - `B -> 2`
-- `A + B -> 3`
+- `A + B –> 3`
 - `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+- `A + C –> 5`
+- `B + C –> 6`
+- `A + B + C –> 7`
 
-Example: `"SteamProtocols": 7`
-
----
-
-## Compatibility mapping
-
-Due to JavaScript limitations of being unable to properly serialize simple `ulong` fields in JSON when using web-based ConfigGenerator, `ulong` fields will be rendered as strings with `s_` prefix in the resulting config. This includes for example `"SteamOwnerID": 76561198006963719` that will be written by our ConfigGenerator as `"s_SteamOwnerID": "76561198006963719"`. ASF includes proper logic for handling this string mapping automatically, so `s_` entries in your configs are actually valid and correctly generated. If you're generating configs yourself, we recommend to stick with original `ulong` fields if possible, but if you're unable to do so, you can also follow this scheme and encode them as strings with `s_` prefix added to their names. We hope to resolve this JavaScript limitation eventually.
+Příklad: `"SteamProtocols": 7`
 
 ---
 
-## Configs compatibility
+## Mapování kompatibility
 
-It's top priority for ASF to remain compatible with older configs. As you should already know, missing config properties are treated the same as they would be defined with their **default values**. Therefore, if new config property gets introduced in new version of ASF, all your configs will remain **compatible** with new version, and ASF will treat that new config property as it'd be defined with its **default value**. You can always add, remove or edit config properties according to your needs.
-
-We recommend to limit defined config properties only to those that you want to change, since this way you automatically inherit default values for all other ones, not only keeping your config clean but also increasing compatibility in case we decide to change a default value for property that you don't want to explicitly set yourself (e.g. `WebLimiterDelay`).
-
-Due to above, ASF will automatically migrate/optimize your configs by reformatting them and removing fields that hold default value. You can disable this behaviour with `--no-config-migrate` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you're providing read-only config files and you don't want ASF to modify them.
+Kvůli omezením JavaScriptu v případě, že není možné správně serializovat jednoduchá `ulong` pole v JSON při používání webového ConfigGenerator, `ulong` pole budou vykreslena jako řetězce s `s_` prefixem ve výsledné konfiguraci. To zahrnuje například `"SteamOwnerID": 76561198006963719` , který bude napsán naším generátorem konfigurace jako `"s_SteamOwnerID": "76561198006963719"`. ASF obsahuje správnou logiku pro automatické zpracování mapování tohoto řetězce, takže `s_` položky ve vašich konfiguracích jsou ve skutečnosti platné a správně vygenerovány. Pokud generujete konfigurace, doporučujeme pokud možno držet originálních `ulong` , ale pokud se vám to nepodaří, můžete také sledovat toto schéma a kódovat je jako řetězce s `s_` prefixem přidaným k jejich názvům. Doufáme, že toto omezení JavaScriptu nakonec vyřešíme.
 
 ---
 
-## Auto-reload
+## Konfigurace kompatibility
 
-ASF is aware of configs being modified "on-the-fly" - thanks to that, ASF will automatically:
-- Create (and start, if needed) new bot instance, when you create its config
-- Stop (if needed) and remove old bot instance, when you delete its config
-- Stop (and start, if needed) any bot instance, when you edit its config
-- Restart (if needed) the bot under new name, when you rename its config
+Je nejvyšší prioritou, aby aplikace ASF zůstala kompatibilní se staršími konfiguracemi. Jak již víte, chybějící vlastnosti konfigurace jsou považovány za stejné, jako by byly definovány s jejich **výchozími hodnotami**. Pokud se tedy nová konfigurace objeví v nové verzi ASF, zůstanou všechny vaše konfigurace **kompatibilní** s novou verzí, a ASF bude považovat novou vlastnost konfigurace za definovanou s její **výchozí hodnotou**. Můžete vždy přidávat, odebírat nebo upravovat vlastnosti konfigurace podle vašich potřeb.
 
-All of the above is transparent and will be done automatically without a need of restarting the program, or killing other (unaffected) bot instances.
+Doporučujeme omezit definované vlastnosti konfigurace pouze na ty, které chcete změnit, protože tímto způsobem automaticky dědíte výchozí hodnoty pro všechny ostatní, nejen aby vaše konfigurace byla čistá, ale také zvyšovala kompatibilitu v případě, že se rozhodneme změnit výchozí hodnotu pro vlastnost, kterou nechcete výslovně nastavit (např. . `WebLimiterDelay`).
 
-In addition to that, ASF will also restart itself (if `AutoRestart` permits) if you modify core ASF `ASF.json` config. Likewise, program will quit if you delete or rename it.
+Z výše uvedeného bude ASF automaticky migrovat/optimalizovat vaše konfigurace přeformátováním a odstraněním polí, která drží výchozí hodnotu. Toto chování můžete vypnout pomocí `--no-config-migrate` **[parametru příkazové řádky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** , pokud máte konkrétní důvod, například poskytujete konfigurační soubory pouze pro čtení a nechcete, aby je ASF upravoval.
 
-You can disable this behaviour with `--no-config-watch` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you don't want from ASF to react to file changes in `config` folder.
+---
+
+## Automatické znovunačtení
+
+ASF si je vědom toho, že konfigurace, které se upravují "on-the-fly" - díky tomu ASF automaticky bude:
+- Vytvořit (a případně spustit) novou instanci bota, když vytvoříte jeho konfiguraci
+- Zastavit (je-li potřeba) a odebrat starý bot, když smažete jeho konfiguraci
+- Zastavit (a v případě potřeby spustit) libovolný bot, když upravíte jeho konfiguraci
+- Při přejmenování konfigurace restartujte bota pod novým názvem.
+
+Všechna výše uvedená opatření jsou transparentní a budou provedena automaticky bez nutnosti restartovat program nebo zabít jiné (neovlivněné) případy botů.
+
+Kromě toho se ASF také restartuje (pokud to `AutoRestart` umožňuje), pokud změníte základní ASF `ASF.json`. Obdobně program ukončí, pokud jej odstraníte nebo přejmenujete.
+
+Toto chování můžete vypnout pomocí `--no-config-watch` **[parametru příkazové řádky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** , pokud máte konkrétní důvod, například nechcete, aby aplikace ASF reagovala na změny souborů ve složce `s konfigurací`.

@@ -12,7 +12,7 @@ ASFは、取引モジュールからブラックリストに登録された（�
 
 ASFは、`TradingPreferences`で`DontAcceptBotTrades`が指定されていない限り、ボット間で送信されるすべての`loot`系の取引も承認します。 つまり、デフォルトの`TradingPreferences`である`None`では、ASFはボットへの`Master`アクセス権を持つユーザーからの取引（上記で説明）と、ASFプロセスに参加している他のボットからのすべての寄付取引を自動的に承認します。
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+まず、 **BotBehaviour** の `DisableIncomingTradesParsing` フラグを使用して、 `すべての`受信取引オファーを無効にすることができます。 これを使用すると、名前が示すように、上記のロジックを含む受信取引の解析に関連するすべての機能が無効になります。 そして、以下で利用可能なすべての追加機能は、入ってくるトレードオファーに反応することに依存します。 既定の設定はすでに非侵入であるため、 ASFから入ってくる取引に関連することを全く意図していない場合にのみ、このオプションを使用することを検討する必要があります。
 
 It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 

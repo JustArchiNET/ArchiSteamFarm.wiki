@@ -1,35 +1,35 @@
 # Vzdálená komunikace
 
-This section elaborates on remote communication that ASF includes, including further explanation on how one can influence it. While we don't consider anything below as malicious or otherwise unwanted, and neither we're legally obliged to disclose it, we want you to better understand the program functionality especially in regards to your privacy and data being shared.
+Tato část je rozpracována na dálkové komunikaci, která zahrnuje ASF, včetně dalšího vysvětlení, jak ji lze ovlivnit. I když nic níže nepovažujeme za škodlivé nebo jinak nechceme a ani my nejsou ze zákona povinni jej zveřejnit, chceme, abyste lépe pochopili funkčnost programu, zejména pokud jde o vaše soukromí a sdílená data.
 
-## Steam
+## Pára
 
-ASF communicates with Steam network (**[CM servers](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), as well as **[Steam API](https://steamcommunity.com/dev)**, **[Steam store](https://store.steampowered.com)** and **[Steam community](https://steamcommunity.com)**.
+ASF komunikuje se sítí Steam (**[CM servery](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), a **[Steam API](https://steamcommunity.com/dev)** **[Steam store](https://store.steampowered.com)** a **[komunita Steam](https://steamcommunity.com)**.
 
-It's not possible to disable any of the above communication, as it's the core foundation ASF is based on in order to provide its basic functionality. You'll need to refrain from using ASF if you're not comfortable with the above.
+Není možné zakázat žádnou z výše uvedených komunikací, protože je to základ ASF, je založen na jeho základní funkčnosti. Budete muset upustit od používání aplikace ASF, pokud se vám nelíbí.
 
-## Steam group
+## Steam skupina
 
-ASF communicates with our **[Steam group](https://steamcommunity.com/groups/archiasf)**. The group provides you with announcements, especially new versions, critical issues, Steam problems and other things that are important to keep community updated. It also allows you to use our technical support, by asking questions, resolving problems, reporting issues or suggesting improvements. By default, accounts used in ASF will automatically join the group upon login.
+ASF komunikuje s naší **[skupinou Steam](https://steamcommunity.com/groups/archiasf)**. Skupina vám poskytuje oznámení, zejména nové verze, kritické problémy, problémy se Steamem a další věci, které jsou důležité pro zachování komunity. Umožňuje vám také využít naši technickou podporu a klást otázky, řešit problémy, oznamovat problémy nebo navrhovat zlepšení. Ve výchozím nastavení se účty používané v ASF automaticky připojí ke skupině při přihlášení.
 
-You can decide to opt-out of joining the group by disabling `SteamGroup` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings.
+Můžete se rozhodnout, že se zapojíte do skupiny tím, že zakážete `SteamGroup` v nastavení bota **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)**.
 
 ## GitHub
 
-ASF communicates with **[GitHub's API](https://api.github.com)** in order to fetch **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** for the update functionality. This is done as part of auto-updates (if you've kept **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** enabled), as well as `update` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. You can influence ASF's communication with GitHub through **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** property - setting it to `None` will result in disabling entire update functionality, including GitHub communication in this regard.
+ASF komunikuje s **[GitHubem API](https://api.github.com)** pro načtení **[ASF verze](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** pro funkci aktualizace. To se provádí jako součást automatických aktualizací (pokud jste drželi **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** povolena), kromě `aktualizace` **[příkazu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Můžete ovlivnit komunikaci ASF s GitHub prostřednictvím **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** - nastavení na `Žádný` bude mít za následek vypnutí celé funkce aktualizace, včetně komunikace GitHub v tomto ohledu.
 
-## ASF's server
+## Server ASF
 
-ASF communicates with **[our own server](https://asf.justarchi.net)** for more advanced functionality. In particular, this includes:
-- Verifying checksums of ASF builds downloaded from GitHub against our own independent database to ensure that all downloaded builds are legitimate (free of malware, MITM attacks or other tampering)
-- Fetching list of bad bots for filtering if you've kept `FilterBadBots` global config setting enabled.
-- Announcing your bot in **[our listing](https://asf.justarchi.net/STM)** if you've enabled `SteamTradeMatcher` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
-- Downloading currently available bots to trade from **[our listing](https://asf.justarchi.net/STM)** if you've enabled `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
+ASF komunikuje s **[naším vlastním serverem](https://asf.justarchi.net)** pro pokročilejší funkci. To zahrnuje zejména:
+- Ověřování kontrolních součtů ASF sestavení stažených z GitHub proti naší vlastní nezávislé databázi, aby bylo zajištěno, že všechny stažené sestavení jsou legitimní (bez malwaru), Útoky MITM nebo jiná nedovolená manipulace
+- Načítání seznamu špatných botů pro filtrování, pokud jste si ponechali `FilterBadBots` povoleno nastavení globálního nastavení.
+- Oznamování vašeho bota v **[náš seznam](https://asf.justarchi.net/STM)** , pokud jste povolili `SteamTradeMatcher` v **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** a splňují další kritéria
+- Stahování aktuálně dostupných botů k obchodování z **[našeho seznamu](https://asf.justarchi.net/STM)** , pokud jste povolili `MatchActively` v **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** a splňují další kritéria
 
-As a security measure, it's not possible to disable checksum verification for ASF builds. However, you can disable auto-updates entirely if you'd like to avoid this, as described above in the GitHub section.
+Jako bezpečnostní opatření není možné zakázat ověřování kontrolního součtu pro sestavení aplikace ASF. Pokud se však chcete vyhnout automatickým aktualizacím, jak je popsáno výše v části GitHub, můžete zcela zakázat.
 
-You can disable `FilterBadBots` setting if you want to avoid fetching the list from the server.
+Můžete zakázat nastavení `FilterBadBots` , pokud chcete zabránit načítání seznamu ze serveru.
 
-You can decide to opt-out of being announced in the listing by disabling `PublicListing` flag in bot's **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** settings. This might be useful if you'd like to run `SteamTradeMatcher` bot without being announced at the same time.
+Můžete se rozhodnout, že se nepřihlásíte do seznamu tím, že zakážete nastavení `PublicListing` v **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** To může být užitečné, pokud chcete spustit `SteamTradeMatcher` , aniž byste byli současně oznámeni.
 
-Downloading bots from our listing is mandatory for `MatchActively` setting, you'll need to disable that setting if you're unwilling to accept that.
+Stahování botů z našeho seznamu je povinné pro nastavení `MatchActively` , budete muset toto nastavení zakázat, pokud to nechcete přijmout.

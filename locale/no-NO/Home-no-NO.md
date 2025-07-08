@@ -1,15 +1,15 @@
-# Home
+# Hjem
 
-Welcome to ASF wiki. You can change the wiki language by clicking the appropriate flag icon or appending `-locale` string to any visited page. For example, **[see this page in Spanish](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
+Velkommen til ASF wiki. Du kan endre wiki-språket ved å klikke på det aktuelle flagg-ikonet eller ved å legge til `- locale` strengen til alle besøkte sider. For eksempel **[se denne siden i spanske](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**.
 
-ASF is a Steam power tool, which allows you to automate certain activities and otherwise manage many of your Steam accounts at the same time.
+ASF er et Steam-strømverktøy som lar deg automatisere visse aktiviteter og ellers administrere mange av dine Steam-kontoer samtidig.
 
-While it's primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+Selv om det primært var og forblir jordbruks Steam-handelskort. I dag kan det gjøre mye mer for deg, slik som:
 - Claiming free licenses and Steam points shop items, through `addlicense` and `redeempoints` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
-- Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
-- Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.
-- Making use of unique **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows other developers to enhance ASF with infinite superpowers.
+- Godta 2FA bekreftelser og generere koder, gjennom **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** modul.
+- Knapt eller aktivt å ta del i 1:1 STM handel for å fullføre Steam-settet dine (merker), med **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** og **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** konfigurasjonsegenskaper.
+- Bruker av unik **[plugins system](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, noe som tillater andre utviklere å forbedre ASF med uendelige supermakter.
 
-There are a lot more ASF functionalities to discover. If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide. You can find all other relevant wiki pages on our sidebar.
+Det er mye mer ASF-funksjoner å oppdage. Hvis du er ny bruker, anbefaler vi at du starter med **[å sette opp](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** -veiledningen. Du finner alle andre relevante wiki-sider på vår sidepanel.
 
-If you need further help, please check out our **[support channels](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, which you can use for all the questions and technical difficulties.
+Hvis du trenger ytterligere hjelp, sjekk vår **[støttekanaler](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, som du kan bruke for alle spørsmål og tekniske vanskeligheter.

@@ -1,39 +1,39 @@
 # IPC
 
-ASF περιλαμβάνει τη δική του μοναδική διεπαφή IPC που μπορεί να χρησιμοποιηθεί για περαιτέρω αλληλεπίδραση με τη διαδικασία. IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
+ASF περιλαμβάνει τη δική του μοναδική διεπαφή IPC που μπορεί να χρησιμοποιηθεί για περαιτέρω αλληλεπίδραση με τη διαδικασία. IPC σημαίνει **[επικοινωνία μεταξύ των διαδικασιών](https://en.wikipedia.org/wiki/Inter-process_communication)** και στον πιο απλό ορισμό αυτό είναι το "ASF web interface" βασισμένο σε **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** που μπορεί να χρησιμοποιηθεί για περαιτέρω ενσωμάτωση με τη διαδικασία, τόσο ως frontend για τον τελικό χρήστη (ASF-ui), όσο και ως backend για την ενσωμάτωση τρίτων (ASF API).
 
-IPC μπορεί να χρησιμοποιηθεί για πολλά διαφορετικά πράγματα, ανάλογα με τις ανάγκες και τις ικανότητές σας. For example, you can use it for fetching status of ASF and all bots, sending ASF commands, fetching and editing global/bot configs, adding new bots, deleting existing bots, submitting keys for **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** or accessing ASF's log file. All of those actions are exposed by our API, which means that you can code your own tools and scripts that will be able to communicate with ASF and influence it during runtime. In addition to that, selected actions (such as sending commands) are also implemented by our ASF-ui which allows you to easily access them through a friendly web interface.
+IPC μπορεί να χρησιμοποιηθεί για πολλά διαφορετικά πράγματα, ανάλογα με τις ανάγκες και τις ικανότητές σας. Για παράδειγμα, μπορείτε να το χρησιμοποιήσετε για τη λήψη κατάστασης του ASF και όλων των bots, αποστολή εντολών ASF, λήψη και επεξεργασία των καθολικών/bot ρυθμίσεων, προσθήκη νέων bots, διαγραφή υπαρχόντων bots, υποβολή κλειδιών για **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** ή πρόσβαση στο αρχείο καταγραφής του ASF. Όλες αυτές οι ενέργειες εκτίθενται από το API μας, που σημαίνει ότι μπορείτε να κωδικοποιήσετε τα δικά σας εργαλεία και δέσμες ενεργειών που θα είναι σε θέση να επικοινωνούν με το ASF και να επηρεάζουν κατά τη διάρκεια του χρόνου εκτέλεσης. Επιπλέον αυτού, επιλεγμένες ενέργειες (όπως εντολές αποστολής) υλοποιούνται επίσης από το ASF-ui μας, το οποίο σας επιτρέπει να έχετε εύκολη πρόσβαση σε αυτές μέσω ενός φιλικού web interface.
 
 ---
 
 # Χρήση
 
-Unless you manually disabled IPC through `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's enabled by default. ASF will state IPC launch in its log, which you can use for verifying if IPC interface has started properly:
+Εκτός αν έχετε απενεργοποιήσει χειροκίνητα την IPC μέσω `IPC` **[της καθολικής ιδιότητας διαμόρφωσης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, είναι ενεργοποιημένη από προεπιλογή. Το ASF θα δηλώσει την έναρξη IPC στο αρχείο καταγραφής του, το οποίο μπορείτε να χρησιμοποιήσετε για την επαλήθευση εάν η διεπαφή IPC έχει ξεκινήσει σωστά:
 
 ```text
-INFO|ASF|Start() Starting IPC server...
-INFO|ASF|Start() IPC server ready!
+Εκκίνηση διακομιστή IPC...
+Ο διακομιστής INFO"ASF"Start() IPC έτοιμο!
 ```
 
-ASF's http server is now listening on selected endpoints. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+Ο διακομιστής http του ASF ακούει τώρα τα επιλεγμένα τελικά σημεία. Εάν δεν παρείχατε ένα προσαρμοσμένο αρχείο ρύθμισης παραμέτρων για IPC, θα είναι `localhost`, και τα δύο **[127 βασισμένα σε IPv4. .0.1](http://127.0.0.1:1242)** και **[[::1]](http://[::1]:1242)** στην προεπιλεγμένη θύρα `1242`. Μπορείτε να έχετε πρόσβαση στη διεπαφή IPC μας μέσω των παραπάνω συνδέσμων, αλλά μόνο από την ίδια μηχανή με αυτή που τρέχει τη διαδικασία ASF.
 
-ASF's IPC interface exposes three different ways to access it, depending on your planned usage.
+Η διεπαφή IPC του ASF εκθέτει τρεις διαφορετικούς τρόπους πρόσβασης σε αυτό, ανάλογα με την προγραμματισμένη χρήση σας.
 
-On the lowest level there is **[ASF API](#asf-api)** that is the core of our IPC interface and allows everything else to operate. This is what you want to use in your own tools, utilities and projects in order to communicate with ASF directly.
+Στο χαμηλότερο επίπεδο υπάρχει το **[ASF API](#asf-api)** που είναι ο πυρήνας της διεπαφής IPC μας και επιτρέπει σε όλους τους άλλους να λειτουργήσουν. Αυτό είναι που θέλετε να χρησιμοποιήσετε στα δικά σας εργαλεία, βοηθητικά προγράμματα και έργα για να επικοινωνήσετε απευθείας με το ASF.
 
-On the medium ground there is our **[Swagger documentation](#swagger-documentation)** which acts as a frontend to ASF API. It features a complete documentation of ASF API and also allows you to access it more easily. This is what you want to check if you're planning on writing a tool, utility or other projects that are supposed to communicate with ASF through its API.
+Στο μεσαίο έδαφος υπάρχει η τεκμηρίωση **[Swagger](#swagger-documentation)** που λειτουργεί ως frontend στο ASF API. Διαθέτει μια πλήρη τεκμηρίωση του ASF API και σας επιτρέπει επίσης να έχετε πρόσβαση πιο εύκολα. Αυτό είναι που θέλετε να ελέγξετε αν σχεδιάζετε να γράψετε ένα εργαλείο, χρησιμότητα ή άλλα έργα που υποτίθεται ότι επικοινωνούν με την ASF μέσω του API.
 
-On the highest level there is **[ASF-ui](#asf-ui)** which is based on our ASF API and provides user-friendly way to execute various ASF actions. This is our default IPC interface designed for end-users, and a perfect example of what you can build with ASF API. If you'd like, you can use your own custom web UI to use with ASF, by specifying `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** and using custom `www` directory located there.
+Στο υψηλότερο επίπεδο υπάρχει **[ASF-ui](#asf-ui)** που βασίζεται στο ASF API μας και παρέχει φιλικό προς το χρήστη τρόπο για την εκτέλεση διαφόρων ενεργειών ASF. Αυτή είναι η προεπιλεγμένη διεπαφή IPC που έχει σχεδιαστεί για τους τελικούς χρήστες, και ένα τέλειο παράδειγμα για το τι μπορείτε να δημιουργήσετε με ASF API. Αν θέλετε, μπορείτε να χρησιμοποιήσετε το δικό σας προσαρμοσμένο περιβάλλον εργασίας ιστού για να χρησιμοποιήσετε με το ASF, με τον καθορισμό `--path` **[όρισμα γραμμής εντολών](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** και με τη χρήση προσαρμοσμένου καταλόγου `www` που βρίσκεται εκεί.
 
 ---
 
 # ASF-ui
 
-ASF-ui is a community project that aims to create user-friendly graphical web interface for end-users. In order to achieve that, it acts as a frontend to our **[ASF API](#asf-api)**, allowing you to do various actions with ease. This is the default UI that ASF comes with.
+Το ASF-ui είναι ένα κοινοτικό πρόγραμμα που στοχεύει στη δημιουργία φιλικού προς το χρήστη γραφικού web interface για τους τελικούς χρήστες. Για να επιτευχθεί αυτό, λειτουργεί ως frontend στην **[ASF API](#asf-api)**μας, επιτρέποντάς σας να κάνετε διάφορες ενέργειες με ευκολία. Αυτό είναι το προεπιλεγμένο UI με το οποίο έρχεται το ASF.
 
-As stated above, ASF-ui is a community project that isn't maintained by core ASF developers. It follows its own flow in **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** which should be used for all related questions, issues, bug reports and suggestions.
+Όπως προαναφέρθηκε, το ASF-ui είναι ένα κοινοτικό έργο που δεν συντηρείται από βασικούς προγραμματιστές του ASF. Ακολουθεί τη δική του ροή σε **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** που θα πρέπει να χρησιμοποιηθεί για όλες τις σχετικές ερωτήσεις, θέματα, αναφορές σφαλμάτων και προτάσεις.
 
-You can use ASF-ui for general management of ASF process. It allows for example to manage bots, modify settings, send commands, and achieve selected other functionality normally available through ASF.
+Μπορείτε να χρησιμοποιήσετε το ASF-ui για τη γενική διαχείριση της διαδικασίας ASF. Επιτρέπει για παράδειγμα τη διαχείριση bots, την τροποποίηση ρυθμίσεων, την αποστολή εντολών και την επίτευξη επιλεγμένων άλλων λειτουργιών που κανονικά διατίθενται μέσω του ASF.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -41,11 +41,11 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 # ASF API
 
-Our ASF API is typical **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API that is based on JSON as its primary data format. We're doing our best to precisely describe response, using both HTTP status codes (where appropriate), as well as a response you can parse yourself in order to know whether the request succeeded, and if not, then why.
+Μας ASF API είναι τυπικό **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API που βασίζεται σε JSON ως κύρια μορφή δεδομένων. Κάνουμε ό,τι καλύτερο μπορούμε για να περιγράψουμε επακριβώς την απάντηση, χρησιμοποιώντας και τους δύο κωδικούς κατάστασης HTTP (όπου ενδείκνυται), καθώς και μια απάντηση μπορείτε να αναλύσετε τον εαυτό σας για να μάθετε αν το αίτημα πέτυχε, και αν όχι, τότε γιατί.
 
-Our ASF API can be accessed by sending appropriate requests to appropriate `/Api` endpoints. You can use those API endpoints to make your own helper scripts, tools, GUIs and alike. This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
+Το ASF API μας μπορεί να προσπελαστεί με την αποστολή κατάλληλων αιτημάτων σε κατάλληλα endpoints `/Api`. Μπορείτε να χρησιμοποιήσετε αυτά τα τερματικά API για να φτιάξετε τα δικά σας βοηθητικά σενάρια, εργαλεία, GUIs και ομοίως. Αυτό είναι ακριβώς ό, τι ASF-ui μας επιτυγχάνει κάτω από την κουκούλα, και κάθε άλλο εργαλείο μπορεί να επιτύχει το ίδιο. Το ASF API υποστηρίζεται επίσημα και συντηρείται από την ομάδα ASF.
 
-For complete documentation of available endpoints, descriptions, requests, responses, http status codes and everything else considering ASF API, please refer to our **[swagger documentation](#swagger-documentation)**.
+Για την πλήρη τεκμηρίωση των διαθέσιμων τελικών σημείων, περιγραφές, αιτήματα, απαντήσεις, κωδικοί κατάστασης http και οτιδήποτε άλλο εξετάζει ASF API, παρακαλώ ανατρέξτε στην τεκμηρίωση **[swagger](#swagger-documentation)**.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 
@@ -54,69 +54,69 @@ For complete documentation of available endpoints, descriptions, requests, respo
 
 # Προσαρμοσμένη ρύθμιση παραμέτρων
 
-Our IPC interface supports extra config file, `IPC.config` that should be put in standard ASF's `config` directory.
+Η διεπαφή IPC μας υποστηρίζει επιπλέον αρχείο ρυθμίσεων, `IPC.config` που θα πρέπει να τοποθετηθεί στον κανονικό κατάλογο `` του ASF.
 
-When available, this file specifies advanced configuration of ASF's Kestrel http server, together with other IPC-related tuning. Unless you have a particular need, there is no reason for you to use this file, as ASF is already using sensible defaults in this case.
+Όταν είναι διαθέσιμο, αυτό το αρχείο καθορίζει την προηγμένη διαμόρφωση του εξυπηρετητή Kestrel http της ASF, μαζί με άλλες ρυθμίσεις που σχετίζονται με την IPC. Αν δεν έχετε μια συγκεκριμένη ανάγκη, δεν υπάρχει κανένας λόγος για να χρησιμοποιήσετε αυτό το αρχείο, καθώς το ASF χρησιμοποιεί ήδη λογικές προεπιλογές σε αυτήν την περίπτωση.
 
-The configuration file is based on following JSON structure:
+Το αρχείο ρυθμίσεων βασίζεται στην ακόλουθη δομή JSON:
 
 ```json
-{
+◆
     "Kestrel": {
-        "Endpoints": {
-            "example-http4": {
-                "Url": "http://127.0.0.1:1242"
+        "Τελικά Σημεία": {
+            "παράδειγμα-http4": Ş
+                "Url": "http://127. .0. :1242"
             },
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
-            "example-https4": {
-                "Url": "https://127.0.0.1:1242",
-                "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+            "example-say, 4": {
+                "Url": "https://127. .0.1:1242",
+                "Πιστοποιητικό": mptom
+                    "Διαδρομή": "/path/to/certificate. fx",
+                    "Κωδικός": "passwordToPfxFileAbove"
                 }
             },
-            "example-https6": {
+            "example-¥ 6": {
                 "Url": "https://[::1]:1242",
-                "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                "Πιστοποιητικό": {
+                    "Διαδρομή": "/path/to/certificate. fx",
+                    "Κωδικός": "passwordToPfxFileAbove"
                 }
             }
         },
         "KnownNetworks": [
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16"
+            "10. .0.0/8",
+            "172.16.0. /12",
+            "192.168.0. /16"
         ],
         "PathBase": "/"
     }
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included 4 example ones above so you can edit them easier.
+`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. Από προεπιλογή, το ASF ακούει στις διευθύνσεις IPv4 και IPv6 http, αλλά έχουμε προσθέσει παραδείγματα https για να χρησιμοποιήσετε, αν χρειαστεί. Θα πρέπει να δηλώσετε μόνο εκείνα τα τελικά σημεία που χρειάζεστε, έχουμε συμπεριλάβει 4 παραδείγματα παραπάνω ώστε να μπορείτε να τα επεξεργαστείτε ευκολότερα.
 
-`Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. Doing so will enable access to ASF's IPC interface from other machines, which may pose a security risk. We strongly recommend to use `IPCPassword` (and preferably your own firewall too) **at a minimum** in this case.
+`Host` δέχεται είτε `localhost`, μια σταθερή διεύθυνση IP της διεπαφής στην οποία θα πρέπει να ακούσει (IPv4/IPv6), ή τιμή `*` που συνδέει το διακομιστή http του ASF με όλες τις διαθέσιμες διεπαφές. Χρήση άλλων τιμών, όπως `mydomain.com` ή `192.168.0.` ενεργεί το ίδιο με το `*`, δεν υπάρχει φίλτρο IP υλοποιημένο, επομένως να είστε εξαιρετικά προσεκτικοί όταν χρησιμοποιείτε τιμές `Host` που επιτρέπουν απομακρυσμένη πρόσβαση. Με τον τρόπο αυτό, θα καταστεί δυνατή η πρόσβαση στη διεπαφή IPC της ASF από άλλα μηχανήματα, τα οποία ενδέχεται να θέσουν σε κίνδυνο την ασφάλεια. Σας συνιστούμε να χρησιμοποιήσετε `IPCPassword` (και κατά προτίμηση το δικό σας τείχος προστασίας) **τουλάχιστον** σε αυτή την περίπτωση.
 
-`KnownNetworks` - This **optional** variable specifies network addresses which we consider trustworthy. By default, ASF is configured to trust loopback interface (`localhost`, same machine) **only**. This property is used in two ways. Firstly, if you omit `IPCPassword`, then we'll allow only machines from known networks to access ASF's API, and deny everybody else as a security measure. Secondly, this property is crucial in regards to reverse-proxies accessing ASF, as ASF will honor its headers only if the reverse-proxy server is from within known networks. Honoring the headers is crucial in regards to ASF's anti-bruteforce mechanism, as instead of banning the reverse-proxy in case of a problem, it'll ban the IP specified by the reverse-proxy as the source of the original message. Be extremely careful with the networks you specify here, as it allows a potential IP spoofing attack and unauthorized access in case the trusted machine is compromised or wrongly configured.
+`KnownNetworks` - Αυτή η μεταβλητή **προαιρετική** καθορίζει διευθύνσεις δικτύου τις οποίες θεωρούμε αξιόπιστες. Από προεπιλογή, το ASF έχει ρυθμιστεί ώστε να εμπιστεύεται τη διασύνδεση loopback (`localhost`, ίδιο μηχάνημα) **μόνο**. Αυτό το ακίνητο χρησιμοποιείται με δύο τρόπους. Πρώτον, αν παραλείψετε το `IPCPassword`, τότε θα επιτρέψουμε μόνο μηχανές από γνωστά δίκτυα για πρόσβαση στο API του ASF και θα αρνηθούμε σε όλους τους άλλους ως μέτρο ασφαλείας. Δεύτερον, αυτό το ακίνητο είναι ζωτικής σημασίας όσον αφορά την αντιστροφή proxies πρόσβαση στην ASF, όπως το ASF θα τιμήσει τις κεφαλίδες του μόνο αν ο διακομιστής αντίστροφης μεσολάβησης είναι από γνωστά δίκτυα. Ο τιμητικός χαρακτηρισμός των επικεφαλίδων είναι κρίσιμος όσον αφορά τον μηχανισμό αντι-ωμής βίας του ASF, καθώς αντί να απαγορεύει την αντιστροφή σε περίπτωση προβλήματος. θα απαγορεύσει την IP που ορίστηκε από τον διακομιστή μεσολάβησης αντιστροφής ως πηγή του αρχικού μηνύματος. Να είστε εξαιρετικά προσεκτικοί με τα δίκτυα που καθορίζετε εδώ, καθώς επιτρέπει μια πιθανή επίθεση IP spoofing και μη εξουσιοδοτημένη πρόσβαση σε περίπτωση που η αξιόπιστη μηχανή έχει παραβιαστεί ή έχει ρυθμιστεί λανθασμένα.
 
-`PathBase` - This is **optional** base path that will be used by IPC interface. Defaults to `/` and shouldn't be required to modify for majority of use cases. By changing this property you'll host entire IPC interface on a custom prefix, for example `http://localhost:1242/MyPrefix` instead of `http://localhost:1242` alone. Using custom `PathBase` may be wanted in combination with specific setup of a reverse proxy where you'd like to proxy a specific URL only, for example `mydomain.com/ASF` instead of entire `mydomain.com` domain. Normally that would require from you to write a rewrite rule for your web server that would map `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X`, but instead you can define a custom `PathBase` of `/ASF` and achieve easier setup of `mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
+`PathBase` - Αυτό είναι **προαιρετικό** βασικό μονοπάτι που θα χρησιμοποιηθεί από τη διεπαφή IPC. Προεπιλογές σε `/` και δεν θα πρέπει να απαιτείται να τροποποιήσετε για τις περισσότερες περιπτώσεις χρήσης. Με την αλλαγή αυτής της ιδιότητας θα φιλοξενήσετε ολόκληρη τη διεπαφή IPC με προσαρμοσμένο πρόθεμα, για παράδειγμα `http://localhost:1242/MyPrefix` αντί για `http://localhost:1242` μόνο. Χρησιμοποιώντας προσαρμοσμένη βάση `PathBase` μπορεί να είναι επιθυμητή σε συνδυασμό με μια συγκεκριμένη ρύθμιση ενός reverse proxy όπου θα θέλατε να διαμεσολαβήσετε μόνο μια συγκεκριμένη διεύθυνση URL, για παράδειγμα `mydomain. om/ASF` αντί για ολόκληρο τον τομέα `mydomain.com`. Κανονικά αυτό θα απαιτούσε από εσάς να γράψετε έναν κανόνα επανεγγραφής για το διακομιστή web σας που θα χαρτογραφήσει `mydomain. om/ASF/Api/X` -> `localhost:1242/Api/X`, αλλά αντί αυτού μπορείτε να ορίσετε ένα προσαρμοσμένο `PathBase` του `/ASF` και να επιτύχετε ευκολότερη ρύθμιση του `mydomain. om/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
 
-Unless you truly need to specify a custom base path, it's best to leave it at default.
+Αν δεν χρειάζεται πραγματικά να καθορίσετε μια προσαρμοσμένη διαδρομή βάσης, είναι καλύτερο να την αφήσετε στην προεπιλογή.
 
-## Example configs
+## Παράδειγμα ρυθμίσεων
 
-### Changing default port
+### Αλλαγή προεπιλεγμένης θύρας
 
-The following config simply changes default ASF listening port from `1242` to `1337`. You can pick any port you like, but we recommend `1024-32767` range, as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, and may for example require `root` access on Linux.
+Η παρακάτω ρύθμιση απλά αλλάζει την προεπιλεγμένη θύρα ακρόασης ASF από `1242` σε `1337`. Μπορείτε να επιλέξετε οποιαδήποτε θύρα θέλετε, αλλά σας προτείνουμε `1024-32767` εύρος, καθώς άλλες θύρες είναι συνήθως **[εγγεγραμμένες](https://en.wikipedia.org/wiki/Registered_port)**, και μπορεί για παράδειγμα να απαιτήσει πρόσβαση `root` στο Linux.
 
 ```json
-{
+◆
     "Kestrel": {
-        "Endpoints": {
-            "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+        "Τελικά Σημεία": {
+            "HTTP4": }
+                "Url": "http://127. .0. :1337"
             },
             "HTTP6": {
                 "Url": "http://[::1]:1337"
@@ -128,14 +128,14 @@ The following config simply changes default ASF listening port from `1242` to `1
 
 ---
 
-### Enabling access from all IPs
+### Ενεργοποίηση πρόσβασης από όλα τα IP
 
-The following config will allow remote access from all sources, therefore you should **ensure that you read and understood our security notice about that**, available above.
+Η ακόλουθη ρύθμιση θα επιτρέψει απομακρυσμένη πρόσβαση από όλες τις πηγές, Ως εκ τούτου, θα πρέπει **να βεβαιωθείτε ότι διαβάζετε και κατανοείτε την ειδοποίηση ασφαλείας μας σχετικά με αυτό το**, διαθέσιμο παραπάνω.
 
 ```json
-{
+◆
     "Kestrel": {
-        "Endpoints": {
+        "Τελικά Σημεία": {
             "HTTP": {
                 "Url": "http://*:1242"
             }
@@ -144,103 +144,103 @@ The following config will allow remote access from all sources, therefore you sh
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Εάν δεν χρειάζεστε πρόσβαση από όλες τις πηγές, αλλά για παράδειγμα μόνο το LAN σας, τότε είναι πολύ καλύτερη ιδέα να ελέγξετε την τοπική διεύθυνση IP του μηχανήματος που φιλοξενεί το ASF, για παράδειγμα `192. 68.0.10` και χρησιμοποιήστε το αντί για `*` στο παραπάνω παράδειγμα. Δυστυχώς, αυτό είναι δυνατό μόνο αν η διεύθυνσή σας LAN είναι πάντα η ίδια, όπως αλλιώς θα έχετε πιθανώς πιο ικανοποιητικά αποτελέσματα με `*` και το δικό σας τείχος προστασίας πάνω από αυτό επιτρέποντας μόνο τοπικά υποδίχτυα να έχουν πρόσβαση στη θύρα του ASF.
 
 ---
 
 # Πιστοποίηση
 
-ASF IPC interface by default does not require any sort of authentication, as `IPCPassword` is set to `null`. However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. If you omit authentication or input wrong password, you'll get `401 - Unauthorized` error. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
+Η διασύνδεση ASF IPC από προεπιλογή δεν απαιτεί κανενός είδους έλεγχο ταυτότητας, καθώς `IPCPassword` έχει οριστεί σε `null`. Ωστόσο, εάν `IPCPassword` είναι ενεργοποιημένη με το να οριστεί σε οποιαδήποτε μη κενή τιμή, κάθε κλήση στο API του ASF απαιτεί τον κωδικό πρόσβασης που ταιριάζει με τον ορισμό `IPCPassword`. Αν παραλείψετε τον έλεγχο ταυτότητας ή εισάγετε λάθος κωδικό, θα λάβετε `401 - Μη εξουσιοδοτημένο`. Μετά από 5 αποτυχημένες προσπάθειες ταυτοποίησης (λάθος κωδικός), θα μπλοκαριστείτε προσωρινά με το σφάλμα `403 - Απαγορευμένο`.
 
-Authentication can be done through two separate ways.
+Ο έλεγχος ταυτότητας μπορεί να γίνει με δύο διαφορετικούς τρόπους.
 
-## `Authentication` header
+## `κεφαλίδα ελέγχου ταυτότητας`
 
-In general you should use **[HTTP request headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, by setting `Authentication` field with your password as a value. The way of doing that depends on the actual tool you're using for accessing ASF's IPC interface, for example if you're using `curl` then you should add `-H 'Authentication: MyPassword'` as a parameter. This way authentication is passed in the headers of the request, where it in fact should take place.
+Σε γενικές γραμμές, θα πρέπει να χρησιμοποιήσετε το πεδίο **[HTTP αιτήσεις κεφαλίδες](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, ορίζοντας το πεδίο `Authentication` με τον κωδικό σας ως τιμή. Ο τρόπος για να γίνει αυτό εξαρτάται από το πραγματικό εργαλείο που χρησιμοποιείτε για την πρόσβαση στη διεπαφή IPC του ASF, για παράδειγμα αν χρησιμοποιείτε `curl` τότε θα πρέπει να προσθέσετε `-H 'Authentication: MyPassword'` ως παράμετρο. Με αυτόν τον τρόπο περνάει ο έλεγχος ταυτότητας στις επικεφαλίδες του αιτήματος, όπου στην πραγματικότητα θα πρέπει να πραγματοποιηθεί.
 
-## `password` parameter in query string
+## `κωδικός πρόσβασης` παράμετρος στην συμβολοσειρά ερωτήματος
 
-Alternatively you can append `password` parameter to the end of the URL you're about to call, for example by calling `/Api/ASF?password=MyPassword` instead of `/Api/ASF` alone. This approach is good enough, but obviously it exposes password in the open, which is not necessarily always appropriate. In addition to that it's extra argument in the query string, which complicates the look of the URL and makes it feel like it's URL-specific, while password applies to entire ASF API communication.
-
----
-
-Both ways are supported and it's totally up to you which one you want to choose. We recommend to use HTTP headers everywhere where you can, as usage-wise it's more appropriate than query string. However, we support query string as well, mainly because of various limitations related to request headers. A good example includes lack of custom headers while initiating a websocket connection in javascript (even though it's completely valid according to the RFC). In this situation query string is the only way to authenticate.
+Εναλλακτικά μπορείτε να προσαρτήσετε την παράμετρο `κωδικού πρόσβασης` στο τέλος της διεύθυνσης URL που πρόκειται να καλέσετε, για παράδειγμα καλώντας `/Api/ASF? assword=MyPassword` αντί για `/Api/ASF` μόνο. Αυτή η προσέγγιση είναι αρκετά καλή, αλλά προφανώς εκθέτει τον κωδικό πρόσβασης στο ανοικτό, πράγμα που δεν είναι απαραίτητα πάντα κατάλληλο. Εκτός από αυτό είναι ένα επιπλέον επιχείρημα στη συμβολοσειρά ερωτήματος, το οποίο περιπλέκει την εμφάνιση του URL και το κάνει να αισθάνεται σαν να είναι συγκεκριμένο URL, ενώ ο κωδικός πρόσβασης ισχύει για ολόκληρη την επικοινωνία ASF API.
 
 ---
 
-# Swagger documentation
+Και οι δύο τρόποι υποστηρίζονται και είναι απόλυτα στο χέρι σας που θέλετε να επιλέξετε. Σας συνιστούμε να χρησιμοποιείτε κεφαλίδες HTTP οπουδήποτε μπορείτε, καθώς η χρήση του είναι πιο κατάλληλη από τη συμβολοσειρά ερωτήματος. Ωστόσο, υποστηρίζουμε και το string ερωτήματος, κυρίως λόγω διαφόρων περιορισμών που σχετίζονται με τις κεφαλίδες αιτήματος. Ένα καλό παράδειγμα περιλαμβάνει την έλλειψη προσαρμοσμένων κεφαλίδων κατά την έναρξη μιας σύνδεσης websocket σε javascript (αν και είναι απολύτως έγκυρη σύμφωνα με το RFC). Σε αυτή την κατάσταση το ερώτημα συμβολοσειρά είναι ο μόνος τρόπος για να πιστοποιήσετε.
 
-Our IPC interface, in additon to ASF API and ASF-ui also includes swagger documentation, which is available under `/swagger` **[URL](http://localhost:1242/swagger)**. Swagger documentation serves as a middle-man between our API implementation and other tools using it (e.g. ASF-ui). It provides a complete documentation and availability of all API endpoints in **[OpenAPI](https://swagger.io/resources/open-api)** specification that can be easily consumed by other projects, allowing you to write and test ASF API with ease.
+---
 
-Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. Since our swagger documentation is generated automatically from ASF code, you have a guarantee that the documentation will always be up-to-date with the API endpoints that your version of ASF includes.
+# Τεκμηρίωση Swagger
 
-![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+Η διεπαφή IPC μας, στο additon στο ASF API και ASF-ui περιλαμβάνει επίσης τεκμηρίωση swagger, το οποίο είναι διαθέσιμο στο `/swagger` **[URL](http://localhost:1242/swagger)**. Η τεκμηρίωση του Swagger χρησιμεύει ως μεσάζων μεταξύ της εφαρμογής μας API και άλλων εργαλείων που το χρησιμοποιούν (π.χ. ASF-ui). Παρέχει μια πλήρη τεκμηρίωση και διαθεσιμότητα όλων των τερματικών σημείων API σε **[OpenAPI](https://swagger.io/resources/open-api)** προδιαγραφή που μπορεί να καταναλωθεί εύκολα από άλλα έργα. σας επιτρέπει να γράψετε και να ελέγξετε ASF API με ευκολία.
+
+Εκτός από τη χρήση της τεκμηρίωσης swagger μας ως μια πλήρη προδιαγραφή του ASF API, μπορείτε επίσης να το χρησιμοποιήσετε ως φιλικό προς το χρήστη τρόπο για να εκτελέσετε διάφορα API τελικά σημεία, κυρίως εκείνα που δεν εφαρμόζονται από ASF-ui. Δεδομένου ότι η τεκμηρίωση swagger μας δημιουργείται αυτόματα από τον κώδικα ASF, έχετε μια εγγύηση ότι η τεκμηρίωση θα είναι πάντα ενημερωμένη με τα τελικά σημεία API που περιλαμβάνει η έκδοση του ASF.
+
+![Τεκμηρίωση Swagger](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
 
 
 ---
 
 # Συχνές ερωτήσεις
 
-### Is ASF's IPC interface secure and safe to use?
+### Το IPC του ASF είναι ασφαλές και ασφαλές για χρήση?
 
-ASF by default listens only on `localhost` addresses, which means that accessing ASF IPC from any other machine but your own **is impossible**. Unless you modify default endpoints, attacker would need a direct access to your own machine in order to access ASF's IPC, therefore it's as secure as it can be and there is no possibility of anybody else accessing it, even from your own LAN.
+ASF από προεπιλογή ακούει μόνο στις διευθύνσεις `localhost` , που σημαίνει ότι η πρόσβαση σε ASF IPC από οποιοδήποτε άλλο μηχάνημα, αλλά το δικό σας **είναι αδύνατο**. Αν δεν τροποποιήσετε τα προεπιλεγμένα τελικά σημεία, ο εισβολέας θα χρειαστεί άμεση πρόσβαση στο δικό σας μηχάνημα, προκειμένου να έχει πρόσβαση στην IPC του ASF, ως εκ τούτου είναι τόσο ασφαλές όσο μπορεί να είναι και δεν υπάρχει καμία πιθανότητα να έχει κάποιος άλλος πρόσβαση σε αυτό, ακόμη και από το δικό σας LAN.
 
-However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. In addition to doing that, you will need to set up `IPCPassword`, as ASF will refuse to let other machines access ASF API without one, which adds another layer of extra security. You may also want to run ASF's IPC interface behind a reverse proxy in this case, which is further explained below.
+Ωστόσο, αν αποφασίσετε να αλλάξετε τις προεπιλεγμένες διευθύνσεις `localhost` δεσμεύουν σε κάτι άλλο, τότε υποτίθεται ότι ορίζετε σωστούς κανόνες τείχους προστασίας **μόνοι σας** προκειμένου να επιτρέψετε μόνο εξουσιοδοτημένες IPs να έχουν πρόσβαση στη διεπαφή IPC του ASF. Εκτός από αυτό, θα πρέπει να δημιουργήσετε `IPCPassword`, καθώς το ASF θα αρνηθεί να επιτρέψει σε άλλες μηχανές να έχουν πρόσβαση σε ASF API χωρίς ένα, γεγονός που προσθέτει ένα άλλο στρώμα επιπλέον ασφάλειας. Μπορεί επίσης να θέλετε να εκτελέσετε τη διεπαφή IPC της ASF πίσω από έναν αντίστροφο διακομιστή μεσολάβησης σε αυτήν την περίπτωση, η οποία εξηγείται περαιτέρω παρακάτω.
 
-### Can I access ASF API through my own tools or userscripts?
+### Μπορώ να έχω πρόσβαση ASF API μέσω των δικών μου εργαλείων ή userscripts?
 
-Yes, this is what ASF API was designed for and you can use anything capable of sending a HTTP request to access it. Local userscripts follow **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, and we allow access from all origins for them (`*`), as long as `IPCPassword` is set, as an extra security measure. This allows you to execute various authenticated ASF API requests, without allowing potentially malicious scripts to do that automatically (as they'd need to know your `IPCPassword` to do that).
+Ναι, αυτό είναι που σχεδιάστηκε το ASF API και μπορείτε να χρησιμοποιήσετε οτιδήποτε μπορεί να στείλει αίτημα HTTP για πρόσβαση σε αυτό. Οι τοπικοί χρήστες ακολουθούν τη λογική **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** , and we allow access from all origins for them (`*`), αρκεί να οριστεί το `IPCPassword` ως επιπλέον μέτρο ασφαλείας. Αυτό σας επιτρέπει να εκτελέσετε διάφορες αιτήσεις ASF API, χωρίς να επιτρέπεται σε ενδεχομένως κακόβουλα σενάρια να το κάνουν αυτό αυτόματα (όπως θα έπρεπε να γνωρίζουν το `IPCPassword` σας για να το κάνετε αυτό).
 
-### Can I access ASF's IPC remotely, e.g. from another machine?
+### Μπορώ να αποκτήσω πρόσβαση στο IPC του ASF εξ αποστάσεως, π.χ. από άλλο μηχάνημα?
 
-Yes, we recommend to use a reverse proxy for that. This way you can access your web server in typical way, which will then access ASF's IPC on the same machine. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. For example, if your machine is in a VPN with `10.8.0.1` address, then you can set `http://10.8.0.1:1242` listening URL in IPC config, which would enable IPC access from within your private VPN, but not from anywhere else.
+Ναι, σας συνιστούμε να χρησιμοποιήσετε έναν αντίστροφο διακομιστή μεσολάβησης για αυτό. Με αυτόν τον τρόπο μπορείτε να αποκτήσετε πρόσβαση στο διακομιστή web σας με τυπικό τρόπο, ο οποίος θα έχει πρόσβαση στη IPC του ASF στο ίδιο μηχάνημα. Εναλλακτικά, αν δεν θέλετε να εκτελέσετε με αντίστροφο proxy, μπορείτε να χρησιμοποιήσετε **[προσαρμοσμένη διαμόρφωση](#enabling-access-from-all-ips)** με την κατάλληλη διεύθυνση URL για αυτό. Για παράδειγμα, αν το μηχάνημά σας είναι σε ένα VPN με διεύθυνση `10.8.0.1` , τότε μπορείτε να ρυθμίσετε το `http://10.8.0. :1242` ακούγοντας URL στο IPC config, το οποίο θα επιτρέπει την πρόσβαση IPC μέσα από το ιδιωτικό VPN σας, αλλά όχι από οπουδήποτε αλλού.
 
-### Can I use ASF's IPC behind a reverse proxy such as Apache or Nginx?
+### Μπορώ να χρησιμοποιήσω το IPC του ASF πίσω από έναν αντίστροφο διακομιστή μεσολάβησης, όπως Apache ή Nginx?
 
-**Yes**, our IPC is fully compatible with such setup, so you're free to host it also in front of your own tools for extra security and compatibility, if you'd like to. In general ASF's Kestrel http server is very secure and possesses no risk when being connected directly to the internet, but putting it behind a reverse-proxy such as Apache or Nginx could provide extra functionality that wouldn't be possible to achieve otherwise, such as securing ASF's interface with a **[basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
+**Yes**, our IPC is fully compatible with such setup, so you're free to host it also in front of your own tools for extra security and compatibility, if you'd like to. Σε γενικές γραμμές ο εξυπηρετητής Kestrel http του ASF είναι πολύ ασφαλής και δεν έχει κανένα κίνδυνο όταν συνδέεται απευθείας με το διαδίκτυο, αλλά το βάζοντας πίσω από έναν αντιστροφή-proxy όπως Apache ή Nginx θα μπορούσε να παρέχει επιπλέον λειτουργικότητα που δεν θα ήταν δυνατό να επιτευχθεί διαφορετικά, όπως η ασφάλιση της διασύνδεσης του ASF με βασικό πιστοποιητικό **[](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
+Παράδειγμα ρύθμισης παραμέτρων Nginx μπορείτε να βρείτε παρακάτω. Έχουμε συμπεριλάβει πλήρη μπλοκ `server` , αν και ενδιαφέρεστε κυρίως για `τοποθεσία`. Παρακαλούμε ανατρέξτε στην τεκμηρίωση **[nginx](https://nginx.org/en/docs)** αν χρειάζεστε περαιτέρω εξηγήσεις.
 
 ```nginx
-server {
-    listen *:443 ssl;
+ο εξυπηρετητής „
+    ακούει *:443 ssl;
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/fullchain.pem;
-    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_certificate /path/to/your/fullchain. em;
+    ssl_certificate_key /path/to/your/privkey. em;
 
-    location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
+    τοποθεσία ~* /Api/NLog {
+        proxy_pass http://127.0.0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Μόνο αν χρειαστεί να παρακάμψετε τον προεπιλεγμένο υπολογιστή
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # Οι X-headers θα πρέπει πάντα να καθορίζονται όταν τα proxying requests σε ASF
+        # Είναι ζωτικής σημασίας για την ορθή αναγνώριση της αρχικής IP, επιτρέποντας στο ASF να π.χ. απαγορεύει τους πραγματικούς παραβάτες αντί του διακομιστή nginx
+        # Ο προσδιορισμός τους επιτρέπει στο ASF να επιλύει σωστά τις διευθύνσεις IP των χρηστών που κάνουν αιτήσεις - κάνοντας το nginx να λειτουργεί ως αντίστροφη μεσολάβηση
+        # Η μη διευκρίνιση τους θα προκαλέσει την αντιμετώπιση του nginx σας ως πελάτη - nginx θα λειτουργήσει ως παραδοσιακός proxy σε αυτή την περίπτωση
+        # Αν δεν μπορείτε να φιλοξενήσετε υπηρεσία nginx στον ίδιο υπολογιστή με το ASF, πιθανότατα θέλετε να ρυθμίσετε τα KnownNetworks κατάλληλα εκτός από αυτά
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Server $host;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
-        proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
+        # Προσθέτουμε αυτές τις 3 επιπλέον επιλογές για websockets proxying, δείτε https://nginx. rg/el/docs/http/websocket.html
+        proxy_http_version 1. ;
+        proxy_set_header Σύνδεση "Αναβάθμιση";
         proxy_set_header Upgrade $http_upgrade;
     }
 
-    location / {
-        proxy_pass http://127.0.0.1:1242;
+    τοποθεσία / {
+        proxy_pass http://127. .0. :1242;
 
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        # Μόνο αν χρειαστεί να παρακάμψετε τον προεπιλεγμένο υπολογιστή
+# proxy_set_header Host 127. .0. ;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # Οι X-headers θα πρέπει πάντα να καθορίζονται όταν τα proxying requests σε ASF
+        # Είναι ζωτικής σημασίας για την ορθή αναγνώριση της αρχικής IP, επιτρέποντας στο ASF να π.χ. απαγόρευσε τους πραγματικούς παραβάτες αντί του διακομιστή nginx
+        # Ο προσδιορισμός τους επιτρέπει στο ASF να επιλύει σωστά τις διευθύνσεις IP των χρηστών που κάνουν αιτήσεις - κάνοντας το nginx να λειτουργεί ως αντίστροφο proxy
+        # Η μη διευκρίνιση τους θα προκαλέσει την αντιμετώπιση του nginx σας ως πελάτη - nginx θα λειτουργήσει ως παραδοσιακός proxy σε αυτή την περίπτωση
+        # Αν δεν μπορείτε να φιλοξενήσετε υπηρεσία nginx στον ίδιο υπολογιστή με το ASF, πιθανότατα θέλετε να ρυθμίσετε τα KnownNetworks κατάλληλα εκτός από αυτά
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -249,46 +249,46 @@ server {
 }
 ```
 
-Example Apache configuration can be found below. Please refer to **[apache documentation](https://httpd.apache.org/docs)** if you need further explanation.
+Παραδείγματα διαμόρφωσης Apache μπορείτε να βρείτε παρακάτω. Παρακαλούμε ανατρέξτε στην τεκμηρίωση **[apache](https://httpd.apache.org/docs)** αν χρειάζεστε περαιτέρω εξηγήσεις.
 
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
+        ServerName asf.mydomain. om
 
-        SSLEngine On
-        SSLCertificateFile /path/to/your/fullchain.pem
-        SSLCertificateKeyFile /path/to/your/privkey.pem
+        SSLEngine σε
+        SSLCertificateFile /path/to/your/fullchain. em
+        SSLCertificateKeyFile /path/to/your/privkey. em
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
-        ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
+        # TODO: Το Apache δεν μπορεί να κάνει σωστά ταιριάσματα χωρίς διάκριση πεζών-κεφαλαίων, έτσι hardcode δύο συνηθέστερα χρησιμοποιούμενες περιπτώσεις
+        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
-        ProxyPass "/" "http://127.0.0.1:1242/"
+        ProxyPass "/" "http://127.0.1:1242/"
     </VirtualHost>
 </IfModule>
 ```
 
-### Can I access IPC interface through HTTPS protocol?
+### Μπορώ να αποκτήσω πρόσβαση στη διεπαφή IPC μέσω του πρωτοκόλλου HTTPS?
 
-**Yes**, you can achieve it through two different ways. A recommended way would be to use a reverse proxy for that, where you can access your web server through https like usual, and connect through it with ASF's IPC interface on the same machine. This way your traffic is fully encrypted and you don't need to modify IPC in any way to support such setup.
+**Yes**, you can achieve it through two different ways. Ένας συνιστώμενος τρόπος θα ήταν να χρησιμοποιήσετε έναν αντίστροφο διακομιστή μεσολάβησης για αυτό, όπου μπορείτε να αποκτήσετε πρόσβαση στο διακομιστή web σας μέσω https όπως συνήθως, και συνδέστε μέσω του με τη διεπαφή IPC ASF στην ίδια μηχανή. Με αυτόν τον τρόπο η επισκεψιμότητα σας είναι πλήρως κρυπτογραφημένη και δεν χρειάζεται να τροποποιήσετε την IPC με οποιονδήποτε τρόπο για να υποστηρίξετε μια τέτοια ρύθμιση.
 
-Second way includes specifying a **[custom config](#custom-configuration)** for ASF's IPC interface where you can enable https endpoint and provide appropriate certificate directly to our Kestrel http server. This way is recommended if you're not running any other web server and don't want to run one exclusively for ASF. Otherwise, it's much easier to achieve a satisfying setup by using a reverse proxy mechanism.
-
----
-
-### During startup of IPC I'm getting an error: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
-
-This error indicates that something else on your machine is either already using that port, or reserved it for future use. This could be you if you're attempting to run second ASF instance on the same machine, but most often that's Windows excluding port `1242` from your usage, therefore you'll have to move ASF to another port. In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
-
-Of course you could also try to find out what is blocking port `1242` from ASF usage, and remove that, but that's usually far more troublesome than simply instructing ASF to use another port, so we'll skip elaborating further on that here.
+Ο δεύτερος τρόπος περιλαμβάνει τον καθορισμό προσαρμοσμένης ρύθμισης **[](#custom-configuration)** για τη διασύνδεση IPC του ASF, όπου μπορείτε να ενεργοποιήσετε το τελικό σημείο https και να παράσχετε το κατάλληλο πιστοποιητικό απευθείας στον διακομιστή μας Kestrel http. Με αυτόν τον τρόπο συνιστάται αν δεν εκτελείτε κανέναν άλλο διακομιστή ιστού και δεν θέλετε να εκτελέσετε έναν αποκλειστικά για ASF. Διαφορετικά, είναι πολύ πιο εύκολο να επιτευχθεί μια ικανοποιητική ρύθμιση με τη χρήση ενός μηχανισμού αντίστροφης μεσολάβησης.
 
 ---
 
-### Why am I getting `403 Forbidden` error when not using `IPCPassword`?
+### Κατά την εκκίνηση της IPC παίρνω ένα σφάλμα: `System.IO. Εξαίρεση: Αποτυχία δέσμευσης στη διεύθυνση, Έγινε μια προσπάθεια να αποκτήσετε πρόσβαση σε μια υποδοχή με τρόπο που απαγορεύεται από τα δικαιώματα πρόσβασης`
 
-ASF includes additional security measure that, by default, allows only loopback interface (`localhost`, your own machine) to access ASF API without `IPCPassword` set in the config. This is because using `IPCPassword` should be a **minimum** security measure set by everybody who decides to expose ASF interface further.
+Αυτό το σφάλμα δείχνει ότι κάτι άλλο στο μηχάνημά σας είτε χρησιμοποιεί ήδη αυτή τη θύρα, είτε το διατηρεί για μελλοντική χρήση. Αυτό θα μπορούσε να είναι εσείς, αν προσπαθείτε να εκτελέσετε δεύτερη περίπτωση ASF στο ίδιο μηχάνημα, αλλά πιο συχνά αυτό είναι τα Windows εξαιρουμένης της θύρας `1242` από τη χρήση σας, επομένως θα πρέπει να μετακινήσετε το ASF σε άλλη θύρα. In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
 
-The change was dictated by the fact that massive amount of ASFs hosted globally by unaware users were being taken over for malicious intents, usually leaving people without accounts and without items on them. Now we could say "they could read this page before opening ASF to the entire world", but instead it makes more sense to disallow insecure ASF setups by default, and require from users an action if they explicitly want to allow it, which we elaborate about below.
+Φυσικά, θα μπορούσατε επίσης να προσπαθήσετε να μάθετε τι μπλοκάρει τη θύρα `1242` από τη χρήση ASF, και να το αφαιρέσετε αλλά αυτό είναι συνήθως πολύ πιο ενοχλητικό από το να καθοδηγούμε το ASF να χρησιμοποιήσει μια άλλη θύρα, έτσι θα παρακάμψουμε περαιτέρω σε αυτό εδώ.
 
-In particular, you're able to override our decision by specifying the networks which you trust to reach ASF without `IPCPassword` specified, you can set those in `KnownNetworks` property in custom config. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. We're serious, people were already shooting themselves in the foot believing their reverse proxies and iptables rules were secure, but they weren't, `IPCPassword` is the first and sometimes the last guardian, if you decide to opt out of this simple, yet very effective and secure mechanism, you'll have only yourself to blame.
+---
+
+### Γιατί παίρνω `403 Απαγορευμένο` σφάλμα όταν δεν χρησιμοποιώ `IPCPassword`?
+
+Το ASF περιλαμßάνει πρόσθετο μέτρο ασφαλείας το οποίο, εξ ορισμού, επιτρέπει μόνο τη διασύνδεση κυκλώματος (`localhost`, το δικό σας μηχάνημα) για να αποκτήσετε πρόσβαση στο ASF API χωρίς `IPCPassword` που έχει οριστεί στο config. Αυτό συμβαίνει επειδή η χρήση `IPCPassword` θα πρέπει να είναι ένα ελάχιστο μέτρο ασφαλείας **** που ορίζεται από όλους όσοι αποφασίζουν να εκθέσουν περαιτέρω τη διεπαφή ASF.
+
+Η αλλαγή υπαγορεύθηκε από το γεγονός ότι μαζική ποσότητα ASF που φιλοξενήθηκε παγκοσμίως από άγνωστους χρήστες αναλήφθηκαν για κακόβουλες προθέσεις, συνήθως αφήνοντας ανθρώπους χωρίς λογαριασμούς και χωρίς αντικείμενα πάνω τους. Τώρα θα μπορούσαμε να πούμε "θα μπορούσαν να διαβάσουν αυτή τη σελίδα πριν ανοίξουν το ASF σε ολόκληρο τον κόσμο", but instead it makes more senicνόημα to disallow insecureανασφαλής ASF setupsρυθμίσεις by defaultπροεπιλογή, and require from users an action if they explicitly want to allow it, which we elaborate about belowπαρακάτω.
+
+Ειδικότερα, μπορείτε να παρακάμψετε την απόφασή μας καθορίζοντας τα δίκτυα που εμπιστεύεστε να φτάσετε στο ASF χωρίς να ορίσετε το `IPCPassword` , μπορείτε να ορίσετε αυτές στην ιδιότητα `KnownNetworks` σε προσαρμοσμένες ρυθμίσεις. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. Είμαστε σοβαροί, οι άνθρωποι είχαν ήδη πυροβολήσει τους εαυτούς τους με το πόδι πιστεύοντας ότι οι αντίστροφοι proxies τους και οι κανόνες iptables ήταν ασφαλείς, αλλά ήταν't, `IPCPassword` είναι ο πρώτος και μερικές φορές ο τελευταίος κηδεμόνας, αν αποφασίσετε να εξαιρεθείτε από αυτό το απλό, αλλά πολύ αποτελεσματικό και ασφαλές μηχανισμό, θα έχετε μόνο τον εαυτό σας να κατηγορήσει.

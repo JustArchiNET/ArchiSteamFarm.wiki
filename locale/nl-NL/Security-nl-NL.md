@@ -1,115 +1,115 @@
 # Beveiliging
 
-## Encryption
+## Versleuteling
 
-ASF currently supports the following encryption methods as a definition of `ECryptoMethod`:
+ASF ondersteunt momenteel de volgende versleutelingsmethoden als een definitie van `ECryptoMethod`:
 
 | Waarde | Naam                        |
 | ------ | --------------------------- |
-| 0      | PlainText                   |
+| 0      | Onopgemaakte tekst          |
 | 1      | AES                         |
-| 2      | ProtectedDataForCurrentUser |
-| 3      | EnvironmentVariable         |
+| 2      | BeschermdDataForCurrentUser |
+| 3      | Omgevingsvariabele          |
 | 4      | Bestand                     |
 
-The exact description and comparison of them is available below.
+De exacte beschrijving en vergelijking hiervan is hieronder beschikbaar.
 
-In order to generate encrypted password, e.g. for `SteamPassword` usage, you should execute `encrypt` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate encryption that you chose and your original plain-text password. Afterwards, put the encrypted string that you've got as `SteamPassword` bot config property, and finally change `PasswordFormat` to the one that matches your chosen encryption method. Some formats do not require `encrypt` command, for example `EnvironmentVariable` or `File`, just put appropriate path for them.
+Om een versleuteld wachtwoord te genereren, bijvoorbeeld voor `SteamPassword` gebruik, u moet `coderen` **[commando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** uitvoeren met de juiste versleuteling die u heeft gekozen en uw oorspronkelijke platte-tekst wachtwoord. Zet daarna de versleutelde tekenreeks die u heeft als `SteamPassword` bot configuratie eigenschap, en ten slotte verander `WachtwoordFormat` naar het wachtwoord dat overeenkomt met de door jou gekozen encryptiemethode. Sommige formaten hebben geen `encrypt` commando nodig, bijvoorbeeld `EnvironmentVariable` or `File`, gewoon het juiste pad voor ze in.
 
 ---
 
-### `PlainText`
+### `Onopgemaakte tekst`
 
-This is the most simple and insecure way of storing a password, defined as `ECryptoMethod` of `0`. ASF expects the string to be a plain text - a password in its direct form. It's the easiest one to use, and 100% compatible with all the setups, therefore it's a default way of storing secrets, totally insecure for safe storage.
+Dit is de meest eenvoudige en onveilige manier om een wachtwoord op te slaan, gedefinieerd als `ECryptoMethod` of `0`. ASF verwacht dat de string een platte tekst is - een wachtwoord in het persoonlijk formulier. Het is de gemakkelijkste te gebruiken en 100% compatibel met alle setups, Daarom is het een standaardmanier om geheimen en volledig onveilig op te slaan voor een veilige opslag.
 
 ---
 
 ### `AES`
 
-Considered secure by today standards, **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** way of storing the password is defined as `ECryptoMethod` of `1`. ASF expects the string to be a **[base64-encoded](https://en.wikipedia.org/wiki/Base64)** sequence of characters resulting in AES-encrypted byte array after translation, which then should be decrypted using included **[initialization vector](https://en.wikipedia.org/wiki/Initialization_vector)** and ASF encryption key.
+Vandaag de dag is veilig ingevat, **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** manier van opslaan van het wachtwoord wordt gedefinieerd als `ECryptoMethod` of `1`. ASF verwacht dat de tekenreeks een **[base64-gecodeerde](https://en.wikipedia.org/wiki/Base64)** reeks tekens die resulteert in AES-gecodeerde byte array na de vertaling, welke vervolgens moet worden gedecodeerd met behulp van de meegeleverde **[initialisatie vector](https://en.wikipedia.org/wiki/Initialization_vector)** en de ASF encryptiesleutel.
 
-The method above guarantees security as long as attacker doesn't know ASF encryption key which is being used for decryption as well as encryption of passwords. ASF allows you to specify key via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, which you should use for maximum security. If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning anybody can reverse the ASF encryption and get decrypted password. It still requires some effort and is not that easy to do, but possible, that's why you should almost always use `AES` encryption with your own `--cryptkey` which is kept in secret. AES method used in ASF provides security that should be satisfying and it's a balance between simplicity of `PlainText` and complexity of `ProtectedDataForCurrentUser`, but it's highly recommended to use it with custom `--cryptkey`. If used properly, guarantees decent security for safe storage.
-
----
-
-### `ProtectedDataForCurrentUser`
-
-Currently the most secure way of encrypting the password that ASF offers, and much safer than `AES` method explained above, is defined as `ECryptoMethod` of `2`. The major advantage of this method is at the same time the major disadvantage - instead of using encryption key (like in `AES`), data is encrypted using login credentials of currently logged in user, which means that it's possible to decrypt the data **only** on the machine it was encrypted on, and in addition to that, **only** by the user who issued the encryption. This ensures that even if you send your entire `Bot.json` with encrypted `SteamPassword` using this method to somebody else, he will not be able to decrypt the password without direct access to your PC. This is excellent security measure, but at the same time has a major disadvantage of being least compatible, as the password encrypted using this method will be incompatible with any other user as well as machine - including **your own** if you decide to e.g. reinstall your operating system. Still, it's one of the best methods of storing passwords, and if you're worried about security of `PlainText`, and don't want to put password each time, then this is your best bet as long as you don't have to access your configs from any other machine than your own.
-
-**Please note that this option is available only for machines running Windows OS as of now.**
+De bovenstaande methode garandeert beveiliging zolang de aanvaller niet weet dat de ASF-encryptiesleutel wordt gebruikt voor de decodering en de versleuteling van wachtwoorden. Met ASF kunt u sleutel specificeren via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, die u moet gebruiken voor maximale beveiliging. Als je besluit om het te weglaten zal ASF zijn eigen sleutel gebruiken, die **bekend is** en die hard gecodeerd is in de applicatie, betekent dat iedereen de ASF-versleuteling ongedaan kan maken en gedecodeerd wachtwoord kan krijgen. Het vergt nog wat inspanning en het is niet zo makkelijk om te doen, maar mogelijk Daarom zou u bijna altijd `AES` encryptie moeten gebruiken met uw eigen `--cryptkey` die in het geheim wordt gehouden. AES methode gebruikt in ASF biedt veiligheid die bevredigend moet zijn en het is een balans tussen eenvoud van `PlainText` en de complexiteit van `ProtectedDataForCurrentUser`, maar het is sterk aanbevolen om het te gebruiken met een eigen `--cryptkey`. Als het goed wordt gebruikt, garandeert dit een fatsoenlijke beveiliging voor veilige opslag.
 
 ---
 
-### `EnvironmentVariable`
+### `BeschermdDataForCurrentUser`
 
-Memory-based storage defined as `ECryptoMethod` of `3`. ASF will read the password from the environment variable with given name specified in the password field (e.g. `SteamPassword`). For example, setting `SteamPassword` to `ASF_PASSWORD_MYACCOUNT` and `PasswordFormat` to `3` will cause ASF to evaluate `${ASF_PASSWORD_MYACCOUNT}` environment variable and use whatever is assigned to it as the account password.
+Momenteel de veiligste manier om het wachtwoord dat ASF biedt, te versleutelen en veel veiliger dan `AES` methode hierboven uitgelegd, wordt gedefinieerd als `ECryptoMethod` of `2`. Het grootste voordeel van deze methode is tegelijkertijd het grote nadeel - in plaats van het gebruik van encryptiesleutel (zoals in `AES`), data is versleuteld met inloggegevens van de ingelogde gebruiker, dit betekent dat het mogelijk is om de gegevens alleen **te decoderen op de machine waarop het was versleuteld,** en daarnaast ook **alleen** door de gebruiker die de encryptie heeft uitgegeven. Dit zorgt ervoor dat, zelfs als je je hele `Bot stuurt. son` met versleutelde `SteamPassword` gebruik van deze methode voor iemand anders, hij kan het wachtwoord niet decoderen zonder directe toegang tot uw PC. Dit is een uitstekende veiligheidsmaatregel, maar tegelijkertijd heeft het een groot nadeel dat het niet compatibel is. als wachtwoord dat versleuteld is met deze methode zal niet compatibel zijn met elke andere gebruiker en machine - inclusief **uw eigen** als u besluit te gaan. . installeer uw besturingssysteem opnieuw. Toch is het een van de beste methoden om wachtwoorden op te slaan en als je je zorgen maakt over de veiligheid van `PlainText`, en niet elke keer een wachtwoord willen invoeren, dan is dit je beste gok, zolang je geen toegang hebt tot je configuraties van een andere machine dan de jouwe.
+
+**Houd er rekening mee dat deze optie momenteel alleen beschikbaar is voor machines die Windows OS gebruiken.**
+
+---
+
+### `Omgevingsvariabele`
+
+Geheugengebaseerde opslag gedefinieerd als `ECryptoMethod` of `3`. ASF zal het wachtwoord van de omgevingsvariabele lezen met de opgegeven naam in het wachtwoordveld (bijv. `SteamPassword`). Bijvoorbeeld `SteamPassword` zetten op `ASF_PASSWORD_MYACCOUNT` en `WachtwoordFormat` op `3` zorgt ervoor dat ASF `${ASF_PASSWORD_MYACCOUNT}` omgevingsvariabele gebruikt en gebruikt wat er aan wordt toegewezen als het accountwachtwoord.
 
 ---
 
 ### `Bestand`
 
-File-based storage (possibly outside of the ASF config directory) defined as `ECryptoMethod` of `4`. ASF will read the password from the file path specified in the password field (e.g. `SteamPassword`). The specified path can be either absolute, or relative to ASF's "home" location (the folder with `config` directory inside, taking into account `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**). This method can be used for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**, which create such files for usage, but can also be used outside of Docker if you create appropriate file yourself. For example, setting `SteamPassword` to `/etc/secrets/MyAccount.pass` and `PasswordFormat` to `4` will cause ASF to read `/etc/secrets/MyAccount.pass` and use whatever is written to that file as the account password.
+Bestandsgebaseerde opslag (mogelijk buiten de ASF config directory) gedefinieerd als `ECryptoMethod` of `4`. ASF zal het wachtwoord lezen van het bestandspad dat is opgegeven in het wachtwoordveld (bijv. `SteamPassword`). Het opgegeven pad kan absoluut of relatief zijn ten opzichte van de ASF's "thuis" locatie (de map met `config` map binnen, rekening houden met `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**). Deze methode kan bijvoorbeeld gebruikt worden met **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**, welke dergelijke bestanden maken voor gebruik, maar deze kunnen ook buiten Docker worden gebruikt als u zelf een geschikt bestand maakt. Bijvoorbeeld het instellen van `SteamPassword` op `/etc/secrets/MyAccount. pas` en `WachtwoordFormat` naar `4` zal ASF dwingen `/etc/secrets/MyAccount te lezen. pas` en gebruik wat er naar dat bestand wordt geschreven als account wachtwoord.
 
-Remember to ensure that file containing the password is not readable by unauthorized users, as that defeats the whole purpose of using this method.
-
----
-
-## Encryption recommendations
-
-If compatibility is not an issue for you, and you're fine with the way how `ProtectedDataForCurrentUser` method works, it is the **recommended** option of storing the password in ASF, as it provides the best security. `AES` method is a good choice for people who still want to make use of their configs on any machine they want, while `PlainText` is the most simple way of storing the password, if you don't mind that anybody can look into JSON configuration file for it.
-
-Please keep in mind that all of those 3 methods are considered **insecure** if attacker has access to your PC. ASF must be able to decrypt the encrypted passwords, and if the program running on your machine is capable of doing that, then any other program running on the same machine will be capable of doing so, too. `ProtectedDataForCurrentUser` is the most secure variant as **even other user using the same PC will not be able to decrypt it**, but it's still possible to decrypt the data if somebody is able to steal your login credentials and machine info in addition to ASF config file.
-
-For advanced setups, you can utilize `EnvironmentVariable` and `File`. They have limited usability, the `EnvironmentVariable` will be a good idea if you'd prefer to obtain password through some kind of custom solution and store it in memory exclusively, while `File` is good for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**. Both of them are unencrypted however, so you basically move the risk from ASF config file to whatever you pick from those two.
-
-In addition to encryption methods specified above, it's possible to also avoid specifying passwords entirely, for example as `SteamPassword` by using an empty string or `null` value. ASF will ask you for your password when it's required, and won't save it anywhere but keep in memory of currently running process, until you close it. While being the most secure method of dealing with passwords (they're not saved anywhere), it's also the most troublesome as you need to enter your password manually on each ASF run (when it's required). If that's not a problem for you, this is your best bet security-wise.
+Vergeet niet om ervoor te zorgen dat het bestand met het wachtwoord niet leesbaar is voor ongeautoriseerde gebruikers, omdat dat het hele doel van het gebruik van deze methode ondermijnt.
 
 ---
 
-## Decryption
+## Versleuteling aanbevelingen
 
-ASF doesn't support any way of decrypting already encrypted passwords, as decryption methods are used only internally for accessing the data inside the process. If you want to revert encryption procedure e.g. for moving ASF to other machine when using `ProtectedDataForCurrentUser`, then simply repeat the procedure from beginning in the new environment.
+Als compatibiliteit geen probleem voor u is, en u bent prima met de manier waarop `ProtectedDataForCurrentUser` methode werkt het is de **aanbevolen** optie voor het opslaan van het wachtwoord in ASF, omdat het de beste beveiliging biedt. `AES` methode is een goede keuze voor mensen die nog steeds gebruik willen maken van hun configuraties op elke machine die ze willen, terwijl `PlainText` de meest eenvoudige manier is om het wachtwoord op te slaan, als u het niet erg vindt dat iemand een JSON configuratiebestand kan bekijken.
+
+Houd er rekening mee dat al deze 3 methoden worden beschouwd als **onveilige** als aanvaller toegang heeft tot jouw PC. ASF moet in staat zijn gecodeerde wachtwoorden te decoderen, en als het programma dat op uw machine wordt uitgevoerd daartoe in staat is. dan zal elk ander programma dat op dezelfde machine draait dat ook kunnen. `ProtectedDataForCurrentUser` is de veiligste variant als **Zelfs een andere gebruiker met dezelfde PC zal het niet kunnen decoderen**, maar het is nog steeds mogelijk om de gegevens te decoderen als iemand uw inloggegevens en machine-info kan stelen naast het ASF-configuratiebestand.
+
+For advanced setups, you can utilize `EnvironmentVariable` and `File`. Ze hebben beperkte bruikbaarheid, de `EnvironmentVariable` is een goed idee als je liever een wachtwoord ontvangt via een aangepaste oplossing en het alleen in het geheugen opslaat. terwijl `File` goed is voor bijvoorbeeld **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**. Beide zijn niet versleuteld, dus verplaats je in principe het risico van een ASF configuratiebestand naar wat je uit die twee kiest.
+
+Naast de hierboven gespecificeerde versleutelingsmethoden is het ook mogelijk om het opgeven van wachtwoorden volledig te vermijden, bijvoorbeeld als `SteamPassword` door een lege tekenreeks of een `null` waarde te gebruiken. ASF zal je om je wachtwoord vragen wanneer dit vereist is. en zal het nergens opslaan, behalve dan in het geheugen houden van het lopende proces, totdat je het afsluit. Hoewel het de meest veilige methode is om met wachtwoorden om te gaan (ze zijn nergens opgeslagen), het is ook de meest problematische om je wachtwoord handmatig in te voeren bij elke ASF-uitvoering (indien nodig). Als dat geen probleem voor je is, is dit je beste weddenschap security-wijs.
+
+---
+
+## Ontsleutelen
+
+ASF ondersteunt geen enkele manier om reeds versleutelde wachtwoorden te decoderen, omdat de versleutelingsmethoden alleen intern worden gebruikt voor toegang tot de data binnen het proces. Als u de versleutelingsprocedure wilt terugzetten b.v. voor het verplaatsen van ASF naar een andere machine bij het gebruik van `ProtectedDataForCurrentUser`, en voor het herhalen van de procedure vanaf het begin in de nieuwe omgeving.
 
 ---
 
 ## Hashing
 
-ASF currently supports the following hashing methods as a definition of `EHashingMethod`:
+ASF ondersteunt momenteel de volgende hashing methoden als een definitie van `EHashingMethod`:
 
-| Waarde | Naam      |
-| ------ | --------- |
-| 0      | PlainText |
-| 1      | SCrypt    |
-| 2      | Pbkdf2    |
+| Waarde | Naam               |
+| ------ | ------------------ |
+| 0      | Onopgemaakte tekst |
+| 1      | SCrypt             |
+| 2      | Pbkdf2             |
 
-The exact description and comparison of them is available below.
+De exacte beschrijving en vergelijking hiervan is hieronder beschikbaar.
 
-In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate hashing method that you chose and your original plain-text password. Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
+Om een hash te genereren, vb. voor `IPCPassword` gebruik, u moet `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** uitvoeren met de juiste hashing methode die u gekozen heeft en uw oorspronkelijke platin-text wachtwoord. Zet daarna de hash-string die u hebt als `IPCPassword` ASF configuratie eigenschap, en tenslotte verander `IPCPasswordFormat` naar degene die overeenkomt met de gekozen hashing-methode.
 
 ---
 
-### `PlainText`
+### `Onopgemaakte tekst`
 
-This is the most simple and insecure way of hashing a password, defined as `EHashingMethod` of `0`. ASF will generate hash matching the original input. It's the easiest one to use, and 100% compatible with all the setups, therefore it's a default way of storing secrets, totally insecure for safe storage.
+Dit is de meest eenvoudige en onveilige manier om een wachtwoord te hashen, gedefinieerd als `EHashingMethod` of `0`. ASF zal hash genereren die overeenkomt met de originele invoer. Het is de gemakkelijkste te gebruiken en 100% compatibel met alle setups, Daarom is het een standaardmanier om geheimen en volledig onveilig op te slaan voor een veilige opslag.
 
 ---
 
 ### `SCrypt`
 
-Considered secure by today standards, **[SCrypt](https://en.wikipedia.org/wiki/Scrypt)** way of hashing the password is defined as `EHashingMethod` of `1`. ASF will use the `SCrypt` implementation using `8` blocks, `8192` iterations, `32` hash length and encryption key as a salt to generate the array of bytes. The resulting bytes will then be encoded as **[base64](https://en.wikipedia.org/wiki/Base64)** string.
+Vandaag de dag is veilig ingevat, **[SCrypt](https://en.wikipedia.org/wiki/Scrypt)** manier om het wachtwoord te hashen wordt gedefinieerd als `EHashingMethod` of `1`. ASF zal de `SCrypt` implementatie gebruiken met `8` blokken, `8192` iteraties, `32` hash-lengte en encryptiesleutel als zout om een reeks bytes te genereren. De resulterende bytes zullen dan gecodeerd worden als **[base64](https://en.wikipedia.org/wiki/Base64)** string.
 
-ASF allows you to specify salt for this method via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, which you should use for maximum security. If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure. If used properly, guarantees decent security for safe storage.
+Met ASF kunt u salt voor deze methode specificeren via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, welke u moet gebruiken voor maximale beveiliging. Als je besluit om het te weglaten zal ASF zijn eigen sleutel gebruiken, die **bekend is** en die hard gecodeerd is in de applicatie, betekent dat hashing minder veilig zal zijn. Als het goed wordt gebruikt, garandeert dit een fatsoenlijke beveiliging voor veilige opslag.
 
 ---
 
 ### `Pbkdf2`
 
-Considered weak by today standards, **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** way of hashing the password is defined as `EHashingMethod` of `2`. ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm to generate the array of bytes. The resulting bytes will then be encoded as **[base64](https://en.wikipedia.org/wiki/Base64)** string.
+Vandaag de dag zijn de normen zwak. **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** manier om het wachtwoord te hashen wordt gedefinieerd als `EHashingMethod` of `2`. ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm to generate the array of bytes. De resulterende bytes zullen dan gecodeerd worden als **[base64](https://en.wikipedia.org/wiki/Base64)** string.
 
-ASF allows you to specify salt for this method via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, which you should use for maximum security. If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure.
+Met ASF kunt u salt voor deze methode specificeren via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, welke u moet gebruiken voor maximale beveiliging. Als je besluit om het te weglaten zal ASF zijn eigen sleutel gebruiken, die **bekend is** en die hard gecodeerd is in de applicatie, betekent dat hashing minder veilig zal zijn.
 
 ---
 
-## Hashing recommendations
+## Aanbevelingen voor Hashing
 
-If you'd like to use a hashing method for storing some secrets, such as `IPCPassword`, we recommend to use `SCrypt` with custom salt, as it provides a very decent security against brute-forcing attempts. `Pbkdf2` is offered only for compatibility reasons, mainly because we already have a working (and needed) implementation of it for other use cases across Steam platform (e.g. parental pins). It's still considered secure, but weak compared to alternatives (e.g. `SCrypt`).
+Als u een hashing-methode wilt gebruiken om enkele geheimen op te slaan, zoals `IPCPassword`, we raden aan om `SCrypt` te gebruiken met aangepast zout, omdat het een zeer fatsoenlijke beveiliging biedt tegen brute-forcerende pogingen. `Pbkdf2` is alleen aangeboden om compatibiliteitsredenen. voornamelijk omdat we al een werk (en nodig) implementatie ervan hebben voor andere gebruik van zaken via het Steam-platform (bv. . oud-pinnen. Het wordt nog steeds als veilig beschouwd, maar zwak in vergelijking met alternatieven (bijvoorbeeld `SCrypt`).

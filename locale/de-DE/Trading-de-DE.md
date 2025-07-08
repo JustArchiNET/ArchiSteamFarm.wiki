@@ -12,9 +12,9 @@ ASF lehnt Handelsangebote, unabhängig vom Inhalt, von jedem (Nicht-Master) Benu
 
 ASF wird alle, an Bots gesendete, `loot` ähnlichen Handelsangebote akzeptieren, es sei denn, `DontAcceptBotTrades` ist in `TradingPreferences` angegeben. Kurz gesagt, der Standardwert `None` in `TradingPreferences` bewirkt, dass ASF automatisch Handelsangebote von Benutzern mit `Master`-Zugriff auf den Bot (siehe oben) akzeptiert, sowie alle Spenden-Handelsangebote von anderen Bots, die am ASF-Prozess teilnehmen.
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+Zunächst ist es möglich, **alle** eingehenden Handelsangebote zu deaktivieren, indem Sie `DeableIncomingTradesParsing` in `BotBehaviour` verwenden. Wie der Name schon sagt, wird die Funktionalität im Zusammenhang mit dem Parsen eingehender Trades deaktiviert, was die obige Logik einschließt, sowie alle nachfolgend verfügbaren Zusatzfunktionen, die von der Reaktion auf das eingehende Handelsangebot abhängen. Da die Standardeinstellungen bereits nicht aufdringlich sind, Sie sollten diese Option nur in Erwägung ziehen, wenn Sie absolut keine Absicht von ASF haben, irgendetwas im Zusammenhang mit den eingehenden Transaktionen zu tun.
 
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
+Es ist möglich, Spendengeschäfte von anderen Bots über `DontAcceptBotTrades` in Ihren `Handelspräferenzen` zu deaktivieren.
 
 Wenn Sie `AcceptDonations` in Ihren `TradingPreferences` aktivieren, akzeptiert ASF auch jedes Spenden-Handelsangebot, bei dem das Bot-Konto keine Gegenstände verliert. Diese Variable betrifft nur Nicht-Bot-Konten, da Bot-Konten von `DontAcceptBotTrades` betroffen sind. `AcceptDonations` ermöglicht es Ihnen problemlos Spenden von anderen Personen anzunehmen, aber auch von Bots, die nicht am ASF-Prozess teilnehmen.
 

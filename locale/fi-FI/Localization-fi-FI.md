@@ -1,140 +1,140 @@
 # Lokalisointi
 
-ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. For more detailed explanation how Crowdin works, please check out **[Crowdin introduction](https://support.crowdin.com/crowdin-intro)**.
+ASF on powered by Crowdin palvelu, joka mahdollistaa sen, että kaikki voivat auttaa kääntämään ASF kaikille kielille puhutaan maailmanlaajuisesti. Saat yksityiskohtaisemman selvityksen siitä, miten Crowdin toimii, tutustu **[Crowdin johdantoon](https://support.crowdin.com/crowdin-intro)**.
 
-If you're interested in what is currently going on, you can check **[ASF Crowdin activity](https://crowdin.com/project/archisteamfarm/activity_stream)**.
+Jos olet kiinnostunut siitä, mitä parhaillaan tapahtuu, voit tarkistaa **[ASF Crowdin aktiviteetti](https://crowdin.com/project/archisteamfarm/activity_stream)**.
 
 ---
 
-## Scope
+## Soveltamisala
 
-Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. All of that is possible to translate through convenient crowdin interface.
+Alustamme tukee tärkeimmän ASF-ohjelmamme lokalisointia sekä kokonaista lokalisoitavaa sisältöä, jota tarjoamme yhdessä sen kanssa. Tämä sisältää erityisesti meidän ASF-WebConfigGenerator, ASF-ui sekä meidän wiki. Kaikki tämä on mahdollista kääntää kautta kätevä crowdin käyttöliittymä.
 
 ---
 
 ## Rekisteröityminen
 
-If you'd like to help with ASF, either by translating, reviewing or approving translations, please sign up on our **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registration is easy and absolutely free! After logging in you can pick languages that you'd like to get assigned to, then proceed to ASF strings and help the rest of the community with translating ASF into all most popular languages!
+Jos haluat auttaa ASF:ää joko kääntämällä, tarkistamalla tai hyväksymällä käännöksiä, ole hyvä ja rekisteröidy meidän **[Crowdin projektin sivulla](https://crowdin.com/project/archisteamfarm)**. Rekisteröinti on helppoa ja täysin ilmainen! Kirjautumisen jälkeen voit valita kieliä, joihin haluat saada määrityksen, sitten siirtyä ASF jouset ja auttaa muuta yhteisöä kääntämällä ASF kaikille suosituimpia kieliä!
 
 ---
 
 ### Kääntäminen
 
-If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. This is especially important in RTL languages, such as Hebrew.
+Jos valitsemasi kieli puuttuu vielä joistakin kielistä, voit napata ne ja aloittaa käännöksen työstämisen. Yritimme tehdä parhaamme sen hyväksi, että käännökset olisivat joustavia, Siksi monet merkkijonot sisältävät ylimääräisiä muuttujia, jotka ASF antaa aikana - ne on suljettu suluissa numero, kuten `{0}`. Tämän avulla voit muuttaa merkkijonon oletuksena olevaa ASF-muotoa, esim. siirtämällä ASF:n tarjoamaa muuttujaa paikassa, joka täyttää kielesi ja käännöksesi sen sijaan, että se olisi pakotettu tiukkaan yhteyteen ja muotoon. Tämä on erityisen tärkeää RTL-kielillä, kuten heprealla.
 
-For example, you could have a string like:
+Voit esimerkiksi olla merkkijono, kuten:
 
-> We have {0} games to farm.
+> Meillä on {0} pelejä maatilalle.
 
-But based on your language, following sentence could make more sense:
+Mutta perustuu omalla kielelläsi, seuraava lause voisi olla järkevä:
 
-> The number of games to farm is equal to {0}.
+> Tilan pelien määrä on yhtä suuri kuin {0}.
 
 Tai:
 
-> {0} is the number of games to farm.
+> {0} on maatilan pelien määrä.
 
-The flexibility is provided specially for you, so you can slightly reword ASF sentence to fit your language better and move ASF-provided number or other information in a place that fits your translation (instead of translating each part independently). This improves overall translation quality.
+Joustavuus on varattu erityisesti sinulle, joten voit hieman muuttaa ASF lausetta sopivaksi kielesi paremmin ja siirtää ASF antanut numeron tai muita tietoja paikassa, joka sopii käännös (sen sijaan kääntää kunkin osan itsenäisesti). Tämä parantaa käännösten yleistä laatua.
 
 ---
 
-### Reviewing
+### Uudelleentarkastelu
 
-If your string was already translated by somebody else, you can vote for it. Voting makes it possible to choose the best variant of the translation, instead of sticking with initial suggestion - this enhances overall translation quality even further. You can vote on already available suggestions, or suggest your own translation, which will go through the same process. Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
+Jos joku muu on jo kääntänyt merkkijonon, voit äänestää sen puolesta. Äänestyksen avulla on mahdollista valita paras vaihtoehto käännöksestä, sijaan kiinni alkuperäisen ehdotuksen - tämä parantaa yleistä käännöksen laatua entisestään. Voit äänestää jo saatavilla olevista ehdotuksista tai ehdottaa omaa käännöstäsi, joka menee saman prosessin läpi. Lopulta valitaan lopullinen merkkijono joko perustuu eniten äänestetty ehdotus, tai valinta oikolukija valittu kyseiselle kielelle, joka henkilökohtaisesti hyväksyy annettu käännös (perustuu myös äänestyksiä).
 
-**You do not need approval to see your translated strings in ASF**. Approval simply means that somebody trusted from us has reviewed the content, as in - picked the final version of the translation. It's totally fine to have not-approved community-driven translations, where you vote for the best one. As long as it's translated, everything is fine! And if you think that current translation is bad, you can always vote for the better one, or suggest one yourself.
+**Sinun ei tarvitse hyväksyntää nähdäksesi käännetyt merkkijonot ASF**. Hyväksyntä tarkoittaa yksinkertaisesti sitä, että joku meistä luotti on tarkastellut sisältöä, kuten - poiminut lopullisen version käännöksestä. On täysin hienoa, että yhteisölähtöisiä käännöksiä ei hyväksytä, missä äänestät parhaan käännöksen puolesta. Niin kauan kuin se on käännetty, kaikki on hyvin! Ja jos luulet, että nykyinen käännös on huono, voit aina äänestää parempi, tai ehdottaa yksi itse.
 
 ---
 
 ### Oikoluku
 
-It's a good idea to have a consistent translation, even if it could potentially take freedom from community review/voting process explained above. This is mainly because incorrect translations that are not necessarily bad may get so many upvotes that it's no longer possible to suggest any better translation, even if somebody has such.
+On hyvä ajatus saada johdonmukainen käännös, vaikka se voisi ottaa vapauden yhteisön tarkastelu/äänestysprosessi edellä selitetään. Tämä johtuu pääasiassa siitä, että väärät käännökset, jotka eivät välttämättä ole huonoja, voivat saada niin paljon ääniä, että ei ole enää mahdollista ehdottaa parempaa käännöstä, vaikka jollakulla olisi sellaista.
 
-If you have past history of contributions on Crowdin or any other localization platform/service that we can verify and assume trustworthy, we're happy to give you a proof-reader access to given language you're contributing to, so you'll be able to approve given translation and make it consistent. Proof-reading is not an easy task, especially because ASF can be very "technical" from time to time and really difficult to translate, but we understand that it's often needed for a perfect translation. Therefore if you can help by proof-reading given language, **[let us know](https://crowdin.com/messages/create/13177432/240376)**, but keep in mind that you'll need to back up your request with past localization contributions that we can verify (e.g. working with ASF localization on Crowdin, or with any other project). We may also allow more advanced users to pick up initial proof-reading, if we know them personally and they're capable of cooperating with the rest of the community in order to localize ASF in that language best.
+Jos sinulla on aiempia maksuosuudet Crowdin tai jokin muu lokalisointi alusta/palvelu, että voimme tarkistaa ja olettaa, että luotettava, olemme iloisia antaessamme sinulle lukijan todisteen pääsyn tietylle kielelle, jota annat, joten voit hyväksyä annetun käännöksen ja tehdä siitä johdonmukainen. Todisteiden lukeminen ei ole helppo tehtävä, varsinkin koska ASF voi olla hyvin "tekninen" ajoittain ja todella vaikea kääntää, mutta ymmärrämme, että sitä tarvitaan usein täydelliseen käännökseen. Siksi jos voit auttaa todiste lukea annetun kielen, **[kerro meille](https://crowdin.com/messages/create/13177432/240376)**, mutta pitää mielessä, että sinun täytyy varmuuskopioida pyyntösi aiemman lokalisointi maksuosuudet, että voimme tarkistaa (e. . työskentelevät ASF lokalisointi Crowdiin, tai minkä tahansa muun projektin). Voimme myös sallia edistyneempien käyttäjien poimia alustavan näytön lukemisen, jos tunnemme ne henkilökohtaisesti ja he pystyvät tekemään yhteistyötä muun yhteisön kanssa lokalisoida ASF tällä kielellä parhaiten.
 
-General rules apply for proof-reading - do not rush, listen to your users, work as a project manager, resolve issues, ensure that you're making things better and not worse.
+Yleiset säännöt koskevat todisteiden lukemista - älä kiirehdi, kuuntele käyttäjiäsi, työskennellä projektipäällikkö, ratkaista ongelmia, varmista, että teet asiat paremmin ja ei huonommin.
 
 ---
 
 ### Ongelmat
 
-If you have a problem with particular translation, e.g. you do not know how to translate it, approved translation is incorrect, you need more specific context, or likewise, please post a comment under specific string, and mark it with [X] Issue.
+Jos sinulla on ongelmia erityisesti käännös, esim. et tiedä miten kääntää se, hyväksytty käännös on virheellinen, tarvitset tarkempia yhteydessä, tai vastaava, lähetä kommentti tietyn merkkijonon alle ja merkitse se [X] Issue.
 
-**Please avoid using issue mark if you do not need technical/development explanation or admin action**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**Ole hyvä ja vältä vikamerkkiä, jos et tarvitse teknistä/kehitysselitystä tai admin action**. Olet vapaa käyttämään kommentteja keskusteluun, joka liittyy käännös annetun merkkijonon, mutta ongelmaa tulee käyttää vain silloin, kun tarvitset lisää teknistä selitystä tai hallinnoijan korjausta, ja se tyypillisesti liittyy joku, joka ei edes puhu kieltä olet kääntää, niin pitäkää kiinni englannista kirjoittaessanne, kun kirjoitamme huomautuksen (jotta voimme ymmärtää, mitä asia on).
 
-There are currently 4 supported type of issues:
-- General question - for everything else that doesn't fit any issue below. In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. Still, this option is available here for all other cases.
-- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
-- Lack of contextual information  - this is what you should use if you're not sure what part of ASF you're translating, what is the context of given string, or its purpose. This type should be used for ASF development only, it means you need technical assistance as you're not sure how you should translate given string.
-- Mistake in the source string - this should be used only if you believe that original (English) string is incorrect. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. Alternatively, since this is strictly related to the development, you may use our **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** for that purpose, if you'd like to.
+Tällä hetkellä on neljä tuettua tyyppistä ongelmaa:
+- Yleinen kysymys - kaikkeen muuhun, joka ei sovi mihinkään ongelmaan. Yleensä tätä tyyppiä **tulisi välttää**, ikään kuin ongelma ei sovi sitten se on erittäin todennäköistä **ei** käännösongelma. Tämä vaihtoehto on kuitenkin saatavilla kaikissa muissa tapauksissa.
+- Nykyinen käännös on väärä - tätä pitäisi käyttää **vain** jos käännös oli valmiiksi hyväksytty todiste lukija jo, ja uskot, että se on väärin, esimerkiksi se on typo tai sinulla on voimassa ehdotus miten parantaa sitä. Tätä tyyppiä ei saa koskaan käyttää käännöksissä, joita yhteisö käyttää (äänestys) kuten tässä tapauksessa sinun pitäisi ottaa yhteyttä käyttäjän tietyn käännöksen ja pyytää häneltä korjausta, tai yksinkertaisesti äänestää paremmasta käännöksestä, kuten kohdassa todetaan. Me poistamme käännöksen hyväksymisen ja ilmoitamme kielestä vastaavalle asianmukaiselle lukijalle, jotta voimme ottaa huomioon kommenttisi ja tarkistaa sen uudelleen.
+- Asiayhteydellisten tietojen puuttuminen - tätä sinun pitäisi käyttää, jos et ole varma, mikä osa ASF olet kääntänyt, mikä on tietyn merkkijonon konteksti tai sen tarkoitus. Tämä tyyppi pitäisi käyttää vain ASF kehitys, se tarkoittaa, että tarvitset teknistä apua, koska et ole varma, miten sinun pitäisi kääntää annettu merkkijono.
+- Virheitä lähdemerkkijonossa - tätä tulee käyttää vain, jos uskot, että alkuperäinen (English) merkkijono on virheellinen. Melko harvinaisia, mutta me kaikki emme puhu englantia natiivisti. niin voit vapaasti käyttää sitä, jos sinulla on yleinen käsitys siitä, miten sitä voitaisiin parantaa. Vaihtoehtoisesti, koska tämä liittyy tiukasti kehitykseen, voit käyttää **[GitHub ongelmia](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** tähän tarkoitukseen, jos haluat.
 
 ---
 
-### Translation progress
+### Käännöksen edistyminen
 
-Every language has two states of completion - translation, and proof-reading.
+Jokaisella kielellä on kaksi valmiustasoa - käännös, ja todistusaineisto.
 
-Language is considered **translated** when its translation progress reaches 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
+Kieltä pidetään **käännettynä** , kun sen kääntämisen edistyminen saavuttaa 100%. Tässä vaiheessa jokaisella lokalisoitavalla ASF:n käyttämällä merkkijonolla on oikea merkitys, mikä on hienoa. Kuitenkin joka ei tarkoita, että ei ole parantamisen varaa - yhteisön äänestys on käytössä koko ajan, ja voit silti ehdottaa parempaa käännöstä jo käännetyt osat, sen lisäksi, että äänestetään olemassa olevista äänestyksistä. Huomioithan, että täysin käännetyt kielet voivat silti pudota alle 100% kun muutamme olemassa olevia kieliä tai lisäämme uusia kieliä kehityksen aikana. Voit määrittää asianmukaisia crowdin ilmoituksia, jos haluat vastaanottaa sähköpostia kun näin tapahtuu.
 
-Selected languages may have appropriate proof-readers that validate translations and approve final versions. This is final pass after translation takes place and allows to further improve localization.
+Valituilla kielillä voi olla sopivia kielenlukijoita, jotka vahvistavat käännökset ja hyväksyvät lopulliset versiot. Tämä on lopullinen pass jälkeen käännös tapahtuu ja mahdollistaa edelleen parantaa lokalisointi.
 
-ASF will include given language **as soon as possible**, which means that it doesn't need to be approved, or even 100% translated. The actual strings that will be used are always the most popular ones in terms of the votes, unless chosen proofreader decided otherwise (rarely). Therefore, you can see your efforts being included in the very next ASF release - our automation systems merge translations from Crowdin back to ASF repo on daily basis.
+ASF sisältää tietyn kielen **mahdollisimman pian**, mikä tarkoittaa, että sitä ei tarvitse hyväksyä, tai jopa 100% käännetty. Varsinaiset merkkijonot, joita käytetään ovat aina suosituimpia äänten osalta, ellei valittu oikolukija päätetty toisin (harvinainen). Näin ollen näet yrityksesi sisällytetään aivan seuraava ASF julkaisu - meidän automaatiojärjestelmät yhdistää käännökset Crowdin takaisin ASF repo päivittäin.
 
 ---
 
 ## Puuttuvat kielet
 
-By default ASF project has open translation only for top 30 languages that are spoken worldwide. If you'd like to add another one (or a local dialect to already available one), please **[let us know](https://crowdin.com/messages/create/13177432/240376)** and we'll add it ASAP. We don't want to open several hundred different languages if nobody is going to translate them, that's why we limited it to some fair number. Please don't hesitate to contact us if you'd like to translate some not-listed language, it's very easy for us to add another one. Just make sure that you have actual willings and determination to translate ASF into your language, before you decide to contact with us.
+Oletuksena ASF projekti on avoin käännös vain top 30 kielet, joita puhutaan maailmanlaajuisesti. Jos haluat lisätä toisen (tai paikallisen murteen jo käytettävissä olevaan), **[kerro meille](https://crowdin.com/messages/create/13177432/240376)** ja me lisäämme sen ASAP. Emme halua avata useita satoja eri kieliä, jos kukaan ei aio kääntää niitä, siksi rajoitamme sen johonkin oikeudenmukaiseen numeroon. Älä epäröi ottaa yhteyttä meihin, jos haluat kääntää joitakin ei-listattu kieli, meidän on erittäin helppo lisätä toinen. Varmista vain, että sinulla on todellista tahtoa ja päättäväisyyttä kääntää ASF kielellesi, ennen kuin päätät ottaa yhteyttä meihin.
 
-For a complete list of all available languages that ASF can be translated to, **[click here](https://developer.crowdin.com/language-codes)**.
+Jos haluat täydellisen luettelon kaikista käytettävissä olevista kielistä, jotka ASF voidaan kääntää, **[klikkaa tästä](https://developer.crowdin.com/language-codes)**.
 
 ---
 
-## Pluralization
+## Pluralisointi
 
-Every language has its own rules in regards to pluralization. Those rules can be found on **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** which specifies their number and exact language conditions.
+Jokaisella kielellä on omat sääntönsä moniarvoisuuden suhteen. Nämä säännöt löytyvät **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** -sivustosta, joka määrittää niiden lukumäärän ja täsmälliset kieliolosuhteet.
 
-We're doing our best to offer you flexible localization, and as long as possible, this will also include plural rules. For example, we'll translate following string into Polish today:
+Teemme parhaamme tarjotaksemme sinulle joustavan lokalisoinnin, ja niin kauan kuin mahdollista, tähän sisältyy myös monikkomuoto. Esimerkiksi me kääntää seuraavat merkkijono puolaksi tänään:
 
-> Released {PLURAL:n|{n} month|{n} months} ago
+> Julkaistu {PLURAL:n·{n} kk{n} kks} sitten
 
-`PLURAL` keyword here is treated in a special way as it allows you to include all plural forms that your language supports. If you take a look at CLDR, you'll see that in English there are only 2 cardinal forms - "one", and "other". And as you can see above, we have both of those defined - `{n} month` and `{n} months`.
+`PLURAL` avainsana täällä on käsitelty erityisellä tavalla, koska sen avulla voit sisällyttää kaikki monikkomuodot, joita kielesi tukee. Jos katsot CLDR, huomaat, että Englanti on vain 2 kardinaalilomakkeet - "yksi" ja "muu". And as you can see above, we have both of those defined - `{n} month` and `{n} months`.
 
-However, our Polish language actually includes 4 of them - "one", "few", "many" and "other". This means that we should define all of them for completion. Our localization tools are already smart enough to pick appropriate plural form based on language rules, therefore you only have to define all of them in the translation:
+Kuitenkin meidän puolan kieli todella sisältää 4 niistä - "yksi", "muutamat", "monet" ja "muu". Tämä tarkoittaa sitä, että meidän pitäisi määritellä kaikki ne loppuun. Lokalisointi työkalut ovat jo tarpeeksi älykkäitä valita sopiva monikkomuoto perustuu kielisääntöihin, siksi sinun tarvitsee vain määritellä kaikki ne käännös:
 
-> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
 
 This way we've defined all 4 plural forms for our Polish language, and since our localization library already knows the exact rules, it'll properly use the correct form for provided `{n}` number.
 
-It's not mandatory to define all plural forms used by your language. If missing, our localization library will use last defined form in its place. It's a good idea to define all plural forms used by your language, but in some cases remaining plural forms could be the same as last one, in which case it's not needed to repeat them. In our example above it was mandatory, as "other" form in Polish for months is "miesiąca", and not "miesięcy" as in "many".
+Ei ole pakollista määritellä kaikkia kielesi käyttämiä monikkomuokia. Jos sitä ei ole, lokalisointikirjastomme käyttää paikassaan viimeksi määriteltyä lomaketta. Se on hyvä idea määritellä kaikki monikkomuodot, joita kielesi käyttää, mutta joissakin tapauksissa jäljelle jäävät monikkomuodot voivat olla samat kuin viimeinen, jolloin niitä ei tarvitse toistaa. Meidän edellä olevassa esimerkissä se oli pakollinen, koska "muu" muodossa puolaksi kuukausia on "miesia¶ ca", eikä "miesietään" kuten "monina".
 
 ---
 
 ## Wiki
 
-Our crowdin platform also allows you to localize even the wiki itself. This is a very powerful tool, since it allows you to create a whole ASF documentation in your native language, effectively solving the very last issue when it comes to ASF localization. Together with translation of the program and all its parts, this makes localization complete.
+Meidän crowdin alustan avulla voit myös lokalisoida jopa wiki itse. Tämä on erittäin tehokas työkalu, koska sen avulla voit luoda koko ASF dokumentaatio äidinkielellesi, ratkaista tehokkaasti viimeinen kysymys, kun se tulee ASF lokalisointi. Yhdessä ohjelman käännöksen ja sen kaikkien osien kanssa lokalisointi on valmis.
 
-Wiki is a bit special in this regard, since it's online help where you don't need to stick with original sentence too much. This means that you want to be as natural with your language as possible, and deliver original meaning and help - not necessarily stick with original string, used words and actual punctuation. Don't be afraid of rewriting the string into something far more natural for your language, as long as you keep the general direction and help included in the sentence.
+Wiki on hieman erikoinen tässä suhteessa, koska se on online-apua, jossa sinun ei tarvitse kiinni alkuperäisestä lauseesta liikaa. Tämä tarkoittaa, että haluat olla mahdollisimman luonnollinen omalla kielelläsi, ja toimittaa alkuperäisen merkityksen ja apua - ei välttämättä kiinni alkuperäisestä merkkijono, käytetyt sanat ja todellinen välimerkkejä. Älä pelkää kirjoittaa merkkijonoa uudelleen joksikin paljon luonnollisemmaksi omalla kielelläsi, niin kauan kuin pidät yleisen suunnan ja apua sisältyy lauseeseen.
 
 ---
 
-### Global links
+### Globaalit linkit
 
-Our crowdin platform also allows you to adapt the original text in order to make it point to new (localized) locations.
+Meidän crowdin alustan avulla voit myös mukauttaa alkuperäistä tekstiä, jotta se osoittaa uusia (lokalisoitu) sijainteja.
 
-ASF includes links on almost every page for easier navigation, as well as sidebar on the right. The awesome fact is that you can edit all of that, "fixing" links to point to proper localized pages for your language. It requires to be a bit careful doing that, but it's possible.
+ASF sisältää linkkejä lähes jokaisella sivulla helpottaa navigointia sekä sivupalkin oikealla puolella. Mahtava tosiasia on, että voit muokata kaikkea, "korjaaminen" linkkejä osoittaa asianmukaista lokalisoituja sivuja omalla kielelläsi. Se vaatii olla hieman varovainen tekemään, mutta se on mahdollista.
 
-For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** includes a text such as:
+Esimerkiksi ASF **[kotisivu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** sisältää muun muassa seuraavanlaisen teksin:
 
-> If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+> Jos olet uusi käyttäjä, suosittelemme aloittamaan **[asettamalla](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** -opas.
 
-Which is originally written as:
+Joka on alun perin kirjoitettu:
 
 ```markdown
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+Jos olet uusi käyttäjä, suosittelemme aloittamaan **[asetus päälle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** -oppaan avulla.
 ```
 
-On the crowdin, first thing you should do is going to your editor settings and ensuring that HTML tags are set to "Show" for you. This is very important if you decide to localize the wiki.
+On crowdin, ensimmäinen asia sinun pitäisi tehdä, on menossa editorin asetukset ja varmistaa, että HTML tagit on asetettu "Näytä" sinulle. Tämä on erittäin tärkeää, jos päätät lokalisoida wikin.
 
 ---
 
@@ -142,12 +142,12 @@ On the crowdin, first thing you should do is going to your editor settings and e
 
 ---
 
-Now, during translating on the crowdin, depending on formatting, you'll see ASF links in the text either as:
+Nyt, kääntämisen aikana crowdin, riippuen muotoilusta, näet ASF linkkejä tekstissä joko seuraavasti:
 
-* String to translate together with HTML tags (majority of strings, where only a part of the sentence is a link)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* Teksti kääntää yhdessä HTML-tageja (suurin osa merkkijonoja, jossa vain osa lause on linkki)
+* Käännettävä merkkijono, jossa on linkki `Piilotetut tekstit` -> `Linkin osoitteet` (harvinainen, jossa koko merkkijono on linkki, yleisin sivupalkissa - ne vaativat oikolukijan pääsy kääntää, surullisesti)
 
-In our example above, it's the first case (since only "setting up" is a link), so in crowdin we'll see it as:
+Yllä olevassa esimerkissä se on ensimmäinen tapaus (koska vain "perustaminen" on linkki), joten crowdin näemme sen seuraavasti:
 
 ---
 
@@ -155,7 +155,7 @@ In our example above, it's the first case (since only "setting up" is a link), s
 
 ---
 
-Regardless of case, firstly you should copy the source string and translate it as usual, leaving entire HTML (if present) intact. This would be example of translation for Polish language:
+Riippumatta tapauksesta, ensin sinun pitäisi kopioida lähdemerkkijono ja kääntää se tavalliseen tapaan jättäen koko HTML (jos läsnä) ennallaan. Tämä olisi esimerkki puolan kielen käännöksestä:
 
 ---
 
@@ -163,9 +163,9 @@ Regardless of case, firstly you should copy the source string and translate it a
 
 ---
 
-Now, if the link is a generic link that points outside of the wiki (e.g. to latest ASF release), you can leave it as it is since you don't want to edit it. You can save it and move forward.
+Nyt, jos linkki on yleinen linkki, joka osoittaa Wikin ulkopuolella (esim. viimeisimpään ASF julkaisuun), voit jättää sen koska se on koska et halua muokata sitä. Voit tallentaa sen ja siirtyä eteenpäin.
 
-However, if the link **does** point further inside the wiki, like the one above, you can actually correct it to point to new (localized) location. You do this by carefully appending `-locale` to target URL in `<a>` tag, like below:
+Kuitenkin, jos linkki **tekee** osoittaa edelleen Wikin sisällä, kuten edellä, voit oikeasti korjata sen osoittaa uusi (lokalisoitu) sijainti. Voit tehdä tämän lisäämällä huolellisesti `-locale` kohteen URL-osoitteeseen `<a>` , kuten alla:
 
 ---
 
@@ -173,19 +173,19 @@ However, if the link **does** point further inside the wiki, like the one above,
 
 ---
 
-Be extremely careful about this, and ensure that your URL indeed exists, since if you make a mistake, that link will stop functioning. If you succeeded, you now have a fully functional translation with link pointing to translated (in our case `Setting-up-pl-PL`) page.
+Ole erittäin varovainen tästä, ja varmistaa, että URL todellakin on olemassa, koska jos teet virheen, että linkki lopettaa toimintansa. Jos onnistut, sinulla on nyt täysin toimiva käännös linkin osoittaa käännetty (meidän tapauksessa `Setting-up-pl-PL`) sivu.
 
-Doing the steps above will properly translate our HTML back to markdown:
+Yllä olevien vaiheiden tekeminen kääntää HTML takaisin merkitsemiseen:
 
 ```markdown
-Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-And finally into wiki text:
+Ja lopuksi wikin teksti:
 
-> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
-When no HTML is present (second case), this is even easier since you can just go to `Hidden texts` -> `Link addresses`.
+Kun HTML ei ole olemassa (toinen tapaus), Tämä on vielä helpompaa, koska voit vain mennä `piilotettuja tekstejä` -> `Linkin osoitteet`.
 
 ---
 
@@ -193,7 +193,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ---
 
-From there you can easily correct the link to point to new location, without even bothering with HTML at all:
+Sieltä voit helposti korjata linkin osoittamaan uuteen sijaintiin ilman, että se edes häiritsee HTML:ää lainkaan:
 
 ---
 
@@ -201,13 +201,13 @@ From there you can easily correct the link to point to new location, without eve
 
 ---
 
-### Local links
+### Paikalliset linkit
 
-Across the wiki you will also find local links that point to particular section of the document. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
+Eri puolilla wikiä löydät myös paikallisia linkkejä, jotka viittaavat tiettyyn osaan asiakirjan. Näihin linkkeihin kuuluu `#` -merkki, joka ilmaisee verkkoselaimen, että sen pitäisi siirtyä asiakirjan kyseiseen osioon.
 
-Now those are special cases, since those links are based on names of the sections of current document. While for URLs we have general convention of adding `-locale` to the URL, and it works everywhere, section names will be translated by you and other people, so you need to ensure that they point to proper location.
+Nämä ovat nyt erityistapauksia, koska nämä linkit perustuvat nykyisen asiakirjan osien nimiin. Vaikka URL-osoitteet meillä on yleissopimus lisätä `-locale` URL-osoitteeseen, ja se toimii kaikkialla, osion nimet käännetään sinulle ja muille ihmisille, joten sinun täytyy varmistaa, että ne osoittavat oikea sijainti.
 
-For example you can find `#introduction` link in our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** section:
+Voit esimerkiksi löytää `#introduction` -linkin meidän **[asetuksista](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** osiosta:
 
 ---
 
@@ -215,7 +215,7 @@ For example you can find `#introduction` link in our **[configuration](https://g
 
 ---
 
-Since we're going to translate "Introduction" word into "Wprowadzenie" for our Polish language, we'll need to correct this link since it'll stop functioning the moment we do this.
+Koska aiomme kääntää "Johdanto" sana "Wprowadzenie" meidän puolankielellä, meidän täytyy korjata tämä linkki, koska se lopettaa toiminnan hetkellä teemme tämän.
 
 ---
 
@@ -223,41 +223,41 @@ Since we're going to translate "Introduction" word into "Wprowadzenie" for our P
 
 ---
 
-This way our local link will keep working, since it'll now point to name of the section that we're using. You can correct links inside HTML tags in exactly the same way.
+Tällä tavoin paikallinen linkki toimii edelleen, koska se nyt osoittaa nimi osio, jota käytämme. Voit korjata linkkejä HTML-tageihin täsmälleen samalla tavalla.
 
 ---
 
-### Code blocks
+### Koodilohkot
 
-Be extremely careful when you translate sentences with `<code></code>` blocks inside. Code block indicates fixed ASF code names or terms that should not be translated. Esimerkiksi:
+Ole erittäin varovainen, kun käännät lauseita `<code></code>` -kuution sisällä. Koodilohko ilmaisee kiinteät ASF koodinimet tai termit, joita ei pitäisi kääntää. Esimerkiksi:
 
-> This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
+> Tämä on erityisen hyödyllistä, jos sinulla on paljon lunastavia avaimia ja olet varmasti lyönyt <code>RateLimited</code> -tilan ennen kuin olet tehnyt koko erän.
 
-As you can see, `RateLimited` word here is inside a code block and indicates internal ASF code status that should not be translated. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Kuten näet, `RateLimited` sana tässä on koodilohkon sisällä ja ilmoittaa sisäisen ASF koodin tilaa, jota ei pitäisi kääntää. Samoin sinun ei pitäisi kääntää muita koodilohkoja, kuten asetusten ominaisuuksien nimiä (esim. `TradingPreferences`), enum jäseniä (e. . `Vakaa` ja `PreRelease` vaihtoehtoja `UpdateChannel`) ja samoin.
 
-However, just because those words should not be translated, doesn't mean that you can't add appropriate translation next to them, for example in brackets.
+Kuitenkin, vain koska näitä sanoja ei pitäisi kääntää, ei tarkoita, ettet voi lisätä asianmukaista käännöstä vieressä, esimerkiksi suluissa.
 
-> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
+> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+Kuten näette edellä, olemme lisänneet "zbyt cze stej aktywacji", kirjaimellisesti "liian usein aktivointi" `RateLimited` vieressä kääntääkseen tämän tilan ystävällisellä tavalla, säilyttäen samalla alkuperäisen ASF tarkoittaen sitä, että käyttäjä voi nähdä käytön aikana. Samalla tavalla voit kääntää/selittää muita, samankaltaisia tapauksia eri sanoja ja lauseita.
 
-If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. This also serves as a practical example of using a local link.
+Jos uskot, että jotain sopimatonta on sisällytetty koodilohkoon, tai että on olemassa teksti, joka ei ole koodilohkossa mutta jonka pitäisi olla sen sisällä, voit vapaasti kysyä joukosta luomalla sopiva **[ongelma](#issues)**. Tämä on myös käytännöllinen esimerkki paikallisen yhteyden käytöstä.
 
 ---
 
-## Hall of fame
+## Sali fame
 
-We'd like to show our eternal gratitude to people that have spent a significant amount of their time and willings to make ASF localization better. Their effort is incredible, and you can enjoy complete translations, including the wiki, mostly thanks to them. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+Haluaisimme osoittaa ikuisen kiitollisuutemme ihmisille, jotka ovat viettäneet merkittävän määrän aikaansa ja tahtoaan tehdäkseen ASF:n lokalisoinnista paremman. Heidän ponnistuksensa on uskomatonta, ja voit nauttia täydellisistä käännöksistä, mukaan lukien wiki, enimmäkseen niiden ansiosta. Se on tunnusmerkki arvostuksesta, kaikille tässä luetelluille henkilöille tarjotaan vapaa pääsy **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** -ominaisuuteen **[pyynnöstä](https://crowdin.com/messages/create/13177432/240376)**.
 
-| Contributor                                                | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish    |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German     |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| Avustaja                                                   | Kielet          |
+| ---------------------------------------------------------- | --------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Espanja |
+| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portugali (BR)  |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Kiina (CN)      |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Kiina (TW)      |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | Saksa           |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Venäjä, Ukraina |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, Saksa   |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Kiina (HK)      |
 
-Thank you all for improving our ASF localization quality!
+Kiitos kaikille parantaa meidän ASF lokalisointi laatu!

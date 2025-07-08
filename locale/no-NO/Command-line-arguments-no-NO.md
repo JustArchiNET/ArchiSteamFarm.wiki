@@ -1,20 +1,20 @@
 # Kommandolinjeargumenter
 
-ASF includes support for several command-line arguments that can affect the program runtime. Those can be used by advanced users in order to specify how program should run. In comparison with default way of `ASF.json` configuration file, command-line arguments are used for core initialization (e.g. `--path`), platform-specific settings (e.g. `--system-required`) or sensitive data (e.g. `--cryptkey`).
+ASF har støtte for flere kommandolinjeargumenter som kan påvirke programkjøretiden. Disse kan brukes av avanserte brukere for å spesifisere hvordan programmet skal kjøre. I sammenligning med standardmåten for `ASF.json` sin konfigurasjonsfil er kommandolinjeargumenter brukt til kjerneinitialisering (f.eks. `--path`), plattformspesifikke innstillinger (f.eks. `--system-påkrevd`) eller sensitive data (f.eks. `--cryptkey`).
 
 ---
 
-## Usage
+## Bruk
 
-Usage depends on your OS and ASF flavour.
+Bruk av OS- og ASF-smaken din.
 
-Generic:
+Generisk:
 
 ```shell
-dotnet ArchiSteamFarm.dll --argument --otherOne
+dotnet ArkiSteamFarm.dll --argument --otherOne
 ```
 
-Windows:
+Vinduer:
 
 ```powershell
 .\ArchiSteamFarm.exe --argument --otherOne
@@ -23,110 +23,115 @@ Windows:
 Linux/macOS:
 
 ```shell
-./ArchiSteamFarm --argument --otherOne
+./ArkiSteamFarm --argument --otherOne
 ```
 
-Command-line arguments are also supported in generic helper scripts such as `ArchiSteamFarm.cmd` or `ArchiSteamFarm.sh`. In addition to that, you can also use `ASF_ARGS` environment property, like stated in our **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** and **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** sections.
+Kommandoargumenter er også støttet i generisk helper skripter som `ArchiSteamFarm.cmd` eller `ArchiSteamFarm.sh`. I tillegg til det, kan du også bruke `ASF_ARGS` -miljøegenskapen, Som nevnt i vår **[styring](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** og **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** avsnitt.
 
-If your argument includes spaces, don't forget to quote it. Those two are wrong:
+Hvis argumentet ditt inkluderer mellomrom, ikke glem å sitere det. Disse to er feil:
 
 ```shell
 ./ArchiSteamFarm --path /home/archi/My Downloads/ASF # Bad!
 ./ArchiSteamFarm --path=/home/archi/My Downloads/ASF # Bad!
 ```
 
-However, those two are completely fine:
+De to er imidlertid helt fine:
 
 ```shell
 ./ArchiSteamFarm --path "/home/archi/My Downloads/ASF" # OK
 ./ArchiSteamFarm "--path=/home/archi/My Downloads/ASF" # OK
 ```
 
-## Arguments
+## Argumenter
 
-`--cryptkey <key>` or `--cryptkey=<key>` - will start ASF with custom cryptographic key of `<key>` value. This option affects **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** and will cause ASF to use your custom provided `<key>` key instead of default one hardcoded into the executable. Since this property affects default encryption key (for encrypting purposes) as well as salt (for hashing purposes), keep in mind that everything encrypted/hashed with this key will require it to be passed on each ASF run.
+`--cryptkey <key>` eller `--cryptkey=<key>` - vil starte ASF med egendefinert kryptografisk nøkkel til `<key>` . verdi. Dette alternativet påvirker **[sikkerhet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** og vil føre til at ASF bruker din egendefinerte gitt `<key>` nøkkel i stedet for som standard er en hardkodet inn i kjørbare. Siden denne egenskapen påvirker standard krypteringsnøkkel (for kryptering av formål) så vel som salt (for hashing formål), husk i tankene at alt kryptert/hashed med denne nøkkelen vil kreve at den videreføres på hvert ASF renner.
 
-There is no requirement on `<key>` length or characters, but for security reasons we recommend to pick long enough passphrase made out of e.g. random 32 characters, for example by using `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` command on Linux.
+Det er ikke noe krav til `<key>` lengde eller tegn, men av sikkerhetsgrunner anbefaler vi å velge lang nok passord ut av tid. . tilfeldige 32 tegn, for eksempel ved å bruke `tr -dc A-Za-z0-9 < /dev/urandom so-head -c 32; echo` kommando i Linux.
 
-It's nice to mention that there are also two other ways to provide this detail: `--cryptkey-file` and `--input-cryptkey`.
+Det er fint å nevne at det også er to andre måter å tilby denne detaljene: `--cryptkey-fil` og `--input-cryptkey`.
 
-Due to the nature of this property, it's also possible to set cryptkey by declaring `ASF_CRYPTKEY` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
-
----
-
-`--cryptkey-file <path>` or `--cryptkey-file=<path>` - will start ASF with custom cryptographic key read from `<path>` file. This serves the same purpose as `--cryptkey <key>` explained above, only the mechanism differs, as this property will read `<key>` from provided `<path>` instead. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
-
-Due to the nature of this property, it's also possible to set cryptkey file by declaring `ASF_CRYPTKEY_FILE` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+Grunnet typen av denne egenskapen er det også mulig å sette kryptnøkkel ved å deklarere `ASF_CRYPTKEY` miljøvariabel. noe som kan være mer hensiktsmessig for personer som ønsker å unngå sensitive detaljer i prosessen argumenter.
 
 ---
 
-`--ignore-unsupported-environment` - will cause ASF to ignore problems related to running in unsupported environment, which normally is signalized with an error and a forced exit. Unsupported environment includes for example running `win-x64` OS-specific build on `linux-x64`. While this flag will allow ASF to attempt running in such scenarios, be advised that we do not support those officially and you're forcing ASF to do it entirely **at your own risk**. It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. We strongly recommend to fix the outstanding problems instead of declaring this argument.
+`--cryptkey-fil <path>` eller `--cryptkey-file=<path>` - vil starte ASF med egendefinert kryptografisk nøkkel lest fra `<path>`. Dette tjener samme formål som `--cryptkey <key>` forklart over, bare maskineriet annerledes, siden denne egenskapen vil lese `<key>` fra oppgitt `<path>` i stedet. Hvis du bruker dette sammen med `--path`, vurdere det faktum at den relative banen vil være forskjellig avhengig av argumentenes rekkefølge i.. . enten du bytter `--path` før eller etter `--cryptkey-fil`.
+
+Grunnet typen til denne egenskapen er det også mulig å sette kryptnøkkelfil ved å erklære `ASF_CRYPTKEY_FILE` miljøvariabel. noe som kan være mer hensiktsmessig for personer som ønsker å unngå sensitive detaljer i prosessen argumenter.
 
 ---
 
-`--input-cryptkey` - will make ASF ask about the `--cryptkey` during startup. This option might be useful for you if instead of providing cryptkey, whether in environment variables or a file, you'd prefer to not have it saved anywhere and instead input it manually on each ASF run.
+`- ignorert miljø som ikke støttes,` - vil føre til at ASF ignorerer problemer som oppstår i miljøet som ikke støttes, som vanligvis er signalert med en feil og en tvungen utgang. Ikke støttet miljø inkluderer for eksempel å kjøre `win-x64` OS-spesifikk versjon på `linux-x64`. Mens dette flagget vil tillate ASF å forsøke å kjøre i slike scenarier, anbefales at vi ikke støtter de offisielt og at du tvinger ASF for å gjøre det helt **på eget risiko**. It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. Vi anbefaler på det sterkeste å løse de utestående problemene i stedet for å erklære argumentet.
 
 ---
 
-`--minimized` - will make ASF console window minimize shortly after start. Useful mainly in auto-start scenarios, but can also be used outside of those. This option requires appropriate environment support - it may not work properly in all possible scenarios.
+`--input-cryptkey` - vil gjøre ASF om `--cryptkey` under oppstart. Dette alternativet kan være nyttig for deg dersom du i stedet for å tilby cryptkey, enten du har miljøvariabler eller en fil, du foretrekker å ikke ha den lagret noe sted og heller ikke sette den inn manuelt på hver ASF kjører.
 
 ---
 
-`--network-group <group>` or `--network-group=<group>` - will cause ASF to init its limiters with a custom network group of `<group>` value. This option affects running ASF in **[multiple instances](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** by signalizing that given instance is dependent only on instances sharing the same network group, and independent of the rest. Typically you want to use this property only if you're routing ASF requests through custom mechanism (e.g. different IP addresses) and you want to set networking groups yourself, without relying on ASF to do it automatically (which currently includes taking into account `WebProxy` only). Keep in mind that when using a custom network group, this is unique identifier within the local machine, and ASF will not take into account any other details, such as `WebProxy` value, allowing you to e.g. start two instances with different `WebProxy` values which are still dependent on each other.
-
-Due to the nature of this property, it's also possible to set the value by declaring `ASF_NETWORK_GROUP` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+`- minimert` - vil gjøre ASF-konsollvinduet minimert kort tid etter start. Nyttig hovedsaklig i scenarioer med auto-start men kan også brukes utenfor dette. Dette alternativet krever riktig støtte av miljøet - det fungerer kanskje ikke riktig i alle mulige scenarier.
 
 ---
 
-`--no-config-migrate` - by default ASF will automatically migrate your config files to latest syntax. Migration includes conversion of deprecated properties into latest ones, removing properties with default values (as they have no effect), as well as cleaning up the file in general (correcting indentation and likewise). This is almost always a good idea, but you might have a particular situation where you'd prefer ASF to never overwrite the config files automatically. For example, you might want to `chmod 400` your config files (read permission for the owner only) or put `chattr +i` over them, in result denying write access for everyone, e.g. as a security measure. Usually we recommend to keep the config migration enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose. Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
+`--network-group <group>` eller `--network-group=<group>` - vil føre til at ASF inni sine grenser med en egendefinert nettverksgruppe `<group>` verdi. Dette alternativet påvirker å kjøre ASF i **[flere forekomster](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** ved å signalisere som gitt eksempel er kun avhengig av forekomster som deler samme nettverksgruppe. og uavhengig av de andre. Vanligvis vil du bare bruke denne egenskapen hvis du router ASF-forespørsler via egendefinerte mekanismer (f.eks. forskjellige IP-adresser) og du vil sette nettverksgrupper selv, selv uten å basere seg på ASF for å gjøre det automatisk (som for øyeblikket tar hensyn til `WebProxy`. Husk at når du bruker en egendefinert nettverksgruppe, er dette unik identifikator i den lokale maskinen, og ASF vil ikke ta hensyn til andre detaljer, slik som `WebProxy` -verdi, slik at du kan det. . Start to tilfeller med ulike `WebProxy` -verdier som fremdeles er avhengige av hverandre.
+
+Grunnet typen av denne egenskapen er det også mulig å sette verdien ved å deklarere `ASF_NETWORK_GROUP` miljøvariabel. noe som kan være mer hensiktsmessig for personer som ønsker å unngå sensitive detaljer i prosessen argumenter.
 
 ---
 
-`--no-config-watch` - by default ASF sets up a `FileSystemWatcher` over your `config` directory in order to listen for events related to file changes, so it can interactively adapt to them. For example, this includes stopping bots on config deletion, restarting bot on config being changed, or loading keys into **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** once you drop them into the `config` directory. This switch allows you to disable such behaviour, which will cause ASF to completely ignore all the changes in `config` directory, requiring from you to do such actions manually, if deemed appropriate (which usually means restarting the process). We recommend to keep the config events enabled, but if you have a particular reason for disabling them and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-config-migrate` - som standard ASF vil automatisk migrere konfigurasjonsfilene til siste syntaks. Migrasjon inkluderer konvertering av avskrevne egenskaper til de nyeste, fjerning av egenskaper med standardverdier (som de ikke har noen effekt), i tillegg til å rydde opp i filen generelt (rette innrykk og lignende). Dette er nesten alltid en god idé, men du vil kanskje ha en bestemt situasjon der du aldri foretrekker ASF å overskrive konfigurasjonsfilene automatisk. For eksempel, du vil kanskje `chmod 400` dine konfigurasjonsfiler (lese tillatelse for eieren) eller sette `chattr +i` over dem, resultere i å nekte skrivetilgang for alle, e. . som et sikkerhetstiltak. Vi anbefaler vanligvis å beholde konfigurasjonsoverføringen aktivert, men hvis du har en spesiell grunn til å deaktivere dette og vil i stedet foretrekke at ASF ikke gjør det, du kan bruke denne bryteren for å oppnå den formålet. Husk imidlertid at å sørge for korrekte innstillinger til ASF blir fra nå av et nytt ansvar, særlig når det gjelder avskrivninger og refaktorer av egenskaper i framtidige ASF-versjoner.
 
 ---
 
-`--no-restart` - this switch is mainly used by our **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** containers and forces `AutoRestart` of `false`. Unless you have a particular need, you should instead configure `AutoRestart` property directly in your config. This switch is here so our docker script won't need to touch your global config in order to adapt it to its own environment. Of course, if you're running ASF inside a script, you may also make use of this switch (otherwise you're better with global config property).
+`--no-config-watch` - som standard ASF setter opp en `FileSystemWatcher` over mappen `config` for å lytte etter hendelser knyttet til filendringer, Den kan interaktivt tilpasse seg dem. For eksempel omfatter dette å stoppe bots på config sletting, omstart av bot på config som endres, eller laste nøkler i **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** så snart du har rundet dem i `config` -mappen. Med denne bryteren kan du deaktivere slik atferd, noe som vil føre til at ASF fullstendig ignorerer alle endringene i `config` -mappen. å kreve fra deg å gjøre slike tiltak manuelt, hvis det anses som hensiktsmessig (som vanligvis betyr omstart av prosessen). Vi anbefaler at du beholder konfigurasjonshendelsene aktivert, men hvis du har en spesiell grunn til å deaktivere dem og heller foretrekker at ASF ikke gjør det, du kan bruke denne bryteren for å oppnå den formålet.
 
 ---
 
-`--no-steam-parental-generation` - by default ASF will automatically attempt to generate Steam parental PINs, as described in **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)** configuration property. However, since that might require excessive amount of OS resources, this switch allows you to disable that behaviour, which will result in ASF skipping auto-generation and go straight to asking user for PIN instead, which is what would normally happen only if the auto-generation has failed. Usually we recommend to keep the generation enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-restart` - følger **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** konfigurasjons eiendom, som du kan bruke til å angi om omstart er tillatt ved behov. Noen løsninger som vi leverer pålydende prosessstyring og er eksplisitt uforenlige med funksjonen automatisk omstart av ASF, så som å kjøre ASF i `docker` eller `systemd`, ettersom de krever bare prosess for å avslutte dette ettersom det er deres ansvar å gjenoppta det etterpå, hvis det anses som hensiktsmessig. Siden vilkårlig konfigurasjonsredigering er uønsket fra brukererfaring. denne bryteren overstyrer bare `AutoRestart` konfigurasjonsegenskapen ved å initialisere den eksplisitt for `falsk`, selv om du har angitt ellers i konfigurasjonen. Takket være at ASF på forhånd kan informeres om kjøring i et slikt miljø, uten krav om å gi en kompatibel `AutoRestart: false` konfigurasjonsfil.
+
+I tillegg til det over, `--no-restart`, i motsetning til `AutoRestart: falsk`, vil også forby deg fra å bruke `kommandoen restart` eller på annen måte å utstede ASF-prosess til å starte på nytt, siden bryteren er eksplisitt tilstander, er den ikke kompatibel med slike oppsett, mens `AutoRestart` -egenskapen angir bare standardoppførsel.
+
+Normalt kan du (og bør) kontrollere oppførselen forklares her i konfigurasjonsfilen, selv om du kjører ASF inni et tilpasset skript eller andre lignende miljøer, du kan også ønske å benytte denne bryteren, det vil hindre ASF fra å starte seg på nytt.
 
 ---
 
-`--path <path>` or `--path=<path>` - ASF always navigates to its own directory on startup. By specifying this argument, ASF will navigate to given directory after initialization, which allows you to use custom path for various application parts (including `config`, `logs`, `plugins` and `www` directories, as well as `NLog.config` file), without a need of duplicating binary in the same place. It may come especially useful if you'd like to separate binary from actual config, as it's done in Linux-like packaging - this way you can use one (up-to-date) binary with several different setups. The path can be either relative according to current place of ASF binary, or absolute. Keep in mind that this command points to new "ASF home" - the directory that has the same structure as original ASF, with `config` directory inside, see below example for explanation.
+`--ingen -steam-foreldregenerering` - som standard ASF vil automatisk forsøke å generere Steam-foreldrepenger, som beskrevet i **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)** sin konfigurasjonseiendom. Siden dette kan kreve for mye OS-ressurser. Denne bryteren tillater deg å deaktivere handlingen, Resultatet av ASF som hopper over auto-generering og går rett til å spørre brukeren om PIN i stedet, som normalt ville skje bare hvis autogenereringen har mislyktes. Vanligvis anbefaler vi å beholde generering aktivert, men hvis du har en spesiell grunn til å deaktivere dette og vil i stedet foretrekke at ASF ikke gjør det, du kan bruke denne bryteren for å oppnå den formålet.
 
-Due to the nature of this property, it's also possible to set expected path by declaring `ASF_PATH` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+---
 
-If you're considering using this command-line argument for running multiple instances of ASF, we recommend reading our **[management page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** on this manner.
+`--path <path>` eller `--path=<path>` - ASF navigerer alltid til sin egen katalog ved oppstart. Ved å angi dette argumentet vil ASF navigere til katalogen etter initialisering, som lar deg bruke egendefinert bane for de ulike programdelene (inkludert `config`, `logger`, `tillegg` og `www` samt `NLog. Konfigurasjon` fil), uten behov for duplisering av binærfilen på samme sted. Det kan være spesielt nyttig hvis du vil skille fra den aktuelle konfigurasjonen. siden den er ferdig i Linux-like emballasje - slik at du kan bruke en (oppdatert) binær med flere forskjellige oppsett. Stien kan være enten relativ i henhold til nåværende sted for ASF-binær eller absolutt. Husk at denne kommandoen peker på nytt "ASF hjem" - mappen med samme struktur som original ASF, med `config` -katalogen, se eksemplet under for forklaring.
 
-Examples:
+På grunn av typen til denne egenskapen er det også mulig å angi en forventet bane ved å erklære `ASF_PATH` miljøvariabel. noe som kan være mer hensiktsmessig for personer som ønsker å unngå sensitive detaljer i prosessen argumenter.
+
+Hvis du vurderer å bruke dette kommandolinjeargumentet for å kjøre flere forekomster av ASF, vi anbefaler å lese **[administrasjonsside](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** på denne måten.
+
+Eksempler:
 
 ```shell
 dotnet /opt/ASF/ArchiSteamFarm.dll --path /opt/TargetDirectory # Absolute path
-dotnet /opt/ASF/ArchiSteamFarm.dll --path ../TargetDirectory # Relative path works as well
-ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env variable
+dotnet /opt/ASF/ArchiSteamFarm.dll --path .. TargetDirectory # Relativ bane fungerer som også
+ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same som env variabel
 ```
 
 ```text
-├── 📁 /opt
-│     ├── 📁 ASF
-│     │     ├── ⚙️ ArchiSteamFarm.dll
-│     │     └── ...
-│     └── 📁 TargetDirectory
-│           ├── 📁 config
-│           ├── 📁 logs (generated)
-│           ├── 📁 plugins (optional)
-│           ├── 📁 www (optional)
-│           ├── 📄 log.txt (generated)
-│           └── 📄 NLog.config (optional)
-└── ...
+∙∙📁 /opt
+githubgithub-📁 ASF
+ephalephalεεε″⚙️ ArchiSteamFarm.dll
+Ilar
+ IlarAbraham, Hmm.....
+➜ 📁 TargetDirectory
+÷ ÷ 📁 config
+＋ 📁 Logger (generert)
+Conoco› › › 📁 plugins (valgfritt)
+Ä″: 📁 www (valgfritt)
+kB xt (genererte)
+########################📄 NLog.config (valgal)
+ε″...
 ```
 
 ---
 
-`--service` - this switch is mainly used by our `systemd` service and forces `Headless` of `true`. Unless you have a particular need, you should instead configure `Headless` property directly in your config. This switch is here so our `systemd` service won't need to touch your global config in order to adapt it to its own environment. Of course, if you have a similar need then you may also make use of this switch (otherwise you're better with global config property).
+`--service` – denne bryteren brukes hovedsakelig av vår `-systemd` -tjeneste og -krefter `Headless` av `sann`. Med mindre du har et bestemt behov, bør du i stedet konfigurere `Headless` egenskapen direkte i konfigurasjonen. This switch is here so our `systemd` service won't need to touch your global config in order to adapt it to its own environment. Selvsagt kan du også benytte deg av denne bryteren (ellers er du bedre med den globale konfigurasjonsegenskapen).
 
 ---
 
-`--system-required` - declaring this switch will cause ASF to try signalizing the OS that the process requires system to be up and running for its entire lifetime. Currently this switch has effect only on Windows machines where it'll forbid your system from going into sleep mode as long as the process is running. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`- system-nødvendig` - ved å erklære denne bryteren vil ASF prøve å signalisere systemet som prosessen krever at systemet er oppe og i drift over hele levetiden. For øyeblikket har denne bryteren effekt bare på Windows-maskiner, hvor det vil hindre systemet fra å gå til hvilemodus så lenge prosessen kjører. Dette kan bevises spesielt nyttig når du dyrker på PCen eller bæreren om natten. siden ASF vil være i stand til å holde systemet våken mens det kjører.

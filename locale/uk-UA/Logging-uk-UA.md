@@ -1,16 +1,16 @@
 # Ведення журналу
 
-ASF allows you to configure your own custom logging module that will be used during runtime. You can do so by putting special file named `NLog.config` in application’s directory. You can read entire documentation of NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, but in addition to that you'll find some useful examples here as well.
+ASF дозволяє налаштувати свій власний модуль журналу, який буде використовуватися під час роботи. Ви можете зробити це, поставивши спеціальний файл з ім'ям `NLog.config` у каталог застосунку. Ви можете прочитати всю документацію NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**але на додаток до цього можна знайти й кілька корисних прикладів.
 
 ---
 
-## Default logging
+## Реєстрація за замовчуванням
 
-By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `File` logging includes `log.txt` file in program's directory, and `logs` directory for archival purposes.
+Типово, ASF це журналювання `ColoredConsole` (стандартний вивід) та `File`. Журналювання `File` включає файл `log.txt` в каталозі каталогу програми, а `журнали` для використання в архіві.
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. This allows you to not only add **extra** logging targets, but also disable or modify **default** ones.
+Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. Це дозволяє Вам не тільки додати **додаткові** ярлики для журналу, а й вимкнути або змінити **стандартних**.
 
-If you want to use default ASF logging without any modifications, you don't need to do anything - you also don't need to define it in custom `NLog.config`. For reference though, equivalent of hardcoded ASF default logging would be:
+Якщо ви бажаєте використовувати типовий ASF вхід без будь-яких модифікацій, не потрібно робити нічого - не потрібно визначати в користувацькому `NLog. конфігурація`. Однак, для посилання еквівалентного складному протоколу ASF за замовчуванням буде бути:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -51,29 +51,29 @@ If you want to use default ASF logging without any modifications, you don't need
 
 ---
 
-## ASF integration
+## Інтеграція ASF
 
-ASF includes some nice code tricks that enhance its integration with NLog, allowing you to catch specific messages more easily.
+ASF має декілька гарних хитрощів з коду, які прискорюють інтеграцію за допомогою NLog, що дозволяє вам легше ловити конкретні повідомлення.
 
-NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. This way you can easily catch messages considering specific bot(s), or ASF process (only), instead of all of them, based on the name of the logger.
+NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. Таким чином, ви можете легко спіймати повідомлення, які розглядають конкретних ботів(ів), або процес ASF (тільки), замість усіх їх, на основі назви логгера.
 
-ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. Of course, logging level for specific message can't be customized, as it's ASF hardcoded decision how serious given message is, but you definitely can make ASF less/more silent, as you see fit.
+ASF намагається позначити повідомлення належним чином, на основі NLog-наданих рівнів журналу, що дає можливість ловити тільки конкретні повідомлення з певних рівнів журналу, а не всі з них. Звичайно, журналювання рівня конкретного повідомлення не може бути змінено, так як це складне рішення наскільки серйозним є дане повідомлення, але ви безумовно можете зробити ASF менше/більш мовчазним, коли ви бачите вміст.
 
-ASF logs extra info, such as user/chat messages on `Trace` logging level. Default ASF logging logs only `Debug` level and above, which hides that extra information, as it's not needed for majority of users, plus clutters output containing potentially more important messages. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
+ASF logs extra info, such as user/chat messages on `Trace` logging level. Журнал ASF за замовчуванням лише `Налагодження` рівня та вище, що приховує цю додаткову інформацію, оскільки це не потрібно для більшості користувачів, а також для депутатів вихід, що містять потенційно важливіші повідомлення. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
 
-In general, ASF tries to make it as easy and convenient for you as possible, to log only messages you want instead of forcing you to manually filter it through third-party tools such as `grep` and alike. Simply configure NLog properly as written below, and you should be able to specify even very complex logging rules with custom targets such as entire databases.
+In general, ASF tries to make it as easy and convenient for you as possible, to log only messages you want instead of forcing you to manually filter it through third-party tools such as `grep` and alike. Просто налаштуйте NLog належним чином, як написано нижче, і ви зможете вказати навіть дуже складні правила ведення логів за допомогою користувацьких цілей, таких як вся база даних.
 
-Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
+Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. Це не повинно бути проблемою для використання будь-якої функції, яку ви можете знайти на NLog wiki у ASF - переконайтеся, що ви також використовуєте найсучасніший ASF.
 
-As part of ASF integration, ASF also includes support for additional ASF NLog logging targets, which will be explained below.
+Як частина інтеграції ASF також включає підтримку для додаткових цільових подій у журналі ASF, які будуть пояснені нижче.
 
 ---
 
-## Examples
+## Приклади
 
-Examples below show you how you can customize logging to your liking.
+Наприклад: наведено нижче як ви можете налаштувати логування відповідно до ваших вподобань.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Our initial `NLog.config` will look like this:
+Як початківець використаємо **[Ціль ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** тільки цільової </strong>. Початковий `NLog.config` виглядатиме так:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -88,11 +88,11 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 </nlog>
 ```
 
-The explanation of above config is rather simple - we define one **logging target**, which is `ColoredConsole`, then we redirect **all loggers** (`*`) of level `Debug` and higher to `ColoredConsole` target we defined earlier.
+Пояснення над конфігурацією є досить простим - ми визначимо одну **місце для журналювання**, що є `ColoredConsole`тоді ми перенаправляємо **усіх журналів** (`*`) рівня `Debug` та вище вказаної в `ColoredConsole` цілі, яку ми визначили раніше.
 
-If you start ASF with above `NLog.config` now, only `ColoredConsole` target will be active, and ASF won't write to `File`, regardless of hardcoded ASF NLog configuration.
+Якщо ви запускаєте ASF вище `NLog. конфігурація` зараз ціль `ColoredConsole` буде активна, і ASF не буде писати в `файл`, незважаючи на запрограмовану конфігурацію NLog ASF.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. Ми можемо налаштувати, наприклад, лише для журналювання:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -107,9 +107,9 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 </nlog>
 ```
 
-If you launch ASF now, you'll notice that date, level and logger name disappeared - leaving you only with ASF messages in format of `Function() Message`.
+Якщо ви запустите ASF зараз, ви помітите цю дату, ім'я рівня і logger зникло - залишивши лише повідомлення ASF у форматі `Повідомлення Function()`.
 
-We can also modify the config to log to more than one target. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Ми також можемо змінити налаштування на запис у більш ніж одній цілі. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -126,9 +126,9 @@ We can also modify the config to log to more than one target. Let's log to `Colo
 </nlog>
 ```
 
-And done, we'll now log everything to `ColoredConsole` and `File`. Did you notice that you can also specify custom `fileName` and extra options?
+And done, we'll now log everything to `ColoredConsole` and `File`. Чи ви помітили, що також можете вказати користувацьке `fileName` та додаткові параметри?
 
-Finally, ASF uses various log levels, to make it easier for you to understand what is going on. We can use that information for modifying severity logging. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
+Нарешті, ASF використовує різні рівні журналу, щоб полегшити вам розуміння того, що відбувається. Ми можемо використати цю інформацію для зміни логи тяжкості. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -145,9 +145,9 @@ Finally, ASF uses various log levels, to make it easier for you to understand wh
 </nlog>
 ```
 
-That's it, now our `ColoredConsole` will show only warnings and above, while still logging everything to `File`. You can further tweak it to log e.g. only `Info` and below, and so on.
+Тепер наша `ColoredConsole` буде відображати лише попередження і вище, і при цьому реєструвати все в `File`. Далі ви можете налаштувати його для журналу, наприклад тільки `Info` і т. д.
 
-Lastly, let's do something a bit more advanced and log all messages to file, but only from bot named `LogBot`.
+Останнє, давайте зробимо щось трохи складніше і зафіксувати всі повідомлення до файлу, але тільки від бота з ім'ям `LogBot`.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -164,39 +164,39 @@ Lastly, let's do something a bit more advanced and log all messages to file, but
 </nlog>
 ```
 
-You can see how we used ASF integration above and easily distinguished source of the message based on `${logger}` property.
+Ви можете побачити як ми використали інтеграцію ASF вище та краще уточнити джерело повідомлення на основі властивостей `${logger}`.
 
 ---
 
-## Advanced usage
+## Розширене використання
 
-The examples above are rather simple and made to show you how easy it is to define your own logging rules that can be used with ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. I encourage you to read through entire **[NLog documentation](https://github.com/nlog/nlog/wiki/Configuration-file)** to learn about every option that is available to you, allowing you to fine-tune ASF logging module in the way you want. It's a really powerful tool and customizing ASF logging was never easier.
+Перевищені приклади є досить простими і щоб показати вам, як легко визначити власні правила ведення журналу, які можуть бути використані з ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. Я закликаю вас прочитати увесь **[NLog documentation](https://github.com/nlog/nlog/wiki/Configuration-file)** щоб дізнатися про кожен варіант, доступний для Вас, дозволяє детально налаштовувати модуль входу ASF у той час, коли ви бажаєте. Це дійсно потужний інструмент і налаштування журналу ASF ніколи не було простішим.
 
 ---
 
 ## Обмеження
 
-ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. Therefore, if you want to keep logging for other targets even when ASF expects user input, you should define those targets with their own rules, as shown in examples above, instead of putting many targets in `writeTo` of the same rule (unless this is your wanted behaviour). Temporary disable of console targets is done in order to keep console clean when waiting for user input.
+ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. Таким чином, якщо ви хочете тримати журналом для інших цілей, навіть якщо ASF очікує на вхід користувача, вам слід визначити ці цілі із їх власними правилами, як показано на прикладах вище, замість того, щоб вводити багато цілей в `написати` подібного правила (якщо це не ваша бажана поведінка). Виконується тимчасове відключення цілей на консоль, щоб підтримувати очищення консолі при очікуванні на вводі користувача.
 
 ---
 
-## Chat logging
+## Логування чату
 
-ASF includes extended support for chat logging by not only recording all received/sent messages on `Trace` logging level, but also exposing extra info related to them in **[event properties](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. This is because we need to handle chat messages as commands anyway, so it doesn't cost us anything to log those events in order to make it possible for you to add extra logic (such as making ASF your personal Steam chatting archive).
+ASF includes extended support for chat logging by not only recording all received/sent messages on `Trace` logging level, but also exposing extra info related to them in **[event properties](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. Це тому, що нам потрібно обробляти повідомлення в чаті як команди, так що нам нічого не коштуватиме логувати ці події, щоб зробити можливим для вас додати додаткову логіку (наприклад, щоб ASF ваш особистий архів для спілкування у Steam).
 
-### Event properties
+### Властивості події
 
-| Ім'я        | Description                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Echo        | `bool` type. This is set to `true` when message is being sent from us to the recipient, and `false` otherwise.                                                                                               |
-| Message     | `string` type. This is the actual sent/received message.                                                                                                                                                     |
-| ChatGroupID | `ulong` type. This is the ID of the group chat for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                             |
-| ChatID      | `ulong` type. This is the ID of the `ChatGroupID` channel for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                  |
-| SteamID     | `ulong` type. This is the ID of the Steam user for sent/received messages. Can be `0` when no particular user is involved in the message transmission (e.g. when it's us sending a message to a group chat). |
+| Ім'я         | Опис                                                                                                                                                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Луна         | `тип bool`. This is set to `true` when message is being sent from us to the recipient, and `false` otherwise.                                                                                                                     |
+| Повідомлення | `рядок` тип. Це справжнє речення/отримане повідомлення.                                                                                                                                                                           |
+| ID чат-групи | `ulong` type. Це ID групового чату для надіслань/отриманих повідомлень. Will be `0` when no group chat is used for transmitting this message.                                                                                     |
+| ID чата      | `ulong` type. Це ID `ChatGroupID` каналу для речень/отриманих повідомлень. Will be `0` when no group chat is used for transmitting this message.                                                                                  |
+| Steam ID     | `ulong` type. Це ідентифікатор користувача Steam для відправлення/отриманих повідомлень. Може бути `0` , коли жоден користувач не підключений до передачі повідомлень (e. . коли ми відправляємо повідомлення до групового чату). |
 
 ### Приклад
 
-This example is based on our `ColoredConsole` basic example above. Before trying to understand it, I strongly recommend to take a look **[above](#examples)** in order to learn about basics of NLog logging firstly.
+Цей приклад базується на нашому `ColoredConsole` базовому прикладі вище. Before trying to understand it, I strongly recommend to take a look **[above](#examples)** in order to learn about basics of NLog logging firstly.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -217,36 +217,36 @@ This example is based on our `ColoredConsole` basic example above. Before trying
 </nlog>
 ```
 
-We've started from our basic `ColoredConsole` example and extended it further. First and foremost, we've prepared a permanent chat log file per each group channel and Steam user - this is possible thanks to extra properties that ASF exposes to us in a fancy way. We've also decided to go with a custom layout that writes only current date, the message, sent/received info and Steam user itself. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
+Ми почали з нашого базового `ColoredConsole` та продовжили його далі. Перше і найголовніше, ми підготували постійний файл журналу для кожного групового каналу та користувача Steam, це можна завдяки додатковим властивостям, які ASF наражає нас якимось чином. Ми також вирішили перейти до користувальницької карти, яка записує лише поточну дату, повідомлення, відправлення/отримання інформації і самого користувача Steam. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+Приклад вище згенерує `логи/chat/0-76561198069026042.txt` при розмові з **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
-2018-07-26 01:38:38 how are you doing? -> 76561198069026042
-2018-07-26 01:38:38 I'm doing great, how about you? <- 76561198069026042
+2018-07-26 01:38:38 як ти це робиш? -> 76561198069026042
+2018-07-26 01:38:38 Я займаюся гарним, як щодо тебе? <- 76561198069026042
 ```
 
-Of course this is just a working example with a few nice layout tricks showed in practical manner. You can further expand this idea to your own needs, such as extra filtering, custom order, personal layout, recording only received messages and so on.
+Звичайно, це лише робочий приклад з кількома хитрощами на графіку, показаними практично. Ви можете розширити цю ідею до своїх власних потреб, таких як додаткові фільтрації, власний порядок, персональний макет, фіксувати тільки отримані повідомлення і так далі.
 
 ---
 
-## ASF targets
+## ASF цілі
 
 In addition to standard NLog logging targets (such as `ColoredConsole` and `File` explained above), you can also use custom ASF logging targets.
 
-For maximum completeness, definition of ASF targets will follow NLog documentation convention.
+Для досягнення максимального доповнення, визначення цілей ASF буде відповідати умові документації по NLog
 
 ---
 
-### SteamTarget
+### SteamЦіль
 
-As you can guess, this target uses Steam chat messages for logging ASF messages. You can configure it to use either a group chat, or private chat. In addition to specifying a Steam target for your messages, you can also specify `botName` of the bot that is supposed to send those.
+Як ви можете здогадатися, ця мета використовує чат-повідомлення для логування повідомлень ASF. Можна налаштувати його на використання групового чату або приватного чату. На додаток до визначення цілі пар ваших повідомлень, ви також можете вказати `botName` бота, який повинен надіслати їх.
 
-Supported in all environments used by ASF.
+Підтримується у всіх середовищах, що використовуються ASF.
 
 ---
 
-#### Configuration Syntax
+#### Синтаксис конфігурації
 ```xml
 <targets>
   <target type="Steam"
@@ -262,29 +262,29 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 
 ---
 
-#### Parameters
+#### Параметри
 
-##### General Options
+##### Загальні налаштування
 _name_ - Name of the target.
 
 ---
 
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${level:uppercase=true}|${logger}|${message}`
+##### Налаштування зовнішнього вигляду
+_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. За замовчуванням: `${level:uppercase=true}|${logger}|${message}`
 
 ---
 
-##### SteamTarget Options
+##### Параметри SteamTarget
 
-_chatGroupID_ - ID of the group chat declared as 64-bit long unsigned integer. Not required. Defaults to `0` which will disable group chat functionality and use private chat instead. When enabled (set to non-zero value), `steamID` property below acts as `chatID` and specifies ID of the channel in this `chatGroupID` that the bot should send messages to.
+_chatGroupID_ - ID групи, оголошеної як 64-бітне ціле число без знаку. Не потрібно. Defaults to `0` which will disable group chat functionality and use private chat instead. When enabled (set to non-zero value), `steamID` property below acts as `chatID` and specifies ID of the channel in this `chatGroupID` that the bot should send messages to.
 
-_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Required. Defaults to `0` which disables logging target entirely.
+_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Обов'язково. За замовчуванням `0` , яка повністю вимикає журналювання цілі.
 
-_botName_ - Name of the bot (as it's recognized by ASF, case-sensitive) that will be sending messages to `steamID` declared above. Not required. Defaults to `null` which will automatically select **any** currently connected bot. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+_botName_ - Ім'я бота (як він визнаний ASF, чутливим до регістру), яке буде відправляти повідомлення в `steamID` оголошене вище. Не потрібно. За замовчуванням `null` , яка буде автоматично вибирати **будь-які** підключені боти. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
 
 ---
 
-#### SteamTarget Examples
+#### Приклади SteamTarget
 
 In order to write all messages of `Debug` level and above, from bot named `MyBot` to steamID of `76561198006963719`, you should use `NLog.config` similar to below:
 
@@ -303,35 +303,35 @@ In order to write all messages of `Debug` level and above, from bot named `MyBot
 
 **Notice:** Our `SteamTarget` is custom target, so you should make sure that you're declaring it as `type="Steam"`, NOT `xsi:type="Steam"`, as xsi is reserved for official targets supported by NLog.
 
-When you launch ASF with `NLog.config` similar to above, `MyBot` will start messaging `76561198006963719` Steam user with all usual ASF log messages. Keep in mind that `MyBot` must be connected in order to send messages, so all initial ASF messages that happened before our bot could connect to Steam network, won't be forwarded.
+Коли ви запускаєте ASF з `NLog. налаштування` подібне до вище, `MyBot` почне надсилати повідомлення `76561198006963719` користувач Steam з усіма звичайними повідомленнями у журналі ASF. Пам'ятайте, що `MyBot` повинен бути підключений для того, щоб надсилати повідомлення, тепер усі початкові повідомлення ASF, які відбулися до того, як наш бот міг підключатися до мережі Steam, не буде переслано.
 
-Of course, `SteamTarget` has all typical functions that you could expect from generic `TargetWithLayout`, so you can use it in conjunction with e.g. custom layouts, names or advanced logging rules. The example above is only the most basic one.
-
----
-
-#### Screenshots
-
-![Screenshot](https://i.imgur.com/5juKHMt.png)
+Звичайно, `SteamTarget` має усі типові функції, які ви можете очікувати від універсального `TargetWithLayout`тому ви можете використати його в поєднанні з e. . користувацькі макети, імена або розширені правила журналювання. Приклад вище - лише найголовніший.
 
 ---
 
-#### Caveats
+#### Скріншоти
 
-Be careful when you decide to combine `Debug` logging level or below in your `SteamTarget` with `steamID` that is taking part in the ASF process. This can lead to potential `StackOverflowException` because you'll create an infinite loop of ASF receiving given message, then logging it through Steam, resulting in another message that needs to be logged. Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+![Знімок екрану](https://i.imgur.com/5juKHMt.png)
 
-In short, if your `steamID` is taking part in the same ASF process, then the `minlevel` logging level of your `SteamTarget` should be `Info` (or `Debug` if you're also not running ASF in `Debug` mode) and above. Alternatively you can define your own `<when>` logging filters in order to avoid infinite logging loop, if modifying level is not appropriate for your case. This caveat also applies to group chats.
+---
+
+#### Застереження
+
+Будьте обережні коли ви вирішили поєднати `Debug` рівень логування чи нижче у Вашому `SteamTarget` з `steamID` , який займає участь у процесі ASF. Це може призвести до потенційного `StackOverflowException` , тому що ви створите нескінченний цикл ASF що приймає повідомлення, потім журналювання через Steam, в результаті чого необхідно увійти в систему. Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+
+Коротше кажучи, якщо ваше `steamID` приймає участь у одному процесі ASF, потім `minlevel` журналювання вашого `SteamTarget` має бути `Інформація` (або `Debug` , якщо ви також не використовуєте ASF в `Debug` режим) або вище. Alternatively you can define your own `<when>` logging filters in order to avoid infinite logging loop, if modifying level is not appropriate for your case. Це застереження застосовується також до групових чатів.
 
 ---
 
 ### HistoryTarget
 
-This target is used internally by ASF for providing fixed-size logging history in `/Api/NLog` endpoint of **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** that can be afterwards consumed by ASF-ui and other tools. In general you should define this target only if you're already using custom NLog config for other customizations and you also want the log to be exposed in ASF API, e.g. for ASF-ui. It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
+This target is used internally by ASF for providing fixed-size logging history in `/Api/NLog` endpoint of **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** that can be afterwards consumed by ASF-ui and other tools. Загалом, ви повинні визначити цю ціль лише у тому випадку, якщо ви вже використовуєте конфігурацію NLog для інших налаштувань, а також ви хочете, щоб журнал був викритий у API, ASF. . для ASF-ui. It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
 
-Supported in all environments used by ASF.
+Підтримується у всіх середовищах, що використовуються ASF.
 
 ---
 
-#### Configuration Syntax
+#### Синтаксис конфігурації
 ```xml
 <targets>
   <target type="History"
@@ -345,18 +345,18 @@ Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki
 
 ---
 
-#### Parameters
+#### Параметри
 
-##### General Options
+##### Загальні налаштування
 _name_ - Name of the target.
 
 ---
 
-##### Layout Options
+##### Налаштування зовнішнього вигляду
 _layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}`
 
 ---
 
-##### HistoryTarget Options
+##### Параметри призначення історії
 
-_maxCount_ - Maximum amount of stored logs for on-demand history. Not required. Defaults to `20` which is a good balance for providing initial history, while still keeping in mind memory usage that comes out of storage requirements. Must be greater than `0`.
+_maxCount_ - Максимальна кількість збережених журналів історії на вимогу. Не потрібно. За замовчуванням `20` , який є хорошим балансом для забезпечення історії, пам'ятаючи все ще про використання пам'яті, що вичерпається за потребами для зберігання. Must be greater than `0`.

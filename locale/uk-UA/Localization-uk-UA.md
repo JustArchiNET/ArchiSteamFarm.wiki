@@ -24,11 +24,11 @@ ASF використовує сервіс Crowdin, що дає можливіс�
 
 Наприклад, ви маєте такий рядок:
 
-> We have {0} games to farm.
+> Ми маємо {0} ігор для фермерства.
 
 Але у вашій мові більше сенсу буде мати таке речення:
 
-> The number of games to farm is equal to {0}.
+> Кількість ігор на фермі дорівнює {0}.
 
 Або:
 
@@ -60,13 +60,13 @@ ASF використовує сервіс Crowdin, що дає можливіс�
 
 Якщо у вас виникли проблеми з якимось перекладом, наприклад, ви не знаєте як його перекласти, або погоджений переклад невірний, чи вам потрібно знати контекст, чи щось інше - будь ласка, залишіть коментар до конкретного рядку, і поставте йому відмітку [X] Issue.
 
-**Будь ласка, уникайте використання відмітки "issue" якщо вам не потрібне техничне пояснення або дії адміністрації**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**Будь ласка, уникайте використання відмітки "issue" якщо вам не потрібне техничне пояснення або дії адміністрації**. Ви вільні використовувати коментарі для обговорення, пов'язані з перекладом даного рядка, але проблема повинна використовуватися лише тоді, коли вам потрібно подальше технічне пояснення або корекція адміністратора, і це зазвичай стосується тих, хто навіть не знає мов, до яких ви перекладаєте, так що, будь ласка, дотримуйтесь англійської під час написання коментарів до задачі (щоб ми могли зрозуміти, що таке проблема).
 
 Наразі для issue підтримується 4 типа:
 - General question (Загальні питання) - для усього, що не підпадає під жоден з типів нижче. Зазвичай цього типу **слід уникати**, бо якщо ваша проблема не підпадає під категорії, дуже ймовірно що це **не** проблема перекладу. Тим не менш, ця опція доступна для усіх інших випадків.
-- Поточний переклад невірний - цей тип треба обирати **лише** якщо переклад вже погоджений коректором, але ви вважаєте що він невірний, наприклад має помилку, або у вас є краща пропозиція, як це треба перекласти. Цей тип ніколи не треба використовувати для перекладів, які обрані спільнотою (голосування), бо у цьому випадку ви маєте зв'язатися с користувачем, який запропонував цей переклад, та попрохати його внести виправлення, або просто проголосувати за кращій переклад, як це зазначено у розділі "рецензування". We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
+- Поточний переклад невірний - цей тип треба обирати **лише** якщо переклад вже погоджений коректором, але ви вважаєте що він невірний, наприклад має помилку, або у вас є краща пропозиція, як це треба перекласти. Цей тип ніколи не треба використовувати для перекладів, які обрані спільнотою (голосування), бо у цьому випадку ви маєте зв'язатися с користувачем, який запропонував цей переклад, та попрохати його внести виправлення, або просто проголосувати за кращій переклад, як це зазначено у розділі "рецензування". Ми видалимо затвердження перекладу і повідомимо відповідного коректора за мову, щоб прийняти до себе свої коментарі та підтвердити ще раз.
 - Lack of contextual information (Відсутність контекстної інформації) - цей тип слід обирати якщо вам не зрозуміло, яку частину ASF ви перекладаєте, у якому контексті використовується цей рядок, чи з якою метою. Цей тип слід використовувати лише для розробки ASF, він означає що вам потрібна технічна допомога через те що ви не розумієте як слід перекладати цей рядок.
-- Mistake in the source string (помилка у вихідному рядку) - цей тип потрібно обрати лише якщо ви впевнені що оригінальній (англійський) рядок невірний. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. Alternatively, since this is strictly related to the development, you may use our **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** for that purpose, if you'd like to.
+- Mistake in the source string (помилка у вихідному рядку) - цей тип потрібно обрати лише якщо ви впевнені що оригінальній (англійський) рядок невірний. Досить рідкісно, але не всі ми говоримо англійською мовою, так що не соромтеся використовувати це, якщо у вас є загальна ідея як його можна вдосконалити. Крім того, це суворо пов'язане з розвитком, ви можете використовувати нашу **[GitHub звернення](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** для цієї мети, якщо бажаєте цього.
 
 ---
 
@@ -144,8 +144,8 @@ If you're a new user, we recommend starting with **[setting up](https://github.c
 
 Далі, під час роботи над перекладом на crowdin, в залежності від формату, ви побачите посилання ASF у тексті в одному з виглядів:
 
-* String to translate together with HTML tags (majority of strings, where only a part of the sentence is a link)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* Рядок для перекладу разом з тегами HTML (більшість рядків у яких посилання це лише частина речення)
+* Виділений рядок для перекладу, посилання включений в `приховані тексти` -> `Link addresses` (рідкісне, де весь рядок це посилання, найбільш поширене в бічній панелі - вони вимагають доступу до коректорів для перекладу, на жаль, )
 
 У прикладі вище ми маємо перший випадок (оскільки посилання це лише слова "setting up"), тож у crowdin ми побачимо таке:
 
@@ -233,7 +233,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 > This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
 
-Як бачите, слово `RateLimited` взяте у блок коду і відображує внутрішній статус ASF, який не треба перекладати. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Як бачите, слово `RateLimited` взяте у блок коду і відображує внутрішній статус ASF, який не треба перекладати. Так само, не слід перекладати й інші блоки коду, такі як назви параметрів конфігурації (наприклад: `TradingPreferences`), члени переліку (e. . `Стабільний` та `Пре-реліз` параметрів `Оновлення каналу`і так далі.
 
 Однак, тільки через те що ці слова не треба перекладати, не означає що ви не можете додати до них відповідний переклад, наприклад у дужках.
 
@@ -251,13 +251,13 @@ When no HTML is present (second case), this is even easier since you can just go
 
 | Співробітник                                               | Мови                    |
 | ---------------------------------------------------------- | ----------------------- |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish         |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | ЛОЛКАТА                 |
 | **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Португальська (BR)      |
 | **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Китайська (CN)          |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)            |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | Німецька                |
+| **[Драгонакі](https://crowdin.com/profile/dragontaki)**    | Китайська (TW)          |
+| **[Літтлефрайк](https://crowdin.com/profile/littlefreak)** | Німецька                |
 | **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Українська та російська |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German          |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | ЛОЛКАТ, німецька        |
 | **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Китайська (HK)          |
 
 Дякуємо вам усім за вдосконалення якості локалізації ASF!

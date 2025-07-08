@@ -48,9 +48,9 @@ Mais ces deux exemples suivants sont parfaitement valides :
 
  sécurité </ 0> et obligera ASF à utiliser votre clé `<key>` fournie à la place de la clé par défaut codée dans l'exécutable. Puisque cette propriété affecte la clé de chiffrement par défaut (pour le chiffrement) ainsi que son salt (pour le hachage), Gardez à l'esprit que tout ce qui est chiffré/haché avec cette clé nécessitera qu'elle soit transmise à chaque exécution d'ASF.</p> 
 
-There is no requirement on `<key>` length or characters, but for security reasons we recommend to pick long enough passphrase made out of e.g. random 32 characters, for example by using `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` command on Linux.
+Il n'y a aucune exigence sur la longueur ou les caractères `<key>` mais pour des raisons de sécurité, nous vous recommandons de choisir un mot de passe suffisamment long à partir de e. . - 32 caractères aléatoires, par exemple en utilisant `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; commande echo` sur Linux.
 
-It's nice to mention that there are also two other ways to provide this detail: `--cryptkey-file` and `--input-cryptkey`.
+Il est agréable de mentionner qu'il y a aussi deux autres façons de fournir ce détail : `--cryptkey-file` et `--input-cryptkey`.
 
 En raison de la nature de cette propriété, il est également possible de définir la clé de chiffrement en déclarant la variable d'environnement `ASF_CRYPTKEY`, qui peut être plus appropriée pour les personnes qui voudraient éviter de divulguer des informations privées dans les arguments du processus.
 
@@ -58,35 +58,35 @@ En raison de la nature de cette propriété, il est également possible de défi
 
 ---
 
-`--cryptkey-file <path>` or `--cryptkey-file=<path>` - will start ASF with custom cryptographic key read from `<path>` file. This serves the same purpose as `--cryptkey <key>` explained above, only the mechanism differs, as this property will read `<key>` from provided `<path>` instead. If you're using this together with `--path`, consider the fact that relative path will be different depending on the order of arguments, i.e. whether you switch `--path` before or after `--cryptkey-file`.
+`--cryptkey-file <path>` ou `--cryptkey-file=<path>` - démarrera ASF avec une clé cryptographique personnalisée lue à partir du fichier `<path>`. Cela sert le même but que `--cryptkey <key>` expliqué ci-dessus, seul le mécanisme diffère, comme cette propriété va lire `<key>` depuis `<path>` à la place. Si vous utilisez ceci avec `--path`, considère que le chemin relatif sera différent selon l'ordre des arguments, i. . que vous changiez `--path` avant ou après `--cryptkey-file`.
 
-Due to the nature of this property, it's also possible to set cryptkey file by declaring `ASF_CRYPTKEY_FILE` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
-
-
-
----
-
-`--ignore-unsupported-environment` - fera ignorer à ASF les problèmes liés à l'exécution dans un environnement non pris en charge, ce qui est normalement signalisé avec une erreur et une sortie forcée. Unsupported environment includes for example running `win-x64` OS-specific build on `linux-x64`. Même si ce flag laissera ASF s'exécuter dans de tels scénarios, soyez avertis; Nous ne prenons pas en charge ces éléments officiellement et vous forcez ASF à le faire entièrement **à vos risques et périls**. It's important to point out that **all** of the unsupported environment scenarios **can be corrected**. Nous recommandons fortement de résoudre les problèmes précédents plutôt que d'utiliser cet argument.
+En raison de la nature de cette propriété, il est également possible de définir un fichier cryptkey en déclarant `ASF_CRYPTKEY_FILE` variable d'environnement, qui peut être plus approprié pour les personnes qui voudraient éviter des détails sensibles dans les arguments du processus.
 
 
 
 ---
 
-`--input-cryptkey` - will make ASF ask about the `--cryptkey` during startup. This option might be useful for you if instead of providing cryptkey, whether in environment variables or a file, you'd prefer to not have it saved anywhere and instead input it manually on each ASF run.
+`--ignore-unsupported-environment` - fera ignorer à ASF les problèmes liés à l'exécution dans un environnement non pris en charge, ce qui est normalement signalisé avec une erreur et une sortie forcée. L'environnement non pris en charge inclut par exemple l'exécution de la version `win-x64` propre à un système d'exploitation sur `linux-x64`. Même si ce flag laissera ASF s'exécuter dans de tels scénarios, soyez avertis; Nous ne prenons pas en charge ces éléments officiellement et vous forcez ASF à le faire entièrement **à vos risques et périls**. Il est important de souligner que **tous les** des scénarios d'environnement non pris en charge **peuvent être corrigés**. Nous recommandons fortement de résoudre les problèmes précédents plutôt que d'utiliser cet argument.
 
 
 
 ---
 
-`--minimized` - will make ASF console window minimize shortly after start. Useful mainly in auto-start scenarios, but can also be used outside of those. This option requires appropriate environment support - it may not work properly in all possible scenarios.
+`--input-cryptkey` - demandera à ASF de se renseigner sur l' `--cryptkey` au démarrage. Cette option peut vous être utile si vous ne fournissez pas de cryptkey, que ce soit dans des variables d'environnement ou dans un fichier, vous préférez ne pas l'avoir enregistré où que ce soit et au lieu de le saisir manuellement à chaque exécution d'ASF.
 
 
 
 ---
 
-`--network-group <group>` or `--network-group=<group>` - will cause ASF to init its limiters with a custom network group of `<group>` value. This option affects running ASF in **[multiple instances](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** by signalizing that given instance is dependent only on instances sharing the same network group, and independent of the rest. Typically you want to use this property only if you're routing ASF requests through custom mechanism (e.g. different IP addresses) and you want to set networking groups yourself, without relying on ASF to do it automatically (which currently includes taking into account `WebProxy` only). Keep in mind that when using a custom network group, this is unique identifier within the local machine, and ASF will not take into account any other details, such as `WebProxy` value, allowing you to e.g. start two instances with different `WebProxy` values which are still dependent on each other.
+`--minimized` - fera que la fenêtre de la console ASF sera réduite peu après le démarrage. Utile principalement dans les scénarios de démarrage automatique, mais peut également être utilisé en dehors de ceux-ci. Cette option nécessite une prise en charge appropriée de l'environnement - elle peut ne pas fonctionner correctement dans tous les scénarios possibles.
 
-Due to the nature of this property, it's also possible to set the value by declaring `ASF_NETWORK_GROUP` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+
+
+---
+
+`--network-group <group>` ou `--network-group=<group>` - fera qu'ASF initera ses limiteurs avec une valeur réseau personnalisée de `<group>`. Cette option affecte l'exécution d'ASF dans **[plusieurs instances](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** en signalisant que l'instance donnée dépend uniquement des instances partageant le même groupe réseau, et indépendant du reste. Généralement, vous ne souhaitez utiliser cette propriété que si vous routez des requêtes ASF via un mécanisme personnalisé (par ex. différentes adresses IP) et vous voulez définir vous-même des groupes de réseaux, sans compter sur ASF pour le faire automatiquement (ce qui inclut actuellement la prise en compte de `WebProxy` seulement). Gardez à l'esprit que lorsque vous utilisez un groupe de réseau personnalisé, il s'agit d'un identifiant unique dans la machine locale, et ASF ne prendra pas en compte d'autres détails, tels que la valeur `WebProxy` , vous permettant d'e. . Démarre deux instances avec des valeurs `WebProxy` différentes qui sont toujours dépendantes l'une de l'autre.
+
+En raison de la nature de cette propriété, il est également possible de définir la valeur en déclarant `ASF_NETWORK_GROUP` variable d'environnement, qui peut être plus approprié pour les personnes qui voudraient éviter des détails sensibles dans les arguments du processus.
 
 
 
@@ -104,7 +104,11 @@ Due to the nature of this property, it's also possible to set the value by decla
 
 ---
 
-`--no-restart` - cette fonctionnalité est principalement utilisé par nos **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** ` et force  <code>AutoRestart` de <0> false</ 0>. À moins que vous n'ayez un besoin particulier, il vaut mieux configurer la propriété `AutoRestart` directement dans votre configuration. Ce commutateur est là pour que notre script docker n'ait pas besoin de toucher à votre configuration globale pour l'adapter à son propre environnement. Bien sûr, si vous exécutez ASF dans un script, vous pouvez également utiliser cette fonctionnalité (sinon, la configuration globale est préférable).
+`--no-restart` - ASF suit par défaut **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** propriété de configuration, que vous pouvez utiliser pour spécifier si le redémarrage est autorisé lorsque nécessaire. Certaines solutions que nous fournissons prennent en charge la gestion des processus et sont explicitement incompatibles avec la fonction de redémarrage automatique d'ASF, comme exécuter ASF dans `docker` ou `systemd`, car ils exigent que le processus se termine uniquement, car il est de leur responsabilité de le redémarrer par la suite, s'il est jugé approprié. Étant donné que l'édition de la configuration arbitraire n'est pas souhaitée de l'expérience de l'utilisateur, ce commutateur remplace simplement votre propriété de configuration `AutoRestart` en l'initialisant explicitement à `false`, même si vous avez spécifié autrement dans la configuration. Grâce à cela, ASF peut être informé à l'avance de son utilisation dans un tel environnement, sans obligation de fournir un fichier de configuration compatible `AutoRestart: false`.
+
+En plus de ce qui précède, `--no-restart`, contrairement à `AutoRedémarrage : false`, vous interdira également d'utiliser la commande `redémarrer` ou de publier le processus ASF pour redémarrer, puisque le commutateur indique explicitement qu'il n'est pas compatible avec une telle configuration, alors que la propriété `AutoRestart` ne spécifie que le comportement par défaut.
+
+Normalement, vous pouvez (et devriez) contrôler le comportement expliqué ici dans le fichier de configuration, bien que si vous exécutez ASF dans un script personnalisé ou un autre environnement similaire, vous pouvez également utiliser ce commutateur, qui empêchera ASF de redémarrer lui-même.
 
 
 
@@ -136,10 +140,10 @@ ASF_PATH=/opt/DossierVoulu dotnet /opt/ASF/ArchiSteamFarm.dll # Pareil qu'avec l
 
 
 ```text
-├── 📁 /opt
-│     ├── 📁 ASF
-│     │     ├── ⚙️ ArchiSteamFarm.dll
-│     │     └── ...
+── 📁 /opt
+── 📁 ASF
+文─ ⚙️ ArchiSteamFarm.dll
+文<unk> ─ ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
 │           ├── 📁 logs (généré)

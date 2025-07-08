@@ -188,7 +188,7 @@ Typ `byte` mit einem Standardwert `1`. ASF wird sicherstellen, dass mindestens `
 
 Typ `bool` mit dem Standardwert `false`. Diese Variable legt fest, ob der Prozess im Headless-Modus laufen soll. Im Headless-Modus geht ASF davon aus, dass es auf einem Server oder in einer anderen nicht interaktiven Umgebung läuft, daher wird es nicht versuchen Informationen über die Konsolen-Eingabe zu lesen. Dazu gehören On-Demand-Details (Konto-Anmeldeinformationen wie 2FA-Code, SteamGuard-Code, Passwort oder jede andere Variable, die für den Betrieb von ASF erforderlich ist) sowie alle anderen Konsolen-Eingaben (z. B. interaktive Befehlskonsole). Mit anderen Worten: der `Headless` Modus ist gleichbedeutend mit der schreibgeschützten ASF-Konsole. Diese Einstellung ist vor allem für Benutzer nützlich die ASF auf Ihren Servern ausführen, da ASF, anstatt z. B. nach 2FA-Code zu fragen, den Vorgang stillschweigend abbricht, indem es ein Konto stoppt. Wenn Sie ASF nicht auf einem Server ausführen und vorher bestätigt haben, dass ASF im Nicht-Headless-Modus funktionieren kann, sollten Sie diese Variable deaktiviert lassen. Jegliche Benutzerinteraktion wird im Headless-Modus verweigert, und Ihre Konten werden nicht ausgeführt, sobald diese beim Start **irgendwelche** Konsolen-Eingaben erfordern. Dies ist für Server nützlich, da ASF den Versuch, sich am Konto anzumelden, wenn nach Anmeldeinformationen gefragt wird, abbrechen kann, anstatt (unendlich) darauf zu warten, dass der Benutzer diese bereitstellt.
 
-Wenn Sie diesen Modus aktivieren, können Sie die benötigte Konsoleneingabe über andere Mittel, z. B. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belassen Sie diese bei dem Standardwert `false`.
+Wenn Sie diesen Modus aktivieren, können Sie die benötigte Konsoleneingabe über andere Mittel, z. B. ASF-ui (ASF API), oder durch **[`Eingabe`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** Befehl. Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belassen Sie diese bei dem Standardwert `false`.
 
 ---
 
@@ -200,7 +200,7 @@ Typ `byte` mit einem Standardwert `8`. Wenn ASF nichts zu sammeln hat, wird es r
 
 ### `InventoryLimiterDelay`
 
-Typ `byte` mit einem Standardwert `4`. ASF will ensure that there will be at least `InventoryLimiterDelay` seconds in between of two consecutive web inventory requests to avoid triggering rate-limit - those are being used for example during marking inventory notifications as read, might also be used by third-party plugins fetching inventory of other users. This property is not used for fetching our own inventory, as ASF is using much more efficient internal network call for that, so it'll not affect commands like `loot` or `transfer` in any way. Default value of `4` was set based on marking inventories of over 100 consecutive bot instances, and should satisfy most (if not all) of the users. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. Sie müssen diesen Wert möglicherweise auch erhöhen, wenn Sie viele Bots mit vielen Inventar-Anfragen ausführen, obwohl Sie in diesem Fall wahrscheinlich versuchen sollten, die Anzahl dieser Anfragen zu begrenzen. Wenn Sie keinen **triftigen** Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Typ `byte` mit einem Standardwert `4`. ASF stellt sicher, dass es mindestens `InventoryLimiterDelay` Sekunden zwischen zwei aufeinanderfolgenden Webinventaranfragen geben wird, um eine Auslösebegrenzung zu vermeiden - diese werden zum Beispiel bei der Markierung von Inventarbenachrichtigungen als gelesen verwendet kann auch von Drittanbieter-Plugins verwendet werden, die das Inventar anderer Benutzer abrufen. Dieses Objekt wird nicht für das Abrufen unseres eigenen Inventars verwendet, da ASF dafür wesentlich effizientere interne Netzwerkanforderungen verwendet. so dass es keine Befehle wie `Beute` oder `Übertragung` in irgendeiner Weise beeinflusst. Standardwert von `4` wurde basierend auf der Markierung von Beständen von über 100 aufeinanderfolgenden Bot-Instanzen gesetzt und sollte die meisten (wenn nicht alle) der Benutzer zufrieden stellen. Sie können es jedoch reduzieren oder sogar auf `0` ändern, wenn Sie sehr geringe Bots haben, so dass ASF die Verzögerung ignorieren und Steam Inventare deutlich schneller markieren wird. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. Sie müssen diesen Wert möglicherweise auch erhöhen, wenn Sie viele Bots mit vielen Inventar-Anfragen ausführen, obwohl Sie in diesem Fall wahrscheinlich versuchen sollten, die Anzahl dieser Anfragen zu begrenzen. Wenn Sie keinen **triftigen** Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
 ---
 
@@ -325,7 +325,7 @@ Typ `byte flags` mit einem Standardwert `7`. Diese Variable definiert Steam-Prot
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Sofern keine der „Flags“ führt zur Option `None`, welche an sich bereits ungültig ist.
 
-Standardmäßig verwendet ASF alle verfügbaren Steam-Protokolle als Maßnahme um Ausfälle und ähnliche Steam-Probleme möglichst zu vermeiden. Normalerweise möchten Sie diese Variable ändern, wenn Sie ASF darauf beschränken möchten, nur ein oder zwei bestimmte Protokolle zu verwenden. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+Standardmäßig verwendet ASF alle verfügbaren Steam-Protokolle als Maßnahme um Ausfälle und ähnliche Steam-Probleme möglichst zu vermeiden. Normalerweise möchten Sie diese Variable ändern, wenn Sie ASF darauf beschränken möchten, nur ein oder zwei bestimmte Protokolle zu verwenden. Solche Maßnahmen könnten in verschiedenen Situationen erforderlich sein. zum Beispiel wenn Sie den UDP-Verkehr auf Ihrer Firewall blockiert haben und nur den TCP-Verkehr durchlaufen möchten, oder wenn Sie `WebProxy` verwenden und ihn auch für Steam Client-Verbindung verwenden möchten da nur `WebSocket` Protokoll dies unterstützt.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
@@ -333,7 +333,7 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 ### `UpdateChannel`
 
-Typ `byte` mit einem Standardwert `1`. Diese Variable definiert den Aktualisierungskanal, der entweder für automatische Aktualisierungen (wenn `UpdatePeriod` größer als `0` ist) oder (Alternativ) Aktualisierungsbenachrichtigungen verwendet wird. Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. Der Kanal `Stable` ist der standardmäßige Veröffentlichungskanal, der von der Mehrheit der Benutzer verwendet werden sollte. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. Wenn Sie sich nicht als fortgeschrittener Benutzer betrachten, bleiben Sie bitte beim Standard-Aktualisierungskanal `1` (`Stable`). `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. Sehen Sie sich den **[Veröffentlichungszyklus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-de-DE#veröffentlichungszyklus)** von ASF an, um mehr darüber zu erfahren. Sie können auch den`UpdateChannel` auf `0` (`None`) setzen, wenn alle Versionsüberprüfungen vollständig deaktivieren werden sollen. Falls `UpdateChannel` auf `0` gesetzt ist, wird die gesamte Funktionalität im Zusammenhang mit Aktualisierungen vollständig deaktiviert, einschließlich des Befehls `update`. Es wird **ausdrücklich** von der Verwendung des `None`-Kanals **abgeraten**, weil Sie sich dadurch allen möglichen Probleme aussetzten (erwähnt in [`UpdatePeriod`](#UpdatePeriod) Beschreibung unten).
+Typ `byte` mit einem Standardwert `1`. Diese Variable definiert den Aktualisierungskanal, der entweder für automatische Aktualisierungen (wenn `UpdatePeriod` größer als `0` ist) oder (Alternativ) Aktualisierungsbenachrichtigungen verwendet wird. Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. Der Kanal `Stable` ist der standardmäßige Veröffentlichungskanal, der von der Mehrheit der Benutzer verwendet werden sollte. `Vorversion` Kanal zusätzlich zu `Stable` Releases, enthält auch **Pre-Releases** für fortgeschrittene Benutzer und andere Entwickler, um neue Funktionen zu testen, Bestätigen Sie Bugfixes oder geben Sie Feedback zu geplanten Verbesserungen. **Vor-Release-Versionen enthalten häufig nicht gepatchte Fehler, Work-in-Progress-Funktionen oder umgeschriebene Implementierungen**. Wenn Sie sich nicht als fortgeschrittener Benutzer betrachten, bleiben Sie bitte beim Standard-Aktualisierungskanal `1` (`Stable`). `PreRelease` Kanal ist Benutzern gewidmet, die wissen, wie man Fehler meldet, mit Problemen umgehen und Feedback geben - es wird keine technische Unterstützung gegeben. Sehen Sie sich den **[Veröffentlichungszyklus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-de-DE#veröffentlichungszyklus)** von ASF an, um mehr darüber zu erfahren. Sie können auch den`UpdateChannel` auf `0` (`None`) setzen, wenn alle Versionsüberprüfungen vollständig deaktivieren werden sollen. Falls `UpdateChannel` auf `0` gesetzt ist, wird die gesamte Funktionalität im Zusammenhang mit Aktualisierungen vollständig deaktiviert, einschließlich des Befehls `update`. Es wird **ausdrücklich** von der Verwendung des `None`-Kanals **abgeraten**, weil Sie sich dadurch allen möglichen Probleme aussetzten (erwähnt in [`UpdatePeriod`](#UpdatePeriod) Beschreibung unten).
 
 **Wenn Sie nicht wissen, was Sie tun**, empfehlen wir **ausdrücklich** es bei den Standardeinstellungen zu belassen.
 
@@ -363,7 +363,7 @@ Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwer
 
 ### `WebProxy`
 
-Typ `string` mit einem Standardwert `null`. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Typ `string` mit einem Standardwert `null`. Diese Eigenschaft definiert eine Web-Proxy-Adresse, die für interne http-bezogene Kommunikation verwendet wird, insbesondere für Dienste wie `github. om`, `api.steampowered.com`, `steamcommunity.com` und `store.steampowered.com`. Es gilt für allgemeine (nicht-bot-spezifische) Kommunikation sowie für bot-spezifische Kommunikation, wenn ihre entsprechende `WebProxy` Konfigurationseigenschaft nicht festgelegt ist. Die Bearbeitung von ASF-Anfragen könnte außerordentlich nützlich sein, um verschiedene Arten von Firewalls zu umgehen, insbesondere die große Firewall in China.
 
 Diese Variable ist als uri-Zeichenfolge definiert:
 
@@ -371,7 +371,7 @@ Diese Variable ist als uri-Zeichenfolge definiert:
 
 Wenn ein Proxy eine Benutzer-Authentifizierung erfordert, müssen auch `WebProxyUsername` und/oder `WebProxyPassword` eingerichtet sein. Besteht dafür jedoch kein Bedarf, so genügt die alleinige Einrichtung dieser Variable.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Wenn du auch interne Steam-Netzwerk-Kommunikation (CMs) benötigst dann sollten Sie sicherstellen, **[`SteamProtocols`](#steamprotocols)** Bot zu einem Wert zu konfigurieren, der nur Websocket Transport zulässt, i. . Ein Wert von `4`, da nur Websockets für Proxying unterstützt werden.
 
 Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
@@ -403,34 +403,34 @@ Die Bot-Konfiguration hat folgende Struktur:
 
 ```json
 {
-    "AcceptGifts": false,
+    "AcceptGifts": falsch,
     "BotBehaviour": 0,
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Enabled": false,
+    "Aktiviert": falsch,
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
     "HoursUntilCardDrops": 3,
-    "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "LootableTypen": [1, 3, 5],
+    "MatchableTypen": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
+    "OnlinePräferenzen": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
-    "RedeemingPreferences": 0,
+    "Einlösen Einstellungen": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
     "SteamParentalCode": null,
-    "SteamPassword": null,
+    "SteamPasswort": null,
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
-    "TradeCheckPeriod": 60,
+    "TradeCheckZeit": 60,
     "TradingPreferences": 0,
-    "TransferableTypes": [1, 3, 5],
+    "TransferableTypen": [1, 3, 5],
     "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
@@ -468,7 +468,7 @@ Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Bot-
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
-In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+Im Allgemeinen möchten Sie diese Eigenschaft ändern, wenn Sie verschiedene Automatisierungseinstellungen im Zusammenhang mit der Aktivität des Bots ändern möchten. Die Standardeinstellungen beinhalten ASF im nicht-invasiven Modus, was nur eine sinnvolle Automatisierung ermöglicht, die nicht gegen den Willen des Benutzers verstößt.
 
 Eine ungültige Freundschaftseinladung ist eine Einladung, die nicht vom Benutzer mit `FamilySharing` Berechtigung (definiert in `SteamUserPermissions`) oder höher kommt. ASF ignoriert diese Einladungen im normalen Modus, wie Sie es erwarten würden, und gibt Ihnen die freie Wahl, ob Sie diese annehmen möchten. `RejectInvalidFriendInvites` führt dazu, dass diese Einladungen automatisch abgelehnt werden, was die Option für andere Personen, Sie zu Ihrer Freundesliste hinzuzufügen, praktisch deaktiviert (da ASF alle diese Anfragen ablehnt, mit Ausnahme der in `SteamUserPermissions` definierten Personen). Wenn Sie nicht alle Freundeseinladungen direkt ablehnen möchten, sollten Sie diese Option nicht aktivieren.
 
@@ -482,7 +482,7 @@ Eine ungültige Gruppeneinladung ist eine Einladung, die nicht aus der Gruppe `S
 
 `MarkBotMessagesAsRead` funktioniert in ähnlicher Weise, nur werden hier lediglich Bot-Nachrichten als gelesen markiert. Beachten Sie jedoch, dass die Steam-Implementierung **beim verwenden dieser Option** sowohl Gruppen-Chats mit den Bots und anderen Leuten bestätigt, **als auch alle vorherigen Nachrichten**. Wenn Sie also aus irgendeinem Grund keine unzusammenhängende Nachricht verpassen möchten, sollten Sie diese Funktion in der Regel vermeiden. Natürlich ist es ebenfalls riskant, wenn mehrere Primärkonten (z. B. von unterschiedlichen Nutzern) in derselben ASF-Instanz ausgeführt werden, besonders weil Sie die normalen Nachrichten (Steam-Benachrichtigungen abseits ASF) verpassen könnten.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DeableIncomingTradesParsing` verhindert, dass ASF eingehende Handelsangebote analysiert, was bedeutet, dass die gesamte Handelsfunktionalität, die damit zusammenhängt, nicht operativ ist. Da ASF standardmäßig im am wenigsten invasiven Modus arbeitet, akzeptieren Sie nur Handelsangebote von `Master` Benutzern und darüber andere Handelsangebote nie berühren - eingehende Trades Parsing ist standardmäßig aktiviert. Diese Einstellung ist für Personen am sinnvollsten, die keine zusätzlichen Anforderungen/Overhead im Zusammenhang mit dem Parsen von Trades sicherstellen möchten, wodurch die gesamte Logik im Prozess deaktiviert wird zum Beispiel, weil sie wissen, dass ihre Bots niemals Master-Handelsanfragen erhalten werden, und erfordern daher überhaupt keine Teilnahme von ASF an ihrer Handelstätigkeit. Beachten Sie, dass diese Option alle anderen Optionen, die von eingehenden Trades abhängig sind, deaktivieren wird wie z.B. `AcceptDonations` oder `SteamTradeMatcher` - benutzerdefinierte Plugins können eingehende Handelsangebote auch nicht auf übliche Weise verarbeiten.
 
 Wenn Sie sich nicht sicher sind, wie Sie diese Option konfigurieren, können Sie den Standardwert belassen.
 
@@ -582,7 +582,7 @@ Alle Optionen sind unten beschrieben.
 
 `ShutdownOnFarmingFinished` ermöglicht es Ihnen, den Bot herunterzufahren, sobald der Sammelprozess abgeschlossen ist. Normalerweise ASF „belegt“ ein Konto für die gesamte Zeit des aktiven Prozesses. Wenn ein Konto mit dem Sammeln fertig ist, überprüft ASF regelmäßig (jede `IdleFarmingPeriode` Stunden), ob in der Zwischenzeit vielleicht einige neue Spiele mit Steam-Karten hinzugefügt wurden, damit es das Sammeln dieses Kontos fortsetzen kann, ohne den Prozess neu starten zu müssen. Dies ist für die Mehrheit der Menschen nützlich, da ASF bei Bedarf automatisch das Sammeln wieder aufnehmen kann. Jedoch könnten Sie den Prozess tatsächlich stoppen wollen, wenn das angegebene Konto vollständig gesammelt wurde. Sie können das erreichen, indem Sie diese Variable verwenden. Wenn aktiviert, fährt ASF mit der Abmeldung fort, wenn das Konto vollständig gesammelt ist, was bedeutet, dass es nicht mehr regelmäßig überprüft oder belegt wird. Sie sollten selbst entscheiden, ob ASF die ganze Zeit an einer bestimmten Bot-Instanz arbeitet, oder sogar stoppen sollte, wenn der Sammelprozess abgeschlossen ist.
 
-This option makes the most sense to be combined with `ShutdownIfPossible`, so when all accounts are stopped, ASF will shutdown as well, putting your machine at rest and allowing you to schedule other actions, such as sleep or shutdown at the same moment of last card dropping.
+Diese Option ist am sinnvollsten, um mit `ShutdownIfPossible`kombiniert zu werden, also wenn alle Konten gestoppt werden, wird ASF ebenfalls herunterfahren Ihre Maschine auszuruhen und erlaubt es Ihnen, andere Aktionen, wie Schlaf oder Herunterfahren zum gleichen Zeitpunkt der letzten Karte fallen zu planen.
 
 `SendOnFarmingFinished ` erlaubt es Ihnen, automatisch ein Steam-Handelsangebot mit allem, was bis zu diesem Punkt gesammelt wurde, an den Benutzer mit der Berechtigung `Master` zu senden. Dies ist sehr praktisch, falls Sie sich nicht selbst mit den Handelsangeboten beschäftigen möchten. Diese Option funktioniert genauso wie der `loot`-Befehl. Beachten Sie deshalb, dass Sie einen Benutzer mit der Berechtigung `Master` benötigen; möglicherweise benötigen Sie zusätzlich einen gültigen `SteamTradeToken`, sowie ein Konto, das überhaupt zum Handel zugelassen ist. Zusätzlich zum Einleiten von `loot` nach Beendigung des Sammelns initiiert ASF auch `loot` bei jeder Benachrichtigung über neue Gegenstände (wenn nicht am Sammeln) und nach Abschluss jedes Handelsangebotes, der zu neuen Gegenständen führt (immer), wenn diese Option aktiv ist. Dies ist besonders nützlich, um erhaltene Gegenstände von anderen Personen an unser Konto „weiterzuleiten“. Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** zusammen mit dieser Funktion verwenden; obwohl es keine Voraussetzung ist, wenn Sie beabsichtigen, die 2FA Bestätigung manuell und rechtzeitig durchzuführen.
 
@@ -596,7 +596,7 @@ This option makes the most sense to be combined with `ShutdownIfPossible`, so wh
 
 Diese Option wird aus einem sehr guten Grund als „riskant“ bezeichnet – sie ist extrem langsam und erfordert eine beträchtliche Menge an Ressourcen (einschließlich Netzwerkanfragen) für den Betrieb. Es ist daher **nicht empfohlen** dies zu aktivieren, und besonders langfristig. Sie sollten diese Option nur verwenden, wenn Sie zuvor festgestellt haben, dass Ihr Konto nicht in der Lage ist, Abzeichen-Seiten zu laden, sodass es ASF nie gelingt (notwendige Informationen zu laden) den Prozess zu starten. Auch wenn wir unser Bestes gegeben haben, um den Prozess so weit wie möglich zu optimieren; es ist immer noch möglich, dass diese Option nach zurückschlägt. Es kann zu unerwünschten Ergebnissen führen, wie temporäre oder vielleicht sogar permanente Sperren seitens Steam; aufgrund zu vieler Anfragen und einer möglichen Überlastung der Steam-Server. Deshalb warnen wir Sie im Voraus und bieten diese Option ohne jegliche Garantie. Die Nutzung erfolgt auf eigene Gefahr.
 
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`AutoUnpackBoosterPacks` entpackt automatisch alle Booster-Packs nach Erhalt neuer Artikel-Benachrichtigungen. Dadurch können Sie sofort zusätzliche Kartendrops erwerben, die insbesondere in Kombination mit anderen Optionen gewünscht werden könnten (z. . `SteamTradeMatcher` oder `CompleteTypesToSend`).
 
 ---
 
@@ -694,14 +694,14 @@ Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie dies
 
 ---
 
-### `OnlinePreferences`
+### `Onlineeinstellungen`
 
-Typ `byte flags` mit dem Standardwert `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
+Typ `byte flags` mit dem Standardwert `0`. Diese Eigenschaft kann einige zusätzliche Online-Funktionen auf der Steam-Plattform aktivieren und ist wie folgt definiert:
 
-| Wert | Name        | Beschreibung                           |
-| ---- | ----------- | -------------------------------------- |
-| 0    | None        | No special online preferences, default |
-| 1    | IsSteamDeck | Present itself as Steam Deck           |
+| Wert | Name        | Beschreibung                                    |
+| ---- | ----------- | ----------------------------------------------- |
+| 0    | None        | Keine speziellen Online-Einstellungen, Standard |
+| 1    | IsSteamDeck | Stellt sich als Steam Deck vor                  |
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist; daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
@@ -920,25 +920,25 @@ Einige Leute sind jedoch vielleicht sogar über dieses kleine Detail besorgt, de
 
 ### `UserInterfaceMode`
 
-Typ `byte` mit einem Standardwert `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Derzeit können Sie einen der folgenden Optionen wählen:
+Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft legt den Benutzeroberflächenmodus fest, mit dem der Bot nach dem Einloggen im Steam Netzwerk angekündigt wird. Es kann beeinflussen, wie das Konto sichtbar ist, z.B. im Steam Chat, wenn deine Anwesenheit dies durch `OnlineStatus` erlaubt. Derzeit können Sie einen der folgenden Optionen wählen:
 
-| Wert | Name           | Beschreibung              |
-| ---- | -------------- | ------------------------- |
-| `0`  | VGUI           | Default Steam client mode |
-| `1`  | Tenfoot        | Big picture mode          |
-| `2`  | Mobile         | Steam mobile app          |
-| `3`  | Web            | Web browser session       |
-| `4`  | ClientUI       |                           |
-| `5`  | MobileChat     | Steam mobile chat app     |
-| `6`  | EmbeddedClient |                           |
+| Wert | Name           | Beschreibung                |
+| ---- | -------------- | --------------------------- |
+| `0`  | VGUI           | Standard-Steam-Client-Modus |
+| `1`  | Tenfoot        | Großbildmodus               |
+| `2`  | Mobile         | Steam mobile App            |
+| `3`  | Web            | Web-Browsersitzung          |
+| `4`  | ClientUI       |                             |
+| `5`  | MobileChat     | Steam mobile Chat-App       |
+| `6`  | EmbeddedClient |                             |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `0`.
+Nicht alle Modi könnten einen Effekt haben. Außerdem könnten Sie Interesse daran haben, `OnlinePreferences`zu überprüfen, da einige zusätzliche Funktionen dort aktiviert sind. Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `0`.
 
 ---
 
 ### `WebProxy`
 
-Typ `string` mit dem Standardwert `null`. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+Typ `string` mit dem Standardwert `null`. Diese Eigenschaft definiert eine Web-Proxy-Adresse, die für bot-spezifische interne http-bezogene Kommunikation verwendet wird, insbesondere für Dienste wie `api. teampowered.com`, `steamcommunity.com` und `store.steampowered.com`. Falls nicht gesetzt, wird ASF stattdessen die globale `WebProxy` Einstellung verwenden. Die Bearbeitung von ASF-Anfragen könnte außerordentlich nützlich sein, um verschiedene Arten von Firewalls zu umgehen, insbesondere die große Firewall in China.
 
 Diese Variable ist als uri-Zeichenfolge definiert:
 
@@ -946,7 +946,7 @@ Diese Variable ist als uri-Zeichenfolge definiert:
 
 Wenn ein Proxy eine Benutzer-Authentifizierung erfordert, müssen auch `WebProxyUsername` und/oder `WebProxyPassword` eingerichtet sein. Besteht dafür jedoch kein Bedarf, so genügt die alleinige Einrichtung dieser Variable.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+Wenn du auch interne Steam-Netzwerk-Kommunikation (CMs) benötigst dann sollten Sie sicherstellen, **[`SteamProtocols`](#steamprotocols)** Bot zu einem Wert zu konfigurieren, der nur Websocket Transport zulässt, i. . Ein Wert von `4`, da nur Websockets für Proxying unterstützt werden.
 
 Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
 

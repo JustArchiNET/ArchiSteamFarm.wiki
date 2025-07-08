@@ -1,33 +1,33 @@
 # Licens
 
-Unless stated otherwise, ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For a quick overview what you can and cannot do, you can use **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
+Medmindre andet er angivet, er ASF licenseret under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For en hurtig oversigt over, hvad du kan og ikke kan gøre, kan du bruge **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
 
-ASF license is very permissive and you're allowed to do much more than in standard GPL license, including using ASF in commercial projects without a requirement of making code open-source. In short, as stated by tl;dr Legal:
+ASF licens er meget eftergivende og du har lov til at gøre meget mere end i standard GPL licens, herunder anvendelse af ASF i kommercielle projekter uden krav om at gøre kode open source. Kort sagt, som angivet af tl;dr Legal:
 
-> You can do what you like with the software, as long as you include the required notices. This permissive license contains a patent license from the contributors of the code.
+> Du kan gøre, hvad du kan lide med softwaren, så længe du indeholder de nødvendige meddelelser. Denne tilladelige licens indeholder en patentlicens fra bidragsyderne af koden.
 
-By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
+Ved at angive, at ASF er licenseret under **[Apache License 2.](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, vi henviser til hovedprojekt **kun**, herunder dets kildekode , uden at fremkomme med udtalelser om andre projekter, som ASF gør brug af (især biblioteker, tools, frameworks og frontends, såsom **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), som typisk er licenseret under forskellige vilkår.
 
 -----
 
 ## Bemærkninger
 
-If you're creating your own software/service based on ASF or part of its code, please review point 6 of the license:
+Hvis du opretter din egen software/tjeneste baseret på ASF eller en del af dens kode, bedes du gennemgå punkt 6 i licensen:
 
-> Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+> Varemærker. Denne licens giver ikke tilladelse til at bruge handelsnavne, varemærker, servicemærker eller produktnavne på licensgiveren medmindre det er nødvendigt for en rimelig og sædvanlig anvendelse til beskrivelse af arbejdets oprindelse og gengivelse af indholdet i BEMÆRKNINGSdossieret.
 
-We do not grant you direct permission to use ASF/ArchiSteamFarm product name in your own software, but we allow using it in some common-sense scenarios:
+Vi giver dig ikke direkte tilladelse til at bruge ASF/ArchiSteamFarm produktnavn i din egen software, men vi tillader at bruge det i nogle fornuftige scenarier:
 
-You **can**:
-- Claim that your software/service **is based on** ASF (or its code)
-- Refer to your software/service as **ASF fork**
+Du **kan**:
+- Gør krav på, at din software/service **er baseret på** ASF (eller dens kode)
+- Henvis til din software/tjeneste som **ASF gaffel**
 - Claim that your software/service is powered by ASF, if you **didn't** do any changes to the source code
-- Use ASF for various reference purposes, such as linking software/service origin, our wiki, or *"as required for reasonable and customary use in describing the origin of the Work"*
+- Brug ASF til forskellige referenceformål, såsom sammenkædning af software/service oprindelse, vores wiki eller *"som påkrævet til rimelig og sædvanlig brug ved beskrivelse af arbejdets oprindelse"*
 
-You **cannot**:
-- Claim that your software/service **is** ASF
-- Refer to your software/service as **ASF**
-- Claim that your software/service is powered by ASF, if you **did** any changes to the source code
-- Use false advertising, such as stating that ASF or its developers are affiliated with your software/service
+Du **kan ikke**:
+- Påstå at din software/service **er** ASF
+- Henvis til din software/tjeneste som **ASF**
+- Påstå at din software/tjeneste er drevet af ASF, hvis du **gjorde** eventuelle ændringer af kildekoden
+- Brug falsk reklame, såsom at angive, at ASF eller dets udviklere er tilknyttet din software / service
 
-If in doubt, please contact with us, and we'll be happy to answer your legal/licensing questions.
+Hvis du er i tvivl, bedes du kontakte os, og vi vil med glæde besvare dine juridiske/licensspørgsmål.

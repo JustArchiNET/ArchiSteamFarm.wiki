@@ -1,61 +1,62 @@
 # 高パフォーマンス初期設定
 
-This is exact opposite of **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and typically you want to follow those tips if you want to further increase ASF performance (in terms of CPU speed), for potential cost of increased memory usage.
+これは、 **[低メモリセットアップ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** の正反対であり、ASF パフォーマンスをさらに向上させたい場合は、通常これらのヒントに従いたいと思います(CPU 速度の点で)。 メモリ使用量が増える可能性があります
 
 ---
 
-ASF already tries to prefer performance when it comes to general balanced tuning, therefore there is not a lot you can do to further increase its performance, although you're not completely out of options either. However, keep in mind that those options are not enabled by default, which means that they're not good enough to consider them balanced for majority of usages, therefore you should decide yourself if memory increase brought by them is acceptable for you.
+ASFは、一般的なバランス調整に関しては、すでにパフォーマンスの好みを試みています。 したがって、あなたがさらにそのパフォーマンスを向上させるために行うことができる多くはありません, あなたはどちらかの選択肢の完全ではありませんが、. ただし、これらのオプションはデフォルトでは有効になっていないことに注意してください。 つまり彼らは大多数の使用にバランスが取れていると考えるには不十分です だから自分で決めるべきだ記憶の増加が許されるか?
 
 ---
 
-## Runtime tuning (advanced)
+## ランタイムチューニング（高度）
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+以下のトリック **には深刻なメモリ増加** が含まれているため、注意して使用する必要があります。
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+これらの設定を適用する推奨方法は、 `DOTNET_` 環境プロパティです。 Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET ランタイムでは、さまざまな方法で **[ガベージコレクタ](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** を微調整できます。 GCプロセスを効果的に微調整します。 私たちは、私たちの意見では特に重要な特性以下を記録しました。
 
 ### [`gcServer`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#flavors-of-garbage-collection)
 
-> Configures whether the application uses workstation garbage collection or server garbage collection.
+> ワークステーションのガベージコレクションかサーバのガベージコレクションかを設定します。
 
-You can read the exact specific of the server GC at **[fundamentals of garbage collection](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)**.
+ガベージコレクション **[の基本的な](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)** では、サーバ GC の具体的な内容を確認することができます。
 
-ASF is using workstation garbage collection by default. This is mainly because of a good balance between memory usage and performance, which is more than enough for just a few bots, as usually a single concurrent background GC thread is fast enough to handle entire memory allocated by ASF.
+ASFはデフォルトでワークステーションのガベージコレクションを使用しています。 これは主に、メモリ使用量とパフォーマンスのバランスが良いためです。これは、ほんの数台のボットで十分です。 通常、単一の同時バックグラウンドGCスレッドは、ASFによって割り当てられたメモリ全体を処理するのに十分な速さです。
 
-However, today we have a lot of CPU cores that ASF can greatly benefit from, by having a dedicated GC thread per each CPU vCore that is available. This can greatly improve the performance during heavy ASF tasks such as parsing badge pages or the inventory, since every CPU vCore can help, as opposed to just 2 (main and GC). Server GC is recommended for machines with 3 CPU vCores and more, workstation GC is automatically forced if your machine has just 1 CPU vCore, and if you have exactly 2 then you can consider trying both (results may vary).
+しかし、今日、ASFの恩恵を受けることができる多くのCPUコアがあります。 利用可能な各 CPU vCore ごとに専用の GC スレッドを持つことによって。 これにより、バッジページの構文解析やインベントリなど、ASFの重いタスク中のパフォーマンスが大幅に向上します。 すべてのCPUのvCoreは2(メインとGC)とは対照的に役立つことができるので。 3 CPU vCores 以上のマシンにはサーバー GC が推奨されます。マシンが 1 CPU vCoreの場合、ワークステーション GC は自動的に強制されます。 そして、正確に2を持っている場合は、両方を試してみることを検討することができます (結果は異なる場合があります)。
 
-Server GC itself does not result in a very huge memory increase by just being active, but it has much bigger generation sizes, and therefore is far more lazy when it comes to giving memory back to OS. You may find yourself in a sweet spot where server GC increases performance significantly and you'd like to keep using it, but at the same time you can't afford that huge memory increase that comes out of using it. Luckily for you, there is a "best of both worlds" setting, by using server GC with **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** configuration property set to `0`, which will still enable server GC, but limit generation sizes and focus more on memory. Alternatively, you might also experiment with another property, **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**, or even both of them at the same time.
+サーバーGC自体は、アクティブにするだけで非常に大きなメモリ増加をもたらしません。 しかし、それははるかに大きな世代サイズを持っているので、OSにメモリを戻すことになると、はるかに遅延します。 サーバー GC が大幅にパフォーマンスを向上させるスイートスポットに自分自身を見つけるかもしれませんし、それを使い続けたいと思うでしょう。 でも同時に使うことで 記憶力が大きく増えるわけにはいきません 幸いにも、"両方の世界の最高の"設定があります。 **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** 設定プロパティを `0`に設定することによってサーバー GC を使用します。 これはサーバGCを有効にしますが、生成サイズを制限し、メモリに集中します。 あるいは、別のプロパティ、 **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**、あるいはそれらの両方を同時に試してみることもできます。
 
-However, if memory is not a problem for you (as GC still takes into account your available memory and tweaks itself), it's a much better idea to not change those properties at all, achieving superior performance in result.
+しかし、メモリが問題にならない場合(GCはまだ利用可能なメモリと微調整自体を考慮に入れています)。 それらの特性を全く変更せず、結果的に優れた性能を発揮する方がいいと思います。
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
+適切な環境変数を設定することで、選択したプロパティを有効にできます。 例えば、Linux (shell):
 
 ```shell
-export DOTNET_gcServer=1
+export DOT_gcServer=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # For OS specific build
+./ArchiSteamFarm.sh # For general build
 ```
 
-Or on Windows (powershell):
+または、Windows (powershell)上で:
 
 ```powershell
-$Env:DOTNET_gcServer=1
+$Env:DOT_gcServer=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # OS 固有のビルド
+.\ArchiSteamFarm.cmd # 一般的なビルド
 ```
 
 ---
 
-## Recommended optimization
+## 推奨最適化
 
-- Ensure that you're using default value of `OptimizationMode` which is `MaxPerformance`. This is by far the most important setting, as using `MinMemoryUsage` value has dramatic effects on performance.
-- Enable server GC. Server GC can be immediately seen as being active by significant memory increase compared to workstation GC. This will spawn a GC thread for every CPU thread your machine has in order to perform GC operations in parallel with maximum speed.
-- If you can't afford memory increase due to server GC, consider tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** and/or **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** to achieve "the best of both worlds". However, if your memory can afford it, then it's better to keep it at default - server GC already tweaks itself during runtime and is smart enough to use less memory when your OS will truly need it.
+- `OptimizationMode` のデフォルト値が `MaxPerformance` であることを確認してください。 `MinMemoryUsage` を使用すると、パフォーマンスに劇的な影響を与えるため、これははるかに重要な設定です。
+- サーバGCを有効にする Server GCは、ワークステーションGCに比べてメモリが大幅に増加することによって即座にアクティブであると見なすことができます。 これにより、マシンが持っているCPUスレッドごとにGCスレッドが生成され、最高速度と並行してGC操作が実行されます。
+- サーバーGCのためにメモリを増やす余裕がない場合 **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** または **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)1 "両方の世界の最高"を達成するためにformat@@11</strong> を調整することを検討してください。 しかし、あなたのメモリがそれを買う余裕がある場合。 サーバーGCは実行時にすでに自分自身を微調整し、OSが本当に必要とするときにメモリを少なくするのに十分なスマートさを備えています。</li>
+</ul>
 
-Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+<p spaces-before="0">上記の推奨事項を適用すると、数百から数千の有効なボットでも高速に燃えるべき優れたASFパフォーマンスを得ることができます。 ASFが必要に応じてCPUパワー全体を使用できるため、CPUはボトルネックにならなくなり、必要な時間を最小限に抑えることができます。 次のステップは、CPUとRAMのアップグレード、または複数のサーバーとASFインスタンスにワークロードを分割することです。</p>

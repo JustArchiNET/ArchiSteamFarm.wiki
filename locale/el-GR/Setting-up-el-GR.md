@@ -1,198 +1,198 @@
-# Setting up
+# Ρύθμιση
 
-If you arrived here for the first time, welcome! We're very happy to see yet another traveler that is interested in our project, although bear in mind that with great power comes great responsibility - ASF is capable of doing a lot of different Steam-related things, but only as long as you **care enough to learn how to use it**. There is a steep learning curve involved here, and we expect from you to read the wiki in this regard, which explains in detail how everything operates.
+Αν φτάσατε εδώ για πρώτη φορά, καλωσορίσατε! Είμαστε πολύ χαρούμενοι που βλέπουμε έναν ακόμη ταξιδιώτη που ενδιαφέρεται για το έργο μας, αν και έχουμε κατά νου ότι με μεγάλη δύναμη έρχεται μεγάλη ευθύνη - ASF είναι σε θέση να κάνει πολλά διαφορετικά πράγματα που σχετίζονται με το Steam, but only as long as you **care enough to learn how to use it**. Υπάρχει μια απότομη καμπύλη μάθησης που εμπλέκεται εδώ, και αναμένουμε από εσάς να διαβάσετε το wiki από αυτή την άποψη, whichοι οποίες explainsεξηγεί in detailλεπτομέρεια how everything operatesλειτουργεί .
 
-If you're still here then it means that you endured our text above, which is nice. Unless you skipped over it, then you're going to have a **[bad time](https://www.youtube.com/watch?v=WJgt6m6njVw)** soon enough... Anyway, ASF is a console app, which means that the program itself doesn't have a friendly GUI that you're in general used to, at least out of the box. ASF was mainly supposed to be run on servers, so it acts as a service (daemon) and not a desktop app.
+Αν είστε ακόμα εδώ τότε αυτό σημαίνει ότι υπομένετε το παραπάνω κείμενό μας, το οποίο είναι ωραίο. Εκτός και αν το παραλείψατε, τότε θα έχετε έναν **[κακό χρόνο](https://www.youtube.com/watch?v=WJgt6m6njVw)** αρκετά σύντομα... Τέλος πάντων, το ASF είναι μια εφαρμογή κονσόλας, που σημαίνει ότι το ίδιο το πρόγραμμα δεν έχει ένα φιλικό GUI που είστε γενικά συνηθισμένος, τουλάχιστον έξω από το κουτί. Το ASF έπρεπε κυρίως να εκτελείται σε διακομιστές, έτσι λειτουργεί ως υπηρεσία (δαίμος) και όχι ως εφαρμογή για υπολογιστές.
 
-This however doesn't mean that you can't use it on your PC or using it is in some way more complicated than usual, nothing like that. ASF is a standalone program that doesn't need installation, and works out of the box right away, but requires configuration prior to becoming useful. Configuration is telling ASF what it should in fact do after you launch it. If you launch it without configuration, then ASF won't do anything, simple.
-
----
-
-## OS-specific setup
-
-In general, here is what we'll do in the next few minutes:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
-- Extract the archive into new location.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Launch ASF and see the magic.
-
-Sounds simple enough, right? So let's get through it.
+Αυτό όμως δεν σημαίνει ότι δεν μπορείτε να το χρησιμοποιήσετε στον υπολογιστή σας ή να το χρησιμοποιήσετε είναι με κάποιο τρόπο πιο περίπλοκο από το συνηθισμένο, τίποτα τέτοιο. Το ASF είναι ένα αυτόνομο πρόγραμμα που δεν χρειάζεται εγκατάσταση, και λειτουργεί από το κουτί αμέσως, αλλά απαιτεί διαμόρφωση πριν γίνει χρήσιμο. Η διαμόρφωση λέει στο ASF τι πρέπει στην πραγματικότητα να κάνει μετά την εκκίνησή του. Αν το εκκινήσετε χωρίς διαμόρφωση, τότε το ASF δεν θα κάνει τίποτα, απλό.
 
 ---
 
-### .NET prerequisites
+## Συγκεκριμένη ρύθμιση OS
 
-First step is ensuring that your OS can even launch ASF properly. ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Depending on whether you use Windows, Linux or macOS, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. This is our reference material that should be used, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read the full document.
+Σε γενικές γραμμές, εδώ είναι αυτό που θα κάνουμε στα επόμενα λεπτά:
+- Εγκαταστήστε **[.NET προαπαιτούμενα](#net-prerequisites)**.
+- Κατεβάστε το **[τελευταία έκδοση ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** στην κατάλληλη παραλλαγή για συγκεκριμένο OS.
+- Εξαγωγή του αρχείου σε νέα θέση.
+- **[Ρύθμιση Του ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- Εκκινήστε το ASF και δείτε τη μαγεία.
 
-It's perfectly normal that some (or even all) dependencies already exist on your system due to being installed by third-party software that you're using. Still, you should ensure that it's truly the case by running appropriate installer for your OS - without those dependencies ASF won't launch at all.
+Ακούγεται αρκετά απλό, σωστά? Ας περάσουμε λοιπόν από αυτό.
 
-Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF.
+---
+
+### .NET προαπαιτούμενα
+
+Το πρώτο βήμα είναι να διασφαλιστεί ότι το λειτουργικό σας σύστημα μπορεί ακόμη και να εκκινήσει το ASF σωστά. Το ASF είναι γραμμένο στο C#, βασισμένο στην πλατφόρμα .NET και μπορεί να απαιτήσει εγγενείς βιβλιοθήκες που δεν είναι διαθέσιμες στην πλατφόρμα σας ακόμα. Ανάλογα με το αν χρησιμοποιείτε Windows, Linux ή macOS, θα έχετε διαφορετικές απαιτήσεις, αν και όλοι τους αναφέρονται στο **[. ET προαπαιτούμενα](https://docs.microsoft.com/dotnet/core/install)** έγγραφο που θα πρέπει να ακολουθήσετε. Αυτό είναι το υλικό αναφοράς μας που πρέπει να χρησιμοποιηθεί, αλλά για λόγους απλότητας έχουμε επίσης αναλύσει όλα τα απαραίτητα πακέτα παρακάτω, έτσι δεν χρειάζεται να διαβάσετε το πλήρες έγγραφο.
+
+Είναι απολύτως φυσιολογικό κάποιες (ή ακόμα και όλες) εξαρτήσεις να υπάρχουν ήδη στο σύστημά σας λόγω της εγκατάστασης από λογισμικό τρίτων που χρησιμοποιείτε. Ακόμα, θα πρέπει να διασφαλίσετε ότι είναι πραγματικά η περίπτωση εκτελώντας κατάλληλο πρόγραμμα εγκατάστασης για το λειτουργικό σας σύστημα - χωρίς αυτές τις εξαρτήσεις το ASF δεν θα ξεκινήσει καθόλου.
+
+Λάβετε υπόψη ότι δεν χρειάζεται να κάνετε τίποτα άλλο για OS-ειδικά κτίρια, ειδικά την εγκατάσταση. ET SDK ή ακόμη και runtime, δεδομένου ότι το συγκεκριμένο πακέτο περιλαμβάνει όλα αυτά. Χρειάζεστε μόνο προαπαιτούμενα .NET (εξαρτήσεις) για να εκτελέσετε χρόνο εκτέλεσης .NET που περιλαμβάνονται στο ASF.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
-- It's highly recommended to ensure that all Windows updates are already installed. If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. You don't need to install them if your Windows is up-to-date.
+- **[Microsoft Visual C++ επανεισφερόμενη ενημέρωση](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** για 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** για 32-bit ή **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** για 64-bit ARM)
+- Συνιστάται ιδιαίτερα να διασφαλίσετε ότι όλες οι ενημερώσεις των Windows είναι ήδη εγκατεστημένες. Αν δεν τα έχετε ενεργοποιηθεί, τότε τουλάχιστον χρειάζεστε **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** και **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, αλλά ενδέχεται να χρειαστούν περισσότερες ενημερώσεις. Δεν χρειάζεται να τα εγκαταστήσετε αν τα Windows σας είναι ενημερωμένα.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
-Package names depend on the Linux distribution that you're using, we've listed the most common ones. You can obtain all of them with native package manager for your OS (such as `apt` for Debian or `yum` for CentOS).
+Τα ονόματα πακέτων εξαρτώνται από τη διανομή Linux που χρησιμοποιείτε, έχουμε απαριθμήσει τα πιο συνηθισμένα. Μπορείτε να τα αποκτήσετε όλα με τον native διαχειριστή πακέτων για το λειτουργικό σας σύστημα (όπως το `apt` για το Debian ή το `yum` για το CentOS).
 
-- `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
+- `ca-certificates` (τυπικά αξιόπιστα SSL πιστοποιητικά για τη δημιουργία συνδέσεων HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu72`)
+- `libicu` (`icu-libs`, τελευταία έκδοση για τη διανομή σας, για παράδειγμα `libicu72`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
-- `libstdc++6` (`libstdc++`, in version `5.0` or higher)
+- `libssl3` (`libssl`, `openssl-libs`, τελευταία έκδοση για τη διανομή σας, τουλάχιστον `1.1.X`)
+- `libstdc++6` (`libstdc++`, στην έκδοση `5.0` ή νεότερη)
 - `zlib1g` (`zlib`)
 
-At least a majority of those should be already natively available on your system. The minimal installation of Debian stable required only `libicu72`.
+Τουλάχιστον μια πλειοψηφία αυτών πρέπει να είναι ήδη διαθέσιμα εγγενώς στο σύστημά σας. Η ελάχιστη εγκατάσταση της σταθερής ζώνης του Debian απαιτούσε μόνο `libicu72`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- None for now, but you should have latest version of macOS installed, at least 12.0+
+- Καμία προς το παρόν, αλλά θα πρέπει να έχετε εγκατεστημένη την τελευταία έκδοση του macOS, τουλάχιστον 12. 0+
 
 ---
 
-### Downloading
+### Λήψη
 
-Since we have all required dependencies already, the next step is downloading **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF is available in many variants, but you're interested in package that matches your operating system and architecture. For example, if you're using `64`-bit `Win`dows, then you want `ASF-win-x64` package. For more information about available variants, visit **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section. ASF is also able to run on OSes that we're not building OS-specific package for, such as **32-bit Windows**, head over to **[generic setup](#generic-setup)** for that.
+Δεδομένου ότι έχουμε όλες τις απαιτούμενες εξαρτήσεις ήδη, το επόμενο βήμα είναι η λήψη **[τελευταία έκδοση ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. Το ASF είναι διαθέσιμο σε πολλές παραλλαγές, αλλά ενδιαφέρεστε για το πακέτο που ταιριάζει με το λειτουργικό σας σύστημα και την αρχιτεκτονική. Για παράδειγμα, αν χρησιμοποιείτε `64`bit `Win`dows, τότε θέλετε το πακέτο `ASF-win-x64`. For more information about available variants, visit **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section. Το ASF είναι επίσης σε θέση να τρέχει σε OSes που δεν χτίζουμε OS-συγκεκριμένο πακέτο για, όπως το **32-bit Windows**, κεφάλι πάνω στο **[γενική ρύθμιση](#generic-setup)** γι 'αυτό.
 
-![Assets](https://i.imgur.com/Ym2xPE5.png)
+![Ενεργητικό](https://i.imgur.com/Ym2xPE5.png)
 
-After download, start from extracting the zip file into its own folder. If you require specific tool for that, **[7-zip](https://www.7-zip.org)** will do it, but all standard utilities like `unzip` from Linux/macOS should work without problems as well.
+Μετά τη λήψη, ξεκινήστε από την εξαγωγή του αρχείου zip στο δικό του φάκελο. Αν χρειάζεστε συγκεκριμένο εργαλείο για αυτό, **[7-zip](https://www.7-zip.org)** θα το κάνει, αλλά όλα τα βασικά βοηθητικά προγράμματα όπως `αποσυμπιέστε` από το Linux/macOS θα πρέπει να λειτουργούν χωρίς προβλήματα.
 
-Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - ASF's auto-updates feature will delete all old and unrelated files when upgrading, which may lead to you losing anything unrelated you put in ASF directory. If you have any extra scripts or files that you want to use with ASF, put them in one folder above.
+Συνιστάται να αποσυμπιέζετε το ASF σε **τον δικό του κατάλογο** και όχι σε οποιονδήποτε υπάρχοντα κατάλογο που χρησιμοποιείτε ήδη για κάτι άλλο - η λειτουργία αυτόματων ενημερώσεων του ASF θα διαγράψει όλα τα παλιά και μη σχετιζόμενα αρχεία κατά την αναβάθμιση, που μπορεί να οδηγήσει σε απώλεια οτιδήποτε άσχετο βάζετε στον κατάλογο ASF. Αν έχετε επιπλέον σενάρια ή αρχεία που θέλετε να χρησιμοποιήσετε με το ASF, βάλτε τα σε ένα παραπάνω φάκελο.
 
-An example structure would look like this:
+Ένα παράδειγμα δομής θα μοιάζει κάπως έτσι:
 
 ```text
-C:\ASF (where you put your own things)
-    ├── ASF shortcut.lnk (optional)
-    ├── Config shortcut.lnk (optional)
-    ├── Commands.txt (optional)
-    ├── MyExtraScript.bat (optional)
-    ├── (...) (any other files of your choice, optional)
-    └── Core (dedicated to ASF only, where you extract the archive)
-         ├── ArchiSteamFarm(.exe)
-         ├── config
-         ├── logs
-         ├── plugins
-         └── (...)
+C:\ASF (όπου βάζετε τα δικά σας πράγματα)
+    1format@@2 ASF shortcut.lnk (προαιρετικό)
+    - Διαμόρφωση συντόμευσης. nk (προαιρετικό)
+    - Commands.txt (προαιρετικό)
+    - MyExtraScript.bat (προαιρετικό)
+    - (... (οποιοδήποτε άλλο αρχείο της επιλογής σας, προαιρετικό)
+    - Πυρήνας (αφιερωμένο μόνο στο ASF, όπου μπορείτε να εξαγάγετε το αρχείο)
+         ; ArchiSteamFarm(. xe)
+         śconfig
+         "logs
+         "plugins
+         "; (...)
 ```
 
 ---
 
 ### Παραμετροποίηση
 
-We're now ready to do the very last step, the configuration. This is by far the most complicated step, since it involves a lot of new information you're not familiar with yet, so we'll try to provide some easy to understand examples and simplified explanation here.
+Τώρα είμαστε έτοιμοι να κάνουμε το τελευταίο βήμα, τις ρυθμίσεις. Αυτό είναι μακράν το πιο περίπλοκο βήμα, δεδομένου ότι περιλαμβάνει πολλές νέες πληροφορίες που δεν είστε εξοικειωμένοι ακόμα, έτσι θα προσπαθήσουμε να παρέχουμε κάποια εύκολο να κατανοήσουμε παραδείγματα και απλοποιημένη εξήγηση εδώ.
 
-First and foremost, there is **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page that explains **everything** that relates to configuration, but it's a massive amount of new information, a lot of which we don't need to know right away. Instead, we'll teach you how to get the information you're actually looking for.
+Πρώτα και κύρια, υπάρχει η σελίδα **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** που εξηγεί **τα πάντα** που σχετίζονται με τη διαμόρφωση, αλλά είναι ένα τεράστιο ποσό νέων πληροφοριών, πολλά από τα οποία δεν χρειάζεται να γνωρίζουμε αμέσως. Αντ 'αυτού, θα σας διδάξουμε πώς να πάρετε τις πληροφορίες που πραγματικά ψάχνετε.
 
-ASF configuration can be done in at least three ways - through our web config generator, ASF-ui or manually. This is explained in-depth in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, so refer to that if you want more detailed information. We'll use web config generator as a starting point.
+Η διαμόρφωση ASF μπορεί να γίνει με τουλάχιστον τρεις τρόπους - μέσω της γεννήτριας διαμόρφωσης ιστού, ASF-ui ή χειροκίνητα. Αυτό εξηγείται σε βάθος στην ενότητα **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , οπότε ανατρέξτε σε αυτό αν θέλετε πιο λεπτομερείς πληροφορίες. Θα χρησιμοποιήσουμε τη γεννήτρια ρυθμίσεων ιστού ως σημείο εκκίνησης.
 
-Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser, you'll need to have javascript enabled in case you manually disabled it. We recommend Chrome or Firefox, but it should work on all most popular browsers.
+Μεταβείτε στη σελίδα **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** με το αγαπημένο σας πρόγραμμα περιήγησης, θα πρέπει να έχετε ενεργοποιημένη την javascript σε περίπτωση που την απενεργοποιήσετε χειροκίνητα. Σας συνιστούμε Chrome ή Firefox, αλλά θα πρέπει να λειτουργεί με όλα τα πιο δημοφιλή προγράμματα περιήγησης.
 
 Μετά το άνοιγμα της σελίδας, μεταβείτε στην καρτέλα "Bot". Τώρα θα πρέπει να δείτε μια σελίδα παρόμοια με αυτή που ακολουθεί:
 
 ![Bot tab](https://i.imgur.com/aF3k8Rg.png)
 
-If by any chance the version of ASF that you've just downloaded is older than what config generator is set to use by default, simply choose your ASF version from the dropdown menu. This can happen as the config generator can be used for generating configs to newer (pre-release) ASF versions that weren't marked as stable yet. You've downloaded latest stable release of ASF that is verified to work reliably.
+Αν κατά πάσα πιθανότητα η έκδοση του ASF που μόλις έχετε κατεβάσει είναι παλαιότερη από ό, τι η γεννήτρια ρυθμίσεων έχει οριστεί να χρησιμοποιεί από προεπιλογή, απλά επιλέξτε την έκδοση ASF από το αναπτυσσόμενο μενού. Αυτό μπορεί να συμβεί καθώς η γεννήτρια ρυθμίσεων μπορεί να χρησιμοποιηθεί για τη δημιουργία ρυθμίσεων σε νεότερες (προ-απελευθερωτικές) εκδόσεις ASF που δεν ήταν ακόμα χαρακτηρισμένες ως σταθερές. Έχετε κατεβάσει την τελευταία σταθερή έκδοση του ASF που επαληθεύεται για να λειτουργήσει αξιόπιστα.
 
-Start from putting name for your bot into the field highlighted as red. This can be any name you'd like to use, such as your nickname, account name, a number, or anything else. There is only one word that you can't use, `ASF`, as that keyword is reserved for global config file. In addition to that your bot name can't start with a dot (ASF intentionally ignores those files). We also recommend that you avoid using spaces, you can use `_` as a word separator if needed.
+Ξεκινήστε από την τοποθέτηση ονόματος για το bot σας στο πεδίο τονισμένο ως κόκκινο. Αυτό μπορεί να είναι οποιοδήποτε όνομα θέλετε να χρησιμοποιήσετε, όπως το ψευδώνυμό σας, το όνομα λογαριασμού, έναν αριθμό ή οτιδήποτε άλλο. Υπάρχει μόνο μία λέξη που δεν μπορείτε να χρησιμοποιήσετε, `ASF`, καθώς αυτή η λέξη-κλειδί προορίζεται για καθολικό αρχείο ρυθμίσεων. Εκτός από αυτό το όνομα του bot δεν μπορεί να ξεκινήσει με μια τελεία (ASF εσκεμμένα αγνοεί αυτά τα αρχεία). Σας συνιστούμε επίσης να αποφύγετε τη χρήση κενών, μπορείτε να χρησιμοποιήσετε το `_` ως διαχωριστικό λέξεων αν χρειαστεί.
 
-After you decided about your name, change `Enabled` switch to be on, this defines whether your bot is supposed to be started by ASF automatically after launch (of the program).
+Αφού αποφασίσετε για το όνομά σας, αλλάξτε `Ενεργοποιημένο` για να είναι ενεργοποιημένη, αυτό καθορίζει αν το bot σας υποτίθεται ότι θα εκκινηθεί αυτόματα από το ASF μετά την έναρξη (του προγράμματος).
 
-Now you can decide upon two things:
-- You can put your login in `SteamLogin` field and your password in `SteamPassword` field
-- Or you can leave them empty
+Τώρα μπορείτε να αποφασίσετε για δύο πράγματα:
+- Μπορείς να βάλεις το πεδίο `SteamLogin` και τον κωδικό σου στο πεδίο `SteamPassword`
+- Ή μπορείτε να τους αφήσετε κενό
 
-Doing the first thing will allow ASF to automatically use your account credentials during startup, so you won't need to input them manually each time ASF needs them. You can however decide to omit them, in which case they're not being saved, so ASF won't be able to automatically start without your help and you'll need to input them during runtime.
+Κάνοντας το πρώτο πράγμα θα επιτρέψει στο ASF να χρησιμοποιεί αυτόματα τα διαπιστευτήρια του λογαριασμού σας κατά την εκκίνηση, έτσι δεν θα χρειαστεί να τους εισάγετε χειροκίνητα κάθε φορά που το ASF τους χρειάζεται. Μπορείτε, ωστόσο, να αποφασίσετε να τους παραλείψετε, σε ποια περίπτωση δεν σώζονται, ώστε το ASF να μην μπορεί να ξεκινήσει αυτόματα χωρίς τη βοήθειά σας και θα πρέπει να τα εισάγετε κατά τη διάρκεια του χρόνου εκτέλεσης.
 
-ASF requires your login credentials because it includes its own implementation of Steam client and needs the same details to log in as the one that you use yourself. Your login credentials are not saved anywhere but on your PC in ASF `config` directory only, our web config generator is client-based which means that the code is run locally in your browser to generate valid ASF configs, without details you're inputting ever leaving your PC in the first place, so there is no need to worry about any possible sensitive data leak. Still, if you for whatever reason don't want to put your credentials there, we understand that, and you can put them manually later in generated files, or omit them entirely and put them only in ASF command prompt. More on security matter can be found in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section.
+Το ASF απαιτεί τα διαπιστευτήριά σας επειδή περιλαμβάνει τη δική του εφαρμογή του Steam και χρειάζεται τις ίδιες λεπτομέρειες για να συνδεθείτε με αυτό που χρησιμοποιείτε τον εαυτό σας. Τα διαπιστευτήρια σύνδεσής σας δεν αποθηκεύονται πουθενά, αλλά στον υπολογιστή σας μόνο στον κατάλογο ASF `config` , η γεννήτρια ρυθμίσεων ιστού μας βασίζεται σε υπολογιστή-πελάτη, πράγμα που σημαίνει ότι ο κώδικας εκτελείται τοπικά στο πρόγραμμα περιήγησής σας για να δημιουργήσει έγκυρες ρυθμίσεις ASF, χωρίς λεπτομέρειες εισάγετε ποτέ αφήνοντας τον υπολογιστή σας στην πρώτη θέση, οπότε δεν υπάρχει λόγος να ανησυχείτε για πιθανή διαρροή ευαίσθητων δεδομένων. Ακόμα, αν για οποιονδήποτε λόγο δεν θέλετε να βάλετε τα διαπιστευτήριά σας εκεί, το καταλαβαίνουμε αυτό, and you can put them manually later in generated files, or omit them entirely and put them only in ASF command prompt. Περισσότερα για την ασφάλεια μπορεί να βρεθεί στην ενότητα **[διαμόρφωση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
 
-You can also decide to leave just one field empty, such as `SteamPassword`, ASF will then be able to use your login automatically, but will still ask for password (similar to Steam Client). If you're using Steam parental to unlock the account, you'll need to put it into `SteamParentalCode` field.
+Μπορείτε επίσης να αποφασίσετε να αφήσετε ένα μόνο πεδίο κενό, όπως το `SteamPassword`, Το ASF θα μπορεί στη συνέχεια να χρησιμοποιεί αυτόματα τη σύνδεσή σας, αλλά θα εξακολουθεί να ζητά κωδικό πρόσβασης (παρόμοιο με το Steam Client). Αν χρησιμοποιείτε το Steam γονικό για να ξεκλειδώσετε το λογαριασμό, θα πρέπει να το βάλετε στο πεδίο `SteamParentalCode`.
 
-After the decision and optional details, your web page will now look similar to the one below:
+Μετά την απόφαση και προαιρετικές λεπτομέρειες, η ιστοσελίδα σας θα φαίνεται τώρα παρόμοια με αυτή που ακολουθεί:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
-You can now hit "download" button and our web config generator will generate new `json` file based on your chosen name. Save that file into `config` directory which is located in the folder where you've extracted our zip file in the previous step.
+Τώρα μπορείτε να πατήσετε το κουμπί "λήψη" και η γεννήτρια διαμόρφωσης ιστού θα δημιουργήσει νέο αρχείο `json` με βάση το όνομα που επιλέξατε. Αποθηκεύστε αυτό το αρχείο στον κατάλογο `config` που βρίσκεται στο φάκελο όπου έχετε εξαγάγει το αρχείο zip στο προηγούμενο βήμα.
 
-Your `config` directory will now look like this:
+Ο κατάλογος `config` θα μοιάζει τώρα κάπως έτσι:
 
-![Structure 2](https://i.imgur.com/crWdjcp.png)
+![Δομή 2](https://i.imgur.com/crWdjcp.png)
 
-Congratulations! You've just finished the very basic ASF bot configuration. We'll extend this shortly, for now this is everything that you need.
+Συγχαρητήρια! Μόλις ολοκληρώσατε την πολύ βασική διαμόρφωση του ASF bot. Θα επεκτείνουμε αυτό σύντομα, προς το παρόν είναι όλα όσα χρειάζεστε.
 
 ---
 
-### Running ASF
+### Τρέξιμο ASF
 
-You're now ready to launch the program for the first time. Simply double-click `ArchiSteamFarm` binary in ASF directory. You can also start it from the console.
+Τώρα είστε έτοιμοι να ξεκινήσετε το πρόγραμμα για πρώτη φορά. Απλά κάντε διπλό κλικ στο δυαδικό `ArchiSteamFarm` στον κατάλογο ASF. Μπορείτε επίσης να το ξεκινήσετε από την κονσόλα.
 
-After doing so, assuming you installed all required dependencies in the first step, ASF should launch properly, notice your first bot (if you didn't forget to put generated config in `config` directory), and attempt to log in:
+Αφού το κάνετε, υποθέτοντας ότι έχετε εγκαταστήσει όλες τις απαιτούμενες εξαρτήσεις στο πρώτο βήμα, το ASF θα πρέπει να ξεκινήσει σωστά, παρατηρήσετε το πρώτο σας bot (αν δεν ξεχάσετε να βάλετε το παραγόμενο config στον κατάλογο `config` , και προσπαθήστε να συνδεθείτε:
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-If you supplied `SteamLogin` and `SteamPassword` for ASF to use, you'll be asked for your SteamGuard token only (e-mail, 2FA or none, depending on your Steam settings). If you didn't, you'll also be asked for your Steam login and password.
+Αν δώσατε `SteamLogin` και `SteamPassword` για χρήση του ASF, θα ερωτηθείτε μόνο για το token SteamGuard σας (e-mail, 2FA ή κανένα, ανάλογα με τις ρυθμίσεις Steam σας). Αν δεν το κάνατε, θα σας ζητηθεί επίσης η σύνδεση και ο κωδικός πρόσβασής σας στο Steam.
 
-Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff ASF is programmed to do, including actions it'll take in your name, such as joining our Steam group.
+Τώρα θα ήταν μια καλή στιγμή να αναθεωρήσουμε την ενότητα **[απομακρυσμένη επικοινωνία](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** αν ανησυχείτε για τα πράγματα ASF έχει προγραμματιστεί να κάνει, συμπεριλαμβανομένων των ενεργειών που θα λάβει στο όνομά σας, όπως η συμμετοχή στην ομάδα Steam.
 
-After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't change as of now:
+Αφού περάσετε από την αρχική πύλη σύνδεσης, υποθέτοντας ότι τα στοιχεία σας είναι σωστά, θα συνδεθείτε με επιτυχία, και το ASF θα ξεκινήσει τη γεωργία χρησιμοποιώντας προεπιλεγμένες ρυθμίσεις που δεν έχετε αλλάξει από τώρα:
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-This proves that ASF is now successfully doing its job on your account, so you can now minimize the program and do something else. After enough of time (depending on **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), you'll see Steam trading cards slowly being dropped. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
+Αυτό αποδεικνύει ότι η ASF κάνει τώρα επιτυχώς τη δουλειά της στο λογαριασμό σας, ώστε να μπορείτε τώρα να ελαχιστοποιήσετε το πρόγραμμα και να κάνετε κάτι άλλο. Μετά από αρκετό χρόνο (ανάλογα με την απόδοση **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), θα δείτε τις κάρτες συναλλαγών Steam να πέφτουν αργά. Φυσικά, για να συμβεί αυτό, θα πρέπει να έχετε έγκυρα παιχνίδια στο αγρόκτημα, δείχνει ως "μπορείτε να πάρετε X περισσότερες πτώσεις καρτών από το να παίξετε αυτό το παιχνίδι" στη σελίδα **[badges σελίδα](https://steamcommunity.com/my/badges)** - αν δεν υπάρχουν παιχνίδια στο αγρόκτημα, τότε το ASF θα δηλώσει ότι δεν υπάρχει τίποτα να κάνει, όπως αναφέρεται στο **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
 
-This concludes our very basic setting up guide. You can now decide whether you want to configure ASF further, or let it do its job in default settings. We'll cover a few more basic details, then leave you entire wiki for discovery.
-
----
-
-### Extended configuration
-
-#### Farming several accounts at once
-
-ASF supports farming more than one account at a time, which is its primary function. You can add more accounts to ASF by generating more bot config files, in exactly the same way as you've generated your first one just a few minutes ago. You need to ensure only two things:
-
-- Unique bot name, if you already have your first bot named "MainAccount", you can't have another one with the same name.
-- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if using Steam parental settings)
-
-In other words, simply jump to configuration again and do exactly the same, just for your second or third account. Remember to use unique names for all of your bots.
+Ολοκληρώνεται ο πολύ βασικός μας οδηγός δημιουργίας. Τώρα μπορείτε να αποφασίσετε αν θέλετε να ρυθμίσετε το ASF περαιτέρω ή να το αφήσετε να κάνει την εργασία του στις προεπιλεγμένες ρυθμίσεις. Θα καλύψουμε μερικές ακόμα βασικές λεπτομέρειες, στη συνέχεια θα σας αφήσουμε ολόκληρο το wiki για ανακάλυψη.
 
 ---
 
-#### Changing settings
+### Εκτεταμένη διαμόρφωση
 
-You change existing settings in exactly the same way - by generating a new config file. If you didn't close our web config generator yet, click on "toggle advanced settings" and see what is there for you to discover. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+#### Γεωργία αρκετών λογαριασμών ταυτόχρονα
 
-So let's do that, if you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+Το ASF υποστηρίζει περισσότερες από μία γεωργικές εκμεταλλεύσεις σε μια χρονική στιγμή, η οποία είναι η κύρια λειτουργία του. Μπορείτε να προσθέσετε περισσότερους λογαριασμούς στο ASF δημιουργώντας περισσότερα αρχεία ρυθμίσεων bot, με τον ίδιο ακριβώς τρόπο που δημιουργήσατε το πρώτο σας μόλις πριν από λίγα λεπτά. Πρέπει να εξασφαλίσετε μόνο δύο πράγματα:
 
-![Steam](https://i.imgur.com/1VCDrGC.png)
+- Μοναδικό όνομα bot, αν έχετε ήδη το πρώτο σας bot με το όνομα "MainAccount", δεν μπορείτε να έχετε άλλο ένα με το ίδιο όνομα.
+- Έγκυρα στοιχεία σύνδεσης, όπως `SteamLogin`, `SteamPassword` και `SteamParentalCode` (αν χρησιμοποιείτε τις γονικές ρυθμίσεις Steam
 
-Let's change that then. Toggle advanced settings in web config generator and find `CustomGamePlayedWhileFarming`. Once you do that, put your own custom text there that you want to display, such as "Idling cards":
+Με άλλα λόγια, απλά άλμα για να ρυθμίσετε ξανά και να κάνετε ακριβώς το ίδιο, μόνο για τον δεύτερο ή τρίτο λογαριασμό σας. Θυμηθείτε να χρησιμοποιήσετε μοναδικά ονόματα για όλα τα bots σας.
+
+---
+
+#### Αλλαγή ρυθμίσεων
+
+Αλλάζετε τις υπάρχουσες ρυθμίσεις με τον ίδιο ακριβώς τρόπο - δημιουργώντας ένα νέο αρχείο ρυθμίσεων. Αν δεν κλείσατε ακόμα τη γεννήτρια ρυθμίσεων ιστού, κάντε κλικ στο "εναλλαγή ρυθμίσεων για προχωρημένους" και δείτε τι υπάρχει για να ανακαλύψετε. Για αυτό το σεμινάριο θα αλλάξουμε τη ρύθμιση `CustomGamePlayedWhileFarming` , το οποίο σας επιτρέπει να ορίσετε προσαρμοσμένο όνομα που θα εμφανίζεται όταν ASF είναι γεωργία, αντί να εμφανίζει πραγματικό παιχνίδι.
+
+Ας το κάνουμε, αν τρέξετε το ASF και αρχίσετε να καλλιεργείτε, στις προεπιλεγμένες ρυθμίσεις θα δείτε ότι ο λογαριασμός σας στο Steam είναι μέσα στο παιχνίδι τώρα:
+
+![Ατμός](https://i.imgur.com/1VCDrGC.png)
+
+Ας το αλλάξουμε τότε. Εναλλαγή προηγμένων ρυθμίσεων στη γεννήτρια ρυθμίσεων ιστού και εύρεση `CustomGamePlayedWhileFarming`. Μόλις το κάνετε αυτό, βάλτε το δικό σας προσαρμοσμένο κείμενο εκεί που θέλετε να εμφανίσετε, όπως "Idling cards":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-Now download the new config file in exactly the same way, then **overwrite** your old config file with new one. You can also delete your old config file and put new one in its place of course.
+Τώρα κατεβάστε το νέο αρχείο ρυθμίσεων με τον ίδιο ακριβώς τρόπο, στη συνέχεια **αντικαταστήστε το** παλιό αρχείο config με ένα νέο. Μπορείτε επίσης να διαγράψετε το παλιό αρχείο config σας και να βάλετε νέο στη θέση του φυσικά.
 
-Once you do that and start ASF again, you'll notice that ASF now displays your custom text in previous place:
+Μόλις το κάνετε αυτό και ξεκινήστε το ASF ξανά, θα παρατηρήσετε ότι το ASF εμφανίζει τώρα το προσαρμοσμένο σας κείμενο σε προηγούμενο τόπο:
 
-![Steam 2](https://i.imgur.com/vZg0G8P.png)
+![Ατμός 2](https://i.imgur.com/vZg0G8P.png)
 
-This confirms that you've successfully edited your config. In exactly the same way you can change global ASF properties, by switching from bot tab to "ASF" tab, downloading generated `ASF.json` config file and putting it in your `config` directory.
+Αυτό επιβεβαιώνει ότι έχετε επεξεργαστεί επιτυχώς τις ρυθμίσεις σας. Με τον ίδιο ακριβώς τρόπο μπορείτε να αλλάξετε τις καθολικές ιδιότητες του ASF, αλλάζοντας την καρτέλα bot στην καρτέλα "ASF", κάνοντας λήψη του `ASF. son` config file and put it in your `config` directory.
 
-Editing your ASF configs can be done much easier by using our ASF-ui frontend, which will be explained further below.
+Η επεξεργασία των ρυθμίσεων ASF μπορεί να γίνει πολύ πιο εύκολα χρησιμοποιώντας την πρόσοψη ASF-ui, η οποία θα εξηγηθεί περαιτέρω παρακάτω.
 
 ---
 
 #### Χρήση ASF-ui
 
-ASF is a console app and doesn't include a graphical user interface. However, we're actively working on **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend to our IPC interface, which can be a very decent and user-friendly way to access various ASF features.
+Το ASF είναι μια εφαρμογή κονσόλας και δεν περιλαμβάνει μια γραφική διεπαφή χρήστη. Ωστόσο, εργαζόμαστε ενεργά σε **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend στη διεπαφή IPC, που μπορεί να είναι ένας πολύ αξιοπρεπής και φιλικός προς το χρήστη τρόπος πρόσβασης σε διάφορα χαρακτηριστικά του ASF.
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option. Once you launch ASF, you should be able to confirm that it properly started the IPC interface automatically:
+Για να χρησιμοποιήσετε το ASF-ui, θα πρέπει να έχετε `IPC` ενεργοποιημένη, η οποία είναι η προεπιλεγμένη επιλογή. Μόλις εκκινήσετε το ASF, θα πρέπει να είστε σε θέση να επιβεβαιώσετε ότι ξεκίνησε σωστά τη διεπαφή IPC αυτόματα:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-You can access ASF's IPC interface under **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. You can use ASF-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Feel free to take a look around in order to find out all ASF-ui functionalities.
+Μπορείτε να αποκτήσετε πρόσβαση στο IPC του ASF κάτω από το σύνδεσμο **[αυτού του συνδέσμου](http://localhost:1242)** , αρκεί το ASF να τρέχει, από τον ίδιο υπολογιστή. Μπορείτε να χρησιμοποιήσετε το ASF-ui για διάφορους σκοπούς, π.χ. επεξεργασία των αρχείων ρύθμισης εντός ή αποστολή εντολών **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Μη διστάσετε να ρίξετε μια ματιά γύρω για να μάθετε όλες τις λειτουργίες ASF-ui.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -200,30 +200,30 @@ You can access ASF's IPC interface under **[this](http://localhost:1242)** link,
 
 ### Σύνοψη
 
-You've successfully set up ASF to use your Steam accounts and you've already customized it to your liking a little. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and found out that ASF actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what ASF has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. If you want to learn everything about ASF and how it can make your life easier, head over to the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. If you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** to our cause. In any case, have fun!
+Έχετε ρυθμίσει με επιτυχία το ASF για να χρησιμοποιήσετε τους λογαριασμούς Steam σας και το έχετε ήδη προσαρμόσει λίγο με τις προτιμήσεις σας. Αν ακολουθήσατε ολόκληρο τον οδηγό μας, τότε καταφέρατε επίσης να tweak ASF μέσω ASF-ui διεπαφή μας και ανακάλυψε ότι ASF έχει πραγματικά μια GUI κάποιου είδους. Τώρα είναι μια καλή στιγμή να διαβάσετε ολόκληρη την ενότητα **[της διαμόρφωσης](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** για να μάθετε τι πραγματικά κάνουν όλες αυτές οι διαφορετικές ρυθμίσεις, και τι έχει να προσφέρει η ASF. Αν έχετε σκοντάψει σε κάποιο θέμα ή έχετε κάποια γενική ερώτηση, διαβάστε τις Συχνές Ερωτήσεις **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** , οι οποίες πρέπει να καλύπτουν όλους, ή τουλάχιστον μια μεγάλη πλειοψηφία των ερωτήσεων που μπορεί να έχετε. Αν θέλετε να μάθετε τα πάντα για το ASF και πώς μπορεί να κάνει τη ζωή σας ευκολότερη, κεφάλι πάνω στο υπόλοιπο του **[wiki μας](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Αν ανακαλύψατε το πρόγραμμά μας να είναι χρήσιμο για εσάς και εκτιμάτε τον τεράστιο όγκο εργασίας που τοποθετήθηκε σε αυτό, μπορείτε επίσης να σκεφτείτε μια δωρεά **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** για τον σκοπό μας. Σε κάθε περίπτωση, διασκεδάστε!
 
 ---
 
-## Generic setup
+## Γενική ρύθμιση
 
-This setup is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, they also come with additional benefits.
+Αυτή η ρύθμιση είναι για προχωρημένους χρήστες που θέλουν να ρυθμίσουν το ASF για να τρέξουν στην παραλλαγή **[γενικού](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)**. Ενώ είναι πιο ενοχλητικό στη χρήση από ό, τι **[OS-συγκεκριμένες παραλλαγές](#os-specific-setup)**, έρχονται επίσης με πρόσθετα οφέλη.
 
-You want to use `generic` variant mainly in those situations (but of course you can use it regardless):
-- When you're using OS that we don't build OS-specific package for (such as 32-bit Windows)
-- When you already have .NET Runtime/SDK, or want to install and use one
-- When you want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
-- When you want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+Θέλετε να χρησιμοποιήσετε την παραλλαγή `γενικής μορφής` κυρίως σε αυτές τις περιπτώσεις (αλλά φυσικά μπορείτε να την χρησιμοποιήσετε σχετικά):
+- Όταν χρησιμοποιείτε λειτουργικό σύστημα για το οποίο δεν κατασκευάζουμε συγκεκριμένο πακέτο OS-για (όπως τα Windows 32-bit)
+- Όταν έχετε ήδη .NET Runtime/SDK, ή θέλετε να εγκαταστήσετε και να χρησιμοποιήσετε ένα
+- Όταν θέλετε να ελαχιστοποιήσετε το μέγεθος δομής ASF και το αποτύπωμα μνήμης με το χειρισμό των απαιτήσεων runtime τον εαυτό σας
+- Όταν θέλετε να χρησιμοποιήσετε ένα προσαρμοσμένο **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** το οποίο απαιτεί μια `γενική ρύθμιση` του ASF για να τρέξει σωστά (λόγω ελλείψεων εγγενών εξαρτήσεων)
 
-However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, ASF won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+Ωστόσο, να έχετε κατά νου ότι είστε υπεύθυνος για .NET runtime σε αυτή την περίπτωση. Αυτό σημαίνει ότι αν το .NET SDK σας (runtime) δεν είναι διαθέσιμο, ξεπερασμένο ή σπασμένο, το ASF δεν θα λειτουργήσει. Αυτός είναι ο λόγος για τον οποίο δεν συνιστούμε αυτή τη ρύθμιση για casual χρήστες, δεδομένου ότι τώρα πρέπει να βεβαιωθείτε ότι σας. Το ET SDK (runtime) ταιριάζει με τις απαιτήσεις του ASF και μπορεί να τρέξει το ASF, σε αντίθεση με το **us** εξασφαλίζοντας ότι μας . ET runtime ομαδοποιείται με ASF μπορεί να το κάνει.
 
-For `generic` package, you can follow entire OS-specific guide above, with two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Everything else is exactly the same.
+Για το πακέτο `generic` , μπορείτε να ακολουθήσετε ολόκληρο τον παραπάνω ειδικό οδηγό OS, με δύο μικρές αλλαγές. Εκτός από την εγκατάσταση .NET προαπαιτούμενα, θέλετε επίσης να εγκαταστήσετε .NET SDK, και αντί να έχετε OS-συγκεκριμένο `ArchiSteamFarm(. xe)` εκτελέσιμο αρχείο, τώρα έχετε ένα γενικό `ArchiSteamFarm.dll` μόνο δυαδικό Οτιδήποτε άλλο είναι ακριβώς το ίδιο.
 
 Με επιπλέον βήματα:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core and .NET runtimes) appropriate for your OS. You most likely want to use an installer. Refer to **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** if you're not sure which version to install.
-- Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in `generic` variant.
-- Extract the archive into new location.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Launch ASF by either using a helper script or executing `dotnet /path/to/ArchiSteamFarm.dll` manually from your favourite shell.
+- Εγκαταστήστε **[.NET προαπαιτούμενα](#net-prerequisites)**.
+- Εγκαταστήστε **[.NET SDK](https://www.microsoft.com/net/download)** (ή τουλάχιστον ASP.NET Core και .NET runtimes) κατάλληλα για το λειτουργικό σας σύστημα. Πιθανότατα θέλετε να χρησιμοποιήσετε ένα πρόγραμμα εγκατάστασης. Ανατρέξτε στις απαιτήσεις εκτέλεσης **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** αν δεν είστε σίγουροι για την έκδοση που θα εγκαταστήσετε.
+- Κατεβάστε το **[τελευταία έκδοση ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** σε `γενική παραλλαγή`.
+- Εξαγωγή του αρχείου σε νέα θέση.
+- **[Ρύθμιση Του ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- Εκκινήστε το ASF είτε χρησιμοποιώντας ένα βοηθητικό σενάριο είτε εκτελώντας το `dotnet /path/to/ArchiSteamFarm.dll` χειροκίνητα από το αγαπημένο σας κέλυφος.
 
-Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. You can use them if you don't want to execute `dotnet` command manually. Obviously helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. Helper scripts are entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually.
+Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. Μπορείτε να τα χρησιμοποιήσετε αν δεν θέλετε να εκτελέσετε την εντολή `dotnet` με μη αυτόματο τρόπο. Προφανώς βοηθός σενάρια δεν θα λειτουργήσει αν δεν εγκαταστήσετε . ET SDK και δεν διαθέτετε εκτελέσιμο `dotnet` στο `PATH`. Τα σενάρια βοήθειας είναι εντελώς προαιρετικά για χρήση, μπορείτε πάντα να κάνετε `dotnet /path/to/ArchiSteamFarm.dll` με μη αυτόματο τρόπο.

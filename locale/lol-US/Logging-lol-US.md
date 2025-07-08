@@ -71,9 +71,9 @@ AS PART OV ASF INTEGRASHUN, ASF ALSO INCLUDEZ SUPPORT 4 ADDISHUNAL ASF NLOG LOGG
 
 ## EXAMPLEZ
 
-Examples below show you how you can customize logging to your liking.
+EXAMPLEZ BELOW SHOW U HOW U CAN CUSTOMIZE LOGGIN 2 UR LIKIN.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. R INITIAL `NLog.config` WILL LOOK LIEK DIS:
+AS STARTR WE WILL USE **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** TARGET ONLY. R INITIAL `NLog.config` WILL LOOK LIEK DIS:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ TEH EXPLANASHUN OV ABOOV CONFIG IZ RATHR SIMPLE - WE DEFINE WAN **LOGGIN TARGET*
 
 IF U START ASF WIF ABOOV `NLog.config` NAO, ONLY `ColoredConsole` TARGET WILL BE ACTIV, AN ASF WONT RITE 2 `File`, REGARDLES OV HARDCODD ASF NLOG CONFIGURASHUN.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+SINCE WE DIDNT DEFINE LOT OV PROPERTIEZ, SUCH AS `layout`, IT WUZ INITIALIZD 2 DEFAULT BUILT-IN VALUE, IN DIS CASE `${longdate}|${level:uppercase=true}|${logger}|${message}`. WE CAN CUSTOMIZE IT, 4 EXAMPLE BY LOGGIN MESAGE ONLY:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>

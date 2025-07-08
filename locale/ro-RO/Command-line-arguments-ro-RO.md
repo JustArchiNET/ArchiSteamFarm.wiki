@@ -86,7 +86,11 @@ Datorită naturii acestei proprietăți, este posibilă și setarea cheii de cri
 
 ---
 
-`--no-restart` - acest comutator este folosit în principal de containere **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** şi forţează `AutoRepornire` să fie `false`. În afară de cazul în care ai o nevoie particulară, ar trebui să configurezi direct proprietatea `AutoRestart` în configurația ta. Acest comutator există pentru ca scriptul nostru Docker să nu fie nevoit să modifice configurația ta globală pentru a o adapta la propriul său mediu. Desigur, dacă rulați ASF într-un script, puteți folosi acest comutator (altfel sunteți mai bine cu proprietatea configurării globale).
+`--no-restart` - în mod implicit ASF urmează **[`AutoRepornire`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** proprietatea de configurare, pe care îl puteți utiliza pentru a specifica dacă repornirea este permisă atunci când este necesar. Unele soluții pe care le oferim preluarea gestionării proceselor și sunt incompatibile în mod explicit cu funcția de repornire automată a ASF, cum ar fi rularea ASF în `docker` sau `systemd`, întrucât acestea necesită doar ieșirea din proces, deoarece este responsabilitatea lor de a reporni procesul ulterior, în cazul în care se consideră necesar. Deoarece editarea configurației arbitrare nu este căutată din experiența utilizatorului, acest comutator pur și simplu suprascrie proprietatea dvs. `AutoRestart` prin inițializarea explicită la `false`, chiar dacă ai specificat altfel în config. (Automatic Translation) Datorită acestui fapt, ASF poate fi informat în prealabil cu privire la funcționarea într-un astfel de mediu; fără o cerință de a furniza un fișier compatibil `AutoRestart: fișier de configurare` fals.
+
+În plus față de cele de mai sus, `--no-restart`, contrar `AutoReart: false`, îți va interzice, de asemenea, să folosești comanda `reporniți comanda` sau să emiteți în alt mod procesul ASF pentru a reporni deoarece comutatorul declară explicit că nu este compatibil cu astfel de configurări, în timp ce proprietatea `AutoReart` specifică doar comportamentul implicit.
+
+În mod normal poți (și ar trebui) să controlezi comportamentul explicat aici în fișierul de configurare, deși dacă rulați ASF într-un script personalizat sau într-un alt mediu similar, poate doriți să faceți uz de acest întrerupător, care va interzice ASF să se repornească.
 
 ---
 

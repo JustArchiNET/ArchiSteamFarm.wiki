@@ -1,172 +1,172 @@
 # Docker
 
-ASF is available as **[docker container](https://www.docker.com/what-container)**. Our docker packages are currently available on **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** as well as **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
+ASF este disponibil ca **[recipient docker](https://www.docker.com/what-container)**. Pachetele noastre de andocare sunt disponibile în prezent pe **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** precum şi **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**.
 
-It's important to note that running ASF in Docker container is considered **advanced setup**, which is **not needed** for vast majority of users, and typically gives **no advantages** over container-less setup. If you're considering Docker as a solution for running ASF as a service, for example making it start automatically with your OS, then you should consider reading **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** section instead and set up a proper `systemd` service which will be **almost always** a better idea than running ASF in a Docker container.
+Este important să rețineți că rularea ASF în containerul Docker este considerată **configurare avansată**, care este **nu are nevoie de** pentru marea majoritate a utilizatorilor și de obicei oferă **niciun avantaj** față de configurarea fără containere. Dacă considerați Docker o soluție pentru rularea ASF ca pe un serviciu, de exemplu făcând ca Docker să înceapă automat cu sistemul de operare, apoi ar trebui să iei în considerare citirea secțiunii **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** în schimb și să setezi un serviciu `corespunzător` care va fi **aproape întotdeauna** o idee mai bună decât rularea ASF într-un container Docker.
 
-Running ASF in Docker container usually involves **several new problems and issues** that you'll have to face and resolve yourself. This is why we **strongly** recommend you to avoid it unless you already have Docker knowledge and don't need help understanding its internals, about which we won't elaborate here on ASF wiki. This section is mostly for valid use cases of very complex setups, for example in regards to advanced networking or security beyond standard sandboxing that ASF comes with in `systemd` service (which already ensures superior process isolation through very advanced security mechanics). For those handful amount of people, here we explain better ASF concepts in regards to its Docker compatibility, and only that, you're assumed to have adequate Docker knowledge yourself if you decide to use it together with ASF.
+Rularea ASF în containerul Docker implică de obicei **mai multe probleme noi și probleme** cu care va trebui să te confrunți și să te rezolvi. This is why we **strongly** recommend you to avoid it unless you already have Docker knowledge and don't need help understanding its internals, about which we won't elaborate here on ASF wiki. Această secțiune se referă în principal la cazuri valide de utilizare a unor structuri foarte complexe. de exemplu în ceea ce privește rețelele avansate sau securitatea dincolo de sandbox-ul standard cu care ASF vine în serviciul `systemd` (care asigură deja izolarea superioară a proceselor prin intermediul mecanicilor de securitate foarte avansate). Pentru acele câteva persoane, aici explicăm concepte ASF mai bune în ceea ce privește compatibilitatea cu Docker, Și doar asta, se presupune că ai cunoștințe adecvate despre Docker dacă decizi să le folosești împreună cu ASF.
 
 ---
 
-## Tags
+## Etichete
 
-ASF is available through 4 main types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
-
-
-### `main`
-
-This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Typically you should avoid this tag, as it's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). It's here for us to mark current state of ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. This tag should not be used in any production environment.
+ASF este disponibil prin 4 tipuri principale de **[tag-uri](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
-### `released`
+### `principal`
 
-Very similar to the above, this tag always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, this image is being updated each time a new GitHub tag is pushed. Dedicated to advanced/power users that love to live on the edge of what can be considered stable and fresh at the same time. This is what we'd recommend if you don't want to use `latest` tag. In practice, it works the same as rolling tag pointing to the most recent `A.B.C.D` release at the time of pulling. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Această etichetă indică întotdeauna ASF construit din cel mai recent comitere în filiala `principală` , care funcționează la fel ca și captarea ultimului artefact direct din conducta **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. De obicei ar trebui să evitați această etichetă, deoarece este cel mai înalt nivel de software bugged dedicat dezvoltatorilor și utilizatorilor avansați în scopuri de dezvoltare. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). Este aici pentru noi să marcăm starea actuală a proiectului ASF, care nu este neapărat garantată a fi stabilă sau testată, aşa cum s-a subliniat în ciclul nostru de eliberare. Această etichetă nu trebuie utilizată în niciun mediu de producție.
 
 
-### `latest`
+### `lansat`
 
-This tag in comparison with others, is the only one that includes ASF auto-updates feature and points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. The objective of this tag is to provide a sane default Docker container that is capable of running self-updating, OS-specific build of ASF. Because of that, the image doesn't have to be updated as often as possible, as included ASF version will always be capable of updating itself if needed. Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. Likewise, you can modify default `UpdateChannel` in order to make auto-updating `released` tag instead.
+Foarte asemănător cu cele de mai sus, această etichetă indică întotdeauna la cea mai recentă versiune **[lansat](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, inclusiv pre-releases. Comparativ cu eticheta `principală` , această imagine este actualizată de fiecare dată când un nou tag GitHub este apăsat. Dedicat utilizatorilor avansați/de putere cărora le place să trăiască la marginea a ceea ce poate fi considerat stabil și proaspăt în același timp. Asta este ceea ce am recomanda dacă nu vrei să folosești eticheta `ultimul`. În practică, funcționează la fel ca eticheta rulantă care indică cea mai recentă versiune `A.B.C.D` la momentul tragerii. Vă rugăm să reţineţi că utilizarea acestei etichete este egală cu folosirea **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
-Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. This is because newer (updated) ASF version might also require newer runtime than the one the image could possibly be built with, which would otherwise require image to be re-built from scratch, nullifying the planned use-case.
+
+### `ultima`
+
+Această etichetă în comparație cu alții, este singurul care include funcția ASF de actualizare automată și indică cea mai recentă **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** versiune ASF. Obiectivul acestei etichete este de a furniza un container standard pentru Docker care este capabil să ruleze auto-actualizare, un build ASF specific OS. Din această cauză, imaginea nu trebuie actualizată cât mai des posibil, versiunea ASF inclusă va putea întotdeauna să se actualizeze, dacă este necesar. Desigur, `UpdatePeriod` poate fi oprit în siguranță (setat la `0`), dar în acest caz ar trebui să utilizaţi probabil `A congelat. Versiunea .C.D` în schimb. Similar, puteţi modifica implicit `UpdateChannel` pentru a face în schimb auto-actualizarea `a etichetei`.
+
+Datorită faptului că imaginea `ultimul` vine cu capacitatea de actualizări automate, include bare OS cu `linux` versiunea ASF, contrar tuturor celorlalte tag-uri care includ OS cu . ET rulează și `versiunea generic` ASF. Acest lucru se datorează faptului că o versiune mai nouă (actualizată) ASF ar putea avea nevoie de o execuție mai nouă decât cea cu care ar putea fi construită imaginea, care, în caz contrar, ar necesita reconstruirea unei imagini de la zero, anulând dosarul de utilizare planificat.
 
 ### `A.B.C.D`
 
-In comparison with above tags, this tag is completely frozen, which means that the image won't be updated once published. This works similar to our GitHub releases that are never touched after the initial release, which guarantees you stable and frozen environment. Typically you should use this tag when you want to use some specific ASF release and you don't want to use any kind of auto-updates (e.g. those offered in `latest` tag).
+În comparație cu etichetele de mai sus, această etichetă este complet înghețată, ceea ce înseamnă că imaginea nu va fi actualizată odată publicată. Asta funcționează similar cu versiunile noastre GitHub care nu sunt niciodată atinse după versiunea inițială, care vă garantează stabilitatea și mediul înghețat. De obicei ar trebui să utilizați această etichetă atunci când doriți să utilizați o versiune specifică de ASF și nu doriți să utilizați niciun fel de actualizări automate (e. . cele oferite în `cel mai recent` tag.
 
 ---
 
-## Which tag is the best for me?
+## Care etichetă este cea mai bună pentru mine?
 
-That depends on what you're looking for. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. People that are rebuilding their images quite often and would instead prefer full control with ASF version tied to given release are welcome to use `released` tag. If you instead want to use some specific frozen ASF version that will never change without your clear intention, `A.B.C.D` releases are available for you as fixed ASF milestones you can always fall back to.
+Asta depinde de ceea ce cauţi. Pentru majoritatea utilizatorilor, tag-ul `cel mai recent` ar trebui să fie cel mai bun pentru că oferă exact ce face desktop ASF, doar într-un container special pentru Docker ca serviciu. Oamenii care își reconstruiesc imaginile destul de des și ar prefera controlul deplin cu versiunea ASF legată de o anumită versiune sunt invitați să folosească eticheta `lansat`. Dacă dorești în schimb să folosești o versiune specifică de ASF înghețată care nu se va schimba niciodată fără intenția ta clară, `A. Versiunile .C.D` sunt disponibile pentru tine ca repere fixe ASF la care te poți întoarce întotdeauna.
 
-We generally discourage trying `main` builds, as those are here for us to mark current state of ASF project. Nothing guarantees that such state will work properly, but of course you're more than welcome to give them a try if you're interested in ASF development.
+În general, descurajăm încercarea `principal` construieşte, deoarece acestea sunt aici pentru noi pentru a marca stadiul actual al proiectului ASF. Nimic nu garantează că un astfel de stat va funcţiona în mod corespunzător, dar bineînțeles că ești mai mult decât binevenit să le dai o încercare dacă ești interesat de dezvoltarea ASF.
 
 ---
 
-## Architectures
+## Arhitecturi
 
-ASF docker image is currently built on `linux` platform targetting 3 architectures - `x64`, `arm` and `arm64`. You can read more about them in **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section.
+Imaginea andocatorului ASF este în prezent construită pe `linux` platformă țintind 3 arhitecturi - `x64`, `brațul` și `arm64`. Poți citi mai multe despre ele în secțiunea **[compatibilitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**.
 
-Our tags are using multi-platform manifest, which means that Docker installed on your machine will automatically select the proper image for your platform when pulling the image. If by any chance you'd like to pull a specific platform image which doesn't match the one you're currently running, you can do that through `--platform` switch in appropriate docker commands, such as `docker run`. See docker documentation on **[image manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** for more info.
+Tag-urile noastre folosesc manifestul multi-platformă, ceea ce înseamnă că Docker instalat pe mașina ta va selecta automat imaginea corectă pentru platforma ta atunci când tragi imaginea. Dacă cu orice șansă doriți să trageți o imagine de platformă specifică, care nu se potrivește cu cea pe care o rulați în prezent, poți face asta prin comutatorul `--platform` în comenzile docker adecvate, cum ar fi `docker run`. Vezi documentația docker pe **[imagine manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** pentru mai multe informații.
 
 ---
 
 ## Utilizare
 
-For complete reference you should use **[official docker documentation](https://docs.docker.com/engine/reference/commandline/docker)**, we'll cover only basic usage in this guide, you're more than welcome to dig deeper.
+Pentru referințe complete ar trebui să utilizați **[documentația oficială de docker](https://docs.docker.com/engine/reference/commandline/docker)**, Vom acoperi doar utilizarea de bază în acest ghid, eşti mai mult decât binevenit să sapi mai adânc.
 
 ### Hello ASF!
 
-Firstly we should verify if our docker is even working correctly, this will serve as our ASF "hello world":
+În primul rând ar trebui să verificăm dacă dockerul nostru funcționează chiar și corect, acesta va servi ca ASF "hello world":
 
 ```shell
-docker run -it --name asf --pull always --rm justarchi/archisteamfarm
+docker rulează -it --name asf --pull always --rm justarchi/archisteamfarm
 ```
 
-`docker run` creates a new ASF docker container for you and runs it in the foreground (`-it`). `--pull always` ensures that up-to-date image will be pulled first, and `--rm` ensures that our container will be purged once stopped, since we're just testing if everything works fine for now.
+`docker run` creează un nou container de andocare ASF pentru tine și rulează în prim plan (`-it`). `--pull always` asigură că imaginea actualizată va fi trasă mai întâi, iar `--rm` se asigură că containerul nostru va fi șters odată oprit, pentru că noi doar testăm dacă totul funcționează bine până acum.
 
-If everything ended successfully, after pulling all layers and starting container, you should notice that ASF properly started and informed us that there are no defined bots, which is good - we verified that ASF in docker works properly. Hit `CTRL+C` to terminate the ASF process and therefore also the container.
+Dacă totul s-a terminat cu succes, după ce am tras toate straturile şi am pornit containerul, ar trebui să observați că ASF a început în mod corespunzător și ne-a informat că nu există boți definiți; ceea ce este bun - am verificat că ASF în docker funcţionează corect. Apăsați `CTRL+C` pentru a încheia procesul ASF și, prin urmare, și containerul.
 
-If you take a closer look at the command then you'll notice that we didn't declare any tag, which automatically defaulted to `latest` one. If you want to use other tag than `latest`, for example `released`, then you should declare it explicitly:
+Dacă vă uitaţi mai atent la comandă, atunci veţi observa că nu am declarat nici o etichetă, care s-a implicit automat la `cel mai recent`. Dacă doriţi să utilizaţi o altă etichetă decât `ultimul`, de exemplu `lansat`, atunci ar trebui să o declaraţi explicit:
 
 ```shell
-docker run -it --name asf --pull always --rm justarchi/archisteamfarm:released
+docker rulează -it --name asf --pull always --rm justarchi/aristeamfarm:lansat
 ```
 
 ---
 
-## Using a volume
+## Utilizarea unui volum
 
-If you're using ASF in docker container then obviously you need to configure the program itself. You can do it in various different ways, but the recommended one would be to create ASF `config` directory on local machine, then mount it as a shared volume in ASF docker container.
+Dacă folosești ASF în containerul de andocare, atunci evident trebuie să configurezi programul în sine. O poți face în diferite moduri, dar cel recomandat ar fi să se creeze directorul ASF `config` pe o mașină locală, apoi montați-o ca volum partajat în containerul de andocare ASF.
 
-For example, we'll assume that your ASF config folder is in `/home/archi/ASF/config` directory. This directory contains core `ASF.json` as well as bots that we want to run. Now all we need to do is simply attaching that directory as shared volume in our docker container, where ASF expects its config directory (`/app/config`).
+De exemplu, vom presupune că folderul de configurare ASF este în directorul `/home/archi/ASF/config`. Acest director conține nucleul `ASF.json` precum și boții pe care vrem să îi rulăm. Acum, tot ce trebuie să facem este să atașăm acel director ca volum comun în containerul nostru de andocare, unde ASF așteaptă directorul de configurare (`/app/config`).
 
 ```shell
 docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Şi asta e tot, acum containerul pentru andocare ASF va folosi folderul partajat cu maşina locală în modul de citire-scriere. care este tot ce ai nevoie pentru configurarea ASF. In similar, way you can mount other volumes that you'd like to share with ASF, such as `/app/logs` or `/app/plugins`.
+Şi asta e tot, acum containerul pentru andocare ASF va folosi folderul partajat cu maşina locală în modul de citire-scriere. care este tot ce ai nevoie pentru configurarea ASF. În mod similar, puteți canta alte volume pe care doriți să le partajați cu ASF, cum ar fi `/app/logs` sau `/app/plugins`.
 
-Of course, this is just one specific way to achieve what we want, nothing is stopping you from e.g. creating your own `Dockerfile` that will copy your config files into `/app/config` directory inside ASF docker container. We're only covering basic usage in this guide.
+Desigur, acesta este doar un mod specific de a obţine ceea ce ne dorim, nimic nu vă opreşte, de exemplu, crearea propriului dvs. `Dockerfile` care va copia fişierele de configurare în directorul `/app/config` în interiorul containerului de docker ASF. Acoperim doar utilizarea de bază în acest ghid.
 
-### Volume permissions
+### Permisiuni volum
 
-ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
+Containerul ASF în mod implicit este inițializat cu utilizatorul implicit `root` , care îi permite să se ocupe de chestii de permisiuni interne și apoi să comute la `asf` (UID `1000`) pentru partea rămasă din procesul principal. Deși acest lucru ar trebui să fie satisfăcător pentru marea majoritate a utilizatorilor, afectează volumul partajat deoarece fișierele nou generate vor fi în mod normal deținute de utilizatorul `asf` , care ar putea să nu fie situația dorită dacă ați dori un alt utilizator pentru volumul dvs. partajat.
 
-There are two ways you can change the user ASF is running under. The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+Există două modalități prin care puteți schimba utilizatorul ASF rulează în desfășurare. Primul, recomandat, este să declare `ASF_USER` variabila de mediu cu UID țintă la care vrei să rulezi. În al doilea rând, alternativa este de a trece `--user` **[steag](https://docs.docker.com/engine/reference/run/#user)**, care este direct suportat de docker.
 
-You can check your `uid` for example with `id -u` command, then declare it as specified above. For example, if your target user has `uid` of 1001:
+Puteți verifica comanda `uid` de exemplu cu comanda `id -u` , apoi declarați-o conform specificațiilor de mai sus. De exemplu, dacă utilizatorul țintă are `uid` de 1001:
 
 ```shell
 docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
-docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+# Alternativ, dacă înțelegi limitările de mai jos
+docker rulează -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_USER`. In second scenario, since we're not running as `root`, we can't do that, and you're expected to handle all of that yourself in advance.
+Diferența dintre `ASF_USER` și `--user` steag este subtle, dar important. `ASF_USER` este un mecanism personalizat suportat de ASF, în acest scenariu containerul de andocare încă începe ca `root`, iar apoi scriptul de pornire ASF începe binarul principal la `ASF_USER`. Când utilizați stegulețul `--user` , porniți întregul proces, inclusiv scriptul de pornire ASF ca utilizator dat. Prima opțiune permite scriptului de pornire ASF să gestioneze automat permisiunile și alte lucruri pentru dvs., rezolvând unele probleme comune pe care le-ați cauzat, de exemplu asigură că directoarele tale `/app` şi `/asf` sunt deţinute de `ASF_USER`. În al doilea scenariu, pentru că nu funcționăm ca `root`, Nu putem face asta, și te aștepți să te ocupi de toate astea în avans.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. You can do so by executing command below:
+Dacă ai decis să folosești steagul `--user` , trebuie să schimbi proprietatea tuturor fișierelor ASF de la `asf` implicit la noul tău utilizator personalizat. Poți face acest lucru executând comanda mai jos:
 
 ```shell
-# Execute only if you're not using ASF_USER
-docker exec -u root asf chown -hR 1001 /app /asf
+# Execută numai dacă nu utilizați ASF_USER
+docker exec -u root asf -hR 1001 /app /asf
 ```
 
-This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
+Acest lucru trebuie făcut o singură dată după ce ai creat containerul cu `docker run`, şi numai dacă aţi decis să utilizaţi un utilizator personalizat prin steagul de andocare `--user`. De asemenea, nu uita să schimbi argumentul `1001` din comanda de mai sus cu `UID` pe care vrei să rulezi ASF la .
 
-### Volume with SELinux
+### Volum SELinux
 
-If you're using SELinux in enforced state on your OS, which is the default for example on RHEL-based distros, then you should mount the volume appending `:Z` option, which will set correct SELinux context for it.
+Dacă folosiți SELinux în starea impusă pe sistemul dvs. de operare, care este implicit de exemplu la distanțele bazate pe RHEL, apoi ar trebui să cuantificați opțiunea de volum `:Z` , care va seta contextul SELinux corect pentru acesta.
 
 ```
 docker run -it -v /home/archi/ASF/config:/app/config:Z --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will allow ASF to create files targetting the volume while inside docker container.
+Acest lucru va permite ASF să creeze fișiere țintind volumul în timpul containerului docker.
 
 ---
 
-## Multiple instances synchronization
+## Sincronizare mai multe instanțe
 
-ASF includes support for multiple instances synchronization, as stated in **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** section. When running ASF in docker container, you can optionally "opt-in" into the process, in case you're running multiple containers with ASF and you'd like for them to synchronize with each other.
+ASF include suport pentru sincronizarea mai multor instanțe, după cum se menționează în secțiunea **[management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)**. Când rulezi ASF în containerul docker, poți opțional, "opt-in" în proces, în cazul în care rulați mai multe containere cu ASF și doriți ca acestea să se sincronizeze unul cu celălalt.
 
-By default, each ASF running inside a docker container is standalone, which means that no synchronization takes place. In order to enable synchronization between them, you must bind `/tmp/ASF` path in every ASF container that you want to synchronize, to one, shared path on your docker host, in read-write mode. This is achieved exactly the same as binding a volume which was described above, just with different paths:
+În mod implicit, fiecare ASF care rulează în interiorul unui container de andocare este în sine, ceea ce înseamnă că nu are loc sincronizarea. Pentru a permite sincronizarea între ele, trebuie să legați calea `/tmp/ASF` în fiecare container ASF pe care doriți să îl sincronizați, la una, cale partajată pe gazda dvs. de andocare, în modul citire-scriere. Aceasta se realizează exact la fel ca legarea unui volum care a fost descris mai sus, doar cu căi diferite:
 
 ```shell
 mkdir -p /tmp/ASF-g1
 docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/archi/ASF/config:/app/config --name asf1 --pull always justarchi/archisteamfarm
 docker run -v /tmp/ASF-g1:/tmp/ASF -v /home/john/ASF/config:/app/config --name asf2 --pull always justarchi/archisteamfarm
-# And so on, all ASF containers are now synchronized with each other
+# și așa mai târziu, toate containerele ASF sunt acum sincronizate unele cu altele
 ```
 
-We recommend to bind ASF's `/tmp/ASF` directory also to a temporary `/tmp` directory on your machine, but of course you're free to choose any other one that satisfies your usage. Each ASF container that is expected to be synchronized should have its `/tmp/ASF` directory shared with other containers that are taking part in the same synchronization process.
+Vă recomandăm să legați directorul ASF `/tmp/ASF` și de directorul temporar `/tmp` de pe mașina dvs., dar desigur ești liber să îl alegi pe oricare altul care îți satisface utilizarea. Fiecare container ASF care se așteaptă să fie sincronizat ar trebui să aibă directorul `/tmp/ASF` partajat cu alte containere care iau parte la același proces de sincronizare.
 
-As you've probably guessed from example above, it's also possible to create two or more "synchronization groups", by binding different docker host paths into ASF's `/tmp/ASF`.
+După cum probabil aţi ghicit din exemplul de mai sus, este posibil de asemenea să creaţi două sau mai multe "grupuri de sincronizare", prin legarea căilor diferite de gazdă de andocare de ASF's `/tmp/ASF`.
 
-Mounting `/tmp/ASF` is completely optional and actually not recommended, unless you explicitly want to synchronize two or more ASF containers. We do not recommend mounting `/tmp/ASF` for single-container usage, as it brings absolutely no benefits if you expect to run just one ASF container, and it might actually cause issues that could otherwise be avoided.
+Montarea `/tmp/ASF` este complet opțională și de fapt nu este recomandată, cu excepția cazului în care doriți în mod explicit să sincronizați două sau mai multe containere ASF. Nu recomandăm calcularea `/tmp/ASF` pentru utilizarea unui singur container, întrucât nu aduce absolut niciun beneficiu dacă vă așteptați să rulați doar un singur container ASF, ar putea cauza probleme care ar putea fi evitate în caz contrar.
 
 ---
 
 ## Argumente din linie comandă
 
-ASF allows you to pass **[command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** in docker container through environment variables. You should use specific environment variables for supported switches, and `ASF_ARGS` for the rest. This can be achieved with `-e` switch added to `docker run`, for example:
+ASF allows you to pass **[command-line arguments](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** in docker container through environment variables. Ar trebui să folosești variabile de mediu specifice pentru comutatoare suportate și `ASF_ARGS` pentru restul. Acest lucru poate fi realizat cu comutatorul `-e` adăugat la `docker run`, de exemplu:
 
 ```shell
-docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
+docker rulează -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
 ```
 
-This will properly pass your `--cryptkey` argument to ASF process being run inside docker container, as well as other args. Of course, if you're advanced user, then you can also modify `ENTRYPOINT` or add `CMD` and pass your custom arguments yourself.
+Acest lucru va trece în mod corespunzător argumentul `--cryptkey` pentru ca procesul ASF să fie rulat în containerul docker, precum și alte args. Desigur, dacă ești utilizator avansat, poți să modifici și `ENTRYPOINT` sau să adaugi `CMD` și să pasezi argumentele tale personale.
 
-Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default options of `--no-restart` `--system-required`, so those flags do not need to be specified explicitly in `ASF_ARGS`.
+Dacă nu doriți să furnizați cheia de criptare personalizată sau alte opțiuni avansate, de obicei nu trebuie să includeți nici o variabilă specială de mediu, ca și cum containerele noastre de andocare sunt deja configurate pentru a rula cu o super variantă implicită așteptată de `--no-restart` `--system-required`, astfel încât aceste steaguri să nu trebuiască specificate explicit în `ASF_ARGS`.
 
 ---
 
 ## IPC
 
-Assuming you didn't change the default value for `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's already enabled. However, you must do two additional things for IPC to work in Docker container. Firstly, you must use `IPCPassword` or modify default `KnownNetworks` in custom `IPC.config` to allow you to connect from the outside without using one. Unless you really know what you're doing, just use `IPCPassword`. Secondly, you have to modify default listening address of `localhost`, as docker can't route outside traffic to loopback interface. An example of a setting that will listen on all interfaces would be `http://*:1242`. Of course, you can also use more restrictive bindings, such as local LAN or VPN network only, but it has to be a route accessible from the outside - `localhost` won't do, as the route is entirely within guest machine.
+Presupunând că nu ați modificat valoarea implicită pentru `IPC` **[configurația globală](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, este deja activată. Cu toate acestea, trebuie să faceți două lucruri suplimentare pentru ca IPC să funcționeze în containerul Docker. În primul rând, trebuie să utilizați `IPCPassword` sau să modificați `KnownNetworks` implicit `IPC. onfig` pentru a vă permite să vă conectați din exterior fără a utiliza unul. Dacă nu știi cu adevărat ce faci, pur și simplu folosește `IPCPassword`. În al doilea rând, trebuie să modificați adresa implicită de ascultare a `localhost`, deoarece docker nu poate direcționa în afara traficului către interfața de tip buclă. Un exemplu de setare care va asculta pe toate interfețele ar fi `http://*:1242`. Desigur, poți folosi și legături mai restrictive, cum ar fi doar rețeaua locală LAN sau VPN, dar trebuie să fie un traseu accesibil din exterior - `localhost` nu va face, deoarece ruta este în întregime în cadrul aparatului vizitator.
 
-For doing the above you should use **[custom IPC config](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** such as the one below:
+Pentru a face cele de mai sus, ar trebui să utilizați **[configurare IPC personalizată](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#custom-configuration)** cum ar fi cea de mai jos:
 
 ```json
 {
@@ -180,27 +180,27 @@ For doing the above you should use **[custom IPC config](https://github.com/Just
 }
 ```
 
-Once we set up IPC on non-loopback interface, we need to tell docker to map ASF's `1242/tcp` port either with `-P` or `-p` switch.
+Odată ce am configurat IPC pe interfața non-buclă, trebuie să îi spunem docker-ului să hartă comutatorul `1242/tcp` al ASF, fie cu un întrerupător `-P` sau `-p`.
 
-For example, this command would expose ASF IPC interface to host machine (only):
+De exemplu, această comandă ar expune interfața IPC ASF la mașina gazdă (numai):
 
 ```shell
 docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull always justarchi/archisteamfarm
 ```
 
-If you set everything properly, `docker run` command above will make **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface work from your host machine, on standard `localhost:1242` route that is now properly redirected to your guest machine. It's also nice to note that we do not expose this route further, so connection can be done only within docker host, and therefore keeping it secure. Of course, you can expose the route further if you know what you're doing and ensure appropriate security measures.
+Dacă setați totul corect, Comanda `docker run` de mai sus va face ca **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** să funcționeze de la mașina gazdă, pe ruta standard `localhost:1242` care este acum redirectionata corect catre masinaria dumneavoastra de oaspete. De asemenea, este frumos să observăm că nu expunem mai departe această cale, astfel încât conexiunea să poată fi făcută numai în interiorul gazdei de andocare, păstrând-o astfel în siguranţă. Desigur, poți expune ruta mai departe dacă știi ce faci și asiguri măsuri de securitate adecvate.
 
 ---
 
-### Complete example
+### Exemplu complet
 
-Combining whole knowledge above, an example of a complete setup would look like this:
+Combinând toate cunoștințele de mai sus, un exemplu de configurare completă ar arăta așa:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugin-uri --name asf --pull justarchi/archisteamfarm
 ```
 
-This assumes that you'll use a single ASF container, with all ASF config files in `/home/archi/ASF/config`. You should modify the config path to the one that matches your machine. It's also possible to provide custom plugins for ASF, which you can put in `/home/archi/ASF/plugins`. This setup is also ready for optional IPC usage if you've decided to include `IPC.config` in your config directory with a content like below:
+Aceasta presupune că vei folosi un singur container ASF, cu toate fișierele de configurare ASF în `/home/archi/ASF/config`. Ar trebui să modifici calea configurării celei care se potrivește cu mașinăria ta. De asemenea, este posibil să furnizezi plugin-uri personalizate pentru ASF, pe care le poți pune în `/home/archi/ASF/plugins`. Această configurare este de asemenea pregătită pentru utilizarea IPC opțională dacă ați decis să includeți `IPC. onfig` în folderul de configurare cu un conținut ca mai jos:
 
 ```json
 {
@@ -218,8 +218,8 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 
 ## Pro tips
 
-When you already have your ASF docker container ready, you don't have to use `docker run` every time. You can easily stop/start ASF docker container with `docker stop asf` and `docker start asf`. Keep in mind that if you're not using `latest` tag then using up-to-date ASF will still require from you to `docker stop`, `docker rm` and `docker run` again. This is because you must rebuild your container from fresh ASF docker image every time you want to use ASF version included in that image. In `latest` tag, ASF has included capability to auto-update itself, so rebuilding the image is not necessary for using up-to-date ASF (but it's still a good idea to do it from time to time in order to use fresh .NET runtime dependencies and the underlying OS, which might be needed when jumping across major ASF version updates).
+Când ai deja containerul de andocare ASF pregătit, nu trebuie să folosești `docker run` de fiecare dată. Poți opri/porni ușor containerul de andocare ASF cu `docker stop asf` și `pornește docker asf`. Țineți cont că dacă nu utilizați eticheta `ultimul` atunci folosind ASF actualizat va avea nevoie de la dvs. la `docker stop`, `docker rm` și `docker rulează` din nou. Acest lucru se datorează faptului că trebuie să reconstruiți containerul din imagini proaspete de andocare ASF de fiecare dată când doriți să folosiți versiunea ASF inclusă în acea imagine. În eticheta `ultimul` , ASF a inclus capacitatea de a se auto-actualiza. astfel reconstruirea imaginii nu este necesară pentru utilizarea ASF actualizat (dar este încă o idee bună să o faci din când în când pentru a folosi noi . ET dependențe rulante și sistemul de operare subiacent, care ar putea fi necesar atunci când săriți peste actualizările majore ale versiunii ASF).
 
-As hinted by above, ASF in tag other than `latest` won't automatically update itself, which means that **you** are in charge of using up-to-date `justarchi/archisteamfarm` repo. This has many advantages as typically the app should not touch its own code when being run, but we also understand convenience that comes from not having to worry about ASF version in your docker container. If you care about good practices and proper docker usage, `released` tag is what we'd suggest instead of `latest`, but if you can't be bothered with it and you just want to make ASF both work and auto-update itself, then `latest` will do.
+După cum s-a sugerat mai sus, ASF în alte etichete decât `ultimul` nu se va actualiza automat. ceea ce înseamnă că **you** este responsabil de utilizarea repo-ului `justarchi/archisteamfarm`. Aceasta are multe avantaje ca de obicei aplicația nu ar trebui să atingă propriul cod atunci când rulează, dar înțelegem, de asemenea, confortul care vine din faptul că nu trebuie să îți faci griji cu privire la versiunea ASF în containerul tău docker. Dacă vă pasă de bunele practici și de utilizarea corectă a docker-ului, Tag-ul `lansat` este ceea ce am sugera în loc de `ultimul`, dar dacă nu poți fi deranjat de el și vrei doar să faci ASF atât să funcționeze cât și să se actualizeze automat, apoi `ultimul` va face.
 
-You should typically run ASF in docker container with `Headless: true` global setting. This will clearly tell ASF that you're not here to provide missing details and it should not ask for those. Of course, for initial setup you should consider leaving that option at `false` so you can easily set up things, but in long-run you're typically not attached to ASF console, therefore it'd make sense to inform ASF about that and use `input` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** if need arises. This way ASF won't have to wait infinitely for user input that will not happen (and waste resources while doing so). De asemenea, va permite ASF să ruleze în mod non-interactiv în interiorul containerului, ceea ce este esențial, de exemplu, în ceea ce privește transmiterea de semnale, făcând posibilă închiderea grațioasă a ASF la cererea `docker stop asf`.
+De obicei, ar trebui să rulați ASF în containerul de andocare cu `Headless: true` setare globală. Acest lucru va spune clar ASF că nu sunteți aici pentru a oferi detalii lipsă și nu ar trebui să le solicite. Desigur, pentru configurarea inițială ar trebui să iei în considerare să lași această opțiune de la `false` pentru a putea seta cu ușurință lucruri, dar pe termen lung nu ești atașat de obicei la consola ASF, Prin urmare, ar fi logic să se informeze ASF cu privire la acest lucru și să se utilizeze `input` **[comanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** dacă este nevoie. În acest fel, ASF nu va trebui să aștepte infinit pentru ca utilizatorul să primească informații care nu se vor întâmpla (și să piardă resurse în timp ce face asta). De asemenea, va permite ASF să ruleze în mod non-interactiv în interiorul containerului, ceea ce este esențial, de exemplu, în ceea ce privește transmiterea de semnale, făcând posibilă închiderea grațioasă a ASF la cererea `docker stop asf`.

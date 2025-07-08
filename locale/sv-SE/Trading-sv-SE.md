@@ -1,52 +1,52 @@
-# Trading
+# Handel
 
-ASF includes support for Steam non-interactive (offline) trades. Both receiving (accepting/declining) as well as sending trades is available right away and doesn't require special configuration, but obviously requires unrestricted Steam account (the one that spent 5$ in the store already). Only limited trading functionality is available for restricted accounts.
+ASF inkluderar stöd för Steam icke-interaktiva (offline) affärer. Både ta emot (acceptera/avböja) samt skicka avslut finns tillgänglig direkt och kräver inte speciell konfiguration, men naturligtvis kräver obegränsad Steam-konto (den som redan spenderat 5$ i butiken). Endast begränsad handelsfunktionalitet är tillgänglig för begränsade konton.
 
 ---
 
-## Logic
+## Logik
 
-ASF will always accept all trades, regardless of items, sent from user with `Master` (or higher) access to the bot. This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
+ASF kommer alltid att acceptera alla byten, oavsett föremål, som skickas från användare med `Master` (eller högre) åtkomst till boten. Detta gör det inte bara lätt plundring ångkort som odlas av bot exempel, men också gör det möjligt att enkelt hantera Steam-objekt som bot stashar i inventariet - inklusive de från andra spel (såsom CS:GO).
 
-ASF will reject trade offer, regardless of content, from any (non-master) user that is blacklisted from trading module. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. This should work as an alternative to standard user block offered by Steam - use with caution.
+ASF kommer att avvisa handelserbjudande, oavsett innehåll, från alla (icke-master) användare som är svartlistad från handelsmodulen. Svartlistan lagras i standard `BotName. b` databas och kan hanteras via `tb`, `tbadd` och `tbrm` **[kommandon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Detta bör fungera som ett alternativ till standard användarblock som erbjuds av Steam - använd med försiktighet.
 
-ASF will accept all `loot`-like trades being sent across bots, unless `DontAcceptBotTrades` is specified in `TradingPreferences`. In short, default `TradingPreferences` of `None` will cause ASF to automatically accept trades from user with `Master` access to the bot (explained above), as well as all donation trades from other bots that are taking part in ASF process.
+ASF kommer att acceptera alla `loot`-liknande affärer som skickas över botar, om inte `DontAcceptBotTrades` anges i `TradingPreferences`. Kort sagt, standard `TradingPreferences` of `Ingen` kommer att få ASF att automatiskt acceptera byten från användare med `Master` tillgång till bot (förklaras ovan), såväl som alla donationsaffärer från andra bottar som deltar i ASF-processen.
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+Först och främst är det möjligt att inaktivera **alla** inkommande handelserbjudanden, genom att använda `DisableIncomingTradesParsing` flaggan i `BotBehaviour`. Använda det, som namnet antyder, kommer att inaktivera alla funktioner i samband med inkommande handel parsing, vilket inkluderar ovan logik, samt alla extra funktioner som finns nedan som beror på att reagera på inkommande handel erbjudande. Eftersom standardinställningarna redan är icke-störande, du bör överväga att använda det alternativet endast om du har absolut ingen avsikt från ASF att göra något som rör inkommande affärer alls.
 
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
+Det är möjligt att inaktivera donationsbyten från andra botar, via `DontAcceptBotTrades` i din `TradingPreferences`.
 
-When you enable `AcceptDonations` in your `TradingPreferences`, ASF will also accept any donation trade - a trade in which bot account is not losing any items. This property affects only non-bot accounts, as bot accounts are affected by `DontAcceptBotTrades`. `AcceptDonations` allows you to easily accept donations from other people, and also bots that are not taking part in ASF process.
+När du aktiverar `AcceptDonations` i din `TradingPreferences`, ASF kommer också att acceptera någon donation handel - en handel där bot konto inte förlorar några objekt. Denna egenskap påverkar endast icke-bot konton, eftersom bot konton påverkas av `DontAcceptBotTrades`. `AcceptDonations` låter dig enkelt ta emot donationer från andra människor, och även botar som inte deltar i ASF-processen.
 
-It's nice to note that `AcceptDonations` doesn't require **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, as there is no confirmation needed if we're not losing any items.
+Det är trevligt att notera att `AcceptDonationer` inte kräver **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, eftersom det inte behövs någon bekräftelse om vi inte förlorar några objekt.
 
-You can also further customize ASF trading capabilities by modifying `TradingPreferences` accordingly. One of the main `TradingPreferences` features is `SteamTradeMatcher` option which will cause ASF to use built-in logic for accepting trades that help you complete missing badges, which is especially useful in cooperation with public listing of **[SteamTradeMatcher](https://www.steamtradematcher.com)**, but can also work without it. It's further described below.
+Du kan också ytterligare anpassa ASF handel funktioner genom att ändra `TradingPreferences` därefter. En av de viktigaste `TradingPreferences` funktionerna är `SteamTradeMatcher` alternativ som kommer att orsaka ASF att använda inbyggd logik för att acceptera affärer som hjälper dig att slutföra saknade märken, vilket är särskilt användbart i samarbete med offentlig notering av **[SteamTradeMatcher](https://www.steamtradematcher.com)**, men kan också fungera utan det. Det beskrivs vidare nedan.
 
 ---
 
 ## `SteamTradeMatcher`
 
-When `SteamTradeMatcher` is active, ASF will use quite complex algorithm of checking if trade passes STM rules and is at least neutral towards us. The actual logic is following:
+När `SteamTradeMatcher` är aktiv, ASF kommer att använda ganska komplex algoritm för att kontrollera om handeln passerar STM regler och är åtminstone neutral mot oss. Den faktiska logiken är följande:
 
-- Reject the trade if we're losing anything but item types specified in our `MatchableTypes`.
-- Reject the trade if we're not receiving at least the same number of items on per-game, per-type and per-rarity basis.
-- Reject the trade if user asks for special Steam summer/winter sale cards, and has a trade hold.
-- Reject the trade if trade hold duration exceeds `MaxTradeHoldDuration` global config property.
-- Reject the trade if we don't have `MatchEverything` set, and it's worse than neutral for us.
-- Accept the trade if we didn't reject it through any of the points above.
+- Avvisa affären om vi förlorar något annat än objekttyper som anges i våra `MatchableTypes`.
+- Avvisa handeln om vi inte får minst samma antal artiklar på per-spel, per-typ och per-raritet basis.
+- Avvisa bytet om användaren frågar efter speciella Steam-sommar-/vinterförsäljningskort, och har ett bytesinnehav.
+- Avvisa handeln om handelns varaktighet överskrider `MaxTradeHoldDuration` globala konfigurationsegendom.
+- Avvisa handeln om vi inte har `MatchEverything` satt, och det är värre än neutral för oss.
+- Acceptera handeln om vi inte avvisade den genom någon av punkterna ovan.
 
-It's nice to note that ASF also supports overpaying - the logic will work properly when user is adding something extra to the trade, as long as all above conditions are met.
+Det är trevligt att notera att ASF också stöder överbetalning - logiken kommer att fungera korrekt när användaren lägger till något extra till handeln, så länge alla ovanstående villkor är uppfyllda.
 
-First 4 reject predicates should be obvious for everyone. The final one includes actual dupes logic which checks current state of our inventory and decides what is the status of the trade.
+Första 4 förkasta predikat bör vara uppenbart för alla. Det sista inbegriper en faktisk dupeslogik som kontrollerar det aktuella tillståndet i vår inventering och avgör vilken status handeln har.
 
-- Trade is **good** if our progress towards set completion advances. Example: A A (before) -> A B (after)
-- Trade is **neutral** if our progress towards set completion stays in-tact. Example: A B (before) -> A C (after)
-- Trade is **bad** if our progress towards set completion declines. Example: A C (before) -> A A (after)
+- Handel är **bra** om våra framsteg mot slutförande framsteg. Exempel: A A (före) -> A B (efter)
+- Handel är **neutral** om våra framsteg mot fastställd slutförande förblir i takt. Exempel: A B (före) -> A C (efter)
+- Handel är **dåligt** om våra framsteg mot fastställd slutförande minskar. Exempel: A C (före) -> A (efter)
 
-STM operates only on good trades, which means that user using STM for dupes matching should always suggest only good trades for us. However, ASF is liberal, and it also accepts neutral trades, because in those trades we're not actually losing anything, so there is no real reason to decline them. This is especially useful for your friends, since they can swap your excessive cards without using STM at all, as long as you're not losing any set progress.
+STM fungerar endast vid bra affärer, vilket innebär att användare som använder STM för dupesmatchning alltid ska föreslå endast bra affärer för oss. ASF är dock liberal, och accepterar även neutrala affärer, eftersom i dessa affärer vi faktiskt inte förlora något, så det finns ingen verklig anledning att avböja dem. Detta är särskilt användbart för dina vänner, eftersom de kan byta dina överdrivna kort utan att använda STM alls, så länge du inte förlorar några bestämda framsteg.
 
-By default ASF will reject bad trades - this is almost always what you want as an user. However, you can optionally enable `MatchEverything` in your `TradingPreferences` in order to make ASF accept all dupe trades, including **bad ones**. This is useful only if you want to run a 1:1 trade bot under your account, as you understand that **ASF will no longer help you progress towards badge completion, and make you prone to losing entire finished set for N dupes of the same card**. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
+Som standard ASF kommer att avvisa dåliga affärer - detta är nästan alltid vad du vill som användare. Men du kan valfritt aktivera `MatchEverything` i din `TradingPreferences` för att få ASF att acceptera alla dupe trades, inklusive **dåliga**. Detta är endast användbart om du vill köra en 1:1 trade bot under ditt konto, som du förstår att **ASF inte längre kommer att hjälpa dig att gå mot färdigställande av märket, och gör dig benägen att förlora hela set för N dupes av samma kort**. Om du avsiktligt vill köra en bytesbot som är **aldrig** tänkt att avsluta någon uppsättning och bör erbjuda hela sitt lager till varje intresserad användare, då kan du aktivera det alternativet.
 
-Regardless of your chosen `TradingPreferences`, a trade being rejected by ASF doesn't mean that you can't accept it yourself. If you kept default value of `BotBehaviour`, which doesn't include `RejectInvalidTrades`, ASF will just ignore those trades - allowing you to decide yourself if you're interested in them or not. Same goes for trades with items outside of `MatchableTypes`, as well as everything else - the module is supposed to help you automate STM trades, not decide what is a good trade and what is not. The only exception from this rule is when talking about users that you blacklisted from trading module using `tbadd` command - trades from those users are immediately rejected regardless of `BotBehaviour` settings.
+Oavsett dina valda `TradingPreferences`, en handel som avvisas av ASF betyder inte att du inte kan acceptera det själv. Om du behöll standardvärdet för `BotBehaviour`, som inte inkluderar `RejectInvalidTrades`, ASF kommer bara att ignorera dessa affärer - så att du kan bestämma dig själv om du är intresserad av dem eller inte. Samma sak gäller för affärer med objekt utanför `MatchableTypes`, samt allt annat - modulen är tänkt att hjälpa dig att automatisera STM trades, inte bestämma vad som är en bra handel och vad som inte är det. Det enda undantaget från denna regel är när man talar om användare som du svartlistade från handelsmodulen med kommandot `tbadd` - byten från dessa användare avvisas omedelbart oavsett `BotBehaviour` inställningar.
 
-It's highly recommended to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** when you enable this option, as this function loses its whole potential if you decide to manually confirm every trade. `SteamTradeMatcher` will work properly even without ability to confirm trades, but it can generate backlog of confirmations if you're not accepting them in time.
+Det rekommenderas starkt att använda **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** när du aktiverar detta alternativ, eftersom denna funktion förlorar hela sin potential om du väljer att manuellt bekräfta varje handel. `SteamTradeMatcher` kommer att fungera korrekt även utan möjlighet att bekräfta affärer, men det kan generera eftersläpning av bekräftelser om du inte accepterar dem i tid.

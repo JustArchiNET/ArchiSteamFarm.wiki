@@ -10,13 +10,13 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAevementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin pentru ASF care vă permite să gestionați realizările Steam.
+- **[Plugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin pentru ASF pentru a primi felicitări de ziua de naștere.
+- **[CaseInsenitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin pentru ASF pentru a face ca numele botului să fie sensibile la majuscule.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin pentru ASF pentru setarea aliasurilor de comenzi personalizate pentru comenzile ASF.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin pentru ASF pentru re-implementare cheie revendicare fără comandă.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin pentru ASF pentru acceptarea automată a cererii de tranzacționare pentru anumite tipuri de elemente.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin pentru ASF care furnizează comanda `transfer avansat` pentru transferul de elemente Steam.
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
@@ -42,7 +42,7 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot Telegram scris în Python cu integrare ASF.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, pentru cei care doresc să trimită oferte comerciale automatizate bot-urilor de pe **[lista ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** prin intermediul browser-ului web, fără a utiliza funcția `MatchActively` oferită de ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, un alt bot (minimal) de telegramă scris în python cu integrarea ASF.
 
 ---
 
@@ -72,4 +72,4 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 ## Vrei să găsești mai multe?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+Recomandăm subiectul **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** pe GitHub pentru toate proiectele care se integrează cu ASF. Cu toate acestea, nu aveți nicio legătură cu proiectele ASF pot încerca, de asemenea, să utilizeze eticheta, de obicei pentru auto-promovare, deci este întotdeauna o idee bună să verifici de două ori.

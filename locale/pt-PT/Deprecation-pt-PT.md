@@ -1,49 +1,49 @@
-# Deprecation
+# Depreciação
 
-We're doing our best to follow consistent deprecation policy in order to make both development as well as usage far more consistent.
-
----
-
-## What is deprecation?
-
-Deprecation is the process of smaller or bigger breaking changes that render previously used options, arguments, functionalities or usage cases obsolete. Deprecation usually means that given thing was simply rewritten into another (similar) form, and you should ensure in timely manner that you'll make appropriate switch to it. In this case, it's simply moving given functionality to more appropriate place.
-
-ASF changes rapidly and always strikes for becoming better. This sadly means that we may change or move some existing functionality into another segment of the program in order for it to benefit from new features, compatibility or stability. Thanks to that we don't need to stick with obsolete or simply painfully wrong development decisions that we made years ago. We're always trying to provide reasonable replacement that fits expected usage of previously-available functionality, which is why deprecation is mostly harmless and requires small fixes to previous usage.
+Estamos fazendo o nosso melhor para seguir uma política consistente de depreciação, a fim de tornar tanto o desenvolvimento quanto o uso muito mais consistente.
 
 ---
 
-## Deprecation stages
+## O que é depreciação?
 
-ASF will follow 2 stages of deprecation, making transition much easier and less troublesome.
+Depreciação é o processo de pequenas ou maiores alterações que tornam obsoletas as opções, argumentos, funcionalidades ou casos de uso anteriores. Depreciação geralmente significa que determinada coisa simplesmente foi reescrita em outra forma (semelhante), e você deve garantir oportunamente que você fará a mudança apropriada. Neste caso, é simplesmente mover determinada funcionalidade para o lugar mais apropriado.
 
-### Stage 1
+O ASF muda rápido e sempre em busca de se tornar melhor. Infelizmente, isto significa que podemos alterar ou mover algumas funcionalidades existentes para outro segmento do programa a fim de que elas se beneficiem de novos recursos, compatibilidade ou estabilidade. Graças a isso, não precisamos nos manter com decisões de desenvolvimento obsoletas ou dolorosamente erradas que tomamos anos atrás. Estamos sempre tentando oferecer uma substituição razoável que se encaixa ao uso esperado de funcionalidades anteriormente disponíveis, é por isso que a depreciação é quase inofensiva e exige pequenas correções para uso anterior.
 
-Stage 1 happens once given feature becomes deprecated, with immediate availability of another solution (or none if there are no plans of re-introducing it).
+---
 
-During this stage, ASF will print appropriate warning when deprecated function is being used. As long as it's possible, ASF will try to mimic the old behaviour and keep being compatible with it. ASF will keep being in stage 1 regarding that functionality at least until next stable version. This is the moment when, hopefully without breaking compatibility, you can make appropriate switch in all your tools and patterns to satisfy new behaviour. You can confirm whether you did all appropriate changes by no longer seeing the deprecation warning.
+## Etapas de depreciação
 
-### Stage 2
+O ASF seguirá 2 fases de depreciação, fazendo a transição muito mais fácil e menos problemática.
 
-Stage 2 is scheduled after stage 1 explained above takes place and gets released in a stable release. This stage introduces complete removal of deprecated feature existence, which means that ASF will not even acknowledge that you're attempting to use a deprecated feature, let alone respect it, since it simply doesn't exist in the current code. ASF will no longer print any warning, since it no longer recognizes what you're attempting to do.
+### Fase 1
+
+A primeira etapa acontece assim que determinada funcionalidade se torna depreciada, com disponibilidade imediata de outra solução (ou nenhuma, se não houver planos de reintroduzi-la).
+
+Durante esse estágio, o ASF exibirá o aviso apropriado quando a função depreciada estiver sendo usada. Desde que seja possível, o ASF tentará imitar o comportamento antigo e continuar sendo compatível com ele. O ASF continuará no primeiro estágio em relação a essa funcionalidade pelo menos até a próxima versão estável. Esse é o momento em que, esperançosamente sem quebra de compatibilidade, você pode fazer as mudanças necessárias em todas as suas ferramentas e padrões para se adequar ao novo comportamento. Você pode confirmar se fez todas as mudanças apropriadas ao não ver mais o aviso de depreciação.
+
+### Fase 2
+
+A segunda fase é agendada após a primeira fase explicada acima ocorre e é liberada em uma versão estável. Essa etapa introduz a remoção completa do recurso depreciado, o que significa que o ASF não vai reconhecer que você está tentando usar um recurso depreciado, muito menos respeitá-lo, uma vez que ele simplesmente não existe no código atual. O ASF não vai mais mostrar qualquer aviso, já que ele não reconhece o que você está tentando fazer.
 
 ---
 
 ## Summary
 
-You have more or less a **full month** in order to make appropriate switch, which should be more than enough even if you're a casual ASF user. After that period, ASF no longer guarantees that old settings will have any effect (stage 2), effectively making certain features to stop functioning altogether without you noticing. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
+Você tem mais ou menos um **mês inteiro** a fim de fazer a mudança apropriada, o que deve ser mais do que o suficiente, mesmo se você for um usuário casual do ASF. Após esse período, o ASF já não garante que as configurações antigas terão qualquer efeito (segunda etapa), efetivamente fazer com que certos recursos parem de funcionar sem que você perceba. If you're launching ASF after more than a month of inactivity, it's recommended for you to **[start from scratch](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** again, or read all the changelogs that you've missed and manually adapt your usage to current one.
 
-In most cases, disregarding deprecation warning will not render general ASF functionality unusable, but rather falling back to default behaviour (which may or may not match your personal preferences).
+Na maioria dos casos, ignorar o aviso de depreciação não deixará a funcionalidade geral do ASF inutilizável. mas antes voltando ao comportamento padrão (que pode ou não coincidir com suas preferências pessoais).
 
 ---
 
 ## Exemplo
 
-We moved pre-V3.1.2.2 `--server` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** into `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
+Movemos pré-V3.1.2.2 `--server` **[argumento de linha de comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** para `IPC` **[propriedade de configuração global](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
 
-### Stage 1
+### Fase 1
 
-Stage 1 happened in version V3.1.2.2 where we added appropriate warning to usage of `--server`. Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. This allowed everybody to do appropriate switch before ASF stops accepting old argument.
+A fase 1 aconteceu na versão V3.1.2.2, onde adicionamos o aviso apropriado ao uso de `--server`. O argumento Now-obsolete `--server` foi mapeado automaticamente para o argumento `IPC: true` global config , efetivamente agir exatamente da mesma forma que a opção old `--server` por tempo. Isso permitiu que todos fizessem a mudança apropriada antes que o ASF deixe de aceitar o argumento antigo.
 
-### Stage 2
+### Fase 2
 
-Stage 2 happened in version V3.1.3.0, right after V3.1.2.9 stable with stage 1 explained above. Stage 2 caused ASF to stop recognizing the `--server` argument at all, treating it like every other invalid argument being passed, which no longer has any effect on the program. For people that still didn't change their usage of `--server` into `IPC: true`, it caused IPC to stop functioning altogether, as ASF no longer did appropriate mapping.
+A fase 2 aconteceu na versão V3.1.3.0, logo após o V3.1.2.9 estável com a fase 1 explicada acima. A segunda fase fez com que o ASF parasse de reconhecer o argumento `--server` , Passando como qualquer outro argumento inválido, que não tem mais qualquer efeito no programa. Para pessoas que ainda não mudaram seu uso de `--server` em `IPC: true`, isso fez com que o IPC parasse completamente de funcionar, já que o ASF já não mapeava corretamente.

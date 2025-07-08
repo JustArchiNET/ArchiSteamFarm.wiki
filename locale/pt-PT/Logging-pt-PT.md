@@ -1,16 +1,16 @@
-# Logging
+# Registro
 
-ASF allows you to configure your own custom logging module that will be used during runtime. You can do so by putting special file named `NLog.config` in application’s directory. You can read entire documentation of NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, but in addition to that you'll find some useful examples here as well.
+O ASF permite que você configure seu próprio módulo de registro que será usado durante o tempo de execução. Você pode fazê-lo colocando um arquivo especial chamado `NLog.config` no diretório do aplicativo. Toda a documentação do NLog no **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, mas além disso você encontrará alguns exemplos úteis aqui também.
 
 ---
 
-## Default logging
+## Registro padrão
 
-By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `File` logging includes `log.txt` file in program's directory, and `logs` directory for archival purposes.
+Por padrão, o ASF registra no `ColoredConsole` (saída padrão) e no arquivo ``. O registro `File` inclui o arquivo `log.txt` no diretório do programa, e o diretório `logs` para fins de arquivamento.
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. This allows you to not only add **extra** logging targets, but also disable or modify **default** ones.
+Usar um arquivo NLog personalizado automaticamente desativa a configuração padrão do ASF, sua configuração substitui registros **completamente** padrão do ASF, o que significa que se você quiser manter. . nosso alvo `ColoredConsole` , então você deve defini-lo **você mesmo**. Isso permite que você não só adicione destinos de registro **extra** , mas também desabilite ou modifique **padrão**.
 
-If you want to use default ASF logging without any modifications, you don't need to do anything - you also don't need to define it in custom `NLog.config`. For reference though, equivalent of hardcoded ASF default logging would be:
+Se você quiser usar o registro padrão do ASF sem quaisquer modificações, você não precisa fazer nada - você também não precisa defini-lo em `personalizado NLog. onfig`. Para referência, porém, o equivalente ao registro padrão do ASF codificado seria:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -51,29 +51,29 @@ If you want to use default ASF logging without any modifications, you don't need
 
 ---
 
-## ASF integration
+## Integração do ASF
 
-ASF includes some nice code tricks that enhance its integration with NLog, allowing you to catch specific messages more easily.
+O ASF inclui alguns truques legais de código que melhoram sua integração com o NLog, permitindo que você capture mensagens específicas mais facilmente.
 
-NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. This way you can easily catch messages considering specific bot(s), or ASF process (only), instead of all of them, based on the name of the logger.
+NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. Desta forma você pode capturar facilmente mensagens de bots específicos, ou o processo do ASF (apenas) em vez de todos, com base no nome do registro.
 
-ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. Of course, logging level for specific message can't be customized, as it's ASF hardcoded decision how serious given message is, but you definitely can make ASF less/more silent, as you see fit.
+O ASF tenta marcar mensagens adequadamente com base nos níveis de registro fornecidos pelo NLog. o que torna possível para você pegar apenas mensagens específicas de níveis de log específicos, em vez de todas. Claro, o nível de registro de uma mensagem específica não pode ser personalizado, uma vez que é a decisão codificada do ASF quão grave é dada a mensagem, mas você definitivamente pode tornar o ASF menos/mais silencioso conforme achar adequado.
 
-ASF logs extra info, such as user/chat messages on `Trace` logging level. Default ASF logging logs only `Debug` level and above, which hides that extra information, as it's not needed for majority of users, plus clutters output containing potentially more important messages. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
+O ASF registra informações extras, tais como mensagens de usuário/chat no nível de registro `Rastrear`. O registro padrão do ASF só contém o nível `Debug` e acima, que oculta essa informação extra. como isso não é necessário para a maioria dos usuários, além de atrapalhar a saída contendo potencialmente mensagens mais importantes. You can however make use of that information by re-enabling `Trace` logging level, especially in combination with logging only one specific bot of your choice, with particular event you're interested in.
 
-In general, ASF tries to make it as easy and convenient for you as possible, to log only messages you want instead of forcing you to manually filter it through third-party tools such as `grep` and alike. Simply configure NLog properly as written below, and you should be able to specify even very complex logging rules with custom targets such as entire databases.
+Em geral, o ASF tenta torná-lo tão fácil e conveniente para você quanto possível. para registrar apenas mensagens que você deseja ao invés de forçá-lo a filtrar manualmente através de ferramentas de terceiros, como `grep` e similares. Basta configurar o NLog corretamente como escrito abaixo, e você deve ser capaz de especificar até mesmo regras muito complexas de registro com alvos personalizados como bancos de dados inteiros.
 
-Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
+Regarding versioning - ASF tries to always ship with most up-to-date version of NLog that is available on **[NuGet](https://www.nuget.org/packages/NLog)** at the time of ASF release. Não será um problema usar qualquer recurso que você encontrar na wiki do NLog no ASF - apenas certifique-se de que você também está usando o ASF atualizado.
 
-As part of ASF integration, ASF also includes support for additional ASF NLog logging targets, which will be explained below.
+Como parte da integração com o ASF, o ASF também inclui suporte para destinos de registros NLog adicionais, que serão explicados abaixo.
 
 ---
 
-## Examples
+## Exemplos
 
-Examples below show you how you can customize logging to your liking.
+Os exemplos abaixo mostram como você pode personalizar o registro ao seu gosto.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Our initial `NLog.config` will look like this:
+Como iniciante, usaremos **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** apenas alvo. Nosso `NLog.config` inicial ficará assim:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -88,11 +88,11 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 </nlog>
 ```
 
-The explanation of above config is rather simple - we define one **logging target**, which is `ColoredConsole`, then we redirect **all loggers** (`*`) of level `Debug` and higher to `ColoredConsole` target we defined earlier.
+A explicação da configuração acima é bastante simples - definimos um **registro alvo**, que é `ColoredConsole`, então redirecionamos **todos os loggers** (`*`) de nível `Debug` e superior a `ColoredConsole` alvo que definimos anteriormente.
 
 If you start ASF with above `NLog.config` now, only `ColoredConsole` target will be active, and ASF won't write to `File`, regardless of hardcoded ASF NLog configuration.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Uma vez que não definimos muitas propriedades, como o layout ``, ele foi inicializado para um valor padrão incorporado. neste caso `${longdate}├${level:uppercase=true}├${logger}├${message}`. Nós podemos personalizá-lo, por exemplo, registrando apenas a mensagem:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -107,9 +107,9 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 </nlog>
 ```
 
-If you launch ASF now, you'll notice that date, level and logger name disappeared - leaving you only with ASF messages in format of `Function() Message`.
+Se você abrir o ASF agora, verá essa data, nível e nome do registro desapareceram - deixando-o apenas com mensagens do ASF no formato `Function() Message`.
 
-We can also modify the config to log to more than one target. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Também podemos modificar a configuração de log para mais de um alvo. Vamos entrar no `ColoredConsole` e **[`File`](https://github.com/nlog/nlog/wiki/File-target)** ao mesmo tempo.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -126,9 +126,9 @@ We can also modify the config to log to more than one target. Let's log to `Colo
 </nlog>
 ```
 
-And done, we'll now log everything to `ColoredConsole` and `File`. Did you notice that you can also specify custom `fileName` and extra options?
+E feito, agora vamos registrar tudo no `ColoredConsole` e `File`. Você notou que também pode especificar `arquivo` personalizado e opções extras?
 
-Finally, ASF uses various log levels, to make it easier for you to understand what is going on. We can use that information for modifying severity logging. Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
+O ASF usa vários níveis de registro para tornar mais fácil para você entender o que está acontecendo. Podemos usar essas informações para modificar a gravidade do registro. Digamos que queremos registrar tudo (`Trace`) para `File`, , mas apenas `Aviso` e acima **[nível de log](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** para o `ColoredConsole`. Podemos conseguir isso modificando nossas regras ``:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -145,9 +145,9 @@ Finally, ASF uses various log levels, to make it easier for you to understand wh
 </nlog>
 ```
 
-That's it, now our `ColoredConsole` will show only warnings and above, while still logging everything to `File`. You can further tweak it to log e.g. only `Info` and below, and so on.
+That's it, now our `ColoredConsole` will show only warnings and above, while still logging everything to `File`. Você pode ajustá-lo para registrá-lo, por exemplo, apenas `Info` e abaixo, e assim por diante.
 
-Lastly, let's do something a bit more advanced and log all messages to file, but only from bot named `LogBot`.
+Por último, vamos fazer algo um pouco mais avançado e registrar todas as mensagens no arquivo, mas apenas do bot chamado `LogBot`.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -164,39 +164,39 @@ Lastly, let's do something a bit more advanced and log all messages to file, but
 </nlog>
 ```
 
-You can see how we used ASF integration above and easily distinguished source of the message based on `${logger}` property.
+Você pode ver como nós usamos a integração do ASF acima e facilmente distinguimos a fonte da mensagem com base na propriedade `${logger}`.
 
 ---
 
-## Advanced usage
+## Uso avançado
 
-The examples above are rather simple and made to show you how easy it is to define your own logging rules that can be used with ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. I encourage you to read through entire **[NLog documentation](https://github.com/nlog/nlog/wiki/Configuration-file)** to learn about every option that is available to you, allowing you to fine-tune ASF logging module in the way you want. It's a really powerful tool and customizing ASF logging was never easier.
-
----
-
-## Limitations
-
-ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. Therefore, if you want to keep logging for other targets even when ASF expects user input, you should define those targets with their own rules, as shown in examples above, instead of putting many targets in `writeTo` of the same rule (unless this is your wanted behaviour). Temporary disable of console targets is done in order to keep console clean when waiting for user input.
+Os exemplos acima são bastante simples e feitos para te mostrar como é fácil definir suas próprias regras de registro que podem ser usadas com o ASF. You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. Eu te encorajo a ler toda a documentação **[NLog](https://github.com/nlog/nlog/wiki/Configuration-file)** para saber mais sobre todas as opções disponíveis para você, permitindo que você ajuste o módulo de registro do ASF da forma que quiser. É uma ferramenta muito poderosa e personalizar o registro do ASF nunca foi tão fácil.
 
 ---
 
-## Chat logging
+## Limitações
 
-ASF includes extended support for chat logging by not only recording all received/sent messages on `Trace` logging level, but also exposing extra info related to them in **[event properties](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. This is because we need to handle chat messages as commands anyway, so it doesn't cost us anything to log those events in order to make it possible for you to add extra logic (such as making ASF your personal Steam chatting archive).
+O ASF desativará temporariamente **todas as regras** que incluem os alvos `ColoredConsole` ou `Console` quando estiver esperando uma entrada do usuário. Portanto, se você quiser manter o registro para outros alvos mesmo quando o ASF espera uma entrada do usuário, você deve definir esses alvos com suas próprias regras, como mostrado nos exemplos acima, em vez de colocar muitos alvos no `escreverPara` da mesma regra (a menos que esse seja o seu comportamento desejado). A desativação temporária dos alvos do console é feita a fim de manter o console limpo quando estiver esperando por uma entrada do usuário.
 
-### Event properties
+---
 
-| Nome        | Descrição                                                                                                                                                                                                    |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Echo        | `bool` type. This is set to `true` when message is being sent from us to the recipient, and `false` otherwise.                                                                                               |
-| Message     | `string` type. This is the actual sent/received message.                                                                                                                                                     |
-| ChatGroupID | `ulong` type. This is the ID of the group chat for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                             |
-| ChatID      | `ulong` type. This is the ID of the `ChatGroupID` channel for sent/received messages. Will be `0` when no group chat is used for transmitting this message.                                                  |
-| SteamID     | `ulong` type. This is the ID of the Steam user for sent/received messages. Can be `0` when no particular user is involved in the message transmission (e.g. when it's us sending a message to a group chat). |
+## Registro do chat
+
+O ASF inclui suporte estendido para o registro do chat, não apenas gravando todas as mensagens recebidas/enviadas no nível de registro de `Rastreamento` , mas também expondo informações adicionais relacionadas a eles em **[propriedades do evento](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**. Isso é porque precisamos lidar com mensagens de bate-papo como comandos, mesmo assim, então não nos custa nada registrar esses eventos para que você possa adicionar uma lógica extra (como tornar o ASF seu arquivo pessoal de chat no Steam).
+
+### Propriedades do evento
+
+| Nome     | Descrição                                                                                                                                                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Eco      | Tipo `bool`. Isso é definido como `verdadeiro` quando a mensagem está sendo enviada de nós para o destinatário e `false` caso contrário.                                                                                                          |
+| mensagem | Tipo `string`. Esta é a mensagem enviada/recebida.                                                                                                                                                                                                |
+| ID       | `ulong` type. Este é o ID do chat de grupo para mensagens enviadas/recebidas. Será `0` quando nenhum chat de grupo for usado para transmitir esta mensagem.                                                                                       |
+| ChatID   | `ulong` type. Este é o ID do canal `ChatGroupID` para mensagens enviadas/recebidas. Será `0` quando nenhum chat de grupo for usado para transmitir esta mensagem.                                                                                 |
+| SteamID  | `ulong` type. Este é o ID do usuário Steam para mensagens enviadas/recebidas. Pode ser `0` quando nenhum usuário em particular está envolvido na transmissão da mensagem (e. . quando é que estamos enviando uma mensagem para um chat em grupo). |
 
 ### Exemplo
 
-This example is based on our `ColoredConsole` basic example above. Before trying to understand it, I strongly recommend to take a look **[above](#examples)** in order to learn about basics of NLog logging firstly.
+Este exemplo é baseado em nosso `ColoredConsole` exemplo básico acima. Antes de tentar entendê-lo, Eu recomendo fortemente dar uma olhada **[acima](#examples)** a fim de aprender sobre o básico do registro NLog em primeiro lugar.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -217,36 +217,36 @@ This example is based on our `ColoredConsole` basic example above. Before trying
 </nlog>
 ```
 
-We've started from our basic `ColoredConsole` example and extended it further. First and foremost, we've prepared a permanent chat log file per each group channel and Steam user - this is possible thanks to extra properties that ASF exposes to us in a fancy way. We've also decided to go with a custom layout that writes only current date, the message, sent/received info and Steam user itself. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
+Começamos com o nosso exemplo `ColoredConsole` básico e estendemo-lo ainda mais. Primeiro e mais importante Preparamos um arquivo de registro de chat permanente para cada canal de grupo e usuário do Steam - isso é possível graças às propriedades extras que o ASF nos expõe de forma chique. Também decidimos escolher um layout personalizado que grava apenas a data atual, a mensagem, informação enviada/recebida e o usuário Steam. Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+O exemplo acima irá gerar o arquivo `logs/chat/0-0-76561198069026042.txt` quando falar com **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
-2018-07-26 01:38:38 how are you doing? -> 76561198069026042
-2018-07-26 01:38:38 I'm doing great, how about you? <- 76561198069026042
+07-7-01:38:38 como você está? -> 76561198069026042
+2018-07-26 01:38:38 Estou indo bem, que tal? <- 76561198069026042
 ```
 
-Of course this is just a working example with a few nice layout tricks showed in practical manner. You can further expand this idea to your own needs, such as extra filtering, custom order, personal layout, recording only received messages and so on.
+Claro que este é apenas um exemplo de trabalho com alguns truques agradáveis de layout mostrados de forma prática. Você pode expandir ainda mais esta ideia para suas próprias necessidades, tais como filtragem extra, ordem personalizada, layout pessoal, gravação apenas de mensagens recebidas e assim por diante.
 
 ---
 
-## ASF targets
+## Alvos do ASF
 
-In addition to standard NLog logging targets (such as `ColoredConsole` and `File` explained above), you can also use custom ASF logging targets.
+Além dos alvos padrão de registro NLog (como `ColoredConsole` e `File` explicado acima), você também pode usar alvos de registro personalizados do ASF.
 
-For maximum completeness, definition of ASF targets will follow NLog documentation convention.
-
----
-
-### SteamTarget
-
-As you can guess, this target uses Steam chat messages for logging ASF messages. You can configure it to use either a group chat, or private chat. In addition to specifying a Steam target for your messages, you can also specify `botName` of the bot that is supposed to send those.
-
-Supported in all environments used by ASF.
+Para máxima completura, a definição de alvos do ASF seguirá a convenção da documentação do NLog.
 
 ---
 
-#### Configuration Syntax
+### Alvo
+
+Como você pode imaginar, este destino usa as mensagens do chat Steam para registrar mensagens do ASF. Você pode configurá-lo para usar um chat em grupo ou um chat privado. Além de especificar um alvo Steam para suas mensagens, você também pode especificar o `botName` do bot que deve enviar eles.
+
+Suportado em todos os ambientes usados pelo ASF.
+
+---
+
+#### Sintaxe de configuração
 ```xml
 <targets>
   <target type="Steam"
@@ -258,35 +258,35 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Leia mais sobre como usar o arquivo de configuração [](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 ---
 
-#### Parameters
+#### Parâmetros
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${level:uppercase=true}|${logger}|${message}`
+##### Opções Gerais
+_nome_ - Nome do alvo.
 
 ---
 
-##### SteamTarget Options
-
-_chatGroupID_ - ID of the group chat declared as 64-bit long unsigned integer. Not required. Defaults to `0` which will disable group chat functionality and use private chat instead. When enabled (set to non-zero value), `steamID` property below acts as `chatID` and specifies ID of the channel in this `chatGroupID` that the bot should send messages to.
-
-_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Required. Defaults to `0` which disables logging target entirely.
-
-_botName_ - Name of the bot (as it's recognized by ASF, case-sensitive) that will be sending messages to `steamID` declared above. Not required. Defaults to `null` which will automatically select **any** currently connected bot. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+##### Opções de layout
+_layout_ - Texto a ser processado. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Requerido. Padrão: U `${level:uppercase=true}➲${logger}├${message}`
 
 ---
 
-#### SteamTarget Examples
+##### Opções do SteamTarget
 
-In order to write all messages of `Debug` level and above, from bot named `MyBot` to steamID of `76561198006963719`, you should use `NLog.config` similar to below:
+_chatGroupID_ - ID do chat em grupo declarado como inteiro longo não assinado de 64-bit. Não é necessário. O padrão é `0` que irá desativar a funcionalidade de chat em grupo e usar o chat privado. Quando ativado (definido como valor diferente de zero), A propriedade `steamID` abaixo atua como `chatID` e especifica a ID do canal neste `chatGroupID` para o qual o bot deve enviar mensagens.
+
+_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). Obrigatório. O padrão é `0` que desativa totalmente o registro do alvo.
+
+_botName_ - Nome do bot (como é reconhecido pelo ASF, diferenciando maiúsculas de minúsculas) que estará enviando mensagens para `steamID` declaradas acima. Não é necessário. O padrão é `null` que selecionará automaticamente **qualquer** bot conectado atualmente. É recomendado definir esse valor apropriadamente, já que `SteamTarget` não leva em conta muitas limitações do Steam, tal como o fato de que você deve ter `steamID` do alvo na sua lista de amigos. Essa variável é definida como um tipo [layout](https://github.com/NLog/NLog/wiki/Layouts) , portanto você pode usar sintaxe especial nela, como `${logger}` para usar o bot que gerou a mensagem.
+
+---
+
+#### Exemplos de SteamTarget
+
+A fim de escrever todas as mensagens de `Debug` level e acima, de um bot chamado `MyBot` para o steamID de `76561198006963719`, você deve usar o `NLog. onfig` similar a abaixo:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -301,37 +301,37 @@ In order to write all messages of `Debug` level and above, from bot named `MyBot
 </nlog>
 ```
 
-**Notice:** Our `SteamTarget` is custom target, so you should make sure that you're declaring it as `type="Steam"`, NOT `xsi:type="Steam"`, as xsi is reserved for official targets supported by NLog.
+**Aviso:** Nosso `SteamTarget` é um alvo personalizado, então você deve se certificar de que você está declarando como `type="Steam"`, NÃO `xsi:type="Steam"`, já que xsi é reservado para alvos oficiais suportados pelo NLog.
 
-When you launch ASF with `NLog.config` similar to above, `MyBot` will start messaging `76561198006963719` Steam user with all usual ASF log messages. Keep in mind that `MyBot` must be connected in order to send messages, so all initial ASF messages that happened before our bot could connect to Steam network, won't be forwarded.
+Quando você abrir o ASF com o `NLog. onfig` similar a acima, O `MyBot` começará a enviar mensagens `76561198006963719` usuário Steam com todas as mensagens do ASF de costume. Tenha em mente que `MyBot` deve estar conectado para enviar mensagens, então todas as mensagens iniciais do ASF que aconteceram antes que nosso bot pudesse se conectar à rede Steam não serão encaminhadas.
 
-Of course, `SteamTarget` has all typical functions that you could expect from generic `TargetWithLayout`, so you can use it in conjunction with e.g. custom layouts, names or advanced logging rules. The example above is only the most basic one.
+Claro, `SteamTarget` tem todas as funções típicas que você poderia esperar do `TargetWithLayout`, para que você possa usá-lo em conjunto com e. . layouts personalizados, nomes ou regras de log avançadas. O exemplo acima é apenas o mais básico.
 
 ---
 
 #### Screenshots
 
-![Screenshot](https://i.imgur.com/5juKHMt.png)
+![Pré-visualizar](https://i.imgur.com/5juKHMt.png)
 
 ---
 
-#### Caveats
+#### Ressalvas
 
-Be careful when you decide to combine `Debug` logging level or below in your `SteamTarget` with `steamID` that is taking part in the ASF process. This can lead to potential `StackOverflowException` because you'll create an infinite loop of ASF receiving given message, then logging it through Steam, resulting in another message that needs to be logged. Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+Tenha cuidado quando decidir combinar `Debug` nível de registro ou abaixo no seu `SteamTarget` com `steamID` que está participando do processo do ASF. Isto pode levar a uma potencial `StackOverflowException` porque você vai criar um loop infinito de como o ASF recebe uma mensagem dada então registre-o através do Steam, resultando em outra mensagem que precisa ser registrada. Atualmente a única possibilidade disso acontecer é registrar `Rastrear` nível (onde o ASF grava suas próprias mensagens de chat), ou nível `Debug` enquanto executa o ASF no modo `Debug` (onde o ASF grava todos os pacotes Steam).
 
-In short, if your `steamID` is taking part in the same ASF process, then the `minlevel` logging level of your `SteamTarget` should be `Info` (or `Debug` if you're also not running ASF in `Debug` mode) and above. Alternatively you can define your own `<when>` logging filters in order to avoid infinite logging loop, if modifying level is not appropriate for your case. This caveat also applies to group chats.
+Em resumo, se o seu `steamID` estiver participando do mesmo processo do ASF. então o nível de registro `minlevel` do `SteamTarget` deve ser `Info` (ou `Debug` se você também não estiver executando o ASF em `Debug` modo acima) e superior. Como alternativa, você pode definir seu próprio `<when>` filtros de registro a fim de evitar um loop infinito de log, se a modificação do nível não for adequada para o seu caso. Essa ressalva também se aplica a chats em grupo.
 
 ---
 
 ### HistoryTarget
 
-This target is used internally by ASF for providing fixed-size logging history in `/Api/NLog` endpoint of **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** that can be afterwards consumed by ASF-ui and other tools. In general you should define this target only if you're already using custom NLog config for other customizations and you also want the log to be exposed in ASF API, e.g. for ASF-ui. It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
+Este alvo é usado internamente pelo ASF para fornecer um histórico de registro de tamanho fixo no endpoint `/Api/NLog` do **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** que depois pode ser usado pela ASF-ui e outras ferramentas. Em geral você deve definir esse alvo somente se você já estiver usando uma configuração NLog personalizada para outras personalizações e também quer que o registro seja exposto na API do ASF. . para a ASF-ui. Também pode ser declarado quando você quiser modificar o layout padrão ou `maxCount` das mensagens salvas.
 
-Supported in all environments used by ASF.
+Suportado em todos os ambientes usados pelo ASF.
 
 ---
 
-#### Configuration Syntax
+#### Sintaxe de configuração
 ```xml
 <targets>
   <target type="History"
@@ -341,22 +341,22 @@ Supported in all environments used by ASF.
 </targets>
 ```
 
-Read more about using the [Configuration File](https://github.com/NLog/NLog/wiki/Configuration-file).
+Leia mais sobre como usar o arquivo de configuração [](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 ---
 
-#### Parameters
+#### Parâmetros
 
-##### General Options
-_name_ - Name of the target.
-
----
-
-##### Layout Options
-_layout_ - Text to be rendered. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Required. Default: `${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}`
+##### Opções Gerais
+_nome_ - Nome do alvo.
 
 ---
 
-##### HistoryTarget Options
+##### Opções de layout
+_layout_ - Texto a ser processado. [Layout](https://github.com/NLog/NLog/wiki/Layouts) Requerido. Padrão: `${date:format=yyyy-MM-dd HH\:mm\:ss}├${processname}-${processid}➲ ${level:uppercase=true}├${logger}├${message}${onexception:inner= ${exception:format=toString,Data}}`
 
-_maxCount_ - Maximum amount of stored logs for on-demand history. Not required. Defaults to `20` which is a good balance for providing initial history, while still keeping in mind memory usage that comes out of storage requirements. Must be greater than `0`.
+---
+
+##### Opções do HistoryTarget
+
+_maxCount_ - Quantidade máxima de registros armazenados pela história sob demanda. Não é necessário. O padrão é `20` o que é um bom equilíbrio para fornecer histórico inicial, enquanto tivermos em mente o uso de memória que sai das exigências de armazenamento. Deve ser maior que `0`.

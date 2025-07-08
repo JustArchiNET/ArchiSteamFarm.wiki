@@ -1,6 +1,6 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. Οι εκτεταμένες πληροφορίες σχετικά με τα συλλεγμένα δεδομένα και γιατί το SteamDB το χρειάζεται μπορεί να βρεθεί στη σελίδα **[Token Dumper](https://steamdb.info/tokendumper)**. Τα υποβληθέντα δεδομένα δεν περιλαμβάνουν καμία πιθανών ευαίσθητη πληροφορία και δεν έχουν κίνδυνο ασφάλειας/απορρήτου, όπως αναφέρεται παραπάνω στην περιγραφή.
+`SteamTokenDumperPlugin` είναι επίσημο ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** που αναπτύχθηκε από εμάς, που σας επιτρέπει να συνεισφέρετε στο έργο **[SteamDB](https://steamdb.info)** μέσω της κοινής χρήσης tokens πακέτων, Κουπόνια εφαρμογής και κλειδιά αποδέσμευσης στα οποία έχει πρόσβαση ο λογαριασμός Steam. Οι εκτεταμένες πληροφορίες σχετικά με τα συλλεγμένα δεδομένα και γιατί το SteamDB το χρειάζεται μπορεί να βρεθεί στη σελίδα **[Token Dumper](https://steamdb.info/tokendumper)**. Τα υποβληθέντα δεδομένα δεν περιλαμβάνουν καμία πιθανών ευαίσθητη πληροφορία και δεν έχουν κίνδυνο ασφάλειας/απορρήτου, όπως αναφέρεται παραπάνω στην περιγραφή.
 
 ---
 
@@ -22,38 +22,38 @@
 
 Αφού το ενεργοποιήσετε, το πρόσθετο θα χρησιμοποιήσει τα bots που τρέχετε στο ASF για τη συλλογή δεδομένων με τη μορφή tokens πακέτων, διακριτικά εφαρμογών και κλειδιά αποθηκών στα οποία έχουν πρόσβαση τα bots σας. Η μονάδα συλλογής δεδομένων περιλαμβάνει παθητικές και ενεργές ρουτίνες που υποτίθεται ότι ελαχιστοποιούν την πρόσθετο φόρτο εργασίας που προκαλείται από τη συλλογή δεδομένων.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+Για την εκπλήρωση της προβλεπόμενης περίπτωσης χρήσης, εκτός από τη συνήθη συλλογή δεδομένων που εξηγείται παραπάνω, η ρουτίνα υποβολής αρχικοποιείται ως υπεύθυνη για τον προσδιορισμό των δεδομένων που πρέπει να υποβάλλονται στο SteamDB σε περιοδική βάση. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. Το plugin θα κάνει το καλύτερο δυνατό για να ελαχιστοποιήσει το ποσό των δεδομένων που πρέπει να σταλεί, Ως εκ τούτου, είναι πιθανό ότι κάποια δεδομένα που θα συλλέξει το plugin θα καθοριστεί ως άχρηστο να υποβάλει, και επομένως παραλείφθηκε (για παράδειγμα ενημέρωση της εφαρμογής που δεν αλλάζει το διακριτικό πρόσβασης).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
+Το πρόσθετο χρησιμοποιεί μια μόνιμη βάση δεδομένων προσωρινής αποθήκευσης που αποθηκεύεται στη θέση `config/SteamTokenDumper.cache` , η οποία εξυπηρετεί παρόμοιο σκοπό με το `config/ASF.db` για το ASF. Το αρχείο χρησιμοποιείται για την καταγραφή των συλλεγόμενων και υποβληθέντων δεδομένων και την ελαχιστοποίηση του όγκου εργασίας που πρέπει να γίνει σε διαφορετικές εκτελέσεις ASF. Η αφαίρεση του αρχείου προκαλεί την επανεκκίνηση της διεργασίας από το μηδέν, η οποία θα πρέπει να αποφεύγεται αν είναι δυνατόν.
 
 ---
 
-## Data
+## Δεδομένα
 
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
+Το ASF περιλαμβάνει τον συνεισφέροντα `steamID` στην αίτηση, που καθορίζεται ως `SteamOwnerID` που έχετε ορίσει στο ASF, ή σε περίπτωση που δεν το κάνατε, το Steam ID του bot που κατέχει τις περισσότερες άδειες. Ο συνεισφέρων που ανακοινώθηκε μπορεί να λάβει κάποια πρόσθετα προνόμια από το SteamDB για συνεχή βοήθεια (π. χ. . βαθμό δωρητή στην ιστοσελίδα), αλλά αυτό εξαρτάται εξ ολοκλήρου από την κρίση του SteamDB.
 
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+Σε κάθε περίπτωση, το προσωπικό του SteamDB θα ήθελε να σας ευχαριστήσει εκ των προτέρων για τη βοήθειά σας. Τα υποβληθέντα δεδομένα επιτρέπουν στο SteamDB να λειτουργεί, ιδίως να παρακολουθεί πληροφορίες σχετικά με τα πακέτα, εφαρμογές και αποθήκες, οι οποίες δεν θα ήταν πλέον δυνατές χωρίς τη βοήθειά σας.
 
 ---
 
 ## Εντολή
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+Το πρόσθετο STD έρχεται με μια επιπλέον εντολή ASF, `std [Bots]`, που σας επιτρέπει να ενεργοποιήσετε την ανανέωση και υποβολή για επιλεγμένα bots κατόπιν αιτήσεως. Η χρήση της εντολής δεν απαιτεί ενεργοποιημένη ρύθμιση, η οποία σας επιτρέπει να παραλείψετε την αυτόματη συλλογή και υποβολή και να ελέγξετε τη διαδικασία μόνοι σας χειροκίνητα. Φυσικά, μπορεί επίσης να εκτελεστεί με ενεργοποιημένη ρύθμιση, η οποία απλά θα ενεργοποιήσει τις συνήθεις διαδικασίες συγκέντρωσης και υποβολής νωρίτερα από το αναμενόμενο.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Σας συνιστούμε `!std ASF` για να ενεργοποιήσετε την ανανέωση για όλα τα διαθέσιμα bots. Ωστόσο, μπορείτε επίσης να το ενεργοποιήσετε για επιλεγμένους, αν θέλετε να.
 
 ---
 
-## Advanced config
+## Προηγμένες ρυθμίσεις
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Το plugin μας υποστηρίζει προηγμένες ρυθμίσεις, οι οποίες μπορεί να είναι χρήσιμες για τους ανθρώπους που θα ήθελαν να τροποποιήσουν τους εσωτερικούς στις προτιμήσεις τους.
 
-The advanced config has the following structure located within `ASF.json`:
+Η προηγμένη διαμόρφωση έχει την ακόλουθη δομή στο πλαίσιο `ASF.json`:
 
 ```json
-{
+◆
   "SteamTokenDumperPlugin": {
-    "Enabled": false,
+    "Ενεργοποιημένο": false,
     "SecretAppIDs": [],
     "SecretDepotIDs": [],
     "SecretPackageIDs": [],
@@ -62,41 +62,41 @@ The advanced config has the following structure located within `ASF.json`:
 }
 ```
 
-All options are explained below:
+Όλες οι επιλογές εξηγούνται παρακάτω:
 
-### `Enabled`
+### `Ενεργοποιημένο`
 
-`bool` type with default value of `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
+`bool` type with default value of `false`. Αυτή η ιδιότητα ενεργεί το ίδιο με την ιδιότητα ρίζας `SteamTokenDumperPluginEnabled` που εξηγείται παραπάνω, και μπορεί να χρησιμοποιηθεί, αφοσιωμένοι σε ανθρώπους που θα προτιμούσαν να έχουν ολόκληρη ρύθμιση που σχετίζεται με plugin στη δική του δομή (έτσι πιθανότατα εκείνοι που ήδη χρησιμοποιούν άλλες προηγμένες ιδιότητες εξήγησε παρακάτω).
 
 ---
 
 ### `SecretAppIDs`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` πληκτρολογήστε με την προεπιλεγμένη τιμή του να είναι κενή. Αυτή η ιδιότητα ορίζει `appIDs` ότι το πρόσθετο δεν θα επιλυθεί και αν έχουν ήδη επιλυθεί, δεν θα υποβάλει το διακριτικό. Αυτή η ιδιότητα μπορεί να είναι χρήσιμη για άτομα με πρόσβαση σε δυνητικά ευαίσθητες πληροφορίες σχετικά με μη δημοσιευμένα στοιχεία, ειδικά για τους προγραμματιστές, τους εκδότες ή τους κλειστούς δοκιμαστές βήτα.
 
 ---
 
 ### `SecretDepotIDs`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` πληκτρολογήστε με την προεπιλεγμένη τιμή του να είναι κενή. Αυτή η ιδιότητα ορίζει `depotIDs` ότι το πρόσθετο δεν θα επιλυθεί και αν έχουν ήδη επιλυθεί, δεν θα υποβάλει το κλειδί. Αυτή η ιδιότητα μπορεί να είναι χρήσιμη για άτομα με πρόσβαση σε δυνητικά ευαίσθητες πληροφορίες σχετικά με μη δημοσιευμένα στοιχεία, ειδικά για τους προγραμματιστές, τους εκδότες ή τους κλειστούς δοκιμαστές βήτα.
 
 ---
 
 ### `SecretPackageIDs`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` πληκτρολογήστε με την προεπιλεγμένη τιμή του να είναι κενή. Αυτή η ιδιότητα ορίζει `packageIDs` (επίσης γνωστό ως `subIDs`) που το πρόσθετο δεν θα επιλυθεί, και αν έχουν ήδη επιλυθεί, δεν θα υποβάλουν το διακριτικό για. Αυτή η ιδιότητα μπορεί να είναι χρήσιμη για άτομα με πρόσβαση σε δυνητικά ευαίσθητες πληροφορίες σχετικά με μη δημοσιευμένα στοιχεία, ειδικά για τους προγραμματιστές, τους εκδότες ή τους κλειστούς δοκιμαστές βήτα.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-`bool` type with default value of `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` type with default value of `true`. Αυτή η ιδιότητα ενεργεί πολύ παρόμοια με `SecretPackageIDs` και όταν ενεργοποιηθεί, θα προκαλέσει την παράλειψη των πακέτων με `EPaymentMethod` της `AutoGrant` κατά την επίλυση ρουτίνας, όπως εξηγείται παρακάτω. `AutoGrant` μέθοδος πληρωμής χρησιμοποιείται από **[Steamworks](https://partner.steamgames.com)** για αυτόματη χορήγηση πακέτων σε λογαριασμούς προγραμματιστών. Αν και αυτό δεν είναι τόσο σαφές όσο άλλες επιλογές `Secret` , και επομένως δεν εγγυάται τίποτα (καθώς μπορεί να έχετε άλλα πακέτα εκτός από `AutoGrant` που ακόμα δεν θέλετε να υποβάλετε), θα πρέπει να είναι αρκετά καλό για την παράλειψη της πλειοψηφίας, αν όχι όλων, των μυστικών πακέτων. Αυτή η επιλογή είναι ενεργοποιημένη από προεπιλογή, καθώς οι άνθρωποι που έχουν πραγματικά πρόσβαση σε πακέτα `AutoGrant` σχεδόν ποτέ δεν θα θέλουν να διαρρεύσουν αυτά στο ευρύ κοινό, και επομένως η χρήση της αξίας του `false` είναι πολύ προσωρινή.
 
 ---
 
-## Further explanation
+## Περαιτέρω επεξήγηση
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+Στο ριζικό επίπεδο, κάθε λογαριασμός Steam κατέχει ένα σύνολο πακέτων (άδειες, συνδρομές), τα οποία ταξινομούνται από το `packageID` (επίσης γνωστό ως `subID`). Κάθε πακέτο μπορεί να περιέχει πολλές εφαρμογές που ταξινομούνται από το `appID`. Κάθε εφαρμογή μπορεί στη συνέχεια να περιλαμβάνει αρκετές αποθήκες που ταξινομούνται από το `depotID τους`.
 
 ```text
 ├── sub/124923
@@ -104,15 +104,15 @@ At the root level, every Steam account owns a set of packages (licenses, subscri
 │     │     ├── depot/292031
 │     │     ├── depot/378648
 │     │     └── ...
-│     ├── app/378649
-│     └── ...
+◆ app/378649
+"...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Το plugin μας περιλαμβάνει δύο ρουτίνες που λαμβάνουν υπόψη παραλείφθηκαν στοιχεία - την επίλυση ρουτίνα και ρουτίνα υποβολής ρουτίνα.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+Η ρουτίνα επίλυσης είναι υπεύθυνη για την επίλυση του δέντρου που μπορείτε να δείτε παραπάνω. Με τη μαύρη λίστα των πακέτων/εφαρμογών/αποθηκών εκ των προτέρων, θα κόψετε αποτελεσματικά το δέντρο στη θέση του υποκαταστήματος/φύλλου στη μαύρη λίστα, χωρίς να χρειάζεται να καθορίσετε τα υπόλοιπα μέρη του. Στο παραπάνω παράδειγμα, αν το πακέτο `124923` αγνοήθηκε, είτε από `SecretPackageIDs` ή `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, τότε το appID `292030` δεν θα επιλυθεί ούτε και εξ ορισμού, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn'tδεν would get resolved either. Ωστόσο, λάβετε υπόψη ότι αν το plugin έχει ήδη επιλύσει το δέντρο, τότε αποτελεσματικά αυτό θα σταματήσει μόνο το συγκεκριμένο στοιχείο από την ενημέρωση (π.χ. νέες εφαρμογές προστέθηκαν), δεν θα κάνει το πρόσθετο "ξεχάστε" για τα υπάρχοντα στοιχεία που έχουν ήδη επιλυθεί (π. χ. . εφαρμογές που βρέθηκαν σε αυτό το πακέτο πριν αποφασίσετε να το μαύρη λίστα). Εάν έχετε ενεργοποιήσει κάποιες επιλογές παράλειψης και θα θέλατε να εξασφαλίσετε ότι το ASF δεν θα διασχίσει το ήδη επιλυμένο δέντρο, μπορείτε να εξετάσετε την εφάπαξ αφαίρεση `config/SteamTokenDumper. ache` αρχείο όπου το πρόσθετο διατηρεί την προσωρινή μνήμη του.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+Η ρουτίνα υποβολής είναι υπεύθυνη για την υποβολή tokens πακέτο, μάρκες εφαρμογών και κλειδιά depot των ήδη επιλυθεί στοιχεία (από την επίλυση ρουτίνας παραπάνω). Εδώ η μαύρη λίστα σας έχει άμεσο αποτέλεσμα, ακόμα και αν το plugin έχει ήδη επιλύσει τις πληροφορίες, η ρουτίνα υποβολής δεν θα την υποβάλει στο SteamDB αν το έχετε μαύρη λίστα, ανεξάρτητα από το αν έχει επιλυθεί ή όχι. Λάβετε υπόψη όμως ότι δεν μιλάμε πια για το δέντρο σε αυτό το σημείο, η ρουτίνα υποβολής δεν γνωρίζει αν οι πληροφορίες σχετικά με την εφαρμογή προέρχονται από αυτό ή εκείνο το πακέτο, έτσι παραλείπει μόνο πληροφορίες σχετικά με συγκεκριμένα αντικείμενα στη μαύρη λίστα, ανεξάρτητα από τη σχέση τους με άλλους.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+Για τους περισσότερους προγραμματιστές και εκδότες, θα πρέπει να είναι αρκετό για να ενεργοποιήσετε το `SkipAutoGrantPackages`, δυνητικά με `SecretPackageIDs` μόνο, καθώς κόβει αποτελεσματικά το δέντρο στην αρχή του κλάδου και εγγυάται ότι οι εφαρμογές και οι αποθήκες που περιλαμβάνονται περαιτέρω δεν θα υποβληθούν εφόσον δεν υπάρχει άλλο πακέτο που να συνδέει την ίδια εφαρμογή. Αν θέλετε να είστε σίγουροι, εκτός από αυτό μπορείτε επίσης να χρησιμοποιήσετε `SecretAppIDs`, η οποία θα παραλείψει την επίλυση της εφαρμογής, ακόμη και αν υπάρχουν κάποιες άλλες άδειες χρήσης που δεν είχατε συνδέσει με τη μαύρη λίστα. Χρησιμοποιώντας `SecretDepotIDs` δεν πρέπει να χρειαστεί, εκτός αν έχετε μια συγκεκριμένη, ειδική ανάγκη (όπως η παράλειψη μόνο μιας συγκεκριμένης αποθήκης, ενώ εξακολουθεί να υποβάλλει πληροφορίες σχετικά με τα πακέτα και τις εφαρμογές), ή αν θέλετε να προσθέσετε ένα ακόμη στρώμα για να είναι τριπλό ασφαλές.

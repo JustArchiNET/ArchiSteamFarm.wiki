@@ -1,12 +1,12 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin` este ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** dezvoltat de noi, care vă permite să contribuiți la proiectul **[SteamDB](https://steamdb.info)** prin partajarea token-urilor, chei pentru aplicații și depanare la care are acces contul de Steam. Informațiile extinse despre datele colectate și de ce SteamDB are nevoie de ele pot fi găsite pe pagina SteamDB **[Token Dumper](https://steamdb.info/tokendumper)**. Datele transmise nu includ nicio informație potențial sensibilă și nu prezintă niciun risc de securitate/confidențialitate, așa cum se menționează mai sus.
 
 ---
 
-## Enabling the plugin
+## Activarea plugin-ului
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF vine cu `SteamTokenDumperPlugin` grupat împreună cu lansarea, dar plugin-ul în sine este dezactivat în mod implicit. Puteți activa plugin-ul setând `SteamTokenDumperPluginEnabled` proprietatea de configurare globală ASF la `true`, în sintaxa JSON:
 
 ```json
 {
@@ -14,89 +14,89 @@ ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but t
 }
 ```
 
-On the launch of the ASF program, the plugin will let you know whether it was enabled successfully through standard ASF logging mechanism. You can also enable the plugin through our web-based config generator.
+La lansarea programului ASF, plugin-ul vă va anunța dacă a fost activat cu succes prin mecanismul standard de logare ASF. De asemenea, puteți activa plugin-ul prin intermediul generatorului nostru de configurări web.
 
 ---
 
-## Technical details
+## Detalii tehnice
 
-Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
+După activare, plugin-ul va utiliza roboții pe care îi rulați în ASF pentru colectarea de date sub formă de token-uri, token-urile aplicației și cheile de depozit la care roboții tăi au acces. Modulul de colectare a datelor include rutine pasive și active care ar trebui să minimizeze cheltuielile suplimentare cauzate de colectarea datelor.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+Pentru a îndeplini criteriile de utilizare prevăzute, pe lângă rutina de colectare a datelor explicată mai sus, rutina de transmitere este inițializată ca fiind responsabilă pentru determinarea datelor care trebuie prezentate periodic la SteamDB. Această rutină se va activa până la `1` oră de la începutul ASF și se va repeta la fiecare `24` ore. Plugin-ul va face tot posibilul pentru a minimiza cantitatea de date care trebuie trimisă, prin urmare este posibil ca unele date pe care plugin-ul le va colecta să fie determinate ca inutile de trimis, și, prin urmare, omis (de exemplu actualizare a aplicației care nu modifică token-ul de acces).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
+Plugin-ul folosește o bază de date persistentă salvată în locația `config/SteamTokenDumper.cache` , care servește un scop similar cu `config/ASF.db` pentru ASF. Fișierul este utilizat pentru a înregistra datele colectate și trimise și pentru a reduce la minimum volumul de muncă care trebuie să fie efectuată pentru diferite rulări ASF. Eliminarea fișierului face ca procesul să fie repornit de la zero, ceea ce ar trebui evitat dacă este posibil.
 
 ---
 
-## Data
+## Date
 
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
+ASF include contributorul `steamID` în cerere, care este determinat ca `SteamOwnerID` pe care l-ați setat în ASF, sau în cazul în care nu ați făcut, ID-ul de Steam al bot-ului care deține cele mai multe licențe. Colaboratorul anunțat ar putea primi câteva avantaje suplimentare de la SteamDB pentru ajutor continuu (e. . se clasează pe site-ul web), dar acest lucru depinde în totalitate de puterea de apreciere a SteamDB.
 
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+În orice caz, personalul SteamDB ar dori să vă mulţumească anticipat pentru ajutor. Datele transmise permit SteamDB să funcționeze, în special pentru a urmări informațiile despre pachete, aplicații și depozite, care nu ar mai fi posibile fără ajutorul dvs.
 
 ---
 
 ## Comanda
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+Plugin-ul STD vine cu o comandă ASF suplimentară, `std [Bots]`, care vă permite să activați reîmprospătarea și depunerea pentru boții selectați la cerere. Folosirea comenzii nu necesită configurare activată, care vă permite să săriți peste colectarea și depunerea automată și să controlați procesul manual. Firește, poate fi executat și cu configurare activată, care va declanșa pur și simplu procedurile obișnuite de colectare și depunere mai devreme decât se aștepta.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+Îți recomandăm `!std ASF` pentru a declanșa refresh pentru toți boții disponibili. Cu toate acestea, îl poți declanșa și pentru cele selectate, dacă dorești.
 
 ---
 
-## Advanced config
+## Configurare avansată
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+Plugin-ul nostru suportă configurarea avansată care ar putea fi utilă pentru persoanele care ar dori să adapteze internalii la preferințele lor.
 
-The advanced config has the following structure located within `ASF.json`:
+Configurarea avansată are următoarea structură localizată în `ASF.json`:
 
 ```json
 {
   "SteamTokenDumperPlugin": {
-    "Enabled": false,
-    "SecretAppIDs": [],
-    "SecretDepotIDs": [],
-    "SecretPackageIDs": [],
+    "Activat": false,
+    "StockAppIDs": [],
+    "ΠDepotIDs": [],
+    "StockPackageIDs": [],
     "SkipAutoGrantPackages": true
   }
 }
 ```
 
-All options are explained below:
+Toate opțiunile sunt explicate mai jos:
 
-### `Enabled`
+### `Activat`
 
-`bool` type with default value of `false`. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
-
----
-
-### `SecretAppIDs`
-
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`bool` tip cu valoarea implicită de `false`. Această proprietate acționează la fel ca `SteamTokenDumperPluginEnabled` proprietatea de nivel root's explicată mai sus și poate fi utilizată în loc, dedicate persoanelor care ar prefera să aibă configurație completă legată de plugin-uri în propria sa structură (cel mai probabil cele care folosesc deja alte proprietăți avansate explicate mai jos).
 
 ---
 
-### `SecretDepotIDs`
+### `AppID-uri`
 
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
-
----
-
-### `SecretPackageIDs`
-
-`ImmutableHashSet<uint>` type with default value of being empty. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` tip cu valoarea implicită a fi goală. Această proprietate specifică `appID-urile` că plugin-ul nu va rezolva, iar dacă sunt deja rezolvate, nu va trimite tokenul. Această proprietate poate fi utilă pentru persoanele cu acces la informații potențial sensibile despre articole nepublicate, în special dezvoltatori, editori sau teste beta închise.
 
 ---
 
-### `SkipAutoGrantPackages`
+### `DepotID-uri`
 
-`bool` type with default value of `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`ImmutableHashSet<uint>` tip cu valoarea implicită a fi goală. Această proprietate specifică `depotID-urile` că plugin-ul nu va rezolva, iar dacă sunt deja rezolvate, nu va trimite cheia pentru el. Această proprietate poate fi utilă pentru persoanele cu acces la informații potențial sensibile despre articole nepublicate, în special dezvoltatori, editori sau teste beta închise.
 
 ---
 
-## Further explanation
+### `PackageID-uri`
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+`ImmutableHashSet<uint>` tip cu valoarea implicită a fi goală. Această proprietate specifică `packageIDs` (cunoscută și ca `subID-uri`) că plugin-ul nu va rezolva, și dacă sunt deja rezolvate, nu va trimite jetonul. Această proprietate poate fi utilă pentru persoanele cu acces la informații potențial sensibile despre articole nepublicate, în special dezvoltatori, editori sau teste beta închise.
+
+---
+
+### `Pachete de sărituri`
+
+`bool` tip cu valoarea implicită `true`. Această proprietate funcționează foarte asemănător cu `glaPackageID-uri` și când este activată, va provoca omiterea pachetelor cu `Metoda de Plată` din `AutoGrant` în timpul rezolvării rutinei explicate mai jos. `AutoGrant` metoda de plată este folosită de **[Steamworks](https://partner.steamgames.com)** pentru a acorda automat pachete în conturile de dezvoltatori. Deși aceasta nu este la fel de explicită ca alte opțiuni `Secret` , și, prin urmare, nu garantează nimic (deoarece este posibil să aveți alte pachete în afară de `AutoGrant` pe care încă nu doriți să le trimiteți), ar trebui să fie suficient de bun pentru a scăpa de majoritate, dacă nu de toate pachetele secrete. Această opțiune este activată în mod implicit, ca persoane care au efectiv acces la pachetele `AutoGrant` nu vor vrea aproape niciodată să le dezvăluie pe cele către publicul larg, și, prin urmare, utilizarea valorii de `false` este foarte situațională.
+
+---
+
+## Explicații suplimentare
+
+La nivelul rădăcinii, fiecare cont Steam deţine un set de pachete (licenţe, abonamente), care sunt clasificate de pachetul `packageID` (cunoscut și ca `subID`). Fiecare pachet poate conține mai multe aplicații clasificate de `appID`. Fiecare aplicație poate include apoi mai multe depozite clasificate de `depotID`.
 
 ```text
 ├── sub/124923
@@ -104,15 +104,15 @@ At the root level, every Steam account owns a set of packages (licenses, subscri
 │     │     ├── depot/292031
 │     │     ├── depot/378648
 │     │     └── ...
-│     ├── app/378649
-│     └── ...
+Ταθειστική app/378649
+Της ─ ...
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+Plugin-ul nostru include două rutine care iau în considerare elemente omise - rutina de rezolvare și rutina de trimitere.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+Rutina de rezolvare este responsabilă pentru rezolvarea arborelui pe care îl puteți vedea mai sus. Prin includerea pe lista neagră a pachetelor/aplicațiilor/depoturilor în avans, vei tăia efectiv copacul în locul ramurii/frunze de pe lista neagră fără a fi nevoie să specifici părțile rămase din ea. În exemplul nostru de mai sus, dacă pachetul `124923` a fost ignorat, fie prin `StockPackageIDs` sau `SkipAutoGrantPackages`, și a fost singurul pachet pe care îl dețineți care a fost legat de aplicația `292030` , apoi appID `292030` nu s-ar rezolva nici și, prin definiție, dacă nu au existat alte aplicații rezolvate care sunt legate de depozitele `292031` și `378648` , atunci nici ei nu vor fi rezolvaţi. Cu toate acestea, țineți cont că dacă plugin-ul a rezolvat deja arborele, atunci efectiv acesta va opri actualizarea elementului dat doar (de ex. noi aplicații adăugate), acesta nu va face plugin-ul "uitați" despre elementele existente care au fost deja rezolvate (e. . aplicații găsite în acel pachet înainte de a decide să îl listați pe lista neagră). Dacă tocmai ați activat câteva opțiuni de sărit și ați dori să vă asigurați că ASF nu traversează arborele deja rezolvat, puteți lua în considerare ștergerea unică a lui `config/SteamTokenDumper. ache` fişier unde plugin-ul îşi păstrează geocutia.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+Rutina de depunere este responsabilă pentru trimiterea token-urilor, a tokenurilor aplicațiilor și a cheilor de depozit pentru elemente deja rezolvate (prin rutina de mai sus). Aici lista neagră are efect imediat, ca şi cum plugin-ul a rezolvat deja informaţiile, rutina de trimitere nu o va trimite de fapt la SteamDB dacă o ai pe lista neagră, indiferent dacă a fost rezolvată sau nu. Ţineţi cont de faptul că nu mai vorbim despre copaci în acest punct. rutina de transmitere nu știe dacă informațiile despre aplicație provin de la unul sau de la acel pachet, astfel încât să sară doar informații despre articole de pe lista neagră, indiferent de relația pe care o au cu altele.
 
-For majority of the developers and publishers, it should be enough to enable `SkipAutoGrantPackages`, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+Pentru majoritatea dezvoltatorilor și editorilor, ar trebui să fie suficient pentru a activa `SkipAutoGrantPackages`, potențial împuternicit numai cu `PackageID-uri` , întrucât reduce efectiv copacul de la ramura de început și garantează că aplicațiile și depozitele incluse și mai mult nu vor fi depuse atâta timp cât nu există niciun alt pachet care să facă legătura cu aceeași aplicație. Dacă vrei să fii dublu sigur, în plus față de faptul că poți folosi și `amazepAppID-uri`, care va omite rezolvarea aplicației chiar dacă există alte licențe pe care nu le-ați conectat la lista neagră. Utilizarea `DepotIDs` nu ar trebui să fie necesară, cu excepția cazului în care aveți un anumit lucru, nevoi specifice (cum ar fi sărirea doar a unui anumit depozit în timp ce încă se trimit informații despre pachete și aplicații), sau dacă doriţi să adăugaţi încă un strat pentru a fi securizat triplu.

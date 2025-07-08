@@ -1,10 +1,10 @@
 # Ліцензія
 
-Unless stated otherwise, ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For a quick overview what you can and cannot do, you can use **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
+Якщо не вказано в іншому випадку, ASF має ліцензію **[API Apache 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**. For a quick overview what you can and cannot do, you can use **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**.
 
-ASF license is very permissive and you're allowed to do much more than in standard GPL license, including using ASF in commercial projects without a requirement of making code open-source. In short, as stated by tl;dr Legal:
+ASF це дуже допустима ліцензія, і вам дозволено робити набагато більше за стандартну ліцензію GPL, включаючи використання ASF в комерційних проектах без потреби виготовляти код з відкритим вихідним кодом. Коротше кажучи, як було зазначено звичайно;dr Legal:
 
-> You can do what you like with the software, as long as you include the required notices. This permissive license contains a patent license from the contributors of the code.
+> Ви можете робити те, що вам подобається з програмним забезпеченням, доки у вас є необхідні повідомлення. Ця дозволена ліцензія містить патент з учасниками коду.
 
 By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
 
@@ -12,11 +12,11 @@ By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubu
 
 ## Зауваження
 
-If you're creating your own software/service based on ASF or part of its code, please review point 6 of the license:
+Якщо ви створюєте своє власне програмне забезпечення/сервіс, засноване на ASF чи його частині, будь ласка, поставте точку 6 ліцензії:
 
-> Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+> Торгівля. Ця ліцензія не надає дозвіл на використання торгових знаків, торгових знаків, службових знаків чи імен ліцензора, окрім того, як це потрібно для розумного та звичайного використання для опису походження роботи та відтворення вмісту веб-файлу NOTICE.
 
-We do not grant you direct permission to use ASF/ArchiSteamFarm product name in your own software, but we allow using it in some common-sense scenarios:
+Ми не надаємо вам прямий дозвіл на використання ASF/ArchiSteamFarm продукту у власному програмному забезпеченні, але ми дозволяємо використовувати його у деяких сценаріях здорового глузду:
 
 You **can**:
 - Claim that your software/service **is based on** ASF (or its code)
@@ -28,6 +28,6 @@ You **cannot**:
 - Claim that your software/service **is** ASF
 - Refer to your software/service as **ASF**
 - Claim that your software/service is powered by ASF, if you **did** any changes to the source code
-- Use false advertising, such as stating that ASF or its developers are affiliated with your software/service
+- Використовуйте помилкову рекламу, наприклад заявивши, що ASF або його розробники пов'язані з вашим програмним забезпеченням/сервісом
 
-If in doubt, please contact with us, and we'll be happy to answer your legal/licensing questions.
+Якщо вам сумніви, то зв'яжіться з нами, і ми з радістю відповімо на ваші легальні/ліцензійні питання.

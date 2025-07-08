@@ -10,12 +10,12 @@ Veuillez noter que les programmes ci-dessous sont **pas** maintenus par les dév
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin pour ASF qui vous permet de gérer les réalisations Steam.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin pour que ASF reçoive des félicitations pour son anniversaire.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin permettant à ASF de rendre les noms de bot insensibles à la casse.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin pour ASF pour configurer des alias de commandes personnalisées pour les commandes ASF.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin pour qu'ASF réimplémente le rachat de clés sans commande.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin pour qu'ASF accepte automatiquement la demande d'échange pour certains types d'éléments.
 - **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
 
 ### **[Citriner](https://github.com/Citrinate)**
@@ -26,23 +26,23 @@ Veuillez noter que les programmes ci-dessous sont **pas** maintenus par les dév
 
 ### **[Vita](https://github.com/ezhevita)**
 
-- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin for ASF to automatically accept all friend invites.
-- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin for ASF implementing a command to remove Steam licenses for selected bot instances.
-- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin for ASF implementing a command to fetch e-mail address of given bot instances directly from Steam.
-- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin for ASF implementing a command to reset API key for selected bot instances.
+- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin pour qu'ASF accepte automatiquement toutes les invitations d'ami.
+- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin pour ASF implémentant une commande pour supprimer les licences Steam pour les instances de bot sélectionnées.
+- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin pour ASF implémentant une commande pour récupérer l'adresse e-mail de certaines instances de bot directement à partir de Steam.
+- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin pour ASF implémentant une commande pour réinitialiser la clé API pour les instances de bot sélectionnées.
 
 ### Autres
 
 - **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin pour ASF l'améliorant avec de nouvelles fonctionnalités, en particulier des commandes.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin pour ASF permettant de collecter automatiquement les jeux Steam gratuits postés sur reddit.
 
 ---
 
-## Integrations
+## Intégrations
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, bot télégramme écrit en python avec l’intégration de ASF.
 - **[Script utilisateur ASF STM](https://greasyfork.org/en/scripts/404754-asf-stm)**, pour ceux qui veulent envoyer des offres d'échange automatisées aux bots sur notre liste **[ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** via le navigateur Web, sans utiliser la fonction `MatchActively` fournie par ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[un simple bot](https://github.com/deluxghost/simple-asf-bot)**, un autre bot télégramme (minimal) écrit en python avec intégration ASF.
 
 ---
 
@@ -59,7 +59,7 @@ Veuillez noter que les programmes ci-dessous sont **pas** maintenus par les dév
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, vous permettant d'installer facilement ASF sur macOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, vous permettant d'installer facilement ASF sur les distributions avec Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, vous permettant de configurer et d'installer ASF avec NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, vous permettant d'installer facilement ASF sur les fenêtres.
 
 ---
 
@@ -72,4 +72,4 @@ Veuillez noter que les programmes ci-dessous sont **pas** maintenus par les dév
 
 ## Vous voulez en savoir plus ?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+Nous recommandons le thème **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** sur GitHub pour tous les projets qui s'intègrent à ASF. Gardez toutefois à l'esprit que sans lien avec les projets ASF peuvent également essayer d'utiliser le tag, Habituellement pour l'auto-promotion, il est donc toujours une bonne idée de vérifier à nouveau.

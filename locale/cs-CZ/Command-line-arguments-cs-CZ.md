@@ -78,55 +78,59 @@ Vzhledem k povaze této vlastnosti je možné hodnotu nastavit také deklarací 
 
 ---
 
-`--no-config-migrate` - by default ASF will automatically migrate your config files to latest syntax. Migration includes conversion of deprecated properties into latest ones, removing properties with default values (as they have no effect), as well as cleaning up the file in general (correcting indentation and likewise). This is almost always a good idea, but you might have a particular situation where you'd prefer ASF to never overwrite the config files automatically. For example, you might want to `chmod 400` your config files (read permission for the owner only) or put `chattr +i` over them, in result denying write access for everyone, e.g. as a security measure. Usually we recommend to keep the config migration enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose. Keep in mind however, that providing correct settings to ASF will become from now on your new responsibility, especially in regards to deprecations and refactors of properties in future ASF versions.
+`--no-config-migrate` - ve výchozím nastavení ASF automaticky převede konfigurační soubory na nejnovější syntaxi. Migrace zahrnuje převod zastaralých vlastností na poslední, odstranění vlastností s výchozími hodnotami (protože nemají žádný účinek), stejně jako obecné čištění souboru (opravování odsazení a podobně). Toto je téměř vždy dobrý nápad, ale možná máte konkrétní situaci, kdy byste raději ASF nikdy nepřepsat konfigurační soubory automaticky. Například možná budete chtít `chmod 400` vaše konfigurační soubory (pouze pro čtení) nebo je vložte `chattr +i` nad nimi, v důsledku odepření přístupu k zápisu pro všechny, e. . jako bezpečnostní opatření. Obvykle doporučujeme zachovat migraci konfigurace, ale máte-li zvláštní důvod pro jeho vypnutí a raději byste dávali přednost tomu, aby to ASF neudělala, můžete použít tento přepínač k dosažení tohoto cíle. Mějte však na paměti, že poskytnutí správného nastavení ASF se od nynějška stane na vaši novou odpovědnost. zejména pokud jde o deprese a změny vlastností v budoucích verzích ASF.
 
 ---
 
-`--no-config-watch` - by default ASF sets up a `FileSystemWatcher` over your `config` directory in order to listen for events related to file changes, so it can interactively adapt to them. For example, this includes stopping bots on config deletion, restarting bot on config being changed, or loading keys into **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** once you drop them into the `config` directory. This switch allows you to disable such behaviour, which will cause ASF to completely ignore all the changes in `config` directory, requiring from you to do such actions manually, if deemed appropriate (which usually means restarting the process). We recommend to keep the config events enabled, but if you have a particular reason for disabling them and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-config-watch` - ve výchozím nastavení ASF nastaví `FileSystemWatcher` ve vašem `konfiguračním adresáři` , abyste mohli poslouchat události související se změnami souborů, aby se jim mohl interaktivně přizpůsobit. To například zahrnuje zastavení botů při mazání konfigurace, restartování bota při změně konfigurace, nebo načítám klíče do **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** , jakmile je přetáhnete do `adresáře s konfigurací`. Tento přepínač vám umožňuje zakázat takové chování, které způsobí, že ASF zcela ignoruje všechny změny v adresáři `config` , od vás vyžadují, aby tato opatření byla prováděna ručně, pokud je to považováno za vhodné (což obvykle znamená restartování procesu). Doporučujeme zachovat povolenou konfigurační událost, ale máte-li zvláštní důvod k jejich vypnutí a místo toho byste dávali přednost tomu, aby to ASF neudělala, můžete použít tento přepínač k dosažení tohoto cíle.
 
 ---
 
-`--no-restart` - this switch is mainly used by our **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)** containers and forces `AutoRestart` of `false`. Unless you have a particular need, you should instead configure `AutoRestart` property directly in your config. This switch is here so our docker script won't need to touch your global config in order to adapt it to its own environment. Of course, if you're running ASF inside a script, you may also make use of this switch (otherwise you're better with global config property).
+`--no-restart` - ve výchozím nastavení ASF následuje **[`Automatický restart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** který můžete použít pro určení, zda je v případě potřeby povolen restart. Některá řešení, která zajišťujeme řízení procesu a která jsou explicitně neslučitelná s funkcí automatického restartování ASF, jako je běh ASF v `docker` nebo `systemd`, pokud je to považováno za vhodné, vyžaduje pouze proces ukončit, protože je jejich povinností jej znovu spustit. Protože svévolná úprava konfigurace je z uživatelského zážitku nechtěná, tento přepínač jednoduše přepne vaši `AutoRestart` konfigurační vlastnost tím, že ji explicitně inicializuje na `false`, i když jste v konfiguraci zadali jinak. Díky tomu může být ASF předem informována o provozu v takovém prostředí, bez požadavku poskytovat kompatibilní `AutoRestart: false` config soubor.
+
+Kromě výše uvedeného `--no-restart`v rozporu s `AutoRestart: false`, také vám zakáže používat `restart` nebo jinak spustit proces ASF pro restartování, protože přepínač výslovně uvádí, že není kompatibilní s takovým nastavením, zatímco vlastnost `AutoRestart` určuje pouze výchozí chování.
+
+Normálně můžete (a měli) ovládat chování popsané v konfiguračním souboru, i když používáte ASF uvnitř vlastního skriptu nebo jiného podobného prostředí, můžete také využít tento přepínač, který zakáže aplikaci ASF po restartu sám.
 
 ---
 
-`--no-steam-parental-generation` - by default ASF will automatically attempt to generate Steam parental PINs, as described in **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)** configuration property. However, since that might require excessive amount of OS resources, this switch allows you to disable that behaviour, which will result in ASF skipping auto-generation and go straight to asking user for PIN instead, which is what would normally happen only if the auto-generation has failed. Usually we recommend to keep the generation enabled, but if you have a particular reason for disabling it and would instead prefer ASF to not do that, you can use this switch for achieving that purpose.
+`--no-steam-rodičovská generace` - ve výchozím nastavení se ASF automaticky pokusí vygenerovat PINy rodičů Steam, jak je popsáno v konfiguraci **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)**. Avšak protože to může vyžadovat nadměrné množství zdrojů OS umožňuje tento přepínač vypnout toto chování, což povede k přeskočení automatického generování ASF a přejít přímo na požadavek uživatele na PIN, které by se normálně stalo, pouze pokud by automatická generace selhala. Obvykle doporučujeme ponechat generaci povolenou, ale máte-li zvláštní důvod pro jeho vypnutí a raději byste dávali přednost tomu, aby to ASF neudělala, můžete použít tento přepínač k dosažení tohoto cíle.
 
 ---
 
-`--path <path>` or `--path=<path>` - ASF always navigates to its own directory on startup. By specifying this argument, ASF will navigate to given directory after initialization, which allows you to use custom path for various application parts (including `config`, `logs`, `plugins` and `www` directories, as well as `NLog.config` file), without a need of duplicating binary in the same place. It may come especially useful if you'd like to separate binary from actual config, as it's done in Linux-like packaging - this way you can use one (up-to-date) binary with several different setups. The path can be either relative according to current place of ASF binary, or absolute. Keep in mind that this command points to new "ASF home" - the directory that has the same structure as original ASF, with `config` directory inside, see below example for explanation.
+`--path <path>` nebo `--path=<path>` - ASF při spuštění vždy naviguje do svého vlastního adresáře. Určením tohoto argumentu se ASF po inicializaci naviguje do zadaného adresáře, který vám umožňuje použít vlastní cestu pro různé části aplikace (včetně `konfigurace`, `logy`, `pluginy` a `www` adresáře a `NLog. onfig` soubor), aniž by bylo nutné duplikovat binární soubor na stejném místě. Může to být užitečné, pokud chcete oddělit binární soubor od aktuální konfigurace, jak se to děje v baleních podobných Linuxu - tímto způsobem můžete použít jeden (aktuální) binární soubor s několika různými nastaveními. Cesta může být buď relativní podle aktuálního místa binární aplikace ASF, nebo absolutní. Mějte na paměti, že tento příkaz ukazuje na nové "ASF domů" - adresář, který má stejnou strukturu jako původní ASF, s `konfiguračním adresářem` , viz příklad vysvětlení.
 
-Due to the nature of this property, it's also possible to set expected path by declaring `ASF_PATH` environment variable, which may be more appropriate for people that would want to avoid sensitive details in the process arguments.
+Vzhledem k povaze této vlastnosti je také možné nastavit očekávanou cestu vyhlášením proměnné prostředí `ASF_PATH` , které může být vhodnější pro lidi, kteří by se chtěli vyhnout citlivým podrobnostem v procesních argumentech.
 
-If you're considering using this command-line argument for running multiple instances of ASF, we recommend reading our **[management page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** on this manner.
+Pokud uvažujete o použití tohoto argumentu příkazové řádky pro spuštění více instancí ASF, Doporučujeme si tímto způsobem přečíst stránku **[managementu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)**.
 
 Příklady:
 
 ```shell
 dotnet /opt/ASF/ArchiSteamFarm.dll --path /opt/TargetDirectory # Absolute path
-dotnet /opt/ASF/ArchiSteamFarm.dll --path ../TargetDirectory # Relative path works as well
-ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env variable
+dotnet /opt/ASF/ArchiSteamFarm.dll --path .. Cílový adresář # Relativní cesta funguje stejně jako
+ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Stejné jako env proměnná
 ```
 
 ```text
-├── 📁 /opt
-│     ├── 📁 ASF
-│     │     ├── ⚙️ ArchiSteamFarm.dll
-│     │     └── ...
-│     └── 📁 TargetDirectory
-│           ├── 📁 config
-│           ├── 📁 logs (generated)
-│           ├── 📁 plugins (optional)
-│           ├── 📁 www (optional)
-│           ├── 📄 log.txt (generated)
-│           └── 📄 NLog.config (optional)
-└── ...
+<unk> <unk> <unk> <unk> 📁 /opt
+<unk> <unk> : file_folder: ASF
+<unk> <unk> <unk> ý: : ArchiSteamFarm.dll
+<unk> <unk> <unk> (<unk> <unk> <unk> ) ý...
+<unk> <unk> (📁 TargetDirectory
+<unk> (<unk> <unk> ) : file_folder: config
+<unk> <unk> (<unk> ) : 📁 logy (generované)
+<unk> <unk> (<unk> : 📁 pluginy (pluginy (volitelné)
+<unk> : file_folder: www (volitelné)
+<unk> (volitelné) 📄 log. xt (vygenerováno)
+<unk> <unk> (<unk> ) : page_facing_up: NLog.config (volitelný)
+<unk> <unk> (<unk> <unk> <unk> (<unk> ) ...
 ```
 
 ---
 
-`--service` - this switch is mainly used by our `systemd` service and forces `Headless` of `true`. Unless you have a particular need, you should instead configure `Headless` property directly in your config. This switch is here so our `systemd` service won't need to touch your global config in order to adapt it to its own environment. Of course, if you have a similar need then you may also make use of this switch (otherwise you're better with global config property).
+`--service` - this switch is mainly used by our `systemd` service and forces `Headless` of `true`. Unless you have a particular need, you should instead configure `Headless` property directly in your config. Tento přepínač je zde, takže naše služba `systemd` nebude muset kontaktovat vaši globální konfiguraci, aby byla přizpůsobena svému vlastnímu prostředí. Samozřejmě, pokud máte podobnou potřebu, můžete také použít tento přepínač (jinak jste lepší s globálním nastavením).
 
 ---
 
-`--system-required` - declaring this switch will cause ASF to try signalizing the OS that the process requires system to be up and running for its entire lifetime. Currently this switch has effect only on Windows machines where it'll forbid your system from going into sleep mode as long as the process is running. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required` - vyhlášení tohoto přepínače způsobí, že ASF zkusí signalizovat operační systém, že proces vyžaduje spuštění systému po celou dobu jeho životnosti. V současné době má tento přepínač vliv pouze na Windows, kde systém nebude moci přejít do režimu spánku tak dlouho, dokud proces běží. To se může ukázat jako zvláště užitečné při farmení na vašem počítači nebo notebooku v noci, protože ASF bude schopen udržet váš systém v režimu spánku.

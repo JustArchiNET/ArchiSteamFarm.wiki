@@ -1,10 +1,10 @@
-# MonitoringPlugin
+# Моніторинг та плагін
 
-`MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
+`MonitoringPlugin` є офіційним ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, який дозволяє відстежувати процес ASF через **[Prometheus](https://prometheus.io)** базу даних часових серій.
 
 ---
 
-## Screenshots
+## Скріншоти
 
 <details>
   <summary>Show</summary>
@@ -15,17 +15,17 @@
 
 ---
 
-## Requirements
+## Вимоги
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Через **[технічні обмеження](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, цей плагін вимагає `generic` варіант ASF.
 
 ---
 
-## Enabling the plugin
+## Увімкнення плагіна
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+ASF **не** прийде за замовчуванням з `MonitoringPlugin`, проте він містить необов'язкове доповнення до кожного випуску ASF. Завантажити плагін з офіційного **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**, який відповідає вашій версії ASF, потім створити виділений `plugins/ArchiSteamFarm. каталог fficialPlugins.Monitoring` для плагіна і нарешті витягує архів там.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+При наступному запуску ASF журнали вказують на те, що плагін був успішно завантажений за допомогою стандартного механізму логування ASF. Ви також можете перевірити це перемістивши URL-адресу на `/Api/metrics` в вашому IPC інтерфейсі. Якщо ви використовуєте IPC пароль, вам потрібна належна авторизація, наприклад додавання `?password=<YourIPCPassword>` в `/Api/metrics` URL. Зміст, який Ви бачите, повинен виглядати приблизно нижче:
 
 ```text
 # TYPE asf_build_info gauge
@@ -38,11 +38,11 @@ asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixi
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+Метрики щодо ASF та ботів мають спеціальний префікс `asf_` в їх імені. Інші метрики, такі як .NET runtime або `HttpClient` автоматично створюються на основі універсальних правил процесу .NET і не носять такого префіксу.
 
 ---
 
-## Prometheus config
+## Конфігурація Prometheus
 
 Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
 
@@ -54,14 +54,14 @@ scrape_configs:
       password:
         - YourIPCPassword
     static_configs:
-      - targets:
-          - 127.0.0.1:1242
+      - ціль:
+          - 127.0.1:1242
 ```
 
-Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
+Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. Якщо у вас немає пароля IPC (яку не рекомендується), ви можете пропустити розділ "params". Якщо ви запускаєте декілька екземплярів ASF з різними IPC паролями, ви можете додати додаткові конфігурації шкрябання, для певної міри, як параметри запиту не можуть бути встановлені на цільовій основі. В іншому випадку ви можете оголосити кілька `targets`, якщо вони мають той же пароль.
 
 ---
 
-## Grafana dashboard
+## Панель Grafana
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+Як тільки ваші показники будуть зібрані Prometheus, він має можливість використати **[Grafana](https://grafana.com)** для візуалізації. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Крім того, ви також можете забрати файл JSON з нашого **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)**.

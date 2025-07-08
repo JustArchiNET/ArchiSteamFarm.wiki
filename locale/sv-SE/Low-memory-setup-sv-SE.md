@@ -1,135 +1,135 @@
-# Low-memory setup
+# Konfiguration av lågt minne
 
-This is exact opposite of **[high-performance setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)** and typically you want to follow those tips if you want to decrease ASF's memory usage, for cost of lowering overall performance.
-
----
-
-ASF is extremely lightweight on resources by definition, depending on your usage even 128 MB VPS with Linux is capable of running it, although going that low is not recommended and can lead to various issues. While being light, ASF is not afraid of asking OS for more memory, if such memory is needed for ASF to operate with optimal speed.
-
-ASF as an application tries to be as much optimized and efficient as possible, which also takes in mind resources being used during execution. When it comes to memory, ASF prefers performance over memory consumption, which can result in temporary memory "spikes", that can be noticed e.g. with accounts having 3+ badge pages, as ASF will fetch and parse first page, read from it total number of pages, then launch fetch task for every extra page, which results in concurrent fetching and parsing of remaining pages. That "extra" memory usage (compared to bare minimum for operation) can dramatically speed up execution and overall performance, for the cost of increased memory usage that is needed to do all of those things in parallel. Similar thing is happening to all other general ASF tasks that can be run in parallel, e.g. with parsing active trade offers, ASF can parse all of them at once, as they're all independent of each other. On top of that, ASF (C# runtime) will **not** return unused memory back to OS immediately afterwards, which you can quickly notice in form of ASF process only taking more and more memory, but (almost) never giving that memory back to the OS. Some people may already find it questionable, maybe even suspect a memory leak, but don't worry, all of this is to be expected.
-
-ASF is extremely well optimized, and makes use of available resources as much as possible. High memory usage of ASF doesn't mean that ASF actively **uses** that memory and **needs it**. Very often ASF will keep allocated memory as "room" for future actions, because we can drastically improve performance if we don't need to ask OS for every memory chunk that we're about to use. The runtime should automatically release unused ASF memory back to OS when OS will **truly** need it. **[Unused memory is wasted memory](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)**. You run into issues when the memory you **need** is higher than the memory that is available for you, not when ASF keeps some extra allocated with purpose of speeding up functions that will execute in a moment. You run into problems when your Linux kernel is killing ASF process due to OOM (out of memory), not when you see ASF process as top memory consumer in `htop`.
-
-**[Garbage collection](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** process used in ASF is a very complex mechanism, smart enough to take into account not only ASF itself, but also your OS and other processes. When you have a lot of free memory, ASF will ask for whatever is needed to improve the performance. This can be even as much as 1 GB (with server GC). When your OS memory is close to being full, ASF will automatically release some of it back to the OS to help things settle down, which can result in overall ASF memory usage as low as 50 MB. The difference between 50 MB and 1 GB is huge, but so is the difference between small 512 MB VPS and huge dedicated server with 32 GB. If ASF can guarantee that this memory will come useful, and at the same time nothing else requires it right now, it'll prefer to keep it and automatically optimize itself based on routines that were executed in the past. The GC used in ASF is self-tuning and will achieve better results the longer the process is running.
-
-This is also why ASF process memory varies from setup to setup, as ASF will do its best to use available resources in **as efficient way as possible**, and not in a fixed way like it was done during Windows XP times. The actual (real) memory usage that ASF is using can be verified with `stats` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, and is usually around 4 MB for just a few bots, up to 30 MB if you use stuff like **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** and other advanced features. Keep in mind that memory returned by `stats` command also includes free memory that hasn't been reclaimed by garbage collector yet. Everything else is shared runtime memory (around 40-50 MB) and room for execution (vary). This is also why the same ASF can use as little as 50 MB in low-memory VPS environment, while using even up to 1 GB on your desktop. ASF is actively adapting to your environment and will try to find optimal balance in order to neither put your OS under pressure, nor limit its own performance when you have a lot of unused memory that could be put in use.
+Detta är exakt motsatsen till **[högpresterande installation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)** och vanligtvis vill du följa dessa tips om du vill minska ASFs minnesanvändning, för kostnader för att sänka den totala prestandan.
 
 ---
 
-Of course, there are a lot of ways how you can help point ASF at the right direction in terms of the memory you expect to use. In general if you don't need to do it, it's best to let garbage collector work in peace and do whatever it considers is best. But this is not always possible, for example if your Linux server is also hosting several websites, MySQL database and PHP workers, then you can't really afford ASF shrinking itself when you run close to OOM, as it's usually too late and performance degradation comes sooner. This is usually when you could be interested in further tuning, and therefore reading this page.
+ASF är extremt lätt på resurser per definition, beroende på din användning även 128 MB VPS med Linux kan köra det, även om att gå så lågt rekommenderas inte och kan leda till olika frågor. Även om det är lätt, ASF är inte rädd för att be OS om mer minne, om sådant minne behövs för ASF att fungera med optimal hastighet.
 
-Below suggestions are divided into a few categories, with varied difficulty.
+ASF som en applikation försöker vara så optimerad och effektiv som möjligt, vilket också tar hänsyn till resurser som används under genomförandet. När det gäller minne föredrar ASF prestanda framför minnesförbrukning, vilket kan resultera i temporärt minne "spikes", som kan märkas t.ex. med konton med 3+ badge sidor, som ASF kommer att hämta och tolka första sidan, läsa från det totala antalet sidor, starta sedan hämta uppgift för varje extra sida, vilket resulterar i samtidig hämtning och tolkning av återstående sidor. Att "extra" minnesanvändning (jämfört med minimal användning) dramatiskt kan påskynda utförandet och den totala prestandan, för kostnaden för ökad minnesanvändning som behövs för att göra alla dessa saker parallellt. Liknande saker händer med alla andra allmänna ASF uppgifter som kan köras parallellt, t.ex. med parsning av aktiva handelserbjudanden kan ASF tolka alla på en gång, eftersom de alla är oberoende av varandra. Ovanpå det kommer ASF (C# runtime) **inte** returnera oanvänt minne tillbaka till OS omedelbart efteråt, som du snabbt märker i form av ASF-processen endast tar mer och mer minne, men (nästan) aldrig ge det minnet tillbaka till OS. Vissa människor kanske redan finner det tvivelaktigt, kanske till och med misstänker ett minnesläckage, men oroa dig inte, allt detta är att vänta.
 
----
+ASF är extremt väl optimerad och utnyttjar tillgängliga resurser så mycket som möjligt. Hög minnesanvändning av ASF betyder inte att ASF aktivt **använder** att minne och **behöver det**. Mycket ofta ASF kommer att hålla allokerat minne som "rum" för framtida åtgärder, eftersom vi drastiskt kan förbättra prestandan om vi inte behöver be OS för varje minnesblock som vi är på väg att använda. Runtime bör automatiskt släppa oanvänt ASF-minne tillbaka till OS när OS kommer **verkligen** behöver det. **[Oanvänt minne är bortkastat minne](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)**. Du stöter på problem när minnet du **behöver** är högre än det minne som är tillgängligt för dig, inte när ASF håller några extra allokerade med syfte att påskynda funktioner som kommer att köras i ett ögonblick. Du stöter på problem när din Linux-kärna dödar ASF-processen på grund av OOM (ur minnet), inte när du ser ASF process som toppminne konsument i `htop`.
 
-## ASF setup (easy)
+**[Garbage collection](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** process som används i ASF är en mycket komplex mekanism, smart nog att ta hänsyn till inte bara ASF själv, men även ditt operativsystem och andra processer. När du har en hel del ledigt minne, ASF kommer att be om vad som behövs för att förbättra prestandan. Detta kan vara lika mycket som 1 GB (med server GC). När ditt OS-minne är nära att vara full, ASF kommer automatiskt att släppa en del av det tillbaka till OS för att hjälpa saker att slå sig ner, vilket kan resultera i en total ASF-minnesanvändning så lågt som 50 MB. Skillnaden mellan 50 MB och 1 GB är enorm, men så är skillnaden mellan små 512 MB VPS och stora dedikerade server med 32 GB. Om ASF kan garantera att detta minne kommer till nytta, och samtidigt inget annat kräver det just nu, Det kommer att föredra att hålla den och automatiskt optimera sig själv baserat på rutiner som utfördes i det förflutna. Den GC som används i ASF är självstämande och kommer att uppnå bättre resultat ju längre processen är igång.
 
-Below tricks **do not affect performance negatively** and can be safely applied to all setups.
-
-- Run **[generic version](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** of ASF if possible. Generic version of ASF uses less memory since it doesn't include runtime inside, doesn't come as single file, doesn't need to unpack itself on run, and is therefore smaller and has less memory footprint. OS-specific packages are handy and convenient, but they're also bundled with everything needed to launch ASF, which is something you can take care of yourself and use generic ASF variant instead.
-- Never run more than one ASF instance. ASF is meant to handle unlimited number of bots all at once, and unless you're binding every ASF instance to different interface/IP address, you should have exactly **one** ASF process, with multiple bots (if needed).
-- Make use of `ShutdownOnFarmingFinished` in bot's `FarmingPreferences`. Active bot takes more resources than deactivated one. It's not a significant save, as the state of bot still needs to be kept, but you're saving some amount of resources, especially all resources related to networking, such as TCP sockets. You can always bring up other bots if needed.
-- Keep your bots number low. Not `Enabled` bot instance takes less resources, as ASF doesn't bother starting it. Also keep in mind that ASF has to create a bot for each of your configs, therefore if you don't need to `start` given bot and you want to save some extra memory, you can temporarily rename `Bot.json` to e.g. `Bot.json.bak` in order to avoid creating state for your disabled bot instance in ASF. This way you won't be able to `start` it without renaming it back, but ASF also won't bother keeping state of this bot in memory, leaving room for other things (very small save, in 99.9% cases you shouldn't bother with it, just keep your bots with `Enabled` of `false`).
-- Fine-tune your configs. Especially global ASF config has many variables to adjust, for example by increasing `LoginLimiterDelay` you'll bring up your bots slower, which will allow already started instance to fetch badges in the meantime, as opposed to bringing up your bots faster, which will take more resources as more bots will do major work (such as parsing badges) at the same time. The less work that has to be done at the same time - the less memory used.
-
-Those are a few things you can keep in mind when dealing with memory usage. However, those things don't have any "crucial" matter on memory usage, because memory usage comes mostly from things ASF has to deal with, and not from internal structures used for cards farming.
-
-The most resources-heavy functions are:
-- Badge page parsing
-- Inventory parsing
-
-Which means that memory will spike the most when ASF is dealing with reading badge pages, and when it's dealing with its inventory (e.g. sending trade or working with STM). This is because ASF has to deal with really huge amount of data - the memory usage of your favourite browser launching those two pages will not be any lower than that. Sorry, that's how it works - decrease number of your badge pages, and keep number of your inventory items low, that can for sure help.
+Detta är också varför ASF processminne varierar från installation till installation, som ASF kommer att göra sitt bästa för att använda tillgängliga resurser i **så effektivt sätt som möjligt**, och inte på ett fast sätt som det gjordes under Windows XP-tider. Den faktiska (verkliga) minnesanvändningen som ASF använder kan verifieras med `stats` **[kommandot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, och är oftast runt 4 MB för bara några bots, upp till 30 MB om du använder saker som **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** och andra avancerade funktioner. Kom ihåg att minnet som returneras av kommandot `stats` också innehåller ledigt minne som inte har återtagits av sophämtaren än. Allt annat är delat runtime minne (ca 40-50 MB) och rum för utförande (varierande). Det är också därför samma ASF kan använda så lite som 50 MB i dåligt minne VPS miljö, när du använder upp till 1 GB på skrivbordet. ASF anpassar sig aktivt till din miljö och kommer att försöka hitta optimal balans för att varken sätta ditt operativsystem under tryck, eller begränsa sin egen prestanda när du har en hel del oanvänt minne som kan sättas i bruk.
 
 ---
 
-## Runtime tuning (advanced)
+Naturligtvis, Det finns en hel del sätt hur du kan hjälpa till att peka ASF i rätt riktning när det gäller det minne du förväntar dig att använda. I allmänhet om du inte behöver göra det, är det bäst att låta sophämtaren arbeta i fred och göra vad den anser är bäst. Men detta är inte alltid möjligt, till exempel om din Linuxserver också är värd för flera webbplatser, MySQL-databas och PHP arbetare, då har du inte riktigt råd ASF krympa sig själv när du kör nära OOM, eftersom det är oftast för sent och prestanda nedbrytning kommer tidigare. Detta är oftast när du kan vara intresserad av ytterligare stämning, och därför läsa denna sida.
 
-Below tricks **involve performance degradation** and should be used with caution.
+Nedan förslag är indelade i några kategorier med varierande svårigheter.
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+---
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+## ASF inställning (lätt)
+
+Nedan tricks **påverkar inte prestanda negativt** och kan säkert appliceras på alla inställningar.
+
+- Kör **[generisk version](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** av ASF om möjligt. Generisk version av ASF använder mindre minne eftersom det inte innehåller runtime inuti, inte kommer som en enda fil, behöver inte packa upp sig själv på språng och är därför mindre och har mindre minnesfotavtryck. OS-specifika paket är praktiska och smidiga, men de levereras också med allt som behövs för att starta ASF, vilket är något du kan ta hand om dig själv och använda generisk ASF variant istället.
+- Kör aldrig mer än en ASF-instans. ASF är tänkt att hantera obegränsat antal robotar på en gång, och om du inte binder varje ASF instans till olika gränssnitt/IP-adress, du bör ha exakt **en** ASF-process, med flera bottar (om det behövs).
+- Använd `ShutdownOnFarmingAvslutad` i botens `FarmingPreferences`. Active bot tar mer resurser än avaktiverad. Det är inte en betydande räddning, eftersom tillståndet av bot fortfarande måste behållas, men du sparar en del resurser, särskilt alla resurser relaterade till nätverk, såsom TCP-uttag. Du kan alltid ta upp andra robotar om det behövs.
+- Håll dina robotar nummer låga. Inte `Aktiverad` bot instans tar mindre resurser, eftersom ASF inte bry sig om att starta det. Kom också ihåg att ASF måste skapa en bot för var och en av dina konfigurationer, om du inte behöver `starta` given bot och du vill spara lite extra minne, du kan tillfälligt byta namn på `Bot. son` till t.ex. `Bot.json.bak` för att undvika att skapa status för din handikappade bot instans i ASF. På så sätt kommer du inte att kunna `starta` det utan att döpa om det tillbaka, men ASF kommer inte heller att bry sig om att behålla tillståndet av denna bot i minnet, lämnar utrymme för andra saker (mycket liten spara, i 99. % fall du inte bör bry dig om det, bara hålla dina robotar med `Aktiverade` av `false`).
+- Finjustera dina konfigurationer. Speciellt global ASF-konfiguration har många variabler att justera, till exempel genom att öka `LoginLimiterDelay` kommer du ta upp dina robotar långsammare, vilket kommer att tillåta redan startat instans att hämta märken under tiden, i motsats till att ta upp dina robotar snabbare, vilket kommer att ta mer resurser eftersom fler robotar kommer att göra stort arbete (såsom parsning av märken) samtidigt. Ju mindre arbete som måste göras samtidigt - desto mindre minne som använts.
+
+Det är några saker du kan tänka på när du arbetar med minnesanvändning. Men de sakerna har ingen "avgörande" materia om minnesanvändning, eftersom minnesanvändning kommer mestadels från saker ASF har att ta itu med, och inte från interna strukturer som används för kortodling.
+
+De mest resurskrävande funktionerna är:
+- Utmärkelse: sida tolkning
+- Inventering parsning
+
+Vilket innebär att minnet kommer att spika mest när ASF har att göra med att läsa märkessidor, och när det handlar om dess inventering (e. . skicka handel eller arbeta med STM). Detta beror på att ASF har att ta itu med riktigt stora mängder data - minnesanvändningen av din favorit webbläsare som lanserar dessa två sidor kommer inte att vara lägre än så. Tyvärr, det är så det fungerar - minska antalet dina märken, och hålla antalet dina inventarier låga, som kan säkert hjälpa till.
+
+---
+
+## Runtime tuning (avancerat)
+
+Nedan tricks **involverar prestandaförsämring** och bör användas med försiktighet.
+
+Det rekommenderade sättet att tillämpa dessa inställningar är genom `DOTNET_` miljöegenskaper. Naturligtvis kan du också använda andra metoder, t.ex. `runtimeconfig. son`, men vissa inställningar är omöjliga att ställa in på detta sätt, och ovanpå att ASF kommer att ersätta din anpassade `runtimeconfig. son` med egen på nästa uppdatering, därför rekommenderar vi miljöegenskaper som du enkelt kan ställa in innan du startar processen.
+
+.NET runtime låter dig **[justera sophämtaren](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** på många sätt, effektivt finjustera GC-processen efter dina behov. Vi har dokumenterat nedan fastigheter som är särskilt viktiga enligt vår mening.
 
 ### [`GCHeapHardLimitPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#heap-limit-percent)
 
-> Specifies the allowable GC heap usage as a percentage of the total physical memory.
+> Anger den tillåtna GC-heapanvändningen som en procentandel av det totala fysiska minnet.
 
-The "hard" memory limit for ASF process, this setting tunes GC to use only a subset of total memory and not all of it. It may become especially useful in various server-like situations where you can dedicate a fixed percentage of your server's memory for ASF, but never more than that. Be advised that limiting memory for ASF to use will not magically make all of those required memory allocations go away, therefore setting this value too low might result in running into out of memory scenarios, where ASF process will be forced to terminate.
+Den "hårda" minnesgränsen för ASF-processen, den här inställningen låter GC endast använda en delmängd av totalt minne och inte allt av det. Det kan bli särskilt användbart i olika serverliknande situationer där du kan dedikera en fast procentandel av serverns minne för ASF, men aldrig mer än så. Var uppmärksam på att begränsa minnet för ASF att använda kommer inte magiskt göra alla de som krävs minne allokeringar försvinner, därför ställa in detta värde för lågt kan resultera i att köra in i ut ur minnesscenarier, där ASF-processen kommer att tvingas att sluta.
 
-On the other hand, setting this value high enough is a perfect way to ensure that ASF will never use more memory than you can realistically afford, giving your machine some breathing room even under heavy load, while still allowing the program to do its job as efficiently as possible.
+Å andra sidan, ställa in detta värde tillräckligt högt är ett perfekt sätt att säkerställa att ASF aldrig kommer att använda mer minne än du realistiskt har råd med, ge din maskin lite andrum även under tung belastning, samtidigt som programmet kan göra sitt jobb så effektivt som möjligt.
 
-### [`GCConserveMemory`](https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector#conserve-memory)
+### [`GCConveMemory`](https://learn.microsoft.com/dotnet/core/runtime-config/garbage-collector#conserve-memory)
 
-> Configures the garbage collector to conserve memory at the expense of more frequent garbage collections and possibly longer pause times.
+> Konfigurerar sophämtaren för att bevara minnet på bekostnad av mer frekventa sophämtningar och eventuellt längre paustider.
 
-A value between 0-9 can be used. The bigger the value, the more GC will optimize memory over performance.
+Ett värde mellan 0-9 kan användas. Ju större värde desto mer GC kommer att optimera minnet över prestanda.
 
-### [`GCHighMemPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#high-memory-percent)
+### [`GCHighMemProcent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#high-memory-percent)
 
-> Specifies the amount of memory used after which GC becomes more aggressive.
+> Anger mängden minne som används varefter GC blir mer aggressiv.
 
-This setting configures the memory threshold of your whole OS, which once passed, causes GC to become more aggressive and attempt to help the OS lower the memory load by running more intensive GC process and in result releasing more free memory back to the OS. It's a good idea to set this property to maximum amount of memory (as percentage) which you consider "critical" for your whole OS performance. Default is 90%, and usually you want to keep it in 80-97% range, as too low value will cause unnecessary aggression from the GC and performance degradation for no reason, while too high value will put unnecessary load on your OS, considering ASF could release some of its memory to help.
+Denna inställning konfigurerar minneströskeln för hela ditt OS, som en gång passerade, gör att GC blir mer aggressiv och försöker hjälpa OS att sänka minnesbelastningen genom att köra mer intensiv GC-process och därmed släppa mer fritt minne tillbaka till OS. Det är en bra idé att ställa in den här egenskapen till maximalt antal minne (som procent) som du anser vara "kritiskt" för hela din OS prestanda. Standard är 90%, och oftast vill du behålla det i 80-97% sortiment, eftersom för lågt värde kommer att orsaka onödig aggression från GC och prestanda nedbrytning utan anledning, medan för högt värde kommer att lägga onödig belastning på ditt OS, med tanke på ASF kan släppa en del av sitt minne för att hjälpa.
 
 ### **[`GCLatencyLevel`](https://github.com/dotnet/runtime/blob/a1d48d6c00b5aecc063d1a58b0d9281c611ada91/src/coreclr/gc/gcpriv.h#L445-L468)**
 
-> Specifies the GC latency level that you want to optimize for.
+> Anger den GC-latensnivå som du vill optimera för.
 
-This is undocumented property that turned out to work exceptionally well for ASF, by limiting size of GC generations and in result make GC purge them more frequently and more aggressively. Default (balanced) latency level is `1`, but you can use `0`, which will tune for memory usage.
+Detta är odokumenterad egendom som visade sig fungera exceptionellt bra för ASF, genom att begränsa storleken på GC-generationer och i resultatet göra GC-rensa dem oftare och mer aggressivt. Standard (balanserad) latensnivå är `1`, men du kan använda `0`, vilket kommer att stämma för minnesanvändning.
 
 ### [`gcTrimCommitOnLowMemory`](https://docs.microsoft.com/dotnet/standard/garbage-collection/optimization-for-shared-web-hosting)
 
-> When set we trim the committed space more aggressively for the ephemeral seg. This is used for running many instances of server processes where they want to keep as little memory committed as possible.
+> När vi trimma den engagerade utrymmet mer aggressivt för den efemära sömmen. Detta används för att köra många instanser av serverprocesser där de vill hålla så lite minne som möjligt.
 
-This offers little improvement, but may make GC even more aggressive when system will be low on memory, especially for ASF which makes use of threadpool tasks heavily.
+Detta ger lite förbättring, men kan göra GC ännu mer aggressiv när systemet kommer att vara lågt på minne, speciellt för ASF som använder sig av trådbassänguppgifter kraftigt.
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
+Du kan aktivera valda egenskaper genom att ställa in lämpliga miljövariabler. Till exempel, på Linux (skal):
 
 ```shell
-# Don't forget to tune those if you're planning to make use of them
-export DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-export DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# Glöm inte att ställa in dem om du planerar att använda dem
+exportera DOTNET_GCHeapHardLimitPercent=0x4B # 75% som hex
+exportera DOTNET_GCHighMemPercent=0x50 # 80% som hex
 
-export DOTNET_GCConserveMemory=9
+exportera DOTNET_GCConserveMemory=9
 export DOTNET_GCLatencyLevel=0
 export DOTNET_gcTrimCommitOnLowMemory=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+. ArchiSteamFarm # För OS-specifik bygg
+./ArchiSteamFarm.sh # För generisk bygg
 ```
 
-Or on Windows (powershell):
+Eller på Windows (powershell):
 
 ```powershell
-# Don't forget to tune those if you're planning to make use of them
-$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-$Env:DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# Glöm inte att ställa in dessa om du planerar att använda dem
+$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% som hex
+$Env:DOTNET_GCHighMemPercent=0x50 # 80% som hex
 
 $Env:DOTNET_GCConserveMemory=9
 $Env:DOTNET_GCLatencyLevel=0
-$Env:DOTNET_gcTrimCommitOnLowMemory=1
+$Env:DOT_gcTrimCommitOnLowMemory=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+. ArchiSteamFarm.exe # För OS-specifika bygg
+.\ArchiSteamFarm.cmd # För generisk bygg
 ```
 
-Especially `GCLatencyLevel` will come very useful as we verified that the runtime indeed optimizes code for memory and therefore drops average memory usage significantly, even with server GC. It's one of the best tricks that you can apply if you want to significantly lower ASF memory usage while not degrading performance too much with `OptimizationMode`.
+Speciellt `GCLatencyLevel` kommer mycket användbart eftersom vi verifierade att runtime verkligen optimerar koden för minne och därför sjunker genomsnittlig minnesanvändning avsevärt, även med server GC. Det är ett av de bästa knepen som du kan använda om du vill sänka ASF-minnesanvändningen betydligt samtidigt som du inte försämrar prestandan för mycket med `OptimeringLäge`.
 
 ---
 
-## ASF tuning (intermediate)
+## ASF stämning (mellan)
 
-Below tricks **involve serious performance degradation** and should be used with caution.
+Nedan tricks **innebär allvarlig prestandaförsämring** och bör användas med försiktighet.
 
-- As a last resort, you can tune ASF for `MinMemoryUsage` through `OptimizationMode` **[global config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**. Read carefully its purpose, as this is serious performance degradation for nearly no memory benefits. This is typically **the last thing you want to do**, long after you go through **[runtime tuning](#runtime-tuning-advanced)** to ensure that you're forced to do this. Unless absolutely critical for your setup, we discourage using `MinMemoryUsage`, even in memory-constrained environments.
+- Som en sista utväg kan du ställa in ASF för `MinMinderminneAnvändning` genom `OptimeringLäge` **[global konfigurationsegenskap](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**. Läs noga dess syfte, eftersom detta är allvarliga prestanda försämring för nästan inga minnesfördelar. Detta är typiskt **det sista du vill göra**, långt efter att du gått igenom **[runtime tuning](#runtime-tuning-advanced)** för att se till att du tvingas göra detta. Om inte helt avgörande för din installation avråder vi från att använda `MinMemoryUsage`, även i minnesbegränsade miljöer.
 
 ---
 
-## Recommended optimization
+## Rekommenderad optimering
 
-- Start from simple ASF setup tricks, use **[generic ASF variant](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** and check if perhaps you're just using your ASF in a wrong way such as starting the process several times for all of your bots, or keeping all of them active if you need just one or two to autostart.
-- If it's still not enough, enable all configuration properties listed above by setting appropriate `DOTNET_` environment variables. Especially `GCLatencyLevel` offers significant runtime improvements for little cost on performance.
-- If even that didn't help, as a last resort enable `MinMemoryUsage` `OptimizationMode`. This forces ASF to execute almost everything in synchronous matter, making it work much slower but also not relying on thread pool to balance things out when it comes to parallel execution.
+- Börja från enkla ASF setup tricks, använd **[generisk ASF variant](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** och kontrollera om du kanske bara använder din ASF på ett felaktigt sätt som att starta processen flera gånger för alla dina botar, eller hålla dem alla aktiva om du behöver bara en eller två för att autostart.
+- Om det fortfarande inte räcker, aktivera alla konfigurationsegenskaper som anges ovan genom att ställa in lämpliga miljövariabler för `DOTNET_`. Speciellt `GCLatencyLevel` erbjuder betydande förbättringar körtid för lite kostnad på prestanda.
+- Om inte ens det hjälpte aktiverar som en sista utväg `MinMemoryUsage` `OptimizationMode`. Detta tvingar ASF att utföra nästan allt i synkron, materia, vilket gör att det fungerar mycket långsammare men inte heller förlitar sig på trådpool för att balansera saker och ting när det gäller parallellt utförande.
 
-It's physically impossible to decrease memory even further, your ASF is already heavily degraded in terms of performance and you depleted all your possibilities, both code-wise and runtime-wise. Consider adding some extra memory for ASF to use, even 128 MB would make a great difference.
+Det är fysiskt omöjligt att minska minnet ännu mer, din ASF är redan kraftigt degraderad när det gäller prestanda och du tömde alla dina möjligheter, både kodmässigt och körtidsmässigt. Överväg att lägga till lite extra minne för ASF att använda, även 128 MB skulle göra stor skillnad.

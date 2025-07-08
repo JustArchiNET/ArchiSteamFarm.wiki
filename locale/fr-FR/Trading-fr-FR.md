@@ -1,6 +1,6 @@
 # Échanges
 
-ASF inclut la prise en charge des  échanges non interactifs (hors ligne) de Steam. La réception (acceptation / refus) ainsi que l’envoi de transactions sont disponibles immédiatement et ne nécessitent pas de configuration particulière, mais nécessitent évidemment un compte Steam sans restriction (Dépensé 5 $ dans le magasin). Only limited trading functionality is available for restricted accounts.
+ASF inclut la prise en charge des  échanges non interactifs (hors ligne) de Steam. La réception (acceptation / refus) ainsi que l’envoi de transactions sont disponibles immédiatement et ne nécessitent pas de configuration particulière, mais nécessitent évidemment un compte Steam sans restriction (Dépensé 5 $ dans le magasin). Seules les fonctionnalités de trading limitées sont disponibles pour les comptes restreints.
 
 ---
 
@@ -12,9 +12,9 @@ ASF acceptera toujours tous les échanges, quels que soient les éléments, envo
 
 ASF acceptera toutes les transactions de type `loot` envoyées par des bots sauf si `DontAcceptBotTrades` est spécifié dans `TradingPreferences`. En bref, `TradingPreferences` par défaut de `None` obligera ASF à accepter automatiquement les transactions de l'utilisateur disposant d'un accès `Master` au bot (expliqué ci-dessus). comme tous les dons se négocient à partir de d'autres bots qui participent au processus ASF.
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+Tout d'abord, il est possible de désactiver **toutes les offres** entrantes, en utilisant le drapeau `DisableIncomingTradesParsing` dans `BotBehaviour`. Utiliser ceci, comme le nom l'indique, désactivera toutes les fonctionnalités liées à l'analyse des trades entrants, ce qui inclut la logique ci-dessus, ainsi que toutes les fonctionnalités supplémentaires disponibles ci-dessous qui dépendent de la réaction à l'offre de négociation entrante. Puisque les paramètres par défaut sont déjà non-intrusifs, vous ne devriez envisager d’utiliser cette option que si vous n’avez absolument aucune intention d’ASF de faire quoi que ce soit en rapport avec les transactions entrantes.
 
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
+Il est possible de désactiver les échanges de dons d'autres bots, via `DontAcceptBotTrades` dans vos `TradingPreferences`.
 
 Lorsque vous activez `AcceptDonations` dans vos `TradingPreferences`, ASF acceptera également toute donations, le compte bot ne perd aucun éléments. Cette propriété affecte uniquement les comptes sans bot, car les comptes bot sont affectés par `DontAcceptBotTrades`. `AcceptDonations` vous permet d’accepter facilement les dons d’autres personnes, ainsi que des bots ne participant pas au processus ASF.
 

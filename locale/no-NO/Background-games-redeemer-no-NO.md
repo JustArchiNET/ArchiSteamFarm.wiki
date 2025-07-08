@@ -1,27 +1,27 @@
 # Bakgrunn-spillinnløser
 
-Background games redeemer is a special built-in ASF feature that allows you to import given set of Steam cd-keys (together with their names) to be redeemed in the background. This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit `RateLimited` **[status](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)** before you're done with your entire batch.
+Bakgrunnsspill innlaster er en spesiell innebygd ASF-funksjon som lar deg importere et gitt sett av Steam cd-nøkler (sammen med navnet) å bli innløst i bakgrunnen. Dette er spesielt nyttig hvis du har mange nøkler å innløse og du er garantert å treffe `RateLimited` **[status](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)** før hele batch.
 
-Background games redeemer is made to have a single bot scope, which means that it does not make use of `RedeemingPreferences`. This feature can be used together with (or instead of) `redeem` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, if needed.
+Bakgrunnsspill til innløseren er laget for å ha en enkelt bot-omfang, noe som betyr at den ikke bruker `RedeemingPreferences`. Denne funksjonen kan brukes sammen med (eller i stedet for) `redeem` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, hvis nødvendig.
 
 ---
 
-## Import
+## Importer
 
-The import process can be done through two ways - either by using a file, or IPC.
+Importprosessen kan gjøres på to måter – enten ved hjelp av en fil eller IPC.
 
-### File
+### Fil
 
-ASF will recognize in its `config` directory a file named `BotName.keys` where `BotName` is the name of your bot. That file has expected and fixed structure of name of the game with cd-key, separated from each other by a tab character and ending with a newline to indicate the next entry. If multiple tabs are used, then first entry is considered game's name, last entry is considered a cd-key, and everything in-between is ignored. For example:
+ASF vil gjenkjenne i sin `config` katalog en fil med navn `BotName.keys` hvor `BotName` er navnet på din bot. Filen har forventet og fast struktur for navn på spillet med cd-nøkkel, skilt fra hverandre med et tabulatortegn og som slutter med en ny linje for å indikere neste oppføring. Dersom flere faner er brukt, regnes første oppføring som spillets navn, siste oppføring betraktes som en cd-nøkkel, og alt mellom ignoreres. For eksempel:
 
 ```text
-POSTAL 2    ABCDE-EFGHJ-IJKLM
+POSTAL 2 ABCDE-EFGHJ-IJKLM
 Domino Craft VR 12345-67890-ZXCVB
 A Week of Circus Terror POIUY-KJHGD-QWERT
-Terraria    ThisIsIgnored   ThisIsIgnoredToo    ZXCVB-ASDFG-QWERT
+Terraria ThisIgnorert ThisIsIgnoredToo ZXCVB-ASDFG-QWERT
 ```
 
-Alternatively, you're also able to use keys only format (still with a newline between each entry). ASF in this case will use Steam's response (if possible) to fill the right name. For any kind of keys tagging, we recommend that you name your keys yourself, as packages being redeemed on Steam do not have to follow logic of games that they're activating, so depending on what the developer has put, you may see correct game names, custom package names (e.g. Humble Indie Bundle 18) or outright wrong and potentially even malicious ones (e.g. Half-Life 4).
+Alternativt kan du også bruke kun format på nøklene (fortsatt med en ny linje mellom hver tilgang). ASF i denne saken skal bruke Steams svar (hvis mulig) for å fylle riktig navn. For alle typer nøkler tagging, anbefaler vi at du navngir tastene selv, siden pakker som lastes inn på Steam ikke trenger å følge logikk for spill som de er aktive, Så avhengig av hva utvikleren har putt, kan du se riktige spillnavn, egendefinerte pakkenavn (e. . Fuktig indisk Bundle 18) eller rett feil og potensielt selv ondsinnede (f.eks. Halvliv 4).
 
 ```text
 ABCDE-EFGHJ-IJKLM
@@ -30,40 +30,40 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Regardless which format you've decided to stick with, ASF will import your `keys` file, either on bot startup, or later during execution. After successful parse of your file and eventual omit of invalid entries, all properly detected games will be added to the background queue, and the `BotName.keys` file itself will be removed from `config` directory.
+Uansett hvilket format du har bestemt deg for, ASF vil importere din `keys` -fil, enten ved bot oppstart, eller senere under utførelse. Etter vellykket foreldreundersøkelse av filen og til slutt av ugyldige oppføringer, alle valgte spill vil bli lagt til i bakgrunnskøen, og `BotName. eys` -filen vil bli fjernet fra `config` mappen.
 
 ### IPC
 
-In addition to using keys file mentioned above, ASF also exposes `GamesToRedeemInBackground` **[ASF API endpoint](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** which can be executed by any IPC tool, including our ASF-ui. Using IPC could be more powerful, as you can do appropriate parsing yourself, such as using a custom delimiter instead of being forced to a tab character, or even introducing your entirely own customized keys structure.
+I tillegg til å bruke nøkkelfil nevnt ovenfor ASF eksponerer også `GamesToRedeInBackground` **[ASF API endepunkt](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** som kan utføres av hvilket som helst IPC verktøy, inkludert vår ASF-ui. Å bruke IPC kan være kraftigere fordi du kan gjøre passende tolking selv, som for eksempel å bruke en tilpasset skilletegn i stedet for å bli tvunget til et tabulatortegn eller til og med introdusere dine helt egne tilpassede nøkler struktur.
 
 ---
 
-## Queue
+## Kø
 
-Once games are successfully imported, they're added to the queue. ASF automatically goes through its background queue as long as bot is connected to Steam network, and the queue is not empty. A key that was attempted to be redeemed and did not result in `RateLimited` is removed from the queue, with its status properly written to a file in `config` directory - either `BotName.keys.used` if the key was used in the process (e.g. `NoDetail`, `BadActivationCode`, `DuplicateActivationCode`), or `BotName.keys.unused` otherwise. ASF intentionally uses your provided game's name since key is not guaranteed to have a meaningful name returned by Steam network - this way you can tag your keys using even custom names if needed/wanted.
+Når spill er importert, er de lagt til i køen. ASF går automatisk gjennom sin bakgrunnskø så lenge bot er koblet til Steam-nettverket, og køen ikke er tom. En nøkkel som ble forsøkt innløst og ikke resulterte i `RateLimited` er fjernet fra køen, med statusen riktig skrevet til en fil i `config` mappen, enten `BotName. øyne. sed` hvis nøkkelen ble brukt i prosessen (f.eks. `NoDetail`, `BadationCode`, `DuplicateActivationCode`), eller `BotName.keys.Ubrukt` annet. ASF bruker ditt medfølgende spillnavn bevisst siden nøkkelen ikke er garantert å ha et meningsfullt navn returnert av Steam nettverk - på denne måten kan du merke nøklene dine ved å bruke selv egendefinerte navn hvis du ønsker/ønsker.
 
-If during the process our account hits `RateLimited` status, the queue is temporarily suspended for a full hour in order to wait for cooldown to disappear. Afterwards, the process continues where it left, until the entire queue is empty or another `RateLimited` occurs.
-
----
-
-## Example
-
-Let's assume that you have a list of 100 keys. Firstly you should create a new `BotName.keys.new` file in ASF `config` directory. We appended `.new` extension in order to let ASF know that it shouldn't pick up this file immediately the moment it's created (as it's new empty file, not ready for import yet).
-
-Now you can open our new file and copy-paste list of our 100 keys there, fixing the format if needed. After fixes our `BotName.keys.new` file will have exactly 100 (or 101, with last newline) lines, each line having a structure of `GameName\tcd-key\n`, where `\t` is tab character and `\n` is newline.
-
-You're now ready to rename this file from `BotName.keys.new` to `BotName.keys` in order to let ASF know that it's ready to be picked up. The moment you do this, ASF will automatically import the file (without a need of restart) and delete it afterwards, confirming that all our games were parsed and added to the queue.
-
-Instead of using `BotName.keys` file, you could also use IPC API endpoint, or even combining both if you want to.
-
-After some time, `BotName.keys.used` and `BotName.keys.unused` files will be generated. Those files contain results of our redeeming process. For example, you could rename `BotName.keys.unused` into `BotName2.keys` file and therefore submit our unused keys for some other bot, since previous bot didn't make use of those keys himself. Or you could simply copy-paste unused keys to some other file and keep it for later, your call. Keep in mind that as ASF goes through the queue, new entries will be added to our output `used` and `unused` files, therefore it's recommended to wait for the queue to be fully emptied before making use of them. If you absolutely must access those files before queue is fully emptied, you should firstly **move** output file you want to access to some other directory, **then** parse it. This is because ASF can append some new results while you're doing your thing, and that could potentially lead to loss of some keys if you read a file having e.g. 3 keys inside, then delete it, totally missing the fact that ASF added 4 other keys to your removed file in the meantime. If you want to access those files, ensure to move them away from ASF `config` directory before reading them, for example by rename.
-
-It's also possible to add extra games to import while having some games already in our queue, by repeating all above steps. ASF will properly add our extra entries to already-ongoing queue and deal with it eventually.
+Hvis vi under prosessen setter vår konto treff `RateLimited` status, køen er midlertidig suspendert i en hel time for å vente med cooldown til å forsvinne. Etterpå fortsetter prosessen hvor den venstre, inntil hele køen er tom eller en annen `Rangering` forekommer.
 
 ---
 
-## Remarks
+## Eksempel
 
-Background keys redeemer uses `OrderedDictionary` under the hood, which means that your cd-keys will have preserved order as they were specified in the file (or IPC API call). This means that you can (and should) provide a list where given cd-key can only have direct dependencies on cd-keys listed above, but not below. For example, this means that if you have DLC `D` that requires game `G` to be activated firstly, then cd-key for game `G` should **always** be included before cd-key for DLC `D`. Likewise, if DLC `D` would have dependencies on `A`, `B` and `C`, then all 3 should be included before (in any order, unless they have dependencies on their own).
+La oss anta at du har en liste over 100 nøkler. Først bør du opprette en ny `BotName.keys.new` fil i ASF `config` mappe. Vi endte `. vis` utvidelse for å la ASF vite at den ikke bør plukke opp denne filen umiddelbart øyeblikket den er laget (som ny tom fil, ikke klar for import ennå.
 
-Not following the scheme above will result in your DLC not being activated with `DoesNotOwnRequiredApp`, even if your account would be eligible for activating it after going through its entire queue. If you want to avoid that then you must make sure that your DLC is always included after the base game in your queue.
+Nå kan du åpne vår nye fil og klippe inn listen over våre 100 nøkler der, og fikse formatet om nødvendig. After fixes our `BotName.keys.new` file will have exactly 100 (or 101, with last newline) lines, each line having a structure of `GameName\tcd-key\n`, where `\t` is tab character and `\n` is newline.
+
+Du er nå klar til å endre navnet på denne filen fra `BotName.keys.new` til `BotName. eys` for å gi ASF beskjed om at det er klart til å bli plukket opp. Dette er øyeblikket, ASF vil automatisk importere filen (uten behov for omstart) og slette den etterpå, å bekrefte at alle våre spill ble analysert og lagt til i køen.
+
+I stedet for å bruke `BotName.keys` -filen, kan du også bruke IPC API endepunkt, eller til og med kombinere begge hvis du vil.
+
+Etter en stund, `BotName.keys.benyttet` og `BotName.keys.ubrukt` filer vil bli generert. Disse filene inneholder resultater av vår innløsningsprosess. For eksempel kan du endre navnet på `BotName.keys.ubrukt` til `BotName2. eys` -fil og send derfor våre ubrukte nøkler for en annen bot, siden tidligere bot ikke brukte disse nøklene selv. Eller du kan bare kopiere og lime inn ubrukte nøkler til en annen fil, og beholde den for senere, ringen. Husk at mens ASF går gjennom køen, går nye oppføringer vil bli lagt til i vår output `benyttet` og `ubrukte` -filer, Det er derfor anbefalt å vente på at køen blir helt tømt før du bruker dem. Hvis du overhodet må du få tilgang til disse filene før køen blir tømt du burde først **flytte** utdatafil du vil ha tilgang til en annen mappe, **så** lese den. Dette er fordi ASF kan legge til nye resultater mens du gjør ditt beste. og som potensielt kan føre til tap av noen nøkler hvis du leser en fil du har det. . 3 nøkler inni, slett den helt, og mangler det faktum at ASF la til 4 andre nøkler til din fjernede fil i mellomtiden. Hvis du vil få tilgang til disse filene, må du flytte dem vekk fra ASF `config` før du leser dem, for eksempel ved å gi dem et nytt navn.
+
+Det er også mulig å legge til ekstra spill for å importere med noen spill allerede i vår kø, ved å repetere alle trinnene ovenfor. ASF vil legge våre ekstra innlegg til allerede i køen og håndtere den etter hvert.
+
+---
+
+## Kommentarer
+
+Bakgrunnstaster innløser bruker `OrderedDictionary` under verten, hvilket betyr at cd-nøklene dine vil ha tatt vare på rekkefølgen slik de ble spesifisert i filen (eller IPC API samtale). Dette betyr at du kan (og bør) inneholde en liste over hvor gitt cd-nøkkel bare kan ha direkte avhengigheter mot nøkler oppført ovenfor, men ikke nedenfor. For eksempel, dette betyr at hvis du har DLC `D` som krever spill `G` aktiveres først deretter cd-nøkkel for spill `G` skal **alltid** være inkludert før cd-nøkkel for DLC `D`. Likeledes vil hvis DLC `D` ha avhengigheter av `A`, `B` og `C`, da skal alle 3 tas med før (i alle ordre, med mindre de har avhengighet av egen hånd).
+
+Følger ikke skjemaet ovenfor vil resultere i at DLC ikke blir aktivert med `DoesNotOwnRequiredApp`, selv om kontoen din ville være kvalifisert for å aktivere den etter å ha gått gjennom hele køen. Hvis du vil unngå det, må du sørge for at DLC alltid er inkludert etter base-spillet i avspillingskøen.

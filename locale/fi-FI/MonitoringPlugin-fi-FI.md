@@ -1,13 +1,13 @@
-# MonitoringPlugin
+# Seuranta Liitännäinen
 
-`MonitoringPlugin` is an official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, which allows you to monitor ASF process via **[Prometheus](https://prometheus.io)** time-series database.
+`MonitoringPlugin` on virallinen ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**, jonka avulla voit seurata ASF-prosessia **[Prometheus](https://prometheus.io)** aikasarjatietokannan kautta.
 
 ---
 
-## Screenshots
+## Kuvakaappaukset
 
 <details>
-  <summary>Show</summary>
+  <summary>Näytä</summary>
 
 ![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/46778d0b-1ee6-4dab-8645-eb179f09468e)
 
@@ -15,53 +15,53 @@
 
 ---
 
-## Requirements
+## Vaatimukset
 
-Due to **[technical constraints](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, this plugin requires `generic` variant of ASF.
+Koska **[teknisiä rajoitteita](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)**, tämä liitännäinen vaatii ASF `generic`-variantin.
 
 ---
 
-## Enabling the plugin
+## Liitännäisen käyttöönotto
 
-ASF does **not** come with `MonitoringPlugin` bundled by default, however, it's included as optional addition in every ASF release. Download the plugin from the official **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** that matches your ASF version, then create a dedicated `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` directory for the plugin, and finally extract the archive there.
+ASF ei **ei** mukana `MonitoringPlugin`-nipussa oletuksena, mutta se sisältyy valinnaisena lisänä jokaisessa ASF-julkaisussa. Lataa lisäosa viralliselta **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** joka vastaa ASF-versiota, ja luo sitten oma `plugins/ArchiSteamFarm. fficialPlugins.Monitoring` hakemisto plugin, ja lopuksi pura arkisto siellä.
 
-On the next launch of ASF, the logs will indicate that the plugin has been successfully loaded through standard ASF logging mechanism. You can also verify this by navigating to `/Api/metrics` URL in your IPC interface. If you are using IPC password, you'll need proper authorization, e.g. appending `?password=<YourIPCPassword>` to the `/Api/metrics` URL. The content you see should look similar to below:
+Seuraavan käynnistyksen ASF lokit osoittavat, että plugin on onnistuneesti ladattu standardin ASF kirjausmekanismi. Voit myös tarkistaa tämän navigoimalla osoitteeseen `/Api/metrics` URL-osoitteeseen IPC-käyttöliittymässäsi. Jos käytät IPC-salasanaa, tarvitset oikean valtuutuksen, esim. lisäämällä `?password=<YourIPCPassword>` `/Api/metrics` URL. Näyttämäsi sisältö pitäisi näyttää samalta kuin alla:
 
 ```text
 # TYPE asf_build_info gauge
-# HELP asf_build_info Build information about ASF in form of label values
-asf_build_info{variant="source",version="6.0.2.5"} 1 1713715703686
+# HELP asf_build_info Rakenna tietoa ASF:sta tarran arvojen muodossa
+asf_build_info{variant="source",version="6.0.2. "} 1 1713715703686
 
 # TYPE asf_runtime_info gauge
-# HELP asf_runtime_info Runtime information about ASF in form of label values
-asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
+# HELP asf_runtime_info Runtime information about ASF in label values
+asf_runtime_info{framework=". ET 8.0.4",operating_system="Debian GNU/Linux trixie/sid",runtime="linux-x64"} 1 1713715703686
 (...)
 ```
 
-Metrics regarding ASF and the bots have dedicated prefix `asf_` in their name. Other metrics e.g. regarding the .NET runtime or ASF's `HttpClient` are automatically generated based on universal .NET process rules and do not carry such prefix.
+ASF:ää ja bootteja koskevat mittarit ovat omistaneet nimessään `asf_`-etuliitteen. Muut mittarit, esim. .NET runtime tai ASF `HttpClient`, generoidaan automaattisesti universaalin .NET prosessin sääntöjen perusteella eivätkä ne kanna tällaista etuliitettä.
 
 ---
 
 ## Prometheus config
 
-Once you verified the plugin is working correctly, you can add a scrape configuration to your **[Prometheus](https://prometheus.io)** instance as such:
+Kun olet varmistanut, että liitännäinen toimii oikein, voit lisätä raaputusmäärityksen **[Prometheus](https://prometheus.io)** esimerkiksi näin:
 
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
     metrics_path: /Api/metrics
     params:
-      password:
+      salasana:
         - YourIPCPassword
     static_configs:
-      - targets:
-          - 127.0.0.1:1242
+      - kohteet:
+          - 127.0.1:1242
 ```
 
-Naturally, you need to ensure that your hosted **[Prometheus](https://prometheus.io)** instance is able to reach ASF's IPC interface, adapt `password` and `targets` accordingly to your usage. If you do not have IPC password set (which is not recommended), you can skip the addition of the `params` section. In case you're running multiple ASF instances with different IPC passwords, you can add additional scrape configurations, one per instance, as the query parameters can not be set on a per-target basis. Otherwise, you can declare several `targets` if they share the same password.
+Luonnollisesti sinun täytyy varmistaa, että isännöi **[Prometheus](https://prometheus.io)** instanssi pystyy saavuttamaan ASF:n IPC-käyttöliittymän, sovittaa `password` ja `targets` sen mukaisesti käyttöösi. Jos sinulla ei ole IPC-salasanaa (jota ei suositella), voit ohittaa `params`-osion lisäämisen. Jos käytät useita ASF instansseja eri IPC salasanoja, voit lisätä ylimääräisiä kaakaoasetuksia, yksi kutakin esimerkkiä kohden, koska kyselyn parametreja ei voida määrittää tavoitekohtaisesti. Muussa tapauksessa voit ilmoittaa useita `kohteita`, jos niillä on sama salasana.
 
 ---
 
-## Grafana dashboard
+## Grafana kojelauta
 
-Once your metrics are gathered by Prometheus, it's possible to use **[Grafana](https://grafana.com)** for visualization. The plugin comes with `/grafana-dashboard.json` file served by standard IPC mechanisms, so assuming you're running your ASF instance with default settings, you can download it **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatively, you can also grab the JSON file from our **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** as well.
+Kun mittauksesi on koottu Prometheuksen toimesta, on mahdollista käyttää **[Grafana](https://grafana.com)** visualisointiin. Liitännäisessä on `/grafana-kojelauta. son` tiedosto palvelee standardin IPC mekanismit, joten olettaen, että käytät ASF instanssia oletusasetukset, voit ladata sen **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Vaihtoehtoisesti voit myös napata JSON tiedoston meidän **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** myös.

@@ -1,39 +1,39 @@
 # IPC
 
-ASF includes its own unique IPC interface that can be used for further interaction with the process. IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
+ASF sisältää oman ainutlaatuisen IPC-käyttöliittymänsä, jota voidaan käyttää jatkovuorovaikutuksessa prosessin kanssa. IPC tarkoittaa **[prosessienvälistä viestintää](https://en.wikipedia.org/wiki/Inter-process_communication)** ja yksinkertaisimmassa määritelmässä tämä on "ASF web-käyttöliittymä", joka perustuu **[Kestrel HTTP -palvelimeen](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** , jota voidaan käyttää integrointiin prosessin kanssa, sekä frontend loppukäyttäjälle (ASF-ui), ja backend kolmannen osapuolen integraatiot (ASF API).
 
-IPC can be used for a lot of different things, depending on your needs and skills. For example, you can use it for fetching status of ASF and all bots, sending ASF commands, fetching and editing global/bot configs, adding new bots, deleting existing bots, submitting keys for **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** or accessing ASF's log file. All of those actions are exposed by our API, which means that you can code your own tools and scripts that will be able to communicate with ASF and influence it during runtime. In addition to that, selected actions (such as sending commands) are also implemented by our ASF-ui which allows you to easily access them through a friendly web interface.
+IPC:tä voidaan käyttää moniin eri asioihin, riippuen tarpeista ja taidoista. Voit esimerkiksi käyttää sitä ASF:n ja kaikkien bottien tilan noutamiseen, ASF-komentojen lähettämiseen sekä globaalien / bottikonfiittien noutamiseen ja muokkaamiseen. uusien bottien lisääminen, olemassa olevien bottien poistaminen, näppäinten lähettäminen **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** tai ASF:n lokitiedostoon käyttäminen. Kaikki nämä toimet ovat alttiita meidän API, mikä tarkoittaa, että voit koodata omia työkaluja ja skriptejä, jotka pystyvät kommunikoimaan ASF:n kanssa ja vaikuttamaan siihen ajon aikana. Sen lisäksi valikoidut toiminnot (kuten komennot) toteutetaan myös ASF-ui -järjestelmällämme, jonka avulla voit helposti käyttää niitä ystävällisen web-käyttöliittymän kautta.
 
 ---
 
 # Käyttö
 
-Unless you manually disabled IPC through `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, it's enabled by default. ASF will state IPC launch in its log, which you can use for verifying if IPC interface has started properly:
+Ellet poistanut IPC:tä manuaalisesti `IPC` **[yleisen konfigurointiominaisuuden](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**, se on oletusarvoisesti käytössä. ASF ilmoittaa IPC käynnistää lokiaan, jota voit käyttää tarkistamaan, onko IPC käyttöliittymä käynnistetty oikein:
 
 ```text
-INFO|ASF|Start() Starting IPC server...
-INFO|ASF|Start() IPC server ready!
+INFO - ASF Start() Käynnistetään IPC-palvelinta...
+INFO ASF Start() IPC palvelin valmis!
 ```
 
-ASF's http server is now listening on selected endpoints. If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. You can access our IPC interface through above links, but only from the same machine as the one running ASF process.
+ASF:n http-palvelin kuuntelee nyt valittuja päätepisteitä. Jos et toimittanut mukautettua määritystiedostoa IPC:lle, se tulee olemaan `localhost`, molemmat IPv4-pohjainen **[127. .0.1](http://127.0.0.1:1242)** ja IPv6-pohjainen **[[:1]](http://[::1]:1242)** oletusarvolla `1242` portti. Voit käyttää IPC-rajapintaa yllä olevien linkkien läpi, mutta vain samalta koneelta kuin ASF-prosessista.
 
-ASF's IPC interface exposes three different ways to access it, depending on your planned usage.
+ASF: n IPC-käyttöliittymä paljastaa kolme eri tapaa käyttää sitä, riippuen suunnitellusta käytöstä.
 
-On the lowest level there is **[ASF API](#asf-api)** that is the core of our IPC interface and allows everything else to operate. This is what you want to use in your own tools, utilities and projects in order to communicate with ASF directly.
+Alimmalla tasolla on **[ASF API](#asf-api)** joka on IPC-käyttöliittymämme ydin ja mahdollistaa kaiken muun toiminnan. Tämä on mitä haluat käyttää omissa työkaluissa, apuvälineissä ja projekteissa, jotta voit kommunikoida suoraan ASF:n kanssa.
 
-On the medium ground there is our **[Swagger documentation](#swagger-documentation)** which acts as a frontend to ASF API. It features a complete documentation of ASF API and also allows you to access it more easily. This is what you want to check if you're planning on writing a tool, utility or other projects that are supposed to communicate with ASF through its API.
+Keskipitkällä pohjalla on meidän **[Swaggerin dokumentaatio](#swagger-documentation)** joka toimii ASF API:lle. Siinä on täydellinen dokumentaatio ASF API ja voit myös käyttää sitä helpommin. Tämä on mitä haluat tarkistaa, jos aiot kirjoittaa työkalu, Hyödykkeet tai muut hankkeet, joiden on tarkoitus kommunikoida ASF:n kanssa API:n kautta.
 
-On the highest level there is **[ASF-ui](#asf-ui)** which is based on our ASF API and provides user-friendly way to execute various ASF actions. This is our default IPC interface designed for end-users, and a perfect example of what you can build with ASF API. If you'd like, you can use your own custom web UI to use with ASF, by specifying `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** and using custom `www` directory located there.
+Korkeimmalla tasolla on **[ASF-ui](#asf-ui)** joka perustuu ASF APIimme ja tarjoaa käyttäjäystävällisen tavan suorittaa erilaisia ASF toimintoja. Tämä on meidän oletuksena IPC käyttöliittymä suunniteltu loppukäyttäjille, ja täydellinen esimerkki siitä, mitä voit rakentaa ASF API. Jos haluat, voit käyttää omia mukautettuja web käyttöliittymiä käyttää ASF tarkentamalla `--path` **[komentoriviargumentti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** ja käyttämällä mukautettua `www` hakemistoa joka sijaitsee siellä.
 
 ---
 
 # ASF-ui
 
-ASF-ui is a community project that aims to create user-friendly graphical web interface for end-users. In order to achieve that, it acts as a frontend to our **[ASF API](#asf-api)**, allowing you to do various actions with ease. This is the default UI that ASF comes with.
+ASF-ui on yhteisöprojekti, jonka tavoitteena on luoda käyttäjäystävällinen graafinen käyttöliittymä loppukäyttäjille. Tämän saavuttamiseksi se toimii etualalla meidän **[ASF API](#asf-api)**, jonka avulla voit tehdä erilaisia toimia helposti. Tämä on oletuksena käyttöliittymä, jonka ASF tulee.
 
-As stated above, ASF-ui is a community project that isn't maintained by core ASF developers. It follows its own flow in **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** which should be used for all related questions, issues, bug reports and suggestions.
+Kuten edellä todettiin, ASF-ui on yhteisöhanke, jota ASF:n ydinkehittäjät eivät ylläpidä. Se seuraa omaa virtaustaan **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** jota tulisi käyttää kaikissa asiaan liittyvissä kysymyksissä, ongelmissa, vikailmoituksissa ja ehdotuksissa.
 
-You can use ASF-ui for general management of ASF process. It allows for example to manage bots, modify settings, send commands, and achieve selected other functionality normally available through ASF.
+Voit käyttää ASF-uia ASF-prosessin yleiseen hallintaan. Sen avulla voidaan esimerkiksi hallita botteja, muokata asetuksia, lähettää komentoja ja saavuttaa valittuja muita toimintoja, jotka ovat yleensä saatavilla ASF:n kautta.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -41,85 +41,85 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 # ASF API
 
-Our ASF API is typical **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API that is based on JSON as its primary data format. We're doing our best to precisely describe response, using both HTTP status codes (where appropriate), as well as a response you can parse yourself in order to know whether the request succeeded, and if not, then why.
+Meidän ASF API on tyypillinen **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** web API, joka perustuu JSON sen ensisijainen tietomuoto. Teemme parhaamme kuvataksemme vastausta tarkasti, käyttämällä molempia HTTP-statuskoodeja (tarvittaessa), sekä vastauksen, voit jäsentää itseäsi, jotta tietää, onko pyyntö onnistunut, ja jos ei, niin miksi.
 
-Our ASF API can be accessed by sending appropriate requests to appropriate `/Api` endpoints. You can use those API endpoints to make your own helper scripts, tools, GUIs and alike. This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
+ASF API-rajapintaamme voi käyttää lähettämällä asianmukaisia pyyntöjä asianmukaisiin `/API` -päätepisteisiin. Voit käyttää näitä API päätepisteitä tehdä omia apukomentosarjoja, työkaluja, käyttöliittymiä ja samankaltaisia. Tämä on juuri sitä, mitä meidän ASF-ui saavuttaa huppu, ja kaikki muut välineet voivat saavuttaa samoin. ASF API on ASF -ryhmän virallisesti tukema ja ylläpitämä.
 
-For complete documentation of available endpoints, descriptions, requests, responses, http status codes and everything else considering ASF API, please refer to our **[swagger documentation](#swagger-documentation)**.
+Täydellinen dokumentaatio saatavilla olevia päätepisteitä, kuvauksia, pyyntöjä, vastauksia, http status koodit ja kaikki muu ottaen huomioon ASF API, Katso meidän **[swagger dokumentaatio](#swagger-documentation)**.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 
 
 ---
 
-# Custom configuration
+# Mukautetut asetukset
 
-Our IPC interface supports extra config file, `IPC.config` that should be put in standard ASF's `config` directory.
+IPC käyttöliittymämme tukee ylimääräistä config-tiedostoa, `IPC.config` , joka pitäisi laittaa standardin ASF `config` hakemistoon.
 
-When available, this file specifies advanced configuration of ASF's Kestrel http server, together with other IPC-related tuning. Unless you have a particular need, there is no reason for you to use this file, as ASF is already using sensible defaults in this case.
+Jos saatavilla, tämä tiedosto määrittää ASF:n Kestrel http -palvelimen edistyneen kokoonpanon yhdessä muun IPC-aiheisen virityksen kanssa. Ellei sinulla ole tiettyä tarvetta, sinulla ei ole mitään syytä käyttää tätä tiedostoa, Koska ASF käyttää jo järkeviä oletuksia tässä tapauksessa.
 
-The configuration file is based on following JSON structure:
+Konfiguraatiotiedosto perustuu seuraavaan JSON rakenteeseen:
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "example-http4": {
-                "Url": "http://127.0.0.1:1242"
+                "Url": "http://127. .0. :1242"
             },
             "example-http6": {
-                "Url": "http://[::1]:1242"
+                "Url": "http://[:1]:1242"
             },
-            "example-https4": {
-                "Url": "https://127.0.0.1:1242",
+            "example-ċ4": {
+                "Url": "https://127. .0.1:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Polku": "/path/to/certificate. fx",
+                    "Salasana": "salasanaToPfxFileAbove"
                 }
             },
-            "example-https6": {
-                "Url": "https://[::1]:1242",
+            "example-ċ6": {
+                "Url": "https://[:1]:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Polku": "/path/to/certificate. fx",
+                    "Salasana": "salasanaToPfxFileAbove"
                 }
             }
         },
-        "KnownNetworks": [
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16"
+        "Tiedeverkostot": [
+            "10. .0.0/8",
+            "172.16.0. /12",
+            "192.168.0. /16"
         ],
         "PathBase": "/"
     }
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included 4 example ones above so you can edit them easier.
+`päätepisteet` - Tämä on kokoelma päätepisteitä, jokainen päätepiste, jolla on oma ainutlaatuinen nimi (kuten `esimerkki-http4`) ja `Url` ominaisuus, joka määrittää `Protocol://Host:Port` kuunteluosoite. Oletuksena ASF kuuntelee IPv4- ja IPv6-http-osoitteita, mutta olemme lisänneet https-esimerkkejä, joita voit käyttää tarvittaessa. Sinun pitäisi ilmoittaa vain ne päätepisteet, joita tarvitset, olemme sisällyttäneet yllä 4 esimerkkiä, jotta voit muokata niitä.
 
-`Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. Doing so will enable access to ASF's IPC interface from other machines, which may pose a security risk. We strongly recommend to use `IPCPassword` (and preferably your own firewall too) **at a minimum** in this case.
+`Host` hyväksyy joko `localhost`, kiinteä IP-osoite käyttöliittymän jota pitäisi kuunnella (IPv4/IPv6), tai `*` arvo, joka sitoo ASF:n http-palvelinta kaikkiin käytettävissä oleviin rajapintoihin. Käyttämällä muita arvoja, kuten `mydomain.com` tai `192.168.0.` toimii samalla tavalla kuin `*`, IP- suodatus ei ole toteutettu, ole siis erittäin varovainen, kun käytät `Host` -arvoja, jotka mahdollistavat etäkäytön. Näin mahdollistetaan muiden koneiden pääsy ASF:n IPC-rajapintaan, mikä saattaa aiheuttaa turvallisuusriskin. Suosittelemme käyttämään `IPCPassword` (ja mieluiten myös omaa palomuuria) **vähintään** tässä tapauksessa.
 
-`KnownNetworks` - This **optional** variable specifies network addresses which we consider trustworthy. By default, ASF is configured to trust loopback interface (`localhost`, same machine) **only**. This property is used in two ways. Firstly, if you omit `IPCPassword`, then we'll allow only machines from known networks to access ASF's API, and deny everybody else as a security measure. Secondly, this property is crucial in regards to reverse-proxies accessing ASF, as ASF will honor its headers only if the reverse-proxy server is from within known networks. Honoring the headers is crucial in regards to ASF's anti-bruteforce mechanism, as instead of banning the reverse-proxy in case of a problem, it'll ban the IP specified by the reverse-proxy as the source of the original message. Be extremely careful with the networks you specify here, as it allows a potential IP spoofing attack and unauthorized access in case the trusted machine is compromised or wrongly configured.
+`KnownNetworks` - Tämä **valinnainen** -muuttuja määrittää verkkoosoitteet, joita pidämme luotettavina. Oletuksena ASF on määritetty luottamaan loopback-käyttöliittymään (`localhost`, sama laite) **vain**. Tätä ominaisuutta käytetään kahdella tavalla. Ensinnäkin, jos jätät `IPCPassword`, sitten sallimme vain tunnettujen verkkojen koneiden pääsyn ASF:n sovellusrajapintaan, ja kiellämme kaikki muut turvatoimenpiteenä. Toiseksi tämä kiinteistö on ratkaisevan tärkeä ASF:ään pääsyyn liittyvien käänteislähetysten kannalta, kuten ASF kunnioittaa sen otsikot vain, jos reverse-proxy palvelin on peräisin tunnettujen verkkojen sisällä. Otsaajien kunniaaminen on ratkaisevan tärkeää ASF:n synnytystä ehkäisevän mekanismin kannalta, sen sijaan, että se kieltäisi käänteisen valtakirjan käytön ongelmatilanteessa. se kieltää IP-osoitteen, jonka kääntäjä on määrittänyt alkuperäisen viestin lähteenä. Ole erittäin varovainen määrittämiesi verkkojen kanssa koska se mahdollistaa mahdollisen IP-paikannuksen hyökkäyksen ja luvattoman käytön, jos luotettu kone on vaarantunut tai määritetty väärin.
 
-`PathBase` - This is **optional** base path that will be used by IPC interface. Defaults to `/` and shouldn't be required to modify for majority of use cases. By changing this property you'll host entire IPC interface on a custom prefix, for example `http://localhost:1242/MyPrefix` instead of `http://localhost:1242` alone. Using custom `PathBase` may be wanted in combination with specific setup of a reverse proxy where you'd like to proxy a specific URL only, for example `mydomain.com/ASF` instead of entire `mydomain.com` domain. Normally that would require from you to write a rewrite rule for your web server that would map `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X`, but instead you can define a custom `PathBase` of `/ASF` and achieve easier setup of `mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
+`PathBase` - Tämä on **valinnainen** peruspolku, jota käytetään IPC liitäntä. Oletuksena on `/` eikä sitä pitäisi vaatia muuttamaan suurimmassa osassa käyttötapauksia. Muuttamalla tätä ominaisuutta isännöit koko IPC-käyttöliittymän mukautetulla etuliitteellä, esimerkiksi `http://localhost:1242/MyPrefix` pelkästään `http://localhost:1242` sijaan. Käyttämällä mukautettua `PathBase` voidaan haluta yhdessä käännetyn välityspalvelimen erityisasetusten kanssa, jos haluat välittää vain tietyn URL-osoitteen, esimerkiksi `mydomain. om/ASF` koko `mydomain.com` verkkotunnuksen sijaan. Normaalisti se edellyttäisi sinulta kirjoittaa uudelleenkirjoitus sääntö Web serverille, joka kartoittaisi `mydomain. om/ASF/Api/X` -> `localhost:1242/Api/X`, mutta sen sijaan voit määrittää mukautetun `PathBase` ja `/ ASF` ja saavuttaa helpompaa asetukset `mydomain. om/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
 
-Unless you truly need to specify a custom base path, it's best to leave it at default.
+Ellet todella tarvitse määrittää mukautetun peruspolku, se on parasta jättää oletusarvoisesti.
 
-## Example configs
+## Esimerkki config
 
-### Changing default port
+### Muuttaa oletusporttia
 
-The following config simply changes default ASF listening port from `1242` to `1337`. You can pick any port you like, but we recommend `1024-32767` range, as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, and may for example require `root` access on Linux.
+Seuraava asetus yksinkertaisesti muuttaa oletuksena ASF kuunteluportin `1242` `1337`. Voit valita haluamasi portin, mutta suosittelemme `1024-32767` -aluetta, koska muut satamat ovat tyypillisesti **[rekisteröity](https://en.wikipedia.org/wiki/Registered_port)**, ja voivat esimerkiksi vaatia `root` -käyttöoikeuden Linuxissa.
 
 ```json
 {
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. .0. :1337"
             },
             "HTTP6": {
-                "Url": "http://[::1]:1337"
+                "Url": "http://[:1]:1337"
             }
         }
     }
@@ -128,9 +128,9 @@ The following config simply changes default ASF listening port from `1242` to `1
 
 ---
 
-### Enabling access from all IPs
+### Ota käyttöön pääsy kaikilta IP-osoitteilta
 
-The following config will allow remote access from all sources, therefore you should **ensure that you read and understood our security notice about that**, available above.
+Seuraava asetus sallii etäyhteyden kaikista lähteistä, siksi sinun pitäisi **varmistaa, että olet lukenut ja ymmärtänyt meidän tietoturva-ilmoitus, että**, saatavilla edellä.
 
 ```json
 {
@@ -144,62 +144,62 @@ The following config will allow remote access from all sources, therefore you sh
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. Sadly that's only possible if your LAN address is always the same, as otherwise you'll probably have more satisfying results with `*` and your own firewall on top of that allowing only local subnets to access ASF's port.
+Jos et vaadi pääsyä kaikista lähteistä, mutta esimerkiksi vain lähiverkkosi, sitten se on paljon parempi idea tarkistaa paikallinen IP-osoite koneen hosting ASF, esimerkiksi `192. 68.0.10` ja käytä sitä `*` -sovelluksen sijasta. Valitettavasti se on mahdollista vain, jos LAN-osoite on aina sama, Kuten muuten sinulla on luultavasti enemmän tyydyttäviä tuloksia `*` ja oma palomuuri sen päällä, että vain paikalliset aliverkot pääsevät ASF:n satamaan.
 
 ---
 
-# Authentication
+# Todennus
 
-ASF IPC interface by default does not require any sort of authentication, as `IPCPassword` is set to `null`. However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. If you omit authentication or input wrong password, you'll get `401 - Unauthorized` error. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
+ASF IPC liitäntä oletuksena ei vaadi minkäänlaista todentamista, koska `IPCPassword` on asetettu `null`. Kuitenkin, jos `IPCPassword` on käytössä asettamalla johonkin ei-tyhjään arvoon, joka puhelu ASF:n API:lle vaatii salasanan, joka vastaa asetettua `IPCPassword`. Jos jätät tunnistautumisen pois tai syötät väärän salasanan, saat `401 - Luvaton` virheen. Viiden autentikointiyrityksen (väärä salasana) jälkeen saat väliaikaisesti estetty `403 - kielletty` virhe.
 
-Authentication can be done through two separate ways.
+Todennus voidaan tehdä kahdella eri tavalla.
 
-## `Authentication` header
+## `Todennus` otsikko
 
-In general you should use **[HTTP request headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, by setting `Authentication` field with your password as a value. The way of doing that depends on the actual tool you're using for accessing ASF's IPC interface, for example if you're using `curl` then you should add `-H 'Authentication: MyPassword'` as a parameter. This way authentication is passed in the headers of the request, where it in fact should take place.
+Yleensä sinun pitäisi käyttää **[HTTP pyynnön otsikot](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**, asettamalla `Authentication` -kenttää salasanallasi arvoksi. Tapa tehdä se riippuu todellinen työkalu, jota käytät päästäksesi ASF IPC käyttöliittymä, Esimerkiksi, jos käytät `curl` niin sinun pitäisi lisätä `-H 'Authentication: MyPassword'` parametriksi. Tällä tavoin todentaminen tehdään pyynnön otsikoissa, joissa se itse asiassa olisi tehtävä.
 
-## `password` parameter in query string
+## `salasana` parametri kyselyn merkkijonossa
 
-Alternatively you can append `password` parameter to the end of the URL you're about to call, for example by calling `/Api/ASF?password=MyPassword` instead of `/Api/ASF` alone. This approach is good enough, but obviously it exposes password in the open, which is not necessarily always appropriate. In addition to that it's extra argument in the query string, which complicates the look of the URL and makes it feel like it's URL-specific, while password applies to entire ASF API communication.
-
----
-
-Both ways are supported and it's totally up to you which one you want to choose. We recommend to use HTTP headers everywhere where you can, as usage-wise it's more appropriate than query string. However, we support query string as well, mainly because of various limitations related to request headers. A good example includes lack of custom headers while initiating a websocket connection in javascript (even though it's completely valid according to the RFC). In this situation query string is the only way to authenticate.
+Vaihtoehtoisesti voit lisätä `salasanan` parametrin soittamasi URL-osoitteen loppuun, esimerkiksi soittamalla `/Api/ASF? assword=MyPassword` pelkän `/Api/ASF` sijasta. Tämä lähestymistapa on tarpeeksi hyvä, mutta ilmeisesti se paljastaa salasanan avoimessa, mikä ei välttämättä ole aina tarkoituksenmukaista. Sen lisäksi, että se on lisäargumentti kyselyn merkkijono, joka vaikeuttaa URL-osoitteen ulkoasua ja tekee siitä tuntuvan, että se on URL-spesifinen, kun taas salasana koskee koko ASF API kommunikointia.
 
 ---
 
-# Swagger documentation
+Molemmat tavat ovat tuettuja, ja se on täysin sinun, jonka haluat valita. Suosittelemme käyttämään HTTP-otsakkeita kaikkialla, missä pystyt, sillä se on tarkoituksenmukaisempaa kuin kyselyn merkkijono. Kannatamme kuitenkin myös kyselyn merkkijonoa pääasiassa siksi, että pyyntöjen otsikoihin liittyy erilaisia rajoituksia. Hyvä esimerkki on mukautetun otsikon puuttuminen käynnistettäessä websocket yhteys javascript (vaikka se on täysin voimassa mukaan RFC). Tässä tilanteessa kysely merkkijono on ainoa tapa todentaa.
 
-Our IPC interface, in additon to ASF API and ASF-ui also includes swagger documentation, which is available under `/swagger` **[URL](http://localhost:1242/swagger)**. Swagger documentation serves as a middle-man between our API implementation and other tools using it (e.g. ASF-ui). It provides a complete documentation and availability of all API endpoints in **[OpenAPI](https://swagger.io/resources/open-api)** specification that can be easily consumed by other projects, allowing you to write and test ASF API with ease.
+---
 
-Apart from using our swagger documentation as a complete specification of ASF API, you can also use it as user-friendly way to execute various API endpoints, mainly those that are not implemented by ASF-ui. Since our swagger documentation is generated automatically from ASF code, you have a guarantee that the documentation will always be up-to-date with the API endpoints that your version of ASF includes.
+# Swaggerin dokumentaatio
 
-![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+IPC-käyttöliittymämme, ASF API:n ja ASF-uin lisänä sisältää myös swaggerin dokumentaation, joka on saatavilla `/swagger` **[URL](http://localhost:1242/swagger)**. Swaggerin dokumentaatio toimii keski-ihmisenä API-toteutuksemme ja muiden sitä käyttävien työkalujen välillä (esim. ASF-ui). It provides a complete documentation and availability of all API endpoints in **[OpenAPI](https://swagger.io/resources/open-api)** specification that can be easily consumed by other projects, allowing you to write and test ASF API with ease.
+
+Sen lisäksi, että käytämme swagger-dokumentaatiota ASF API:n täydellisenä eritelmänä, voit myös käyttää sitä käyttäjäystävällinen tapa suorittaa erilaisia API päätepisteitä, lähinnä ne, joita ei ole toteutettu ASF-ui. Koska meidän swagger dokumentaatio syntyy automaattisesti ASF koodi, sinulla on tae siitä, että dokumentaatio on aina ajan tasalla API-päätepisteissä, joita ASF:n versiosi sisältää.
+
+![Swaggerin dokumentaatio](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
 
 
 ---
 
 # UKK
 
-### Is ASF's IPC interface secure and safe to use?
+### Onko ASF:n IPC-käyttöliittymä turvallinen ja turvallinen?
 
-ASF by default listens only on `localhost` addresses, which means that accessing ASF IPC from any other machine but your own **is impossible**. Unless you modify default endpoints, attacker would need a direct access to your own machine in order to access ASF's IPC, therefore it's as secure as it can be and there is no possibility of anybody else accessing it, even from your own LAN.
+ASF kuuntelee oletusarvoisesti vain `localhost` -osoitteissa, mikä tarkoittaa, että ASF IPC -järjestelmän käyttö mistä tahansa koneesta, mutta oma **on mahdotonta**. Jos et muokkaa oletusarvoisia päätepisteitä, hyökkääjä tarvitsisi suoran pääsyn omalle koneellesi, jotta voit käyttää ASF:n IPC:tä, Siksi se on niin turvallinen kuin se voi olla, ja ei ole mitään muuta mahdollisuutta käyttää sitä, edes omasta LAN.
 
-However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. In addition to doing that, you will need to set up `IPCPassword`, as ASF will refuse to let other machines access ASF API without one, which adds another layer of extra security. You may also want to run ASF's IPC interface behind a reverse proxy in this case, which is further explained below.
+Jos päätät kuitenkin muuttaa oletusta `localhost` sitoo osoitteita johonkin muuhun, sitten sinun pitäisi asettaa asianmukaiset palomuurin säännöt **itse** jotta vain valtuutetut IP-osoitteet voivat käyttää ASF:n IPC-rajapintaa. Sen lisäksi, että sinun täytyy perustaa `IPCPassword`, kuten ASF kieltäytyy antamasta muiden koneiden käyttää ASF API ilman yksi, mikä lisää toisen kerroksen ylimääräistä turvallisuutta. Saatat myös haluta käyttää ASF:n IPC-rajapintaa käänteisen välityspalvelimen takana tässä tapauksessa, mikä selitetään tarkemmin alla.
 
-### Can I access ASF API through my own tools or userscripts?
+### Voinko käyttää ASF APIa omien työkalujeni tai käyttäjäkomentojeni kautta?
 
-Yes, this is what ASF API was designed for and you can use anything capable of sending a HTTP request to access it. Local userscripts follow **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, and we allow access from all origins for them (`*`), as long as `IPCPassword` is set, as an extra security measure. This allows you to execute various authenticated ASF API requests, without allowing potentially malicious scripts to do that automatically (as they'd need to know your `IPCPassword` to do that).
+Kyllä, tämä on mitä ASF API on suunniteltu ja voit käyttää mitä tahansa pystyy lähettämään HTTP pyyntö käyttää sitä. Paikalliset käyttäjät seuraavat **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logiikkaa, ja sallimme pääsyn kaikista alkuperäistä niille (`*`), niin kauan kuin `IPCPassword` on asetettu, ylimääräisenä turvatoimenpiteenä. Tämän avulla voit suorittaa erilaisia todennettuja ASF API pyyntöjä, sallimatta mahdollisesti pahansuopia skriptejä tehdä se automaattisesti (kuten heidän täytyy tietää `IPCPassword` tekemään).
 
-### Can I access ASF's IPC remotely, e.g. from another machine?
+### Voinko käyttää ASF:n IPC:tä etänä esimerkiksi toisesta koneesta?
 
-Yes, we recommend to use a reverse proxy for that. This way you can access your web server in typical way, which will then access ASF's IPC on the same machine. Alternatively, if you don't want to run with a reverse proxy, you can use **[custom configuration](#enabling-access-from-all-ips)** with appropriate URL for that. For example, if your machine is in a VPN with `10.8.0.1` address, then you can set `http://10.8.0.1:1242` listening URL in IPC config, which would enable IPC access from within your private VPN, but not from anywhere else.
+Kyllä, suosittelemme käyttämään käänteistä välityspalvelinta tähän. Näin voit käyttää web-palvelinta tyypillisellä tavalla, joka sitten käyttää ASF IPC saman koneen. Vaihtoehtoisesti, jos et halua käyttää käänteistä välitystä, voit käyttää **[mukautettua asetusta](#enabling-access-from-all-ips)** sopivalla URL-osoitteella. Esimerkiksi, jos koneesi on VPN:ssä, jossa on `10.8.0.1` osoite, voit asettaa `http://10.8.0. :1242` kuunteleminen URL-osoite IPC config, joka mahdollistaisi IPC pääsy yksityisen VPN, mutta ei missään muualla.
 
-### Can I use ASF's IPC behind a reverse proxy such as Apache or Nginx?
+### Voinko käyttää ASF IPC takana käänteinen välityspalvelin, kuten Apache tai Nginx?
 
-**Yes**, our IPC is fully compatible with such setup, so you're free to host it also in front of your own tools for extra security and compatibility, if you'd like to. In general ASF's Kestrel http server is very secure and possesses no risk when being connected directly to the internet, but putting it behind a reverse-proxy such as Apache or Nginx could provide extra functionality that wouldn't be possible to achieve otherwise, such as securing ASF's interface with a **[basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
+**Kyllä**, IPC on täysin yhteensopiva tällaisten asetusten kanssa, joten voit isännöidä sitä myös omien työkalujesi edessä lisäturvallisuuden ja yhteensopivuuden takaamiseksi, jos haluat. ASF:n Kestrel http -palvelin on yleensä erittäin turvallinen, eikä sillä ole mitään vaaraa, kun se on suoraan yhteydessä Internetiin, mutta laittamalla sen taakse reverse-proxy kuten Apache tai Nginx voisi tarjota ylimääräistä toiminnallisuutta, joka ei olisi mahdollista saavuttaa muuten, kuten ASF:n käyttöliittymän turvaaminen **[perusauth](https://en.wikipedia.org/wiki/Basic_access_authentication)** -toiminnolla.
 
-Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
+Esimerkki Nginx konfiguraatio löytyy alta. Olemme sisällyttäneet täyden `-palvelimen` -lohkon, vaikka olet kiinnostunut pääasiassa `sijainnista` -lohkosta. Katso **[nginx dokumentaatio](https://nginx.org/en/docs)** jos tarvitset lisäselvityksiä.
 
 ```nginx
 server {
@@ -249,46 +249,46 @@ server {
 }
 ```
 
-Example Apache configuration can be found below. Please refer to **[apache documentation](https://httpd.apache.org/docs)** if you need further explanation.
+Esimerkki Apache- konfiguraatio löytyy alta. Katso **[apache dokumentaatio](https://httpd.apache.org/docs)** jos tarvitset lisäselvityksiä.
 
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
+        ServerName asf.mydomain. om
 
-        SSLEngine On
-        SSLCertificateFile /path/to/your/fullchain.pem
-        SSLCertificateKeyFile /path/to/your/privkey.pem
+        SSLEngine
+        SSLCertificateFile /path/to/your/fullchain. em
+        SSLCertificateKeyFile /path/to/your/privkey. em
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
-        ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
+        # TODO: Apache ei voi tehdä tapauskohtaista vastaavuutta kunnolla, joten me hardcode kaksi yleisimmin käytettyjä tapauksia
+        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
 ```
 
-### Can I access IPC interface through HTTPS protocol?
+### Voinko käyttää IPC-rajapintaa HTTPS-protokollan kautta?
 
-**Yes**, you can achieve it through two different ways. A recommended way would be to use a reverse proxy for that, where you can access your web server through https like usual, and connect through it with ASF's IPC interface on the same machine. This way your traffic is fully encrypted and you don't need to modify IPC in any way to support such setup.
+**Kyllä**, voit saavuttaa sen kahdella eri tavalla. Suositeltu tapa olisi käyttää käänteinen välityspalvelin sitä, jossa voit käyttää web-palvelinta kautta https kuten tavallista, ja liittää sen kautta ASF IPC käyttöliittymä samassa koneessa. Näin liikennesuorituksesi on täysin salattu, eikä sinun tarvitse muokata IPC:tä millään tavalla tukeaksesi tällaista asetusta.
 
-Second way includes specifying a **[custom config](#custom-configuration)** for ASF's IPC interface where you can enable https endpoint and provide appropriate certificate directly to our Kestrel http server. This way is recommended if you're not running any other web server and don't want to run one exclusively for ASF. Otherwise, it's much easier to achieve a satisfying setup by using a reverse proxy mechanism.
-
----
-
-### During startup of IPC I'm getting an error: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
-
-This error indicates that something else on your machine is either already using that port, or reserved it for future use. This could be you if you're attempting to run second ASF instance on the same machine, but most often that's Windows excluding port `1242` from your usage, therefore you'll have to move ASF to another port. In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
-
-Of course you could also try to find out what is blocking port `1242` from ASF usage, and remove that, but that's usually far more troublesome than simply instructing ASF to use another port, so we'll skip elaborating further on that here.
+Toinen tapa on määrittää **[mukautettu config](#custom-configuration)** ASF:n IPC-rajapinnalle, jossa voit ottaa https -päätepisteen käyttöön ja tarjota asianmukaisen sertifikaatin suoraan Kestrel http -palvelimelle. Tällä tavoin suositellaan, jos et käytä mitään muuta web-palvelinta etkä halua käyttää sitä yksinomaan ASF:lle. Muuten on paljon helpompi saavuttaa tyydyttävä asennus käyttämällä käänteinen välityspalvelin mekanismi.
 
 ---
 
-### Why am I getting `403 Forbidden` error when not using `IPCPassword`?
+### IPC käynnistyksen aikana saan virhe: `System.IO. OPoikkeus: Osoitteen sitominen epäonnistui. Pistokkeeseen yritettiin päästä tavalla, joka on estetty sen käyttöoikeudet`
 
-ASF includes additional security measure that, by default, allows only loopback interface (`localhost`, your own machine) to access ASF API without `IPCPassword` set in the config. This is because using `IPCPassword` should be a **minimum** security measure set by everybody who decides to expose ASF interface further.
+Tämä virhe osoittaa, että jokin muu koneessasi on jo käyttänyt porttia tai varannut sen myöhempää käyttöä varten. Tämä voi olla sinä, jos yrität ajaa toista ASF instanssia samalla koneella, mutta useimmiten se on Windows pois portti `1242` käytöstä, joten sinun täytyy siirtää ASF toiseen satamaan. Voit tehdä sen, noudata **[esimerkki config](#changing-default-port)** edellä, ja yksinkertaisesti yrittää valita toisen sataman, kuten `12420`.
 
-The change was dictated by the fact that massive amount of ASFs hosted globally by unaware users were being taken over for malicious intents, usually leaving people without accounts and without items on them. Now we could say "they could read this page before opening ASF to the entire world", but instead it makes more sense to disallow insecure ASF setups by default, and require from users an action if they explicitly want to allow it, which we elaborate about below.
+Tietenkin voit myös yrittää selvittää, mikä estää portti `1242` ASF käytöstä, ja poistaa, että: mutta se on yleensä paljon hankalampaa kuin yksinkertaisesti ohjeistaa ASF käyttää toista satamaa, joten jätämme kehittelemään edelleen että täällä.
 
-In particular, you're able to override our decision by specifying the networks which you trust to reach ASF without `IPCPassword` specified, you can set those in `KnownNetworks` property in custom config. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. We're serious, people were already shooting themselves in the foot believing their reverse proxies and iptables rules were secure, but they weren't, `IPCPassword` is the first and sometimes the last guardian, if you decide to opt out of this simple, yet very effective and secure mechanism, you'll have only yourself to blame.
+---
+
+### Miksi saan `403 kielletty` virheen käyttämättä `IPCPassword`?
+
+ASF sisältää ylimääräisen turvatoimenpiteen, jolla oletusarvoisesti sallitaan vain palautusliittymä (`localhost`, Omalla koneellasi voit käyttää ASF API:a ilman asetusta `IPCPassword` Tämä johtuu siitä, että `IPCPassword` -laitteen käytön tulisi olla **vähintään** -turvatoimenpide, jonka kaikki päättävät paljastaa ASF-liitännän edelleen.
+
+Muutoksen sanelee se, että tietämättömien käyttäjien maailmanlaajuisesti isännöimiä valtavia määriä ASF:itä otettiin haltuunsa pahansuopien tarkoitusperien vuoksi, yleensä jättää ihmiset ilman tilejä ja ilman eriä niitä. Nyt voisimme sanoa, "he voisivat lukea tämän sivun ennen kuin avattiin ASF koko maailmalle", mutta sen sijaan on järkevämpää estää turvattomat ASF asetukset oletusarvoisesti, ja vaatia käyttäjiltä toimia, jos he nimenomaisesti haluavat sallia sen, jota me kehitämme alla.
+
+Erityisesti voit ohittaa päätöksemme määrittelemällä verkot, joihin luotat päästäksesi ASF:ään ilman `IPCPassword` määritettyä, voit asettaa ne `KnownNetworks` ominaisuudessa mukautetussa config. Kuitenkin, ellet **todella** tiedä mitä teet ja täysin riskejä, sinun pitäisi sen sijaan käyttää `IPCPassword` julistamiseksi `KnownNetworks` antaa kaikille näistä verkoista pääsyn ASF API ehdoitta. Olemme vakavia, ihmiset olivat jo ammunta jalka uskoo käänteisiä lähettiläät ja iptables säännöt olivat turvallisia, mutta he olivat, `IPCPassword` on ensimmäinen ja joskus viimeinen huoltaja, jos päätät jättäytyä pois tästä yksinkertaisesta, mutta erittäin tehokkaasta ja turvallisesta mekanismista, voit syyttää vain itseäsi.

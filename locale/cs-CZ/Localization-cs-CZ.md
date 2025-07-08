@@ -1,90 +1,90 @@
 # Lokalizace
 
-ASF is powered by Crowdin service, which makes it possible for everybody to help translating ASF into all languages spoken worldwide. For more detailed explanation how Crowdin works, please check out **[Crowdin introduction](https://support.crowdin.com/crowdin-intro)**.
+ASF je napájen službou Crowdin, která všem umožňuje pomáhat s překladem ASF do všech jazyků mluvených po celém světě. Pro podrobnější vysvětlení, jak funguje Crowdin, prosím navštivte **[Crowdin úvod](https://support.crowdin.com/crowdin-intro)**.
 
-If you're interested in what is currently going on, you can check **[ASF Crowdin activity](https://crowdin.com/project/archisteamfarm/activity_stream)**.
+Pokud máte zájem o to, co právě probíhá, můžete zkontrolovat **[ASF Crowdin aktivitu](https://crowdin.com/project/archisteamfarm/activity_stream)**.
 
 ---
 
 ## Rozsah
 
-Our platform supports localization of our main ASF program, as well as whole localizable content that we offer together with it. This includes especially our ASF-WebConfigGenerator, ASF-ui, as well as our wiki. All of that is possible to translate through convenient crowdin interface.
+Naše platforma podporuje lokalizaci našeho hlavního programu ASF a také celý lokalizovatelný obsah, který nabízíme společně s ním. To zahrnuje zejména naše ASF-WebConfigGenerator, ASF-ui, stejně jako naši wiki. To vše je možné přeložit pomocí pohodlného rozhraní crowdin.
 
 ---
 
 ## Registrace
 
-If you'd like to help with ASF, either by translating, reviewing or approving translations, please sign up on our **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registration is easy and absolutely free! After logging in you can pick languages that you'd like to get assigned to, then proceed to ASF strings and help the rest of the community with translating ASF into all most popular languages!
+Pokud chcete pomoci s ASF, buď překladem, kontrolou nebo schválením překladů, prosím, zaregistrujte se na naší **[Crowdin project page](https://crowdin.com/project/archisteamfarm)**. Registrace je jednoduchá a naprosto zdarma! Po přihlášení můžete vybrat jazyky, do kterých chcete být přiřazeni, pak přejděte na ASF řetězce a pomozte zbytku komunity s překladem ASF do všech nejpopulárnějších jazyků!
 
 ---
 
 ### Překlady
 
-If the language of your choice is still missing some strings, you can grab them and start working on the translation. We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. This allows you to alter default ASF format of the string, e.g. by moving ASF-provided variable in a place that satisfies your language and your translation, instead of being forced to strict context and format. This is especially important in RTL languages, such as Hebrew.
+Pokud jazyku dle vaší volby stále chybí některé řetězce, můžete je sebrat a začít pracovat na překladu. Pokusili jsme se udělat vše, co je v našich silách, pokud jde o pružnost překladů, Proto mnoho řetězců obsahuje další proměnné, které ASF bude poskytovat během provozu - které jsou obsaženy v závorkách s číslem, jako `{0}`. To vám umožní změnit výchozí formát ASF řetězce, např. přesunutím proměnné poskytované ASF na místo, které vyhovuje vašemu jazyku a vašemu překladu, místo toho, aby byla nucena k přísnému kontextu a formátu. To je důležité zejména v jazycích RTL, jako je například hebrejsk.
 
-For example, you could have a string like:
+Například můžete mít řetězec:
 
-> We have {0} games to farm.
+> Máme hry {0} k farmě.
 
-But based on your language, following sentence could make more sense:
+Na základě vašeho jazyka by však tato věta mohla dávat větší smysl:
 
-> The number of games to farm is equal to {0}.
+> Počet partií na farmě je roven {0}.
 
-Or:
+Nebo:
 
-> {0} is the number of games to farm.
+> {0} je počet her v zemědělství.
 
-The flexibility is provided specially for you, so you can slightly reword ASF sentence to fit your language better and move ASF-provided number or other information in a place that fits your translation (instead of translating each part independently). This improves overall translation quality.
+Tato flexibilita je poskytována speciálně pro vás, abyste mohli mírně přeformulovat větu ASF tak, aby se vaše jazyky lépe přizpůsobily a přesouvali číslo poskytnuté ASF nebo jiné informace na místě, které se vejde do vašeho překladu (místo toho, aby každá část byla přeložena samostatně). To zlepšuje celkovou kvalitu překladu.
 
 ---
 
 ### Přezkum
 
-If your string was already translated by somebody else, you can vote for it. Voting makes it possible to choose the best variant of the translation, instead of sticking with initial suggestion - this enhances overall translation quality even further. You can vote on already available suggestions, or suggest your own translation, which will go through the same process. Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
+Pokud již byl váš řetězec přeložen někým jiným, můžete pro něj hlasovat. Hlasování umožňuje vybrat si nejlepší variantu překladu, místo toho, aby se držel původního návrhu, zvyšuje to celkovou kvalitu překladu ještě dále. Můžete hlasovat o již dostupných návrzích, nebo navrhnout svůj vlastní překlad, který projde stejným procesem. Nakonec bude vybrán konečný řetězec buď na základě nejhlasovanějšího návrhu, nebo jako výběr korektora vybraného pro tento jazyk, který osobně schvaluje daný překlad (na základě vašich hlasů).
 
-**You do not need approval to see your translated strings in ASF**. Approval simply means that somebody trusted from us has reviewed the content, as in - picked the final version of the translation. It's totally fine to have not-approved community-driven translations, where you vote for the best one. As long as it's translated, everything is fine! And if you think that current translation is bad, you can always vote for the better one, or suggest one yourself.
+**Nepotřebujete schválení, abyste viděli přeložené řetězce v ASF**. Schválení jednoduše znamená, že někdo, kdo je nám důvěřován, přezkoumal obsah, jako v: vybral si konečnou verzi překladu. Je naprosto hezké mít neschválené překlady založené na komunitě, kde hlasujete pro ty nejlepší. Dokud bude přeloženo, vše je v pořádku! A pokud se domníváte, že současný překlad je špatný, můžete vždy hlasovat pro ten lepší, nebo navrhnout sám sebe.
 
 ---
 
 ### Potvrzení o čtení
 
-It's a good idea to have a consistent translation, even if it could potentially take freedom from community review/voting process explained above. This is mainly because incorrect translations that are not necessarily bad may get so many upvotes that it's no longer possible to suggest any better translation, even if somebody has such.
+Je dobrý nápad mít konzistentní překlad, i když by potenciálně mohl být osvobozen od komunitní revize/hlasování, jak je vysvětleno výše. Je to hlavně proto, že nesprávné překlady, které nejsou nutně špatné, mohou získat tolik hlasů, že již není možné navrhovat lepší překlad, i když to někdo má.
 
-If you have past history of contributions on Crowdin or any other localization platform/service that we can verify and assume trustworthy, we're happy to give you a proof-reader access to given language you're contributing to, so you'll be able to approve given translation and make it consistent. Proof-reading is not an easy task, especially because ASF can be very "technical" from time to time and really difficult to translate, but we understand that it's often needed for a perfect translation. Therefore if you can help by proof-reading given language, **[let us know](https://crowdin.com/messages/create/13177432/240376)**, but keep in mind that you'll need to back up your request with past localization contributions that we can verify (e.g. working with ASF localization on Crowdin, or with any other project). We may also allow more advanced users to pick up initial proof-reading, if we know them personally and they're capable of cooperating with the rest of the community in order to localize ASF in that language best.
+Pokud máte minulou historii příspěvků na Crowdinu nebo jiné lokalizační platformě/službě, kterou můžeme ověřit a předpokládat důvěryhodnosti, Jsme rádi, že vám umožníme přístup čtečky k danému jazyku, do kterého přispíváte, abyste mohli schválit daný překlad a zajistit jeho konzistenci. Důkaz čtení není snadný úkol, zejména proto, že ASF může být velmi "technický" čas od času a opravdu obtížné přeložit, ale chápeme, že je to často potřebné pro dokonalý překlad. Pokud tedy můžete pomoci při čtení daného jazyka, **[nám dejte vědět](https://crowdin.com/messages/create/13177432/240376)**ale mějte na paměti, že budete muset zálohovat svůj požadavek s minulými lokalizačními příspěvky, které můžeme ověřit (např. . pracuje s ASF lokalizací na Crowdin, nebo s jiným projektem). Můžeme také umožnit pokročilejším uživatelům, aby si vybrali počáteční korekturu, pokud je známe osobně a jsou schopni spolupracovat se zbytkem komunity s cílem lokalizovat ASF v tomto jazyce nejlépe.
 
-General rules apply for proof-reading - do not rush, listen to your users, work as a project manager, resolve issues, ensure that you're making things better and not worse.
+Obecná pravidla platí pro potvrzení čtení - nespěchejte, naslouchejte vašim uživatelům, pracovat jako správce projektu, řešit problémy, zajistit, aby jste věci zlepšovali a ne zhoršovali.
 
 ---
 
 ### Problémy
 
-If you have a problem with particular translation, e.g. you do not know how to translate it, approved translation is incorrect, you need more specific context, or likewise, please post a comment under specific string, and mark it with [X] Issue.
+Pokud máte problém s konkrétním překladem, např. nevíte, jak jej přeložit, schválený překlad je nesprávný, potřebujete konkrétnější kontext, nebo podobně napište komentář pod určitým řetězcem a označte jej [X] Issue.
 
-**Please avoid using issue mark if you do not need technical/development explanation or admin action**. You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**Nepoužívejte prosím označení problému, pokud nepotřebujete technické vysvětlení / vysvětlení vývoje nebo správcovskou akci**. Můžete použít komentáře pro diskusi týkající se překladu daného řetězce, ale úkol by měl být použit pouze v případě, že potřebujete další technické vysvětlení nebo správcovskou opravu, a obvykle se to bude týkat někoho, kdo nemluví ani jazykem, do kterého překládáte, takže prosím dodržte angličtinu při psaní komentáře k vydání (abychom pochopili, co je problém).
 
-There are currently 4 supported type of issues:
-- General question - for everything else that doesn't fit any issue below. In general this type **should be avoided**, as if your problem does not fit, then it's very likely **not** a translation issue. Still, this option is available here for all other cases.
-- Current translation is wrong - this should be used **only** if translation was pre-approved by proof-reader already, and you believe that it's wrong, for example it has a typo or you have a valid suggestion how to improve it. This type should never be used in translations that are powered by the community (voting), as in this case you should contact with user of given translation and ask him for correction, or simply vote for better translation, as stated in reviewing section. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
-- Lack of contextual information  - this is what you should use if you're not sure what part of ASF you're translating, what is the context of given string, or its purpose. This type should be used for ASF development only, it means you need technical assistance as you're not sure how you should translate given string.
-- Mistake in the source string - this should be used only if you believe that original (English) string is incorrect. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. Alternatively, since this is strictly related to the development, you may use our **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** for that purpose, if you'd like to.
+V současné době existuje 4 podporovaných problémů:
+- Obecná otázka - pro všechno, co neodpovídá žádnému problému níže. Obecně by se tomuto typu **nemělo vyhýbat**, jako by váš problém neodpovídal, pak je velmi pravděpodobné, že **není** problém s překladem. Přesto je tato možnost k dispozici pro všechny ostatní případy.
+- Aktuální překlad je špatný - toto by mělo být použito **pouze** pokud byl překlad již předem schválen čtečkou, a věříte, že je to špatně, například má typo, nebo máte platný návrh, jak jej zlepšit. Tento typ by nikdy neměl být používán v překladech, které jsou poháněny komunitou (hlasování), jako v tomto případě byste se měli obrátit na uživatele daného překladu a požádat ho o opravu, nebo prostě hlasujte pro lepší překlad, jak je uvedeno v revizi sekce. Odstraníme schválení překladu a upozorníme příslušný čtečku potvrzení jazyka, abychom vzali v úvahu váš komentář a znovu ověřili.
+- Nedostatek kontextových informací - toto byste měli použít, pokud si nejste jisti, jakou část aplikace ASF překládáte, jaký je kontext daného řetězce nebo jeho účel. Tento typ by měl být použit pouze pro vývoj aplikace ASF, což znamená, že potřebujete technickou pomoc, protože si nejste jisti, jak byste měli přeložit daný řetězec.
+- Chyba ve zdrojovém řetězci - toto by mělo být použito pouze v případě, že se domníváte, že původní (anglický) řetězec je nesprávný. Velmi zřídka, ale ne všichni mluví také v angličtině, takže neváhejte ho použít, pokud máte obecnou představu, jak by to mohlo být vylepšeno. Alternativně platí, že jelikož se to týká výhradně vývoje, můžete pro tento účel použít náš **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** , pokud byste chtěli.
 
 ---
 
 ### Stav překladů
 
-Every language has two states of completion - translation, and proof-reading.
+Každý jazyk má dva stupně dokončení - překlad a potvrzení čtení.
 
-Language is considered **translated** when its translation progress reaches 100%. At this point every localizable string used by ASF has proper meaning, which is great. However, that doesn't mean that there is no room for improvement - community voting is enabled all the time and you can still suggest better translation for already-translated parts, as well as vote for existing ones. Please note that fully-translated languages can still drop below 100% when we change existing strings or add new ones during development. You can set up appropriate crowdin notifications if you'd like to receive e-mail when this happens.
+Jazyk je považován za **přeložený** , když jeho překlad dosáhne 100%. V tomto bodě má každý lokalizovatelný řetězec používaný ASF správný význam, což je skvělé. Ovšem to neznamená, že zde není žádný prostor pro zlepšení - komunitní hlasování je vždy povoleno a stále můžete navrhnout lepší překlad pro již přeložené části, a také hlasovat pro stávající. Vezměte prosím na vědomí, že plně přeložené jazyky mohou stále klesnout pod 100 %, pokud změníme existující řetězce nebo přidáme nové během vývoje. Pokud chcete dostávat e-mail, můžete nastavit příslušná oznámení crowdinu.
 
-Selected languages may have appropriate proof-readers that validate translations and approve final versions. This is final pass after translation takes place and allows to further improve localization.
+Vybrané jazyky mohou mít vhodné korektory, které potvrzují překlady a schvalují konečné verze. Toto je závěrečná verze po provedení překladu a umožňuje další vylepšení lokalizace.
 
-ASF will include given language **as soon as possible**, which means that it doesn't need to be approved, or even 100% translated. The actual strings that will be used are always the most popular ones in terms of the votes, unless chosen proofreader decided otherwise (rarely). Therefore, you can see your efforts being included in the very next ASF release - our automation systems merge translations from Crowdin back to ASF repo on daily basis.
+ASF bude obsahovat jazyk **co nejdříve**, což znamená, že nemusí být schválen, nebo dokonce 100% přeložen. Skutečné řetězce, které budou použity, jsou vždy nejpopulárnější z hlediska hlasování, pokud vybraný korektor nerozhodne jinak (zřídka). Z toho důvodu můžete vidět vaše úsilí v další verzi ASF - naše automatizační systémy spojují překlady z Crowdin zpět do repozitáře ASF.
 
 ---
 
 ## Chybějící jazyky
 
-By default ASF project has open translation only for top 30 languages that are spoken worldwide. If you'd like to add another one (or a local dialect to already available one), please **[let us know](https://crowdin.com/messages/create/13177432/240376)** and we'll add it ASAP. We don't want to open several hundred different languages if nobody is going to translate them, that's why we limited it to some fair number. Please don't hesitate to contact us if you'd like to translate some not-listed language, it's very easy for us to add another one. Just make sure that you have actual willings and determination to translate ASF into your language, before you decide to contact with us.
+Ve výchozím nastavení má projekt ASF otevřený překlad pouze pro 30 nejlepších jazyků, které se mluví po celém světě. Pokud chcete přidat další (nebo lokální vytáčení již k dispozici), prosím **[dejte nám vědět](https://crowdin.com/messages/create/13177432/240376)** a my ji přidáme ASAP. Nechceme otevírat několik stovek různých jazyků, pokud je nikdo nechce přeložit, a to je důvod, proč jsme je omezili na nějaké spravedlivé číslo. Prosím, neváhejte nás kontaktovat, pokud chcete přeložit jiný jazyk, je pro nás velmi snadné přidat jiný. Než se rozhodnete s námi kontaktovat, ujistěte se, že máte skutečné odhodlání a odhodlání přeložit ASF do svého jazyka.
 
 For a complete list of all available languages that ASF can be translated to, **[click here](https://developer.crowdin.com/language-codes)**.
 
@@ -92,49 +92,49 @@ For a complete list of all available languages that ASF can be translated to, **
 
 ## Pluralizace
 
-Every language has its own rules in regards to pluralization. Those rules can be found on **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** which specifies their number and exact language conditions.
+Každý jazyk má svá vlastní pravidla, pokud jde o pluralizaci. Tato pravidla lze nalézt v **[CLDR](https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html)** , která upřesňuje jejich počet a přesné jazykové podmínky.
 
-We're doing our best to offer you flexible localization, and as long as possible, this will also include plural rules. For example, we'll translate following string into Polish today:
+Děláme vše, co je v našich silách, abychom vám nabídli flexibilní lokalizaci, a co nejdéle to bude zahrnovat také pluralitní pravidla. Například dnes přeložíme následující řetězec do polského:
 
-> Released {PLURAL:n|{n} month|{n} months} ago
+> Vydáno před {PLURAL:n|{n} měsícem|{n} měsíci}
 
-`PLURAL` keyword here is treated in a special way as it allows you to include all plural forms that your language supports. If you take a look at CLDR, you'll see that in English there are only 2 cardinal forms - "one", and "other". And as you can see above, we have both of those defined - `{n} month` and `{n} months`.
+`PLURAL` klíčové slovo je zde zpracováno zvláštním způsobem, protože umožňuje zahrnout všechny formy plurálu, které váš jazyk podporuje. Pokud se podíváte na CLDR, uvidíte, že v angličtině jsou pouze 2 kardinální formuláře - "jedna" a "jiné". A jak vidíte výše, máme obě definované - `{n} měsíc` a `{n} měsíce`.
 
-However, our Polish language actually includes 4 of them - "one", "few", "many" and "other". This means that we should define all of them for completion. Our localization tools are already smart enough to pick appropriate plural form based on language rules, therefore you only have to define all of them in the translation:
+Náš polský jazyk však ve skutečnosti zahrnuje čtyři z nich - "jeden", "několika", "mnoho" a "druhé". To znamená, že bychom je měli definovat pro dokončení. Naše lokalizační nástroje jsou již dostatečně chytré na to, aby si vybraly vhodný pluralitní formulář na základě jazykových pravidel, Proto je v překladu musíte definovat pouze všechny z nich:
 
-> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
+> Wydany {PLURAL:n|{n} miesiąc|{n} miesiące|{n} miesięcy|{n} miesiąca} temu
 
-This way we've defined all 4 plural forms for our Polish language, and since our localization library already knows the exact rules, it'll properly use the correct form for provided `{n}` number.
+Tímto způsobem jsme definovali všechny 4 pluralitní formuláře pro náš polský jazyk a protože naše lokalizační knihovna již zná přesná pravidla, bude správně používat správný formulář pro zadané `{n}` číslo.
 
-It's not mandatory to define all plural forms used by your language. If missing, our localization library will use last defined form in its place. It's a good idea to define all plural forms used by your language, but in some cases remaining plural forms could be the same as last one, in which case it's not needed to repeat them. In our example above it was mandatory, as "other" form in Polish for months is "miesiąca", and not "miesięcy" as in "many".
+Není povinné definovat všechny formy plurálu používané vaším jazykem. Pokud chybí, naše lokalizační knihovna bude používat poslední definovaný formulář na jejím místě. Je dobrý nápad definovat všechny formy plurálu používané vaším jazykem, ale v některých případech by zbývající formy plurálu mohly být stejné jako poslední, a v takovém případě není nutné je opakovat. V našem příkladu to bylo povinné, protože "jiné" forma v polštině je "miesia<unk> ca", a ne "miesie<unk> cy" jako v "mnoho".
 
 ---
 
 ## Wiki
 
-Our crowdin platform also allows you to localize even the wiki itself. This is a very powerful tool, since it allows you to create a whole ASF documentation in your native language, effectively solving the very last issue when it comes to ASF localization. Together with translation of the program and all its parts, this makes localization complete.
+Naše platforma crowdin vám také umožňuje lokalizovat i samotnou wiki. Jedná se o velmi mocný nástroj, protože vám umožňuje vytvořit celou dokumentaci ASF ve vašem rodném jazyce, účinně vyřešit poslední problém, pokud jde o lokalizaci aplikace ASF. Spolu s překladem programu a všech jeho částí je lokalizace kompletní.
 
-Wiki is a bit special in this regard, since it's online help where you don't need to stick with original sentence too much. This means that you want to be as natural with your language as possible, and deliver original meaning and help - not necessarily stick with original string, used words and actual punctuation. Don't be afraid of rewriting the string into something far more natural for your language, as long as you keep the general direction and help included in the sentence.
+Wiki je v tomto ohledu trochu zvláštní, protože je to online pomoc, kde nepotřebujete příliš dlouho držet původní větu. To znamená, že chcete být co nejpřirozenější s vaším jazykem, a dodat původní význam a pomoc - nemusí nutně držet originální řetězec, použitá slova a skutečné interpunkce. Nebojte se přepsat řetězec do něčeho mnohem přirozenějšího pro váš jazyk, pokud budete mít obecný směr a pomoc zahrnutou do věty.
 
 ---
 
 ### Globální odkazy
 
-Our crowdin platform also allows you to adapt the original text in order to make it point to new (localized) locations.
+Naše platforma crowdin vám také umožňuje přizpůsobit původní text tak, aby odkazoval na nová (lokalizovaná) místa.
 
-ASF includes links on almost every page for easier navigation, as well as sidebar on the right. The awesome fact is that you can edit all of that, "fixing" links to point to proper localized pages for your language. It requires to be a bit careful doing that, but it's possible.
+ASF obsahuje odkazy na téměř každé stránce pro snazší navigaci a také postranní panel vpravo. Úžasným faktem je, že můžete upravit všechny tyto prvky, "opravit" odkazy, které ukazují na správné lokalizované stránky pro váš jazyk. Je třeba, aby to bylo trochu opatrné, ale je to možné.
 
-For example, ASF **[home page](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** includes a text such as:
+Například ASF **[domovská stránka](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** obsahuje text jako:
 
-> If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+> Pokud jste nový uživatel, doporučujeme začít s **[nastavením](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** průvodce.
 
-Which is originally written as:
+Který je původně napsán jako:
 
 ```markdown
-If you're a new user, we recommend starting with **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** guide.
+Pokud jste nový uživatel, doporučujeme začít průvodcem **[setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)**.
 ```
 
-On the crowdin, first thing you should do is going to your editor settings and ensuring that HTML tags are set to "Show" for you. This is very important if you decide to localize the wiki.
+Na davu byste nejprve měli udělat nastavení editoru a zajistit, aby HTML tagy byly nastaveny na "Zobrazit" pro vás. To je velmi důležité, pokud se rozhodnete lokalizovat wiki.
 
 ---
 
@@ -142,12 +142,12 @@ On the crowdin, first thing you should do is going to your editor settings and e
 
 ---
 
-Now, during translating on the crowdin, depending on formatting, you'll see ASF links in the text either as:
+Nyní, během překladu na crowdin, v závislosti na formátování, uvidíte v textu odkazy ASF buď jako:
 
-* String to translate together with HTML tags (majority of strings, where only a part of the sentence is a link)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* Řetězec k přeložení společně s HTML tagy (většina řetězců, kde pouze část věty je odkaz)
+* Samostatný řetězec pro překlad, s odkazem obsaženým v `Skryté texty` -> `Odkaz` (vzácný) kde celý řetězec je odkaz, nejčastější v postranním panelu - ty vyžadují přístup korektoru k překladu, smutně)
 
-In our example above, it's the first case (since only "setting up" is a link), so in crowdin we'll see it as:
+V našem příkladu je to první případ (protože pouze "nastavení" je odkaz), takže v crowdin uvidíme jako:
 
 ---
 
@@ -155,7 +155,7 @@ In our example above, it's the first case (since only "setting up" is a link), s
 
 ---
 
-Regardless of case, firstly you should copy the source string and translate it as usual, leaving entire HTML (if present) intact. This would be example of translation for Polish language:
+Bez ohledu na případ, nejprve byste měli zkopírovat zdrojový řetězec a přeložit jej jako obvykle, ponecháte celý HTML (pokud je přítomen) nedotčený. To by byl příklad překladu pro polský jazyk:
 
 ---
 
@@ -163,9 +163,9 @@ Regardless of case, firstly you should copy the source string and translate it a
 
 ---
 
-Now, if the link is a generic link that points outside of the wiki (e.g. to latest ASF release), you can leave it as it is since you don't want to edit it. You can save it and move forward.
+Nyní, pokud je odkaz obecným odkazem, který odkazuje mimo wiki (např. na nejnovější verzi aplikace ASF), můžete ji opustit, protože ji nechcete upravovat. Můžete ji uložit a posunout se kupředu.
 
-However, if the link **does** point further inside the wiki, like the one above, you can actually correct it to point to new (localized) location. You do this by carefully appending `-locale` to target URL in `<a>` tag, like below:
+However, if the link **does** point further inside the wiki, like the one above, you can actually correct it to point to new (localized) location. Děláte to opatrným přidáním `-locale` na cílovou adresu URL v `<a>` tagu jako níže:
 
 ---
 
@@ -173,19 +173,19 @@ However, if the link **does** point further inside the wiki, like the one above,
 
 ---
 
-Be extremely careful about this, and ensure that your URL indeed exists, since if you make a mistake, that link will stop functioning. If you succeeded, you now have a fully functional translation with link pointing to translated (in our case `Setting-up-pl-PL`) page.
+Buďte velmi opatrní a zajistěte, že vaše URL skutečně existuje, protože pokud uděláte chybu, tento odkaz přestane fungovat. Pokud jste uspěli, máte nyní plně funkční překlad s odkazem, který ukazuje na přeloženou stránku `Setting-up-pl-PL`.
 
-Doing the steps above will properly translate our HTML back to markdown:
+Výše uvedené kroky správně přeloží HTML zpět do markdown:
 
 ```markdown
-Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 ```
 
-And finally into wiki text:
+A konečně do wiki textu:
 
-> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
+> Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
-When no HTML is present (second case), this is even easier since you can just go to `Hidden texts` -> `Link addresses`.
+Když není přítomen žádný HTML (druhý případ), je to ještě jednodušší, protože můžete jednoduše přejít do `Skryté texty` -> `Odkaz na adresy`.
 
 ---
 
@@ -193,7 +193,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ---
 
-From there you can easily correct the link to point to new location, without even bothering with HTML at all:
+Odtud můžete snadno opravit odkaz na novou polohu, aniž byste se vůbec obtěžovali HTML:
 
 ---
 
@@ -201,13 +201,13 @@ From there you can easily correct the link to point to new location, without eve
 
 ---
 
-### Local links
+### Místní odkazy
 
-Across the wiki you will also find local links that point to particular section of the document. Those links include `#` character, indicating the web browser that it should move towards that section of the document.
+Po celé Wiki najdete také lokální odkazy, které odkazují na konkrétní část dokumentu. Tyto odkazy zahrnují znak `#` a označují webový prohlížeč, že by se měl přesunout k této části dokumentu.
 
-Now those are special cases, since those links are based on names of the sections of current document. While for URLs we have general convention of adding `-locale` to the URL, and it works everywhere, section names will be translated by you and other people, so you need to ensure that they point to proper location.
+Nyní se jedná o zvláštní případy, protože tyto odkazy jsou založeny na názvech oddílů aktuálního dokumentu. Zatímco pro URL máme obecnou úmluvu o přidání `-locale` do URL, a to funguje všude, jména sekcí budou přeložena vámi a dalšími lidmi, takže je třeba zajistit, aby odpovídala na správné umístění.
 
-For example you can find `#introduction` link in our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)** section:
+Například najdete odkaz `#introduction` v naší **[konfiguraci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#introduction)**:
 
 ---
 
@@ -215,7 +215,7 @@ For example you can find `#introduction` link in our **[configuration](https://g
 
 ---
 
-Since we're going to translate "Introduction" word into "Wprowadzenie" for our Polish language, we'll need to correct this link since it'll stop functioning the moment we do this.
+Protože se chystáme přeložit slovo "Úvod" do "Wprowadzenie" pro náš polský jazyk, budeme muset tento odkaz opravit, protože to přestane fungovat v okamžiku, kdy to uděláme.
 
 ---
 
@@ -223,41 +223,41 @@ Since we're going to translate "Introduction" word into "Wprowadzenie" for our P
 
 ---
 
-This way our local link will keep working, since it'll now point to name of the section that we're using. You can correct links inside HTML tags in exactly the same way.
+Tímto způsobem bude místní odkaz i nadále fungovat, protože nyní bude odkazovat na název sekce, kterou používáme. Můžete opravovat odkazy uvnitř HTML tagů přesně stejným způsobem.
 
 ---
 
-### Code blocks
+### Bloky kódu
 
-Be extremely careful when you translate sentences with `<code></code>` blocks inside. Code block indicates fixed ASF code names or terms that should not be translated. Například:
+Buďte velmi opatrní, když přeložíte věty s `<code></code>` blokuje uvnitř. Blok kódů označuje pevné ASF názvy nebo výrazy, které by neměly být přeloženy. Například:
 
-> This is especially useful if you have a lot of keys to redeem and you're guaranteed to hit <code>RateLimited</code> status before you're done with your entire batch.
+> To je užitečné zejména v případě, že máte spoustu klíčů k vyplacení a máte zaručeno, že před tím, než budete hotovi s celou dávkou, dosáhnete stavu <code>RateLimited</code>.
 
-As you can see, `RateLimited` word here is inside a code block and indicates internal ASF code status that should not be translated. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+Jak vidíte, slovo `RateLimited` je zde uvnitř kódu a označuje interní ASF kód, který by neměl být přeložen. Stejně tak byste neměli překládat jiné bloky kódu, například názvy vlastností konfigurace (např. `TradingPreferences`), enum členové (např. . `Stabilní` a `PreRelease` možnosti `UpdateChannel`) a podobně.
 
-However, just because those words should not be translated, doesn't mean that you can't add appropriate translation next to them, for example in brackets.
+Avšak jen proto, že by tato slova neměla být přeložena, neznamená, že nemůžete přidat vhodný překlad vedle nich, například v závorkách.
 
-> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
+> Ta funkcja jest wyjątkowo użyteczna w przypadku aktywacji dużej ilości kluczy i gwarancji napotkania statusu <code>RateLimited</code> (zbyt częstej aktywacji) przed ukończeniem całej partii.
 
-As you can see above, we've added "zbyt częstej aktywacji", literally "too often activation" next to `RateLimited` in order to translate that status in a friendly way, while at the same time keeping original ASF meaning that the user may see during usage of the program. In the same way you can translate/explain other, similar cases of various words and sentences.
+Jak vidíte výše, přidali jsme "zbyt cze<unk> stej aktywacji", doslova "příliš často aktivace" vedle `RateLimited` , aby bylo možné tento status přeložit přátelským způsobem, zatímco současně zachovává původní ASF, což znamená, že uživatel může vidět během používání programu. Stejně tak můžete přeložit/vysvětlit jiné, podobné případy různých slov a vět.
 
-If you believe that something inappropriate is included in a code block, or that there is a text that is not in a code block but should be inside it, feel free to ask on our crowdin by creating appropriate **[issue](#issues)**. This also serves as a practical example of using a local link.
+Pokud se domníváte, že do bloku kódu je zahrnuto něco nevhodného, nebo že existuje text, který není v bloku kódu, ale měl by být uvnitř bloku, Neváhejte se zeptat na náš crowdin vytvořením vhodného **[úkolu](#issues)**. To také slouží jako praktický příklad použití lokálního odkazu.
 
 ---
 
 ## Síň slávy
 
-We'd like to show our eternal gratitude to people that have spent a significant amount of their time and willings to make ASF localization better. Their effort is incredible, and you can enjoy complete translations, including the wiki, mostly thanks to them. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+Rádi bychom ukázali naši věčnou vděčnost lidem, kteří strávili značnou část svého času a ochoty zlepšit lokalizaci ASF. Jejich úsilí je neuvěřitelné a můžete si vychutnat kompletní překlady, včetně wiki, většinou díky nim. jako žeton ocenění, všem zde uvedeným lidem je nabízen volný přístup do funkce **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** na požadavku **[](https://crowdin.com/messages/create/13177432/240376)**.
 
-| Contributor                                                | Languages          |
-| ---------------------------------------------------------- | ------------------ |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish    |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | Portuguese (BR)    |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Chinese (CN)       |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)       |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | German             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Russian, Ukrainian |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German     |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Chinese (HK)       |
+| Přispěvatel                                                | Jazyky              |
+| ---------------------------------------------------------- | ------------------- |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Španělština |
+| **[Mrtvá_Sam](https://crowdin.com/profile/Dead_Sam)**      | Portugalština (BR)  |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | Čínština (CN)       |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Čínština (TW)       |
+| **[Maltleak](https://crowdin.com/profile/littlefreak)**    | Němčina             |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | Ruský, ukrajinský   |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, němčina     |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | Čínština (HK)       |
 
 Děkujeme vám všem za zlepšení naší kvality lokalizace ASF!

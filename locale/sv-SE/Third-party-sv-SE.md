@@ -1,8 +1,8 @@
-# Third-party
+# Tredjepart
 
-This section includes various third-party additions written exclusively (or mainly) for usage together with ASF. They range from ASF plugins, through simple web applications and internal libraries for integration, ending with fully-featured bots for other platforms. If you'd like to add something to the list, let us know on Discord or on our Steam group.
+Detta avsnitt innehåller olika tredjepartstillägg skrivna exklusivt (eller huvudsakligen) för användning tillsammans med ASF. De sträcker sig från ASF-plugins, genom enkla webbapplikationer och interna bibliotek för integration, slutar med fullt utrustade robotar för andra plattformar. Om du vill lägga till något i listan, låt oss veta det på Discord eller på vår Steam-grupp.
 
-Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. This list is maintained for reference only. You should always ensure that the third-party utility you're about to use is safe and legit enough for you, as you're using all of them at your own risk.
+Observera att nedan program är **inte** underhålls av ASF-utvecklare och därför **ger vi ingen garanti om någon av dem**, särskilt när det gäller säkerhet, säkerhet eller efterlevnad av Steam ToS. Denna lista bibehålls endast för referens. Du bör alltid se till att tredjepartsverktyget du är på väg att använda är säkert och legit nog för dig, som du använder dem alla på egen risk.
 
 ---
 
@@ -10,66 +10,66 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin för ASF som låter dig hantera Steam-prestationer.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin för ASF att ta emot födelsedags gratulationer.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin för ASF att göra bot namn fall-okänsliga.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin för ASF att ställa in egna kommandoalias för ASF-kommandon.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin för ASF att återimplementera nyckellösning utan kommando.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin för ASF att automatiskt acceptera handel begäran för vissa typer av objekt.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin för ASF som tillhandahåller avancerad `överföring` kommando för överföring av Steam-objekt.
 
-### **[Citrinate](https://github.com/Citrinate)**
+### **[Citrinera](https://github.com/Citrinate)**
 
-- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin for ASF providing an easy-to-use interface for turning gems into booster packs as well as various features for managing inventories and market listings.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin for ASF that allows you to interact with Counter-Strike 2 using **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
-- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin for ASF that finds free packages on Steam and adds them to your account.
+- **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, plugin för ASF ger en enkel att använda gränssnitt för att förvandla pärlor till boosterpaket samt olika funktioner för att hantera lager och marknadslistor.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, plugin för ASF som låter dig interagera med Counter-Strike 2 med **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**.
+- **[FreePackages](https://github.com/Citrinate/FreePackages)**, plugin för ASF som hittar gratis paket på Steam och lägger till dem på ditt konto.
 
 ### **[Vita](https://github.com/ezhevita)**
 
-- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin for ASF to automatically accept all friend invites.
-- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin for ASF implementing a command to remove Steam licenses for selected bot instances.
-- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin for ASF implementing a command to fetch e-mail address of given bot instances directly from Steam.
-- **[ResetAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin for ASF implementing a command to reset API key for selected bot instances.
+- **[FriendAccepter](https://github.com/ezhevita/FriendAccepter)**, plugin för ASF att automatiskt acceptera alla väninbjudningar.
+- **[GameRemover](https://github.com/ezhevita/GameRemover)**, plugin för ASF implementerar ett kommando för att ta bort Steam licenser för valda bot instanser.
+- **[GetEmail](https://github.com/ezhevita/GetEmail)**, plugin för ASF att implementera ett kommando för att hämta e-postadressen för angivna bot instanser direkt från Steam.
+- **[ÅterställaAPIKey](https://github.com/ezhevita/ResetAPIKey)**, plugin för ASF implementera ett kommando för att återställa API-nyckel för valda bot instanser.
 
-### Other
+### Annat
 
-- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin for ASF enhancing it with various new features, especially commands.
-- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin for ASF allowing one to automatically collect free steam games posted on reddit.
-
----
-
-## Integrations
-
-- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, telegram bot written in python with ASF integration.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, for those who want to send automated trade offers to bots on our **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** through web browser, without using `MatchActively` feature provided by ASF.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[ASFEnhance](https://github.com/chr233/ASFEnhance)**, plugin för ASF förbättra den med olika nya funktioner, särskilt kommandon.
+- **[ASFFreeGames](https://github.com/maxisoft/ASFFreeGames)**, plugin för ASF tillåter en att automatiskt samla gratis ångspel postat på reddit.
 
 ---
 
-## Libraries
+## Integrationer
 
-- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, python library for further integration with ASF's IPC interface.
-
----
-
-## Packaging
-
-- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, allowing you to easily install ASF on arch linux.
-- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, allowing you to easily install ASF on arch linux.
-- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, allowing you to easily install ASF on macOS.
-- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to easily install ASF on distros with Nix.
-- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, allowing you to configure and install ASF with NixOS.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[ASFBot](https://github.com/dmcallejo/ASFBot)**, telegram bot skriven i python med ASF integration.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, för dig som vill skicka automatiska byteserbjudanden till robotar på vår **[ASF STM lista](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** via webbläsare, utan att använda `MatchActively` -funktionen som tillhandahålls av ASF.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, en annan (minimal) telegram bot skriven i python med ASF integration.
 
 ---
 
-## Tools
+## Bibliotek
 
-- **[Keys extractor](https://umaim.github.io/SKE)**, allows you to copy-paste keys in various formats and create `redeem` command for ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
-- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, which allows to manage multiple ASF configs more easily.
+- **[ASF-IPC](https://github.com/deluxghost/ASF_IPC)**, python-bibliotek för vidare integration med ASFs IPC-gränssnitt.
 
 ---
 
-## Want to find more?
+## Förpackning
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+- **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, så att du enkelt kan installera ASF på båge linux.
+- **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, så att du enkelt kan installera ASF på båge linux.
+- **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, så att du enkelt kan installera ASF på macOS.
+- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, så att du enkelt kan installera ASF på distros med Nix.
+- **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, så att du kan konfigurera och installera ASF med NixOS.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, så att du enkelt kan installera ASF på fönster.
+
+---
+
+## Verktyg
+
+- **[Keys extractor](https://umaim.github.io/SKE)**, låter dig kopiera-klistra in nycklar i olika format och skapa `lösa in` kommandot för ASF. Kontrollera **[GitHub repo](https://github.com/PixvIO/SKE)** för mer information.
+- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, som gör det möjligt att hantera flera ASF-konfigurationer lättare.
+
+---
+
+## Vill du hitta mer?
+
+Vi rekommenderar **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** ämne på GitHub för alla projekt som integrerar med ASF. Tänk dock på att unrelated till ASF-projekt kan också försöka att använda taggen, Vanligtvis för självmarknadsföring, så det är alltid en bra idé att dubbelkolla.

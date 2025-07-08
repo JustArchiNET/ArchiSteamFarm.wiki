@@ -10,7 +10,7 @@ ASF versucht bereits die Leistung zu bevorzugen, wenn es um die allgemeine ausge
 
 ## Laufzeitoptimierung (Erweitert)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+Unter Tricks bedeutet **eine ernsthafte Speichererhöhung** und sollte daher mit Vorsicht verwendet werden.
 
 Die empfohlene Methode, diese Einstellungen anzuwenden, ist über `DOTNET_` Umgebungsvariablen. Natürlich können Sie auch andere Methoden verwenden (z.B. `runtimeconfig.json`), aber einige Einstellungen können auf diese Weise nicht gesetzt werden, und darüber hinaus ersetzt ASF Ihre benutzerdefinierte `runtimeconfig.json` mit der Eigenen beim nächsten Update; daher empfehlen wir Umgebungsvariablen, die Sie leicht einstellen können, bevor Sie den Prozess starten.
 
@@ -37,8 +37,8 @@ Sie können die ausgewählten Eigenschaften aktivieren, indem Sie entsprechende 
 ```shell
 export DOTNET_gcServer=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # Für OS-spezifische Build
+./ArchiSteamFarm.sh # für generisches Build
 ```
 
 Oder unter Windows (Powershell):
@@ -46,8 +46,8 @@ Oder unter Windows (Powershell):
 ```powershell
 $Env:DOTNET_gcServer=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # Für OS-spezifische Build
+.\ArchiSteamFarm.cmd # für generisches Build
 ```
 
 ---
@@ -58,4 +58,4 @@ $Env:DOTNET_gcServer=1
 - Aktiviert den Server GC. Server GC kann sofort als aktiv angesehen werden – durch eine signifikante Speichererhöhung im Vergleich zum Arbeitsstation-GC. Dies erstellt einen GC-Thread für jeden CPU-Thread, den Ihr Gerät besitzt, um GC-Operationen parallel mit maximaler Geschwindigkeit durchzuführen.
 - Wenn Sie sich aufgrund von Server GC keine Speichererhöhung leisten können, könnten Sie die Änderung von **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-de-DE#gclatencylevel)** und/oder **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-de-DE#gcheaphardlimitpercent)** erwägen, um das Beste beider Welten zu erreichen. Wenn Ihr Speicher es sich jedoch leisten kann, dann ist es besser, es bei der Standardeinstellung zu belassen – Server GC optimiert sich bereits während der Laufzeit und ist intelligent genug um weniger Speicher zu verbrauchen, wenn das Betriebssystem es wirklich benötigt.
 
-Die oben genannten Empfehlungen ermöglichen Ihnen eine überlegene ASF-Leistung, die auch mit Hunderten oder Tausenden von aktivierten Bots schnell sein sollte. Die CPU sollte kein Engpass mehr sein, da ASF in der Lage ist, bei Bedarf die gesamte CPU-Leistung zu nutzen, was die benötigte Zeit auf ein Minimum reduziert. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+Die oben genannten Empfehlungen ermöglichen Ihnen eine überlegene ASF-Leistung, die auch mit Hunderten oder Tausenden von aktivierten Bots schnell sein sollte. Die CPU sollte kein Engpass mehr sein, da ASF in der Lage ist, bei Bedarf die gesamte CPU-Leistung zu nutzen, was die benötigte Zeit auf ein Minimum reduziert. Der nächste Schritt wäre CPU- und RAM-Upgrades oder die Aufteilung der Arbeitslast auf mehrere Server und ASF-Instanzen.

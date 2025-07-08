@@ -1,44 +1,44 @@
 # Nastavení pro vysoký výkon
 
-This is exact opposite of **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and typically you want to follow those tips if you want to further increase ASF performance (in terms of CPU speed), for potential cost of increased memory usage.
+Toto je přesný opak **[nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** s nízkou pamětí, a pokud chcete dále zvýšit výkon ASF (pokud jde o rychlost CPU), obvykle chcete tyto tipy sledovat. Tyto prostředky jsou určeny na pokrytí výdajů na zaměstnance a správních výdajů agentury (hlavy 1 a 2) a provozních výdajů na pracovní program (hlava 3).
 
 ---
 
-ASF already tries to prefer performance when it comes to general balanced tuning, therefore there is not a lot you can do to further increase its performance, although you're not completely out of options either. However, keep in mind that those options are not enabled by default, which means that they're not good enough to consider them balanced for majority of usages, therefore you should decide yourself if memory increase brought by them is acceptable for you.
+ASF se již snaží preferovat výkon, pokud jde o obecně vyvážené doladění, Proto není mnoho co můžete udělat pro další zvýšení jeho výkonnosti, i když nejste zcela mimo možnosti. Nicméně mějte na paměti, že tyto možnosti nejsou ve výchozím nastavení povoleny, což znamená, že nejsou dostatečně dobré, aby je považovaly za vyvážené pro většinu použití, Proto byste se měli sami rozhodnout, zda je pro vás přijatelné zvýšení paměti.
 
 ---
 
-## Runtime tuning (advanced)
+## Ladění běhu (pokročilé)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+Pod triky **zahrnuje seriózní zvýšení paměti** , a proto by měly být používány s opatrností.
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+Doporučený způsob použití těchto nastavení je přes vlastnosti prostředí `DOTNET_`. Samozřejmě můžete použít i jiné metody, např. `runtimeconfig. syn`, ale některé nastavení nelze nastavit tímto způsobem, a navíc ASF nahradí váš vlastní `runtimeconfig. syn` vlastní při příští aktualizaci, proto doporučujeme vlastnosti prostředí, které můžete snadno nastavit před spuštěním procesu.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET runtime umožňuje **[vyladit garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** mnoha způsoby, efektivně dolaďovat proces GC podle vašich potřeb. Následující vlastnosti jsme zdokumentovali, které jsou podle našeho názoru obzvláště důležité.
 
 ### [`gcServer`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#flavors-of-garbage-collection)
 
-> Configures whether the application uses workstation garbage collection or server garbage collection.
+> Konfiguruje, zda aplikace používá garbage collection nebo garbage collection.
 
-You can read the exact specific of the server GC at **[fundamentals of garbage collection](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)**.
+Přesnou specifičnost GC serveru si můžete přečíst na **[základech garbage collection](https://docs.microsoft.com/dotnet/standard/garbage-collection/fundamentals)**.
 
-ASF is using workstation garbage collection by default. This is mainly because of a good balance between memory usage and performance, which is more than enough for just a few bots, as usually a single concurrent background GC thread is fast enough to handle entire memory allocated by ASF.
+ASF standardně používá garbage collection z pracovní stanice. To je způsobeno především dobrou rovnováhou mezi využitím paměti a výkonem, což je více než dost jen pro několik robotů, jako obvykle jediné současně aktuální vlákno GC je dostatečně rychlé na to, aby bylo možné zpracovat celou paměť přidělenou ASF.
 
-However, today we have a lot of CPU cores that ASF can greatly benefit from, by having a dedicated GC thread per each CPU vCore that is available. This can greatly improve the performance during heavy ASF tasks such as parsing badge pages or the inventory, since every CPU vCore can help, as opposed to just 2 (main and GC). Server GC is recommended for machines with 3 CPU vCores and more, workstation GC is automatically forced if your machine has just 1 CPU vCore, and if you have exactly 2 then you can consider trying both (results may vary).
+Dnes však máme mnoho jader CPU, z nichž ASF může mít velký prospěch. mít vyhrazené GC vlákno pro každý CPU vCore, které je k dispozici. To může výrazně zlepšit výkon při těžkých úlohách ASF, jako je parsování stránek s odznaky nebo inventář, protože každý CPU vCore může pomoci, na rozdíl od pouhých 2 (hlavní a GC). Server GC je doporučen pro stroje se 3 vCores a více, pracovní stanice GC je automaticky vynucena, pokud má váš počítač pouze 1 vCore a pokud máte přesně 2, pak můžete uvažovat o pokusu obojí (výsledky se mohou lišit.
 
-Server GC itself does not result in a very huge memory increase by just being active, but it has much bigger generation sizes, and therefore is far more lazy when it comes to giving memory back to OS. You may find yourself in a sweet spot where server GC increases performance significantly and you'd like to keep using it, but at the same time you can't afford that huge memory increase that comes out of using it. Luckily for you, there is a "best of both worlds" setting, by using server GC with **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** configuration property set to `0`, which will still enable server GC, but limit generation sizes and focus more on memory. Alternatively, you might also experiment with another property, **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**, or even both of them at the same time.
+Server GC sám nemá za následek velké zvýšení paměti tím, že je právě aktivní, má ale mnohem větší velikost generace, a proto je mnohem línější, pokud jde o vracení paměti OS. Můžete se nacházet ve sladkém místě, kde se server GC výrazně zvyšuje výkon a chcete ho nadále používat, ale zároveň si nemůžete dovolit toto obrovské zvýšení paměti, které je způsobeno jeho používáním. Naštěstí pro vás je nastavení "nejlepšího z obou světa", pomocí GC serveru s **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** nastavena na `0`, které stále umožní server GC, ale omezí velikost generací a více se zaměří na paměť. Případně můžete také experimentovat s jinou nemovitostí, **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)**nebo i s oběma z nich.
 
-However, if memory is not a problem for you (as GC still takes into account your available memory and tweaks itself), it's a much better idea to not change those properties at all, achieving superior performance in result.
+Pokud však paměť není pro vás problém (GC stále bere v úvahu vaši dostupnou paměť a vylepšení samotné), je mnohem lepší nápad, že tyto vlastnosti vůbec nemění, výsledkem je dosažení lepšího výkonu.
 
 ---
 
-You can enable selected properties by setting appropriate environment variables. For example, on Linux (shell):
+Vybrané vlastnosti můžete povolit nastavením vhodných proměnných prostředí. Např. na Linuxu (shell):
 
 ```shell
-export DOTNET_gcServer=1
+exportovat DOTNET_gcServer=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # pro OS-specifické sestavení
+./ArchiSteamFarm.sh # pro obecné sestavení
 ```
 
 Nebo na Windows (powershell):
@@ -52,10 +52,10 @@ $Env:DOTNET_gcServer=1
 
 ---
 
-## Recommended optimization
+## Doporučená optimalizace
 
-- Ensure that you're using default value of `OptimizationMode` which is `MaxPerformance`. This is by far the most important setting, as using `MinMemoryUsage` value has dramatic effects on performance.
-- Enable server GC. Server GC can be immediately seen as being active by significant memory increase compared to workstation GC. This will spawn a GC thread for every CPU thread your machine has in order to perform GC operations in parallel with maximum speed.
-- If you can't afford memory increase due to server GC, consider tweaking **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** and/or **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** to achieve "the best of both worlds". However, if your memory can afford it, then it's better to keep it at default - server GC already tweaks itself during runtime and is smart enough to use less memory when your OS will truly need it.
+- Ujistěte se, že používáte výchozí hodnotu `OptimizationMode` , což je `MaxPerformance`. Toto je zdaleka nejdůležitější nastavení, protože používání `MinMemoryUsage` má dramatické dopady na výkon.
+- Povolit GC serveru. GC serveru lze okamžitě považovat za aktivní díky významnému zvýšení paměti v porovnání s GC stanicí. Toto vytvoří GC vlákno pro každé CPU vlákno, které má váš počítač za účelem provádění GC operací paralelně s maximální rychlostí.
+- Pokud si nemůžete dovolit zvýšení paměti kvůli serverové GC, zvažte úpravu **[`GCLatencyLevel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gclatencylevel)** a/nebo **[`GCHeapHardLimitPercent`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup#gcheaphardlimitpercent)** pro dosažení "nejlepšího z obou světa". Pokud si však vaše paměť může dovolit, pak je lepší ho ve výchozím nastavení ponechat - server GC již vyladí sám během běhu a je dostatečně chytrý na to, aby používal méně paměti, když jej váš OS skutečně potřebuje.
 
-Applying recommendations above allows you to have superior ASF performance that should be blazing fast even with hundreds or thousands of enabled bots. CPU should not be a bottleneck anymore, as ASF is able to use your entire CPU power when needed, cutting required time to bare minimum. The next step would be CPU and RAM upgrades, or splitting workload across several servers and ASF instances.
+Použití výše uvedených doporučení vám umožňuje mít vyšší výkon ASF, který by měl být rychlý i se stovkami nebo tisíci povolených botů. CPU by již neměl být problémem, protože ASF může v případě potřeby využít celou energii procesoru, což je nezbytné pro minimalizaci potřebného času. Dalším krokem by byly aktualizace CPU a RAM nebo rozdělení pracovní zátěže na několik serverů a instancí ASF.

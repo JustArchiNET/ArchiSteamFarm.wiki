@@ -71,9 +71,9 @@ ASF журналирует дополнительные данные, такие
 
 ## Примеры
 
-Examples below show you how you can customize logging to your liking.
+Ниже приведены примеры того, как вы можете настроить логирование по своему вкусу.
 
-As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** target only. Наш исходный файл `NLog.config` будет выглядеть так:
+В качестве стартера мы будем использовать только цель **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)**. Наш исходный файл `NLog.config` будет выглядеть так:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -92,7 +92,7 @@ As a starter we will use **[ColoredConsole](https://github.com/nlog/nlog/wiki/Co
 
 Если вы теперь запустите ASF с файлом `NLog.config`, описанным выше, будет активна только цель журналирования `ColoredConsole`, и ASF не будет ничего писать в файл (цель `File`), не смотря на записанную в коде ASF конфигурацию NLog.
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. We can customize it, for example by logging message only:
+Поскольку мы не определили много свойств, таких как `макет`, он был инициализирован в значение по умолчанию, в этом случае `${longdate}|${level:uppercase=true}|${logger}|${message}`. Мы можем настроить его, например, только протоколируя сообщение:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -109,10 +109,10 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 
 Если вы теперь запустите ASF, вы заметите что дата, уровень предупреждения и источник сообщения исчезли - оставив вам только сообщения ASF в формате `Function() Message`.
 
-Мы также можем изменить конфигурацию чтобы журналировать в больше чем одну цель. Let's log to `ColoredConsole` and **[`File`](https://github.com/nlog/nlog/wiki/File-target)** at the same time.
+Мы также можем изменить конфигурацию чтобы журналировать в больше чем одну цель. Давайте войдем в журнал в `ColoredConsole` и **[`файл`](https://github.com/nlog/nlog/wiki/File-target)** одновременно.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -131,7 +131,7 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 И наконец, в ASF используются разные уровни журналирования, чтобы вам было легче понять что происходит. Мы можем использовать эту информацию чтобы изменить строгость журналирования. Например, мы хотим записывать всё (`Trace`) в `File`, но только сообщения **[уровня](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** `Warning` и выше в `ColoredConsole`. Мы можем добиться этого изменив правила журналирования (тег `rules`):
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -150,7 +150,7 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 И наконец, давайте сделаем что-то более продвинутое и будем журналировать все сообщения в файл, но только от бота с именем `LogBot`.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -199,7 +199,7 @@ ASF включает в себя расширенную поддержку жу�
 Этот пример основан на нашем базовом примере с `ColoredConsole`, приведенном выше. Прежде чем пытаться разобраться в нём, я настоятельно рекомендую прочесть главу **[выше](#examples)**, чтобы сначала изучить основы журналирования с помощью NLog.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1. " encoding="utf-8" ?>
 <nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
   <targets>
     <target xsi:type="ColoredConsole" name="ColoredConsole" />
@@ -219,7 +219,7 @@ ASF включает в себя расширенную поддержку жу�
 
 Мы начали с нашего базового примера с `ColoredConsole` и расширили его. Первое и самое главное - мы приготовили постоянный файл для журнала чатов в каждой группе и с каждым пользователем - это возможно благодаря дополнительным свойствам, которые выдаёт для нас ASF. Мы решили использовать пользовательскую схему, которая будет записывать только текущую дату, сообщение, информацию получено/отправлено это сообщение, и самого пользователя Steam. И наконец, мы включили наше правило журналирования чата только для уровня `Trace`, только для нашего бота `MainAccount`, и только для функция связанных с жураналированием чата (`OnIncoming*`, которая используется для получения сообщений и эхо-ответов, и `SendMessage*` которая отправляет сообщения ASF).
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+Пример выше сгенерирует файл `logs/chat/0-0-76561198069026042.txt` при разговоре с **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
 
 ```text
 2018-07-26 01:38:38 how are you doing? -> 76561198069026042
