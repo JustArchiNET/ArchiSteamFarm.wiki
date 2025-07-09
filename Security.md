@@ -46,6 +46,8 @@ Currently the most secure way of encrypting the password that ASF offers, and mu
 
 Memory-based storage defined as `ECryptoMethod` of `3`. ASF will read the password from the environment variable with given name specified in the password field (e.g. `SteamPassword`). For example, setting `SteamPassword` to `ASF_PASSWORD_MYACCOUNT` and `PasswordFormat` to `3` will cause ASF to evaluate `${ASF_PASSWORD_MYACCOUNT}` environment variable and use whatever is assigned to it as the account password.
 
+Remember to ensure that environment variables of the ASF process is not accessible by unauthorized users, as that defeats the whole purpose of using this method.
+
 ---
 
 ### `File`
