@@ -122,25 +122,25 @@ Inicie o ASF, que deverá detectar seu arquivo e importá-lo. Caso você tenha i
 
 Se você estiver usando seu autenticador no SDA, você deve ter notado que há um arquivo chamado `steamID.maFile` na pasta `maFiles`. Certifique-se de que o `maFile` esteja em formato não criptografado, pois o ASF não pode descriptografar os arquivos SDA - o conteúdo do arquivo não criptografado deve começar com o caractere `{` e terminar com o caractere `}`. Se necessário, você pode remover a criptografia nas configurações do SDA primeiro, e então, ativar novamente quando você terminar. Assim que o arquivo estiver em formato não criptografado, copie-o para o diretório `config` do ASF.
 
-Agora você pode renomear `steamID.maFile` para `BotName.maFile` no diretório de configuração do ASF, onde `BotName` é o nome do seu bot ao qual você está adicionando o ASF 2FA. Como alternativa, você pode deixá-lo como está, o ASF vai selecioná-lo automaticamente após o login. Renomear o arquivo ajuda o ASF, tornando possível usar o ASF 2FA antes de fazer login. Se você não fizer isso, o arquivo só poderá ser reconhecido após o ASF fazer login com sucesso (pois o ASF não sabe o `steamID` de sua conta antes de efetuar o login).
+Agora você pode renomear `steamID.maFile` para `BotName.maFile` no diretório de configuração do ASF, onde `BotName` é o nome do seu bot ao qual você está adicionando o ASF 2FA. Alternativamente, você pode deixar como está. O ASF irá obtê-lo automaticamente após o login. Renomear o arquivo ajuda o ASF, tornando possível usar o ASF 2FA antes de fazer login. Caso você não faça isso, o arquivo só poderá ser reconhecido após o ASF efetuar login com sucesso (pois o ASF não sabe o `steamID` da sua conta antes de realmente fazer login).
 
-Inicie o ASF, que deverá detectar seu arquivo e importá-lo. Caso você tenha importado o arquivo correto com os 'secrets' válidos, tudo deve funcionar corretamente, o que você pode verificar usando os comandos `2fa`. Se você cometeu algum erro você pode remover o arquivo `Bot.db` e recomeçar.
+Inicie o ASF, que deverá detectar seu arquivo e importá-lo. Caso você tenha importado o arquivo correto com os 'secrets' válidos, tudo deve funcionar corretamente, o que você pode verificar usando os comandos `2fa`. Caso você cometa um erro, sempre poderá remover o `Bot.db` e começar novamente, se necessário.
 
 ---
 
 ### WinAuth
 
-Em primeiro lugar, crie um arquivo novo com o nome `NomeDoBot.maFile` na pasta config do ASF, onde `NomeDoBot` é o nome do bot para o qual você está adicionando o ASF 2FA. Se você colocar o nome errado, o arquivo não será selecionado pelo ASF.
+Primeiramente, crie um novo `BotName.maFile` vazio no diretório de configuração do ASF, onde `BotName` é o nome do seu bot ao qual você está adicionando o ASF 2FA. Caso você informe um nome incorreto, ele não será reconhecido pelo ASF.
 
-Agora inicie o Winauth como de costume. Clique com o botão direito no ícone da steam e selecione "Show SteamGuard and Recovery Code". Então marque "Allow copy". Você vai observar uma estrutura JSON familiar para você na parte inferior da janela, começando com `{`. Copie todo o texto para o arquivo `NomeDoBot.maFile` que você criou na etapa anterior.
+Agora inicie o WinAuth normalmente. Clique com o botão direito no ícone do Steam e selecione "Show SteamGuard and Recovery Code". Então marque "Allow copy". Você deve notar uma estrutura JSON familiar na parte inferior da janela, começando com `{`. Copie todo o texto para o arquivo `BotName.maFile` que você criou no passo anterior.
 
-Inicie o ASF, que deverá detectar seu arquivo e importá-lo. Caso você tenha importado o arquivo correto com os 'secrets' válidos, tudo deve funcionar corretamente, o que você pode verificar usando os comandos `2fa`. Se você cometeu algum erro você pode remover o arquivo `Bot.db` e recomeçar.
+Inicie o ASF, que deverá detectar seu arquivo e importá-lo. Caso você tenha importado o arquivo correto com os secrets válidos, tudo deverá funcionar corretamente, o que pode ser verificado usando os comandos `2fa`. Caso você cometa um erro, sempre poderá remover o `Bot.db` e começar novamente, se necessário.
 
 ---
 
 ### Manualmente
 
-Se você for um usuário avançado, você pode gerar o arquivo maFile manualmente. Isso pode ser usado caso você queira importar o autenticador de outras fontes que não as descritas acima. Ele deve ter uma **[estrutura JSON válida](https://jsonlint.com)** de:
+Caso você seja um usuário avançado, também pode gerar o maFile manualmente. Isso pode ser usado caso você queira importar o autenticador de outras fontes além das que descrevemos acima. Ele deve ter uma **[estrutura JSON válida](https://jsonlint.com)** de:
 
 ```json
 {
@@ -149,7 +149,7 @@ Se você for um usuário avançado, você pode gerar o arquivo maFile manualment
 }
 ```
 
-Dados padrão do autenticador tem mais campos - eles são completamente ignorados pelo ASF durante a importação, já que não são necessários. Você não precisa removê-los — o ASF requer apenas um JSON válido com os 2 campos obrigatórios descritos acima e ignorará os campos adicionais (se houver). Claro, você precisa substituir o campo `STRING` no exemplo acima com valores válidos para sua conta. Cada `STRING` deve ser uma representação codificada em base64 dos bytes dos quais a chave privada apropriada é composta.
+Os dados padrão do autenticador possuem mais campos – eles são completamente ignorados pelo ASF durante a importação, pois não são necessários. Você não precisa removê-los. O ASF só requer um JSON válido com os 2 campos obrigatórios descritos acima e irá ignorar os campos adicionais, caso existam. Você também precisa substituir o placeholder `STRING` no exemplo acima por valores válidos da sua conta. Cada `STRING` deve ser a representação em base64 dos bytes que compõem a chave privada correspondente.
 
 ---
 
@@ -157,7 +157,7 @@ Dados padrão do autenticador tem mais campos - eles são completamente ignorado
 
 ### Como o ASF faz uso do módulo 2FA?
 
-Se o ASF 2FA estiver disponível, o ASF o usará para confirmação automática de transações que estão sendo enviadas/aceitas pelo ASF. Ele também será capaz de gerar automaticamente tokens 2FA conforme a necessidade, por exemplo para logar. Além disso, o ASF 2FA permite comandos `2fa` para você usar.
+Caso o ASF 2FA esteja disponível, o ASF o usará para confirmação automática de trocas que estejam sendo enviadas ou aceitas pelo ASF. Ele também será capaz de gerar tokens 2FA automaticamente conforme necessário, por exemplo, para iniciar sessão no Steam. Além disso, ter o ASF 2FA também habilita os comandos `2fa` para você usar.
 
 ---
 
@@ -187,4 +187,4 @@ Simplesmente pare o ASF e remova o arquivo `NomeDoBot.db` do bot com o ASF 2FA v
 
 ### Usar o ASF 2FA é melhor do que um autenticador de terceiros configurado para aceitar todas as confirmações?
 
-**Sim**, por vários motivos. Primeiro e mais importante - usar o ASF 2FA **significantemente** aumenta sua segurança, uma vez que o módulo 2FA do ASF assegura que o ASF só aceitará automaticamente suas próprias confirmações, então mesmo que um atacante solicite uma troca prejudicial, o ASF 2FA **não** aceitará tal troca, já que ela não foi gerada pelo ASF. Além da parte de segurança, usar o ASF 2FA também traz benefícios de desempenho/otimização, pois o ASF 2FA busca e aceita as confirmações imediatamente após serem geradas, e não por meio de consultas ineficientes a cada X minutos, como é feito por outras soluções. Não há razão para usar um autenticador de terceiros em vez do ASF 2FA se você planeja automatizar as confirmações geradas pelo ASF — é exatamente para isso que o ASF 2FA serve, e usá-lo não entra em conflito com o fato de você confirmar outras coisas no autenticador de sua escolha. Recomendamos fortemente usar o ASF 2FA para toda a atividade do ASF.
+**Sim**, por vários motivos. Primeiro e mais importante - usar o ASF 2FA **significantemente** aumenta sua segurança, uma vez que o módulo 2FA do ASF assegura que o ASF só aceitará automaticamente suas próprias confirmações, então mesmo que um atacante solicite uma troca prejudicial, o ASF 2FA **não** aceitará tal troca, já que ela não foi gerada pelo ASF. Além da parte de segurança, usar o ASF 2FA também traz benefícios de desempenho e otimização, pois o ASF 2FA busca e aceita as confirmações imediatamente após serem geradas, e somente nesse momento, em oposição à verificação ineficiente de confirmações a cada X minutos realizada por outras soluções. Não há motivo para usar um autenticador de terceiros em vez do ASF 2FA, caso você planeje automatizar as confirmações geradas pelo ASF – é exatamente para isso que o ASF 2FA serve, e usá-lo não entra em conflito ao confirmar outras coisas no autenticador de sua escolha. Recomendamos fortemente usar o ASF 2FA para toda a atividade do ASF.

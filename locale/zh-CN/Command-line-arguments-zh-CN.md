@@ -86,11 +86,11 @@ Linux/macOS：
 
 ---
 
-`--no-重启` - 默认ASF 跟随 **[`自动重启`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** 配置属性 您可以用来指定是否允许在需要时重启。 我们提供的一些解决方案负责流程管理，与ASF的自动重启功能明显不相容。 例如在 `Docker` 或 `systemd`中运行 ASF 因为他们只需要退出程序，因为他们有责任事后在认为适当的情况下重新启动这一程序。 Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. 由于这种情况，可以事先向ASF通报在这种环境中运行的情况。 无需提供兼容的 `自动重启: false` 配置文件。
+`--no-restart`——默认情况下，ASF 会遵守 **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#autorestart)** 配置属性，您可以用它来指定是否允许在需要时重启。 我们提供的一些部署方案会接管进程管理，明确不兼容 ASF 的自动重启功能，例如通过 `docker` 或 `systemd` 运行 ASF 的情况，它们会在进程结束后按需将其重启，进程仅需要退出而非自行重启。 因为直接编辑配置文件对用户体验不友好，此开关会简单地将 `AutoRestart` 配置属性以 `false` 初始化，即使配置文件中已经指定了值。 这样，ASF 就可以事先感知到自身在这类环境下运行，而无需用户在配置文件中提供对应的 `AutoRestart: false`。
 
-除了上述之外， `--no-reading`, 与 `AutoRestart: false`, 还将禁止您使用 `重启` 命令或以其他方式发布ASF 进程以重启， 因为开关明确表示与这种设置不兼容，而 `AutoRestart` 属性仅指定默认行为。
+除此之外，与 `AutoRestart: false` 不同的是，`--no-restart` 还将禁止您使用 `restart` 命令或其他触发 ASF 重启的操作，因为此选项开关明确说明当前部署方式不兼容重启操作，而 `AutoRestart` 配置仅指定默认行为。
 
-通常您可以(并应该)控制配置文件中解释的动作， 虽然如果您在自定义脚本内运行ASF或其他类似环境， 您也可能想要使用此开关，这将禁止ASF重启自己。
+通常您可以（也应该）在配置文件中控制这些行为，但如果您在自定义脚本或其他相似环境下运行 ASF，您可能也需要使用此开关，阻止 ASF 自行重启。
 
 ---
 
