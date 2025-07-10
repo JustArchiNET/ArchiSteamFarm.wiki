@@ -14,6 +14,8 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 Η ακριβής περιγραφή και σύγκριση αυτών είναι διαθέσιμη παρακάτω.
 
+### Παραμετροποίηση
+
 Για τη δημιουργία κρυπτογραφημένου κωδικού πρόσβασης, π.χ. για χρήση `SteamPassword` , θα πρέπει να εκτελέσετε `κρυπτογράφηση` **[εντολή](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** με την κατάλληλη κρυπτογράφηση που επιλέξατε και τον αρχικό κωδικό απλού κειμένου. Κατόπιν, βάλτε την κρυπτογραφημένη συμβολοσειρά που έχετε ως `SteamPassword` bot config property, και τελικά άλλαξε το `PasswordFormat` σε αυτό που ταιριάζει με την επιλεγμένη μέθοδο κρυπτογράφησης. Μερικές μορφές δεν απαιτούν εντολή `κρυπτογράφησης` , για παράδειγμα `EnvironmentVariable` ή `File`, απλά βάλτε την κατάλληλη διαδρομή γι 'αυτούς.
 
 ---
@@ -43,6 +45,8 @@ ASF currently supports the following encryption methods as a definition of `ECry
 ### `EnvironmentVariable`
 
 Αποθήκευση βασισμένη σε μνήμη, ορίζεται ως `ECryptoMethod` του `3`. Το ASF θα διαβάσει τον κωδικό πρόσβασης από τη μεταβλητή περιβάλλοντος με το συγκεκριμένο όνομα που καθορίζεται στο πεδίο του κωδικού πρόσβασης (π.χ. `SteamPassword`). Για παράδειγμα, ρύθμιση `SteamPassword` σε `ASF_PASSWORD_MYACCOUNT` και `PasswordFormat` σε `3` θα προκαλέσει το ASF να αξιολογήσει τη μεταβλητή περιβάλλοντος `${ASF_PASSWORD_MYACCOUNT}` και να χρησιμοποιήσει ό, τι έχει οριστεί ως κωδικός πρόσβασης λογαριασμού.
+
+Θυμηθείτε να βεβαιωθείτε ότι οι μεταβλητές περιβάλλοντος της διεργασίας ASF δεν είναι προσβάσιμες από μη εξουσιοδοτημένους χρήστες. as that defeatatsηττά the wholeολόκληρος purpose of usingχρησιμοποιώντας this methodμέθοδος .
 
 ---
 
@@ -83,6 +87,8 @@ Please keep in mind that all of those 3 methods are considered **insecure** if a
 | 2    | Pbkdf2        |
 
 Η ακριβής περιγραφή και σύγκριση αυτών είναι διαθέσιμη παρακάτω.
+
+### Παραμετροποίηση
 
 Για να δημιουργηθεί μια έκταση, π.χ. για χρήση `IPCPassword` , θα πρέπει να εκτελέσετε `hash` **[εντολή](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** με την κατάλληλη μέθοδο κατακερματισμού που επιλέξατε και τον αρχικό κωδικό απλού κειμένου. Κατόπιν, βάλτε το hashed string που έχετε ως `IPCPassword` ASF config property, και τελικά αλλάξτε το `IPCPasswordFormat` σε αυτό που ταιριάζει με την επιλεγμένη μέθοδο κατακερματισμού σας.
 

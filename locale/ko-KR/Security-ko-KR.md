@@ -14,6 +14,8 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 The exact description and comparison of them is available below.
 
+### 설치
+
 In order to generate encrypted password, e.g. for `SteamPassword` usage, you should execute `encrypt` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate encryption that you chose and your original plain-text password. Afterwards, put the encrypted string that you've got as `SteamPassword` bot config property, and finally change `PasswordFormat` to the one that matches your chosen encryption method. Some formats do not require `encrypt` command, for example `EnvironmentVariable` or `File`, just put appropriate path for them.
 
 ---
@@ -43,6 +45,8 @@ Currently the most secure way of encrypting the password that ASF offers, and mu
 ### `EnvironmentVariable`
 
 Memory-based storage defined as `ECryptoMethod` of `3`. ASF will read the password from the environment variable with given name specified in the password field (e.g. `SteamPassword`). For example, setting `SteamPassword` to `ASF_PASSWORD_MYACCOUNT` and `PasswordFormat` to `3` will cause ASF to evaluate `${ASF_PASSWORD_MYACCOUNT}` environment variable and use whatever is assigned to it as the account password.
+
+Remember to ensure that environment variables of the ASF process are not accessible by unauthorized users, as that defeats the whole purpose of using this method.
 
 ---
 
@@ -83,6 +87,8 @@ ASF currently supports the following hashing methods as a definition of `EHashin
 | 2 | Pbkdf2        |
 
 The exact description and comparison of them is available below.
+
+### 설치
 
 In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate hashing method that you chose and your original plain-text password. Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
 

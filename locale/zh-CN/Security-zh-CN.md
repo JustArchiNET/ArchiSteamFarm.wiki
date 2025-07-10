@@ -14,6 +14,8 @@ ASF 目前支持的加密方式定义为如下 `ECryptoMethod`：
 
 下文会详细解释与比较这些方式。
 
+### 初始设置
+
 要生成加密过的密码，并在如 `SteamPassword` 等属性中使用，您可以执行 `encrypt` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**，并带上您选择的适当加密方式与您的密码原文。 然后，将您获得的加密字符串填入 `SteamPassword` 机器人配置属性，并且对应修改 `PasswordFormat` 为符合加密方式的选项。 一些格式不需要 `encrypt` 命令，例如 `EnvironmentVariable` 或 `File`，而只需要设置合适的路径。
 
 ---
@@ -43,6 +45,8 @@ ASF 目前支持的加密方式定义为如下 `ECryptoMethod`：
 ### `EnvironmentVariable`
 
 基于内存的存储，`ECryptoMethod` 定义为 `3`。 ASF 会从环境变量中读取密码，环境变量的名字需要在密码字段（例如 `SteamPassword`）中指定。 例如，将 `SteamPassword` 设置为 `ASF_PASSWORD_MYACCOUNT`，并将 `PasswordFormat` 设置为 `3`，ASF 就会读取环境变量 `${ASF_PASSWORD_MYACCOUNT}` 的内容作为帐户密码。
+
+记住确保未经授权的用户无法访问ASF进程的环境变量， 因为这会破坏使用这种方法的全部目的。
 
 ---
 
@@ -83,6 +87,8 @@ ASF 目前支持的哈希方式定义为如下 `EHashingMethod`：
 | 2 | Pbkdf2    |
 
 下文会详细解释与比较这些方式。
+
+### 初始设置
 
 要生成哈希值，并在如 `IPCPassword` 等属性中使用，您可以执行 `hash` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**，并带上您选择的适当哈希方式与您的密码原文。 然后，将您获得的哈希字符串填入 `IPCPassword` 全局配置属性，并且对应修改 `IPCPasswordFormat` 为符合哈希方式的选项。
 

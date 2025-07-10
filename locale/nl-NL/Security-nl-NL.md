@@ -14,6 +14,8 @@ ASF ondersteunt momenteel de volgende versleutelingsmethoden als een definitie v
 
 De exacte beschrijving en vergelijking hiervan is hieronder beschikbaar.
 
+### Installatie
+
 Om een versleuteld wachtwoord te genereren, bijvoorbeeld voor `SteamPassword` gebruik, u moet `coderen` **[commando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** uitvoeren met de juiste versleuteling die u heeft gekozen en uw oorspronkelijke platte-tekst wachtwoord. Zet daarna de versleutelde tekenreeks die u heeft als `SteamPassword` bot configuratie eigenschap, en ten slotte verander `WachtwoordFormat` naar het wachtwoord dat overeenkomt met de door jou gekozen encryptiemethode. Sommige formaten hebben geen `encrypt` commando nodig, bijvoorbeeld `EnvironmentVariable` or `File`, gewoon het juiste pad voor ze in.
 
 ---
@@ -43,6 +45,8 @@ Momenteel de veiligste manier om het wachtwoord dat ASF biedt, te versleutelen e
 ### `Omgevingsvariabele`
 
 Geheugengebaseerde opslag gedefinieerd als `ECryptoMethod` of `3`. ASF zal het wachtwoord van de omgevingsvariabele lezen met de opgegeven naam in het wachtwoordveld (bijv. `SteamPassword`). Bijvoorbeeld `SteamPassword` zetten op `ASF_PASSWORD_MYACCOUNT` en `WachtwoordFormat` op `3` zorgt ervoor dat ASF `${ASF_PASSWORD_MYACCOUNT}` omgevingsvariabele gebruikt en gebruikt wat er aan wordt toegewezen als het accountwachtwoord.
+
+Vergeet niet te zorgen dat omgevingsvariabelen van het ASF-proces niet toegankelijk zijn voor ongeautoriseerde gebruikers. als dat het einde betekent van het gebruik van deze methode.
 
 ---
 
@@ -83,6 +87,8 @@ ASF ondersteunt momenteel de volgende hashing methoden als een definitie van `EH
 | 2      | Pbkdf2             |
 
 De exacte beschrijving en vergelijking hiervan is hieronder beschikbaar.
+
+### Installatie
 
 Om een hash te genereren, vb. voor `IPCPassword` gebruik, u moet `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** uitvoeren met de juiste hashing methode die u gekozen heeft en uw oorspronkelijke platin-text wachtwoord. Zet daarna de hash-string die u hebt als `IPCPassword` ASF configuratie eigenschap, en tenslotte verander `IPCPasswordFormat` naar degene die overeenkomt met de gekozen hashing-methode.
 

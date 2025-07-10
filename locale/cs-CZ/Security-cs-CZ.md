@@ -14,6 +14,8 @@ ASF v současné době podporuje následující šifrovací metody jako definici
 
 Přesný popis a jejich srovnání je k dispozici níže.
 
+### Instalace
+
 Pro generování šifrovaného hesla, např. pro použití `SteamPassword` , byste měli provést `šifrování` **[příkaz](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** s odpovídajícím šifrováním, které jste zvolili, a s původním heslem v prostém textu. Poté vložte šifrovaný řetězec, který máte jako `vlastnosti bota SteamPassword` , a konečně změňte `formát hesel` na ten, který odpovídá zvolené šifrovací metodě. Některé formáty nevyžadují `šifrování` příkazu, například `EnvironmentVariable` nebo `File`, stačí pro ně vložit vhodnou cestu.
 
 ---
@@ -43,6 +45,8 @@ V současné době nejbezpečnější způsob šifrování hesla, které ASF nab
 ### `Proměnná pro prostředí`
 
 paměťové úložiště definované jako `ECryptoMethod` of `3`. ASF si přečte heslo z proměnné prostředí s zadaným jménem v poli heslo (např. `SteamPassword`). Například nastavení `SteamPassword` na `ASF_PASSWORD_MYACCOUNT` a `PasswordFormat` až `3` způsobí, že ASF vyhodnotí proměnnou prostředí `${ASF_PASSWORD_MYACCOUNT}` a použije, co je mu přiděleno jako heslo účtu.
+
+Nezapomeňte zajistit, aby proměnné prostředí procesu ASF nebyly přístupné neoprávněným uživatelům, protože to maří celý účel použití této metody.
 
 ---
 
@@ -83,6 +87,8 @@ ASF v současné době podporuje následující hashovací metody jako definici 
 | 2       | Pbkdf2 |
 
 Přesný popis a jejich srovnání je k dispozici níže.
+
+### Instalace
 
 Pro generování hash, např. pro použití `IPCPassword` , byste měli provést `hash` **[příkaz](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** s vhodnou metodou hashování, kterou jste zvolili, a s původním heslem ve formátu prostého textu. Poté vložte hashed řetězec, který máte jako `IPCPassword` ASF konfigurační vlastnost, a konečně změňte `IPCPasswordFormat` na ten, který odpovídá zvolené hashovací metodě.
 

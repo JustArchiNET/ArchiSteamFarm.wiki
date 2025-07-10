@@ -14,6 +14,8 @@ Atualmente o ASF suporta os seguintes métodos de criptografia como definição 
 
 A descrição e comparação exatas estão disponíveis abaixo.
 
+### Configuração
+
 Para gerar uma senha criptografada, por exemplo, para usar como `SteamPassword` você deve executar o **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR)** `encrypt` com o método de criptografia que você escolheu e sua senha original em texto simples. Depois, coloque a string criptografada que você recebeu na propriedade de configuração `SteamPassword` do bot, e mude o campo `PasswordFormat` para o valor que corresponda ao método de criptografia que você escolheu. Alguns formatos não solicitam o comando `encrypt`, por exemplo, `EnvironmentVariable` ou `File`, apenas coloque o caminho apropriado para eles.
 
 ---
@@ -43,6 +45,8 @@ Atualmente a maneira mais segura que o ASF oferece para armazenar a senha, muito
 ### `EnvironmentVariable`
 
 Armazenamento baseado em memória definido como `ECryptoMethod` de `3`. O ASF lerá a senha da variável de ambiente com o nome especificado no campo de senha (por exemplo, `SteamPassword`). Por exemplo, definindo `SteamPassword` como `ASF_SENHA_MINHACONTA` e `PasswordFormat` para `3`, fará com o que o ASF avalie a variável de ambiente `${ASF_SENHA_MINHACONTA}` e usará o que lhe for atribuído como senha da conta.
+
+Lembre-se de garantir que as variáveis de ambiente do processo do ASF não sejam acessíveis por usuários não autorizados. pois isso é contrário a todo o propósito de utilizar este método.
 
 ---
 
@@ -83,6 +87,8 @@ O ASF suporta atualmente os seguintes métodos de hashing como uma definição d
 | 2     | Pbkdf2                           |
 
 A descrição e comparação exatas estão disponíveis abaixo.
+
+### Configuração
 
 Para gerar um hash, por exemplo, para uso de `IPCPassword` você deve executar `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** com o método de hash apropriado que você escolheu e sua senha de texto simples. Depois, coloque a string hash que você recebeu na propriedade de configuração `IPCPassword` e mude o campo `IPCPasswordFormat` para o valor que corresponda ao método de criptografia que você escolheu.
 

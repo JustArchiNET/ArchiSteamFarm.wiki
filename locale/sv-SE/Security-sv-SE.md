@@ -14,6 +14,8 @@ ASF stöder för närvarande följande krypteringsmetoder som en definition av `
 
 Den exakta beskrivningen och jämförelsen av dem finns nedan.
 
+### Inställning
+
 För att generera krypterat lösenord, t.ex. för `SteamPassword` användning, du bör köra `kryptera` **[kommandot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med lämplig kryptering som du valde och ditt ursprungliga lösenord för ren text. Efteråt, sätta den krypterade strängen som du har som `SteamPassword` bot config egendom, och slutligen ändra `PasswordFormat` till den som matchar din valda krypteringsmetod. Vissa format kräver inte kommandot `kryptera` , till exempel `EnvironmentVariable` eller `File`, bara sätta lämplig sökväg för dem.
 
 ---
@@ -43,6 +45,8 @@ För närvarande är det säkraste sättet att kryptera det lösenord som ASF er
 ### `Miljövariabel`
 
 Minnesbaserad lagring definierad som `ECryptoMethod` av `3`. ASF kommer att läsa lösenordet från miljövariabeln med angivet namn som anges i lösenordsfältet (t.ex. `SteamPassword`). Till exempel, inställning `SteamPassword` till `ASF_PASSWORD_MYACCOUNT` och `PasswordFormat` till `3` kommer att få ASF att utvärdera `${ASF_PASSWORD_MYACCOUNT}` miljövariabel och använda vad som än är tilldelat det som kontolösenord.
+
+Kom ihåg att se till att miljövariabler i ASF-processen inte är tillgängliga för obehöriga användare, som det besegrar hela syftet med att använda denna metod.
 
 ---
 
@@ -83,6 +87,8 @@ ASF stöder för närvarande följande hashingmetoder som en definition av `EHas
 | 2     | Pbkdf2           |
 
 Den exakta beskrivningen och jämförelsen av dem finns nedan.
+
+### Inställning
 
 För att generera en hash, t.ex. för `IPCPassword` användning, du bör köra `hash` **[kommandot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med lämplig hashmetod som du valde och ditt ursprungliga lösenord i vanlig text. Efteråt, sätta den hashade strängen som du har som `IPCPassword` ASF config egendom, och slutligen ändra `IPCPasswordFormat` till den som matchar din valda hashingmetod.
 

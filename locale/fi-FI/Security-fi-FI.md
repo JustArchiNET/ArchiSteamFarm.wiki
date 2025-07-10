@@ -14,6 +14,8 @@ ASF tukee tällä hetkellä seuraavia salausmenetelmiä määritelmänä `ECrypt
 
 Niiden tarkka kuvaus ja vertailu on saatavilla alla.
 
+### Asetus
+
 Jotta voidaan luoda salattu salasana, esim. `SteamPassword` käyttöön sinun tulee suorittaa `salata` **[komento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** valitsemallasi salauksella ja alkuperäisellä pelkkällä tekstisalasanalla. Myöhemmin laita salattu merkkijono että sinulla `SteamPassword` bot config ominaisuus, ja lopuksi muuttaa `salasanaFormat` sellaiseksi, joka vastaa valittua salausmenetelmää. Jotkin muodot eivät vaadi `-salausta` komentoa, esimerkiksi `EnvironmentVariable` tai `File`, vaan määritä niille sopiva polku.
 
 ---
@@ -43,6 +45,8 @@ Tällä hetkellä turvallisin tapa salata salasana, jonka ASF tarjoaa, ja paljon
 ### `YmpäristöMuuttuja`
 
 Muistiin perustuva tallennustila on määritelty `ECryptoMethod` of `3`. ASF lukee salasanan ympäristömuuttujasta, jonka nimi on määritelty salasanakenttään (esim. `SteamPassword`). Esimerkiksi asetus `SteamPassword` `ASF_PASSWORD_MYACCOUNT` ja `PasswordFormat` to `3` aiheuttaa ASF arvioida `${ASF_PASSWORD_MYACCOUNT}` ympäristömuuttuja ja käytä mitä tahansa sille on määritetty salasanana.
+
+Muista varmistaa, että ASF-prosessin ympäristömuuttujat eivät ole käytettävissä luvattomilla käyttäjillä, koska se voittaa koko tarkoitus käyttää tätä menetelmää.
 
 ---
 
@@ -83,6 +87,8 @@ ASF tukee tällä hetkellä seuraavia tiivistämismenetelmiä `EHashingMethod` -
 | 2    | Pbkdf2    |
 
 Niiden tarkka kuvaus ja vertailu on saatavilla alla.
+
+### Asetus
 
 Jotta tiiviste voidaan luoda, esim. `IPCPassword` -käytön osalta, sinun tulee suorittaa `hash` **[komento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** sopivalla nopeuttamismenetelmällä, jonka valitsit ja alkuperäisen tekstisalasanasi. Laita jälkeen hashed merkkijono, joka sinulla `IPCPassword` ASF config ominaisuus, ja lopuksi muuttaa `IPCPasswordFormat` sellaiseksi, joka vastaa valitsemaasi hashing menetelmää.
 

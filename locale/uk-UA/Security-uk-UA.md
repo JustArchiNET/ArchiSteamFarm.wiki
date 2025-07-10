@@ -14,6 +14,8 @@ ASF наразі підтримує такі методи шифрування, 
 
 Точні описи і порівняння них доступні нижче.
 
+### Налаштувати
+
 Для того, щоб згенерувати зашифрований пароль, напр.. для `SteamPassword` використання, ви повинні виконати `шифрувати` **[команду](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** з відповідним шифруванням і вихідним текстовим паролем. Afterwards, put the encrypted string that you've got as `SteamPassword` bot config property, and finally change `PasswordFormat` to the one that matches your chosen encryption method. Деякі формати не потребують `шифрування` , наприклад `EnvironmentVariable` or `File`, просто встановіть відповідний шлях для них.
 
 ---
@@ -43,6 +45,8 @@ Currently the most secure way of encrypting the password that ASF offers, and mu
 ### `Змінна середовища`
 
 Memory-based storage defined as `ECryptoMethod` of `3`. ASF буде читати пароль зі змінної середовища з заданим іменем у полі пароля (наприклад `SteamPassword`). For example, setting `SteamPassword` to `ASF_PASSWORD_MYACCOUNT` and `PasswordFormat` to `3` will cause ASF to evaluate `${ASF_PASSWORD_MYACCOUNT}` environment variable and use whatever is assigned to it as the account password.
+
+Не забудьте забезпечити несанкціоновані змінні процесу ASF недоступні через неавторизованих користувачів, оскільки це перемагає цілком мету з цим методом.
 
 ---
 
@@ -83,6 +87,8 @@ ASF наразі підтримує такі методи хешування, я
 | 2        | Пбкдф2          |
 
 Точні описи і порівняння них доступні нижче.
+
+### Налаштувати
 
 In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate hashing method that you chose and your original plain-text password. Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
 

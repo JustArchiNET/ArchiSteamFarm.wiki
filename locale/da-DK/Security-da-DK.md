@@ -14,6 +14,8 @@ ASF understøtter i øjeblikket følgende krypteringsmetoder som en definition a
 
 Den nøjagtige beskrivelse og sammenligning af dem er tilgængelig nedenfor.
 
+### Opsætning
+
 For at generere krypteret adgangskode, f.eks. for brug af `SteamPassword` , du bør udføre `kryptere` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med den passende kryptering, du valgte, og din oprindelige almindelig tekst adgangskode. Bagefter, læg den krypterede streng, som du har fået som `SteamPassword` bot config egenskab, og endelig ændre `PasswordFormat` til den, der matcher din valgte krypteringsmetode. Nogle formater kræver ikke `kryptere` -kommando, for eksempel `EnvironmentVariable` eller `File`, bare sætte passende sti til dem.
 
 ---
@@ -43,6 +45,8 @@ I øjeblikket den mest sikre måde at kryptere den adgangskode, ASF tilbyder, og
 ### `EnvironmentVariable`
 
 Hukommelsesbaseret lagring defineret som `ECryptoMethod` of `3`. ASF vil læse adgangskoden fra miljøvariablen med givet navn angivet i adgangskodefeltet (f.eks. `SteamPassword`). For eksempel indstilling af `SteamPassword` til `ASF_PASSWORD_MYACCOUNT` og `PasswordFormat` til `3` vil få ASF til at evaluere `${ASF_PASSWORD_MYACCOUNT}` miljøvariablen og bruge hvad der er tildelt den som kontoadgangskode.
+
+Husk at sikre, at miljøvariabler i ASF-processen ikke er tilgængelige for uautoriserede brugere da det ødelægger hele formålet med denne metode.
 
 ---
 
@@ -83,6 +87,8 @@ ASF understøtter i øjeblikket følgende hashingmetoder som en definition af `E
 | 2     | Pbkdf2    |
 
 Den nøjagtige beskrivelse og sammenligning af dem er tilgængelig nedenfor.
+
+### Opsætning
 
 For at generere en hash, f.eks. for brug af `IPCPassword` du bør udføre `hash` **[kommando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med den passende hashing metode, du valgte, og din oprindelige almindelig tekst adgangskode. Sæt derefter den hashede streng, som du har fået som `IPCPassword` ASF config property, og endelig ændre `IPCPasswordFormat` til den, der matcher din valgte hashingmetode.
 

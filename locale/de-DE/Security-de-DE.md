@@ -14,6 +14,8 @@ ASF unterstützt derzeit die folgenden Verschlüsselungsmethoden als Parameter f
 
 Die genaue Beschreibung und Unterschiede zwischen diesen sind nachfolgend verfügbar.
 
+### Einrichtung
+
 Um ein verschlüsseltes Password zu generieren, z. B. um es mit `SteamPassword` zu verwenden, müssen Sie den **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** `encrypt` mit der gewünschten Verschlüsselungsmethode und Ihrem ursprünglichen Klartext-Passwort ausführen. Danach setzen Sie die verschlüsselte Zeichenfolge als Bot-Konfigurationsvariable `SteamPassword` haben, und ändern Sie schließlich `PasswordFormat` auf diejenige, die Ihrer gewählten Verschlüsselungsmethode entspricht. Einige Formate benötigen keinen `encrypt` Befehl (z. B. `EnvironmentVariable` oder `File`). Fügen Sie einfach den entsprechenden Pfad an.
 
 ---
@@ -43,6 +45,8 @@ Die derzeit sicherste Art, die von ASF angeboten wird, das Passwort zu verschlü
 ### `EnvironmentVariable`
 
 RAM-basierter Speicher definiert als `ECryptoMethod` von `3`. ASF liest das Passwort aus der Umgebungsvariable mit dem angegebenen Namen im Passwortfeld (z. B. `SteamPassword`). Wenn Sie beispielsweise `SteamPassword` auf `ASF_PASSWORD_MYACCOUNT` und `PasswordFormat` auf `3` einstellen, wird ASF die Umgebungsvariable `${ASF_PASSWORD_MYACCOUNT}` auswerten und alles verwenden, was ihm als Kontopasswort zugewiesen wurde.
+
+Denken Sie daran, sicherzustellen, dass Umgebungsvariablen des ASF-Prozesses nicht für unbefugte Benutzer zugänglich sind da dies den gesamten Zweck der Verwendung dieser Methode zunichte macht.
 
 ---
 
@@ -83,6 +87,8 @@ ASF unterstützt derzeit die folgenden Hashmethoden als Parameter für `EHashing
 | 2    | Pbkdf2    |
 
 Die genaue Beschreibung und Unterschiede zwischen diesen sind nachfolgend aufgelistet.
+
+### Einrichtung
 
 Um ein Hash zu generieren, z. B. um es mit `IPCPassword` zu verwenden, müssen Sie den `hash` **[Befehl](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)** mit der gewünschten Hash-Methode und Ihrem ursprünglichen Klartext-Passwort ausführen. Danach setzen Sie die gehashte Zeichenfolge, die Ihnen als `IPCPassword` ASF-Konfigurationsvariable vorliegt, und schließlich ändern Sie `PasswordFormat` auf dasjenige, das Ihrer gewählten Hash-Methode entspricht.
 

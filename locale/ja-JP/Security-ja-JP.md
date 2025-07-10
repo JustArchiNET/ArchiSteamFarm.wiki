@@ -14,6 +14,8 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 それらの正確な説明と比較は以下で入手できます。
 
+### セットアップ
+
 暗号化されたパスワードを生成するため、例えば、 `SteamPassword` 使用時。 ` 暗号化format@@1 <code>` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、選択した適切な暗号化と元のプレーンテキストパスワードで実行する必要があります。 Afterwards, put the encrypted string that you've got as `SteamPassword` bot config property, and finally change `PasswordFormat` to the one that matches your chosen encryption method. `encrypt` コマンドを必要としないフォーマットがあります。例えば、 `EnvironmentVariable` または `File`のように、適切なパスを指定します。
 
 ---
@@ -43,6 +45,8 @@ Currently the most secure way of encrypting the password that ASF offers, and mu
 ### `EnvironmentVariable`
 
 `3` の `ECryptoMethod` として定義されたメモリベースのストレージ。 ASFは、パスワードフィールドに指定された名前を持つ環境変数からパスワードを読み込みます(例: `SteamPassword`)。 例えば、 `SteamPassword` を `ASF_PASSWORD_MYACCOUNT` と `PasswordFormat` を `3` に設定すると、ASF は `${ASF_PASSWORD_MYACCOUNT}` 環境変数を評価し、アカウントパスワードとして割り当てられたものを使用します。
+
+ASFプロセスの環境変数に権限のないユーザーがアクセスできないことを確認してください。 この方法を使う目的を全て打ち負かすことになります
 
 ---
 
@@ -83,6 +87,8 @@ ASF currently supports the following hashing methods as a definition of `EHashin
 | 2 | Pbkdf2          |
 
 それらの正確な説明と比較は以下で入手できます。
+
+### セットアップ
 
 ハッシュを生成するために `IPCPassword` の使用用 ` ハッシュ ` `` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、適切なハッシュ方法と元のプレーンテキストパスワードで実行する必要があります。 Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
 

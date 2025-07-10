@@ -14,6 +14,8 @@ ASF støtter for tiden følgende krypteringsmetoder som definisjon av `ECryptoMe
 
 Nedenfor finner du en nøyaktig beskrivelse og sammenligning.
 
+### Oppsett
+
 For å generere kryptert passord f.eks for `Bruk av SteamPassword` du bør kjøre `krypter` **[kommandoen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med riktig kryptering som du valgte og ditt opprinnelige passord for ren tekst. Etterpå plasserer du den krypterte strengen du har fått som `SteamPassword` bot config property, og til slutt endre `passordformat` til den som samsvarer med den valgte krypteringsmetoden din. Noen formater krever ikke `encrypt` kommando, for eksempel `Miljøvariabel` eller `Fil`, bare angi passende sti til dem.
 
 ---
@@ -43,6 +45,8 @@ For øyeblikket den sikreste måten å kryptere passordet som ASF-tilbud på, og
 ### `Miljøvariabel`
 
 Minnebasert lagring definert som `ECryptoMethod` of `3`. ASF vil lese passordet fra miljøvariabelen med angitt navn i passordfeltet (f.eks `SteamPassword`). For eksempel, Angi `SteamPassword` til `ASF_PASSWORD_MYACCOUNT` og `PasswordFormat` til `3` vil føre til at ASF vil evaluere `${ASF_PASSWORD_MYACCOUNT}` variabelen og bruke det som måtte være tilordnet det som kontopassord.
+
+Husk å sikre at miljøvariablene i ASF-prosessen ikke er tilgjengelige for uautoriserte brukere, som viser hele formålet med bruken av denne metoden.
 
 ---
 
@@ -83,6 +87,8 @@ ASF støtter for tiden følgende hashingmetoder som en definisjon av `EHashingMe
 | 2     | Pbkdf2      |
 
 Nedenfor finner du en nøyaktig beskrivelse og sammenligning.
+
+### Oppsett
 
 For å generere en hash, f.eks. for `IPCPassword` bruk, du bør kjøre `hash` **[kommandoen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** med den aktuelle hashing-metoden som du valgte og det opprinnelige passordet for ren tekst. Etterpå plasserer du den heftede strengen du har fått som `IPCPassword` ASF konfigurasjonsegenskapen, og til slutt endrer du `IPCPasswordFormat` til den som samsvarer med den valgte hashingmetoden.
 

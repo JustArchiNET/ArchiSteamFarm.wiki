@@ -14,6 +14,8 @@ ASF attualmente supporta i seguenti metodi di crittografia come una definizione 
 
 La descrizione esatta e il confronto di loro è disponibile di seguito.
 
+### Configurazione
+
 Al fine di generare password crittografata, ad es. per l'uso di `SteamPassword` , dovresti eseguire il comando `crittografato` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** con la crittografia appropriata che hai scelto e la tua password originale di testo semplice. In seguito, inserisci la stringa cifrata che hai come `SteamPassword` configurazione del bot, e infine modificare `PasswordFormat` in quello che corrisponde al metodo di crittografia scelto. Alcuni formati non richiedono il comando `crittografato` , per esempio `EnvironmentVariable` or `File`, basta inserire un percorso appropriato per loro.
 
 ---
@@ -43,6 +45,8 @@ Attualmente il modo più sicuro di crittografare la password che ASF offre, e mo
 ### `Variabile Ambientale`
 
 Memory-based storage definito come `ECryptoMethod` of `3`. ASF leggerà la password dalla variabile di ambiente con il nome specificato nel campo password (ad esempio `SteamPassword`). Ad esempio, impostando `SteamPassword` su `ASF_PASSWORD_MYACCOUNT` e `PasswordFormat` su `3` ASF valuterà la variabile di ambiente `${ASF_PASSWORD_MYACCOUNT}` e utilizzerà qualsiasi variabile assegnata come password dell'account.
+
+Ricorda di assicurarsi che le variabili d'ambiente del processo ASF non siano accessibili agli utenti non autorizzati, come che sconfigge l'intero scopo di utilizzare questo metodo.
 
 ---
 
@@ -83,6 +87,8 @@ ASF attualmente supporta i seguenti metodi di hashing come definizione di `EHash
 | 2      | Pbkdf2    |
 
 La descrizione esatta e il confronto di loro è disponibile di seguito.
+
+### Configurazione
 
 Per generare un hash, ad es. per l'uso di `IPCPassword` , è necessario eseguire il comando `hash` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** con l'appropriato metodo di hashing scelto e la password originale di testo semplice. In seguito, metti la stringa hash che hai ottenuto come proprietà di configurazione `IPCPassword` ASF, e infine cambiare `IPCPasswordFormat` a quello che corrisponde al metodo di hashing scelto.
 

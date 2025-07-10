@@ -14,6 +14,8 @@ O ASF atualmente suporta os seguintes métodos de criptografia como uma definiç
 
 A descrição e comparação exatas estão disponíveis abaixo.
 
+### Configurar
+
 A fim de gerar uma senha criptografada, por exemplo, para uso `SteamPassword` , você deve executar `criptografar` **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** com a criptografia apropriada que você escolheu e sua senha original de texto puro. Depois, coloque a string criptografada que você tem como parâmetro de configuração do bot `SteamPassword` , e, finalmente, mudar o `PasswordFormat` para o que corresponde ao método de criptografia escolhido. Alguns formatos não requerem o comando `criptografar` , por exemplo `EnvironmentVariable` ou `File`, apenas coloque o caminho apropriado para eles.
 
 ---
@@ -43,6 +45,8 @@ Atualmente a forma mais segura de criptografar a senha que o ASF oferece, e muit
 ### `Variável`
 
 Armazenamento baseado em memória definido como `ECryptoMethod` de `3`. O ASF lerá a senha do ambiente com o nome especificado no campo senha (por exemplo, `SteamPassword`). For example, setting `SteamPassword` to `ASF_PASSWORD_MYACCOUNT` and `PasswordFormat` to `3` will cause ASF to evaluate `${ASF_PASSWORD_MYACCOUNT}` environment variable and use whatever is assigned to it as the account password.
+
+Lembre-se de garantir que as variáveis de ambiente do processo do ASF não sejam acessíveis por usuários não autorizados. pois isso é contrário a todo o propósito de utilizar este método.
 
 ---
 
@@ -83,6 +87,8 @@ O ASF suporta atualmente os seguintes métodos de hashing como uma definição d
 | 2     | Pbkdf2 |
 
 A descrição e comparação exatas estão disponíveis abaixo.
+
+### Configurar
 
 Para gerar um hash, por exemplo, para `uso do IPCPassword` você deve executar o hash `` **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** com o método de hashing apropriado que você escolheu e sua senha de texto simples. Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
 

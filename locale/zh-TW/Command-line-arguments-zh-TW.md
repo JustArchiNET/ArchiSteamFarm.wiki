@@ -86,11 +86,11 @@ Linux/macOS：
 
 ---
 
-`--no-restart` - by default ASF follows **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** config property, which you can use for specifying whether restart is allowed when required. Some solutions that we provide take charge of process management and are explicitly incompatible with auto-restart function of ASF, such as running ASF in `docker` or `systemd`, as they require process to exit only, since it's their responsibility to restart it afterwards, if deemed appropriate. Since arbitrary config edit is unwanted from user experience, this switch simply overrides your `AutoRestart` config property by explicitly initializing it to `false`, even if you've specified otherwise in the config. Thanks to that, ASF can be informed in advance about running in such environment, without a requirement of providing a compatible `AutoRestart: false` config file.
+`--no-restart`&#8203;⸺在預設情形下，ASF會遵照&#8203;**[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#autorestart自動重新啟動)**&#8203;設定屬性，您可以用它來指定是否要在需要時重新啟動。 一些我們提供的方案會負責程序管理，它們明顯與ASF的自動重啟功能不相容。例如透過&#8203;`docker`&#8203;或&#8203;`systemd`&#8203;執行ASF，程序只需要結束即可而不必自行重啟，因為這些功能有責任在洽當的時刻重新啟動ASF。 因為直接編輯設定檔對於使用者的體驗來說並不友善，因此這個開關只是簡單地將&#8203;`AutoRestart`&#8203;設定屬性覆寫成&#8203;`false`&#8203;，即使您在設定檔中已指定了不同值。 這樣ASF就可以事先得知在這種環境下執行，而無需提供相容的&#8203;`AutoRestart: false`&#8203;設定檔。
 
-In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+除此之外，與&#8203;`AutoRestart: false`&#8203;不同的是，&#8203;`--no-restart`&#8203;也將禁止您使用&#8203;`restart`&#8203;指令或其他觸發ASF程序重啟的行為，因為這個開關明確宣告了當前部署於不相容重啟行為的環境下；而&#8203;`AutoRestart`&#8203;屬性僅只訂了預設行為。
 
-Normally you can (and should) control the behaviour explained here in the config file, although if you're running ASF inside a custom script or other similar environment, you may also want to make use of this switch, that will forbid ASF from restarting itself.
+通常您可以（也應該）在設定檔中控制此類行為，但如果您在自訂腳本或其它類似的環境中執行ASF，您可能也需要使用這個開關來禁止ASF自行重啟。
 
 ---
 

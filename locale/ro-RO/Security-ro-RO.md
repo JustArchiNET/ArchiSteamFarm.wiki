@@ -14,6 +14,8 @@ ASF acceptă în prezent următoarele metode de criptare ca definiție a `ECrypt
 
 Descrierea exactă și compararea acestora sunt disponibile mai jos.
 
+### Configurare
+
 Pentru a genera parola criptată, de ex. pentru utilizarea `SteamPassword`, ar trebui să executați **[comanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `encrypt` cu criptarea corespunzătoare pe care ați ales-o și parola originală. După aceea, puneți textul criptat pe care l-ati obținut ca proprietate de configurare bot `SteamPassword` și în cele din urmă schimbați `PasswordFormat` cu cea care se potrivește cu metoda de criptare aleasă. Unele formate nu necesită comanda `criptare` , de exemplu `EnvironmentVariable` sau `File`, doar pune calea potrivită pentru ele.
 
 ---
@@ -43,6 +45,8 @@ Metoda de mai sus garantează securitatea atâta timp cât atacatorul nu cunoaș
 ### `MediuVariabilă`
 
 Stocare bazată pe memorie definită ca `ECryptoMethod` of `3`. ASF va citi parola din variabila mediu cu numele specificat în câmpul parolă (de ex. `SteamPassword`). De exemplu, setarea `SteamPassword` la `ASF_PASSWORD_MYACCOUNT` și `Parola` la `3` va cauza ASF să evalueze `${ASF_PASSWORD_MYACCOUNT}` și să folosească orice este atribuit ca parolă a contului.
+
+Nu uitați să vă asigurați că variabilele de mediu ale procesului ASF nu sunt accesibile utilizatorilor neautorizați, întrucât aceasta contravine întregului scop al utilizării acestei metode.
 
 ---
 
@@ -83,6 +87,8 @@ ASF acceptă în prezent următoarele metode de hashing ca o definiție a lui `M
 | 2       | Pbkdf2    |
 
 Descrierea exactă și compararea acestora sunt disponibile mai jos.
+
+### Configurare
 
 Pentru a genera o cauciuc, de ex. pentru utilizarea `IPCPassword` , ar trebui să executați comanda `hash` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** cu metoda adecvată de hashing pe care ați ales-o și parola originală de text simplu. După premii pune șirul hashed pe care îl ai ca `IPCPassword` proprietatea de configurare ASF, și în final schimbați `IPCPasswordFormat` cu cel care se potrivește cu metoda de hashing aleasă.
 
