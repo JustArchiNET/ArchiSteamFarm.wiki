@@ -46,7 +46,7 @@ ASF 目前支持的加密方式定义为如下 `ECryptoMethod`：
 
 基于内存的存储，`ECryptoMethod` 定义为 `3`。 ASF 会从环境变量中读取密码，环境变量的名字需要在密码字段（例如 `SteamPassword`）中指定。 例如，将 `SteamPassword` 设置为 `ASF_PASSWORD_MYACCOUNT`，并将 `PasswordFormat` 设置为 `3`，ASF 就会读取环境变量 `${ASF_PASSWORD_MYACCOUNT}` 的内容作为帐户密码。
 
-记住确保未经授权的用户无法访问ASF进程的环境变量， 因为这会破坏使用这种方法的全部目的。
+注意，请确保 ASF 进程的环境变量不会被未授权用户读取到，因为这样就完全破坏了使用这种方法的目的。
 
 ---
 
