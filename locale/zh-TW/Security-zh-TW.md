@@ -46,7 +46,7 @@ ASF目前支援以下加密方式，作為&#8203;`ECryptoMethod`&#8203;的定義
 
 基於記憶體的儲存方法，&#8203;`ECryptoMethod`&#8203;為&#8203;`3`&#8203;。 ASF會從環境變數中讀取密碼，且名稱需指定於密碼欄位中（例如&#8203;`SteamPassword`&#8203;）。 舉例來說，把&#8203;`SteamPassword`&#8203;設定成&#8203;`ASF_PASSWORD_MYACCOUNT`&#8203;、&#8203;`PasswordFormat`&#8203;設定成&#8203;`3`&#8203;，就能讓ASF讀取環境變數&#8203;`${ASF_PASSWORD_MYACCOUNT}`&#8203;作為帳號的密碼。
 
-Remember to ensure that environment variables of the ASF process are not accessible by unauthorized users, as that defeats the whole purpose of using this method.
+請注意，需要確保ASF程序的環境變數不會被未授權的使用者存取，因為那樣會完全破壞使用這種方式的目的。
 
 ---
 
