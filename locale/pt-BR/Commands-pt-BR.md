@@ -1,15 +1,15 @@
 # Comandos
 
-O ASF suporta uma variedade de comandos, que podem ser usados para controlar o comportamento do processo e dos bots.
+O ASF oferece suporte a diversos comandos, que podem ser usados para controlar o comportamento do processo e dos bots.
 
-Os comandos abaixo podem ser enviados para o bot várias maneiras:
-- Através do console interativo do ASF
-- Através da conversa privada/em grupo do Steam
-- Através da nossa interface **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR)**
+Os comandos abaixo podem ser enviados ao bot por meio de várias formas diferentes:
+- Por meio do console interativo do ASF
+- Por meio do chat privado ou em grupo do Steam
+- Por meio da nossa interface **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pt-BR)**
 
-Tenha em mente que a interação com o ASF requer que você tenha permissão para utilizar os comandos de acordo com as configurações do ASF. Confira os parâmetros de configuração `SteamUserPermissions` e `SteamOwnerID` para obter mais detalhes.
+Lembre-se de que a interação com o ASF exige que você tenha permissão para o comando, de acordo com as permissões do ASF. Confira as propriedades de configuração `SteamUserPermissions` e `SteamOwnerID` para mais detalhes.
 
-Os comandos executados através do chat Steam são afetados pela **[propriedade de configuração global](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#commandprefix)** `CommandPrefix`, que é `!` por padrão. Isto significa que para executar, por exemplo, o comando `status`, você deve escrever `!status` (ou o `CommandPrefix` configurado de sua escolha). O `CommandPrefix` não é obrigatório ao usar o console ou o IPC e pode ser omitido.
+Comandos executados por meio do chat do Steam são afetados pela **[propriedade de configuração global](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR#commandprefix)** `CommandPrefix`, que por padrão é `!`. Isso significa que, para executar o comando `status`, por exemplo, você deve escrever `!status` (ou o `CommandPrefix` personalizado que você definiu em seu lugar). `CommandPrefix` não é obrigatório ao usar o console ou a interface IPC e pode ser omitido.
 
 ---
 
