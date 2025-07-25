@@ -25,12 +25,12 @@ Lyhyesti sanottuna, Steamin kortit ovat kerättäviä esineitä, joita voit saad
 
 Ydinkohdat on mainittu jälleen täällä, koska ihmiset yleensä eivät halua olla samaa mieltä heidän kanssaan ja mieluummin teeskennellä, että niitä ei ole olemassa:
 
-- **Jos haluat saada pelin kortteja, sinun tulee omistaa se Steam-tililläsi. Steamin Lainaamoa ei lasketa.**
+- **Jos haluat saada pelin kortteja, sinun tulee omistaa se Steam-tililläsi. Perheiden jakaminen ei ole omistusoikeutta eikä sitä lasketa.**
 - **Peliäsi ei voida merkitä [yksityiseksi](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF ohittaa tällaiset pelit automaattisesti maanviljelyn aikana.**
 - **Ei voi farmata peliä loputtomasti, jokaisella pelillä on vain tietty määrä korttien pudotuksia. Kun pudotat kaikki (noin puolet koko sarjasta), peli ei ole enää ehdokas maatalouteen. Ei ole väliä onko olet myynyt, myynyt, nikkaroinut tai unohtanut, mitä sait korteillesi, kun loput kortin putoaa, peli on valmis.**
 - **Ilmaispelit eivät pudota kortteja, ellet ensin käytä niihin rahaa. Tämä tarkoittaa pysyvästi F2P pelejä, kuten Team Fortress 2 tai Dota 2. F2P-pelien omistaminen ei anna sinulle korttisi pudotusta.**
-- **[Rajoitetuilla tileillä](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A) ei voi saada korttien pudotuksia, omistetuista peleistä riippumatta. Se oli aiemmin mahdollista, mutta näin ei enää ole.**
-- **Maksullisia pelejä, jotka olet saanut ilmaiseksi myynninedistämisen aikana, ei voi viljellä kortin pudotuksia, riippumatta siitä, mitä näkyy kaupan sivulla. Se oli aiemmin mahdollista, mutta näin ei enää ole.**
+- **Et voi pudottaa kortteja [rajatuille tileille](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)riippumatta omistamista peleistä ja niiden aktivointitavasta.**
+- **Maksullisia pelejä, jotka olet saanut ilmaiseksi myynninedistämisen aikana, ei voi viljellä kortin pudotuksia, riippumatta siitä, mitä näkyy kaupan sivulla.**
 
 Joten kuten huomaat, Steamin kortteja myönnetään sinulle, kun pelaat ostamaasi peliä, tai ilmaispeliä, johon olet käyttänyt rahaa. Jos pelaat tällaista peliä tarpeeksi kauan, kaikki kyseisen pelin kortit putoavat lopulta tavaraluetteloosi, jolloin voit luoda merkin (saatuasi loputkin koko setistä), myydä ne tai tehdä mitä tahansa muuta.
 

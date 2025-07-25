@@ -25,12 +25,12 @@ Kurz gesagt, Steam-Sammelkarten sind sammelbare Gegenstände, welche Sie erhalte
 
 Hier werden noch einmal die Kernpunkte genannt, weil Leute im Allgemeinen nicht mit ihnen einverstanden sind und bevorzugt so tun, als würden diese nicht existieren:
 
-- **Sie müssen das Spiel auf dem Steam-Account besitzen, um für die dazugehörigen Kartenfunde berechtigt zu sein. Spiele die über die Steam-Familienbibliothek geteilt werden zählen nicht.**
+- **Sie müssen das Spiel auf dem Steam-Account besitzen, um für die dazugehörigen Kartenfunde berechtigt zu sein. Familienbeteiligung ist nicht Eigentum und zählt nicht.**
 - **Dein Spiel kann nicht als [ privat ](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966) eingestellt sein, ASF überspringt automatisch solche Spiele während des Sammelns.**
 - **Sie können nicht unendlich lange sammeln; jedes Spiel hat eine feste Anzahl an Kartenfunde. Sobald Sie alle Karten gesammelt haben (ungefähr die Hälfte eines vollständigen Satzes), ist das Spiel kein Sammelkandidat mehr. Es ist unwichtig, ob Sie die Karten verkauft, gehandelt, Abzeichen hergestellt oder lediglich vergessen haben, was damit geschehen ist; sobald die maximale Anzahl erreicht wurde, wird für dieses Spiel nicht weiter gesammelt.**
 - **Sie können keine Karten von F2P-Spielen erhalten, ohne dabei Geld auszugeben. Dies beinhaltet dauerhafte F2P Spiele (z. B. Team Fortress 2 oder Dota 2). Der Besitz von F2P-Spielen allein garantiert Ihnen keinen Kartenfund.**
-- **Sie erhalten keine Karten auf [beschränkten Accounts](https://help.steampowered.com/de/faqs/view/71D3-35C2-AD96-AA3A), ungeachtet der registrierten Spiele. Es war in der Vergangenheit möglich, aber dies ist nicht mehr der Fall.**
-- **Bezahlte Spiele, die Sie während einer Promotion kostenlos erhalten haben, können nicht für Kartenfunde eingetauscht werden, unabhängig davon, was auf der Shop-Seite angezeigt wird. Es war in der Vergangenheit möglich, aber dies ist nicht mehr der Fall.**
+- **Du kannst keine Karten auf [limitierten Konten](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)ablegen, unabhängig von den eigenen Spielen und deren Aktivierungsmethode.**
+- **Bezahlte Spiele, die Sie während einer Promotion kostenlos erhalten haben, können nicht für Kartenfunde eingetauscht werden, unabhängig davon, was auf der Shop-Seite angezeigt wird.**
 
 Steam-Sammelkarten sind folglich eine Belohnung dafür, dass Sie gekaufte Spiele spielen oder Geld in F2P-Spiele investieren. Sobald Sie ein Spiel lange genug spielen, werden alle Karten für dieses Spiel irgendwann im Inventar freigeschaltet. Damit können Sie beispielsweise ein Abzeichen vervollständigen (nach dem Erhalt der restlichen erforderlichen Karten) oder handeln.
 

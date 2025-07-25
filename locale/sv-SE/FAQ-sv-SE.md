@@ -25,12 +25,12 @@ Kort sagt, Steam-kort är samlarobjekt som du är berättigad till när du äger
 
 Kärnpunkter anges än en gång här, eftersom människor i allmänhet inte vill hålla med dem och föredrar att låtsas att de inte existerar:
 
-- **Du måste äga spelet på ditt Steam-konto för att vara berättigad till eventuella kort droppar från det. Familjedelning räknas inte.**
+- **Du måste äga spelet på ditt Steam-konto för att vara berättigad till eventuella kort droppar från det. Familjedelning är inte äganderätt och räknas inte.**
 - **Ditt spel kan inte markeras som [privat](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF kommer automatiskt att hoppa över sådana spel under jordbruket.**
 - **Du kan inte odla spelet oändligt, varje spel har fast antal kort droppar. När du släpper dem alla (cirka en halv av hela uppsättningen), spelet är inte en kandidat för jordbruk längre. Det spelar ingen roll om du har sålt, handlat, tillverkat eller glömt vad som hände med de kort du har fått, När du har slut på kort droppar, spelet är klar.**
 - **Du kan inte släppa kort från F2P-spel utan att spendera några pengar i dem. Detta innebär permanent F2P-spel som Team Fortress 2 eller Dota 2. Ägandet av F2P-spel ger inte dig kort droppar.**
-- **Du kan inte släppa kort på [begränsade konton](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), oavsett egna spel. Det var möjligt i det förflutna, men det är inte längre fallet.**
-- **Betalda spel som du har fått gratis under en kampanj kan inte odlas för kortsläpp, oavsett vad som visas på butikssidan. Det var möjligt i det förflutna, men det är inte längre fallet.**
+- **Du kan inte släppa kort på [begränsade konton](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), oavsett egna spel och deras aktiveringsmetod.**
+- **Betalda spel som du har fått gratis under en kampanj kan inte odlas för kortsläpp, oavsett vad som visas på butikssidan.**
 
 Så som du kan se, Steam kort delas ut till dig för att spela ett spel som du köpt, eller F2P spel som du har lagt pengar på. Om du spelar ett sådant spel tillräckligt länge kommer alla kort för det spelet så småningom att falla till ditt förråd, göra det möjligt för dig att slutföra ett märke (efter att ha fått den återstående halvan av uppsättningen), sälja dem, eller göra vad du vill.
 

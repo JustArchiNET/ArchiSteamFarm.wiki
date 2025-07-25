@@ -25,12 +25,12 @@ Pe scurt, cardurile Steam sunt obiecte colectibile pentru care ești eligibil c�
 
 În acest sens se menţionează încă o dată punctele principale: pentru că, în general, oamenii nu doresc să fie de acord cu ei și preferă să pretindă că acestea nu există:
 
-- **Trebuie să deții jocul pe contul tău Steam pentru a fi eligibil pentru orice card nu mai este disponibil. Distribuirea familiei nu contează.**
+- **Trebuie să deții jocul pe contul tău Steam pentru a fi eligibil pentru orice card nu mai este disponibil. Partajarea familiei nu este proprietate și nu contează.**
 - **Jocul tău nu poate fi marcat ca [privat](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF va sări automat astfel de jocuri în timpul fermierilor.**
 - **Nu poți cultiva jocul infinit, fiecare joc are un număr fix de picături cu cardul. Odată ce le scapi pe toate (aproximativ jumătate din setul complet), jocul nu mai este un candidat pentru agricultură. Nu contează dacă ai vândut, tranzacționat, meșteșugit sau uitat ce s-a întâmplat cu acele cărți pe care le-ai obținut, odată ce ai rămas fără cărți scăpate, jocul este terminat.**
 - **Nu poți renunța la cărți din jocurile F2P fără să cheltui bani în ele. Aceasta înseamnă jocuri F2P permanent, cum ar fi Team Fortress 2 sau Dota 2. Deținerea de jocuri F2P nu îți acordă picături cu cărți.**
-- **Nu poți arunca carduri pe conturile limitate [](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indiferent de jocurile deținute. A fost posibil în trecut, dar nu mai era cazul.**
-- **Jocurile plătite pe care le-ai obținut gratuit în timpul unei promoții nu pot fi cultivate pentru picături cu cardul, indiferent de ce este afișat pe pagina magazinului. A fost posibil în trecut, dar nu mai era cazul.**
+- **Nu poți plasa carduri pe [conturi limitate](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indiferent de jocurile deținute și de metoda lor de activare.**
+- **Jocurile plătite pe care le-ai obținut gratuit în timpul unei promoții nu pot fi cultivate pentru picături cu cardul, indiferent de ce este afișat pe pagina magazinului.**
 
 Aşa cum puteţi vedea, cărţile Steam vă sunt acordate pentru că aţi jucat un joc pe care l-aţi cumpărat, sau jocul F2P în care ai investit. Dacă joci astfel de joc suficient de mult, toate cardurile pentru acel joc vor fi aruncate în inventar, vă permite să completați o insignă (după ce ați obținut jumătatea rămasă din set), să o vindeți sau să faceți orice altceva doriți.
 

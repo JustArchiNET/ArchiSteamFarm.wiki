@@ -25,12 +25,12 @@ Kısacası Steam kartları, belirli bir oyuna sahip olduğunuzda almaya hak kaza
 
 Temel noktalar burada bir kez daha belirtilmiştir, çünkü insanlar genel olarak onlarla aynı fikirde olmak istemezler ve bunların sanki yokmuş gibi davranmayı tercih ederler:
 
-- **Herhangi bir kart düşüşüne hak kazanabilmek için Steam hesabınızda oyuna sahip olmanız gerekir. Aile paylaşımı kart hakkı vermez.**
+- **Herhangi bir kart düşüşüne hak kazanabilmek için Steam hesabınızda oyuna sahip olmanız gerekir. Family sharing is not ownership and doesn't count.**
 - **Oyununuz şu şekilde işaretlenemiyor: [özel](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966)ASF, çiftçilik sırasında bu tür oyunları otomatik olarak atlayacaktır.**
 - **Oyuna sonsuz bir çiftçilik yapamazsınız, her oyunda sabit sayıda kart düşüşü vardır. Bütün kartları düşürdüğünüzde (tam setin yaklaşık yarısı), oyuna artık çiftçilik yapamazsınız. Aldığınız kartlara ne olduğunu satıp satmadığınız, takas edip etmediğiniz, üretip üretmediğiniz veya unuttuğunuz önemli değil, kart düşüşleriniz bittiğinde çiftçilik biter.**
 - **F2P oyunlarından hiç para harcamadan kart düşüremezsiniz. Bu, Team Fortress 2 veya Dota 2 gibi kalıcı olarak F2P oyunları anlamına gelir. F2P oyunlarına sahip olmak size kart düşürme hakkı vermez.**
-- **Sahip olunan oyunlardan bağımsız olarak [sınırlı hesaba](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A) sahipseniz kart düşüremezsiniz. Geçmişte mümkündü, ancak artık mümkün değil.**
-- **Bir promosyon sırasında ücretsiz olarak edindiğiniz ücretli oyunlar, mağaza sayfasında ne görüntülendiğine bakılmaksızın kart düşmeleri için uygun değildir. Geçmişte mümkündü, ancak artık mümkün değil.**
+- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games and their method of activation.**
+- **Bir promosyon sırasında ücretsiz olarak edindiğiniz ücretli oyunlar, mağaza sayfasında ne görüntülendiğine bakılmaksızın kart düşmeleri için uygun değildir.**
 
 Gördüğünüz gibi, satın aldığınız bir oyunu veya para yatırdığınız F2P oyununu oynadığınız için Steam kartları size verilir. Böyle bir oyunu yeterince uzun süre oynarsanız, o oyun için tüm kartlar sonunda envanterinize düşecek ve bir rozeti tamamlamanızı (setin kalan yarısını aldıktan sonra), satmanızı veya başka ne isterseniz yapmanızı mümkün kılacaktır.
 

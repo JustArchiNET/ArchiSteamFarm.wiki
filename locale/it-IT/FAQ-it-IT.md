@@ -25,12 +25,12 @@ In breve, le carte di Steam sono oggetti raccoglibili che sei idoneo a ricevere 
 
 I punti fondamentali sono ribaditi in questa sede, perché le persone in generale non vogliono essere d'accordo con loro e preferiscono fingere che quelli non esistano:
 
-- **Devi possedere il gioco sul tuo profilo di Steam per essere idoneo a ricevere ogni carta da esso. La condivisione familiare non conta.**
+- **Devi possedere il gioco sul tuo profilo di Steam per essere idoneo a ricevere ogni carta da esso. La condivisione familiare non è proprietà e non conta.**
 - **Il tuo gioco non può essere contrassegnato come [privato](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF salterà automaticamente tali giochi durante l'agricoltura.**
 - **Non puoi farmare infinitamente il gioco, ogni gioco ha un numero fisso di carte ottenibili. Una volta caduti tutti (circa la metà del set completo), il gioco non è più un candidato per l'agricoltura. Non importa che tu abbia venduto, scambiato, creato o dimenticato cosa sia successo a quelle carte che hai ottenuto, una volta finite le carte ottenibili, il gioco è finito.**
 - **Non puoi ottenere carte dai giochi F2P senza spendere denaro in essi. Questo significa permanentemente F2P giochi come Team Fortress 2 o Dota 2. Possedere i giochi F2P non ti concede gocce di carte.**
-- **Non puoi ottenere carte su [profili limitati](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indipendentemente dai giochi posseduti. Era possibile in passato, ma non è più il caso.**
-- **I giochi a pagamento che hai ottenuto gratuitamente durante una promozione non possono essere allevati per gocce di carte, indipendentemente da ciò che viene visualizzato nella pagina del negozio. Era possibile in passato, ma non è più il caso.**
+- **Non puoi rilasciare carte su un account [limitato](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indipendentemente dai giochi di proprietà e dal loro metodo di attivazione.**
+- **I giochi a pagamento che hai ottenuto gratuitamente durante una promozione non possono essere allevati per gocce di carte, indipendentemente da ciò che viene visualizzato nella pagina del negozio.**
 
 Quindi, come puoi vedere, le carte di Steam ti sono assegnate giocando un gioco che hai comprato, o un gioco F2P in cui hai speso soldi. Se giochi abbastanza a lungo a tale gioco, tutte le carte per quel gioco andranno nel tuo inventario, rendendoti possibile di completare un distintivo (dopo aver ottenuto metà del mazzo), venderle o fare qualsiasi altra cosa tu voglia.
 

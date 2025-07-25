@@ -25,12 +25,12 @@ En bref, les cartes Steam sont des objets de collection auxquels vous êtes admi
 
 Les points de base sont à nouveau déclarés ici, parce que les gens en général ne veulent pas être d'accord avec eux et préfèrent faire semblant qu'ils n'existent pas:
 
-- **Vous devez posséder le jeu sur votre compte Steam afin d'être éligible pour tous les gouttes de cartes. Le partage familial ne compte pas.**
+- **Vous devez posséder le jeu sur votre compte Steam afin d'être éligible pour tous les gouttes de cartes. Le partage familial n'est pas la propriété et ne compte pas.**
 - **Votre jeu ne peut pas être marqué comme [privé](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966). ASF ignorera automatiquement de tels jeux pendant la fermeture.**
 - **Vous ne pouvez pas terminer le jeu à l'infini, chaque jeu a un nombre fixe de cartes. Une fois que vous les avez tous lâchés (environ la moitié de l'ensemble complet), le jeu n'est plus un candidat à l'agriculture. Peu importe que vous ayez vendu, échangé, fabriqué ou oublié ce qui est arrivé à ces cartes que vous avez obtenues, une fois que vous avez épuisé les gouttes de cartes, le jeu est terminé.**
 - **Vous ne pouvez pas déposer de cartes dans les jeux F2P sans dépenser de l'argent dedans. Cela signifie des jeux F2P en permanence comme Team Fortress 2 ou Dota 2. Posséder des jeux F2P ne vous accorde pas de cartes en goutte.**
-- **Vous ne pouvez pas déposer de cartes sur un compte [limité](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indépendamment des jeux détenus. C'était possible dans le passé, mais ce n'est plus le cas.**
-- **Les jeux payants que vous avez obtenus gratuitement pendant une promotion ne peuvent pas être cultivés pour des gouttes de cartes, peu importe ce qui est affiché sur la page du magasin. C'était possible dans le passé, mais ce n'est plus le cas.**
+- **Vous ne pouvez pas déposer de cartes sur un compte [limité](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), indépendamment des jeux possédés et de leur méthode d'activation.**
+- **Les jeux payants que vous avez obtenus gratuitement pendant une promotion ne peuvent pas être cultivés pour des gouttes de cartes, peu importe ce qui est affiché sur la page du magasin.**
 
 Comme vous pouvez le voir, les cartes Steam vous sont attribuées pour avoir joué à un jeu que vous avez acheté, ou jeu F2P dans lequel vous avez mis de l'argent. Si vous jouez suffisamment longtemps à ce jeu, toutes les cartes de ce jeu finiront par tomber dans votre inventaire, vous permettant de compléter un badge (après avoir obtenu la moitié restante de l'ensemble), de les vendre ou de faire ce que vous voulez.
 

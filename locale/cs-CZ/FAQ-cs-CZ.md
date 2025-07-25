@@ -25,12 +25,12 @@ Ve zkratce, Steam karty jsou sbíratelné položky, které můžete získat při
 
 Zde jsou opět uvedeny hlavní body, protože lidé obecně s nimi nechtějí souhlasit a raději předstírají, že tito lidé neexistují:
 
-- **Musíte být vlastníkem hry, abyste byl způsobilý pro získání karet. Rodinné sdílení se nepočítá.**
+- **Musíte být vlastníkem hry, abyste byl způsobilý pro získání karet. Rodinné sdílení není vlastnictví a nepočítá.**
 - **Vaše hra nemůže být označena jako [soukromý](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF bude během farmování automaticky přeskočit.**
 - **Nemůžete farmit hru donekonečna, každá hra má pevně stanovený počet karet, který lze získat. Jakmile opustíte všechny (přibližně polovina celé sady), hra již není kandidátem na zemědělství. Nezáleží na tom, zda jste prodali, obchodovali, vyrobili nebo zapomněli, co se stalo s kartami, které jste obdrželi, jakmile dojdete z karet, hra je dokončena.**
 - **Z F2P her nelze stahovat karty bez utrácení peněz. To znamená trvale F2P hry jako Team Fortress 2 nebo Dota 2. Vlastnictví F2P her vám neumožňuje karetní kapky.**
-- **Na [omezených účtech](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)nelze upustit karty bez ohledu na vlastněné hry. Bylo to možné v minulosti, ale už tomu tak není.**
-- **Placené hry, které jste získali zdarma během akce nemůže být farmové pro karetní kapky, bez ohledu na to, co se zobrazí na stránce obchodu. Bylo to možné v minulosti, ale už tomu tak není.**
+- **Na [omezených účtech](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)nemůžete ukládat karty bez ohledu na vlastněné hry a způsob jejich aktivace.**
+- **Placené hry, které jste získali zdarma během akce nemůže být farmové pro karetní kapky, bez ohledu na to, co se zobrazí na stránce obchodu.**
 
 Jak vidíte, Steam karty jsou vám udělovány za hraní hry, kterou jste si koupili, nebo F2P hra, do které jste vložili peníze. Pokud hrajete takovou hru dostatečně dlouho, všechny karty pro tuto hru se nakonec propadnou do tvého inventáře, můžete vyplnit odznak (po získání zbývající poloviny sady), prodat je, nebo dělat cokoliv jiného chcete.
 

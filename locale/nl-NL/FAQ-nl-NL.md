@@ -25,12 +25,12 @@ Kortom: Steamkaarten zijn verzamelbare items waar je voor in aanmerking komt wan
 
 Kernpunten worden hier nogmaals naar voren gebracht. omdat mensen het in het algemeen niet met hen eens willen zijn en liever doen alsof die niet bestaan:
 
-- **U moet het spel bezitten op uw Steam account om in aanmerking te komen voor elke kaart die het gebruikt. Familiesamenwerking telt niet mee.**
+- **U moet het spel bezitten op uw Steam account om in aanmerking te komen voor elke kaart die het gebruikt. Gezinsdelen is geen eigendom en telt niet.**
 - **Je spel kan niet worden gemarkeerd als [privé](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF zal deze spellen automatisch overslaan tijdens het boerenbedrijf.**
 - **Je kunt het spel niet oneindig bewerken, elk spel heeft een vast aantal kaartjes. Zodra je ze allemaal hebt laten vallen (ongeveer de helft van de volledige set), is het spel geen kandidaat meer voor het boerenbedrijf. Het maakt niet uit of je hebt verkocht, verhandeld, vervaardigd of vergeten wat er is gebeurd met de kaarten die je hebt gekregen, zodra je geen kaart meer hebt, is het spel klaar.**
 - **Je kunt geen kaarten uit F2P-spellen laten vallen zonder er geld in uit te geven. Dit betekent permanent F2P spellen zoals Team Fortress 2 of Dota 2. Het bezit van F2P spellen geeft je geen kaartjes.**
-- **Je kunt geen kaarten laten vallen op [beperkte accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), ongeacht je eigen spellen. Dat was in het verleden mogelijk, maar dat is niet meer het geval.**
-- **Betaalde spellen die je gratis hebt gekregen tijdens een kortingsactie kunnen niet worden gekookt door kaart druppels, ongeacht wat er wordt weergegeven op de winkelpagina. Dat was in het verleden mogelijk, maar dat is niet meer het geval.**
+- **Je kunt geen kaarten laten vallen op [beperkte accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), ongeacht eigen games en hun activatiemethode.**
+- **Betaalde spellen die je gratis hebt gekregen tijdens een kortingsactie kunnen niet worden gekookt door kaart druppels, ongeacht wat er wordt weergegeven op de winkelpagina.**
 
 Zo ziet je dat, Steam-kaarten worden uitgereikt voor het spelen van een spel dat je gekocht hebt. of het F2P-spel waar je geld in hebt gestoken. Als je dit spel lang genoeg speelt, zullen alle kaarten voor dat spel uiteindelijk in je inventaris komen te staan, maak het mogelijk om een badge in te vullen (na de resterende helft van de set te hebben ontvangen), deze te verkopen of te doen wat je maar wilt.
 

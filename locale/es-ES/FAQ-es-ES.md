@@ -25,12 +25,12 @@ En resumen, los cromos de Steam son artículos coleccionables para los que eres 
 
 Los puntos principales se repiten aquí, porque las personas generalmente no quieren aceptarlos y prefieren pretender que no existen:
 
-- **Necesitas poseer el juego en tu cuenta de Steam para poder obtener cromos de él. El préstamo familiar no cuenta.**
+- **Necesitas poseer el juego en tu cuenta de Steam para poder obtener cromos de él. Compartir con la familia no es propiedad y no cuenta.**
 - **Tu juego no puede estar marcado como [privado](https://help.steampowered.com/es/faqs/view/1150-C06F-4D62-4966), ASF omitirá automáticamente dichos juegos durante la recolección.**
 - **No puedes recolectar el juego infinitamente, cada juego tiene un número fijo de cromos a obtener. Una vez que obtienes todos (alrededor de la mitad del set completo), el juego ya no es candidato para recolección. No importa si has vendido, intercambiado, fabricado u olvidado lo que ocurrió con los cromos que obtuviste, una vez que te quedas sin cromos obtenibles, el juego se acabó.**
 - **No puedes obtener cromos de juegos F2P sin gastar dinero en ellos. Esto significa juegos permanentemente F2P como Team Fortress 2 o Dota 2. Poseer juegos F2P no te otorga cromos obtenibles.**
-- **No puedes obtener cromos en [cuentas limitadas](https://help.steampowered.com/es/faqs/view/71D3-35C2-AD96-AA3A), independientemente de los juegos poseídos. Antes era posible, para ya no es el caso.**
-- **Los juegos de paga que obtengas gratis durante una promoción no pueden ser recolectados para obtener cromos, independientemente de lo que se muestre en la página de la tienda. Antes era posible, para ya no es el caso.**
+- **No puedes obtener cromos en [cuentas limitadas](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), independientemente de los juegos que posea y su método de activación.**
+- **Los juegos de paga que obtengas gratis durante una promoción no pueden ser recolectados para obtener cromos, independientemente de lo que se muestre en la página de la tienda.**
 
 Como puedes ver, los cromos de Steam te son otorgados por jugar un juego que compraste, o un juego F2P en el que has gastado dinero. Si juegas dicho juego lo suficiente, todos los cromos terminarán apareciendo en tu inventario, haciendo posible que completes una insignia (después de obtener la mitad restante del set), los vendas, o hagas lo que quieras.
 

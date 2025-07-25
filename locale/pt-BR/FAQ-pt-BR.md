@@ -25,12 +25,12 @@ Em resumo, as Cartas Colecionáveis são itens que você obtém ao jogar certos 
 
 Os pontos principais são apresentados aqui novamente, pois geralmente as pessoas não querem concordar com eles e preferem fingir que eles não existem:
 
-- **Você precisa ter o jogo na sua Biblioteca Steam para ser elegível a ganhar cartas dele. Compartilhamento de biblioteca não conta.**
+- **Você precisa ter o jogo na sua Biblioteca Steam para ser elegível a ganhar cartas dele. O compartilhamento de biblioteca não é propriedade e não conta.**
 - **Seu jogo não pode estart marcado como [privado](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), o ASF automaticamente ignorará esses jogos durante a coleta de cartas.**
 - **Você não pode coletar de um jogo infinitamente, cada jogo tem um número fixo de cartas. Quando você terminar de coletar todas elas (cerca de metade do conjunto completo), o jogo não dará mais cartas. Não importa se você vendeu, trocou, criou insígnias ou esqueceu o que aconteceu com as cartas que você obteve, assim que acabarem as cartas disponíveis para determinado jogo. ele estará concluído.**
 - **Não é possível coletar cartas de jogos F2P (gratuitos para jogar) sem gastar nenhum dinheiro neles. Isso significa jogos permanentemente gratuitos como Team Fortress 2 ou Dota 2. Possuir jogos F2P não te garante cartas.**
-- **Você não pode coletar cartas em [contas limitadas](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), independentemente dos jogos possuídos. Isso foi possível no passado, mas não é mais o caso.**
-- **Jogos pagos que você obteve de graça durante alguma promoção não são legíveis para coleta de cartas, independente do que é mostrado na página da loja. Isso foi possível no passado, mas não é mais o caso.**
+- **Você não pode coletar cartas em [contas limitadas](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), independentemente dos jogos possuídos e do método de ativação.**
+- **Jogos pagos que você obteve de graça durante alguma promoção não são legíveis para coleta de cartas, independente do que é mostrado na página da loja.**
 
 Então, como você pode ver, Cartas Colecionáveis Steam são concedidas a você por jogar um jogo que você comprou, ou um jogo gratuito no qual você colocou dinheiro. Se você jogar tais jogos por tempo suficiente, todas as cartas para aquele jogo vão eventualmente aparecer no seu inventário, tornando possível que você complete uma insígnia (após obter a metade restante do jogo de cartas), venda-as, ou faça o que mais você quiser.
 

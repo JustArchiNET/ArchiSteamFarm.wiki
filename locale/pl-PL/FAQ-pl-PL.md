@@ -25,12 +25,12 @@ Krótko mówiąc, karty Steam są kolekcjonowania przedmiotów, które możesz s
 
 Tutaj ponownie podano główne punkty. ponieważ ludzie na ogół nie chcą się z nimi zgadzać i wolą udawać, że nie istnieją:
 
-- **Musisz posiadać grę na swoim koncie Steam, aby móc korzystać z jakichkolwiek kropli karty. Nie liczy się udostępnianie rodziny.**
+- **Musisz posiadać grę na swoim koncie Steam, aby móc korzystać z jakichkolwiek kropli karty. Udostępnianie rodziny nie jest właścicielem i nie liczy się.**
 - **Twoja gra nie może być oznaczona jako [prywatny](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF automatycznie pominnie takie gry podczas rolnictwa.**
 - **Nie możesz prowadzić hodowli gry w nieskończoność, każda gra ma ustaloną liczbę kart do gry. Kiedy upuścisz wszystkie z nich (około połowy pełnego zestawu), gra nie jest już kandydatem do rolnictwa. Nie ma znaczenia, czy sprzedałeś, handlujesz, wykonałeś lub zapomniałeś co stało się z tymi kartami, które otrzymałeś, gdy skończysz z kartami kropkowymi, gra zostanie zakończona.**
 - **Nie możesz wyrzucać kart z gier F2P bez wydawania w nich pieniędzy. Oznacza to trwale gry F2P, takie jak Forteca Drużynowa 2 lub Dota 2. Posiadanie gier F2P nie daje Ci kart spadkowych.**
-- **Nie możesz wyrzucać kart do [limitowanych kont](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), bez względu na posiadane gry. Było to możliwe w przeszłości, ale już tak się nie stało.**
-- **Płatne gry, które otrzymałeś za darmo podczas promocji, nie mogą być uprawiane na krople kart, niezależnie od tego, co jest wyświetlane na stronie sklepu. Było to możliwe w przeszłości, ale już tak się nie stało.**
+- **Nie możesz wyrzucać kart do [limitowanych kont](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), niezależnie od posiadanych gier i sposobu ich aktywacji.**
+- **Płatne gry, które otrzymałeś za darmo podczas promocji, nie mogą być uprawiane na krople kart, niezależnie od tego, co jest wyświetlane na stronie sklepu.**
 
 Jak widzisz, karty Steam są przyznawane za grę którą kupiłeś, lub Gra F2P, na którą przeznaczyłeś pieniądze. Jeśli zagrasz wystarczająco długo w grę, wszystkie karty dla tej gry zostaną ostatecznie wyrzucone do twojego ekwipunku, umożliwia ukończenie odznaki (po otrzymaniu pozostałej połowy zestawu), sprzedaj je lub zrób cokolwiek innego.
 

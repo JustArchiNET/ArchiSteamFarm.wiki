@@ -25,12 +25,12 @@ Kort sagt, Steam-kort er samlbare objekter som du kvalifiserer for når du eier 
 
 Kjernepunkter oppgis igjen her fordi folk generelt ikke vil godta dem og foretrekker å late som at de ikke finnes:
 
-- **Du må eie spillet på Steam-kontoen din for å kunne motta kortslipp fra den. Familiedeling teller ikke.**
+- **Du må eie spillet på Steam-kontoen din for å kunne motta kortslipp fra den. Familiedeling eier ikke og teller ikke.**
 - **Spillet ditt kan ikke merkes som [privat](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF vil automatisk hoppe over slike partier under farmen.**
 - **Du kan ikke bruke spillet uendelig, alle spill har fikset antall kort. Når du slipper alle disse (rundt halvparten av fullt sett), er spillet ikke en kandidat til oppdrett lenger. Det spiller ingen rolle om du har solgt, lagd eller glemt hva som har skjedd med kortene du har skaffet, Når du går tom for kortdroper, er spillet ferdig.**
 - **Du kan ikke slippe kort fra F2P-spill uten å bruke noen penger på dem. Dette betyr permanent F2P-spill som Team Fortress 2 eller Dota 2. Eier av F2P-spill gir ikke oppgavelapper til deg.**
-- **Du kan ikke slippe oppgavelapper på [begrenset konto](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), uavhengig av egne spill. Det var mulig tidligere, men det er ikke lenger tilfelle.**
-- **Betalt spill du har fått gratis under en kampanje kan ikke kjøpes av kortslipp, uansett hva som vises på butikksiden. Det var mulig tidligere, men det er ikke lenger tilfelle.**
+- **Du kan ikke slippe oppgavelapper på [begrenset konto](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), uavhengig av egne spill og deres aktiveringsmetode.**
+- **Betalt spill du har fått gratis under en kampanje kan ikke kjøpes av kortslipp, uansett hva som vises på butikksiden.**
 
 SÃ¥ som du kan se, blir Steam-kort tildelt deg for Ã¥ spille et spill du kjøpte eller F2P-spill du setter penger til. Hvis du spiller et slikt spill lenge nok, vil alle kort for det spillet til slutt droppe inventaret ditt. om du gjør det mulig å fullføre et merke (etter å ha fått igjen halvdelen av settet), selg dem eller gjør alt det du vil.
 

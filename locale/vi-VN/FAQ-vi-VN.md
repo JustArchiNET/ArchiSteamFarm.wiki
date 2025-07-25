@@ -25,12 +25,12 @@ Nói ngắn gọn, thẻ Steam là vật dụng thu thập được khi bạn đ
 
 Những điểm chính lại được nhắc lại ở đây, vì mọi người nói chung không muốn đồng ý với chúng và thích coi chúng như không có tồn tại:
 
-- **Bạn cần sở hữu trò chơi trên tài khoản Steam của bạn để có điều kiện cho thẻ bất kỳ nào rớt từ nó. Chế độ Chia sẻ gia đình sẽ không tính.**
+- **Bạn cần sở hữu trò chơi trên tài khoản Steam của bạn để có điều kiện cho thẻ bất kỳ nào rớt từ nó. Family sharing is not ownership and doesn't count.**
 - **Trò chơi của bạn không thể được đánh dấu là [riêng tư](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF sẽ tự động bỏ qua trò chơi đã đánh dấu như vậy trong khi cày.**
 - **Bạn không thể cày trò chơi một cách vô tận được, mọi trò chơi đều có một số lượng thẻ rơi nhất định. Một khi bạn đã làm rớt hết tất cả thẻ (khoảng một nửa số thẻ của bộ thẻ đầy đủ), trò chơi sẽ không nằm trong phần khả năng có thể cày được nữa. Không quan trọng việc bạn đã bán, đổi, chế tạo hoặc quên mất chuyện gì đã xảy ra với những thẻ bạn đã nhận được, khi bạn đã hết lần rớt thẻ rồi, thì trò chơi đã được cày hết.**
 - **Bạn không thể làm rơi thẻ từ trò chơi F2P (miễn phí để chơi) mà không tiêu tiền vào chúng. Đây có nghĩa là những trò chơi miễn phí vĩnh viễn như Team Fortress 2 hay Dota 2. Sỡ hữu trò chơi miễn phí sẽ không cho bạn lần rớt thẻ nào cả.**
-- **Bạn không thể làm rơi thẻ trên [tài khoản bị giới hạn](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), dù bất kể trò chơi nào bạn sở hữu đi chăng nữa. Việc này có khả thi trước đó, nhưng giờ nó không còn có thể làm được nữa.**
-- **Trò chơi trả phí mà bạn đã nhận được miên phí trong khi có khuyến mãi không thể cày để rơi thẻ được, dù bất kể những thứ gì được hiển thị trên trang cửa hàng đi chăng nữa. Việc này có khả thi trước đó, nhưng giờ nó không còn có thể làm được nữa.**
+- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games and their method of activation.**
+- **Trò chơi trả phí mà bạn đã nhận được miên phí trong khi có khuyến mãi không thể cày để rơi thẻ được, dù bất kể những thứ gì được hiển thị trên trang cửa hàng đi chăng nữa.**
 
 Vậy như bạn thấy đấy, thẻ Steam được thưởng cho bạn khi bạn chơi trò chơi mà bạn đã mua, hoặc trò chơi miễn phí mà bạn đã bỏ tiền vào chúng. If you play such game long enough, all cards for that game will eventually drop to your inventory, making it possible for you to complete a badge (after obtaining the remaining half of the set), sell them, or do whatever else you want.
 

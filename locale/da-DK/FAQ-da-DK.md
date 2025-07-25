@@ -25,12 +25,12 @@ Kort sagt er Steam-kort samlerobjekter, som du er berettiget til, når du ejer e
 
 Her er der endnu en gang nævnt kernepunkter. fordi folk generelt ikke ønsker at være enige med dem og foretrækker at foregive, at de ikke eksisterer:
 
-- **Du skal eje spillet på din Steam-konto for at være berettiget til eventuelle kortfald fra den. Familiedeling tæller ikke.**
+- **Du skal eje spillet på din Steam-konto for at være berettiget til eventuelle kortfald fra den. Familiedeling er ikke ejerskab og tæller ikke.**
 - **Dit spil kan ikke markeres som [privat](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF vil automatisk springe sådanne spil over under opdræt.**
 - **Du kan ikke drive spillet uendeligt, hvert spil har fast antal kort dråber. Når du droppe dem alle (omkring en halv af det fulde sæt), spillet er ikke en kandidat til landbrug længere. Det er ligegyldigt, om du har solgt, handlet, udformet eller glemt, hvad der skete med de kort, du har opnået, når du løber tør for kort dråber, er spillet færdig.**
 - **Du kan ikke droppe kort fra F2P-spil uden at bruge penge på dem. Dette betyder permanent F2P spil som Team Fortress 2 eller Dota 2. Ejeren af F2P-spil giver dig ikke kortdråber.**
-- **Du kan ikke droppe kort på [begrænsede konti](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)uanset ejede spil. Det var muligt i fortiden, men det er ikke længere tilfældet.**
-- **Betalt spil, som du har opnået gratis under en kampagne kan ikke opdrættes for kort drops, uanset hvad der vises på butikken side. Det var muligt i fortiden, men det er ikke længere tilfældet.**
+- **Du kan ikke droppe kort på [begrænsede konti](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)uanset ejede spil og deres metode til aktivering.**
+- **Betalt spil, som du har opnået gratis under en kampagne kan ikke opdrættes for kort drops, uanset hvad der vises på butikken side.**
 
 Så som du kan se, bliver Steam-kort tildelt dig for at spille et spil, du købte, eller F2P spil, som du har lagt penge i. Hvis du spiller sådan spil længe nok, vil alle kort til dette spil i sidste ende falde til din beholdning, gør det muligt for dig at fuldføre et badge (efter at have fået den resterende halvdel af sættet), sælge dem, eller gøre hvad som helst du vil.
 
