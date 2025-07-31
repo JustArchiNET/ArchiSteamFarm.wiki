@@ -78,7 +78,7 @@ Diese undokumentierte Eigenschaft ist für ASF von großer Bedeutung, da sie die
 
 ### [`gcTrimCommitOnLowMemory`](https://learn.microsoft.com/de-de/dotnet/standard/garbage-collection/optimization-for-shared-web-hosting)
 
-> Wenn wir die Einstellung vorgenommen haben, trimmen wir den verpflichteten „Raum“ aggressiver für das flüchtige Segment. Dies wird verwendet, um viele Instanzen von Serverprozessen auszuführen, bei denen sie so wenig Speicher wie möglich gebunden halten möchten.
+> Wenn wir die Einstellung vorgenommen haben, trimmen wir den verpflichteten „Raum“ aggressiver für das kurzlebige Segment. Dies wird verwendet, um viele Instanzen von Serverprozessen auszuführen, bei denen sie so wenig Speicher wie möglich gebunden halten möchten.
 
 Dies bietet kleine Verbesserung(en), kann aber GC noch aggressiver machen, wenn das System wenig Speicher hat, insbesondere für ASF, welche Threadpool-Aufgaben stark nutzt.
 
