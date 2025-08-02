@@ -1,6 +1,6 @@
-# Arka Plan Oyunları Kurtarıcı
+# Arka Planda Oyun Etkinleştirme
 
-Arka Plan Oyunları Kurtarıcı, belirli bir dizi Steam CD-anahtarını (isimleriyle birlikte) arka planda kullanılmak üzere içe aktarmanızı sağlayan özel bir ASF özelliğidir. Bu özellikle, çok sayıda anahtarınız varsa ve tüm toplu işleminiz tamamlanmadan önce `RateLimited` **[durumunu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)** ulaşmayı garantilediyseniz kullanışlıdır.
+Arka Planda Oyun Etkinleştirme (BGR), belirlediğiniz Steam ürün anahtarlarını (oyun adlarıyla birlikte) arka planda otomatik olarak etkinleştirmek üzere içe aktarmanızı sağlayan, ASF'ye yerleşik özel bir özelliktir. Bu özellikle, çok sayıda anahtarınız varsa ve tüm toplu işleminiz tamamlanmadan önce `RateLimited` **[durumunu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)** ulaşmayı garantilediyseniz kullanışlıdır.
 
 Arkaplan oyunları kurtarıcısı, tek bir bot alanına sahip olacak şekilde yapılır, bu da `RedeemingPreferences`'dan yararlanmadığı anlamına gelir. Bu özellik, gerekirse, `redeem` **[komutu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** ile birlikte (veya bunun yerine) kullanılabilir.
 
@@ -12,7 +12,7 @@ Arkaplan oyunları kurtarıcısı, tek bir bot alanına sahip olacak şekilde ya
 
 ### Dosya
 
-ASF, kendi `yapılandırma` dizininde `BotName.keys` adlı bir dosyayı, `BotName` botunuzun adı olduğunu görecektir. Bu dosya, her biri bir tab karakteriyle ayrılmış ve bir sonraki girdiyi belirtmek için yeni bir satırla biten, oyun adıyla birlikte CD anahtarının sabit bir yapısına sahiptir. Birden fazla tab kullanılıyorsa, ilk girdi oyunun adı, son girdi bir CD anahtarı olarak kabul edilir ve aradaki her şey yok sayılır. Örneğin:
+ASF, kendi `yapılandırma` dizininde `BotName.keys` adlı bir dosyayı, `BotName` botunuzun adı olduğunu görecektir. Bu dosya, her bir girdinin yeni bir satırla ayrıldığı ve oyun adı ile ürün anahtarının arasında bir sekme (tab) karakteri bulunan sabit bir yapıya sahiptir. Eğer bir satırda birden fazla sekme kullanılırsa, ilk metin oyun adı, son metin ise ürün anahtarı olarak kabul edilir ve aradaki her şey göz ardı edilir. Örneğin:
 
 ```text
 POSTAL 2    ABCDE-EFGHJ-IJKLM
@@ -21,7 +21,7 @@ A Week of Circus Terror POIUY-KJHGD-QWERT
 Terraria    ThisIsIgnored   ThisIsIgnoredToo    ZXCVB-ASDFG-QWERT
 ```
 
-Alternatif olarak, sadece anahtar formatını da kullanabilirsiniz (her giriş arasında yeni bir satırla). Bu durumda ASF, doğru ismi doldurmak için Steam'in yanıtını (mümkünse) kullanacaktır. Herhangi bir tür anahtar etiketlemesi için anahtarlarınıza kendiniz isim vermenizi öneririz, çünkü Steam'de kullanılan paketler etkinleştirilen oyunların mantığını takip etmek zorunda değildir, bu yüzden geliştiricinin ne koyduğuna bağlı olarak doğru oyun isimlerini, özel paket isimlerini (örneğin Humble Indie Bundle 18) veya tamamen yanlış ve potansiyel olarak kötü amaçlı isimleri (örneğin Half-Life 4) görebilirsiniz.
+Alternatif olarak, yalnızca ürün anahtarlarını içeren bir format da kullanabilirsiniz (her anahtar yine yeni bir satırda olmalıdır). Bu durumda ASF, doğru ismi doldurmak için Steam'in yanıtını (mümkünse) kullanacaktır. Steam'de etkinleştirilen paketlerin, içerdikleri oyunların adlarıyla mantıksal bir bütünlük taşıması gerekmediğinden, anahtarlarınızı isimlendirmenizi öneririz. Geliştiricinin tanımladığı isme bağlı olarak doğru oyun adları, özel paket adları (ör. Humble Indie Bundle 18) ve hatta tamamen yanlış veya kötü niyetli adlar (ör. Half-Life 4) görebilirsiniz.
 
 ```text
 ABCDE-EFGHJ-IJKLM
@@ -30,40 +30,40 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Hangi biçime bağlı kalmaya karar vermiş olursanız olun, ASF, bot başlangıcında veya daha sonra yürütme sırasında `keys` dosyanızı içe aktarır. Dosyanızın başarılı bir şekilde ayrıştırılmasından ve geçersiz girişlerin olası olarak atılmasından sonra, düzgün tespit edilen tüm oyunlar arka plan kuyruğuna eklenecek ve `BotName.keys` dosyasının kendisi `config` dizininden kaldırılacaktır.
+Hangi biçime bağlı kalmaya karar vermiş olursanız olun, ASF, bot başlangıcında veya daha sonra yürütme sırasında `keys` dosyanızı içe aktarır. Dosyanız başarıyla çözümlendikten ve olası geçersiz girişler atlandıktan sonra, doğru şekilde algılanan tüm oyunlar arka plan sırasına eklenecek ve `BotName.keys` dosyası `config` dizininden kaldırılacaktır.
 
 ### IPC
 
-Yukarıda belirtilen anahtar dosyasını kullanmanın yanı sıra, ASF ayrıca herhangi bir IPC aracı tarafından yürütülebilecek olan `GamesToRedeemInBackground` **[ASF API uç noktasını](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** da açığa çıkarır, ASF-ui da dahil olmak üzere. IPC kullanmak daha güçlü olabilir, çünkü özel bir ayırıcı kullanma gibi uygun ayrıştırmayı kendiniz yapabilirsiniz, veya tamamen kendi özelleştirilmiş anahtar yapınızı tanıtabilirsiniz.
+Yukarıda belirtilen anahtar dosyasını kullanmaya ek olarak ASF, ASF-UI da dahil olmak üzere herhangi bir IPC aracı tarafından yürütülebilen `GamesToRedeemInBackground` **[ASF API uç noktasını](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-tr-TR#asf-api)** da sunar. IPC kullanmak daha esnek bir yöntem olabilir, çünkü sekme karakterine bağlı kalmak yerine özel bir ayırıcı kullanmak veya tamamen kendi özelleştirilmiş anahtar yapınızı oluşturmak gibi işlemleri kendiniz yapabilirsiniz.
 
 ---
 
 ## Kuyruk
 
-Oyunlar başarıyla içe aktarıldığında, sıraya eklenirler. Bot, Steam ağına bağlı olduğu sürece ve kuyruk boş değilse ASF otomatik olarak arka plan kuyruğundan geçer. `RateLimited` ile sonuçlanmayan bir anahtar, `config` dizininde bir dosyaya düzgün bir şekilde yazılmış durumu ile birlikte kuyruktan kaldırılır - işlemde kullanılan bir anahtar ise (örneğin `NoDetail`, `BadActivationCode`, `DuplicateActivationCode`) `BotName.keys.used` veya aksi takdirde `BotName.keys.unused`. ASF, anahtarın Steam ağı tarafından anlamlı bir ad alması garanti edilmediği için kasıtlı olarak sağladığınız oyunun adını kullanır - bu şekilde, gerekirse/kullanmak isterseniz anahtarlarınızı özel adlar kullanarak etiketleyebilirsiniz.
+Oyunlar başarıyla içe aktarıldığında, sıraya eklenirler. Bot, Steam ağına bağlı olduğu sürece ve kuyruk boş değilse ASF otomatik olarak arka plan kuyruğundan geçer. Etkinleştirme denemesi `RateLimited` ile sonuçlanmayan bir anahtar, durumuna göre ilgili dosyaya yazılarak işlem sırasından kaldırılır. Eğer anahtar işlem sırasında kullanıldıysa (örneğin `NoDetail`, `BadActivationCode` veya `DuplicateActivationCode` gibi durumlarda) `BotName.keys.used` dosyasına, diğer durumlarda ise `BotName.keys.unused` dosyasına kaydedilir. Steam ağından her zaman anlamlı bir oyun adı dönmeyebileceği için ASF, kasıtlı olarak sizin sağladığınız oyun adını kullanır. Bu sayede, gerekirse anahtarlarınızı özel adlarla etiketleyebilirsiniz.
 
-İşlem sırasında hesabımız `RateLimited` durumuna ulaşırsa, kuyruk geçici olarak soğuma süresinin kaybolmasını beklemek için bir saat boyunca askıya alınır. Ardından, süreç kaldığı yerden devam eder, ta ki tüm kuyruk boşalana veya başka bir `RateLimited` oluşana kadar.
+İşlem sırasında hesabınız `RateLimited` durumuna takılırsa, bu bekleme süresinin geçmesi için işlem sırası bir saatliğine askıya alınır. Bu sürenin ardından, tüm sıra boşalana veya tekrar `RateLimited` durumuyla karşılaşılana kadar işlem kaldığı yerden devam eder.
 
 ---
 
 ## Örnek
 
-100 anahtarlık bir listeniz olduğunu varsayalım. Öncelikle ASF `config` dizininde yeni bir `BotunuzunAdı.keys.new` dosyası oluşturmalısınız. ASF'ye bu dosyayı oluşturulduğu anda almaması gerektiğini bildirmek için `.new` uzantısını ekledik (çünkü yeni boş dosya olduğundan, içe aktarmaya henüz hazır değil).
+100 anahtarlık bir listeniz olduğunu varsayalım. Öncelikle ASF'nin `config` dizininde `BotAdınız.keys.new` adında yeni bir dosya oluşturun. ASF'ye bu dosyayı oluşturulduğu anda almaması gerektiğini bildirmek için `.new` uzantısını ekledik (çünkü yeni boş dosya olduğundan, içe aktarmaya henüz hazır değil).
 
-Şimdi yeni dosyamızı açabilir ve 100 anahtar listemizi oraya kopyala-yapıştır yapabilirsiniz, gerekiyorsa formatı düzeltebilirsiniz. Düzeltilen `BotName.keys.new` dosyamız tam olarak 100 (veya 101, son yeni satır ile) satıra sahip olacak, her satır `GameName\tcd-key\n` yapısında olacak, burada `\t` tab karakteri ve `\n` yeni satırdır.
+Şimdi bu yeni dosyayı açıp 100 anahtarlık listenizi içine yapıştırabilir ve gerekirse formatı düzeltebilirsiniz. Düzeltmelerden sonra `BotAdınız.keys.new` dosyanız tam olarak 100 satırdan (veya son satırda da enter varsa 101) oluşacaktır. Her satır `OyunAdı\tÜrünAnahtarı\n` yapısında olmalıdır. Burada `\t` sekme (tab) karakterini, `\n` ise yeni satırı temsil eder.
 
-Şimdi bu dosyayı `BotName.keys.new`'den `BotName.keys`'e yeniden adlandırarak ASF'nin alması için hazır olduğunu belirtmeye hazırsınız. Bunu yaptığınız anda, ASF dosyayı otomatik olarak içe aktaracak (yeniden başlatmaya gerek kalmadan) ve ardından silerek tüm oyunlarımızın ayrıştırıldığını ve kuyruğa eklendiğini onaylayacaktır.
+Artık dosyayı `BotAdınız.keys.new` adından `BotAdınız.keys` olarak yeniden adlandırarak ASF'ye işleme hazır olduğunu bildirebilirsiniz. Bu işlemi yaptığınız anda ASF, yeniden başlatmaya gerek kalmadan dosyayı otomatik olarak içe aktaracak ve ardından silerek tüm oyunların çözümlenip işlem sırasına eklendiğini onaylayacaktır.
 
-`BotName.keys` dosyasını kullanmak yerine, IPC API uç noktasını da kullanabilirsiniz veya her ikisini birden kombin edebilirsiniz.
+`BotAdınız.keys` dosyasını kullanmak yerine IPC API uç noktasını da kullanabilir, hatta isterseniz ikisini birleştirebilirsiniz.
 
-Bir süre sonra, `BotName.keys.used` ve `BotName.keys.unused` dosyaları oluşturulacaktır. Bu dosyalar, kullanma sürecimizin sonuçlarını içerir. Örneğin, `BotName.keys.unused` dosyasını `BotName2.keys` dosyasına yeniden adlandırarak kullanılmayan anahtarlarımızı başka bir bot için gönderebilirsiniz, çünkü önceki bot bu anahtarları kullanmamıştır. Ya da kullanılmayan anahtarları başka bir dosyaya kopyala-yapıştır yaparak daha sonra kullanmak üzere saklayabilirsiniz, sizin tercihiniz. ASF kuyruğundan geçerken yeni girdilerin çıktı `used` ve `unused` dosyalarımıza ekleneceğini unutmayın, bu nedenle bunları kullanmadan önce kuyruğun tamamen boşalmasını beklemek önerilir. Bu dosyalara kuyruğun tamamen boşalmasından önce erişmeniz gerekiyorsa, öncelikle erişmek istediğiniz çıkış dosyasını başka bir dizine **taşımalı**, **ardından** ayrıştırmalısınız. Bunun nedeni, ASF'nin siz işinizi yaparken bazı yeni sonuçlar ekleyebilmesi ve bu durumun bazı anahtarların kaybına yol açabilmesidir; örneğin, içinde 3 anahtar olan bir dosyayı okuyup ardından silerseniz, ASF'nin bu arada kaldırdığınız dosyaya 4 anahtar daha eklemiş olmasını tamamen kaçırabilirsiniz. Bu dosyalara erişmek istiyorsanız, onları ASF `config` dizininden başka bir yere taşıyarak bunu yapmalısınız, örneğin yeniden adlandırarak.
+Bir süre sonra `BotAdınız.keys.used` (kullanılmış) ve `BotAdınız.keys.unused` (kullanılmamış) dosyaları oluşturulacaktır. Bu dosyalar, etkinleştirme sürecinin sonuçlarını içerir. Örneğin, `BotAdınız.keys.unused` dosyasını `Bot2Adı.keys` olarak yeniden adlandırabilir ve bu kullanılmamış anahtarları başka bir botunuz için işleme sokabilirsiniz. Veya kullanılmamış anahtarları başka bir dosyaya kopyalayıp daha sonra kullanmak üzere saklayabilirsiniz, tercih sizin. Unutmayın, ASF işlem sırasını yürüttükçe `used` ve `unused` dosyalarına yeni girişler eklenebilir. Bu nedenle, bu dosyaları kullanmadan önce işlem sırasının tamamen boşalmasını beklemeniz önerilir. Eğer işlem sırası tamamen boşalmadan bu dosyalara erişmeniz gerekiyorsa, önce erişmek istediğiniz çıktı dosyasını başka bir dizine **taşımalı**, **ardından** işlemelisiniz. Bunun nedeni, siz dosya üzerinde çalışırken ASF'nin yeni sonuçlar eklemeye devam edebilmesidir. Örneğin, içinde 3 anahtar olan bir dosyayı okuduktan sonra silerseniz, bu sırada ASF'nin sildiğiniz dosyaya 4 yeni anahtar daha eklediğini fark etmeyebilir ve veri kaybına neden olabilirsiniz. Bu dosyalara erişmek istiyorsanız, okumadan önce onları (örneğin yeniden adlandırarak) ASF'nin `config` dizininden taşıdığınızdan emin olun.
 
-Kuyruğumuzda bazı oyunlar varken, yukarıdaki adımları tekrarlayarak içe aktarma için ekstra oyunlar eklemek de mümkündür. ASF, ekstra girdilerimizi mevcut kuyrukla düzgün bir şekilde ekleyip sonunda işlem yapacaktır.
+İşlem sırasında mevcut bir sıra varken bile yukarıdaki adımları tekrarlayarak içe aktarmak için yeni oyunlar ekleyebilirsiniz. ASF, bu yeni girişleri mevcut işlem sırasına düzgün bir şekilde ekleyecek ve zamanı geldiğinde onları da işleyecektir.
 
 ---
 
 ## Notlar
 
-Arka plan anahtar kurtarıcı, altında `OrderedDictionary` kullanır, bu da CD-anahtarlarınızın dosyada belirtildiği sırayı koruyacağı anlamına gelir (veya IPC API çağrısı). Bu, belirli bir CD-anahtarının yalnızca yukarıda listelenen CD-anahtarlarına doğrudan bağımlılığı olabileceği anlamına gelir, ancak aşağıdakilere değil. Örneğin, `G` oyununu önce etkinleştirmeyi gerektiren `D` DLC'sine sahipseniz, `G` oyununun CD-anahtarı **her zaman** `D` DLC'sinden önce eklenmelidir. Aynı şekilde, `D` DLC'si `A`, `B` ve `C` üzerine bağımlılıklara sahipse, bunların tümü önce eklenmelidir (kendi bağımlılık
+Arka Planda Oyun Etkinleştirme özelliği, altyapıda `OrderedDictionary` kullanır. Bu, ürün anahtarlarınızın dosyada (veya IPC API çağrısında) belirttiğiniz sırayla işleneceği anlamına gelir. Bu, bir ürün anahtarının yalnızca kendisinden önce listelenen anahtarlara bağımlı olabileceği (ancak sonrakilere olamayacağı) bir liste sağlamanız gerektiği anlamına gelir. Örneğin, etkinleştirilmesi için `G` oyununa ihtiyaç duyan bir `D` DLC'niz varsa, `G` oyununun ürün anahtarı **her zaman** `D` DLC'sinin ürün anahtarından önce listede yer almalıdır. Benzer şekilde, eğer `D` DLC'si `A`, `B` ve `C` oyunlarına bağımlıysa, bu üç oyunun anahtarı da (kendi aralarında bir bağımlılıkları yoksa herhangi bir sırada) `D` DLC'sinden önce gelmelidir.
 
-Yukarıdaki şemayı takip etmemek, hesabınızın tüm kuyruğunu geçtikten sonra etkinleştirilmesi uygun olsa bile, `DoesNotOwnRequiredApp` ile `DLC'nizin etkinleştirilmemesiyle` sonuçlanacaktır. Bunu önlemek istiyorsanız, kuyrukta her zaman temel oyundan sonra DLC'nin eklenmesini sağlamalısınız.
+Yukarıdaki sıralama şemasına uymazsanız, hesabınız tüm sırayı tamamladıktan sonra DLC'yi etkinleştirmeye uygun hale gelecek olsa bile, DLC'niz `DoesNotOwnRequiredApp` (Gerekli Oyuna Sahip Değil) hatasıyla etkinleştirilemeyecektir. Bu durumu önlemek için, DLC anahtarının her zaman ana oyundan sonra işlem sırasına eklendiğinden emin olmalısınız.
