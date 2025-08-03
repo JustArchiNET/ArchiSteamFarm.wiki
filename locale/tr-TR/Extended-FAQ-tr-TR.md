@@ -1,56 +1,56 @@
 # Kapsamlı SSS
 
-Kapsamlı SSS bölümümüz, aklınıza gelebilecek daha az yaygın soru ve cevapları kapsamaktadır. Daha yaygın konular için lütfen bunun yerine **[temel SSS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** bölümümüzü ziyaret edin.
+Kapsamlı SSS bölümümüz, aklınıza gelebilecek daha az yaygın olan bazı soru ve cevapları kapsar. Daha genel konular için lütfen bunun yerine **[temel SSS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-tr-TR)** sayfamızı ziyaret edin.
 
 ---
 
-### ASF'yi kim kurdu?
+### ASF'yi kim yarattı?
 
-ASF, Ekim 2015 tarihinde **[Archi](https://github.com/JustArchi)** tarafından oluşturulmuştur. Merak ediyorsanız söyleyeyim, ben de sizin gibi bir **[Steam kullanıcısıyım](https://steamcommunity.com/profiles/76561198006963719)**. Oyun oynamanın yanı sıra, şu anda keşfedebileceğiniz becerilerimi ve kararlılığımı kullanmayı da seviyorum. Burada büyük bir şirket, geliştiricilerden oluşan bir ekip veya tüm bunları karşılayacak 1 milyon dolarlık bir bütçe yok - sadece ben, bozulmuş şeyleri düzeltiyorum.
+ASF, Ekim 2015'te **[Archi](https://github.com/JustArchi)** tarafından yaratıldı. Merak ettiyseniz söyleyeyim, ben de tıpkı sizin gibi bir **[Steam kullanıcısıyım](https://steamcommunity.com/profiles/76561198006963719)**. Oyun oynamanın yanı sıra, yeteneklerimi ve azmimi kullanmayı da seviyorum; ki bunun sonuçlarını şu an keşfedebilirsiniz. Bu işin arkasında ne büyük bir şirket, ne bir geliştirici ekibi, ne de tüm bunları karşılayacak 1 milyon dolarlık bir bütçe var - sadece ben, bozuk olmayan şeyleri tamir ediyorum.
 
-Ancak ASF açık kaynaklı bir projedir ve burada gördüğünüz her şeyin arkasında olmadığımı ne kadar ifade etsem azdır. Neredeyse tamamen **[diğer](https://github.com/JustArchiNET?q=ASF-)** geliştiriciler tarafından geliştirilen birkaç ASF projemiz daha var. Ana ASF projesinde bile tüm bunların gerçekleşmesinde bana **[yardımcı](https://github.com/JustArchiNET/ArchiSteamFarm/graphs/contributors)** olan çok sayıda katılımcı var. Bunun da ötesinde, **[GitHub](https://github.com)**, **[JetBrains](https://www.jetbrains.com)** ve **[Crowdin](https://crowdin.com)** başta olmak üzere ASF'nin geliştirilmesini destekleyen pek çok üçüncü taraf hizmeti bulunmaktadır. Ayrıca, IDE olarak kullandığımız **[Rider](https://www.jetbrains.com/rider)** (**[ReSharper](https://www.jetbrains.com/resharper)** eklemelerini seviyoruz) ve özellikle ASF'nin ilk etapta var olamayacağı **[SteamKit2](https://github.com/SteamRE/SteamKit)** gibi ASF'nin gerçekleşmesini sağlayan tüm harika kütüphaneleri ve araçları da unutamazsınız. Ayrıca burada yaptığım her şeyde beni destekleyen **[sponsorlarım](https://github.com/sponsors/JustArchi)** ve çeşitli bağışçılarım olmasaydı ASF bugün olduğu yerde olamazdı.
+Ancak ASF açık kaynaklı bir proje ve burada gördüğünüz her şeyin arkasında tek başıma olmadığımı ne kadar söylesem azdır. Neredeyse tamamen diğer geliştiriciler tarafından geliştirilen birkaç **[başka](https://github.com/JustArchiNET?q=ASF-)** ASF projemiz de var. Çekirdek ASF projesinin bile tüm bunların gerçekleşmesine yardımcı olan çok sayıda **[katkıda bulunanı](https://github.com/JustArchiNET/ArchiSteamFarm/graphs/contributors)** var. Bunun da ötesinde, ASF'nin geliştirilmesini destekleyen, özellikle **[GitHub](https://github.com)**, **[JetBrains](https://www.jetbrains.com)** ve **[Crowdin](https://crowdin.com)** gibi birçok üçüncü taraf hizmeti bulunmaktadır. Ayrıca, IDE olarak kullandığımız **[Rider](https://www.jetbrains.com/rider)** (ve onun **[ReSharper](https://www.jetbrains.com/resharper)** eklentilerine bayılıyoruz) ve özellikle onsuz ASF'nin var olamayacağı **[SteamKit2](https://github.com/SteamRE/SteamKit)** gibi ASF'nin ortaya çıkmasını sağlayan tüm harika kütüphaneleri ve araçları da unutmamak gerekir. ASF, burada yaptığım her şeyde beni destekleyen **[sponsorlarım](https://github.com/sponsors/JustArchi)** ve çeşitli bağışçılarım olmasaydı bugün olduğu yerde olamazdı.
 
-ASF'nin gelişimine yardımcı olduğunuz için hepinize teşekkür ederim! Harikasın :heart:.
-
----
-
-### İlk etapta ASF neden kuruldu?
-
-ASF, herhangi bir harici bağımlılığa (Steam istemcisi gibi) ihtiyaç duymadan Linux için tam otomatik çoklu Steam hesap yönetim aracı olma amacıyla oluşturulmuştur. Aslında, bu hala birincil amacı ve odak noktası olmaya devam ediyor, çünkü ASF konseptim o zamandan beri değişmedi ve hala 2015'te kullandığım şekilde kullanıyorum. Elbette, o zamandan bu yana gerçekten **çok fazla** değişiklik oldu ve ASF'nin ne kadar ilerlediğini görmekten çok mutluyum, çoğunlukla kullanıcıları sayesinde, çünkü sadece kendim için olsaydı özelliklerin yarısını bile asla kodlamazdım.
-
-ASF'nin hiçbir zaman diğer benzer programlarla, özellikle de **[Idle Master](https://www.steamidlemaster.com)** ile rekabet etmek için yapılmadığını belirtmek güzel, çünkü ASF hiçbir zaman bir masaüstü uygulaması olarak tasarlanmadı ve bugün hala öyle değil. ASF'nin yukarıda açıklanan birincil amacını analiz ederseniz, Idle master'ın tüm bunların **tam tersi** olduğunu göreceksiniz. Bugün kesinlikle ASF programlarına benzer programlar bulabilseniz de, o zamanlar hiçbir şey benim için yeterince iyi değildi (ve bugün hala değil), bu yüzden kendi istediğim şekilde kendi yazılımımı geliştirdim. Zaman içinde kullanıcılar sağlamlık, kararlılık ve güvenliğin yanı sıra bunca yıl boyunca geliştirdiğim tüm özellikler nedeniyle ASF'ye geçtiler. Bugün ASF her zamankinden daha iyi.
+ASF'nin geliştirilmesine yardımcı olan herkese teşekkürler! Harikasın :heart:.
 
 ---
 
-### Peki, kazancınız nerede? ASF'yi paylaşarak ne kazanıyorsunuz?
+### ASF en başta neden yaratıldı?
 
-Hiçbir çıkarım yok, ASF'yi **kendim için** oluşturdum ve faydalı olacağı umuduyla topluluğun geri kalanıyla paylaştım. Aynı şey 1991 yılında Linus Torvalds **[ilk Linux çekirdeğini dünyanın geri kalanıyla paylaştığında](https://groups.google.com/forum/#!msg/comp.os.Minix/dlNtH7RRrGA/SwRavCzVE7gJ)** da olmuştu. Kötü amaçlı yazılım, veri madenciliği, kripto madenciliği veya bana herhangi bir parasal fayda sağlayacak başka bir faaliyet yok. ASF projesi tamamen sizin gibi mutlu kullanıcılar tarafından gönderilen bağışlarla desteklenmektedir. ASF'yi tam olarak benim kullandığım şekilde kullanabilir ve eğer beğenirseniz, yaptığım şey için minnettarlığınızı göstererek bana her zaman bir kahve ısmarlayabilirsiniz.
+ASF, temel olarak, herhangi bir harici bağımlılığa (Steam istemcisi gibi) ihtiyaç duymadan Linux için tam otomatik bir Steam kart düşürme aracı olma amacıyla oluşturuldu. Aslında bu, hâlâ onun birincil amacı ve odak noktasıdır. Çünkü o zamandan beri ASF konseptim değişmedi ve hâlâ onu 2015'te kullandığım şekilde kullanıyorum. Elbette o zamandan bu yana gerçekten **çok şey** değişti ve çoğunlukla kullanıcıları sayesinde ASF'nin ne kadar ilerlediğini görmekten çok mutluyum. Çünkü eğer sadece kendim için olsaydı, özelliklerin yarısını bile kodlamazdım.
 
-Ayrıca ASF'yi teknoloji, proje yönetimi ya da kodun kendisiyle ilgili olsun, her zaman mükemmellik ve en iyi uygulamalar için çabalayan modern bir C# projesinin mükemmel bir örneği olarak kullanıyorum. Bu benim “doğru yapılan işler” tanımımdır, bu yüzden eğer bir şans eseri projemden faydalı bir şeyler öğrenmeyi başarırsanız, bu beni daha da mutlu edecektir.
+ASF'nin hiçbir zaman diğer benzer programlarla, özellikle de **[Idle Master](https://www.steamidlemaster.com)** ile rekabet etmek için yapılmadığını belirtmekte fayda var. Çünkü ASF hiçbir zaman bir masaüstü/kullanıcı uygulaması olarak tasarlanmadı ve bugün de öyle değil. Yukarıda açıklanan ASF'nin birincil amacını analiz ederseniz, Idle Master'ın tüm bunların **tam tersi** olduğunu görürsünüz. Bugün ASF'ye benzer programlar kesinlikle bulabilirsiniz, ancak o zamanlar (ve bugün hala) hiçbir şey benim için yeterince iyi değildi, bu yüzden kendi yazılımımı, istediğim şekilde yarattım. Zamanla kullanıcılar, temel olarak sağlamlığı, kararlılığı ve güvenliği nedeniyle, ama aynı zamanda bunca yıl boyunca geliştirdiğim tüm özellikler sayesinde ASF'ye geçiş yaptı. Bugün, ASF her zamankinden daha iyi.
+
+---
+
+### Peki, bu işin içinde ne var? ASF'yi paylaşmaktan ne kazanıyorsun?
+
+İşin içinde bir şey yok. ASF'yi **kendim için** yarattım ve faydalı olacağı umuduyla topluluğun geri kalanıyla paylaştım. Tam olarak aynı şey 1991'de, Linus Torvalds'ın **[ilk Linux çekirdeğini](https://groups.google.com/forum/#!msg/comp.os.Minix/dlNtH7RRrGA/SwRavCzVE7gJ)** dünyanın geri kalanıyla paylaştığında da yaşanmıştı. Gizli bir kötü amaçlı yazılım, veri madenciliği, kripto madenciliği veya benim için herhangi bir parasal fayda sağlayacak başka bir faaliyet yok. ASF projesi tamamen sizin gibi mutlu kullanıcılar tarafından gönderilen, zorunlu olmayan bağışlarla desteklenmektedir. ASF'yi tam olarak benim kullandığım şekilde kullanabilirsiniz ve eğer beğenirseniz, yaptığım şey için minnettarlığınızı göstererek bana her zaman bir kahve ısmarlayabilirsiniz.
+
+Ayrıca ASF'yi; teknoloji, proje yönetimi veya kodun kendisi olsun, her zaman mükemmellik ve en iyi uygulamalar için çabalayan modern bir C# projesinin mükemmel bir örneği olarak kullanıyorum. Bu benim "doğru yapılan işler" tanımımdır, bu yüzden eğer bir şans eseri projemden faydalı bir şeyler öğrenmeyi başarırsanız, bu beni daha da mutlu edecektir.
 
 ---
 
 ### ASF'yi başlattıktan hemen sonra tüm hesaplarımı/eşyalarımı/arkadaşlarımı/(...) kaybettim!
 
-İstatistiksel olarak konuşmak gerekirse, ne kadar üzücü olursa olsun, ASF'nin başlamasından kısa bir süre sonra en az bir kişinin araba kazasında öleceği garanti. Aradaki fark, aklı başında hiç kimsenin buna neden olduğu için ASF'yi suçlamayacak olması, ancak nedense sırf kendi Steam hesaplarının başına geldiği için ASF'yi aynı şeyle suçlayacak insanlar var. Elbette bunun nedenini anlayabiliriz, ne de olsa ASF Steam platformunda faaliyet gösteriyor, bu nedenle doğal olarak insanlar, çalıştırdıkları yazılımın bununla uzaktan yakından ilgisi olduğuna dair herhangi bir kanıt olmamasına rağmen, Steam ile ilgili mülklerine olan her şey için ASF'yi suçlayacaktır.
+İstatistiksel olarak konuşmak gerekirse, ne kadar üzücü olursa olsun, ASF'yi başlattıktan kısa bir süre sonra en az bir kişinin araba kazasında öleceği garantidir. Aradaki fark şu ki, aklı başında hiç kimse bu kazaya ASF'nin neden olduğunu iddia etmez. Ama nedense, sırf kendi Steam hesaplarının başına geldiği için ASF'yi aynı şeyle suçlayacak insanlar var. Elbette bunun mantığını anlayabiliriz; ne de olsa ASF, Steam platformu içinde çalışıyor. Bu yüzden insanlar doğal olarak, çalıştırdıkları yazılımın olayla uzaktan yakından bir ilgisi olduğuna dair hiçbir kanıt olmamasına rağmen, Steam ile ilgili mülklerinin başına gelen her şey için ASF'yi suçlayacaktır.
 
-ASF, **[SSS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#is-it-safe)**'de ve **[yukarıdaki soruda](#ok-where-is-the-catch-what-do-you-gain-from-sharing-asf)** belirtildiği gibi, kötü amaçlı yazılım, casus yazılım, veri madenciliği ve **özellikle** hassas Steam bilgilerinizin sunulması veya dijital mülkünüzün ele geçirilmesi gibi diğer potansiyel olarak istenmeyen faaliyetlerden arındırılmıştır. Eğer başınıza böyle bir şey geldiyse, sadece kaybınız için üzgün olduğumuzu söyleyebilir ve kurtarma sürecinde size yardımcı olacağını umduğumuz **[Steam desteği](https://help.steampowered.com)** ile iletişime geçmenizi tavsiye edebiliriz - çünkü başınıza gelenlerden hiçbir şekilde sorumlu değiliz ve vicdanımız rahat. Eğer aksini düşünüyorsanız, bu sizin kararınız, daha fazla detaylandırmak anlamsız, eğer yukarıdaki kaynaklar beyanımızı doğrulamak için objektif ve doğrulanabilir yollar sunarak sizi ikna etmediyse, o zaman burada yazdığımız hiçbir şey sizi ikna edecek gibi görünmüyor.
+**[SSS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-tr-TR#is-it-safe)** bölümünde ve **[yukarıdaki soruda](#ok-where-is-the-catch-what-do-you-gain-from-sharing-asf)** belirtildiği gibi ASF; kötü amaçlı yazılım, casus yazılım, veri madenciliği ve diğer potansiyel olarak istenmeyen faaliyetlerden, **özellikle de** hassas Steam bilgilerinizi ele geçirme veya dijital mülkünüzü çalma gibi eylemlerden arındırılmıştır. Eğer başınıza böyle bir şey geldiyse, kaybınız için üzgün olduğumuzu belirtebilir ve kurtarma sürecinde size yardımcı olacağını umduğumuz **[Steam Destek](https://help.steampowered.com)** ile iletişime geçmenizi önerebiliriz. Çünkü başınıza gelenlerden hiçbir şekilde sorumlu değiliz ve vicdanımız rahat. Eğer aksini düşünüyorsanız, bu sizin kararınızdır. Daha fazla detaya girmek anlamsız; eğer yukarıda sunduğumuz, ifademizi doğrulamak için objektif ve kanıtlanabilir yollar sunan kaynaklar sizi ikna etmediyse, burada yazacağımız başka hiçbir şeyin de ikna etmesi olası değildir.
 
-Ancak yukarıda belirtilenler, ASF ile sağduyulu olmadan **yaptığınız eylemlerin** bir güvenlik sorununa katkıda bulunmayacağı anlamına gelmez. Örneğin, güvenlik yönergelerimizi göz ardı edebilir, ASF'nin **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** arayüzünü tüm internete açabilir ve sonra birinin içeri girip sizin tüm eşyalarınızı çalmasına şaşırabilirsiniz. İnsanlar bunu her zaman yapıyor, IP adreslerine herhangi bir alan adı ya da bağlantı yoksa kimsenin ASF örneğini kesinlikle bulamayacağını düşünüyorlar. Okuduğunuz gibi, rastgele IP adresleri de dahil olmak üzere web'de gezinen, keşfedilecek güvenlik açıkları arayan **binlerce**, hatta daha fazla sayıda botlar var ve oldukça popüler bir program olan ASF de bunların hedefi. Zaten kendi aptallıkları yüzünden "hacklenen" yeterince insan var, bu yüzden onların hatalarından ders almaya çalışın ve onlara katılmak yerine daha akıllı olun.
+Ancak yukarıda söylenenler, ASF ile sağduyulu bir şekilde gerçekleştirilmeyen **eylemlerinizin** bir güvenlik sorununa yol açmayacağı anlamına gelmez. Örneğin, güvenlik yönergelerimizi göz ardı edebilir, ASF'nin **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-tr-TR)** arayüzünü tüm internete açabilir ve sonra birinin girip tüm eşyalarınızı çalmasına şaşırabilirsiniz. İnsanlar bunu sürekli yapıyor; eğer bir alan adları veya IP adreslerine bir bağlantı yoksa, kimsenin onların ASF örneğini kesinlikle bulamayacağını düşünüyorlar. Siz bu satırları okurken bile, web'i tarayan, rastgele IP adresleri de dahil olmak üzere keşfedilecek güvenlik açıkları arayan **binlerce** (belki de daha fazla) tam otomatik bot var ve oldukça popüler bir program olan ASF de bunların hedeflerinden biri. Bu şekilde kendi aptallıkları yüzünden "hacklenen" yeterince insanla karşılaştık. Bu yüzden onlara katılmak yerine, onların hatalarından ders çıkarmaya ve daha akıllı olmaya çalışın.
 
-Aynı şey bilgisayarınızın güvenliği için de geçerli. Evet, PC'nizde kötü amaçlı yazılım olması ASF'nin her bir güvenlik yönünü mahveder, çünkü ASF yapılandırma dosyalarından veya işlem belleğinden hassas ayrıntıları okuyabilir ve hatta programı başka türlü yapmayacağı şeyler yapması için etkileyebilir. Hayır, şüpheli bir kaynaktan elde ettiğiniz son crack, birinin size söylediği gibi "yanlış pozitif" değildi, birinin bilgisayarını kontrol etmenin en etkili yollarından biri, adam kendi kendine bulaşacak ve hatta nasıl yapılacağına dair talimatları takip edecek, büyüleyici.
+Aynı şey bilgisayarınızın güvenliği için de geçerli. Evet, PC'nizde kötü amaçlı yazılım bulunması, ASF'nin her bir güvenlik yönünü mahveder. Çünkü bu yazılımlar, ASF yapılandırma dosyalarından veya işlem belleğinden hassas ayrıntıları okuyabilir ve hatta programı normalde yapmayacağı şeyleri yapması için etkileyebilir. Hayır, şüpheli bir kaynaktan indirdiğiniz o son "crack"li yazılım, birilerinin size söylediği gibi "yanlış alarm" değildi. Bu, birinin bilgisayarının kontrolünü ele geçirmenin en etkili yollarından biridir; kişi hem kendini virüse maruz bırakır hem de bunu nasıl yapacağına dair talimatları bile takip eder, büyüleyici değil mi?
 
-Peki ASF kullanmak tamamen güvenli ve tüm risklerden arınmış mıdır? Hayır, bunu söylemek ikiyüzlülük olur, çünkü **her** yazılımın güvenlik odaklı sorunları vardır. Birçok şirketin yaptığının aksine, **[güvenlik önerilerimizde](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories)** mümkün olduğunca şeffaf olmaya çalışıyoruz ve ASF'nin güvenlik açısından istenmeyen bir duruma herhangi bir şekilde katkıda bulunabileceği *varsayımsal* bir durumu bile öğrenir öğrenmez, bunu hemen duyuruyoruz. Örneğin **[CVE-2021-32794](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v)**ile olan buydu, ASF'nin kendi başına bir güvenlik açığı olmamasına rağmen, kullanıcının yanlışlıkla bir güvenlik açığı oluşturmasına neden olabilecek bir hata vardı.
+Peki, ASF kullanmak tamamen güvenli ve tüm risklerden arınmış mı demek oluyor? Hayır, böyle bir şey iddia edersek bir avuç ikiyüzlü oluruz, çünkü **her** yazılımın güvenlikle ilgili sorunları vardır. Birçok şirketin yaptığının aksine, biz **[güvenlik duyurularımızda](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories)** mümkün olduğunca şeffaf olmaya çalışıyoruz. ASF'nin güvenlik açısından potansiyel olarak istenmeyen bir duruma herhangi bir şekilde katkıda bulunabileceği *varsayımsal* bir durumu bile fark ettiğimiz anda bunu derhal duyururuz. Örneğin, **[CVE-2021-32794](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v)** olayında olan buydu. ASF'nin kendi içinde bir güvenlik açığı olmamasına rağmen, kullanıcının yanlışlıkla bir açık oluşturmasına neden olabilecek bir hata mevcuttu.
 
-Bugün itibariyle ASF'de bilinen, yamalanmamış bir güvenlik açığı bulunmamaktadır ve program hem **[beyaz şapkalıların](https://en.wikipedia.org/wiki/White_hat_(computer_security))** hem de **[siyah şapkalıların](https://en.wikipedia.org/wiki/Black_hat_(computer_security))** kaynak kodunu analiz ettiği daha fazla kişi tarafından kullanıldıkça, genel güven faktörü zamanla artmaktadır, çünkü bulunacak güvenlik açığı sayısı sınırlıdır ve ASF her şeyden önce güvenliğine odaklanan bir program olarak kesinlikle bir tane bulmayı kolaylaştırmamaktadır. Tüm iyi niyetimize rağmen, yine de soğukkanlı olmanızı ve ASF kullanımından kaynaklanan potansiyel güvenlik tehditlerine karşı her zaman dikkatli olmanızı tavsiye ediyoruz.
+Bugün itibarıyla ASF'de bilinen, yamalanmamış bir güvenlik açığı bulunmamaktadır. Program, hem **[beyaz şapkalıların](https://tr.wikipedia.org/wiki/Beyaz_%C5%9Fapkal%C4%B1_hacker)** hem de **[siyah şapkalıların](https://tr.wikipedia.org/wiki/Siyah_%C5%9Fapkal%C4%B1_hacker)** kaynak kodunu analiz ettiği giderek daha fazla kişi tarafından kullanıldıkça, genel güven faktörü zamanla artmaktadır. Çünkü bulunacak güvenlik açığı sayısı sınırlıdır ve her şeyden önce güvenliğine odaklanan bir program olan ASF, bir açık bulmayı kesinlikle kolaylaştırmamaktadır. Tüm iyi niyetimize rağmen, yine de soğukkanlı olmanızı ve ASF kullanımından kaynaklananlar da dahil olmak üzere potansiyel güvenlik tehditlerine karşı her zaman dikkatli olmanızı tavsiye ederiz.
 
 ---
 
 ### İndirilen dosyaların orijinal olduğunu nasıl doğrulayabilirim?
 
-GitHub'daki yayınlarımızın bir parçası olarak, **[Debian](https://www.debian.org/CD/verify)** tarafından kullanılana çok benzer bir doğrulama süreci kullanıyoruz. Her resmi sürümde, `zip` derleme numarasına ek olarak `SHA512SUMS` ve `SHA512SUMS.sign` dosyalarını bulabilirsiniz. Doğrulama amacıyla bunları seçtiğiniz `zip` dosyalarıyla birlikte indirin.
+GitHub'daki sürümlerimizin bir parçası olarak, **[Debian](https://www.debian.org/CD/verify)** tarafından kullanılana çok benzer bir doğrulama süreci kullanıyoruz. Her resmi sürümde, `zip` derleme dosyalarına ek olarak `SHA512SUMS` ve `SHA512SUMS.sign` dosyalarını bulabilirsiniz. Doğrulama amacıyla bu dosyaları, seçtiğiniz `zip` dosyalarıyla birlikte indirin.
 
-Firstly, you should use `SHA512SUMS` file in order to verify that `SHA-512` checksum of the selected `zip` files matches the one we calculated ourselves. On Linux, you can use `sha512sum` utility for that purpose.
+Öncelikle, seçilen `zip` dosyalarının `SHA-512` sağlama toplamının (checksum) bizim hesapladığımızla eşleştiğini doğrulamak için `SHA512SUMS` dosyasını kullanmalısınız. Linux'ta bu amaç için `sha512sum` aracını kullanabilirsiniz.
 
 
 ```
@@ -58,7 +58,7 @@ $ sha512sum -c --ignore-missing SHA512SUMS
 ASF-linux-x64.zip: OK
 ```
 
-On Windows, we can do that from powershell, although you have to manually verify with `SHA512SUMS`:
+Windows'ta bunu PowerShell üzerinden yapabiliriz, ancak `SHA512SUMS` ile manuel olarak doğrulama yapmanız gerekir:
 
 ```
 PS > Get-Content SHA512SUMS | Select-String -Pattern ASF-linux-x64.zip
@@ -73,9 +73,9 @@ Algorithm       Hash                                                            
 SHA512          F605E573CC5E044DD6FADBC44F6643829D11360A2C6E4915B0C0B8F5227BC2A2575... ASF-linux-x64.zip
 ```
 
-This way we ensured that whatever was written to `SHA512SUMS` matches the resulting files and they weren't tampered with. However, it doesn't prove yet that `SHA512SUMS` file you checked against really comes from us. There are two ways to verify that.
+Bu şekilde, `SHA512SUMS` dosyasına yazılanların sonuç dosyalarıyla eşleştiğinden ve onlara müdahale edilmediğinden emin olduk. Ancak bu, kontrol ettiğiniz `SHA512SUMS` dosyasının gerçekten bizden geldiğini henüz kanıtlamaz. Bunu doğrulamanın iki yolu vardır.
 
-The first way, and also the one that ASF uses for auto-update process, is making a call to our backend server by visiting `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL, replacing `{Version}` with ASF version number, such as `6.1.4.3`, and `{Variant}` with your selected ASF variant, such as `generic` or `linux-x64`. You can find the checksum in the JSON response, which you should compare with `SHA512SUMS` and/or the ASF zip file artifact. Our server provides checksums only for current **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** version of ASF, as only those existing ASFs will ever consider updating to.
+İlk yol ve aynı zamanda ASF'nin otomatik güncelleme işlemi için kullandığı yol, `https://asf.JustArchi.net/Api/Checksum/{Version}/{Variant}` URL'sini ziyaret ederek arka uç sunucumuza bir çağrı yapmaktır. Burada `{Version}` kısmını `6.1.4.3` gibi bir ASF sürüm numarasıyla ve `{Variant}` kısmını da `generic` veya `linux-x64` gibi seçtiğiniz ASF türüyle değiştirirsiniz. Sağlama toplamını (checksum), `SHA512SUMS` dosyası ve/veya ASF zip dosyasıyla karşılaştırmanız gereken JSON yanıtında bulabilirsiniz. Sunucumuz yalnızca mevcut **[kararlı (stable)](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ve **[ön sürüm (pre-release)](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF versiyonları için sağlama toplamı sunar, çünkü yalnızca mevcut ASF'ler bu sürümlere güncellemeyi düşünür.
 
 ```json
 {
@@ -85,9 +85,9 @@ The first way, and also the one that ASF uses for auto-update process, is making
 }
 ```
 
-The second way includes making use of bundled `SHA512SUMS.sign` file, which holds digital PGP signature proving the authenticity of `SHA512SUMS`. Since build artifacts as well as signature is generated as part of the build process, it doesn't guarantee integrity in case of GitHub being compromised (which is why we utilize our own independent server for verification purposes), but it's sufficient if you've downloaded ASF from unknown source and you want to ensure that it's a valid artifact produced by our GitHub release process, rather than ensuring that GitHub was not compromised entirely.
+İkinci yol, `SHA512SUMS` dosyasının orijinalliğini kanıtlayan dijital bir PGP imzası içeren `SHA512SUMS.sign` dosyasını kullanmaktır. Derleme çıktıları ve imza, derleme sürecinin bir parçası olarak oluşturulduğundan, GitHub'ın ele geçirilmesi durumunda bütünlüğü garanti etmez (bu nedenle doğrulama amaçlı kendi bağımsız sunucumuzu kullanıyoruz). Ancak, ASF'yi bilinmeyen bir kaynaktan indirdiyseniz ve bunun tamamen GitHub'ın ele geçirilmediğinden emin olmaktan ziyade, bizim GitHub yayın sürecimiz tarafından üretilen geçerli bir çıktı olduğundan emin olmak istiyorsanız bu yeterlidir.
 
-We can use `gpg` utility for that purpose, both on **[Linux](https://gnupg.org/download/index.html)** and **[Windows](https://gpg4win.org)** (change `gpg` command into `gpg.exe` on Windows).
+Bu amaçla hem **[Linux](https://gnupg.org/download/index.html)**'ta hem de **[Windows](https://gpg4win.org)**'ta (Windows'ta `gpg` komutunu `gpg.exe` olarak değiştirin) `gpg` aracını kullanabiliriz.
 
 ```
 $ gpg --verify SHA512SUMS.sign SHA512SUMS
@@ -96,7 +96,7 @@ gpg:                using EDDSA key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
 gpg: Can't check signature: No public key
 ```
 
-As you can see, the file indeed holds a valid signature, but of unknown origin. You'll need to import ArchiBot's **[public key](https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc)** that we sign the `SHA-512` sums with for full validation.
+Gördüğünüz gibi, dosya gerçekten de geçerli bir imza içeriyor, ancak kaynağı bilinmiyor. Tam doğrulama için, `SHA-512` toplamlarını imzaladığımız ArchiBot'un **[genel anahtarını (public key)](https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc)** içe aktarmanız gerekecektir.
 
 ```
 $ curl https://raw.githubusercontent.com/JustArchi-ArchiBot/JustArchi-ArchiBot/main/ArchiBot_public.asc -o ArchiBot_public.asc
@@ -120,11 +120,11 @@ gpg:          There is no indication that the signature belongs to the owner.
 Primary key fingerprint: 224D A6DB 47A3 935B DCC3  BE17 A3D1 81DF 2D55 4CCF
 ```
 
-This has verified that the `SHA512SUMS.sign` holds a valid signature of our `224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF` key for `SHA512SUMS` file that you've verified against.
+Bu, `SHA512SUMS.sign` dosyasının, doğruladığınız `SHA512SUMS` dosyası için bizim `224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF` anahtarımızın geçerli bir imzasını içerdiğini doğrulamıştır.
 
-You could be wondering where the last warning comes from. You've successfully imported our key, but didn't decide to trust it just yet. While this is not mandatory, we can cover it as well. Normally this includes verifying through different channel (e.g. phone call, SMS) that the key is valid, then signing the key with your own to trust it. For this example, you can consider this wiki entry as such (very weak) different channel, since the original key comes from **[ArchiBot's profile](https://github.com/JustArchi-ArchiBot)**. In any case we'll assume that you have enough of confidence as it is.
+Son uyarının nereden geldiğini merak ediyor olabilirsiniz. Anahtarımızı başarıyla içe aktardınız, ancak henüz ona güvenmeye karar vermediniz. Bu zorunlu olmasa da, bu konuyu da ele alabiliriz. Normalde bu, anahtarın geçerli olduğunu farklı bir kanal aracılığıyla (örneğin telefon görüşmesi, SMS) doğrulamayı ve ardından ona güvenmek için anahtarı kendi anahtarınızla imzalamayı içerir. Bu örnek için, orijinal anahtar **[ArchiBot'un profilinden](https://github.com/JustArchi-ArchiBot)** geldiği için, bu viki girdisini (çok zayıf olsa da) böyle farklı bir kanal olarak düşünebilirsiniz. Her halükarda, şu anki haliyle yeterince güvendiğinizi varsayacağız.
 
-Firstly, **[generate private key for yourself](https://help.ubuntu.com/community/GnuPrivacyGuardHowto#Generating_an_OpenPGP_Key)**, if you don't have one just yet. We'll use `--quick-gen-key` as a quick example.
+Öncelikle, eğer henüz bir tane yoksa, **[kendiniz için özel bir anahtar oluşturun](https://help.ubuntu.com/community/GnuPrivacyGuardHowto#Generating_an_OpenPGP_Key)**. Hızlı bir örnek olarak `--quick-gen-key` kullanacağız.
 
 ```
 $ gpg --batch --passphrase '' --quick-gen-key "$(whoami)"
@@ -134,7 +134,7 @@ gpg: directory '/home/archi/.gnupg/openpgp-revocs.d' created
 gpg: revocation certificate stored as '/home/archi/.gnupg/openpgp-revocs.d/8E5D685F423A584569686675E4E763905FAD148B.rev'
 ```
 
-Now you can sign our key with yours in order to trust it:
+Şimdi ona güvenmek için bizim anahtarımızı kendi anahtarınızla imzalayabilirsiniz:
 
 ```
 $ gpg --sign-key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
@@ -157,10 +157,10 @@ pub  ed25519/A3D181DF2D554CCF
 Are you sure that you want to sign this key with your
 key "archi" (E4E763905FAD148B)
 
-Gerçekten imzalansın mı? (y/N) y
+Really sign? (e/H) e
 ```
 
-And done, after trusting our key, `gpg` should no longer display the warning when verifying:
+Ve bitti! Anahtarımıza güvendikten sonra, `gpg` doğrulama yaparken artık uyarı göstermemelidir:
 
 ```
 $ gpg --verify SHA512SUMS.sign SHA512SUMS
@@ -169,12 +169,12 @@ gpg:                using EDDSA key 224DA6DB47A3935BDCC3BE17A3D181DF2D554CCF
 gpg: Good signature from "ArchiBot <ArchiBot@JustArchi.net>" [full]
 ```
 
-Notice the `[unknown]` trust indicator changing into `[full]` once you signed our key with yours.
+Bizim anahtarımızı kendi anahtarınızla imzaladıktan sonra `[unknown]` (bilinmeyen) güven göstergesinin `[full]` (tam) olarak değiştiğine dikkat edin.
 
-Congratulations, you've verified that nobody has tampered with the release you've downloaded! 👍
+Tebrikler, indirdiğiniz sürüme kimsenin müdahale etmediğini doğruladınız! 👍
 
 ---
 
-### It's April the 1st and the ASF language changed into something strange, what is going on?
+### Bugün 1 Nisan ve ASF'nin dili tuhaf bir şeye dönüştü, neler oluyor?
 
-CONGRATULASHUNS ON DISCOVERIN R APRIL FOOLS EASTR EGG! If you didn't set custom `CurrentCulture` option, then ASF on April the 1st will actually use **[LOLcat](https://en.wikipedia.org/wiki/Lolcat)** language instead of your system language. If by any chance you'd like to disable that behaviour, you can simply set `CurrentCulture` to the locale that you'd like to use instead. It's also nice to note that you can enable our easter egg unconditionally, by setting your `CurrentCulture` to `qps-Ploc` value.
+TEBRIKLER, 1 NISAN ŞAKAMIZI BULDUNUZ! Eğer özel bir `CurrentCulture` ayarı yapmadıysanız, 1 Nisan'da ASF sistem diliniz yerine **[LOLcat](https://en.wikipedia.org/wiki/Lolcat)** dilini kullanacaktır. Eğer bu davranışı devre dışı bırakmak isterseniz, `CurrentCulture` ayarını kullanmak istediğiniz dile ayarlamanız yeterlidir. Ayrıca, `CurrentCulture` değerini `qps-Ploc` olarak ayarlayarak bu sürpriz yumurtayı koşulsuz olarak etkinleştirebileceğinizi de belirtelim.

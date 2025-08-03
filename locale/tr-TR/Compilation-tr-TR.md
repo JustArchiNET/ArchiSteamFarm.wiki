@@ -8,72 +8,72 @@ ASF, bütün gerekli araçlara sahip olduğunuz sürece şu anda desteklenen her
 
 ## .NET SDK
 
-Platformdan bağımsız olarak, ASF'yi derlemek için tam .NET SDK'ya (not just runtime) ihtiyacınız vardır. Kurulum talimatları **[[.NET indirme sayfası]](https://dotnet.microsoft.com/download)** üzerinden adresinde bulunabilir. İşletim sisteminiz için uygun .NET SDK sürümünü yüklemeniz gerekir. Başarılı bir kurulumdan sonra, `dotnet` komutu çalışır ve etkin olmalıdır. Çalışıp çalışmadığını `dotnet --info` ile doğrulayabilirsiniz. Ayrıca .NET SDK'nızın ASF **[çalışma zamanı gereksinimleri](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** ile eşleştiğinden emin olun.
+Platformdan bağımsız olarak, ASF'yi derlemek için tam .NET SDK'sına (sadece çalışma zamanı değil) ihtiyacınız vardır. Kurulum talimatlarını **[.NET indirme sayfasında](https://dotnet.microsoft.com/download)** bulabilirsiniz. İşletim sisteminiz için uygun .NET SDK sürümünü yüklemeniz gerekir. Başarılı bir kurulumdan sonra `dotnet` komutu çalışır ve kullanılabilir durumda olmalıdır. Çalışıp çalışmadığını `dotnet --info` komutuyla doğrulayabilirsiniz. Ayrıca .NET SDK'nızın, ASF'nin **[çalışma zamanı gereksinimleri](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-tr-TR#runtime-requirements)** ile eşleştiğinden emin olun.
 
 ---
 
 ## Derleme
 
-NET SDK'nın çalışır durumda ve uygun sürümde olduğunu varsayarak, kaynak ASF dizinine gidin (klonlanmış veya indirilmiş ve paketinden çıkarılmış ASF deposu) ve çalıştırın:
+.NET SDK'nızın çalışır durumda ve uygun sürümde olduğunu varsayarsak, ASF kaynak dizinine (klonlanmış veya indirilip açılmış ASF deposu) gidin ve şunu çalıştırın:
 
 ```shell
 dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
 ```
 
-Linux/macOS kullanıyorsanız, bunun yerine biraz daha karmaşık bir şekilde aynı işlemi yapacak olan `cc.sh` betiğini kullanabilirsiniz.
+Eğer Linux/macOS kullanıyorsanız, bunun yerine aynı işi biraz daha karmaşık bir şekilde yapacak olan `cc.sh` betiğini kullanabilirsiniz.
 
-Derleme başarılı bir şekilde sona erdiyse, ASF'nizi `out/generic` dizinindeki `source` flavour içinde bulabilirsiniz. Bu, resmi `generic` ASF derlemesiyle aynıdır, ancak kendi kendine derlemeler için uygun olan `UpdateChannel` ve `UpdatePeriod` değerlerini `0` olarak zorlar.
+Derleme başarıyla tamamlandıysa, ASF'nizi `out/generic` dizininde `kaynak` türünde bulabilirsiniz. Bu, resmi `generic` ASF sürümüyle aynıdır, ancak kendi derlemeleriniz için uygun olacak şekilde `UpdateChannel` ve `UpdatePeriod` değerleri `0` olarak zorlanır.
 
-### OS-specific
+### İşletim Sistemine Özgü
 
-You can also generate OS-specific .NET package if you have a specific need. In general you shouldn't do that because you've just compiled `generic` flavour that you can run with your already-installed .NET runtime that you've used for the compilation in the first place, but just in case you want to:
+Özel bir ihtiyacınız varsa, işletim sistemine özgü bir .NET paketi de oluşturabilirsiniz. Genelde bunu yapmanıza gerek yoktur, çünkü zaten derleme için kullandığınız mevcut .NET çalışma zamanınızla çalıştırabileceğiniz `generic` türünü derlediniz. Ancak yine de isterseniz:
 
 ```shell
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-Of course, replace `linux-x64` with OS-architecture that you want to target, such as `win-x64`. This build will also have updates disabled. When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. Adding both will result in the same settings we use for our own builds.
+Elbette, `linux-x64` kısmını, `win-x64` gibi hedeflemek istediğiniz işletim sistemi-mimarisi ile değiştirin. Bu sürümde de güncellemeler devre dışı bırakılacaktır. `--self-contained` derlemesi yaparken isteğe bağlı olarak iki anahtar daha bildirebilirsiniz: `-p:PublishTrimmed=true` kırpılmış bir çıktı üretirken, `-p:PublishSingleFile=true` tek bir dosya çıktısı üretir. Her ikisini de eklemek, bizim kendi sürümlerimiz için kullandığımız ayarlarla aynı sonucu verecektir.
 
 ### ASF-ui
 
-While the above steps are everything that is required to have a fully working build of ASF, you may *also* be interested in building **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, our graphical web interface. From ASF side, all you need to do is dropping ASF-ui build output in standard `ASF-ui/dist` location, then building ASF with it (again, if needed).
+Yukarıdaki adımlar tam olarak çalışan bir ASF sürümüne sahip olmak için gereken her şeyi içerse de, *ayrıca* grafiksel web arayüzümüz olan **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-tr-TR#asf-ui)**'yi de derlemek isteyebilirsiniz. ASF tarafında tek yapmanız gereken, ASF-ui derleme çıktısını standart `ASF-ui/dist` konumuna bırakmak ve ardından ASF'yi (gerekirse tekrar) bu çıktıyla birlikte derlemektir.
 
-ASF-ui is part of ASF's source tree as a **[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**, ensure that you've cloned the repo with `git clone --recursive`, as otherwise you'll not have the required files. You'll also need a working NPM, **[Node.js](https://nodejs.org)** comes with it. If you're using Linux/macOS, we recommend our `cc.sh` script, which will automatically cover building and shipping ASF-ui (if possible, that is, if you're meeting the requirements we've just mentioned).
+ASF-ui, ASF'nin kaynak ağacının bir parçası olarak bir **[git alt modülü](https://git-scm.com/book/tr/v2/Git-Ara%C3%A7lar%C4%B1-Alt-Mod%C3%BCller)** şeklinde yer alır. Gerekli dosyalara sahip olmak için depoyu `git clone --recursive` komutuyla klonladığınızdan emin olun. Ayrıca çalışan bir NPM'e ihtiyacınız olacak; **[Node.js](https://nodejs.org)** kurulumu NPM'i de içerir. Eğer Linux/macOS kullanıyorsanız, ASF-ui'nin derlenmesi ve paketlenmesini otomatik olarak halleden `cc.sh` betiğimizi öneririz (tabii ki az önce belirttiğimiz gereksinimleri karşılıyorsanız).
 
-In addition to the `cc.sh` script, we also attach the simplified build instructions below, refer to **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** for additional documentation. From ASF's source tree location, so as above, execute the following commands:
+`cc.sh` betiğine ek olarak, aşağıda basitleştirilmiş derleme talimatlarını da bulabilirsiniz. Ek belgeler için **[ASF-ui deposuna](https://github.com/JustArchiNET/ASF-ui)** başvurun. ASF'nin kaynak ağacı konumundan, yani yukarıdaki gibi, aşağıdaki komutları çalıştırın:
 
 ```shell
-rm -rf "ASF-ui/dist" # ASF-ui doesn't clean itself after old build
+rm -rf "ASF-ui/dist" # ASF-ui eski derlemeden sonra kendini temizlemez
 
 npm ci --prefix ASF-ui
 npm run-script deploy --prefix ASF-ui
 
-rm -rf "out/generic/www" # Ensure that our build output is clean of the old files
-dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Or accordingly to what you need as per the above
+rm -rf "out/generic/www" # Derleme çıktımızın eski dosyalardan temizlendiğinden emin olun
+dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Veya yukarıda belirtildiği gibi ihtiyacınıza göre
 ```
 
-You should now be able to find the ASF-ui files in your `out/generic/www` folder. ASF will be able to serve those files to your browser.
+Artık ASF-ui dosyalarını `out/generic/www` klasörünüzde bulabilmelisiniz. ASF bu dosyaları tarayıcınıza sunabilecektir.
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing fancy.
+Alternatif olarak, ASF-ui'yi manuel olarak veya depomuzun yardımıyla derleyebilir, ardından derleme çıktısını manuel olarak `${OUT}/www` klasörüne kopyalayabilirsiniz. Burada `${OUT}`, `-o` parametresiyle belirttiğiniz ASF çıktı klasörüdür. Bu, tam olarak ASF'nin derleme sürecinin bir parçası olarak yaptığı şeydir: (eğer varsa) `ASF-ui/dist` klasörünü `${OUT}/www` klasörüne kopyalar, özel bir durum yok.
 
 ---
 
 ## Geliştirme
 
-If you'd like to edit ASF code, you can use any .NET compatible IDE for that purpose, although even that is optional, since you can as well edit with a notepad and compile with `dotnet` command described above.
+Eğer ASF kodunu düzenlemek isterseniz, bu amaçla herhangi bir .NET uyumlu IDE kullanabilirsiniz. Ancak bu bile isteğe bağlıdır, çünkü bir not defteri ile düzenleme yapıp yukarıda açıklanan `dotnet` komutuyla derleyebilirsiniz.
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
-
----
-
-## Etiketler
-
-`main` branch is not guaranteed to be in a state that allows successful compilation or flawless ASF execution in the first place, since it's development branch just like stated in our **[release cycle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. If you want to compile or reference ASF from source, then you should use appropriate **[tag](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** for that purpose, which guarantees at least successful compilation, and very likely also flawless execution (if build was marked as stable release). In order to check the current "health" of the tree, you can use our CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
+Eğer daha iyi bir tercihiniz yoksa, en gelişmiş ihtiyaçlar için bile yeterli olan **[en son Visual Studio Code](https://code.visualstudio.com/download)** sürümünü önerebiliriz. Elbette istediğiniz herhangi bir aracı kullanabilirsiniz; referans olarak biz ASF geliştirmesi için, ücretli bir çözüm olmasına rağmen **[JetBrains Rider](https://www.jetbrains.com/rider)** kullanıyoruz.
 
 ---
 
-## Resmi yayınlar
+## Etiketler (Tags)
 
-Official ASF releases are compiled by **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, with latest .NET SDK that matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. After passing tests, all packages are deployed as the release, also on GitHub. This also guarantees transparency, since GitHub always uses official public source for all builds, and you can compare checksums of GitHub artifacts with GitHub release assets. ASF developers do not compile or publish builds themselves, except for private development process and debugging.
+**[Sürüm döngümüzde](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-tr-TR)** belirtildiği gibi, `main` branch'i bir geliştirme branch'i olduğundan, başarılı bir derlemeye veya kusursuz bir ASF çalışmasına izin verecek bir durumda olduğu garanti edilmez. Eğer ASF'yi kaynaktan derlemek veya referans almak istiyorsanız, bu amaçla uygun bir **[etiket (tag)](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** kullanmalısınız. Bu, en azından başarılı bir derlemeyi ve büyük olasılıkla (eğer sürüm kararlı olarak işaretlenmişse) kusursuz çalışmayı garanti eder. Kaynak ağacının mevcut "sağlığını" kontrol etmek için CI sistemimizi kullanabilirsiniz: **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**.
 
-In addition to the above, ASF maintainers manually validate and publish build checksums on independent from GitHub, remote ASF server, as additional security measure. This step is mandatory for existing ASFs to consider the release as a valid candidate for auto-update functionality.
+---
+
+## Resmi Sürümler
+
+Resmi ASF sürümleri, ASF'nin **[çalışma zamanı gereksinimleriyle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-tr-TR#runtime-requirements)** eşleşen en son .NET SDK ile **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** tarafından derlenir. Testleri geçtikten sonra, tüm paketler yine GitHub üzerinde sürüm olarak dağıtılır. Bu aynı zamanda şeffaflığı da garanti eder, çünkü GitHub tüm derlemeler için her zaman resmi ve herkese açık kaynak kodunu kullanır ve siz de GitHub derleme çıktıları (artifacts) ile GitHub sürüm varlıklarının (assets) sağlama toplamlarını (checksums) karşılaştırabilirsiniz. ASF geliştiricileri, özel geliştirme süreçleri ve hata ayıklama dışında, sürümleri kendileri derlemez veya yayınlamazlar.
+
+Yukarıdakilere ek olarak, ASF bakımcıları ek bir güvenlik önlemi olarak, derleme sağlama toplamlarını (checksums) GitHub'dan bağımsız, uzak bir ASF sunucusunda manuel olarak doğrular ve yayınlar. Bu adım, mevcut ASF kurulumlarının bir sürümü otomatik güncelleme işlevi için geçerli bir aday olarak kabul etmesi için zorunludur.
