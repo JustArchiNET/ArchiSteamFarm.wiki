@@ -11,7 +11,7 @@
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
 - **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, плагин для ASF, который позволяет управлять достижением Steam.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, плагин для ASF для получения поздравлений с днем рождения.
 - **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, плагин для ASF делает имена ботов нечувствительными к регистру.
 - **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, плагин для ASF для настройки пользовательских псевдонимов команд для команд ASF.
 - **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, плагин для ASF повторно реализовывать ключ без команды.
