@@ -23,7 +23,7 @@ useradd -m asf # Создать учетную запись, в которой �
 
 Во-вторых, если вы используете generic вариант ASF, вы должны убедиться, что команда `dotnet` распознана и находится в одном из стандартных мест: `/usr/local/bin`, `/usr/bin` или `/bin`. Это необходимо для нашей службы systemd, которая выполняет команду `dotnet /path/to/ArchiSteamFarm.dll`. Проверьте, работает ли `dotnet --info` у вас: если да, введите `command -v dotnet`, чтобы узнать, где она находится. Если вы использовали официальный установщик, то она должна находиться в `/usr/bin/dotnet` или одном из двух других мест, что является правом. Если это находится в пользовательском местоположении, например `/usr/share/dotnet/dotnet`, создайте символьную ссылку **[](https://wikipedia.org/wiki/Symbolic_link)** для нее с помощью `ln -s "$(command -v dotnet)" /usr/bin/dotnet`. Теперь `command -v dotnet` должна сообщать о `/usr/bin/dotnet`, что также приведет к работе systemd. Если вы используете платформо-специфичный вариант, то вам не нужно ничего делать в этом отношении.
 
-Next, execute `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@.service`, this will create a symbolic link to our service declaration and register it in `systemd`. Символьная ссылка позволит ASF автоматически обновлять ваш `systemd` в рамках обновления ASF - в зависимости от вашей ситуации, вы можете использовать этот подход, или просто `cp` файл и управлять им самостоятельно.
+Далее выполните `ln -s /home/asf/ArchiSteamFarm/ArchiSteamFarm\@.service /etc/systemd/system/ArchiSteamFarm\@.service`, это создаст символическую ссылку на наше объявление сервиса и зарегистрирует его в `systemd`. Символьная ссылка позволит ASF автоматически обновлять ваш `systemd` в рамках обновления ASF - в зависимости от вашей ситуации, вы можете использовать этот подход, или просто `cp` файл и управлять им самостоятельно.
 
 После этого убедитесь, что `systemd` распознает наш сервис:
 
@@ -105,13 +105,13 @@ Restart=always
 
 И вот теперь ваш юнит действует так же, как если бы она имела только `Restart=always` под `[Service]`.
 
-Of course, alternative is to `cp` the file and manage it yourself, but this allows you for flexible changes even if you decided to keep original ASF unit, for example with a **[symlink](https://wikipedia.org/wiki/Symbolic_link)**.
+Конечно, альтернативой является `cp` файл и управление им самостоятельно, но это позволит вам гибко изменять его, даже если вы решили сохранить оригинальный ASF-блок, например, с помощью **[symlink](https://wikipedia.org/wiki/Symbolic_link)**.
 
 ---
 
 ## Никогда не запускайте ASF от имени администратора!
 
-ASF включает в себя собственную проверку того, запускается ли процесс с правами администратора (`root`) или нет. Running as `root` is **not** required for any kind of operation done by the ASF process, assuming properly configured environment it's operating in, and therefore should be regarded as a **bad practice**. This means that on Windows, ASF should **never** be executed with "run as administrator" setting, and on Unix ASF should have a **dedicated user account** for itself, or re-use your own in case of a desktop system.
+ASF включает в себя собственную проверку того, запускается ли процесс с правами администратора (`root`) или нет. Запуск от имени `root` **не** требуется для любого вида операций, выполняемых процессом ASF, при условии правильно настроенного окружения, в котором он работает, и поэтому должен рассматриваться как **плохая практика**. Это означает, что в Windows ASF **никогда** не должна выполняться с настройками "запускать от имени администратора", а в Unix ASF должна иметь **выделенную учетную запись пользователя** для себя, или использовать свою собственную в случае настольной системы.
 
 Для дальнейшей проработки *почему* не поощряем ASF как `root`, ссылается на **[суперпользователь](https://superuser.com/questions/218379/why-is-it-bad-to-run-as-root)** и другие ресурсы. Если вы все еще не убедились, спросите себя, что будет с вашей машиной, если ASF процесс выполнит команду `rm -rf /*` сразу после запуска (комментарий переводчика: трындец вашей операционке!).
 
