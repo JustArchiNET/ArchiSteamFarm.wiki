@@ -83,7 +83,7 @@ C:\ASF (where you put your own things)
 
 ### Configuration
 
-We're now ready to do the very last step, the configuration. The general rule of thumb is that **if you don't know or don't understand some setting, you shouldn't bother with it, leaving it with its default value**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
+We're now ready to do the very last step, the configuration. The general rule of thumb is that **if you don't know or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
 
 ASF configuration can be done in at least three ways - through our web config generator, ASF-ui or manually. This is explained in-depth in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, so refer to that if you want more detailed information. We'll use web config generator as a starting point.
 
