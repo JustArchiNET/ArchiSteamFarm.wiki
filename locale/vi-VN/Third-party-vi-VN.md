@@ -59,6 +59,7 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)** cho phép bạn dễ dàng cài đặt ASF trên macOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)** cho phép bạn dễ dàng cài đặt ASF trên các bản phân phối với Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)** cho phép bạn định cấu hình và cài đặt ASF với NixOS.
+- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**, allowing you to easily install ASF on windows.
 - **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, cho phép bạn dễ dàng cài đặt ASF trên Windows.
 
 ---

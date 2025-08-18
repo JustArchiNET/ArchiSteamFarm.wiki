@@ -59,6 +59,7 @@ Pamiętaj, że poniżej programy są **nie** obsługiwane przez programistów AS
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, umożliwiając łatwą instalację ASF na macOS.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, umożliwiając łatwą instalację ASF na distronach z Nix.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, umożliwiając konfigurację i instalację ASF z NixOS.
+- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**, umożliwiając łatwą instalację ASF w oknach.
 - **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, umożliwiając łatwą instalację ASF w oknach.
 
 ---

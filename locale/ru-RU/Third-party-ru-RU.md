@@ -59,6 +59,7 @@
 - **[репозиторий Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, позволяющий легко установить ASF на macOS.
 - **[репозиторий Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, позволяющий легко установить ASF на дистрибутивы с Nix.
 - **[репозиторий NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, позволяющий легко установить ASF на дистрибутивы с NixOS.
+- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**позволяет легко установить ASF в окне.
 - **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, позволяющий легко установить ASF на Windows.
 
 ---
