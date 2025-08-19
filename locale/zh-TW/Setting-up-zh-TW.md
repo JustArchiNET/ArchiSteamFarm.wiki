@@ -83,9 +83,7 @@ C:\ASF（可存放您自己的東西）
 
 ### 組態設定
 
-現在只剩最後一步：組態設定。 這是迄今為止最複雜的步驟，因為它包含了許多您還不熟悉的新資訊，所以我們在此會嘗試提供一些讓您便於理解的範例及簡明扼要的解釋。
-
-首先，&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;頁面解釋了與設定檔相關的&#8203;**一切事物**&#8203;，但它包含了數量龐大的新資訊，其中有很大一部分是我們不需要立即了解的。 但我們會教您如何取得您真正需要查找的資訊。
+現在只剩最後一步：組態設定。 The general rule of thumb is that **if you don't know or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
 
 您可以透過至少三種方式來設定ASF：設定檔生成器網頁工具、ASF-ui或是手動設定。 這在&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節中有深入的解釋，若您想要取得更多詳細資訊，請參閱此部分。 我們先以設定檔生成器網頁工具為例。
 

@@ -83,9 +83,7 @@ C:\ASF (where you put your own things)
 
 ### CONFIGURASHUN
 
-WERE NAO READY 2 DO TEH VRY LAST STEP, TEH CONFIGURASHUN. DIS AR TEH BY FAR TEH MOST COMPLICATD STEP, SINCE IT INVOLVEZ LOT OV NEW INFORMASHUN URE NOT FAMILIAR WIF YET, SO WELL TRY 2 PROVIDE SUM EASY 2 UNDERSTAND EXAMPLEZ AN SIMPLIFID EXPLANASHUN HER.
-
-FURST AN FOREMOST, THAR IZ **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** PAEG DAT EXPLAINS **EVRYTHIN** DAT RELATEZ 2 CONFIGURASHUN, BUT IT BE MASIF AMOUNT OV NEW INFORMASHUN, LOT OV WHICH WE DOAN NED 2 KNOE RITE AWAY. INSTEAD, WELL TEACH U HOW 2 GIT TEH INFORMASHUN URE AKSHULLY LOOKIN 4.
+WERE NAO READY 2 DO TEH VRY LAST STEP, TEH CONFIGURASHUN. The general rule of thumb is that **if you don't know or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
 
 ASF CONFIGURASHUN CAN BE DUN IN AT LEAST 3 WAYS - THRU R WEB CONFIG GENERATOR, ASF-UI OR MANUALLY. DIS AR TEH EXPLAIND IN-DEPTH IN **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN, SO REFR 2 DAT IF U WANTS MOAR DETAILD INFORMASHUN. WELL USE WEB CONFIG GENERATOR AS STARTIN POINT.
 

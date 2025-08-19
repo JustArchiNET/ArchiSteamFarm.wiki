@@ -83,9 +83,7 @@ C:\ASF (johon laitat omat asiat)
 
 ### Konfigurointi
 
-Olemme nyt valmiita tekemään viimeisen vaiheen, konfiguraatio. Tämä on ylivoimaisesti monimutkaisin askel, koska se sisältää paljon uutta tietoa et tunne vielä, joten yritämme tarjota joitakin helppo ymmärtää esimerkkejä ja yksinkertaistettu selitys täällä.
-
-Ennen kaikkea on **[konfiguraatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sivu, joka selittää **kaiken** , joka liittyy konfiguraatioon, mutta se on valtava määrä uutta tietoa, jota meidän ei tarvitse tietää heti. Sen sijaan opetamme sinulle, miten saat tiedot, joita todella etsit.
+Olemme nyt valmiita tekemään viimeisen vaiheen, konfiguraatio. Peukalon yleinen sääntö on, että **jos et tiedä tai ymmärrä joitakin asetuksia, sinun pitäisi jättää se sen oletusarvo muuttamatta mitään**. ASF tarjoaa lukemattomia tapoja konfiguroida, muokata ja nipistää lähes kaikki ominaisuudet, mutta sinun pitäisi välttää sitä alussa, mieluummin on toimiva esimerkki ensin, ja vasta sitten alkaa kaivaa lisävaihtoehtoja, **[konfiguraation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** avulla wikissä joka selittää **kaiken** , joka liittyy konfiguraatioon.
 
 ASF konfiguraatio voidaan tehdä vähintään kolmella tavalla - web-asetusgeneraattorin, ASF-uin tai manuaalisesti. Tämä selitetään syvyydessä **[kokoonpanossa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , joten viittaa, että jos haluat tarkempia tietoja. Käytämme web config generaattori lähtökohta.
 

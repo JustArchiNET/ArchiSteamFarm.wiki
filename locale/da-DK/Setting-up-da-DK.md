@@ -83,9 +83,7 @@ C:\ASF (hvor du placerer dine egne ting)
 
 ### Konfiguration
 
-Vi er nu klar til at gøre det allersidste skridt, konfigurationen. Dette er langt det mest komplicerede skridt, da det indebærer en masse nye oplysninger, du ikke er bekendt med endnu, så vi vil forsøge at give nogle nemme at forstå eksempler og forenklet forklaring her.
-
-Først og fremmest der er **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** side, der forklarer **alt** der vedrører konfiguration, men det er en massiv mængde nye oplysninger, en masse som vi ikke behøver at vide med det samme. I stedet vil vi lære dig, hvordan du får de oplysninger, du rent faktisk leder efter.
+Vi er nu klar til at gøre det allersidste skridt, konfigurationen. Den generelle tommelfingerregel er, at **, hvis du ikke kender eller ikke forstår nogle indstillinger, du bør efterlade den med dens standardværdi uden at ændre noget**. ASF tilbyder utallige måder at konfigurere, tilpasse og justere næsten alle dens funktioner, men du bør undgå at i begyndelsen, snarere har et fungerende eksempel først, og først derefter begynde at grave ind yderligere muligheder, med hjælp fra **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** side på wikien, der forklarer **alt** , der vedrører konfiguration.
 
 ASF konfiguration kan gøres på mindst tre måder - via vores web config generator, ASF-ui eller manuelt. Dette forklares indgående i afsnittet **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , så referer til det, hvis du ønsker mere detaljerede oplysninger. Vi vil bruge web config generator som udgangspunkt.
 

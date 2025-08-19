@@ -83,9 +83,7 @@ C:\ASF (kde jste vložili své vlastní věci)
 
 ### Konfigurace
 
-Nyní jsme připraveni udělat poslední krok, konfiguraci. Toto je zdaleka nejkomplikovanější krok, protože obsahuje spoustu nových informací, které ještě neznáte, takže se zde pokusíme snadno pochopit příklady a zjednodušené vysvětlení.
-
-V první řadě je **[konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** stránka, která vysvětluje **vše** vztahující se k konfiguraci, ale je to obrovské množství nových informací, o nichž se hned nepotřebujeme vědět. Namísto toho tě naučíme, jak získat informace, které právě hledáte.
+Nyní jsme připraveni udělat poslední krok, konfiguraci. Obecným pravidlem je to, že **pokud neznáte nebo nechcete porozumět nějakému nastavení, byste ji měli ponechat s výchozí hodnotou, aniž byste měnili cokoliv**. ASF nabízí bezpočet způsobů, jak konfigurovat, přizpůsobit a vyladit téměř všechny jeho funkce, ale měli byste se tomu vyhnout na začátku, mají spíše jako první pracovní příklad a teprve potom začněte házet do dalších možností, s pomocí **[konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** na wiki, která vysvětluje **vše** , které se vztahuje k konfiguraci.
 
 Konfiguraci ASF lze provést alespoň třemi způsoby - prostřednictvím webového generátoru konfigurace, ASF-ui nebo ručně. To je podrobně vysvětleno v sekci **[konfiguraci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , takže pokud chcete podrobnější informace. Jako výchozí bod použijeme generátor webového nastavení.
 

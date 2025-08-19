@@ -83,9 +83,7 @@ C:\ASF (unde pui obiectele proprii)
 
 ### Configurare
 
-Acum suntem gata să facem ultimul pas, configurația. Acesta este de departe cel mai complicat pas, deoarece implică o mulţime de informaţii noi pe care nu le cunoaşteţi încă. așa că vom încerca să oferim exemple ușor de înțeles și explicații simplificate aici.
-
-În primul rând, există pagina **[configuraţia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** care explică **tot ce este** care se referă la configurare, dar este o cantitate uriașă de informații noi, multe dintre ele nu trebuie să le știm imediat. În schimb, te vom învăţa cum să obţii informaţia pe care o cauţi.
+Acum suntem gata să facem ultimul pas, configurația. Regula generală a degetului mare este că **dacă nu știi sau nu înțelegi ceva setări, ar trebui să îl lăsați cu valoarea sa implicită, fără a schimba nimic**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
 
 Configurația ASF poate fi făcută în cel puțin trei moduri - prin generatorul de configurații web, ASF-ui sau manual. Acest lucru este explicat în detaliu în secțiunea **[configurația](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , așa că dacă doriți informații mai detaliate. Vom folosi generatorul de configurare web ca punct de plecare.
 

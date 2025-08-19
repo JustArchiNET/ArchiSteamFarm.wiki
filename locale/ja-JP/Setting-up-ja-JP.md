@@ -83,9 +83,7 @@ C:\ASF（ご自身のものを置く場所、例）
 
 ### 設定
 
-最後に設定を行います。 これが最も重要かつ複雑なステップですが、簡単な例と説明を交えて解説します。
-
-まず、&#8203;**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページでこれに関する&#8203;**全て**&#8203;が書かれているが、あまりにも情報量が莫大で、今はまだ読まなくていい。 代わりに、実際に必要な情報を得る方法を教えよう。
+最後に設定を行います。 The general rule of thumb is that **if you don't know or don't understand some setting, you should leave it with its default value, without changing anything**. ASFは、ほぼすべての機能を設定、カスタマイズ、調整する無数の方法を提供しますが、最初は避けるべきです。 最初に動作する例を挙げてから追加の選択肢を探り始めます wiki の **[構成](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** ページ (設定に関連する **すべての** ) を使用します。
 
 設定方法は少なくとも3つあります。Web Config Generator（推奨）、ASF-ui（IPCフロントエンド）、手動編集です。 この部分も&#8203;**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)**&#8203;ページで詳しく書かれている、詳しく知りたい方はそちらを。 ここではWeb Config Generatorを使います。
 

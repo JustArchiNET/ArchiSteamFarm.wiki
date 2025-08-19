@@ -83,9 +83,7 @@ C:\ASF (сюди складіть власні файли)
 
 ### Конфігурація
 
-Тепер ми готові зробити останній крок, конфігурацію. Це мабуть найскладніший крок, оскільки він включає в себе велику кількість нової інформації, тому ми спробуємо надати тут кілька простих для розуміння прикладів та спрощене пояснення.
-
-Перше й найголовніше, у нас є сторінка присвячена **[конфігурації](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-uk-UA)**, яка описує **геть усе** зв'язане з конфігурацією, але це величезний обсяг нової інформації, більшість з якої вам не потрібна прямо зараз. Замість цього, ми навчимо вас, як отримати інформацію, яка вам зараз потрібна.
+Тепер ми готові зробити останній крок, конфігурацію. The general rule of thumb is that **if you don't know or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but you should avoid that in the beginning, rather have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki that explains **everything** that relates to configuration.
 
 Конфігурацію ASF можна зробити щонайменше трьома шляхами - за допомогою нашого веб генератора конфігурацій, за допомогою ASF-ui, або вручну. Це докладно пояснюється у розділі **[конфігурації](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-uk-UA)**, тому зверніться до нього якщо вам потрібна детальна інформація. Для початку ми будемо використовувати веб генератор конфігурацій.
 

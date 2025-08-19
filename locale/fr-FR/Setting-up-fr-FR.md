@@ -83,9 +83,7 @@ C:\ASF (où vous avez mis vos propres choses)
 
 ### Configuration
 
-Nous sommes maintenant prêts à faire la dernière étape, la configuration. C'est de loin l'étape la plus compliqué, car elle implique beaucoup de nouvelles infos avec lesquelles vous n'êtes pas encore familiers. Nous essayerons donc de vous fournir des exemples et explications simplifiées.
-
-Tout d'abord, la **[page de configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** vous expliquera **tout** ce qui est lié à la configuration, mais elle contient surtout un énorme masse de nouvelles informations, que nous n'allons pas utiliser directement pour la grande majorité. On va plutôt vous expliquer comment trouver les infos que vous cherchez.
+Nous sommes maintenant prêts à faire la dernière étape, la configuration. La règle générale du pouce est que **si vous ne savez pas ou ne comprenez pas un paramètre, vous devriez la laisser avec sa valeur par défaut, sans rien changer**. ASF offre d'innombrables façons de configurer, de personnaliser et de modifier presque toutes ses fonctionnalités, mais vous devriez éviter cela au début, avoir d'abord un exemple de travail et ensuite commencer à creuser dans des options supplémentaires avec l'aide de la page de configuration **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sur le wiki qui explique **tout** relatif à la configuration.
 
 La configuration d'ASF peut être effectuée de trois manières au moins - via notre générateur de configuration web, ASF-ui ou manuellement. Tout cela est expliqué plus précisément dans la section **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, donc référez-y vous si vous avez besoin d'informations plus détaillées. Nous utiliserons le générateur de configuration web comme point de départ.
 
