@@ -615,6 +615,8 @@ Value | Name | Description
 1 | StandardPC | No special mode, default
 544 | SteamDeck | Present itself as Steam Deck
 
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
 If you're not sure how to set this property, leave it with default value of `1`.
 
 ---
