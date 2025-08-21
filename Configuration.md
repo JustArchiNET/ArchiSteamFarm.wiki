@@ -608,7 +608,7 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ### `GamingDeviceType`
 
-`byte` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
+`ushort` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
 
 Value | Name | Description
 --- | --- | ---
