@@ -412,11 +412,11 @@ The bot config has following structure:
 	"FarmingOrders": [],
 	"FarmingPreferences": 0,
 	"GamesPlayedWhileIdle": [],
+	"GamingDeviceType": 1,
 	"HoursUntilCardDrops": 3,
 	"LootableTypes": [1, 3, 5],
 	"MatchableTypes": [5],
 	"OnlineFlags": 0,
-	"OnlinePreferences": 0,
 	"OnlineStatus": 1,
 	"PasswordFormat": 0,
 	"RedeemingPreferences": 0,
@@ -606,6 +606,19 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ---
 
+### `GamingDeviceType`
+
+`byte` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+Value | Name | Description
+--- | --- | ---
+1 | StandardPC | No special mode, default
+544 | SteamDeck | Present itself as Steam Deck
+
+If you're not sure how to set this property, leave it with default value of `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 `byte` type with default value of `3`. This property defines if account has card drops restricted, and if yes, for how many initial hours. Restricted card drops means that account is not receiving any card drops from given game until the game is played for at least `HoursUntilCardDrops` hours. Unfortunately there is no magical way to detect that, so ASF relies on you. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Setting this property properly will maximize profits and minimize time required for cards to be farmed. Remember that there is no obvious answer whether you should use one or another value, since it fully depends on your account. It seems that older accounts which never asked for refund have unrestricted card drops, so they should use a value of `0`, while new accounts and those who did ask for refund have restricted card drops with a value of `3`. This is however only theory, and should not be taken as a rule. The default value for this property was set based on "lesser evil" and majority of use cases.
@@ -689,21 +702,6 @@ Value | Name | Description
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
-
-If you're not sure how to set this property, leave it with default value of `0`.
-
----
-
-### `OnlinePreferences`
-
-`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
-
-Value | Name | Description
---- | --- | ---
-0 | None | No special online preferences, default
-1 | IsSteamDeck | Present itself as Steam Deck
-
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 If you're not sure how to set this property, leave it with default value of `0`.
 
@@ -932,7 +930,7 @@ Value | Name | Description
 `5` | MobileChat | Steam mobile chat app
 `6` | EmbeddedClient |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
+Not all modes might have an effect. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there. If you're not sure how to set this property, leave it with default value of `0`.
 
 ---
 
