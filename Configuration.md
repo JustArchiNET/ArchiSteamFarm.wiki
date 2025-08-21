@@ -697,6 +697,7 @@ Value | Name | Description
 --- | --- | ---
 0 | None | No special online presence flags, default
 2 | InJoinableGame | Client is in joinable game
+8 | RemotePlayTogether | Client is using remote play together session
 256 | ClientTypeWeb | Client is using web interface
 512 | ClientTypeMobile | Client is using mobile app
 1024 | ClientTypeTenfoot | Client is using big picture
