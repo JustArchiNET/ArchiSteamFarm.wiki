@@ -696,6 +696,7 @@ Unless you know what you're doing, you should keep it with default value of `5`.
 Value | Name | Description
 --- | --- | ---
 0 | None | No special online presence flags, default
+2 | InJoinableGame | Client is in joinable game
 256 | ClientTypeWeb | Client is using web interface
 512 | ClientTypeMobile | Client is using mobile app
 1024 | ClientTypeTenfoot | Client is using big picture
