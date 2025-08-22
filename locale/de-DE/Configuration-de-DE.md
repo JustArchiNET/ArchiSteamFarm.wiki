@@ -412,14 +412,14 @@ Die Bot-Konfiguration hat folgende Struktur:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypen": [1, 3, 5],
     "MatchableTypen": [5],
     "OnlineFlags": 0,
-    "OnlinePräferenzen": 0,
     "OnlineStatus": 1,
-    "PasswordFormat": 0,
-    "Einlösen Einstellungen": 0,
+    "Passwort-Format": 0,
+    "Einlöse-Einstellungen": 0, 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ Typ `ImmutableHashSet<uint>` mit einem leeren Standardwert. Wenn ASF nichts zu s
 
 ---
 
+### `Spielgerätetyp`
+
+`ushortet` mit dem Standardwert `1`. Diese Eigenschaft kann einige zusätzliche Online-Funktionen auf der Steam-Plattform aktivieren und ist wie folgt definiert:
+
+| Wert | Name        | Beschreibung                    |
+| ---- | ----------- | ------------------------------- |
+| 1    | Standard PC | Kein spezieller Modus, Standard |
+| 544  | SteamDeck   | Stellt sich als Steam Deck vor  |
+
+Der zugrunde liegende `EGamingDeviceType` Typ, auf dem diese Eigenschaft basiert, enthält mehr verfügbare Werte Doch nach bestem Wissen haben sie ab heute überhaupt keine Wirkung, deshalb wurden sie wegen ihrer Sichtbarkeit abgeschnitten.
+
+Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 Typ `byte` mit einem Standardwert `3`. Diese Eigenschaft legt fest, ob das Konto eingeschränkt ist (und falls ja, für wie viele Anfangsstunden). Eingeschränkte Kartefunde bedeuten, dass das Konto keine Karten von einem bestimmten Spiel erhält, bis das Spiel mindestens `HoursUntilCardDrops` Stunden lang gespielt wurde. Leider gibt es keinen magischen Weg, das zu erkennen, also verlässt sich ASF auf Sie. Diese Variable wirkt sich auf den **[Karten-Sammel-Algorithmus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-de-DE)** aus, der verwendet wird. Wenn diese Variable richtig eingestellt ist, wird der Gewinn maximiert und die benötigte Zeit für die Abarbeitung der Karten minimiert. Bedenken Sie, dass es keine offensichtliche Antwort gibt, welchen Wert Sie verwenden sollten, da es völlig vom entsprechenden Konto abhängt. Es scheint, dass ältere Konten, die nie um Rückerstattung gebeten haben, unbeschränkte Kartenfunde haben. Folglich sollten Sie einen Wert von `0` verwenden; während neue Konten und diejenigen, die um Rückerstattung gebeten haben, beschränkte Kartenfunde mit einem Wert von `3` haben. Dies ist jedoch nur eine Theorie und sollte nicht als Tatsache betrachtet werden. Der Standardwert für diese Variable wurde basierend auf dem „kleineren Übel“ und der Mehrheit der Anwendungsfälle festgelegt.
@@ -678,32 +693,19 @@ Wenn Sie nicht wissen, was Sie tun, sollten Sie den Standardwert bei `5` belasse
 
 Typ `ushort flags` mit dem Standardwert `0`. Diese Eigenschaft funktioniert als Ergänzung zu **[`OnlineStatus`](#onlinestatus)** und gibt zusätzliche Online-Präsenzfunktionen an, die im Steam Netzwerk angekündigt wurden. Erfordert, dass **[`OnlineStatus`](#onlinestatus)** nicht `Offline` ist und ist wie unten definiert:
 
-| Wert | Name              | Beschreibung                                    |
-| ---- | ----------------- | ----------------------------------------------- |
-| 0    | None              | Keine speziellen Online-Präsenz-Flags, Standard |
-| 256  | ClientTypeWeb     | Client verwendet Webschnittstelle               |
-| 512  | ClientTypeMobile  | Client verwendet mobile App                     |
-| 1024 | ClientTypeTenfoot | Der Kunde benutzt den BigPicture-Modus          |
-| 2048 | ClientTypeVR      | Client verwendet ein VR-Headset                 |
+| Wert | Name                | Beschreibung                                    |
+| ---- | ------------------- | ----------------------------------------------- |
+| 0    | None                | Keine speziellen Online-Präsenz-Flags, Standard |
+| 2    | InJoinableGame      | Der Client ist im beitretbaren Spiel            |
+| 8    | RemotePlayGemeinsam | Client verwendet Remote-Play gemeinsam Session  |
+| 256  | ClientTypeWeb       | Client verwendet Webschnittstelle               |
+| 512  | ClientTypeMobile    | Client verwendet mobile App                     |
+| 1024 | ClientTypeTenfoot   | Der Kunde benutzt den BigPicture-Modus          |
+| 2048 | ClientTypeVR        | Client verwendet ein VR-Headset                 |
 
 Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert ist, wird die Option `None` verwendet.
 
 Das zugrunde liegende `EPersonaStateFlag` Typ, auf dem diese Eigenschaft basiert, enthält mehr verfügbare Flags. Doch nach bestem Wissen haben sie ab heute überhaupt keine Wirkung; deshalb wurden sie wegen Ihrer Sichtbarkeit abgeschnitten.
-
-Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie diese Eigenschaft einstellen sollen.
-
----
-
-### `Onlineeinstellungen`
-
-Typ `byte flags` mit dem Standardwert `0`. Diese Eigenschaft kann einige zusätzliche Online-Funktionen auf der Steam-Plattform aktivieren und ist wie folgt definiert:
-
-| Wert | Name        | Beschreibung                                    |
-| ---- | ----------- | ----------------------------------------------- |
-| 0    | None        | Keine speziellen Online-Einstellungen, Standard |
-| 1    | IsSteamDeck | Stellt sich als Steam Deck vor                  |
-
-Bitte bedenken Sie, dass diese Variable das Feld `flags` ist; daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
 Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie diese Eigenschaft einstellen sollen.
 
@@ -756,7 +758,7 @@ Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Verh
 | 4    | KeepMissingGames                   | Bewahre Produktschlüssel für (potenziell) fehlende Spiele beim Weiterleiten auf und lassen Sie ungenutzt                                             |
 | 8    | AssumeWalletKeyOnBadActivationCode | Versucht Keys als Guthaben-Codes einzulösen, da angenommen wird, dass `BadActivationCode`-Schlüssel mit `CannotRedeemCodeFromClient` identisch sind. |
 
-Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
+Bitte bedenken Sie, dass diese Variable das Feld `flags` ist; daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
 `Forwarding` veranlasst den Bot, einen Produktschlüssel, der nicht eingelöst werden konnte, an einen anderen verbundenen und angemeldeten Bot weiterzuleiten, dem dieses bestimmte Spiel fehlt (wenn es möglich ist, dies zu überprüfen). Die häufigste Situation ist die Weiterleitung von `AlreadyPurchased` Spiel an einen anderen Bot, dem dieses Spiel fehlt, aber diese Option deckt auch andere Szenarien ab, etwa `DoesNotOwnRequiredApp`, `RateLimited` oder `RestrictedCountry`.
 
@@ -784,7 +786,7 @@ Typ `byte flags` mit einem Standardwert `3`. Diese Eigenschaft definiert das ASF
 | 1    | SteamGroup    | Ermöglicht die Kommunikation mit **[ASFs Steam-Gruppe](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                                       |
 | 2    | PublicListing | Ermöglicht die Kommunikation mit **[ASFs STM Auflistung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-#publiclisting)**, um aufgelistet zu werden wenn der Benutzer auch `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** aktiviert hat |
 
-Bitte bedenken Sie, dass diese Variable ein Feld (`flags`) ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, greift die Option `None`.
+Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
 
 Diese Option beinhaltet keine Kommunikation von Drittanbietern, die von ASF angeboten wird, sondern nur solche, die nicht von anderen Einstellungen impliziert werden. Wenn Sie zum Beispiel die automatischen Updates von ASF aktiviert haben, kommuniziert ASF gemäß Ihrer Konfiguration sowohl mit GitHub (für Downloads) , als auch mit unserem Server (zur Prüfsummenüberprüfung). Gleichermaßen die Aktivierung von `MatchActively` in den **[`Handelseinstellungen`](#tradingpreferences)** impliziert Kommunikation mit unserem Server, um gelistete Bots abzurufen, die für diese Funktionalität benötigt wird.
 
@@ -796,7 +798,7 @@ Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikat
 
 Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft funktioniert fast identisch wie die Einstellung `SendOnFarmingFinished` in den `FarmingPreferences`, mit einem Unterschied. Anstatt Handelsangebote zu senden, wenn das Sammeln abgeschlossen ist, können wir sie auch alle `SendTradePeriod` Stunden senden, unabhängig davon, wie viel wir noch zu sammeln haben. Dies ist nützlich, wenn Sie den normalen `loot` Befehl auf Alternativ-Konten ausführen möchten, anstatt darauf zu warten, dass das Sammeln beenden wird. Der Standardwert von `0` deaktiviert diese Funktion. Wenn Sie möchten, dass ein Bot Ihnen z. B. jeden Tag Handelsangebote sendet, sollten Sie hier `24` eintragen.
 
-Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** zusammen mit dieser Funktion verwenden; obwohl es keine Voraussetzung ist, wenn Sie beabsichtigen, die 2FA Bestätigung manuell und rechtzeitig durchzuführen. Wenn Sie sich nicht sicher sind, wie Sie diese Variable einstellen sollen, belassen Sie diese bei dem Standardwert `0`.
+Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** zusammen mit dieser Funktion verwenden; obwohl es keine Voraussetzung ist, wenn Sie beabsichtigen, die 2FA Bestätigung manuell und rechtzeitig durchzuführen. Belassen Sie den Standardwert `0`, wenn Sie sich nicht sicher sind, wie Sie diese Eigenschaft einstellen sollen.
 
 ---
 
@@ -861,7 +863,7 @@ Typ `byte` mit dem Standardwert `60`. Normalerweise verarbeitet ASF eingehende H
 
 ### `TradingPreferences`
 
-`byte flags` Typ mit Standardwert von `0`. Diese Variable definiert das ASF-Verhalten beim Handeln und ist wie folgt definiert:
+Typ `byte flags` mit dem Standardwert `0`. Diese Variable definiert das ASF-Verhalten beim Handeln und ist wie folgt definiert:
 
 | Wert | Name                | Beschreibung                                                                                                                                                                                                                                     |
 | ---- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -872,7 +874,7 @@ Typ `byte` mit dem Standardwert `60`. Normalerweise verarbeitet ASF eingehende H
 | 8    | DontAcceptBotTrades | Akzeptiert keine automatischen `loot` Handelsangebote von anderen Bot-Instanzen                                                                                                                                                                  |
 | 16   | MatchActively       | Nimmt aktiv an **[STM](https://www.steamtradematcher.com)**-artigen Handelsangeboten teil. Besuchen Sie **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** für weitere Informationen |
 
-Bitte bedenken Sie, dass diese Eigenschaft das Feld `flags` ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, wird die Option `None` verwendet.
+Bitte bedenken Sie, dass diese Variable ein Feld (`flags`) ist, daher ist es möglich, eine beliebige Kombination von verfügbaren Werten auszuwählen. Schlagen Sie gerne **[JSON-Strukturierung](#json-strukturierung)** nach, wenn Sie mehr erfahren möchten. Wenn keines der Flags aktiviert wird, greift die Option `None`.
 
 Für weitere Erläuterungen zur ASF-Handelslogik und zur Beschreibung jedes verfügbaren Flags besuchen Sie bitte den Abschnitt **[Handeln](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-de-DE)**.
 
@@ -922,17 +924,17 @@ Einige Leute sind jedoch vielleicht sogar über dieses kleine Detail besorgt, de
 
 Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft legt den Benutzeroberflächenmodus fest, mit dem der Bot nach dem Einloggen im Steam Netzwerk angekündigt wird. Es kann beeinflussen, wie das Konto sichtbar ist, z.B. im Steam Chat, wenn deine Anwesenheit dies durch `OnlineStatus` erlaubt. Derzeit können Sie einen der folgenden Optionen wählen:
 
-| Wert | Name           | Beschreibung                |
-| ---- | -------------- | --------------------------- |
-| `0`  | VGUI           | Standard-Steam-Client-Modus |
-| `1`  | Tenfoot        | Großbildmodus               |
-| `2`  | Mobile         | Steam mobile App            |
-| `3`  | Web            | Web-Browsersitzung          |
-| `4`  | ClientUI       |                             |
-| `5`  | MobileChat     | Steam mobile Chat-App       |
-| `6`  | EmbeddedClient |                             |
+| Wert | Name       | Beschreibung                |
+| ---- | ---------- | --------------------------- |
+| `0`  | VGUI       | Standard-Steam-Client-Modus |
+| `1`  | Tenfoot    | Großbildmodus               |
+| `2`  | Mobile     | Steam mobile App            |
+| `3`  | Web        | Web-Browsersitzung          |
+| `5`  | MobileChat | Steam mobile Chat-App       |
 
-Nicht alle Modi könnten einen Effekt haben. Außerdem könnten Sie Interesse daran haben, `OnlinePreferences`zu überprüfen, da einige zusätzliche Funktionen dort aktiviert sind. Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `0`.
+Der zugrunde liegende `EUIMode` Typ, auf dem diese Eigenschaft basiert, enthält jedoch mehr verfügbare Werte nach bestem Wissen haben sie ab heute absolut keine Wirkung, deshalb wurden sie wegen ihrer Sichtbarkeit abgeschnitten. Sie könnten auch daran interessiert sein, `GamingDeviceType`zu überprüfen, da einige zusätzliche Funktionen dort aktiviert sind.
+
+Wenn du dir nicht sicher bist, wie du diese Eigenschaft einstellen sollst, belasse sie bei dem Standardwert `0`.
 
 ---
 
@@ -988,29 +990,29 @@ ASF benutzt eine einfache Dateistruktur.
 
 Um ASF an einen neuen Ort zu verschieben, z. B. auf einen anderen PC, genügt es, das Verzeichnis `config` allein zu verschieben/kopieren, und das ist die empfohlene Art und Weise, jede Form von „ASF-Backups“ durchzuführen, da man immer den verbleibenden (Programm-)Teil von GitHub herunterladen kann, ohne zu riskieren, interne ASF-Dateien zu beschädigen, z. B. durch ein fehlerhaftes Backup.
 
-Die `log.txt` Datei enthält das Protokoll, das durch Ihre letzte ASF-Ausführung erzeugt wurde. Diese Datei enthält keine sensiblen Informationen und ist äußerst nützlich, wenn es um Probleme, Abstürze oder einfach nur als Information an Sie geht, was während der letzten Ausführung von ASF passiert ist. Wir werden sehr oft nach dieser Datei fragen, wenn Sie auf Probleme oder Fehler stoßen. ASF verwaltet diese Datei automatisch für Sie, aber Sie können das **[Protokollierungsmodul](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-de-DE#Protokollierung)** weiter optimieren, wenn Sie ein fortgeschrittener Benutzer sind.
+Die `log.txt` Datei enthält das Protokoll, das durch deinen letzten ASF-Lauf erzeugt wurde. Diese Datei enthält keine sensiblen Informationen und ist äußerst nützlich, wenn es um Probleme, Abstürze oder einfach nur als Information an dich geht, was im letzten ASF-Lauf passiert ist. Wir werden sehr oft nach dieser Datei fragen, wenn Sie auf Probleme oder Fehler stoßen. ASF verwaltet diese Datei automatisch für Sie, aber Sie können ASF **[Logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** Modul weiter optimieren, wenn Sie fortgeschrittene Benutzer sind.
 
 `config` Verzeichnis ist der Ort, der die Konfiguration für ASF enthält, einschließlich aller seiner Bots.
 
-`ASF.json` ist eine globale ASF-Konfigurationsdatei. Diese Konfiguration wird verwendet, um anzugeben, wie sich ASF als Prozess verhält, was alle Bots und das Programm selbst betrifft. Dort finden Sie globale Eigenschaften, wie ASF-Prozesseigentümer, automatische Aktualisierungen oder Debugging.
+`ASF.json` ist eine globale ASF-Konfigurationsdatei. Diese Konfiguration wird verwendet, um anzugeben, wie sich ASF als Prozess verhält, was alle Bots und das Programm selbst betrifft. Dort findest du globale Eigenschaften wie ASF-Prozesseigentümer, automatische Aktualisierungen oder Debugging.
 
-`BotName.json` ist eine Konfiguration der gegebenen Bot-Instanz. Diese Konfiguration wird verwendet, um das Verhalten einer gegebenen Bot-Instanz festzulegen, daher sind diese Einstellungen nur für diesen Bot spezifisch und nicht für andere bestimmt. Dies ermöglicht es Ihnen, Bots mit verschiedenen Einstellungen zu konfigurieren, und nicht unbedingt alle funktionieren auf die gleiche Weise. Jeder Bot wird mit einer eindeutigen Kennzeichnung benannt, die Sie anstelle von `BotName` auswählen.
+`BotName.json` ist eine Konfiguration der gegebenen Bot-Instanz. Diese Konfiguration wird verwendet, um das Verhalten einer gegebenen Bot-Instanz festzulegen, daher sind diese Einstellungen nur für diesen Bot spezifisch und nicht für andere bestimmt. Dies ermöglicht es dir, Bots mit verschiedenen Einstellungen zu konfigurieren, und nicht unbedingt alle funktionieren auf die gleiche Weise. Jeder Bot wird mit einer eindeutigen Kennzeichnung benannt, die Sie anstelle von `BotName` auswählen.
 
 Neben den Konfigurationsdateien verwendet ASF auch das Verzeichnis `config` zum Speichern von Datenbanken.
 
-`ASF.db` ist eine globale ASF-Datenbankdatei. Es fungiert als globaler dauerhafter Speicher und wird zum Speichern verschiedener Informationen im Zusammenhang mit dem ASF-Prozess verwendet, wie z.B. IPs von lokalen Steam-Servern. **Sie sollten diese Datei nicht bearbeiten**.
+`ASF.db` ist eine globale ASF-Datenbankdatei. Es fungiert als globaler dauerhafter Speicher und wird zum Speichern verschiedener Informationen im Zusammenhang mit dem ASF-Prozess verwendet, wie z.B. IPs von lokalen Steam-Servern. **Du solltest diese Datei nicht bearbeiten**.
 
-`BotName.db` ist eine Datenbank der jeweiligen Bot-Instanz. Diese Datei wird verwendet, um wichtige Daten der jeweiligen Bot-Instanz im dauerhaften Speicher zu speichern, wie z.B. Anmeldeschlüssel oder ASF-2FA. **Du solltest diese Datei nicht bearbeiten**.
+`BotName.db` ist eine Datenbank der jeweiligen Bot-Instanz. Diese Datei wird verwendet, um wichtige Daten der jeweiligen Bot-Instanz im dauerhaften Speicher zu speichern, wie z.B. Anmelde-Schlüssel oder ASF 2FA. **Du solltest diese Datei nicht bearbeiten**.
 
-`BotName.keys` ist eine spezielle Datei, die zum Importieren von Produkt-Schlüsseln in den **[Hintergrundproduktschlüsselaktivierer ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-de-DE)** verwendet werden kann. Es ist nicht zwingend erforderlich und wird nicht generiert, aber von ASF anerkannt. Diese Datei wird nach dem erfolgreichen Import der Produkt-Schlüssel automatisch gelöscht.
+`BotName.keys` ist eine spezielle Datei, die zum Importieren von Schlüsseln in **[Hintergrundspiele einlöst](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. Es ist nicht zwingend erforderlich und wird nicht generiert, aber von ASF anerkannt. Diese Datei wird nach dem erfolgreichen Import der Produkt-Schlüssel automatisch gelöscht.
 
-`BotName.maFile` ist eine spezielle Datei, die für den Import von **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-de-DE)** verwendet werden kann. Es ist nicht zwingend erforderlich und wird nicht generiert, aber von ASF erkannt, wenn Ihr `BotName` ASF-2FA bislang nicht verwendet. Diese Datei wird nach erfolgreichem Import von ASF-2FA automatisch gelöscht.
+`BotName.maFile` ist eine spezielle Datei, die zum Importieren von **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** verwendet werden kann. Es ist nicht zwingend erforderlich und wird nicht generiert, aber von ASF erkannt, wenn dein `BotName` ASF 2FA noch nicht verwendet. Diese Datei wird nach erfolgreichem Import von ASF 2FA automatisch gelöscht.
 
 ---
 
 ## JSON-Strukturierung
 
-Jede Konfigurationseigenschaft hat einen Datentyp. Der Typ der Variable definiert Werte, die für sie gültig sind. Sie können nur Werte verwenden, die für einen bestimmten Typ gültig sind – wenn Sie einen ungültigen Wert verwenden, dann kann ASF die Konfiguration nicht auslesen.
+Jede Konfigurationseigenschaft hat ihren Typ. Der Typ der Eigenschaft definiert Werte, die für sie gültig sind. Du kannst nur Werte verwenden, die für einen bestimmten Typ gültig sind - wenn du einen ungültigen Wert verwendest, dann kann ASF deine Konfiguration nicht verarbeiten.
 
 **Wir empfehlen dringend, den ConfigGenerator für die Generierung von Konfigurationen** zu verwenden. Dieser handhabt den größten Teil der Low-Level-Aufgaben (z. B. die Typ-Validierung) für Sie, sodass Sie nur die richtigen Werte eingeben und auch die unten angegebenen Variablentypen nicht verstehen müssen. Dieser Abschnitt ist hauptsächlich für Personen gedacht, die Konfigurationen manuell erstellen/bearbeiten, damit sie wissen, welche Werte sie verwenden können.
 
@@ -1040,7 +1042,7 @@ Beispiel: `"WebLimiterDelay": 300`
 
 ---
 
-`ulong` – Unsignierter long integer Typ, der nur ganze Zahlen von `0` bis (einschließlich) `18446744073709551615` akzeptiert.
+`ulong` - Unsignierter long integer Typ, der nur ganze Zahlen von `0` bis `18446744073709551615` (einschließlich) akzeptiert.
 
 Beispiel: `"SteamMasterClanID": 103582791440160998`
 
@@ -1058,25 +1060,25 @@ Beispiele: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"
 
 ---
 
-`ImmutableList<valueType>` – Unveränderliche Sammlung (set) von eindeutigen Werten im gegebenen `valueType`. In JSON ist es definiert als Array von Elementen in gegebenem `valueType`. ASF verwendet `list` um anzugeben, dass die angegebene Variable mehrere Werte unterstützt und deren Reihenfolge relevant sein kann.
+`Immutable List<valueType>` - Unveränderliche Sammlung (Liste) von Werten in der angegebenen `valueType`. In JSON ist es definiert als Array von Elementen in gegebenem `valueType`. ASF verwendet `list` um anzugeben, dass die angegebene Variable mehrere Werte unterstützt und deren Reihenfolge relevant sein kann.
 
-Beispiel für `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Beispiel für `ImmutableList<byte>`: `"Bauernbestellungen": [15, 11, 7]`
 
 ---
 
-`ImmutableHashSet<valueType>` – Unveränderliche Sammlung (Satz) von eindeutigen Werten in gegebenen `valueType`. In JSON ist es definiert als Array (Anordnung) von Elementen im gegebene `valueType`. ASF verwendet `HashSet`, um anzugeben, dass eine angegebene Variable nur für eindeutige Werte Sinn ergibt (und deren Reihenfolge unwichtig ist). Daher ignoriert es bewusst alle potenziellen Duplikate während des Parsen (falls sie trotzdem angegeben wurden).
+`ImmutableHashSet<valueType>` - Unveränderliche Sammlung (Set) von eindeutigen Werten im angegebenen `valueType`. In JSON ist es definiert als Array von Elementen in gegebenem `valueType`. ASF verwendet `HashSet`, um anzugeben, dass eine angegebene Variable nur für eindeutige Werte Sinn ergibt (und deren Reihenfolge unwichtig ist). Daher ignoriert es bewusst alle potenziellen Duplikate während des Parsen (falls sie trotzdem angegeben wurden).
 
 Beispiel für `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` – Unveränderliches Wörterbuch (Map) das einen in seinem `keyType` angegebenen einzigartigen Schlüssel auf den in seinem `valueType` angegebenen Wert abbildet. In JSON wird es als Objekt mit Schlüssel-Wert-Paaren definiert. Bedenken Sie, dass `keyType` in diesem Fall immer angegeben wird, auch wenn es sich um einen Wert-Typ wie `ulong` handelt. Es gibt auch eine strenge Anforderung, dass der Schlüssel auf der gesamten map (Zuordnung) eindeutig ist, diesmal ebenfalls von JSON erzwungen.
+`ImmutableDictionary<keyType, valueType>` - Unveränderbares Wörterbuch (Karte), das einen eindeutigen Schlüssel abbildet, der in seinem `keyType`angegeben ist, um den Wert in seinem `valueType` anzugeben. In JSON wird es als Objekt mit Schlüssel-Wert-Paaren definiert. Bedenke, dass `keyType` in diesem Fall immer angegeben wird, auch wenn es sich um einen Wert-Typ wie `ulong` handelt. Es gibt auch eine strenge Anforderung, dass der Schlüssel auf der gesamten map (Zuordnung) eindeutig ist, diesmal ebenfalls von JSON erzwungen.
 
 Beispiel für `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
 ---
 
-`flags` - Das Attribut Flags kombiniert mehrere verschiedene Eigenschaften zu einem Endwert, indem es bitweise Operationen anwendet. Auf diese Weise können Sie jede mögliche Kombination aus verschiedenen zulässigen Werten gleichzeitig wählen. Der Endwert wird als Summe aller Werte der aktivierten Optionen berechnet.
+`flags` - Das Attribut Flags kombiniert mehrere verschiedene Eigenschaften zu einem Endwert, indem es bitweise Operationen anwendet. Auf diese Weise kannst du jede mögliche Kombination aus verschiedenen zulässigen Werten gleichzeitig wählen. Der Endwert wird als Summe aller Werte der aktivierten Optionen berechnet.
 
 Zum Beispiel, wenn folgende Werte angegeben werden:
 
@@ -1087,7 +1089,7 @@ Zum Beispiel, wenn folgende Werte angegeben werden:
 | 2    | B    |
 | 4    | C    |
 
-Die Verwendung von `B + C` würde zu einem Wert von `6` führen, die Verwendung von `A + C` würde einem Wert von `5` ergeben, die Verwendung von `C` würde zu einem Wert von `4` führen und so weiter. Dies ermöglicht es Ihnen, jede mögliche Kombination von aktivierten Werten zu erstellen – wenn Sie sich dazu entschieden haben, alle zu aktivieren, indem Sie `None + A + B + C` wählen, erhalten Sie den Wert von `7`. Außerdem ist zu beachten, dass das Flag mit dem Wert `0` per Definition in allen anderen verfügbaren Kombinationen aktiviert ist, daher ist es sehr oft ein Flag, das nichts Bestimmtes aktiviert (wie `None`).
+Die Verwendung von `B + C` würde zu einem Wert von `6` führen, die Verwendung von `A + C` würde zu einem Wert von `5` führen, die Verwendung von `C` würde zu einem Wert von `4`führen und so weiter. Dies ermöglicht es dir, jede mögliche Kombination von aktivierten Werten zu erstellen - wenn du dich dazu entschieden hast, alle zu aktivieren, indem du `None + A + B + C` wählst, bekommst du den Wert von `7`. Außerdem ist zu beachten, dass das Flag mit dem Wert `0` per Definition in allen anderen verfügbaren Kombinationen aktiviert ist, daher ist es sehr oft ein Flag, das nichts Bestimmtes aktiviert (wie `None`).
 
 Wie Sie sehen können, haben wir im obigen Beispiel 3 verfügbare Flags zum Ein- und Ausschalten (`A`, `B`, `C`), und `8` mögliche Werte insgesamt:
 - `None -> 0`
@@ -1105,17 +1107,17 @@ Zum Beispiel: `"SteamProtocols": 7`
 
 ## Kompatibilitätsstrukturierung
 
-Aufgrund von JavaScript-Einschränkungen können Eigenschaften (Property) mit einfachen `ulong` Felder in JSON nicht korrekt serialisiert werden, wenn der webbasierte ConfigGenerator verwendet wird. Daher werden `ulong` Felder als Strings mit `s_` Präfix in der resultierenden Konfiguration dargestellt. Dazu gehört zum Beispiel `"SteamOwnerID": 76561198006963719`, die von unserem Konfigurationsgenerator als `"s_SteamOwnerID" geschrieben wird: "76561198006963719"`. ASF enthält die richtige Logik für die automatische Verarbeitung dieses Zeichenketten-Mappings, sodass `s_` Einträge in Ihren Konfigurationen tatsächlich gültig und korrekt generiert sind. Wenn Sie selbst Konfigurationen generieren, empfehlen wir, nach Möglichkeit an den ursprünglichen `ulong` Feldern festzuhalten, aber wenn Sie dazu nicht in der Lage sind, können Sie auch diesem Schema folgen und sie als Zeichenketten mit dem `s_` Präfix an Ihren Namen kodieren. Wir hoffen, diese JavaScript-Einschränkung irgendwann aufheben zu können.
+Aufgrund von JavaScript-Einschränkungen können Eigenschaften (Property) mit einfachen `ulong` Felder in JSON nicht korrekt serialisiert werden, wenn der webbasierte ConfigGenerator verwendet wird. Daher werden `ulong` Felder als Strings mit `s_` Präfix in der resultierenden Konfiguration dargestellt. Dazu gehört zum Beispiel `"SteamOwnerID": 76561198006963719`, die von unserem Konfigurationsgenerator als `"s_SteamOwnerID" geschrieben wird: "76561198006963719"`. ASF enthält die richtige Logik für die automatische Verarbeitung dieses Zeichenketten-Mappings, so dass `s_` Einträge in deine Konfigurationen tatsächlich gültig und korrekt generiert sind. Wenn du selbst Konfigurationen generierst, empfehlen wir, nach Möglichkeit an den ursprünglichen `ulong` Feldern festzuhalten, aber wenn du dazu nicht in der Lage bist, kannst du auch diesem Schema folgen und sie als Zeichenketten mit `s_` Präfix an ihren Namen kodieren. Wir hoffen, diese JavaScript-Einschränkung irgendwann aufheben zu können.
 
 ---
 
 ## Konfigurationskompatibilität
 
-Es ist für ASF oberste Priorität, mit älteren Konfigurationen kompatibel zu bleiben. Wie Sie bereits wissen sollten, werden fehlende Konfigurationseigenschaften mit den jeweiligen **Standardwerten** ausgeführt. Wenn also eine neue Konfigurationseigenschaft in einer neuen Version von ASF eingeführt wird, bleiben all Ihre Konfigurationen **kompatibel** mit der neuen Version, und ASF wird diese neue Konfigurationseigenschaft so behandeln, wie sie mit Ihrem **Standardwert** definiert wäre. Sie können jederzeit Konfigurationseigenschaften nach Ihren Wünschen hinzufügen, entfernen oder bearbeiten.
+Es ist für ASF oberste Priorität, mit älteren Konfigurationen kompatibel zu bleiben. Wie Sie bereits wissen sollten, werden fehlende Konfigurationseigenschaften mit den jeweiligen **Standardwerten** ausgeführt. Wenn also eine neue Konfigurationseigenschaft in einer neuen Version von ASF eingeführt wird, bleiben all Ihre Konfigurationen **kompatibel** mit der neuen Version, und ASF wird diese neue Konfigurationseigenschaft so behandeln, wie sie mit Ihrem **Standardwert** definiert wäre. Du kannst jederzeit Konfigurationseigenschaften nach deinen Wünschen hinzufügen, entfernen oder bearbeiten.
 
 Wir empfehlen, definierte Konfigurationseigenschaften nur auf die zu ändernden Eigenschaften zu beschränken, da Sie auf diese Weise automatisch Standardwerte für alle anderen vererben; nicht nur Ihre Konfiguration sauber halten, sondern auch die Kompatibilität erhöhen, falls wir beschließen, einen Standardwert für Eigenschaften zu ändern, die Sie nicht explizit selbst festlegen möchten (z. B. `WebLimiterDelay`).
 
-Aufgrund der oben genannten Umstände wird ASF Ihre Konfigurationen automatisch migrieren/optimieren, indem sie sie neu formatieren und Felder mit Standardwert entfernen. Sie können dieses Verhalten mit `--no-config-migrate` **[Befehlszeilenargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-de-DE#arguments)** deaktivieren, wenn Sie einen bestimmten Grund haben. Zum Beispiel stellen Sie schreibgeschützte Konfigurationsdateien zur Verfügung und Sie möchten nicht, dass ASF diese modifiziert.
+Aufgrund der oben genannten Umstände wird ASF Ihre Konfigurationen automatisch migrieren/optimieren, indem sie sie neu formatieren und Felder mit Standardwert entfernen. Sie können dieses Verhalten mit `--no-config-migrate` **[Kommandozeilenargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** deaktivieren, wenn Sie einen bestimmten Grund haben zum Beispiel stellen Sie schreibgeschützte Konfigurationsdateien zur Verfügung und Sie möchten keine ASF diese modifizieren.
 
 ---
 
@@ -1131,4 +1133,4 @@ All dies ist transparent und wird automatisch durchgeführt, ohne dass das Progr
 
 Darüber hinaus wird sich ASF auch selbst neu starten (wenn `AutoRestart` es erlaubt), wenn Sie die ASF-Kern-Konfiguration `ASF.json` ändern. Ebenso wird das Programm beendet, wenn Sie es löschen oder umbenennen.
 
-Sie können dieses Verhalten mit `--no-config-watch` **[Befehlszeilenargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-de-DE#arguments)** deaktivieren, wenn Sie einen bestimmten Grund haben. Zum Beispiel möchten Sie von ASF nicht auf Dateiänderungen im Ordner `config` reagieren.
+Sie können dieses Verhalten mit `--no-config-watch` **[Kommandozeilenargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** deaktivieren, wenn Sie einen bestimmten Grund haben zum Beispiel wollen Sie von ASF nicht auf Dateiänderungen im Ordner `config` reagieren.

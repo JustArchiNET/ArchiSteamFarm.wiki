@@ -412,13 +412,13 @@ Konfigurace bota má následující strukturu:
     "FarmingOrders": [],
     "Předvolby zemědělství": 0,
     "Herní PlayedWhileIdle": [],
-    "HoursUntilCardDrops": 3,
+    "GamingDeviceType": 1,
+    "HodinaUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "Typy Matchable": [5]
+    "Typy Matchable": [5],
     "OnlineFlags": 0,
-    "Nastavení online": 0,
     "OnlineStatus": 1,
-    "PasswordFormmat": 0,
+    "PasswordFormat": 0,
     "RedeemingPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
@@ -606,6 +606,21 @@ Tato možnost se nazývá "rizikový" z velmi dobrého důvodu - je velmi pomal�
 
 ---
 
+### `HeringDeviceType`
+
+Typ `ushort` s výchozí hodnotou `1`. Tato vlastnost může povolit další online funkce na platformě Steam a je definována níže:
+
+| Hodnota | Jméno         | Popis                            |
+| ------- | ------------- | -------------------------------- |
+| 1       | Standardní PC | Žádný zvláštní režim, výchozí    |
+| 544     | SteamDeck     | Vytvářejte se jako Steam balíček |
+
+Základní `EGamingDeviceType` typu, že tato vlastnost je založena na více dostupných hodnotách, podle našeho nejlepšího vědomí však od dnešního dne nemají absolutně žádný účinek, a proto se jim podařilo zviditelnit.
+
+Pokud si nejste jisti, jak nastavit tuto vlastnost, nechte ji výchozí hodnotou `1`.
+
+---
+
 ### `HodinaUntilCardDrops`
 
 `byte` type with default value of `3`. Tato vlastnost definuje, pokud je účet omezen, a pokud ano, na kolik počátečních hodin. Omezené kapky karet znamenají, že účet nepřijímá žádné kapky z dané hry, dokud se hra nehraje alespoň na `HoursUntilCardDrops` hodiny. Bohužel neexistuje žádný kouzelný způsob, jak to zjistit, takže ASF spoléhá na vás. Tato vlastnost ovlivňuje **[karetní algoritmus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** , který bude použit. Nastavení tohoto majetku maximalizuje zisky a minimalizuje čas potřebný k tomu, aby se karty chovaly. Nezapomeňte, že neexistuje žádná zřejmá odpověď, zda byste měli použít nějakou či jinou hodnotu, protože to plně závisí na vašem účtu. Zdá se, že starší účty, které nikdy nepožádaly o vrácení daně, mají neomezené karty, proto by měli použít hodnotu `0`, zatímco nové účty a ti, kteří požádali o vrácení daně, omezili karetní kapky o hodnotu `3`. To je však jen teorie a nemělo by se považovat za pravidlo. Výchozí hodnota pro tuto vlastnost byla nastavena na základě "menší zla" a většiny případů použití.
@@ -678,32 +693,19 @@ Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `5`.
 
 `ushort flags` type with default value of `0`. Tato vlastnost funguje jako doplněk **[`OnlineStatus`](#onlinestatus)** a specifikuje další funkce online oznámené síti Steam. Vyžaduje **[`OnlineStatus`](#onlinestatus)** jiný než `Offline`a je definován jako níže:
 
-| Hodnota | Jméno             | Popis                                                 |
-| ------- | ----------------- | ----------------------------------------------------- |
-| 0       | Žádný             | Žádné zvláštní indikátory přítomnosti online, výchozí |
-| 256     | ClientTypeWeb     | Klient používá webové rozhraní                        |
-| 512     | ClientTypeMobile  | Klient používá mobilní aplikaci                       |
-| 1024    | ClientTypeTenfoot | Klient používá velký obrázek                          |
-| 2048    | ClientTypeVR      | Klient používá VR sluchátka                           |
+| Hodnota | Jméno              | Popis                                                 |
+| ------- | ------------------ | ----------------------------------------------------- |
+| 0       | Žádný              | Žádné zvláštní indikátory přítomnosti online, výchozí |
+| 2       | InJoinableGame     | Klient je ve hře                                      |
+| 8       | Dálkové přehrávání | Klient používá společně vzdálenou relaci              |
+| 256     | ClientTypeWeb      | Klient používá webové rozhraní                        |
+| 512     | ClientTypeMobile   | Klient používá mobilní aplikaci                       |
+| 1024    | ClientTypeTenfoot  | Klient používá velký obrázek                          |
+| 2048    | ClientTypeVR       | Klient používá VR sluchátka                           |
 
 Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
 Základní `EPersonaStateFlag` typu, že tato vlastnost je založena na více dostupných vlajkách, podle našeho nejlepšího vědomí však od dnešního dne nemají absolutně žádný účinek, a proto se jim podařilo zviditelnit.
-
-Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
-
----
-
-### `Nastavení onlinePreference`
-
-`byte flags` type with default value of `0`. Tato vlastnost může povolit další online funkce na platformě Steam a je definována níže:
-
-| Hodnota | Jméno       | Popis                                     |
-| ------- | ----------- | ----------------------------------------- |
-| 0       | Žádný       | Žádné speciální online předvolby, výchozí |
-| 1       | IsSteamdeck | Vytvářejte se jako Steam balíček          |
-
-Vezměte prosím na vědomí, že tato vlastnost je `příznaků` , proto je možné zvolit jakoukoliv kombinaci dostupných hodnot. Podívejte se na **[json mapování](#json-mapping)** , pokud se chcete dozvědět více. Není povoleno žádné označení výsledků v `Žádná možnost`.
 
 Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
 
@@ -922,17 +924,17 @@ Někteří lidé by se však mohli obávat i tohoto malého detailu, tato možno
 
 `byte` type with default value of `0`. Tato vlastnost specifikuje režim uživatelského rozhraní, se kterým bude bota po přihlášení do sítě Steam oznámen. Může to ovlivnit, jak je účet viditelný např. na Steam chatu, pokud to vaše přítomnost dovoluje prostřednictvím `OnlineStatus`. Momentálně si můžete vybrat jeden z níže uvedených režimů:
 
-| Hodnota | Jméno          | Popis                          |
-| ------- | -------------- | ------------------------------ |
-| `0`     | VGUI           | Výchozí režim Steam klienta    |
-| `1`     | Tenfoot        | Velký režim obrazu             |
-| `2`     | Mobil          | Mobilní aplikace Steam         |
-| `3`     | Webová         | Relace webového prohlížeče     |
-| `4`     | ClientUI       |                                |
-| `5`     | MobileChat     | Steam mobilní chatová aplikace |
-| `6`     | EmbeddedClient |                                |
+| Hodnota | Jméno      | Popis                          |
+| ------- | ---------- | ------------------------------ |
+| `0`     | VGUI       | Výchozí režim Steam klienta    |
+| `1`     | Tenfoot    | Velký režim obrazu             |
+| `2`     | Mobil      | Mobilní aplikace Steam         |
+| `3`     | Webová     | Relace webového prohlížeče     |
+| `5`     | MobileChat | Steam mobilní chatová aplikace |
 
-Ne všechny režimy mohou mít efekt. Také vás může zajímat kontrola `OnlinePreferences`, protože zde jsou povoleny některé další funkce. Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
+Základní `EUIMode` typ, že tato vlastnost je založena na obsahuje více dostupných hodnot. podle našeho nejlepšího vědomí nemají od dnešního dne absolutně žádný účinek, a proto byli seškrtáni pro zviditelnění. Také vás může zajímat kontrola `GamingDeviceType`, protože zde jsou povoleny některé další funkce.
+
+Pokud si nejste jisti, jak nastavit tuto vlastnost, ponechte ji s výchozí hodnotou `0`.
 
 ---
 

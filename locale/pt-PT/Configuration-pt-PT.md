@@ -412,11 +412,11 @@ A configuração do bot tem a seguinte estrutura:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ Essa opção é chamada de "risco" por uma excelente razão - é extremamente le
 
 ---
 
+### `TipoGamingDeviceTipo`
+
+Tipo `ushort` com valor padrão de `1`. Esta propriedade pode ativar alguns recursos online adicionais na plataforma Steam e é definida abaixo:
+
+| Valor | Nome       | Descrição                    |
+| ----- | ---------- | ---------------------------- |
+| 1     | Padrao     | Nenhum modo especial, padrão |
+| 544   | Deck Steam | Apresente-se como Deck Steam |
+
+O tipo `EGamingDeviceType` subjacente ao qual esta propriedade é baseada inclui valores mais disponíveis, No entanto, tanto quanto sabemos, eles não têm qualquer efeito a partir de hoje, pelo que foram reduzidos para a visibilidade.
+
+Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão de `1`.
+
+---
+
 ### `Drops`
 
 Tipo `byte` com valor padrão de `3`. Esta propriedade define se a conta tem restrição na coleta de cartas, e caso sim, por quantas horas. Restrição de coleta de cartas significa que a conta não está recebendo cartas de determinados jogos até que o jogo seja jogado pelo menos por `HoursUntilCardDrops` horas. Infelizmente não há nenhuma forma mágica de detectar isso, então o ASF depende de você. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Configurar essa propriedade corretamente irá maximizar os lucros e minimizar o tempo necessário para que as cartas sejam coletadas. Lembre-se que não há nenhuma resposta óbvia se você deve usar um ou outro valor, uma vez que depende totalmente da sua conta. Parece que contas mais antigas que nunca pediram reembolso têm acesso ilimitado a cartas, então eles devem usar um valor de `0`, enquanto novas contas e aqueles que pediram reembolso restringiram o recebimento de cartas com o valor de `3`. No entanto isto é apenas teoria, e não deve ser tomado como regra. O valor padrão para essa propriedade foi definido com base no "mal menor" e a maioria dos casos de uso.
@@ -681,6 +696,8 @@ A menos que você saiba o que está fazendo, você deve mantê-lo com o valor pa
 | Valor | Nome              | Descrição                                              |
 | ----- | ----------------- | ------------------------------------------------------ |
 | 0     | Nenhum            | Sem sinalizadores especiais de presença online, padrão |
+| 2     | InJoinableGame    | Cliente está participando do jogo                      |
+| 8     | PlayTogether      | Cliente está usando uma sessão de reprodução remota    |
 | 256   | ClientTypeWeb     | Cliente está usando interface web                      |
 | 512   | Celular           | Cliente está usando o aplicativo móvel                 |
 | 1024  | ClientTypeTenfoot | Cliente está usando uma imagem grande                  |
@@ -689,21 +706,6 @@ A menos que você saiba o que está fazendo, você deve mantê-lo com o valor pa
 Note que esta propriedade é um campo `flags` , portanto é possível escolher qualquer combinação de valores disponíveis. Confira o mapeamento **[json](#json-mapping)** se você quiser saber mais. Não habilitar nenhum dos resultados de sinalizadores em `Nenhuma opção`.
 
 O tipo `EPersonaStateFlag` subjacente que essa propriedade é baseada em inclui mais bandeiras disponíveis, No entanto, tanto quanto sabemos, eles não têm qualquer efeito a partir de hoje, pelo que foram reduzidos para a visibilidade.
-
-Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão de `0`.
-
----
-
-### `PreferênciaOnline`
-
-`byte flags` tipo com valor padrão de `0`. Esta propriedade pode ativar alguns recursos online adicionais na plataforma Steam e é definida abaixo:
-
-| Valor | Nome   | Descrição                                 |
-| ----- | ------ | ----------------------------------------- |
-| 0     | Nenhum | Sem preferências especiais online, padrão |
-| 1     | Deck   | Apresente-se como Deck Steam              |
-
-Note que esta propriedade é um campo `flags` , portanto é possível escolher qualquer combinação de valores disponíveis. Confira o mapeamento **[json](#json-mapping)** se você quiser saber mais. Não habilitar nenhum dos resultados de sinalizadores em `Nenhuma opção`.
 
 Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão de `0`.
 
@@ -922,17 +924,17 @@ No entanto, algumas pessoas poderiam estar preocupadas, mesmo com este pequeno p
 
 Tipo `byte` com valor padrão de `0`. Esta propriedade especifica o modo de interface de usuário com o qual o bot será anunciado após acessar a rede Steam. Ele pode influenciar como a conta é visível, por exemplo, no chat do Steam, se sua presença permite isso através do `OnlineStatus`. Atualmente você pode escolher um dos modos abaixo:
 
-| Valor | Nome           | Descrição                      |
-| ----- | -------------- | ------------------------------ |
-| `0`   | VGUI           | Modo cliente Steam padrão      |
-| `1`   | Tenfoot        | Modo de imagem grande          |
-| `2`   | Celular        | Aplicativo móvel Steam         |
-| `3`   | Web            | Sessão do navegador da Web     |
-| `4`   | ClientUI       |                                |
-| `5`   | MobileChat     | Aplicativo de chat móvel Steam |
-| `6`   | EmbeddedClient |                                |
+| Valor | Nome       | Descrição                      |
+| ----- | ---------- | ------------------------------ |
+| `0`   | VGUI       | Modo cliente Steam padrão      |
+| `1`   | Tenfoot    | Modo de imagem grande          |
+| `2`   | Celular    | Aplicativo móvel Steam         |
+| `3`   | Web        | Sessão do navegador da Web     |
+| `5`   | MobileChat | Aplicativo de chat móvel Steam |
 
-Nem todos os modos podem ter efeito. Além disso, pode estar interessado em verificar `OnlinePreferences`, já que alguns recursos adicionais estão habilitados lá. Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão de `0`.
+O tipo `EUIMode` subjacente no qual esta propriedade é baseada inclui mais valores disponíveis, no entanto, Tanto quanto sabemos, não têm qualquer efeito a partir de hoje, pelo que foram reduzidos para a visibilidade. Além disso, você pode estar interessado em verificar `GamingDeviceType`, já que alguns recursos adicionais estão ativados lá.
+
+Se você não tem certeza de como definir essa propriedade, deixe-a com o valor padrão de `0`.
 
 ---
 

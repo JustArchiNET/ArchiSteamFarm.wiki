@@ -411,15 +411,15 @@ Botti configissa on seuraava rakenne:
     "Päällä": false,
     "FarmingOrders": [],
     "FarmingAsetukset": 0,
-    "PelitPelitWhileIdle": [],
+    "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "TuntiUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
-    "Salasanamuoto": 0,
-    "LunastaminenAsetukset": 0,
+    "PasswordForma": 0,
+    "RedeemingPreferences": 0,
     "Etäviestintä": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ Tätä vaihtoehtoa kutsutaan "riski" erittäin hyvästä syystä - se on erittä
 
 ---
 
+### `GamingLaitetyyppi`
+
+`ushort` tyyppi, jonka oletusarvo on `1`. Tämä ominaisuus voi ottaa käyttöön joitakin muita online-ominaisuuksia Steam-alustalla, ja on määritelty alla:
+
+| Arvo | Nimi       | Kuvaus                      |
+| ---- | ---------- | --------------------------- |
+| 1    | StandardPC | Ei erikoistilaa, oletus     |
+| 544  | Steamdeck  | Näytä itsensä Steam Deck:nä |
+
+Taustalla oleva `EGamingDeviceType` tyyppi, johon tämä ominaisuus perustuu, sisältää enemmän saatavilla olevia arvoja, kuitenkin parhaan tietämyksemme mukaan niillä ei ole mitään vaikutusta tästä päivästä alkaen, joten ne on leikattu näkyvyyteen.
+
+Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `1`.
+
+---
+
 ### `TuntiaUntilCardDrops`
 
 `tavu`-tyyppi, jonka oletusarvo on `3`. Tämä ominaisuus määrittää, onko tili on korttia on rajoitettu, ja jos kyllä, kuinka monta aloitustuntia. Rajoitettu kortin pudotus tarkoittaa, että tili ei saa tippoja annetusta pelistä ennen kuin peliä pelataan vähintään `TuntiaUntilCardDrops` tuntia. Valitettavasti ei ole mitään maagista tapaa havaita, joten ASF luottaa sinuun. Tämä ominaisuus vaikuttaa **[korttien viljelyalgoritmi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** että käytetään. Tämän omaisuuden kunnolla maksimoida voitot ja minimoida aika, joka tarvitaan korttien viljelyyn. Muista, että ei ole selvää vastausta siihen, pitäisikö sinun käyttää yhtä tai toista arvoa, koska se riippuu täysin tilistasi. Näyttää siltä, että vanhemmilla tileillä, jotka eivät koskaan pyytäneet hyvitystä, on rajoittamattomia korttien laskuja, joten niiden pitäisi käyttää arvoa `0`, kun taas uudet tilit ja palautusta pyytäneet ovat rajoittaneet korttien pudotuksia `3`. Tämä on kuitenkin vain teoriaa, eikä sitä pitäisi pitää sääntönä. Oletusarvo tälle omaisuudelle määritettiin "vähäisempi paha" ja suurin osa käyttötapauksista.
@@ -678,32 +693,19 @@ Ellet tiedä mitä olet tekemässä, sinun pitäisi pitää se oletusarvo `5`.
 
 `kortteli liput` tyyppi oletusarvo `0`. Tämä ominaisuus toimii täydennyksenä **[`OnlineStatus`](#onlinestatus)** ja määrittää muita Steam-verkkoon ilmoitettuja online-läsnäolon ominaisuuksia. Vaatii **[`OnlineStatus`](#onlinestatus)** muun kuin `offline-tilassa`, ja on määritelty alla:
 
-| Arvo | Nimi              | Kuvaus                                       |
-| ---- | ----------------- | -------------------------------------------- |
-| 0    | Tyhjä             | Ei erityistä online läsnäolo lippuja, oletus |
-| 256  | ClientTypeWeb     | Asiakas käyttää web-käyttöliittymää          |
-| 512  | ClientTypeMobile  | Asiakas käyttää mobiilisovellusta            |
-| 1024 | ClientTypeTenfoot | Asiakas käyttää isoa kuvaa                   |
-| 2048 | ClientTypeVR      | Asiakas käyttää VR-kuulokkeita               |
+| Arvo | Nimi              | Kuvaus                                             |
+| ---- | ----------------- | -------------------------------------------------- |
+| 0    | Tyhjä             | Ei erityistä online läsnäolo lippuja, oletus       |
+| 2    | InJoinableGame    | Asiakas on yhteiskäytössä                          |
+| 8    | Etäsoitto Yhdessä | Asiakas käyttää etäsoittoa yhdessä istunnon kanssa |
+| 256  | ClientTypeWeb     | Asiakas käyttää web-käyttöliittymää                |
+| 512  | ClientTypeMobile  | Asiakas käyttää mobiilisovellusta                  |
+| 1024 | ClientTypeTenfoot | Asiakas käyttää isoa kuvaa                         |
+| 2048 | ClientTypeVR      | Asiakas käyttää VR-kuulokkeita                     |
 
 Huomaa, että tämä ominaisuus on `liput` kenttä, joten on mahdollista valita jokin yhdistelmä käytettävissä olevia arvoja. Tutustu **[json kartoitukseen](#json-mapping)** jos haluat oppia lisää. Lippuja ei oteta käyttöön `Ei mitään` -vaihtoehtoa.
 
 Taustalla oleva `EPersonaStateFlag` tyyppi, jonka tämä ominaisuus perustuu sisältää enemmän saatavilla olevia lippuja, kuitenkin parhaan tietämyksemme mukaan niillä ei ole mitään vaikutusta tästä päivästä alkaen, joten ne on leikattu näkyvyyteen.
-
-Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `0`.
-
----
-
-### `OnlinePreferences`
-
-`tavuliput` tyyppi, jonka oletusarvo on `0`. Tämä ominaisuus voi ottaa käyttöön joitakin muita online-ominaisuuksia Steam-alustalla, ja on määritelty alla:
-
-| Arvo | Nimi        | Kuvaus                               |
-| ---- | ----------- | ------------------------------------ |
-| 0    | Tyhjä       | Ei erityisiä verkkoasetuksia, oletus |
-| 1    | Issteamdeck | Näytä itsensä Steam Deck:nä          |
-
-Huomaa, että tämä ominaisuus on `liput` kenttä, joten on mahdollista valita jokin yhdistelmä käytettävissä olevia arvoja. Tutustu **[json kartoitukseen](#json-mapping)** jos haluat oppia lisää. Lippuja ei oteta käyttöön `Ei mitään` -vaihtoehtoa.
 
 Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `0`.
 
@@ -922,17 +924,17 @@ Jotkut ihmiset voivat kuitenkin olla huolissaan jopa tästä pienestä yksityisk
 
 `tavu`-tyyppi, jonka oletusarvo on `0`. Tämä ominaisuus määrittää käyttöliittymätilan jonka botti julkistetaan sen jälkeen, kun se on kirjautunut Steam-verkkoon. Se voi vaikuttaa siihen, miten tili näkyy esim. Steam-keskustelussa, jos läsnäolosi sallii sen `OnlineStatus` -palvelun kautta. Tällä hetkellä voit valita jonkin alla olevista tiloista:
 
-| Arvo | Nimi           | Kuvaus                |
-| ---- | -------------- | --------------------- |
-| `0`  | VGUI           | Steamin oletustila    |
-| `1`  | Tenfoot        | Suuren kuvan tila     |
-| `2`  | Mobiili        | Steam mobiilisovellus |
-| `3`  | Verkko         | Selaimen istunto      |
-| `4`  | ClientUI       |                       |
-| `5`  | MobileChat     | Steam mobiilisovellus |
-| `6`  | EmbeddedClient |                       |
+| Arvo | Nimi       | Kuvaus                |
+| ---- | ---------- | --------------------- |
+| `0`  | VGUI       | Steamin oletustila    |
+| `1`  | Tenfoot    | Suuren kuvan tila     |
+| `2`  | Mobiili    | Steam mobiilisovellus |
+| `3`  | Verkko     | Selaimen istunto      |
+| `5`  | MobileChat | Steam mobiilisovellus |
 
-Kaikilla liikennemuodoilla ei voi olla vaikutusta. Lisäksi, saatat olla kiinnostunut tarkistamaan `OnlinePreferences`, koska joitakin lisäominaisuuksia on otettu käyttöön. Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `0`.
+Kohde-etuutena oleva `EUIMode` -tyyppi, jonka tämä ominaisuus perustuu kuitenkin käytettävissä oleviin arvoihin, parhaan tietämyksemme mukaan niillä ei ole mitään vaikutusta kuin nyt, joten ne on leikattu näkyvyyttä. Lisäksi, saatat olla kiinnostunut tarkistamaan `GamingDeviceType`, koska joitakin lisäominaisuuksia on otettu käyttöön.
+
+Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `0`.
 
 ---
 

@@ -412,11 +412,11 @@ TEH BOT CONFIG HAS FOLLOWIN STRUCCHUR:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ DIS OPSHUN IZ CALLD "RISKY" 4 VRY GUD REASON - IZ EXTREMELY SLOW AN REQUIREZ SIG
 
 ---
 
+### `GamingDeviceType`
+
+`ushort` type with default value of `1`. DIS PROPERTY CAN ENABLE SUM ADDISHUNAL ONLINE FEATUREZ ON TEH STEAM PLATFORM, AN IZ DEFIND AS BELOW:
+
+| VALUE | NAYM       | DESCRIPSHUN                  |
+| ----- | ---------- | ---------------------------- |
+| 1     | StandardPC | No special mode, default     |
+| 544   | SteamDeck  | PRESENT ITSELF AS STEAM DECK |
+
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 `byte` TYPE WIF DEFAULT VALUE OV `3`. DIS PROPERTY DEFINEZ IF AKOWNT HAS CARD DROPS RESTRICTD, AN IF YEZ, 4 HOW LOTZ DA INITIAL HOURS. RESTRICTD CARD DROPS MEANZ DAT AKOWNT IZ NOT RECEIVIN ANY CARD DROPS FRUM GIVEN GAME TIL TEH GAME IZ PLAYD 4 AT LEAST `HoursUntilCardDrops` HOURS. UNFORTUNATELY THAR IZ NO MAGICAL WAI 2 DETECT DAT, SO ASF RELIEZ ON U. DIS PROPERTY AFFECTS **[CARDZ FARMIN ALGORITHM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-lol-US)** DAT WILL BE USD. SETTIN DIS PROPERTY PROPERLY WILL MAXIMIZE PROFITS AN MINIMIZE TIEM REQUIRD 4 CARDZ 2 BE FARMD. REMEMBR DAT THAR IZ NO OBVIOUS ANZWR WHETHR U SHUD USE WAN OR ANOTHR VALUE, SINCE IT FULLY DEPENDZ ON UR AKOWNT. IT SEEMS DAT OLDR ACCOUNTS WHICH NEVR ASKD 4 REFUND HAS UNRESTRICTD CARD DROPS, SO THEY SHUD USE VALUE OV `0`, WHILE NEW ACCOUNTS AN DOSE HOO DID ASK 4 REFUND HAS RESTRICTD CARD DROPS WIF VALUE OV `3`. DIS AR TEH HOWEVR ONLY THEORY, AN SHUD NOT BE TAKEN AS RULE. TEH DEFAULT VALUE 4 DIS PROPERTY WUZ SET BASD ON "LESR EVIL" AN MAJORITY OV USE CASEZ.
@@ -678,32 +693,19 @@ UNLES U KNOE WUT URE DOIN, U SHUD KEEP IT WIF DEFAULT VALUE OV `5`.
 
 `ushort flags` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY WERKZ AS SUPPLEMENT 2 **[`OnlineStatus`](#onlinestatus)** AN SPECIFIEZ ADDISHUNAL ONLINE PRESENCE FEATUREZ ANNOUNCD 2 STEAM NETWORK. REQUIREZ **[`OnlineStatus`](#onlinestatus)** OTHR THAN `Offline`, AN IZ DEFIND AS BELOW:
 
-| VALUE | NAYM              | DESCRIPSHUN                               |
-| ----- | ----------------- | ----------------------------------------- |
-| 0     | None              | NO SPESHUL ONLINE PRESENCE FLAGS, DEFAULT |
-| 256   | ClientTypeWeb     | CLIENT IZ USIN WEB INTERFACE              |
-| 512   | ClientTypeMobile  | CLIENT IZ USIN MOBILE APP                 |
-| 1024  | ClientTypeTenfoot | CLIENT IZ USIN HOOJ PICCHUR               |
-| 2048  | ClientTypeVR      | CLIENT IZ USIN VR HEADSET                 |
+| VALUE | NAYM               | DESCRIPSHUN                                  |
+| ----- | ------------------ | -------------------------------------------- |
+| 0     | None               | NO SPESHUL ONLINE PRESENCE FLAGS, DEFAULT    |
+| 2     | InJoinableGame     | Client is in joinable game                   |
+| 8     | RemotePlayTogether | Client is using remote play together session |
+| 256   | ClientTypeWeb      | CLIENT IZ USIN WEB INTERFACE                 |
+| 512   | ClientTypeMobile   | CLIENT IZ USIN MOBILE APP                    |
+| 1024  | ClientTypeTenfoot  | CLIENT IZ USIN HOOJ PICCHUR                  |
+| 2048  | ClientTypeVR       | CLIENT IZ USIN VR HEADSET                    |
 
 PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
 TEH UNDERLYIN `EPersonaStateFlag` TYPE DAT DIS PROPERTY IZ BASD ON INCLUDEZ MOAR AVAILABLE FLAGS, HOWEVR, 2 TEH BEST OV R KNOWLEDGE THEY HAS ABSOLUTELY NO EFFECT AS OV TODAI, THEREFORE THEY WUZ CUT 4 VISIBILITY.
-
-IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
-
----
-
-### `OnlinePreferences`
-
-`byte flags` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY CAN ENABLE SUM ADDISHUNAL ONLINE FEATUREZ ON TEH STEAM PLATFORM, AN IZ DEFIND AS BELOW:
-
-| VALUE | NAYM        | DESCRIPSHUN                            |
-| ----- | ----------- | -------------------------------------- |
-| 0     | None        | NO SPESHUL ONLINE PREFERENCEZ, DEFAULT |
-| 1     | IsSteamDeck | PRESENT ITSELF AS STEAM DECK           |
-
-PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
 IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
 
@@ -784,7 +786,7 @@ ALSO KEEP IN MIND DAT U CANT FWD OR DISTRIBUTE KEYS 2 BOTS DAT U DO NOT HAS ACCE
 | 1     | SteamGroup    | ALLOWS COMMUNICASHUN WIF **[ASF'S STEAM GROUP](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                              |
 | 2     | PublicListing | ALLOWS COMMUNICASHUN WIF **[ASF'S STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** IN ORDR 2 BEAN LISTD, IF USR HAS ALSO ENABLD `SteamTradeMatcher` IN **[`TradingPreferences`](#tradingpreferences)** |
 
-PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](##json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
+PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
 DIS OPSHUN DOESNT INCLUDE EVRY THIRD-PARTY COMMUNICASHUN OFFERD BY ASF, ONLY DOSE DAT R NOT IMPLID BY OTHR SETTINGS. 4 EXAMPLE, IF UVE ENABLD ASF'S AUTO-UPDATEZ, ASF WILL SPEEK WIF BOTH GITHUB (4 DOWNLOADZ) AN R SERVR (4 CHECKSUM VERIFICASHUN), AS PER UR CONFIGURASHUN. LIKEWIZE, ENABLIN `MatchActively` IN **[`TradingPreferences`](#tradingpreferences)** IMPLIEZ COMMUNICASHUN WIF R SERVR 2 FETCH LISTD BOTS, WHICH IZ REQUIRD 4 DAT FUNCSHUNALITY.
 
@@ -865,7 +867,7 @@ IZ NICE 2 NOWT DAT THAR IZ WAN MOAR EXTRA `Owner` PERMISHUN, WHICH IZ DECLARD AS
 
 | VALUE | NAYM                | DESCRIPSHUN                                                                                                                                                                                                                |
 | ----- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | NONE                | NO SPESHUL TRADIN PREFERENCEZ, DEFAULT                                                                                                                                                                                     |
+| 0     | None                | NO SPESHUL TRADIN PREFERENCEZ, DEFAULT                                                                                                                                                                                     |
 | 1     | AcceptDonations     | ACCEPTS TRADEZ IN WHICH WERE NOT LOSIN ANYTHIN                                                                                                                                                                             |
 | 2     | SteamTradeMatcher   | PASIVELY PARTICIPATEZ IN **[STM](https://www.steamtradematcher.com)**-LIEK TRADEZ. VISIT **[TRADIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-lol-US#steamtradematcher)** 4 MOAR INFO                    |
 | 4     | MatchEverything     | REQUIREZ `SteamTradeMatcher` 2 BE SET, AN IN COMBINASHUN WIF IT - ALSO ACCEPTS BAD TRADEZ IN ADDISHUN 2 GUD AN NEUTRAL ONEZ                                                                                                |
@@ -922,17 +924,17 @@ HOWEVR, SUM PEEPS CUD BE CONCERND EVEN BOUT DIS LIL DETAIL, THEREFORE DIS OPSHUN
 
 `byte` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY SPECIFIEZ USR INTERFACE MODE DAT TEH BOT WILL BE ANNOUNCD WIF AFTR LOGGIN IN 2 TEH STEAM NETWORK. IT MITE INFLUENCE HOW TEH AKOWNT IZ VISIBLE E.G. ON TEH STEAM CHAT, IF UR PRESENCE ALLOWS DAT THRU `OnlineStatus`. CURRENTLY U CAN CHOOSE WAN OV BELOW MODEZ:
 
-| VALUE | NAYM           | DESCRIPSHUN               |
-| ----- | -------------- | ------------------------- |
-| `0`   | VGUI           | DEFAULT STEAM CLIENT MODE |
-| `1`   | Tenfoot        | HOOJ PICCHUR MODE         |
-| `2`   | Mobile         | STEAM MOBILE APP          |
-| `3`   | Web            | WEB BROWSR SESHUN         |
-| `4`   | ClientUI       |                           |
-| `5`   | MobileChat     | STEAM MOBILE CHAT APP     |
-| `6`   | EmbeddedClient |                           |
+| VALUE | NAYM       | DESCRIPSHUN               |
+| ----- | ---------- | ------------------------- |
+| `0`   | VGUI       | DEFAULT STEAM CLIENT MODE |
+| `1`   | Tenfoot    | HOOJ PICCHUR MODE         |
+| `2`   | Mobile     | STEAM MOBILE APP          |
+| `3`   | Web        | WEB BROWSR SESHUN         |
+| `5`   | MobileChat | STEAM MOBILE CHAT APP     |
 
-NOT ALL MODEZ MITE HAS AN EFFECT. ALSO, U MITE BE INTERESTD IN CHECKIN `OnlinePreferences`, SINCE SUM ADDISHUNAL FEATUREZ R ENABLD THAR. IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
+The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+
+IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `0`.
 
 ---
 
@@ -988,7 +990,7 @@ ASF IZ USIN QUITE SIMPLE FILE STRUCCHUR.
 
 IN ORDR 2 MOOV ASF 2 NEW LOCASHUN, 4 EXAMPLE ANOTHR PC, IZ ENOUGH 2 MOOV/COPY `config` DIRECTORY ALONE, AN THAZ TEH RECOMMENDD WAI OV DOIN ANY FORM OV "ASF BAKUPS", SINCE U CAN ALWAYS DOWNLOAD TEH REMAININ (PROGRAM) PART FRUM TEH GITHUB, WHILE NOT RISKIN CORRUPTIN INTERNAL ASF FILEZ, E.G. THRU FAULTY BAKUP.
 
-`log.txt` FILE HOLDZ TEH LOG GENERATD BY UR LAST ASF RUN. DIS FILE DOESNT CONTAIN ANY SENSITIV INFORMASHUN, AN IZ EXTREMELY USEFUL WHEN IT COMEZ 2 ISSUEZ, CRASHEZ OR SIMPLY AS AN INFORMASHUN 2 U WUT HAPPEND IN LAST ASF RUN. WE WILL VRY OFTEN ASK BOUT DIS FILE IF U RUN INTO ISSUEZ OR BUGS. ASF AUTOMATICALLY MANAGEZ DIS FILE 4 U, BUT U CAN FURTHR TWEAK ASF  **[LOGGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-lol-US)** MODULE IF URE ADVANCD USR.
+`log.txt` FILE HOLDZ TEH LOG GENERATD BY UR LAST ASF RUN. DIS FILE DOESNT CONTAIN ANY SENSITIV INFORMASHUN, AN IZ EXTREMELY USEFUL WHEN IT COMEZ 2 ISSUEZ, CRASHEZ OR SIMPLY AS AN INFORMASHUN 2 U WUT HAPPEND IN LAST ASF RUN. WE WILL VRY OFTEN ASK BOUT DIS FILE IF U RUN INTO ISSUEZ OR BUGS. ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
 
 `config` DIRECTORY IZ TEH PLACE DAT HOLDZ CONFIGURASHUN 4 ASF, INCLUDIN ALL OV ITZ BOTS.
 
@@ -1002,9 +1004,9 @@ APART FRUM CONFIG FILEZ, ASF ALSO USEZ `config` DIRECTORY 4 STORIN DATABASEZ.
 
 `BotName.db` IZ DATABASE OV GIVEN BOT INSTANCE. DIS FILE IZ USD 4 STORIN CRUSHUL DATA BOUT GIVEN BOT INSTANCE IN PERSISTENT STORAGE, SUCH AS LOGIN KEYS OR ASF 2FA. **U SHUD NOT EDIT DIS FILE**.
 
-`BotName.keys` IZ SPESHUL FILE DAT CAN BE USD 4 IMPORTIN KEYS INTO **[BAKGROUND GAMEZ REDEEMR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-lol-US)**. IZ NOT MANDATORY AN NOT GENERATD, BUT RECOGNIZD BY ASF. DIS FILE IZ AUTOMATICALLY DELETD AFTR KEYS R SUCCESFULLY IMPORTD.
+`BotName.keys` is a special file that can be used for importing keys into **[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. IZ NOT MANDATORY AN NOT GENERATD, BUT RECOGNIZD BY ASF. DIS FILE IZ AUTOMATICALLY DELETD AFTR KEYS R SUCCESFULLY IMPORTD.
 
-`BotName.maFile` IZ SPESHUL FILE DAT CAN BE USD 4 IMPORTIN **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-lol-US)**. IZ NOT MANDATORY AN NOT GENERATD, BUT RECOGNIZD BY ASF IF UR `BotName` DOEZ NOT USE ASF 2FA YET. DIS FILE IZ AUTOMATICALLY DELETD AFTR ASF 2FA IZ SUCCESFULLY IMPORTD.
+`BotName.maFile` is a special file that can be used for importing **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. IZ NOT MANDATORY AN NOT GENERATD, BUT RECOGNIZD BY ASF IF UR `BotName` DOEZ NOT USE ASF 2FA YET. DIS FILE IZ AUTOMATICALLY DELETD AFTR ASF 2FA IZ SUCCESFULLY IMPORTD.
 
 ---
 
@@ -1058,19 +1060,19 @@ EXAMPLEZ: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
 
 ---
 
-`ImmutableList<valueType>` - IMMUTABLE COLLECSHUN (LIST) OV VALUEZ IN GIVEN `valueType`. IN JSON, IZ DEFIND AS ARRAY OV ELEMENTS IN GIVEN `valueType`. ASF USEZ `List` 2 INDICATE DAT GIVEN PROPERTY SUPPORTS MULTIPLE VALUEZ AN DAT THEIR ORDR MITE BE RELEVANT.
+`ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. IN JSON, IZ DEFIND AS ARRAY OV ELEMENTS IN GIVEN `valueType`. ASF USEZ `List` 2 INDICATE DAT GIVEN PROPERTY SUPPORTS MULTIPLE VALUEZ AN DAT THEIR ORDR MITE BE RELEVANT.
 
-EXAMPLE 4 `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
-`ImmutableHashSet<valueType>` - IMMUTABLE COLLECSHUN (SET) OV UNIQUE VALUEZ IN GIVEN `valueType`. IN JSON, IZ DEFIND AS ARRAY OV ELEMENTS IN GIVEN `valueType`. ASF USEZ `HashSet` 2 INDICATE DAT GIVEN PROPERTY MAKEZ SENSE ONLY 4 UNIQUE VALUEZ AN DAT THEIR ORDR DOESNT MATTR, THEREFORE ITLL INTENSHUNALLY IGNORE ANY POTENTIAL DUPLICATEZ DURIN PARSIN (IF U HAPPEND 2 SUPPLY THEM ANYWAY).
+`ImmutableHashSet<valueType>` - Immutable collection (set) of unique values in given `valueType`. IN JSON, IZ DEFIND AS ARRAY OV ELEMENTS IN GIVEN `valueType`. ASF USEZ `HashSet` 2 INDICATE DAT GIVEN PROPERTY MAKEZ SENSE ONLY 4 UNIQUE VALUEZ AN DAT THEIR ORDR DOESNT MATTR, THEREFORE ITLL INTENSHUNALLY IGNORE ANY POTENTIAL DUPLICATEZ DURIN PARSIN (IF U HAPPEND 2 SUPPLY THEM ANYWAY).
 
 EXAMPLE 4 `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` - IMMUTABLE DICSHUNARY (MAP) DAT MAPS UNIQUE KEY SPECIFID IN ITZ `keyType`, 2 VALUE SPECIFID IN ITZ `valueType`. IN JSON, IZ DEFIND AS AN OBJECT WIF KEY-VALUE PAIRS. KEEP IN MIND DAT `keyType` IZ ALWAYS QUOTD IN DIS CASE, EVEN IF IZ VALUE TYPE SUCH AS `ulong`. THAR IZ ALSO STRICT REQUIREMENT OV TEH KEY BEAN UNIQUE ACROS TEH MAP, DIS TIEM ENFORCD BY JSON AS WELL.
+`ImmutableDictionary<keyType, valueType>` - Immutable dictionary (map) that maps a unique key specified in its `keyType`, to value specified in its `valueType`. IN JSON, IZ DEFIND AS AN OBJECT WIF KEY-VALUE PAIRS. KEEP IN MIND DAT `keyType` IZ ALWAYS QUOTD IN DIS CASE, EVEN IF IZ VALUE TYPE SUCH AS `ulong`. THAR IZ ALSO STRICT REQUIREMENT OV TEH KEY BEAN UNIQUE ACROS TEH MAP, DIS TIEM ENFORCD BY JSON AS WELL.
 
 EXAMPLE 4 `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
@@ -1115,7 +1117,7 @@ IZ TOP PRIORITY 4 ASF 2 REMAIN COMPATIBLE WIF OLDR CONFIGS. AS U SHUD ALREADY KN
 
 WE RECOMMEND 2 LIMIT DEFIND CONFIG PROPERTIEZ ONLY 2 DOSE DAT U WANTS 2 CHANGE, SINCE DIS WAI U AUTOMATICALLY INHERIT DEFAULT VALUEZ 4 ALL OTHR ONEZ, NOT ONLY KEEPIN UR CONFIG CLEAN BUT ALSO INCREASIN COMPATIBILITY IN CASE WE DECIDE 2 CHANGE DEFAULT VALUE 4 PROPERTY DAT U DOAN WANTS 2 EXPLICITLY SET YOURSELF (E.G. `WebLimiterDelay`).
 
-DUE 2 ABOOV, ASF WILL AUTOMATICALLY MIGRATE/OPTIMIZE UR CONFIGS BY REFORMATTIN THEM AN REMOVIN FIELDZ DAT HOLD DEFAULT VALUE. U CAN DISABLE DIS BEHAVIOUR WIF `--no-config-migrate` **[COMMAND-LINE ARGUMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-lol-US#arguments)** IF U HAS SPECIFIC REASON, 4 EXAMPLE URE PROVIDIN READ-ONLY CONFIG FILEZ AN U DOAN WANTS ASF 2 MODIFY THEM.
+DUE 2 ABOOV, ASF WILL AUTOMATICALLY MIGRATE/OPTIMIZE UR CONFIGS BY REFORMATTIN THEM AN REMOVIN FIELDZ DAT HOLD DEFAULT VALUE. You can disable this behaviour with `--no-config-migrate` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you're providing read-only config files and you don't want ASF to modify them.
 
 ---
 
@@ -1131,4 +1133,4 @@ ALL OV TEH ABOOV IZ TRANZPARENT AN WILL BE DUN AUTOMATICALLY WITHOUT NED OV REST
 
 IN ADDISHUN 2 DAT, ASF WILL ALSO RESTART ITSELF (IF `AutoRestart` PERMITS) IF U MODIFY CORE ASF `ASF.json` CONFIG. LIKEWIZE, PROGRAM WILL QUIT IF U DELETE OR RENAME IT.
 
-U CAN DISABLE DIS BEHAVIOUR WIF `--no-config-watch` **[COMMAND-LINE ARGUMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-lol-US#arguments)** IF U HAS SPECIFIC REASON, 4 EXAMPLE U DOAN WANTS FRUM ASF 2 REACT 2 FILE CHANGEZ IN `config` FOLDR.
+You can disable this behaviour with `--no-config-watch` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you don't want from ASF to react to file changes in `config` folder.

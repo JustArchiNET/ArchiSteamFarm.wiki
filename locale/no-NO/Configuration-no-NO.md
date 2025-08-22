@@ -412,14 +412,14 @@ Konfigureringen av boten har følgende struktur:
     "FarmingOrders": [],
     "FarmingPreferanser": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTyper": [1, 3, 5],
-    "Matchbletyper": [5]
-    "OnlineFlagger": 0,
-    "OnlinePreferences": 0,
+    "Matchbletyper": [5],
+    "Onlineflagger": 0,
     "OnlineStatus": 1,
-    "Passordformat": 0,
-    "RedeemingPreferanser": 0,
+    "PasswordFormat": 0,
+    "RedeemingPreferanser": 0, 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ Dette valget kalles "risky" for en svært god årsak - det er ekstremt treg og k
 
 ---
 
+### `GamingDeviceType`
+
+`ushort` type with default value of `1`. Denne egenskapen kan aktivere noen flere online funksjoner på Steam-plattformen, og er definert som nedenfor:
+
+| Verdi | Navn       | Beskrivelse                       |
+| ----- | ---------- | --------------------------------- |
+| 1     | StandardPC | Ingen spesiell modus, standard    |
+| 544   | Dampteri   | Presenter seg selv som Steam Deck |
+
+Den underliggende `EGamingDeviceType` typen som denne egenskapen er basert på inkluderer mer tilgjengelige verdier, Men etter det beste av vår kunnskap har de helt ikke gjort noe med dagens virkning, derfor ble de tilintetgjort for synlighet.
+
+Hvis du er usikker på hvordan du setter denne egenskapen, la den være med standardverdien av `1`.
+
+---
+
 ### `HoursUntilCarddrop`
 
 `byte` type with default value of `3`. Denne eiendommen definerer hvis kontoen har kort dråper begrenset, og hvis ja, for hvor mange innledende timer. Begrensede kortdråper betyr at kontoen ikke mottar noen kortdråper fra gitt spill før spillet spilles av minst `HoursUntilCardDrops` timer. Dessverre er det ingen magiske måter å oppdage det, så ASF er avhengig av deg. Denne egenskapen har innvirkning på **[-oppgavelappens algoritme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** som vil bli brukt. Å sette riktig innhold vil maksimere resultatene og minimere tiden som kreves for at oppgavelappen skal forsvinne. Husk at det ikke finnes noe opplagt svar om du skal bruke en eller en annen verdi, siden den fullt ut avhenger av kontoen din. Det virker som om eldre kontoer som aldri krever refusjon har frie kortfaller, så de bør bruke en verdi av `0`, mens nye kontoer og de som ba om tilbakebetaling har begrenset kortfall med en verdi `3`. Dette er imidlertid bare teorien, og skal ikke tas som regel. Standardverdien for denne egenskapen ble satt med utgangspunkt i "mindre ond" og de fleste brukstilfeller.
@@ -678,32 +693,19 @@ Med mindre du vet hva du gjør, bør du holde det med standardverdien av `5`.
 
 `ushort flagg` type med standardverdien `0`. Denne egenskapen fungerer som et supplement til **[`OnlineStatus`](#onlinestatus)** og angir flere online tilstedeværelsesfunksjoner kunngjort i Steam-nettverket. Krever **[`OnlineStatus`](#onlinestatus)** bortsett fra `er frakoblet`og er definert som nedenfor:
 
-| Verdi | Navn              | Beskrivelse                                            |
-| ----- | ----------------- | ------------------------------------------------------ |
-| 0     | Ingen             | Ingen spesielle online tilstedeværelsesflagg, standard |
-| 256   | ClientTypeWeb     | Klienten bruker webgrensesnitt                         |
-| 512   | KlientTypeMobil   | Klienten bruker mobilappen                             |
-| 1024  | ClientTypeTenfoot | Klienten bruker stort bilde                            |
-| 2048  | ClientTypeVR      | Klienten bruker VR headset                             |
+| Verdi | Navn               | Beskrivelse                                            |
+| ----- | ------------------ | ------------------------------------------------------ |
+| 0     | Ingen              | Ingen spesielle online tilstedeværelsesflagg, standard |
+| 2     | InJoinableGame     | Klienten er i samspill                                 |
+| 8     | RemotePlayTogether | Klienten bruker ekstern spilling sammen økt            |
+| 256   | ClientTypeWeb      | Klienten bruker webgrensesnitt                         |
+| 512   | KlientTypeMobil    | Klienten bruker mobilappen                             |
+| 1024  | ClientTypeTenfoot  | Klienten bruker stort bilde                            |
+| 2048  | ClientTypeVR       | Klienten bruker VR headset                             |
 
 Vennligst merk at denne egenskapen er `flagg` feltet, derfor er det mulig å velge en kombinasjon av tilgjengelige verdier. Sjekk ut **[json mapping](#json-mapping)** hvis du ønsker å lære mer. Ikke aktiverer noen av flaggresultatene i `Ingen` alternativ.
 
 Den underliggende `EPersonaStateFlag` typen som denne egenskapen er basert på inkluderer mer tilgjengelige flagg, Men etter det beste av vår kunnskap har de helt ikke gjort noe med dagens virkning, derfor ble de tilintetgjort for synlighet.
-
-Hvis du er usikker på hvordan du setter denne egenskapen, la den være med standardverdien av `0`.
-
----
-
-### `OnlinePreferanser`
-
-`byte flagg` type med standardverdien `0`. Denne egenskapen kan aktivere noen flere online funksjoner på Steam-plattformen, og er definert som nedenfor:
-
-| Verdi | Navn        | Beskrivelse                               |
-| ----- | ----------- | ----------------------------------------- |
-| 0     | Ingen       | Ingen spesielle nettpreferanser, standard |
-| 1     | IsSteamdeck | Presenter seg selv som Steam Deck         |
-
-Vennligst merk at denne egenskapen er `flagg` feltet, derfor er det mulig å velge en kombinasjon av tilgjengelige verdier. Sjekk ut **[json mapping](#json-mapping)** hvis du ønsker å lære mer. Ikke aktiverer noen av flaggresultatene i `Ingen` alternativ.
 
 Hvis du er usikker på hvordan du setter denne egenskapen, la den være med standardverdien av `0`.
 
@@ -922,17 +924,17 @@ Men noen kan være bekymret for de små detaljene, Derfor er dette valget tilgje
 
 `byte` type with default value of `0`. Denne egenskapen angir brukergrensesnittmodus som boten vil bli annonsert etter at du har logget inn på Steam-nettverket. Det kan påvirke hvordan kontoen er synlig, f.eks på Steam-chatten, hvis din tilstedeværelse tillater at gjennom `OnlineStatus`. Du kan velge en av under modus:
 
-| Verdi | Navn           | Beskrivelse                |
-| ----- | -------------- | -------------------------- |
-| `0`   | VGUI           | Standard Steam-klientmodus |
-| `1`   | Tenfoot        | Stor bildemodus            |
-| `2`   | Mobil          | Steam mobilapp             |
-| `3`   | Nett           | Nettleser økt              |
-| `4`   | ClientUI       |                            |
-| `5`   | MobileChat     | Steam mobils chat app      |
-| `6`   | EmbeddedClient |                            |
+| Verdi | Navn       | Beskrivelse                |
+| ----- | ---------- | -------------------------- |
+| `0`   | VGUI       | Standard Steam-klientmodus |
+| `1`   | Tenfoot    | Stor bildemodus            |
+| `2`   | Mobil      | Steam mobilapp             |
+| `3`   | Nett       | Nettleser økt              |
+| `5`   | MobileChat | Steam mobils chat app      |
 
-Ikke alle moduser kan ha en effekt. Du kan også være interessert i å sjekke `OnlinePreferences`, siden noen tilleggsfunksjoner er aktivert der. Hvis du er usikker på hvordan du setter denne egenskapen, la den være med standardverdien av `0`.
+Den underliggende typen `EUIMode` som denne egenskapen er basert på inkluderer imidlertid mer tilgjengelige verdier. Etter det beste av vår kunnskap har de helt fra i dag ikke gjort noe med dagens virkning, derfor var de tilsiktet. Du kan også være interessert i å sjekke `GamingDeviceType`, siden noen tilleggsfunksjoner er aktivert der.
+
+Hvis du er usikker på hvordan du setter denne egenskapen, la den være med standardverdien av `0`.
 
 ---
 

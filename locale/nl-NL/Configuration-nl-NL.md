@@ -412,11 +412,11 @@ De bot-configuratie heeft de volgende structuur:
     "Boerderijen": [],
     "BoerderingVoorkeuren": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormaat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ Deze optie wordt "risky" genoemd voor een zeer goede reden - het is extreem traa
 
 ---
 
+### `GamingApparaattype`
+
+`ushort` type met de standaardwaarde van `1`. Deze eigenschap kan wat extra online functies op het Steam platform inschakelen en is hieronder gedefinieerd:
+
+| Waarde | Naam        | Beschrijving                     |
+| ------ | ----------- | -------------------------------- |
+| 1      | StandaardPC | Geen speciale modus, standaard   |
+| 544    | Steamdek    | Presenteer zichzelf als Steamdek |
+
+Het onderliggende `EGamingDeviceType` type waarop deze eigenschap is gebaseerd bevat meer beschikbare waarden. Zij hebben echter tot op de bodem van onze kennis tot op heden geen enkel effect gesorteerd en zijn daarom voor de zichtbaarheid ervan gekort.
+
+Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de standaardwaarde van `1`.
+
+---
+
 ### `UurenUntilCardDrops`
 
 `byte` type met de standaardwaarde van `3`. Deze eigenschap definieert of het account een beperking heeft van een kaart en zo ja, voor hoeveel beginuren. Beperkte kaart druppels betekent dat het account geen kaart drops van een bepaald spel ontvangt totdat het spel ten minste `HoursUntilCardDrops` uren wordt gespeeld. Helaas is er geen magische manier om dat te detecteren, dus ASF vertrouwt op jou. Deze eigenschap is van invloed op **[kaarten landbouw algoritme](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** dat zal worden gebruikt. Het correct instellen van deze eigenschap zal de winst maximaliseren en de tijd beperken die vereist is voor kaarten die worden geteeld. Vergeet niet dat er geen duidelijk antwoord is op de vraag of je een of andere waarde moet gebruiken, aangezien het volledig afhankelijk is van je account. It seems that older accounts which never asked for refund have unrestricted card drops, so they should use a value of `0`, while new accounts and those who did ask for refund have restricted card drops with a value of `3`. Dit is echter slechts een theorie, en mag niet als regel worden beschouwd. De standaardwaarde voor deze eigenschap is gebaseerd op "minder kwaad " en de meeste gebruiksgevallen.
@@ -678,32 +693,19 @@ Tenzij je weet wat je aan het doen bent, moet je het behouden met de standaardwa
 
 `ushort vlaggen` type met standaard waarde van `0`. Deze eigenschap werkt als aanvulling op **[`OnlineStatus`](#onlinestatus)** en specificeert additionele online aanwezigheidsfuncties die zijn aangekondigd voor het Steam netwerk. Vereist **[`OnlineStatus`](#onlinestatus)** anders dan `Offline`en wordt als hieronder gedefinieerd:
 
-| Waarde | Naam              | Beschrijving                                         |
-| ------ | ----------------- | ---------------------------------------------------- |
-| 0      | Geen              | Geen speciale online aanwezigheidsvlaggen, standaard |
-| 256    | ClientTypeWeb     | Client gebruikt de webinterface                      |
-| 512    | ClientTypeMobiel  | Client gebruikt een mobiele app                      |
-| 1024   | ClientTypeTenfoot | Client gebruikt grote afbeelding                     |
-| 2048   | ClientTypeVR      | Client gebruikt VR-headset                           |
+| Waarde | Naam               | Beschrijving                                         |
+| ------ | ------------------ | ---------------------------------------------------- |
+| 0      | Geen               | Geen speciale online aanwezigheidsvlaggen, standaard |
+| 2      | InJoinableGame     | Klant is in een joinable spel                        |
+| 8      | RemotePlayTogether | Client gebruikt een externe sessie                   |
+| 256    | ClientTypeWeb      | Client gebruikt de webinterface                      |
+| 512    | ClientTypeMobiel   | Client gebruikt een mobiele app                      |
+| 1024   | ClientTypeTenfoot  | Client gebruikt grote afbeelding                     |
+| 2048   | ClientTypeVR       | Client gebruikt VR-headset                           |
 
 Merk op dat deze eigenschap `vlaggen` veld is, dus het is mogelijk om een combinatie van beschikbare waarden te kiezen. Bekijk **[json mapping](#json-mapping)** als je meer wilt leren. Geen enkele van de resultaten van vlaggen inschakelen in `Geen` optie.
 
 De onderliggende `EPersonaStateFlag` type waarop deze eigenschap is gebaseerd met meer beschikbare vlaggen, Zij hebben echter tot op de bodem van onze kennis tot op heden geen enkel effect gesorteerd en zijn daarom voor de zichtbaarheid ervan gekort.
-
-Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de standaardwaarde van `0`.
-
----
-
-### `OnlineVoorkeuren`
-
-`byte flags` type met de standaard waarde van `0`. Deze eigenschap kan wat extra online functies op het Steam platform inschakelen en is hieronder gedefinieerd:
-
-| Waarde | Naam       | Beschrijving                               |
-| ------ | ---------- | ------------------------------------------ |
-| 0      | Geen       | Geen speciale online voorkeuren, standaard |
-| 1      | IsSteamdek | Presenteer zichzelf als Steamdek           |
-
-Merk op dat deze eigenschap `vlaggen` veld is, dus het is mogelijk om een combinatie van beschikbare waarden te kiezen. Bekijk **[json mapping](#json-mapping)** als je meer wilt leren. Geen enkele van de resultaten van vlaggen inschakelen in `Geen` optie.
 
 Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de standaardwaarde van `0`.
 
@@ -922,17 +924,17 @@ Maar sommige mensen zouden zich zelfs zorgen kunnen maken over dit kleine detail
 
 `byte` type met de standaard waarde van `0`. Deze eigenschap specificeert de interface-modus van de gebruiker waarmee de bot zal worden aangekondigd na het inloggen op het Steam netwerk. Het kan invloed hebben op hoe het account zichtbaar is, bijvoorbeeld op de Steam chat, als je presentie dit toestaat via `OnlineStatus`. Momenteel kunt u kiezen uit een van de onderstaande modi:
 
-| Waarde | Naam           | Beschrijving                 |
-| ------ | -------------- | ---------------------------- |
-| `0`    | VGUI           | Standaard Steam client modus |
-| `1`    | Tenfoot        | Grote afbeeldingsmodus       |
-| `2`    | Mobiel         | Steam mobiele app            |
-| `3`    | Internet       | Webbrowser sessie            |
-| `4`    | ClientUI       |                              |
-| `5`    | MobileChat     | Steam mobiele chat app       |
-| `6`    | EmbeddedClient |                              |
+| Waarde | Naam       | Beschrijving                 |
+| ------ | ---------- | ---------------------------- |
+| `0`    | VGUI       | Standaard Steam client modus |
+| `1`    | Tenfoot    | Grote afbeeldingsmodus       |
+| `2`    | Mobiel     | Steam mobiele app            |
+| `3`    | Internet   | Webbrowser sessie            |
+| `5`    | MobileChat | Steam mobiele chat app       |
 
-Niet alle modi kunnen effect hebben. U kunt ook geïnteresseerd zijn in het bekijken van `OnlinePreferences`, omdat sommige extra functies daar zijn ingeschakeld. Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de standaardwaarde van `0`.
+Het onderliggende `EUIMode` type waarop deze eigenschap is gebaseerd bevat echter meer beschikbare waarden. Voor zover wij weten hebben ze vanaf vandaag geen enkel effect en daarom is er geen enkele zichtbaarheid meer geboden. Je zou ook geïnteresseerd kunnen zijn in het checken van `GamingDeviceType`, omdat sommige extra functies daar zijn ingeschakeld.
+
+Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de standaardwaarde van `0`.
 
 ---
 

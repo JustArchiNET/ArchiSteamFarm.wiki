@@ -412,11 +412,11 @@ La configurazione del bot ha la seguente struttura:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GiochiPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "OrarioUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ Tipo `ImmutableHashSet<uint>` con valore predefinito vuoto. Se ASF non ha nulla 
 
 ---
 
+### `GamingDeviceType`
+
+Tipo `ushort` con valore predefinito di `1`. Questa proprietà può abilitare alcune funzionalità online aggiuntive sulla piattaforma di Steam, ed è definita come di seguito:
+
+| Valore | Nome       | Descrizione                             |
+| ------ | ---------- | --------------------------------------- |
+| 1      | StandardPC | Nessuna modalità speciale, predefinita  |
+| 544    | SteamDeck  | Presenta se stesso come mazzo di vapore |
+
+Il tipo sottostante `EGamingDeviceType` che questa proprietà si basa su include più valori disponibili, tuttavia, al meglio delle nostre conoscenze non hanno assolutamente alcun effetto a partire da oggi, quindi sono stati tagliati per la visibilità.
+
+Se non sei sicuro di come impostare questa proprietà, lasciala con valore predefinito di `1`.
+
+---
+
 ### `OreUntilCardDrops`
 
 Tipo `byte` con valore predefinito di `3`. Questa proprietà definisce se l'account ha gocce di carta limitate, e se sì, per quante ore iniziali. Limitato gocce di carte significa che l'account non sta ricevendo alcuna goccia di carte da un determinato gioco fino a quando il gioco è giocato per almeno `OreUntilCardDrops` ore. Purtroppo non c'è modo magico per rilevare che, in modo da ASF si basa su di voi. Questa proprietà influisce sull'algoritmo **[di allevamento delle carte](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** che verrà utilizzato. Impostare correttamente questa proprietà massimizzerà i profitti e minimizzerà il tempo necessario per le carte da coltivare. Ricorda che non c'è una risposta ovvia se dovresti usare uno o un altro valore, poiché dipende completamente dal tuo account. Sembra che gli account più vecchi che non hanno mai chiesto il rimborso abbiano gocce di carta senza restrizioni, così dovrebbero utilizzare un valore di `0`, mentre i nuovi account e quelli che hanno chiesto il rimborso hanno limitato le gocce di carta con un valore di `3`. Questa è però solo teoria, e non dovrebbe essere considerata come una regola. Il valore predefinito per questa proprietà è stato impostato in base a "male minore" e la maggior parte dei casi di utilizzo.
@@ -678,32 +693,19 @@ A meno che tu non sappia cosa stai facendo, dovresti mantenerlo con il valore pr
 
 `ushort flags` type with default value of `0`. Questa proprietà funziona come supplemento ad **[`OnlineStatus`](#onlinestatus)** e specifica ulteriori funzionalità di presenza online annunciate alla rete di Steam. Richiede **[`OnlineStatus`](#onlinestatus)** diverso da `Offline`ed è definito come di seguito:
 
-| Valore | Nome              | Descrizione                                               |
-| ------ | ----------------- | --------------------------------------------------------- |
-| 0      | Nessuna data      | Nessuna speciale bandiera di presenza online, predefinita |
-| 256    | ClientTypeWeb     | Il client sta utilizzando l'interfaccia web               |
-| 512    | ClientTypeMobile  | Il client sta utilizzando l'app mobile                    |
-| 1024   | ClientTypeTenfoot | Il client sta usando immagine grande                      |
-| 2048   | ClientTypeVR      | Il client sta usando l'auricolare VR                      |
+| Valore | Nome               | Descrizione                                                     |
+| ------ | ------------------ | --------------------------------------------------------------- |
+| 0      | Nessuna data       | Nessuna speciale bandiera di presenza online, predefinita       |
+| 2      | InJoinableGame     | Il client è in gioco unibile                                    |
+| 8      | RemotePlayTogether | Il client sta usando la sessione di riproduzione remota insieme |
+| 256    | ClientTypeWeb      | Il client sta utilizzando l'interfaccia web                     |
+| 512    | ClientTypeMobile   | Il client sta utilizzando l'app mobile                          |
+| 1024   | ClientTypeTenfoot  | Il client sta usando immagine grande                            |
+| 2048   | ClientTypeVR       | Il client sta usando l'auricolare VR                            |
 
 Si prega di notare che questa proprietà è `flags` campo, quindi è possibile scegliere qualsiasi combinazione di valori disponibili. Scopri **[json mapping](#json-mapping)** se vuoi saperne di più. Non abilitare nessuno dei flag comporta l'opzione `Nessuno`.
 
 Il tipo sottostante `EPersonaStateFlag` che questa proprietà si basa su include più bandiere disponibili, tuttavia, al meglio delle nostre conoscenze non hanno assolutamente alcun effetto a partire da oggi, quindi sono stati tagliati per la visibilità.
-
-Se non sei sicuro di come impostare questa proprietà, lasciala con valore predefinito di `0`.
-
----
-
-### `Preferenze Online`
-
-`byte flag` tipo con valore predefinito di `0`. Questa proprietà può abilitare alcune funzionalità online aggiuntive sulla piattaforma di Steam, ed è definita come di seguito:
-
-| Valore | Nome         | Descrizione                                     |
-| ------ | ------------ | ----------------------------------------------- |
-| 0      | Nessuna data | Nessuna preferenza online speciale, predefinita |
-| 1      | IsSteamDeck  | Presenta se stesso come mazzo di vapore         |
-
-Si prega di notare che questa proprietà è `flags` campo, quindi è possibile scegliere qualsiasi combinazione di valori disponibili. Scopri **[json mapping](#json-mapping)** se vuoi saperne di più. Non abilitare nessuno dei flag comporta l'opzione `Nessuno`.
 
 Se non sei sicuro di come impostare questa proprietà, lasciala con valore predefinito di `0`.
 
@@ -946,18 +948,18 @@ Tuttavia, alcuni potrebbero essere preoccupati anche per questo piccolo dettagli
 
 Tipo `byte` con valore predefinito di `0`. Questa proprietà specifica la modalità interfaccia utente con cui il bot verrà annunciato dopo il login alla rete Steam. Potrebbe influenzare il modo in cui l'account è visibile, ad esempio sulla chat di Steam, se la tua presenza lo permette attraverso `OnlineStatus`. Attualmente è possibile scegliere una delle seguenti modalità:
 
-| Valore | Nome           | Descrizione                          |
-| ------ | -------------- | ------------------------------------ |
-| `0`    | VGUI           | Modalità client di Steam predefinita |
-| `1`    | Tenfoot        | Modalità immagine grande             |
-| `2`    | Cellulare      | App mobile di Steam                  |
-| `3`    | Web            | Sessione browser web                 |
-| `4`    | ClientUI       |                                      |
-| `5`    | MobileChat     | App chat mobile di Steam             |
-| `6`    | EmbeddedClient |                                      |
+| Valore | Nome       | Descrizione                          |
+| ------ | ---------- | ------------------------------------ |
+| `0`    | VGUI       | Modalità client di Steam predefinita |
+| `1`    | Tenfoot    | Modalità immagine grande             |
+| `2`    | Cellulare  | App mobile di Steam                  |
+| `3`    | Web        | Sessione browser web                 |
+| `5`    | MobileChat | App chat mobile di Steam             |
 
 
-Non tutte le modalità potrebbero avere un effetto. Inoltre, potresti essere interessato a controllare `OnlinePreferences`, dato che alcune funzionalità aggiuntive sono abilitate lì. Se non sei sicuro di come impostare questa proprietà, lasciala con valore predefinito di `0`.
+Il sottostante tipo `EUIMode` che questa proprietà si basa su include tuttavia più valori disponibili, al meglio delle nostre conoscenze non hanno assolutamente alcun effetto a partire da oggi, quindi sono stati tagliati per la visibilità. Inoltre, potresti essere interessato a controllare `GamingDeviceType`, dato che alcune funzioni aggiuntive sono abilitate lì.
+
+Se non sei sicuro di come impostare questa proprietà, lasciala con valore predefinito di `0`.
 
 
 

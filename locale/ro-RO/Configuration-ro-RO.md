@@ -412,14 +412,14 @@ Configurarea botului are următoarea structură:
     "Comenzi agricole": [],
     "Preferinţe agricole": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
-    "Semnale Online": 0,
-    "Preferinţe Online": 0,
+    "Steaguri Online": 0,
     "Stare Online": 1,
-    "Parolă:0,
-    "RedeemingPreferences": 0,
+    "Parolă Format": 0,
+    "Renunţare": 0,
     "Comunicare": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ Această opțiune se numește "riscantă" dintr-un motiv foarte întemeiat - est
 
 ---
 
+### `Tipul de gamingDeviceType`
+
+`ushort` tip cu valoarea implicită `1`. Această proprietate poate activa unele funcții online suplimentare pe platforma Steam și este definită mai jos:
+
+| Valoare | Nume          | Descriere                         |
+| ------- | ------------- | --------------------------------- |
+| 1       | Standardizare | Fără mod special, implicit        |
+| 544     | SteamPagină   | Prezenti el insusi ca punte Steam |
+
+Baza `EGamingDeviceType` pe care se bazează această proprietate include mai multe valori disponibile, Cu toate acestea, după cunoştinţele noastre, acestea nu au niciun efect începând de astăzi, prin urmare au fost reduse din punctul de vedere al vizibilităţii.
+
+Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valoarea implicită de `1`.
+
+---
+
 ### `Ore UntilCardDrops`
 
 `byte` tip cu valoarea implicită de `3`. Această proprietate definește dacă contul are un card restricționat și dacă da, pentru câte ore inițiale inițiale. Restricționat card picături înseamnă că contul nu primește nici un card de la jocul dat până când jocul nu este jucat pentru cel puțin `HoursUntilCardDrops` ore. Din păcate nu există o cale magică de a detecta asta, așa că ASF se bazează pe tine. Această proprietate afectează **[carduri de agricultor algoritmul](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** care vor fi utilizate. Stabilirea corectă a acestei proprietăți va maximiza profiturile și va minimiza timpul necesar pentru ca cardurile să fie cultivate. Amintește-ți că nu există niciun răspuns evident dacă ar trebui să folosești o valoare sau alta, deoarece aceasta depinde pe deplin de contul tău. Se pare că vechile conturi care nu au solicitat niciodată rambursarea au renunțat la o sumă nerestricționată de carduri, astfel încât să folosească o valoare de `0`, în timp ce conturile noi și cei care au solicitat rambursarea au restricționat reducerea numărului de carduri cu o valoare de `3`. Acest lucru este însă doar teoretic și nu ar trebui să fie considerat în regulă. Valoarea implicită pentru această proprietate a fost setată pe baza "mai puțin rău" și a majorității cazurilor de utilizare.
@@ -678,32 +693,19 @@ Dacă nu știi ce faci, ar trebui să îl păstrezi cu valoarea implicită de `5
 
 `ushort flags` tip cu valoarea implicită `0`. Această proprietate funcționează ca supliment la **[`OnlineStatus`](#onlinestatus)** și specifică caracteristicile de prezență online suplimentare anunțate pentru rețeaua Steam. Necesită **[`OnlineStatus`](#onlinestatus)** altul decât `Offline`, şi este definit ca mai jos:
 
-| Valoare | Nume              | Descriere                                              |
-| ------- | ----------------- | ------------------------------------------------------ |
-| 0       | Nimic             | Nu sunt steaguri de prezență online speciale, implicit |
-| 256     | ClientTypeWeb     | Clientul folosește interfața web                       |
-| 512     | ClientTypeMobil   | Clientul folosește aplicația pentru mobil              |
-| 1024    | ClientTypeTenfoot | Clientul folosește o imagine mare                      |
-| 2048    | ClientTypeVR      | Clientul utilizează setul cu cască VR                  |
+| Valoare | Nume                 | Descriere                                               |
+| ------- | -------------------- | ------------------------------------------------------- |
+| 0       | Nimic                | Nu sunt steaguri de prezență online speciale, implicit  |
+| 2       | InJoinableGame       | Clientul este în joc alăturat                           |
+| 8       | DistanțăPlayÎmpreună | Clientul folosește sesiunea de joc la distanță împreună |
+| 256     | ClientTypeWeb        | Clientul folosește interfața web                        |
+| 512     | ClientTypeMobil      | Clientul folosește aplicația pentru mobil               |
+| 1024    | ClientTypeTenfoot    | Clientul folosește o imagine mare                       |
+| 2048    | ClientTypeVR         | Clientul utilizează setul cu cască VR                   |
 
 Vă rugăm să rețineți că această proprietate este câmpul `steag` , prin urmare este posibil să alegeți orice combinație de valori disponibile. Vezi **[harta json](#json-mapping)** dacă vrei să afli mai multe. Nu activarea steagurilor duce la opțiunea `None`.
 
 `EPersonaStateFlag` pe care se bazează această proprietate include mai multe steaguri disponibile, Cu toate acestea, după cunoştinţele noastre, acestea nu au niciun efect începând de astăzi, prin urmare au fost reduse din punctul de vedere al vizibilităţii.
-
-Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valoarea implicită de `0`.
-
----
-
-### `Preferințe online`
-
-`bat steagurile` cu valoarea implicită de `0`. Această proprietate poate activa unele funcții online suplimentare pe platforma Steam și este definită mai jos:
-
-| Valoare | Nume            | Descriere                                  |
-| ------- | --------------- | ------------------------------------------ |
-| 0       | Nimic           | Fără preferințe speciale online, implicite |
-| 1       | dna IsSteamDeck | Prezenti el insusi ca punte Steam          |
-
-Vă rugăm să rețineți că această proprietate este câmpul `steag` , prin urmare este posibil să alegeți orice combinație de valori disponibile. Vezi **[harta json](#json-mapping)** dacă vrei să afli mai multe. Nu activarea steagurilor duce la opțiunea `None`.
 
 Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valoarea implicită de `0`.
 
@@ -922,17 +924,17 @@ Cu toate acestea, unele persoane ar putea fi îngrijorate chiar şi de acest mic
 
 `octeți` tip cu valoarea implicită de `0`. Această proprietate specifică modul de interfață utilizator cu care bot-ul va fi anunțat după autentificarea în rețeaua Steam. Ar putea influența modul în care contul este vizibil, de exemplu în conversația Steam, dacă prezența dvs. permite acest lucru prin intermediul `OnlineStatus`. În prezent puteţi alege unul dintre modurile de mai jos:
 
-| Valoare | Nume           | Descriere                         |
-| ------- | -------------- | --------------------------------- |
-| `0`     | VGUI           | Modul client Steam implicit       |
-| `1`     | Tenfoot        | Mod imagine mare                  |
-| `2`     | Mobil          | Aplicația mobilă Steam            |
-| `3`     | Web            | Sesiune browser web               |
-| `4`     | ClientUI       |                                   |
-| `5`     | MobileChat     | Aplicație pentru chat mobil Steam |
-| `6`     | EmbeddedClient |                                   |
+| Valoare | Nume       | Descriere                         |
+| ------- | ---------- | --------------------------------- |
+| `0`     | VGUI       | Modul client Steam implicit       |
+| `1`     | Tenfoot    | Mod imagine mare                  |
+| `2`     | Mobil      | Aplicația mobilă Steam            |
+| `3`     | Web        | Sesiune browser web               |
+| `5`     | MobileChat | Aplicație pentru chat mobil Steam |
 
-Nu toate modurile ar putea avea un efect. De asemenea, ați putea fi interesat să verificați `OnlinePreferences`, deoarece unele caracteristici suplimentare sunt activate acolo. Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valoarea implicită de `0`.
+Baza `EUIMode` tip care această proprietate se bazează include mai multe valori disponibile, cu toate acestea, în deplină cunoştinţă de cauză că nu au niciun efect începând de astăzi, prin urmare au fost reduse din punct de vedere vizibil. De asemenea, ați putea fi interesat să verificați `GamingDeviceType`, deoarece unele caracteristici suplimentare sunt activate acolo.
+
+Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valoarea implicită de `0`.
 
 ---
 

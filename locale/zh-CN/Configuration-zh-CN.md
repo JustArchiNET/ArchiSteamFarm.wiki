@@ -412,11 +412,11 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 ---
 
+### `GamingDeviceType`
+
+这是一个默认值为 `1` 的 `ushort` 类型属性。 此选项可以启用一些额外的 Steam 平台在线功能，如下所述：
+
+| 值   | 名称         | 描述               |
+| --- | ---------- | ---------------- |
+| 1   | StandardPC | 无特殊模式，默认值        |
+| 544 | SteamDeck  | 显示自己为 Steam Deck |
+
+此属性底层的 `EGamingDeviceType` 类型包括更多可用值，但据我们所知，它们目前并不会有实际效果，因而没有在此包含。
+
+如果您不确定应该如何设置这个属性，请保留默认值 `1`。
+
+---
+
 ### `HoursUntilCardDrops`
 
 这是一个默认值为 `3` 的 `byte` 类型属性。 该属性定义帐户是否卡牌掉落受限，并且如果受限，其初始掉卡时长是多少小时。 卡牌掉落受限意味着此帐户在运行指定游戏时，游戏时长必须达到 `HoursUntilCardDrops` 小时才会开始掉落卡牌。 但 ASF 没有自动检测该属性的魔法，所以只能由您来手动设置。 这个属性会影响对[**挂卡算法**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-CN)的选择。 正确设置此属性将会最大化您的收益，并且节约挂卡所需的时间。 请记住，您应该选择某个值还是另一个值，并没有明显的答案，因为这完全取决于您的帐户。 看起来从未退款的较早帐户不会受限，应该将值设置为 `0`，而曾经退款的新帐户会受限，通常应该设置为 `3`。 然而这只是一种理论，不应该将其当作规则。 该默认值是两害相权取其轻的结果，可以适用于大多数情况。
@@ -678,32 +693,19 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 这是一个默认值为 `0` 的 `ushort flags` 类型属性。 此属性可以作为 **[`OnlineStatus`](#onlinestatus)** 的补充功能，向 Steam 网络公布额外的在线状态信息。 此选项需要 **[`OnlineStatus`](#onlinestatus)** 不为 `Offline`，可选值如下：
 
-| 值    | 名称                | 描述             |
-| ---- | ----------------- | -------------- |
-| 0    | None              | 无特殊在线状态，默认值    |
-| 256  | ClientTypeWeb     | 客户端正在使用 Web 界面 |
-| 512  | ClientTypeMobile  | 客户端正在使用移动平台应用  |
-| 1024 | ClientTypeTenfoot | 客户端正在使用大屏幕模式   |
-| 2048 | ClientTypeVR      | 客户端正在使用 VR 头显  |
+| 值    | 名称                 | 描述             |
+| ---- | ------------------ | -------------- |
+| 0    | None               | 无特殊在线状态，默认值    |
+| 2    | InJoinableGame     | 客户端正在进行可加入的游戏  |
+| 8    | RemotePlayTogether | 客户端正在进行远程同乐会话  |
+| 256  | ClientTypeWeb      | 客户端正在使用 Web 界面 |
+| 512  | ClientTypeMobile   | 客户端正在使用移动平台应用  |
+| 1024 | ClientTypeTenfoot  | 客户端正在使用大屏幕模式   |
+| 2048 | ClientTypeVR       | 客户端正在使用 VR 头显  |
 
 请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 如果您想了解更多，请阅读 **[JSON 映射](#json-映射)**。 不启用任何 Flag 即为 `None` 选项。
 
 此属性底层的 `EPersonaStateFlag` 类型包括更多可用 Flag，但据我们所知，它们目前并不会有实际效果，因而没有在此包含。
-
-如果您不确定应该如何设置这个属性，请保留默认值 `0`。
-
----
-
-### `OnlinePreferences`
-
-这是一个默认值为 `0` 的 `byte flags` 类型属性。 此选项可以启用一些额外的 Steam 平台在线功能，如下所述：
-
-| 值 | 名称          | 描述               |
-| - | ----------- | ---------------- |
-| 0 | None        | 无特殊在线偏好，默认值      |
-| 1 | IsSteamDeck | 显示自己为 Steam Deck |
-
-请注意，该属性是 `flags` 字段，因此可以设置为可用选项的任意组合。 如果您想了解更多，请阅读 **[JSON 映射](#json-映射)**。 不启用任何 Flag 即为 `None` 选项。
 
 如果您不确定应该如何设置这个属性，请保留默认值 `0`。
 
@@ -922,17 +924,17 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 这是一个默认值为 `0` 的 `byte` 类型属性。 该属性指定机器人在登录到 Steam 网络后将自己广播为哪种用户界面模式。 如果您的 `OnlineStatus` 选项支持，则它可能会影响帐户在 Steam 聊天等处的显示方式。 目前您可以选择下列模式之一：
 
-| 值   | 名称             | 描述             |
-| --- | -------------- | -------------- |
-| `0` | VGUI           | 默认 Steam 客户端模式 |
-| `1` | Tenfoot        | 大屏幕模式          |
-| `2` | Mobile         | Steam 手机应用     |
-| `3` | Web            | 网页浏览器会话        |
-| `4` | ClientUI       |                |
-| `5` | MobileChat     | Steam 聊天手机应用   |
-| `6` | EmbeddedClient |                |
+| 值   | 名称         | 描述             |
+| --- | ---------- | -------------- |
+| `0` | VGUI       | 默认 Steam 客户端模式 |
+| `1` | Tenfoot    | 大屏幕模式          |
+| `2` | Mobile     | Steam 手机应用     |
+| `3` | Web        | 网页浏览器会话        |
+| `5` | MobileChat | Steam 聊天手机应用   |
 
-并非所有模式都会产生效果。 此外，您可能有兴趣了解 `OnlinePreferences`，因为一些额外功能需要在那里启用。 如果您不确定应该如何设置这个属性，请保留默认值 `0`。
+此属性底层的 `EUIMode` 类型包括更多可用值，但据我们所知，它们目前并不会有实际效果，因而没有在此包含。 此外，您可能有兴趣了解 `GamingDeviceType`，因为一些额外功能需要在那里启用。
+
+如果您不确定应该如何设置这个属性，请保留默认值 `0`。
 
 ---
 
@@ -988,7 +990,7 @@ ASF 采用这种很简单的文件结构：
 
 如果您需要将 ASF 迁移到其他位置，例如另一台 PC，则仅移动/复制 `config` 文件夹就足够了，并且这也是备份 ASF 数据的推荐方式，因为您随时可以从 GitHub 下载其余的（程序）文件，而无需承担因备份失败导致 ASF 内部文件损坏的风险。
 
-`log.txt` 文件保存您上次运行 ASF 时生成的日志。 此文件不包含任何敏感信息，并且在涉及问题、崩溃或仅提供上次运行 ASF 的信息时非常有用。 如果您遇到了问题或漏洞，我们会经常需要您提供此文件。 ASF 会自动管理这些文件，但如果您是一名高级用户，您可以进一步调整 ASF 的[**日志**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-CN)模块。
+`log.txt` 文件保存您上次运行 ASF 时生成的日志。 此文件不包含任何敏感信息，并且在涉及问题、崩溃或仅提供上次运行 ASF 的信息时非常有用。 如果您遇到了问题或漏洞，我们会经常需要您提供此文件。 ASF 会自动管理这些文件，但如果您是一名高级用户，则可以进一步调整 ASF 的[**日志**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-CN)模块。
 
 `config` 文件夹是保存 ASF 及其所有机器人的配置文件的地方。
 

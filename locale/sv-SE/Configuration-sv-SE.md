@@ -412,14 +412,14 @@ bot konfigurationen har följande struktur:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "TimmarUntilCardDrops": 3,
-    "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "LootableTyper": [1, 3, 5],
+    "Matchbara typer": [5],
     "OnlineFlaggor": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "Lösenordsformat": 0,
-    "LösningInställningar": 0,
+    "LösningPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ Detta alternativ kallas "riskabelt" av en mycket god anledning - det är extremt
 
 ---
 
+### `Spelenhetstyp`
+
+`ushort` typ med standardvärdet `1`. Denna egenskap kan aktivera ytterligare funktioner online på Steam-plattformen, och definieras som nedan:
+
+| Värde | Namn          | Beskrivning                   |
+| ----- | ------------- | ----------------------------- |
+| 1     | Standarddator | Inget specialläge, standard   |
+| 544   | SteamDeck     | Presentera sig som Steam Deck |
+
+Den underliggande `EGamingDeviceType` typen som denna egenskap är baserad på innehåller fler tillgängliga värden, Men så vitt vi vet har de ingen som helst effekt från och med i dag, därför har de skurits för synlighet.
+
+Om du inte är säker på hur du ställer in denna egenskap, lämna den med standardvärdet `1`.
+
+---
+
 ### `TimmarUntilCardDrops`
 
 `byte` typ med standardvärdet `3`. Denna egenskap definierar om kontot har kort droppar begränsade, och om ja, för hur många inledande timmar. Begränsade kortdroppar innebär att kontot inte får några kortdroppar från givet spel förrän spelet spelas i minst `timmarUntilCardDrops` timmar. Tyvärr finns det inget magiskt sätt att upptäcka det, så ASF förlitar sig på dig. Denna egenskap påverkar **[kortodlingsalgoritm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** som kommer att användas. Ställa in denna fastighet korrekt kommer att maximera vinsten och minimera tiden som krävs för kort som ska odlas. Kom ihåg att det inte finns något självklart svar om du ska använda ett eller annat värde, eftersom det helt beror på ditt konto. Det verkar som om äldre konton som aldrig har begärt återbetalning har obegränsat kort droppar, så att de ska använda ett värde av `0`, medan nya konton och de som bad om återbetalning har begränsat kort droppar med ett värde av `3`. Detta är dock bara teori, och bör inte tas som en regel. Standardvärdet för den här egenskapen fastställdes baserat på "mindre ont" och majoriteten av användningsfall.
@@ -678,32 +693,19 @@ Om du inte vet vad du gör, bör du hålla det med standardvärdet `5`.
 
 `ushort flaggor` typ med standardvärdet `0`. Den här egenskapen fungerar som tillägg till **[`OnlineStatus`](#onlinestatus)** och anger ytterligare online-närvarofunktioner som meddelas till Steam-nätverket. Kräver **[`OnlineStatus`](#onlinestatus)** annat än `Offline`och definieras som nedan:
 
-| Värde | Namn              | Beskrivning                                    |
-| ----- | ----------------- | ---------------------------------------------- |
-| 0     | Ingen             | Inga speciella online-närvaroflaggor, standard |
-| 256   | ClientTypeWeb     | Klienten använder webbgränssnittet             |
-| 512   | KlienttypMobil    | Kunden använder mobilappen                     |
-| 1024  | ClientTypeTenfoot | Klienten använder stor bild                    |
-| 2048  | ClientTypeVR      | Klienten använder VR-headset                   |
+| Värde | Namn                  | Beskrivning                                       |
+| ----- | --------------------- | ------------------------------------------------- |
+| 0     | Ingen                 | Inga speciella online-närvaroflaggor, standard    |
+| 2     | InJoinableGame        | Klienten är i joinable spel                       |
+| 8     | FjärrspelaTillsammans | Klienten använder fjärrspel tillsammans sessionen |
+| 256   | ClientTypeWeb         | Klienten använder webbgränssnittet                |
+| 512   | KlienttypMobil        | Kunden använder mobilappen                        |
+| 1024  | ClientTypeTenfoot     | Klienten använder stor bild                       |
+| 2048  | ClientTypeVR          | Klienten använder VR-headset                      |
 
 Observera att denna egenskap är `flaggor` fält, därför är det möjligt att välja valfri kombination av tillgängliga värden. Kolla in **[json mapping](#json-mapping)** om du vill veta mer. Not enabling any of flags results in `None` option.
 
 Den underliggande `EPersonaStateFlag` typen som denna egendom är baserad på innehåller fler tillgängliga flaggor, Men så vitt vi vet har de ingen som helst effekt från och med i dag, därför har de skurits för synlighet.
-
-Om du inte är säker på hur du ställer in denna egenskap, lämna den med standardvärdet `0`.
-
----
-
-### `OnlineInställningar`
-
-`byte flaggor` typ med standardvärdet `0`. Denna egenskap kan aktivera ytterligare funktioner online på Steam-plattformen, och definieras som nedan:
-
-| Värde | Namn        | Beskrivning                                   |
-| ----- | ----------- | --------------------------------------------- |
-| 0     | Ingen       | Inga speciella online-inställningar, standard |
-| 1     | IsSteamDeck | Presentera sig som Steam Deck                 |
-
-Observera att denna egenskap är `flaggor` fält, därför är det möjligt att välja valfri kombination av tillgängliga värden. Kolla in **[json mapping](#json-mapping)** om du vill veta mer. Not enabling any of flags results in `None` option.
 
 Om du inte är säker på hur du ställer in denna egenskap, lämna den med standardvärdet `0`.
 
@@ -922,17 +924,17 @@ Vissa människor kan dock vara oroliga även för denna lilla detalj, därför �
 
 `byte` typ med standardvärdet `0`. Den här egenskapen anger användargränssnittsläge som roboten kommer att meddelas med efter inloggning till Steam-nätverket. Det kan påverka hur kontot är synligt, t.ex. på Steam-chatten om din närvaro tillåter det via `OnlineStatus`. För närvarande kan du välja ett av nedanstående lägen:
 
-| Värde | Namn           | Beskrivning               |
-| ----- | -------------- | ------------------------- |
-| `0`   | VGUI           | Standard Steam-klientläge |
-| `1`   | Tenfoot        | Stor bild läge            |
-| `2`   | Mobil          | Steam mobilapp            |
-| `3`   | Webb           | Webbläsarsession          |
-| `4`   | ClientUI       |                           |
-| `5`   | MobileChat     | Steam mobilchatt-app      |
-| `6`   | EmbeddedClient |                           |
+| Värde | Namn       | Beskrivning               |
+| ----- | ---------- | ------------------------- |
+| `0`   | VGUI       | Standard Steam-klientläge |
+| `1`   | Tenfoot    | Stor bild läge            |
+| `2`   | Mobil      | Steam mobilapp            |
+| `3`   | Webb       | Webbläsarsession          |
+| `5`   | MobileChat | Steam mobilchatt-app      |
 
-Alla lägen kan inte ha någon effekt. Du kanske också är intresserad av att kontrollera `OnlinePreferences`eftersom vissa ytterligare funktioner är aktiverade där. Om du inte är säker på hur du ställer in denna egenskap, lämna den med standardvärdet `0`.
+Den underliggande `EUIMode` typ som denna egendom är baserad på innehåller mer tillgängliga värden, dock, Så vitt vi vet har de absolut ingen effekt från och med i dag, därför har de skurits för synlighet. Du kanske också är intresserad av att kontrollera `GamingDeviceType`, eftersom vissa ytterligare funktioner är aktiverade där.
+
+Om du inte är säker på hur du ställer in denna egenskap, lämna den med standardvärdet `0`.
 
 ---
 

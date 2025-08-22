@@ -412,11 +412,11 @@ La configuración del bot tiene la siguiente estructura:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ Tipo `ImmutableHashSet<uint>` con valor predeterminado estando vacío. Si ASF no
 
 ---
 
+### `Tipo de dispositivo`
+
+Tipo `ushort` con valor predeterminado de `1`. Esta propiedad puede habilitar algunas características en línea adicionales en la plataforma de Steam, y se define a continuación:
+
+| Valor | Nombre          | Descripción                    |
+| ----- | --------------- | ------------------------------ |
+| 1     | PC estándar     | Sin modo especial, por defecto |
+| 544   | Baraja de vapor | Se presenta como Steam Deck    |
+
+El tipo `EGamingDeviceType` subyacente en el que esta propiedad está basada incluye más valores disponibles. Sin embargo, hasta el día de hoy no tienen absolutamente ningún efecto, por lo que fueron recortados para su visibilidad.
+
+Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 Tipo `byte` con valor predeterminado de `3`. Esta propiedad define si una cuenta tiene cromos obtenibles restringidos, y si es así, por cuántas horas. La restricción de cromos obtenibles significa que una cuenta no recibirá ningún cromo de un determinado juego hasta que este haya sido jugado por al menos `HoursUntilCardDrops` horas. Desafortunadamente no hay una forma mágica de saber eso, por lo que ASF confía en ti. Esta propiedad afecta el **[algoritmo de recolección de cromos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-es-ES)** que será usado. Establecer esta propiedad adecuadamente maximizará los beneficios y minimizará el tiempo requerido para que los cromos sean recolectados. Recuerda que no hay una forma obvia de responder si debes usar uno u otro valor, ya que depende completamente de tu cuenta. Parece ser que las cuentas más antiguas que nunca solicitaron un reembolso tienen cromos obtenibles sin restricción, así que esas deberían usar un valor de `0`, mientras que las cuentas nuevas y aquellas que solicitaron reembolso tienen los cromos obtenibles restringidos con un valor de `3`. Sin embargo, esto es solo teoría, y no debe ser tomado como una regla. El valor predeterminado de esta propiedad se estableció basado en "el mal menor" y la mayoría de los casos de uso.
@@ -678,32 +693,19 @@ A menos que sepas lo que haces, deberías dejarlo con el valor predeterminado de
 
 Tipo `ushort flags` con valor predeterminado de `0`. Esta propiedad funciona como suplemento de **[`OnlineStatus`](#onlinestatus)** y especifica características adicionales de presencia en línea anunciadas a la red de Steam. Requiere que **[`OnlineStatus`](#onlinestatus)** esté configurado a otro que no sea `Offline`, y se define a continuación:
 
-| Valor | Nombre            | Descripción                                         |
-| ----- | ----------------- | --------------------------------------------------- |
-| 0     | None              | Sin presencia en línea especial, por defecto        |
-| 256   | ClientTypeWeb     | El cliente está usando la interfaz web              |
-| 512   | ClientTypeMobile  | El cliente está usando la aplicación móvil          |
-| 1024  | ClientTypeTenfoot | El cliente está usando Big Picture                  |
-| 2048  | ClientTypeVR      | El cliente está usando un casco de realidad virtual |
+| Valor | Nombre            | Descripción                                           |
+| ----- | ----------------- | ----------------------------------------------------- |
+| 0     | None              | Sin presencia en línea especial, por defecto          |
+| 2     | InJoinableGame    | El cliente está en juego suscribible                  |
+| 8     | Reproducir juntos | El cliente está usando la sesión de juego a distancia |
+| 256   | ClientTypeWeb     | El cliente está usando la interfaz web                |
+| 512   | ClientTypeMobile  | El cliente está usando la aplicación móvil            |
+| 1024  | ClientTypeTenfoot | El cliente está usando Big Picture                    |
+| 2048  | ClientTypeVR      | El cliente está usando un casco de realidad virtual   |
 
 Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
 El tipo `EPersonaStateFlag` subyacente en el que se basa esta propiedad incluye más banderas disponibles, sin embargo, hasta donde sabemos no tienen ningún efecto actualmente, por lo que fueron omitidas.
-
-Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
-
----
-
-### `OnlinePreferences`
-
-Tipo `byte flags` con valor predeterminado de `0`. Esta propiedad puede habilitar algunas características en línea adicionales en la plataforma de Steam, y se define a continuación:
-
-| Valor | Nombre      | Descripción                                       |
-| ----- | ----------- | ------------------------------------------------- |
-| 0     | None        | Sin preferencias en línea especiales, por defecto |
-| 1     | IsSteamDeck | Se presenta como Steam Deck                       |
-
-Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
 Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
 
@@ -784,7 +786,7 @@ Tipo `byte flags` con valor predeterminado de `3`. Esta propiedad define el comp
 | 1     | SteamGroup    | Permite la comunicación con el **[grupo de ASF en Steam](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                          |
 | 2     | PublicListing | Permite la comunicación con la **[lista STM de ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-es-ES#publiclisting)** para poder ser listado, si el usuario también habilitó `SteamTradeMatcher` en **[`TradingPreferences`](#tradingpreferences)** |
 
-Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Echa un vistazo a **[mapeo JSON](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
+Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
 Esta opción no incluye todas las comunicaciones de terceros ofrecidas por ASF, solo aquellas que no están implícitas en otros ajustes. Por ejemplo, si habilitaste las actualizaciones automáticas, ASF se comunicará con GitHub (para descargas) y con nuestro servidor (para la suma de verificación), según tu configuración. Del mismo modo, habilitar `MatchActively` en **[`TradingPreferences`](#tradingpreferences)** implica la comunicación con nuestro servidor para obtener los bots listados, lo que es necesario para dicha funcionalidad.
 
@@ -922,17 +924,17 @@ Sin embargo, algunas personas podrían preocuparse incluso por este pequeño det
 
 Tipo `byte` con valor predeterminado de `0`. Esta propiedad especifica el modo de interfaz de usuario con el cual el bot será anunciado después de iniciar sesión en la red de Steam. Podría influir en cómo la cuenta es visible, por ejemplo, en el chat de Steam, si tu presencia lo permite a través de `OnlineStatus`. Actualmente puedes elegir uno de los siguientes modos:
 
-| Valor | Nombre         | Descripción                        |
-| ----- | -------------- | ---------------------------------- |
-| `0`   | VGUI           | Modo cliente de Steam por defecto  |
-| `1`   | Tenfoot        | Modo Big Picture                   |
-| `2`   | Mobile         | Aplicación móvil de Steam          |
-| `3`   | Web            | Sesión en navegador web            |
-| `4`   | ClientUI       |                                    |
-| `5`   | MobileChat     | Aplicación móvil del chat de Steam |
-| `6`   | EmbeddedClient |                                    |
+| Valor | Nombre     | Descripción                        |
+| ----- | ---------- | ---------------------------------- |
+| `0`   | VGUI       | Modo cliente de Steam por defecto  |
+| `1`   | Tenfoot    | Modo Big Picture                   |
+| `2`   | Mobile     | Aplicación móvil de Steam          |
+| `3`   | Web        | Sesión en navegador web            |
+| `5`   | MobileChat | Aplicación móvil del chat de Steam |
 
-No todos los modos podrían tener un efecto. Además, podría interesarte revisar `OnlinePreferences`, ya que algunas características adicionales se habilitan ahí. Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
+El tipo `EUIMode` subyacente en el que esta propiedad está basada incluye más valores disponibles, sin embargo, a lo mejor de nuestros conocimientos no tienen ningún efecto a partir de hoy, por lo tanto fueron recortados para su visibilidad. Además, podría estar interesado en comprobar `GamingDeviceType`, ya que algunas características adicionales están habilitadas allí.
+
+Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
 
 ---
 
@@ -988,7 +990,7 @@ ASF usa una estructura de archivos bastante sencilla.
 
 Para mover ASF a una nueva ubicación, por ejemplo, otro PC, basta con mover/copiar solo el directorio `config`, y esa es la forma recomendada de hacer cualquier tipo de "respaldos de ASF", ya que siempre puedes descargar la parte restante (el programa) de GitHub, sin arriesgarse a corromper archivos internos de ASF, por ejemplo, por un respaldo defectuoso.
 
-El archivo `log.txt` contiene el registro generado por la última ejecución de ASF. Este archivo no contiene ninguna información confidencial, y es extremadamente útil cuando se trata de problemas, fallos o simplemente como información de lo que ocurrió en la última ejecución de ASF. A menudo solicitaremos este archivo si te encuentras con problemas o bugs. ASF gestiona automáticamente este archivo, pero puedes modificar el módulo de **[registro](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-es-ES)** si eres un usuario avanzado.
+El archivo `log.txt` contiene el registro generado por la última ejecución de ASF. Este archivo no contiene ninguna información confidencial, y es extremadamente útil cuando se trata de problemas, fallos o simplemente como información de lo que ocurrió en la última ejecución de ASF. A menudo solicitaremos este archivo si te encuentras con problemas o bugs. ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
 
 El directorio `config` es el lugar que contiene la configuración de ASF, incluyendo la de todos sus bots.
 
@@ -1002,9 +1004,9 @@ Aparte de los archivos de configuración, ASF también usa el directorio `config
 
 `BotName.db` es la base de datos de una determinada instancia de bot. Este archivo se utiliza para almacenar información crucial sobre una determinada instancia de bot en almacenamiento persistente, como claves de acceso o ASF 2FA. **No debes editar este archivo**.
 
-`BotName.keys` es un archivo especial que puede ser usado para importar claves al **[activador de juegos en segundo plano](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-es-ES)**. No es obligatorio y no se genera, pero ASF lo reconoce. Este archivo se elimina automáticamente después de que las claves son importadas exitosamente.
+`BotName.keys` es un archivo especial que puede ser utilizado para importar claves en **[juegos en segundo plano canjean](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. No es obligatorio y no se genera, pero ASF lo reconoce. Este archivo se elimina automáticamente después de que las claves son importadas exitosamente.
 
-`BotName.maFile` es un archivo especial que puede ser usado para importar **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-es-ES)**. No es obligatorio y no se genera, pero ASF lo reconoce si tu `BotName` todavía no usa ASF 2FA. Este archivo se elimina automáticamente después de que ASF 2FA es importado exitosamente.
+`BotName.maFile` es un archivo especial que puede ser usado para importar **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. No es obligatorio y no se genera, pero ASF lo reconoce si tu `BotName` todavía no usa ASF 2FA. Este archivo se elimina automáticamente después de que ASF 2FA es importado exitosamente.
 
 ---
 
@@ -1058,19 +1060,19 @@ Ejemplos: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
 
 ---
 
-`ImmutableList<valueType>` - Colección (lista) inmutable de valores en determinado `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `List` para indicar que una propiedad determinada soporta múltiples valores y que su orden puede ser relevante.
+`ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `List` para indicar que una propiedad determinada soporta múltiples valores y que su orden puede ser relevante.
 
-Ejemplo para `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
-`ImmutableHashSet<valueType>` - Colección (conjunto) inmutable de valores únicos en determinado `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `HashSet` para indicar que una propiedad determinada solo tiene sentido para valores únicos y que su orden no importa, por lo tanto, intencionalmente ignorará cualquier posible duplicado durante el análisis (si por alguna razón los proporcionas).
+`ImmutableHashSet<valueType>` - Colección inmutable (set) de valores únicos en `valueType` dado. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `HashSet` para indicar que una propiedad determinada solo tiene sentido para valores únicos y que su orden no importa, por lo tanto, intencionalmente ignorará cualquier posible duplicado durante el análisis (si por alguna razón los proporcionas).
 
 Ejemplo para `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` - Array asociativo (mapa) inmutable que mapea una clave única especificada en su `keyType`, al valor especificado en su `valueType`. En JSON, está definida como un objeto con pares clave-valor. Ten en cuenta que `keyType` siempre va entre comillas en este caso, incluso si es un tipo de valor, tal como `ulong`. También existe un requisito estricto de que la clave sea única en el mapa, esta vez también impuesto por JSON.
+`ImmutableDictionary<keyType, valueType>` - Diccionario inmutable (mapa) que mapea una clave única especificada en su `keyType`, para el valor especificado en su `valueType`. En JSON, está definida como un objeto con pares clave-valor. Ten en cuenta que `keyType` siempre va entre comillas en este caso, incluso si es un tipo de valor, tal como `ulong`. También existe un requisito estricto de que la clave sea única en el mapa, esta vez también impuesto por JSON.
 
 Ejemplo para `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
@@ -1115,7 +1117,7 @@ Es de prioridad alta para ASF permanecer compatible con configuraciones antiguas
 
 Recomendamos limitar las propiedades de configuración definidas solo a aquellas que quieres cambiar, ya que de esta manera automáticamente se adquieren los valores por defecto para todas las demás, no solo manteniendo limpia tu configuración sino además aumentando la compatibilidad en caso de que decidamos cambiar el valor por defecto de una propiedad que no quieras establecer explícitamente tú mismo (por ejemplo, `WebLimiterDelay`).
 
-Debido a lo anterior, ASF automáticamente migrará/optimizará tus configuraciones dándoles formato y eliminando los campos que tengan el valor predeterminado. Puedes deshabilitar este comportamiento con el **[argumento de la línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-es-ES#argumentos)** `--no-config-migrate` si tienes una razón específica, por ejemplo, que proporciones archivos de configuración de solo lectura y no quieres que ASF los modifique.
+Debido a lo anterior, ASF automáticamente migrará/optimizará tus configuraciones dándoles formato y eliminando los campos que tengan el valor predeterminado. Puedes desactivar este comportamiento con `--no-config-migrate` **[argumento de línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** si tienes una razón específica. por ejemplo, estás proporcionando archivos de sólo lectura y no quieres que ASF los modifique.
 
 ---
 
@@ -1131,4 +1133,4 @@ Todo lo anterior es transparente y se hará automáticamente sin necesidad de re
 
 Además, ASF también se reiniciará a sí mismo (si `AutoRestart` lo permite) si modificas el archivo de configuración principal de ASF `ASF.json`. Del mismo modo, el programa se cerrará si eliminas o renombras este archivo.
 
-Puedes deshabilitar este comportamiento con **[argumento de la línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-es-ES#argumentos)** `--no-config-watch` si tienes una razón específica, por ejemplo, que no quieras que ASF reaccione a cambios en los archivos de la carpeta `config`.
+Puedes desactivar este comportamiento con `--no-config-watch` **[argumento de línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** si tienes una razón específica. por ejemplo no quieres que ASF reaccione a los cambios de archivo en la carpeta `config`.

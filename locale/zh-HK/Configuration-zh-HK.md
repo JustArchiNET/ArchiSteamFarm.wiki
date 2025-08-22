@@ -412,11 +412,11 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ---
 
+### `GamingDeviceType`
+
+`ushort` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| 值   | 名稱         | 描述                           |
+| --- | ---------- | ---------------------------- |
+| 1   | StandardPC | No special mode, default     |
+| 544 | SteamDeck  | Present itself as Steam Deck |
+
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+如果您不確定該如何設置此屬性，請將其保留為預設值`1`。
+
+---
+
 ### `HoursUntilCardDrops`
 
 這是一個預設值為`3`的`byte`類型屬性。 此屬性定義帳戶是否有卡片掉落限制，若有，則定義初始小時數。 受限制的卡掉落意味著帳戶在給定的遊戲玩了至少 `hoursuntilcards`小時前不會獲得任何掉落的卡片。 不幸的是，沒有神奇的方法來檢測它，所以ASF依賴於你。 此屬性影響將使用的**[掛卡算法](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**。 正確設置此屬性將最大限度地提高效率，並最大限度地減少掛卡所需的時間。 請記住，您是否應該使用何值，這沒有明顯的答案，因為它完全取決於您的帳戶。 從來沒有要求退款的老用戶似乎在卡片掉落上不受限制，所以他們應該使用` 0 `的值，而新帳戶和那些要求退款的人在卡片掉落上有`3`小時的限制。 然而，這只是理論，不應作為一條定理。 此屬性的默認值是基於“兩害相權取其輕”和大多數用例設置的。
@@ -678,32 +693,19 @@ ASF 預設基於機器人的最常見用法，僅拾取擴充包和交易卡片�
 
 `ushort flags` type with default value of `0`. This property works as supplement to **[`OnlineStatus`](#onlinestatus)** and specifies additional online presence features announced to Steam network. Requires **[`OnlineStatus`](#onlinestatus)** other than `Offline`, and is defined as below:
 
-| 值    | 名稱                | 描述                                        |
-| ---- | ----------------- | ----------------------------------------- |
-| 0    | None              | No special online presence flags, default |
-| 256  | ClientTypeWeb     | Client is using web interface             |
-| 512  | ClientTypeMobile  | Client is using mobile app                |
-| 1024 | ClientTypeTenfoot | Client is using big picture               |
-| 2048 | ClientTypeVR      | Client is using VR headset                |
+| 值    | 名稱                 | 描述                                           |
+| ---- | ------------------ | -------------------------------------------- |
+| 0    | None               | No special online presence flags, default    |
+| 2    | InJoinableGame     | Client is in joinable game                   |
+| 8    | RemotePlayTogether | Client is using remote play together session |
+| 256  | ClientTypeWeb      | Client is using web interface                |
+| 512  | ClientTypeMobile   | Client is using mobile app                   |
+| 1024 | ClientTypeTenfoot  | Client is using big picture                  |
+| 2048 | ClientTypeVR       | Client is using VR headset                   |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項。
 
 The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
-
-如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
-
----
-
-### `OnlinePreferences`
-
-這是一個預設值為`0` 的 `byte flags` 屬性。 This property can enable some additional online features on the Steam platform, and is defined as below:
-
-| 值 | 名稱          | 描述                                     |
-| - | ----------- | -------------------------------------- |
-| 0 | None        | No special online preferences, default |
-| 1 | IsSteamDeck | Present itself as Steam Deck           |
-
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 不啟用任何標誌會導致` None `選項。
 
 如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
 
@@ -865,7 +867,7 @@ In limited circumstances, ASF is also able to generate a valid Steam parental co
 
 | 值  | 名稱                  | 描述                                                                                                                                                                                      |
 | -- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0  | 無                   | 預設值，無特殊交易偏好                                                                                                                                                                             |
+| 0  | None                | 預設值，無特殊交易偏好                                                                                                                                                                             |
 | 1  | AcceptDonations     | 接受對我們無任何損失的交易                                                                                                                                                                           |
 | 2  | SteamTradeMatcher   | 被動參與 **[STM](https://www.steamtradematcher.com)**交易。 訪問 **[交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** 了解更多資訊                                  |
 | 4  | 匹配所有物品              | 需要設置 `SteamTradeMatcher`, 並與其同時使用--除了對我們有利的和無損的交易外, 還接受不利交易                                                                                                                             |
@@ -922,17 +924,17 @@ ASF 預設基於機器人的最常見用法，僅交易擴充包和交易卡片�
 
 這是一個預設值為`0` 的 `byte flags` 類型。 This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| 值   | 名稱             | 描述                        |
-| --- | -------------- | ------------------------- |
-| `0` | VGUI           | Default Steam client mode |
-| `1` | Tenfoot        | Big picture mode          |
-| `2` | Mobile         | Steam mobile app          |
-| `3` | Web            | Web browser session       |
-| `4` | ClientUI       |                           |
-| `5` | MobileChat     | Steam mobile chat app     |
-| `6` | EmbeddedClient |                           |
+| 值   | 名稱         | 描述                        |
+| --- | ---------- | ------------------------- |
+| `0` | VGUI       | Default Steam client mode |
+| `1` | Tenfoot    | Big picture mode          |
+| `2` | Mobile     | Steam mobile app          |
+| `3` | Web        | Web browser session       |
+| `5` | MobileChat | Steam mobile chat app     |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. 如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
+The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+
+如果您不確定該如何設置此屬性，請將其保留為預設值`0`。
 
 ---
 
@@ -988,7 +990,7 @@ ASF 使用的檔結構相當簡單。
 
 為了將ASF移動到新位置，例如另一台PC，只需移動/複製` config `目錄就足夠了，這是執行任何形式的“ASF備份”的推薦方式，因為您始終可以從GitHub下載剩餘的（程序）部分，同時不存在破壞內部ASF檔案的風險，例如錯誤備份。
 
-`logt 123. txt` 檔保存您上一次運行 ASF 生成的日誌。 此檔案不包含任何敏感信息，在涉及問題、崩潰或僅作為上次 ASF 運行中的信息日誌時非常有用。 如果您遇到問題或錯誤，我們會經常詢問此檔案。 ASF會自動為您管理此檔案，但如果您是進堦用戶，您可以進一步調整ASF ** [記錄](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging) **模組。
+`logt 123. txt` 檔保存您上一次運行 ASF 生成的日誌。 此檔案不包含任何敏感信息，在涉及問題、崩潰或僅作為上次 ASF 運行中的信息日誌時非常有用。 如果您遇到問題或錯誤，我們會經常詢問此檔案。 ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
 
 ASF及其所有機械人配置保存於` config `目錄中。
 
@@ -1002,9 +1004,9 @@ ASF及其所有機械人配置保存於` config `目錄中。
 
 ` BotName.db `是給定機械人實例的數據庫。 此檔用於在持久存儲有關給定機械人實例的關鍵數據，如登錄金鑰或 ASF 2FA 代碼。 **您不應對此檔進行任何改變**。
 
-`BotName.keys` 是一個用於將序號導入 **[後台序號啟動器](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**的特殊檔。 It's not mandatory and not generated, but recognized by ASF. 成功導入金鑰後，此檔將自動被刪除。
+`BotName.keys` is a special file that can be used for importing keys into **[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. It's not mandatory and not generated, but recognized by ASF. 成功導入金鑰後，此檔將自動被刪除。
 
-`BotName.maFile` 是一個用於導入 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**的特殊檔。 It's not mandatory and not generated, but recognized by ASF if your `BotName` does not use ASF 2FA yet. 成功導入 ASF 2FA 後，此檔將自動被刪除。
+`BotName.maFile` is a special file that can be used for importing **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. It's not mandatory and not generated, but recognized by ASF if your `BotName` does not use ASF 2FA yet. 成功導入 ASF 2FA 後，此檔將自動被刪除。
 
 ---
 
@@ -1064,7 +1066,7 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
-`ImmutableHashSet<valueType>` —— 給定 `valueType`中唯一值的集合。 在 JSON 中, 它被定義為給定 `valueType` 中的元素陣列。 ASF uses `HashSet` to indicate that given property makes sense only for unique values and that their order doesn't matter, therefore it'll intentionally ignore any potential duplicates during parsing (if you happened to supply them anyway).
+`ImmutableHashSet<valueType>` - Immutable collection (set) of unique values in given `valueType`. 在 JSON 中, 它被定義為給定 `valueType` 中的元素陣列。 ASF uses `HashSet` to indicate that given property makes sense only for unique values and that their order doesn't matter, therefore it'll intentionally ignore any potential duplicates during parsing (if you happened to supply them anyway).
 
 `ImmutableHashSet<uint>`的範例：`"Blacklist": [267420, 303700, 335590]`
 

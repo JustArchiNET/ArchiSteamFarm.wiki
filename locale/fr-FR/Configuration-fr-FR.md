@@ -413,14 +413,14 @@ La configuration du bot a la structure suivante :
     "Ordres agricoles": [],
     "Préférences": 0,
     "GamesPlayedWhileIdle": [],
-    "HoursUntilCardDrops": 3,
+    "GamingDeviceType": 1,
+    "HeuresUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
-    "OnlineFlags": 0,
-    "OnlinePreferences": 0,
+    "Types de correspondance": [5],
+    "Drapeaux Online": 0,
     "OnlineStatus": 1,
     "Format du mot de passe": 0,
-    "Préférences": 0,
+    "PréférencesRedeeming": 0,
     "Télécommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -607,6 +607,21 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ---
 
+### `Type de périphérique de jeu`
+
+`ushort` type avec valeur par défaut de `1`. Cette propriété peut activer certaines fonctionnalités supplémentaires en ligne sur la plateforme Steam, et est définie comme suit:
+
+| Valeur  | Nom                  | Description                         |
+| ------- | -------------------- | ----------------------------------- |
+| 1       | format@@0 StandardPC | Aucun mode spécial, par défaut      |
+| 544     | Deck à vapeur        | Se présenter en tant que deck Steam |
+
+Le type `EGamingDeviceType` sous-jacent sur lequel cette propriété est basée inclut plus de valeurs disponibles, Mais, au mieux de notre connaissance, ils n'ont absolument aucun effet à partir d'aujourd'hui, donc ils ont été réduits pour la visibilité.
+
+Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 `byte` avec la valeur par défaut `3`. Cette propriété définit si le compte a des pertes de carte restreinte, et si oui, pour combien d'heures initiales. Les cartes restreintes signifient que le compte ne reçoit aucun dépôt de carte de la partie donnée tant que la partie n'est pas jouée pendant au moins `HoursUntilCardDrops` heures. Malheureusement, il n’y a pas de moyen magique de le détecter, ASF repose donc sur vous. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Définir correctement cette propriété maximisera les profits et minimisera le temps nécessaire pour que les cartes soient exploitées. Rappelez-vous qu'il n'y a pas de réponse évidente si vous devez utiliser une ou une autre valeur, car cela dépend entièrement de votre compte. Il semble que les anciens comptes qui n'ont jamais demandé de remboursement aient des pertes de cartes, donc ils devraient utiliser une valeur de `0`, alors que les nouveaux comptes et ceux qui ont demandé le remboursement ont des cartes restreintes d'une valeur de `3`. Il ne s'agit toutefois que d'une théorie, et elle ne doit pas être considérée comme une règle. La valeur par défaut de cette propriété a été définie en fonction du "moindre mal" et de la majorité des cas d'utilisation.
@@ -679,32 +694,19 @@ Veuillez noter que **ASF n'est pas un bot de négociation** et **ne se souciera 
 
 `ushort flags` type avec valeur par défaut de `0`. Cette propriété fonctionne en supplément à **[`OnlineStatus`](#onlinestatus)** et spécifie des fonctionnalités supplémentaires de présence en ligne annoncées sur le réseau Steam. Nécessite **[`OnlineStatus`](#onlinestatus)** autre que `Offline`, et est défini comme suit :
 
-| Valeur  | Nom               | Description                                               |
-| ------- | ----------------- | --------------------------------------------------------- |
-| 0       | None              | Aucun indicateur spécial de présence en ligne, par défaut |
-| 256     | ClientTypeWeb     | Le client utilise l'interface web                         |
-| 512     | ClientTypeMobile  | Le client utilise l'application mobile                    |
-| 1024    | ClientTypeTenfoot | Le client utilise une grande image                        |
-| 2048    | ClientTypeVR      | Le client utilise un casque VR                            |
+| Valeur  | Nom                          | Description                                                 |
+| ------- | ---------------------------- | ----------------------------------------------------------- |
+| 0       | None                         | Aucun indicateur spécial de présence en ligne, par défaut   |
+| 2       | InJoinableGame               | Le client est en jeu joignable                              |
+| 8       | format@@0 RemotePlayTogether | Le client utilise la session de lecture à distance ensemble |
+| 256     | ClientTypeWeb                | Le client utilise l'interface web                           |
+| 512     | ClientTypeMobile             | Le client utilise l'application mobile                      |
+| 1024    | ClientTypeTenfoot            | Le client utilise une grande image                          |
+| 2048    | ClientTypeVR                 | Le client utilise un casque VR                              |
 
 Veuillez noter que cette  fonction est le champ `flags`, il est donc possible de choisir n’importe quelle combinaison de valeurs disponibles. Consultez le mapping Json **[](#json-mapping)** si vous souhaitez en savoir plus. Si aucun indicateur n’est activé, l’option `None` est activée.
 
 Le type `EPersonaStateFlag` sous-jacent sur lequel cette propriété est basée inclut plus de drapeaux disponibles, Mais, au mieux de notre connaissance, ils n'ont absolument aucun effet à partir d'aujourd'hui, donc ils ont été réduits pour la visibilité.
-
-Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
-
----
-
-### `Préférences en ligne`
-
-`chaîne` avec la valeur par défaut `0`. Cette propriété peut activer certaines fonctionnalités supplémentaires en ligne sur la plateforme Steam, et est définie comme suit:
-
-| Valeur  | Nom                   | Description                                       |
-| ------- | --------------------- | ------------------------------------------------- |
-| 0       | None                  | Pas de préférences spéciales en ligne, par défaut |
-| 1       | format@@0 IsSteamDeck | Se présenter en tant que deck Steam               |
-
-Veuillez noter que cette  fonction est le champ `flags`, il est donc possible de choisir n’importe quelle combinaison de valeurs disponibles. Consultez le mapping Json **[](#json-mapping)** si vous souhaitez en savoir plus. Si aucun indicateur n’est activé, l’option `None` est activée.
 
 Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
 
@@ -751,7 +753,7 @@ Si vous décidez de changer `PasswordFormat` d'un bot qui s'est déjà connecté
 
 | Valeur  | Nom                                           | Description                                                                                                                                       |
 | ------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0       | Aucune                                        | Pas de préférences d'échange spéciales, par défaut                                                                                                |
+| 0       | None                                          | Pas de préférences d'échange spéciales, par défaut                                                                                                |
 | 1       | Forwarding                                    | Clés de transfert indisponibles pour être échangées avec d'autres robots                                                                          |
 | 2       | Distributing                                  | Distribuer toutes les clés entre elles et les autres robots                                                                                       |
 | 4       | KeepMissingGames                              | Garder les clés pour (potentiellement) les parties manquantes lors de leur transfert, les laissant inutilisées                                    |
@@ -781,7 +783,7 @@ Gardez également à l'esprit que vous ne pouvez pas transférer ou distribuer d
 
 | Valeur  | Nom              | Description                                                                                                                                                                                                                                                              |
 | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0       | None             | Aucune communication tierce autorisée, rendant les fonctionnalités ASF sélectionnées inutilisables                                                                                                                                                                       |
+| 0       | Aucune           | Aucune communication tierce autorisée, rendant les fonctionnalités ASF sélectionnées inutilisables                                                                                                                                                                       |
 | 1       | Groupe de vapeur | Permet la communication avec le groupe Steam **[ASF](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                       |
 | 2       | Liste publique   | Permet la communication avec la liste **[ASF STM](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** pour être listée, si l'utilisateur a également activé `SteamTradeMatcher` dans **[`TradingPreferences`](#tradingpreferences)** |
 
@@ -929,11 +931,11 @@ Cependant, certains pourraient être inquiets, même à propos de ce petit déta
 | `1`     | Tenfoot          | Mode grande image                |
 | `2`     | Téléphone mobile | Application mobile Steam         |
 | `3`     | Web              | Session du navigateur Web        |
-| `4`     | ClientUI         |                                  |
 | `5`     | MobileChat       | Application de chat mobile Steam |
-| `6`     | EmbeddedClient   |                                  |
 
-Tous les modes ne peuvent pas avoir d'effet. De plus, vous pourriez être intéressé par la vérification de `OnlinePreferences`, car certaines fonctionnalités supplémentaires y sont activées. Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
+Le type `EUIMode` sous-jacent sur lequel cette propriété est basée inclut cependant plus de valeurs disponibles, au mieux de nos connaissances, ils n'ont absolument aucun effet à partir d'aujourd'hui, donc ils ont été réduits pour la visibilité. De plus, vous pourriez être intéressé par la vérification de `GamingDeviceType`, car certaines fonctionnalités supplémentaires y sont activées.
+
+Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeur par défaut de `0`.
 
 ---
 
@@ -989,7 +991,7 @@ ASF utilise une structure de fichier assez simple.
 
 In order to move ASF to new location, for example another PC, it's enough to move/copy `config` directory alone, and that's the recommended way of doing any form of "ASF backups", since you can always download the remaining (program) part from the GitHub, while not risking corrupting internal ASF files, e.g. through a faulty backup.
 
-Le fichier ` log.txt </ 0> contient le journal généré par votre dernière exécution ASF. Ce fichier ne contient aucune information sensible et est extrêmement utile lorsqu'il s'agit de problèmes, de plantages ou simplement en tant qu'informations sur ce qui s'est passé lors de la dernière exécution d'ASF. Nous vous demanderons très souvent si vous rencontrez des problèmes ou des bogues. ASF gère automatiquement ce fichier pour vous, mais vous pouvez modifier davantage le module de journalisation ASF <strong x-id="1"><a href="https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging">logging</a></strong> si vous êtes un utilisateur expérimenté.</p>
+Le fichier ` log.txt </ 0> contient le journal généré par votre dernière exécution ASF. Ce fichier ne contient aucune information sensible et est extrêmement utile lorsqu'il s'agit de problèmes, de plantages ou simplement en tant qu'informations sur ce qui s'est passé lors de la dernière exécution d'ASF. Nous vous demanderons très souvent si vous rencontrez des problèmes ou des bogues. ASF gère automatiquement ce fichier pour vous, mais vous pouvez encore modifier le module ASF <strong x-id="1"><a href="https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging">de journalisation</a></strong> si vous êtes un utilisateur avancé.</p>
 
 <p spaces-before="0">Le répertoire <code>config` est l'emplacement où se trouve la configuration pour ASF, y compris tous ses bots.
 
@@ -1003,7 +1005,7 @@ Outre les fichiers de configuration, ASF utilise également le répertoire `conf
 
 `BotName.db` est une base de données d'instance de bot. Ce fichier est utilisé pour stocker des données cruciales relatives à une instance de bot  dans un stockage persistant, telles que des clés de connexion ou ASF 2FA. **Vous ne devez pas éditer ce fichier**.
 
-`BotName.keys` est un fichier spécial qui peut être utilisé pour importer des clés dans **[background de jeux d’arrière-plan](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. Ce n'est pas obligatoire ni généré, mais reconnu par ASF. Ce fichier est automatiquement supprimé une fois les clés importées.
+`BotName.keys` est un fichier spécial qui peut être utilisé pour importer des clés dans **[jeux d'arrière-plan échangeant](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. Ce n'est pas obligatoire ni généré, mais reconnu par ASF. Ce fichier est automatiquement supprimé une fois les clés importées.
 
 `BotName.maFile` est un fichier spécial qui peut être utilisé pour importer **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. Ce n'est pas obligatoire ni généré, mais reconnu par ASF si votre `BotName` n'utilise pas encore ASF 2FA. Ce fichier est automatiquement supprimé une fois ASF 2FA importé avec succès.
 

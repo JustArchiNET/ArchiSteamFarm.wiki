@@ -412,11 +412,11 @@ Bot設定檔具有以下結構：
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 ---
 
+### `GamingDeviceType`
+
+`ushort` type with default value of `1`. 本屬性可以在Steam平台啟用一些額外的在線功能，定義如下：
+
+| 值   | 名稱         | 描述                       |
+| --- | ---------- | ------------------------ |
+| 1   | StandardPC | No special mode, default |
+| 544 | SteamDeck  | 將自身當作 Steam Deck         |
+
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+若您不確定如何設定本屬性，請保留預設值&#8213;`0`&#8203;。
+
+---
+
 ### `HoursUntilCardDrops（小時數直到卡片開始掉落）`
 
 `byte`&#8203;型別，預設值為&#8203;`3`&#8203;。 本屬性定義了帳號是否受到掉卡限制，若有，則定義初始小時數。 掉卡受限制代表該帳號在遊戲的遊玩時數在到達&#8203;`HoursUntilCardDrops`&#8203;小時後才會開始掉卡。 但ASF沒有自動偵測它的魔法，所以只能靠您手動設定。 本屬性會影響您所使用的&#8203;**[掛卡演算法](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-TW)**&#8203;。 正確設定本屬性會最大化您的效益，並將掛卡所需的時間減至最少。 記住，您應該選擇何值並沒有確切的答案，因為這完全取決於您的帳號。 似乎從未要求退款的老帳號&#8203;**掉卡不受限制**&#8203;，而曾經要求退款的新帳號則會&#8203;**受限制**&#8203;。 但是，這只是理論，不應將它視為規則。 本屬性的預設值是依據「兩害相權取其輕」及大多數使用情形所設定的。
@@ -678,32 +693,19 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 `ushort flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性可以當作&#8203;**[`OnlineStatus`](#onlinestatus在線狀態)**&#8203;的補充功能，指定向Steam網路發布額外的在線狀態。 需要&#8203;**[`OnlineStatus`](#onlinestatus在線狀態)**&#8203;不為&#8203;`Offline`&#8203;，定義如下：
 
-| 值    | 名稱                                  | 描述                 |
-| ---- | ----------------------------------- | ------------------ |
-| 0    | 無                                   | 無特殊在線狀態旗標，預設值      |
-| 256  | ClientTypeWeb（用戶端網頁類型）              | 用戶端使用Web介面         |
-| 512  | ClientTypeMobile（行動裝置用戶端類型）         | 用戶端使用行動裝置應用程式      |
-| 1024 | ClientTypeTenfoot（Big Picture用戶端類型） | 用戶端使用Big Picture模式 |
-| 2048 | ClientTypeVR（SteamVR用戶端類型）          | 用戶端使用SteamVR頭戴式裝置  |
+| 值    | 名稱                                  | 描述                                           |
+| ---- | ----------------------------------- | -------------------------------------------- |
+| 0    | 無                                   | 無特殊在線狀態旗標，預設值                                |
+| 2    | InJoinableGame                      | Client is in joinable game                   |
+| 8    | RemotePlayTogether                  | Client is using remote play together session |
+| 256  | ClientTypeWeb（用戶端網頁類型）              | 用戶端使用Web介面                                   |
+| 512  | ClientTypeMobile（行動裝置用戶端類型）         | 用戶端使用行動裝置應用程式                                |
+| 1024 | ClientTypeTenfoot（Big Picture用戶端類型） | 用戶端使用Big Picture模式                           |
+| 2048 | ClientTypeVR（SteamVR用戶端類型）          | 用戶端使用SteamVR頭戴式裝置                            |
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
 本屬性依據的基本&#8203;`EPersonaStateFlag`&#8203;型別包含了更多可供使用的旗標，但據我們所知，直到目前它們還仍無任何效果，因此為了可見性將它們刪除了。
-
-若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
-
----
-
-### `OnlinePreferences（在線偏好）`
-
-`byte flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性可以在Steam平台啟用一些額外的在線功能，定義如下：
-
-| 值 | 名稱                       | 描述               |
-| - | ------------------------ | ---------------- |
-| 0 | 無                        | 預設值，無特殊在線偏好      |
-| 1 | IsSteamDeck（為 SteamDeck） | 將自身當作 Steam Deck |
-
-請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
 若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
 
@@ -865,7 +867,7 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 | 值  | 名稱                            | 描述                                                                                                                                                                                                              |
 | -- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0  | None                          | 預設值，無特殊交易偏好                                                                                                                                                                                                     |
+| 0  | 無                             | 預設值，無特殊交易偏好                                                                                                                                                                                                     |
 | 1  | AcceptDonations（接受禮物）         | 接受我們不提供任何東西的交易                                                                                                                                                                                                  |
 | 2  | SteamTradeMatcher（Steam交易比對器） | 被動參與&#8203;**[STM](https://www.steamtradematcher.com)**&#8203;交易。 造訪&#8203;**[交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-zh-TW#steamtradematcher)**&#8203;以深入了解更多資訊                        |
 | 4  | MatchEverything（比對所有物品）       | 需要設定&#8203;`SteamTradeMatcher`&#8203;，並與其同時使用⸺除了有利及均衡的交易外，亦接受不利交易                                                                                                                                               |
@@ -922,17 +924,17 @@ ASF的預設設定是依據最常見的Bot用法，即只交易擴充包及交�
 
 `byte`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性指定了Bot在登入Steam網路後使用的使用者介面模式。 它可能會影響帳號的可見度，例如在Steam聊天中（若您的偏好設定透過了&#8203;`OnlineStatus`&#8203;允許）。 目前您可以選擇下列模式之一：
 
-| 值   | 名稱                     | 描述               |
-| --- | ---------------------- | ---------------- |
-| `0` | VGUI                   | 預設的Steam用戶端模式    |
-| `1` | Tenfoot                | Big Picture 模式   |
-| `2` | Mobile（行動裝置）           | Steam 行動裝置應用程式   |
-| `3` | Web（網頁）                | 網頁瀏覽器連線階段        |
-| `4` | ClientUI（用戶端介面）        |                  |
-| `5` | MobileChat（行動裝置聊天）     | Steam 行動裝置聊天應用程式 |
-| `6` | EmbeddedClient（嵌入式用戶端） |                  |
+| 值   | 名稱                 | 描述               |
+| --- | ------------------ | ---------------- |
+| `0` | VGUI               | 預設的Steam用戶端模式    |
+| `1` | Tenfoot            | Big Picture 模式   |
+| `2` | Mobile（行動裝置）       | Steam 行動裝置應用程式   |
+| `3` | Web（網頁）            | 網頁瀏覽器連線階段        |
+| `5` | MobileChat（行動裝置聊天） | Steam 行動裝置聊天應用程式 |
 
-並非所有模式都有效果。 此外，您可能有興趣檢查&#8203;`OnlinePreferences`&#8203;，因為那裡也啟用了一些額外功能。 若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
+The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+
+若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
 
 ---
 

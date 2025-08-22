@@ -412,14 +412,14 @@ Konfiguracja bota ma następującą strukturę:
     "Zamówienia rolnicze": [],
     "Preferencje rolnicze": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "MechableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
-    "HasłoFormat": 0,
-    "Preferencje": 0,
+    "PasswordFormat": 0,
+    "RedeemingPreferences": 0,
     "Zdalna Komunikacja": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -606,6 +606,21 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ---
 
+### `Urządzenie do grania`
+
+`ushort` typ z domyślną wartością `1`. Ta właściwość może włączyć kilka dodatkowych funkcji online na platformie Steam i jest zdefiniowana jak poniżej:
+
+| Wartość | Nazwa          | Opis                             |
+| ------- | -------------- | -------------------------------- |
+| 1       | Standardowy PC | Brak trybu specjalnego, domyślny |
+| 544     | SteamDeck      | Prezentuj się jako talia Steam   |
+
+Podstawowy typ `EGamingDeviceType` , że ta właściwość jest oparta na bardziej dostępnych wartościach, jednak, zgodnie z naszą najlepszą wiedzą, od dziś nie przynoszą one żadnych efektów, dlatego zostały one odcięte ze względu na widoczność.
+
+Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domyślną wartością `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 `byte` type with default value of `3`. Ta właściwość definiuje czy konto ma ograniczone upuszczanie karty i jeśli tak, to przez ile początkowych godzin. Ograniczone upuszczanie kart oznacza, że konto nie otrzymuje żadnych upuszczonych kart z danej gry dopóki gra nie będzie grana przez co najmniej `HoursUntilCardDrops` godzin. Niestety nie ma magicznego sposobu na wykrycie tego, tak więc ASF polega na was. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Ustawienie tej właściwości poprawnie zmaksymalizuje zyski i zminimalizuje czas potrzebny na farmie. Pamiętaj, że nie ma oczywistej odpowiedzi, czy powinieneś użyć jednej czy drugiej wartości, ponieważ w pełni zależy od Twojego konta. Wygląda na to, że starsze konta, które nigdy nie zwróciły się o zwrot, mają nieograniczone zrzuty karty, więc powinni użyć wartości `0`, podczas gdy nowe konta i ci, którzy zwrócili się o zwrot mają ograniczoną liczbę kart o wartości `3`. Jest to jednak tylko teoria i zasadniczo nie powinno być traktowane jako zasada. Wartość domyślna dla tej właściwości została ustawiona na podstawie „mniejszego zła” i większości przypadków używania.
@@ -678,32 +693,19 @@ Dopóki nie wiesz, co robisz, powinieneś zachować domyślną wartość `5`.
 
 `ushort flags` typ z domyślną wartością `0`. This property works as supplement to **[`OnlineStatus`](#onlinestatus)** and specifies additional online presence features announced to Steam network. Wymaga **[`OnlineStatus`](#onlinestatus)** innego niż `Offline`i jest zdefiniowany jak poniżej:
 
-| Wartość | Nazwa             | Opis                                              |
-| ------- | ----------------- | ------------------------------------------------- |
-| 0       | None              | Brak specjalnych flag obecności online, domyślnie |
-| 256     | ClientTypeWeb     | Klient używa interfejsu WWW                       |
-| 512     | KlientTypeMobile  | Klient używa aplikacji mobilnej                   |
-| 1024    | ClientTypeTenfoot | Klient używa dużego obrazu                        |
-| 2048    | ClientTypeVR      | Klient używa zestawu słuchawkowego VR             |
+| Wartość | Nazwa               | Opis                                              |
+| ------- | ------------------- | ------------------------------------------------- |
+| 0       | None                | Brak specjalnych flag obecności online, domyślnie |
+| 2       | InJoinableGame      | Klient jest w grze dołączonej                     |
+| 8       | Zdalny PlayTogether | Klient używa zdalnej gry razem sesji              |
+| 256     | ClientTypeWeb       | Klient używa interfejsu WWW                       |
+| 512     | KlientTypeMobile    | Klient używa aplikacji mobilnej                   |
+| 1024    | ClientTypeTenfoot   | Klient używa dużego obrazu                        |
+| 2048    | ClientTypeVR        | Klient używa zestawu słuchawkowego VR             |
 
 Zauważ, że ta właściwość jest polem `flagi` , dlatego możliwe jest wybranie dowolnej kombinacji dostępnych wartości. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Nie włącza żadnej z flag daje wynik w opcji `Brak`.
 
 Podstawowy typ `EPersonaStateFlg` , że ta właściwość jest oparta na większej ilości dostępnych flag, jednak, zgodnie z naszą najlepszą wiedzą, od dziś nie przynoszą one żadnych efektów, dlatego zostały one odcięte ze względu na widoczność.
-
-Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domyślną wartością `0`.
-
----
-
-### `Ustawienia online`
-
-`byte flags` type with default value of `0`. Ta właściwość może włączyć kilka dodatkowych funkcji online na platformie Steam i jest zdefiniowana jak poniżej:
-
-| Wartość | Nazwa       | Opis                                           |
-| ------- | ----------- | ---------------------------------------------- |
-| 0       | None        | Brak specjalnych preferencji online, domyślnie |
-| 1       | IsSteamDeck | Prezentuj się jako talia Steam                 |
-
-Zauważ, że ta właściwość jest polem `flagi` , dlatego możliwe jest wybranie dowolnej kombinacji dostępnych wartości. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Nie włącza żadnej z flag daje wynik w opcji `Brak`.
 
 Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domyślną wartością `0`.
 
@@ -922,17 +924,17 @@ Niektórzy mogą być jednak zaniepokojeni nawet tym mało szczegółowym, dlate
 
 `byte` type with default value of `0`. Ta właściwość określa tryb interfejsu użytkownika, który zostanie ogłoszony z botem po zalogowaniu się do sieci Steam. Może to mieć wpływ na widoczność konta, np. na czacie Steam, jeśli Twoja obecność pozwala na to przez `OnlineStatus`. Obecnie możesz wybrać jeden z poniższych trybów:
 
-| Wartość | Nazwa          | Opis                            |
-| ------- | -------------- | ------------------------------- |
-| `0`     | VGUI           | Domyślny tryb klienta Steam     |
-| `1`     | Tenfoot        | Tryb dużych zdjęć               |
-| `2`     | Komórka        | Aplikacja mobilna Steam         |
-| `3`     | Web            | Sesja przeglądarki internetowej |
-| `4`     | ClientUI       |                                 |
-| `5`     | MobileChat     | Aplikacja czatu mobilnego Steam |
-| `6`     | EmbeddedClient |                                 |
+| Wartość | Nazwa      | Opis                            |
+| ------- | ---------- | ------------------------------- |
+| `0`     | VGUI       | Domyślny tryb klienta Steam     |
+| `1`     | Tenfoot    | Tryb dużych zdjęć               |
+| `2`     | Komórka    | Aplikacja mobilna Steam         |
+| `3`     | Web        | Sesja przeglądarki internetowej |
+| `5`     | MobileChat | Aplikacja czatu mobilnego Steam |
 
-Nie wszystkie tryby mogą mieć skutek. Ponadto możesz być zainteresowany sprawdzaniem `OnlinePreferences`, ponieważ są tam włączone niektóre dodatkowe funkcje. Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domyślną wartością `0`.
+Podstawowy typ `EUIMode` polega na tym, że ta właściwość jest oparta na bardziej dostępnych wartościach, jednakże zgodnie z naszą najlepszą wiedzą, od dziś nie przynoszą one żadnych efektów, dlatego zostały one wycięte ze względu na widoczność. Możesz także być zainteresowany sprawdzeniem `GamingDeviceType`, ponieważ są tam włączone dodatkowe funkcje.
+
+Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domyślną wartością `0`.
 
 ---
 

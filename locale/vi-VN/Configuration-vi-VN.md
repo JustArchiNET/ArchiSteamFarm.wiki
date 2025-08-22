@@ -412,11 +412,11 @@ Cấu hình bot có cấu trúc sau đây:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -606,6 +606,21 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 
 ---
 
+### `GamingDeviceType`
+
+`ushort` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Giá trị | Tên        | Mô tả                        |
+| ------- | ---------- | ---------------------------- |
+| 1       | StandardPC | No special mode, default     |
+| 544     | SteamDeck  | Present itself as Steam Deck |
+
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `1`.
+
+---
+
 ### `HoursUntilCardDrops`
 
 `byte` type with default value of `3`. This property defines if account has card drops restricted, and if yes, for how many initial hours. Restricted card drops means that account is not receiving any card drops from given game until the game is played for at least `HoursUntilCardDrops` hours. Unfortunately there is no magical way to detect that, so ASF relies on you. This property affects **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** that will be used. Setting this property properly will maximize profits and minimize time required for cards to be farmed. Remember that there is no obvious answer whether you should use one or another value, since it fully depends on your account. It seems that older accounts which never asked for refund have unrestricted card drops, so they should use a value of `0`, while new accounts and those who did ask for refund have restricted card drops with a value of `3`. This is however only theory, and should not be taken as a rule. The default value for this property was set based on "lesser evil" and majority of use cases.
@@ -646,25 +661,25 @@ Default ASF setting is based on the most common usage of the bot, with looting o
 
 `ImmutableHashSet<byte>` type with default value of `5` Steam item types. This property defines which Steam item types are permitted to be matched when `SteamTradeMatcher` option in `TradingPreferences` is enabled. Types are defined as below:
 
-| Giá trị | Tên                   | Mô tả                                                         |
-| ------- | --------------------- | ------------------------------------------------------------- |
-| 0       | Unknown               | Every type that doesn't fit in any of the below               |
-| 1       | BoosterPack           | Booster pack containing 3 random cards from a game            |
-| 2       | Emoticon              | Emoticon to use in Steam Chat                                 |
-| 3       | FoilTradingCard       | Foil variant of `TradingCard`                                 |
-| 4       | ProfileBackground     | Profile background to use on your Steam profile               |
-| 5       | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
-| 6       | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
-| 7       | SaleItem              | Special items awarded during Steam sales                      |
-| 8       | Consumable            | Special consumable items that disappear after being used      |
-| 9       | ProfileModifier       | Special items that can modify Steam profile appearance        |
-| 10      | Sticker               | Special items that can be used on Steam chat                  |
-| 11      | ChatEffect            | Special items that can be used on Steam chat                  |
-| 12      | MiniProfileBackground | Special background for Steam profile                          |
-| 13      | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
-| 14      | AnimatedAvatar        | Special animated avatar for Steam profile                     |
-| 15      | KeyboardSkin          | Special keyboard skin for Steam deck                          |
-| 16      | StartupVideo          | Special startup video for Steam deck                          |
+| Value | Tên                   | Mô tả                                                         |
+| ----- | --------------------- | ------------------------------------------------------------- |
+| 0     | Unknown               | Every type that doesn't fit in any of the below               |
+| 1     | BoosterPack           | Booster pack containing 3 random cards from a game            |
+| 2     | Emoticon              | Emoticon to use in Steam Chat                                 |
+| 3     | FoilTradingCard       | Foil variant of `TradingCard`                                 |
+| 4     | ProfileBackground     | Profile background to use on your Steam profile               |
+| 5     | TradingCard           | Steam trading card, being used for crafting badges (non-foil) |
+| 6     | SteamGems             | Steam gems being used for crafting boosters, sacks included   |
+| 7     | SaleItem              | Special items awarded during Steam sales                      |
+| 8     | Consumable            | Special consumable items that disappear after being used      |
+| 9     | ProfileModifier       | Special items that can modify Steam profile appearance        |
+| 10    | Sticker               | Special items that can be used on Steam chat                  |
+| 11    | ChatEffect            | Special items that can be used on Steam chat                  |
+| 12    | MiniProfileBackground | Special background for Steam profile                          |
+| 13    | AvatarProfileFrame    | Special avatar frame for Steam profile                        |
+| 14    | AnimatedAvatar        | Special animated avatar for Steam profile                     |
+| 15    | KeyboardSkin          | Special keyboard skin for Steam deck                          |
+| 16    | StartupVideo          | Special startup video for Steam deck                          |
 
 Of course, types that you should use for this property typically include only `2`, `3`, `4` and `5`, as only those types are supported by STM. ASF includes proper logic for discovering rarity of the items, therefore it's also safe to match emoticons or backgrounds, as ASF will properly consider fair only those items from the same game and type, that also share the same rarity.
 
@@ -678,32 +693,19 @@ Trừ khi bạn biết bạn đang làm gì, bạn nên để nó theo giá tr�
 
 `ushort flags` type with default value of `0`. This property works as supplement to **[`OnlineStatus`](#onlinestatus)** and specifies additional online presence features announced to Steam network. Requires **[`OnlineStatus`](#onlinestatus)** other than `Offline`, and is defined as below:
 
-| Value | Tên               | Mô tả                                     |
-| ----- | ----------------- | ----------------------------------------- |
-| 0     | Trống             | No special online presence flags, default |
-| 256   | ClientTypeWeb     | Client is using web interface             |
-| 512   | ClientTypeMobile  | Client is using mobile app                |
-| 1024  | ClientTypeTenfoot | Client is using big picture               |
-| 2048  | ClientTypeVR      | Client is using VR headset                |
+| Value | Tên                | Mô tả                                        |
+| ----- | ------------------ | -------------------------------------------- |
+| 0     | Trống              | No special online presence flags, default    |
+| 2     | InJoinableGame     | Client is in joinable game                   |
+| 8     | RemotePlayTogether | Client is using remote play together session |
+| 256   | ClientTypeWeb      | Client is using web interface                |
+| 512   | ClientTypeMobile   | Client is using mobile app                   |
+| 1024  | ClientTypeTenfoot  | Client is using big picture                  |
+| 2048  | ClientTypeVR       | Client is using VR headset                   |
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
-
-Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
-
----
-
-### `OnlinePreferences`
-
-`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
-
-| Value | Tên         | Mô tả                                  |
-| ----- | ----------- | -------------------------------------- |
-| 0     | Trống       | No special online preferences, default |
-| 1     | IsSteamDeck | Present itself as Steam Deck           |
-
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
 
 Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
@@ -750,7 +752,7 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 | Giá trị | Tên                                | Mô tả                                                                                                                           |
 | ------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0       | None (Không có)                    | No special redeeming preferences, default                                                                                       |
+| 0       | Trống                              | No special redeeming preferences, default                                                                                       |
 | 1       | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
 | 2       | Distributing                       | Phân phối tất cả mã kích hoạt với chính nó và các bot khác                                                                      |
 | 4       | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
@@ -780,7 +782,7 @@ Also keep in mind that you can't forward or distribute keys to bots that you do 
 
 | Giá trị | Tên                     | Mô tả                                                                                                                                                                                                                                                             |
 | ------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0       | Trống                   | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
+| 0       | None (Không có)         | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
 | 1       | SteamGroup (Nhóm Steam) | Cho phép giao tiếp với **[nhóm Steam của ASF](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                       |
 | 2       | PublicListing           | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
 
@@ -796,7 +798,7 @@ Further explanation on this subject is available in **[remote communication](htt
 
 `byte` type with default value of `0`. This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. This is useful if you want to `loot` your alt accounts on usual basis instead of waiting for it to finish farming. Default value of `0` disables this feature, if you want your bot to send you trade e.g. every day, you should put `24` here.
 
-Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion. If you're not sure how to set this property, leave it with default value of `0`.
+Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion. Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
 ---
 
@@ -922,17 +924,17 @@ However, some people could be concerned even about this little detail, therefore
 
 `byte` type with default value of `0`. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
 
-| Value | Tên            | Mô tả                     |
-| ----- | -------------- | ------------------------- |
-| `0`   | VGUI           | Default Steam client mode |
-| `1`   | Tenfoot        | Big picture mode          |
-| `2`   | Mobile         | Steam mobile app          |
-| `3`   | Web            | Web browser session       |
-| `4`   | ClientUI       |                           |
-| `5`   | MobileChat     | Steam mobile chat app     |
-| `6`   | EmbeddedClient |                           |
+| Value | Tên        | Mô tả                     |
+| ----- | ---------- | ------------------------- |
+| `0`   | VGUI       | Default Steam client mode |
+| `1`   | Tenfoot    | Big picture mode          |
+| `2`   | Mobile     | Steam mobile app          |
+| `3`   | Web        | Web browser session       |
+| `5`   | MobileChat | Steam mobile chat app     |
 
-Not all modes might have an effect. Also, you might be interested in checking `OnlinePreferences`, since some additional features are enabled there. Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
+The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+
+Nếu bạn không chắc về cách đặt thuộc tính này, hãy để nó với giá trị mặc định là `0`.
 
 ---
 

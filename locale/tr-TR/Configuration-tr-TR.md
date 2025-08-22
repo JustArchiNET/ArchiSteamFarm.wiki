@@ -428,11 +428,11 @@ Bot yapılandırması aşağıdaki yapıya sahiptir:
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
+    "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "OnlinePreferences": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
@@ -667,6 +667,26 @@ Varsayılan değeri boş olan `ImmutableHashSet<uint>` türü. Eğer ASF'nin dü
 
 
 
+### `GamingDeviceType`
+
+Varsayılan değeri `1` olan `ushort` türü. This property can enable some additional online features on the Steam platform, and is defined as below:
+
+| Değer | Ad         | Açıklama                     |
+| ----- | ---------- | ---------------------------- |
+| 1     | StandardPC | No special mode, default     |
+| 544   | SteamDeck  | Present itself as Steam Deck |
+
+
+The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+
+Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri `1` olarak bırakabilirsiniz.
+
+
+
+---
+
+
+
 ### `HoursUntilCardDrops`
 
 Varsayılan değeri `3` olan `byte` türü. Bu özellik, bir hesabın kart düşürme kısıtlaması olup olmadığını ve eğer varsa, bu kısıtlamanın ilk kaç saat için geçerli olduğunu tanımlar. Kısıtlanmış kart düşürme, bir hesabın ilgili oyunu en az `HoursUntilCardDrops` saat oynamadan o oyundan herhangi bir kart düşürme hakkı almayacağı anlamına gelir. Ne yazık ki bunu tespit etmenin sihirli bir yolu yoktur, bu yüzden ASF bu konuda size güvenir. Bu özellik, kullanılacak olan **[kart düşürme algoritmasını](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-tr-TR)** etkiler. Bu özelliği doğru şekilde ayarlamak, kârı en üst düzeye çıkaracak ve kartların düşürülmesi için gereken süreyi en aza indirecektir. Hangi değeri kullanmanız gerektiğine dair kesin bir cevap olmadığını unutmayın, çünkü bu tamamen hesabınıza bağlıdır. Görünüşe göre, hiç iade talebinde bulunmamış eski hesapların kısıtlamasız kart düşürme hakları var, bu yüzden `0` değerini kullanmalılar. Yeni hesaplar ve iade talebinde bulunmuş olanlar ise `3` değerinde bir kısıtlamaya sahip. Ancak bu sadece bir teoridir ve bir kural olarak kabul edilmemelidir. Bu özelliğin varsayılan değeri, "ehvenişer" ilkesine ve çoğunluğun kullanım senaryolarına göre belirlenmiştir.
@@ -716,7 +736,7 @@ Varsayılan ASF ayarı, botun en yaygın kullanımına dayanır ve yalnızca tak
 
 Varsayılan değeri `5` Steam eşya türünü içeren `ImmutableHashSet<byte>` türü. Bu özellik, `TradingPreferences` içindeki `SteamTradeMatcher` seçeneği etkinleştirildiğinde hangi Steam eşya türlerinin eşleştirilmesine izin verildiğini tanımlar. Türler aşağıda tanımlanmıştır:
 
-| Değer | Ad                       | Açıklama                                                               |
+| Değer | İsim                     | Açıklama                                                               |
 | ----- | ------------------------ | ---------------------------------------------------------------------- |
 | 0     | Bilinmeyen               | Aşağıdakilerden herhangi birine uymayan her tür                        |
 | 1     | Takviye Paketi           | Bir oyundan 3 rastgele kart içeren takviye paketi                      |
@@ -753,13 +773,15 @@ Ne yaptığınızı bilmiyorsanız, varsayılan değeri olan `5` ile bırakmalı
 
 Varsayılan değeri `0` olan `ushort flags` türü. Bu özellik, **[`OnlineStatus`](#onlinestatus)** için ek bir çevrimiçi varlık özelliği olarak çalışır ve Steam ağına duyurulan ek çevrimiçi varlık özelliklerini belirtir. `Offline` dışındaki **[`OnlineStatus`](#onlinestatus)** gerektirir ve aşağıda tanımlanmıştır:
 
-| Değer | İsim              | Açıklama                                      |
-| ----- | ----------------- | --------------------------------------------- |
-| 0     | Hiçbiri           | Özel çevrimiçi varlık bayrağı yok, varsayılan |
-| 256   | ClientTypeWeb     | Client is using web interface                 |
-| 512   | ClientTypeMobile  | İstemci mobil uygulamayı kullanıyor           |
-| 1024  | ClientTypeTenfoot | Client is using big picture                   |
-| 2048  | ClientTypeVR      | İstemci VR başlığını kullanıyor               |
+| Değer | İsim               | Açıklama                                      |
+| ----- | ------------------ | --------------------------------------------- |
+| 0     | Hiçbiri            | Özel çevrimiçi varlık bayrağı yok, varsayılan |
+| 2     | InJoinableGame     | Client is in joinable game                    |
+| 8     | RemotePlayTogether | Client is using remote play together session  |
+| 256   | ClientTypeWeb      | Client is using web interface                 |
+| 512   | ClientTypeMobile   | İstemci mobil uygulamayı kullanıyor           |
+| 1024  | ClientTypeTenfoot  | Client is using big picture                   |
+| 2048  | ClientTypeVR       | İstemci VR başlığını kullanıyor               |
 
 
 Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
@@ -767,26 +789,6 @@ Please notice that this property is `flags` field, therefore it's possible to ch
 Bu özelliğin temel aldığı `EPersonaStateFlag` türü, daha fazla kullanılabilir bayrak içerir, ancak bildiğimiz kadarıyla bunların hiçbir etkisi yoktur, bu nedenle görünürlük için kesilmişlerdir.
 
 Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri `0` olarak bırakabilirsiniz.
-
-
-
----
-
-
-
-### `OnlinePreferences`
-
-`byte flags` type with default value of `0`. This property can enable some additional online features on the Steam platform, and is defined as below:
-
-| Değer | İsim        | Açıklama                               |
-| ----- | ----------- | -------------------------------------- |
-| 0     | Hiçbiri     | No special online preferences, default |
-| 1     | IsSteamDeck | Present itself as Steam Deck           |
-
-
-Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır.
-
-If you're not sure how to set this property, leave it with default value of `0`.
 
 
 
@@ -851,7 +853,7 @@ Eğer bir botun `PasswordFormat`'ını Steam ağına en az bir kez giriş yapmı
 | 8     | AssumeWalletKeyOnBadActivationCode | `KötüEtkinlikKodu` anahtarlarını `Müşteriden ÇevrilemezKod` olarak varsay ve bu nedenle onları cüzdan anahtarları olarak çevirme |
 
 
-Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Daha fazla bilgi edinmek istiyorsanız **[json mapping](#json-mapping)** bölümüne göz atın. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır.
+Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır.
 
 `İletme` seçeneği, çevrilmesi mümkün olmayan bir anahtarı, eksik olan oyunu bulunan başka bir bağlı ve oturum açmış bota iletecektir (kontrol edilebiliyorsa). En yaygın durum, `ZatenSatınAlınmış` oyununu eksik olan başka bir bota iletmektir, ancak bu seçenek ayrıca `GerekliUygulamaSahibiDeğil`, `OranSınırlı` veya `KısıtlıÜlke` gibi diğer senaryoları da kapsar.
 
@@ -884,7 +886,7 @@ Varsayılan değeri `0` olan `byte flags` türü. Bu özellik, cd-anahtarların�
 | 2     | GenelListeleme | **[ASF'nin STM listelemesiyle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** iletişime izin verir, eğer kullanıcı ayrıca **[`TradingPreferences`](#tradingpreferences)** bölümünde `SteamTradeMatcher`'ı etkinleştirmişse |
 
 
-Lütfen bu özelliğin `flags` alanı olduğunu unutmayın, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Daha fazla bilgi edinmek isterseniz **[json mapping](#json-mapping)** kısmına göz atın. Hiçbir bayrağı etkinleştirmemek `Hiçbiri` seçeneğiyle sonuçlanır.
+Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Daha fazla bilgi edinmek istiyorsanız **[json mapping](#json-mapping)** bölümüne göz atın. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır.
 
 Bu seçenek, ASF tarafından sunulan her üçüncü taraf iletişimini değil, yalnızca diğer ayarlar tarafından ima edilmeyenleri içerir. Örneğin, ASF'nin otomatik güncellemelerini etkinleştirdiyseniz, ASF, yapılandırmanıza göre hem GitHub (indirmeler için) hem de sunucumuzla (sağlama toplamı doğrulaması için) iletişim kuracaktır. Aynı şekilde, **[`TradingPreferences`](#tradingpreferences)** içinde `MatchActively` öğesini etkinleştirmek, bu işlevsellik için gerekli olan listelenen botları getirmek için sunucumuzla iletişim kurmayı gerektirir.
 
@@ -900,7 +902,7 @@ Bu konu hakkında daha fazla açıklama **[uzak iletişim](https://github.com/Ju
 
 Varsayılan değeri `0` olan `byte` türü. Bu özellik, `FarmingPreferences` içindeki `SendOnFarmingFinished` tercihine çok benzer şekilde çalışır, tek bir farkla - çiftçilik bittiğinde ticaret göndermek yerine, ne kadar çiftçilik yapmamız gerektiğine bakılmaksızın, her `SendTradePeriod` saatte bir gönderebiliriz. sol. Çiftçiliği bitirmesini beklemek yerine alt hesaplarınızı normal olarak `loot` yapmak istiyorsanız bu kullanışlıdır. `0` varsayılan değeri bu özelliği devre dışı bırakır, botunuzun size örneğin her gün ticaret göndermesini istiyorsanız buraya `24` koymalısınız.
 
-Genellikle bu özellikle birlikte **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** kullanmak isteyeceksiniz, ancak 2FA onaylarını zamanında manuel olarak işlemek istiyorsanız bu bir gereklilik değildir. Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan `0` değeriyle bırakın. Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri olan `0` ile bırakmalısınız.
+Genellikle bu özellikle birlikte **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** kullanmak isteyeceksiniz, ancak 2FA onaylarını zamanında manuel olarak işlemek istiyorsanız bu bir gereklilik değildir. Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan `0` değeriyle bırakın. If you're not sure how to set this property, leave it with default value of `0`.
 
 
 
@@ -998,7 +1000,7 @@ It's nice to note that there is one more extra `Owner` permission, which is decl
 
 ### `TradingPreferences`
 
-Varsayılan değeri `0` olan `byte flags` türündedir. This property defines ASF behaviour when in trading, and is defined as below:
+`byte flags` type with default value of `0`. This property defines ASF behaviour when in trading, and is defined as below:
 
 | Değer | İsim                | Açıklama                                                                                                                                                                                                                                           |
 | ----- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1010,7 +1012,7 @@ Varsayılan değeri `0` olan `byte flags` türündedir. This property defines AS
 | 16    | MatchActively       | **[STM](https://www.steamtradematcher.com)** benzeri ticaretlere aktif olarak katılır. Daha fazla bilgi için **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** sayfasını ziyaret edin |
 
 
-Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Daha fazla bilgi edinmek istiyorsanız **[json mapping](#json-mapping)** bölümüne göz atın. Bayraklardan hiçbirinin etkinleştirilmemesi `None` seçeneğiyle sonuçlanır.
+Lütfen bu özelliğin `flags` alanı olduğunu unutmayın, bu nedenle mevcut değerlerin herhangi bir kombinasyonunu seçmek mümkündür. Daha fazla bilgi edinmek isterseniz **[json mapping](#json-mapping)** kısmına göz atın. Hiçbir bayrağı etkinleştirmemek `Hiçbiri` seçeneğiyle sonuçlanır.
 
 ASF'nin ticaret mantığı hakkında daha fazla açıklama ve mevcut her bayrağın tanımı için **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** bölümüne göz atabilirsiniz.
 
@@ -1073,18 +1075,18 @@ Ancak bazı insanlar bu küçük ayrıntıdan bile endişe duyabilir. Bu nedenle
 
 Varsayılan değeri `0` olan `byte` türü. Bu özellik, botun Steam ağına giriş yaptıktan sonra hangi kullanıcı arayüzü moduyla duyurulacağını belirtir. Bu ayar, eğer `OnlineStatus` ayarınız izin veriyorsa, hesabın örneğin Steam sohbetinde nasıl göründüğünü etkileyebilir. Şu anda aşağıdaki modlardan birini seçebilirsiniz:
 
-| Değer | Ad             | Açıklama                      |
-| ----- | -------------- | ----------------------------- |
-| `0`   | VGUI           | Varsayılan Steam istemci modu |
-| `1`   | Tenfoot        | Big Picture modu              |
-| `2`   | Mobil          | Steam mobil uygulaması        |
-| `3`   | Web            | Web tarayıcısı oturumu        |
-| `4`   | ClientUI       |                               |
-| `5`   | MobileChat     | Steam mobil sohbet uygulaması |
-| `6`   | EmbeddedClient |                               |
+| Değer | Ad         | Açıklama                      |
+| ----- | ---------- | ----------------------------- |
+| `0`   | VGUI       | Varsayılan Steam istemci modu |
+| `1`   | Tenfoot    | Big Picture modu              |
+| `2`   | Mobil      | Steam mobil uygulaması        |
+| `3`   | Web        | Web tarayıcısı oturumu        |
+| `5`   | MobileChat | Steam mobil sohbet uygulaması |
 
 
-Tüm modların bir etkisi olmayabilir. Ayrıca, bazı ek özellikler orada etkinleştirildiği için `OnlinePreferences` ayarını kontrol etmek ilginizi çekebilir. Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri olan `0` ile bırakmalısınız.
+The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+
+Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri `0` olarak bırakabilirsiniz.
 
 
 
@@ -1106,7 +1108,7 @@ Eğer proxy'niz kullanıcı kimlik doğrulaması gerektiriyorsa, `WebProxyUserna
 
 Eğer dahili Steam ağ iletişimini (CM'ler) de proxy üzerinden yönlendirmek istiyorsanız, **[`SteamProtocols`](#steamprotocols)** bot özelliğini, yalnızca websocket aktarımına izin veren bir değere, yani `4` değerine ayarladığınızdan emin olmalısınız, çünkü proxy yönlendirmesi için yalnızca websocket'ler desteklenir.
 
-Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
 
 
 
@@ -1118,7 +1120,7 @@ Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmal
 
 Varsayılan değeri `null` olan `string` (metin) türü. Bu özellik, proxy işlevselliği sağlayan bir hedef `WebProxy` makinesi tarafından desteklenen temel, digest, NTLM ve Kerberos kimlik doğrulaması için kullanılan parola alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneği kullanmak, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde bir etkisi olmaz.
 
-Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
 
 
 
@@ -1130,7 +1132,7 @@ Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmal
 
 Varsayılan değeri `null` olan `string` (metin) türü. Bu özellik, proxy işlevselliği sağlayan bir hedef `WebProxy` makinesi tarafından desteklenen temel, digest, NTLM ve Kerberos kimlik doğrulaması için kullanılan kullanıcı adı alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneği kullanmak, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde bir etkisi olmaz.
 
-Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
 
 
 
