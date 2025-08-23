@@ -990,7 +990,7 @@ ASF usa una estructura de archivos bastante sencilla.
 
 Para mover ASF a una nueva ubicación, por ejemplo, otro PC, basta con mover/copiar solo el directorio `config`, y esa es la forma recomendada de hacer cualquier tipo de "respaldos de ASF", ya que siempre puedes descargar la parte restante (el programa) de GitHub, sin arriesgarse a corromper archivos internos de ASF, por ejemplo, por un respaldo defectuoso.
 
-El archivo `log.txt` contiene el registro generado por la última ejecución de ASF. Este archivo no contiene ninguna información confidencial, y es extremadamente útil cuando se trata de problemas, fallos o simplemente como información de lo que ocurrió en la última ejecución de ASF. A menudo solicitaremos este archivo si te encuentras con problemas o bugs. ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
+El archivo `log.txt` contiene el registro generado por la última ejecución de ASF. Este archivo no contiene ninguna información confidencial, y es extremadamente útil cuando se trata de problemas, fallos o simplemente como información de lo que ocurrió en la última ejecución de ASF. A menudo solicitaremos este archivo si te encuentras con problemas o bugs. ASF gestiona este archivo automáticamente, pero puedes modificar el módulo de **[registro](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-es-ES)** de ASF si eres un usuario avanzado.
 
 El directorio `config` es el lugar que contiene la configuración de ASF, incluyendo la de todos sus bots.
 
@@ -1060,9 +1060,9 @@ Ejemplos: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
 
 ---
 
-`ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `List` para indicar que una propiedad determinada soporta múltiples valores y que su orden puede ser relevante.
+`ImmutableList<valueType>` - Colección (lista) inmutable de valores en determinado `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `List` para indicar que una propiedad determinada soporta múltiples valores y que su orden puede ser relevante.
 
-Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+Ejemplo para `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
