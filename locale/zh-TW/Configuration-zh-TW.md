@@ -606,18 +606,18 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 ---
 
-### `GamingDeviceType`
+### `GamingDeviceType（遊戲裝置種類）`
 
-`ushort` type with default value of `1`. 本屬性可以在Steam平台啟用一些額外的在線功能，定義如下：
+`ushort`&#8203;型別，預設值為&#8203;`1`&#8203;。 本屬性可以在Steam平台啟用一些額外的在線功能，定義如下：
 
-| 值   | 名稱         | 描述                       |
-| --- | ---------- | ------------------------ |
-| 1   | StandardPC | No special mode, default |
-| 544 | SteamDeck  | 將自身當作 Steam Deck         |
+| 值   | 名稱               | 描述               |
+| --- | ---------------- | ---------------- |
+| 1   | StandardPC（標準PC） | 無特殊模式（預設值）       |
+| 544 | SteamDeck        | 將自身當作 Steam Deck |
 
-The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+本屬性依據的基本&#8203;`EGamingDeviceType`&#8203;型別包含了更多可供使用的值，但據我們所知，直到目前它們還仍無任何效果，因此為了可見性將它們刪除了。
 
-若您不確定如何設定本屬性，請保留預設值&#8213;`0`&#8203;。
+若您不確定如何設定本屬性，請保留預設值&#8213;`1`&#8203;。
 
 ---
 
@@ -695,9 +695,9 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 | 值    | 名稱                                  | 描述                                           |
 | ---- | ----------------------------------- | -------------------------------------------- |
-| 0    | 無                                   | 無特殊在線狀態旗標，預設值                                |
-| 2    | InJoinableGame                      | Client is in joinable game                   |
-| 8    | RemotePlayTogether                  | Client is using remote play together session |
+| 0    | 無                                   | 無特殊在線狀態旗標（預設值）                               |
+| 2    | InJoinableGame（可加入遊玩的遊戲中）           | 用戶端正在遊玩可加入遊玩的遊戲                              |
+| 8    | RemotePlayTogether（一同遠端遊玩中）         | Client is using remote play together session |
 | 256  | ClientTypeWeb（用戶端網頁類型）              | 用戶端使用Web介面                                   |
 | 512  | ClientTypeMobile（行動裝置用戶端類型）         | 用戶端使用行動裝置應用程式                                |
 | 1024 | ClientTypeTenfoot（Big Picture用戶端類型） | 用戶端使用Big Picture模式                           |

@@ -73,7 +73,7 @@ Arguments pluriels, tels que `[Bots]`, `<Keys>` ou `<AppIDs>` signifie que la co
 
 <p spaces-before="0">ASF utilise tous les caractères de ponctuation comme délimiteurs possibles pour une commande, tels que les caractères de ponctuation et de nouvelle ligne. Cela signifie que vous ne devez pas utiliser d'espace pour délimiter vos arguments, vous pouvez également utiliser n'importe quel autre caractère de ponctuation (tel que tabulation ou nouvelle ligne).</p>
 
-<p spaces-before="0">ASF "joindra" des arguments supplémentaires hors de la plage au type pluriel du dernier argument de la gamme. This means that <code>redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. En même temps que l’acceptation de newline en tant que délimiteur de commande, cela vous permet d’écrire `redeem bot`, puis de coller une liste de clés séparées par tout caractère séparateur acceptable (tel que newline) ou standard `,` délimiteur ASF. Gardez à l'esprit que cette astuce ne peut être utilisée que pour la variante de commande qui utilise le plus grand nombre d'arguments (donc spécifier `[Bots]` est obligatoire dans ce cas).</p> 
+<p spaces-before="0">ASF "joindra" des arguments supplémentaires hors de la plage au type pluriel du dernier argument de la gamme. Cela signifie que <code>redeem bot key1 key2 key3` pour `redeem [Bots] <Keys>` fonctionnera exactement de la même manière que `redeem bot key1,key2,key3`. En même temps que l’acceptation de newline en tant que délimiteur de commande, cela vous permet d’écrire `redeem bot`, puis de coller une liste de clés séparées par tout caractère séparateur acceptable (tel que newline) ou standard `,` délimiteur ASF. Gardez à l'esprit que cette astuce ne peut être utilisée que pour la variante de commande qui utilise le plus grand nombre d'arguments (donc spécifier `[Bots]` est obligatoire dans ce cas).</p> 
 
 Comme vous l'avez lu plus haut, un caractère d'espacement est utilisé comme délimiteur pour une commande. Par conséquent, il ne peut pas être utilisé dans les arguments. Toutefois, comme indiqué ci-dessus, ASF peut également joindre des arguments hors de portée, ce qui signifie que vous pouvez réellement utiliser un caractère d'espacement dans un argument défini comme dernier pour une commande donnée. Par exemple, `nickname bob Great Bob` définit correctement le surnom de ` bob` à "Great Bob". De la même manière, vous pouvez vérifier les noms contenant des espaces dans `owns`.
 
@@ -107,20 +107,20 @@ Certaines commandes sont également disponibles avec leurs alias, principalement
 
 Tout d'abord, l'argument `[Bots]` prend en charge les "groupes de bots", qui sont définis comme suit :
 
-| Nom           | Description                                                    |
-| ------------- | -------------------------------------------------------------- |
-| `@all`, `ASF` | Tous les bots définis dans l'instance                          |
-| `@farming`    | Bots en cours d'élevage                                        |
-| `@idle`       | Bots that are currently **not** farming                        |
-| `@hors ligne` | Bots that are currently **not** connected to the Steam network |
-| `@en ligne`   | Bots qui sont actuellement connectés au réseau Steam           |
+| Nom           | Description                                                     |
+| ------------- | --------------------------------------------------------------- |
+| `@all`, `ASF` | Tous les bots définis dans l'instance                           |
+| `@farming`    | Bots en cours d'élevage                                         |
+| `@idle`       | Bots qui ne sont actuellement **pas** en cours de farm          |
+| `@hors ligne` | Bots qui ne sont actuellement **pas** connectés au réseau Steam |
+| `@en ligne`   | Bots qui sont actuellement connectés au réseau Steam            |
 
 
 Par exemple, la commande `statut ASF` est égale à `statut, votre, bots, listé, ici`. Cela peut également être utilisé pour identifier facilement les bots auxquels vous avez accès. En tant que mot clé ` ASF `, malgré le ciblage de tous les bots, seuls les bots auxquels vous pouvez envoyer la commande ne répondent. D'autres groupes sont également disponibles afin d'exécuter plus facilement une commande donnée uniquement sur des bots spécifiques remplissant la condition.
 
 `[Bots]` argument supporte également la syntaxe spéciale "range", qui vous permet de choisir une gamme de robots plus facilement. La syntaxe générale pour `[Bots]` dans ce cas est `[FirstBot]..[LastBot]`. Au moins un des arguments doit être défini. Lorsque vous utilisez `<FirstBot>..`, tous les bots commençant par `FirstBot` sont affectés. Lorsque vous utilisez `..<LastBot>`, tous les bots jusqu'à `LastBot` sont affectés. Lorsque vous utilisez `<FirstBot>..<LastBot>`, tous les bots compris entre `FirstBot` et `LastBot` sont affectés. Par exemple, si vous avez des robots nommés ` A, B, C, D, E, F `, vous pouvez exécuter ` le statut B..E`, ce qui correspond à `. statut B, C, D, E ` dans ce cas. En utilisant cette syntaxe, ASF utilisera un tri alphabétique afin de déterminer les bots qui se trouvent dans la plage spécifiée. Les arguments doivent être des noms de bot valides reconnus par ASF, sinon la syntaxe de la plage est entièrement ignorée.
 
-En plus de la syntaxe d'intervalle ci-dessus, l'argument `[Bots]` prend également en charge la correspondance **[regex](https://en.wikipedia.org/wiki/Regular_expression)**. Vous pouvez activer le modèle regex en utilisant `r!<Pattern>` comme nom de bot, où `r!` est l'activateur ASF pour la correspondance avec des expressions régulières, et `<Pattern>` est votre modèle regex. An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). N'hésitez pas à jeter un coup d'œil à la doc **[](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** pour plus d'explications et plus d'exemples de modèles regex disponibles.
+En plus de la syntaxe d'intervalle ci-dessus, l'argument `[Bots]` prend également en charge la correspondance **[regex](https://en.wikipedia.org/wiki/Regular_expression)**. Vous pouvez activer le modèle regex en utilisant `r!<Pattern>` comme nom de bot, où `r!` est l'activateur ASF pour la correspondance avec des expressions régulières, et `<Pattern>` est votre modèle regex. Un exemple de commande bot basée sur une regex serait `status r!^\d{3}`, qui enverra la commande `status` aux bots dont le nom est composé de 3 chiffres (par exemple `123` et `981`). N'hésitez pas à jeter un coup d'œil à la doc **[](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** pour plus d'explications et plus d'exemples de modèles regex disponibles.
 
 
 
@@ -154,7 +154,7 @@ Tandis que les valeurs valides pour tous sont:
 | 3       | `Publique`      |
 
 
-Vous pouvez utiliser un nom ne tenant pas compte de la casse ou une valeur numérique. Les arguments qui ont été omis seront par défaut définis sur ` Privé </ 0>. Il est important de noter la relation entre l'enfant et le parent des arguments spécifiés ci-dessus, car l'enfant ne peut jamais avoir plus de permission ouverte que ses parent. For example, you <strong x-id="1">can't</strong> have <code>Public` games owned setting while having `Private` profile setting.
+Vous pouvez utiliser un nom ne tenant pas compte de la casse ou une valeur numérique. Les arguments qui ont été omis seront par défaut définis sur ` Privé </ 0>. Il est important de noter la relation entre l'enfant et le parent des arguments spécifiés ci-dessus, car l'enfant ne peut jamais avoir plus de permission ouverte que ses parent. Par exemple, vous ne <strong x-id="1">pouvez pas</strong> avoir le paramètre de possession de jeux en <code>Public` tout en ayant le profil défini sur `Privé`.
 
 
 
@@ -201,10 +201,10 @@ Ce qui précède définira le profil comme public, les jeux appartenant à seule
 
 Les commandes `addlicense` et `rmlicense` prennent en charge deux types de licence différents, ceux-ci:
 
-| Type          | Alias | Exemple       | Description                                                             |
-| ------------- | ----- | ------------- | ----------------------------------------------------------------------- |
-| `application` | `a`   | `app/292030`  | Game determined by its unique `appID`.                                  |
-| `sous`        | `s`   | `sous-/47807` | Package containing one or more games, determined by its unique `subID`. |
+| Type          | Alias | Exemple       | Description                                                                  |
+| ------------- | ----- | ------------- | ---------------------------------------------------------------------------- |
+| `application` | `a`   | `app/292030`  | Jeu déterminé par son `appID` unique.                                        |
+| `sub`         | `s`   | `sous-/47807` | Un package contenant un ou plusieurs jeux, identifié par son `subID` unique. |
 
 
 La distinction est importante, car ASF utilisera la méthode réseau Steam pour les applications, et la méthode Steam store pour les paquets. Ces deux éléments ne sont pas compatibles les uns avec les autres.
@@ -213,7 +213,7 @@ Lors de l'activation de nouvelles licences, vous voudrez généralement spécifi
 
 Pour la suppression de la licence existante, les deux méthodes fonctionneront, bien que nous recommandons de supprimer des paquets afin d'avoir une requête déterministe et explicite, sinon Steam pourrait supprimer les paquets que vous n'avez pas l'intention d'être supprimés, surtout si votre compte a plus d'un paquet donnant accès à une application donnée.
 
-We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you omit type entirely, ASF will assume that you ask for `sub` in this case. Vous pouvez également interroger une ou plusieurs licences en utilisant le délimiteur standard ASF `,`.
+Nous recommandons de définir explicitement le type de chaque entrée afin d’éviter des résultats ambigus. Toutefois, pour des raisons de compatibilité ascendante, si vous omettez complètement le type, ASF considérera que vous demandez un `sub` dans ce cas. Vous pouvez également interroger une ou plusieurs licences en utilisant le délimiteur standard ASF `,`.
 
 Compléter les exemples de commandes :
 
@@ -232,14 +232,14 @@ rmlicense ASF app/292030,sub/303386
 
 
 
-## `owns` games
+## Jeux `possédés`
 
 `possède une commande` qui supporte plusieurs types de jeux différents pour `<games>` argument qui peut être utilisé, ceux-ci:
 
 | Type          | Alias | Exemple          | Description                                                                                                                                                                                                                                                                        |
 | ------------- | ----- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `application` | `a`   | `app/292030`     | Game determined by its unique `appID`.                                                                                                                                                                                                                                             |
-| `sous`        | `s`   | `sous-/47807`    | Package containing one or more games, determined by its unique `subID`.                                                                                                                                                                                                            |
+| `application` | `a`   | `app/292030`     | Jeu déterminé par son `appID` unique.                                                                                                                                                                                                                                              |
+| `sub`         | `s`   | `sous-/47807`    | Un package contenant un ou plusieurs jeux, identifié par son `subID` unique.                                                                                                                                                                                                       |
 | `regex`       | `r`   | `regex/^\d{4}:` | **[Regex](https://en.wikipedia.org/wiki/Regular_expression)** s'appliquant au nom du jeu, sensible à la casse. Voir la doc **[](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** pour une syntaxe complète et plus d'exemples. |
 | `nom`         | `n`   | `nom/sorcière`   | Une partie du nom du jeu, insensible à la casse.                                                                                                                                                                                                                                   |
 
