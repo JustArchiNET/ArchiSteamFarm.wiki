@@ -693,15 +693,15 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 `ushort flags`&#8203;型別，預設值為&#8203;`0`&#8203;。 本屬性可以當作&#8203;**[`OnlineStatus`](#onlinestatus在線狀態)**&#8203;的補充功能，指定向Steam網路發布額外的在線狀態。 需要&#8203;**[`OnlineStatus`](#onlinestatus在線狀態)**&#8203;不為&#8203;`Offline`&#8203;，定義如下：
 
-| 值    | 名稱                                  | 描述                                           |
-| ---- | ----------------------------------- | -------------------------------------------- |
-| 0    | 無                                   | 無特殊在線狀態旗標（預設值）                               |
-| 2    | InJoinableGame（可加入遊玩的遊戲中）           | 用戶端正在遊玩可加入遊玩的遊戲                              |
-| 8    | RemotePlayTogether（一同遠端遊玩中）         | Client is using remote play together session |
-| 256  | ClientTypeWeb（用戶端網頁類型）              | 用戶端使用Web介面                                   |
-| 512  | ClientTypeMobile（行動裝置用戶端類型）         | 用戶端使用行動裝置應用程式                                |
-| 1024 | ClientTypeTenfoot（Big Picture用戶端類型） | 用戶端使用Big Picture模式                           |
-| 2048 | ClientTypeVR（SteamVR用戶端類型）          | 用戶端使用SteamVR頭戴式裝置                            |
+| 值    | 名稱                                  | 描述                 |
+| ---- | ----------------------------------- | ------------------ |
+| 0    | 無                                   | 無特殊在線狀態旗標（預設值）     |
+| 2    | InJoinableGame（可加入遊玩的遊戲中）           | 用戶端正在遊玩可加入遊玩的遊戲    |
+| 8    | RemotePlayTogether（一同遠端遊玩中）         | 用戶端正在遊玩遠端同樂遊戲      |
+| 256  | ClientTypeWeb（用戶端網頁類型）              | 用戶端使用Web介面         |
+| 512  | ClientTypeMobile（行動裝置用戶端類型）         | 用戶端使用行動裝置應用程式      |
+| 1024 | ClientTypeTenfoot（Big Picture用戶端類型） | 用戶端使用Big Picture模式 |
+| 2048 | ClientTypeVR（SteamVR用戶端類型）          | 用戶端使用SteamVR頭戴式裝置  |
 
 請注意，本屬性為&#8203;`flags`&#8203;欄位，因此可以使用所有可用值任意組合。 若您想深入了解更多資訊，請參閱&#8203;**[JSON映射](#json-映射)**&#8203;。 不啟用任何旗標即為&#8203;`None`&#8203;選項。
 
@@ -932,7 +932,7 @@ ASF的預設設定是依據最常見的Bot用法，即只交易擴充包及交�
 | `3` | Web（網頁）            | 網頁瀏覽器連線階段        |
 | `5` | MobileChat（行動裝置聊天） | Steam 行動裝置聊天應用程式 |
 
-The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+本屬性底層的&#8203;`EUIMode`&#8203;型別包含了更多可供使用的值，但據我們所知，直到目前它們還仍無任何效果，因此為了可見性將它們刪除了。 此外，您可能會有興趣了解&#8203;`GamingDeviceType`&#8203;，因為一些額外的功能需要在那邊啟用。
 
 若您不確定如何設定本屬性，請保留預設值&#8203;`0`&#8203;。
 
@@ -942,7 +942,7 @@ The underlying `EUIMode` type that this property is based on includes more avail
 
 `string`&#8203;型別，預設值為&#8203;`null`&#8203;。 本屬性定義了網頁代理位址，Bot特定的內部HTTP相關通訊會透過這個代理，特別是例如&#8203;`steamcommunity.com`&#8203;、&#8203;`store.steampowered.com`&#8203;及&#8203;`steamcommunity.com`&#8203;服務。 若未指定，則ASF會使用上述指定的全域&#8203;`WebProxy`&#8203;設定。 對ASF的請求使用代理對於繞過各式各樣的防火牆來說特別有用，特別是中國的長城防火牆。
 
-本屬性定義為URI本文：
+本屬性定義為URI字串：
 
 > URI字串由協定名稱（支援：http/https/socks4/socks4a/socks5）、主機名稱及選擇性的連接埠所組成。 一個完整URI字串的範例是&#8203;`"http://contoso.com:8080"`&#8203;。
 
