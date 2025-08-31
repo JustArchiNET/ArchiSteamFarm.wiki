@@ -608,12 +608,12 @@ DIS OPSHUN IZ CALLD "RISKY" 4 VRY GUD REASON - IZ EXTREMELY SLOW AN REQUIREZ SIG
 
 ### `GamingDeviceType`
 
-`ushort` type with default value of `1`. DIS PROPERTY CAN ENABLE SUM ADDISHUNAL ONLINE FEATUREZ ON TEH STEAM PLATFORM, AN IZ DEFIND AS BELOW:
+`ushort` TYPE WIF DEFAULT VALUE OV `1`. DIS PROPERTY CAN ENABLE SUM ADDISHUNAL ONLINE FEATUREZ ON TEH STEAM PLATFORM, AN IZ DEFIND AS BELOW:
 
 | VALUE | NAYM       | DESCRIPSHUN                  |
 | ----- | ---------- | ---------------------------- |
-| 1     | StandardPC | No special mode, default     |
-| 544   | SteamDeck  | PRESENT ITSELF AS STEAM DECK |
+| 1     | StandardPC | NO SPESHUL MODE, DEFAULT     |
+| 544   | STEAMDECK  | PRESENT ITSELF AS STEAM DECK |
 
 The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
 
