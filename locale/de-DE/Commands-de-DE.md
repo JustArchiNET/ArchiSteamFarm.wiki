@@ -134,11 +134,11 @@ ASF behandelt alle Leerraumzeichen als mögliche Trennzeichen für einen Befehl 
 
 ASF wird zusätzliche „Out-of-Range“-Argumente mit dem Plural-Typ des letzten „In-Range“-Arguments „verbinden“. Dies bedeutet, dass `redeem bot key1 key2 key3` für `redeem [Bots] <Keys>` genauso funktionieren wird, wie `redeem bot key1,key2,key3`. Da ein Zeilenumbruch als Trennzeichen verwendet werden kann, können Sie dies, `redeem bot` zu schreiben und dann eine Liste von Produktschlüsseln einzufügen, die durch ein beliebiges zulässiges Trennzeichen (z. B. Zeilenumbruch), oder das Standard `,` ASF-Trennzeichen getrennt sind. Bedenken Sie, dass dieser Trick nur für eine Befehlsvariante verwendet werden kann, welche von vielen Argumenten verwendet wird (daher ist die Angabe von `[Bots]` in diesem Fall notwendig).
 
-Wie Sie oben gelesen haben, wird ein Leerzeichen als Trennzeichen für einen Befehl verwendet, daher darf es nicht in Argumenten stehen. Allerdings kann ASF auch, wie oben erwähnt, "Out-of-Range"-Argumente verbinden, was bedeutet, dass du tatsächlich ein Leerzeichen in Argumenten verwenden kannst, das als letztes für den angegebenen Befehl definiert ist. Zum Beispiel, `nickname bob Great Bob` wird den Benutzernamen des Bots `bob` richtig auf "Great Bob" setzen. Auf die gleiche Weise kannst du Namen, die Leerzeichen enthalten, im Befehl `owns` überprüfen.
+Wie Sie oben gelesen haben, wird ein Leerzeichen als Trennzeichen für einen Befehl verwendet, daher darf es nicht in Argumenten stehen. Allerdings kann ASF auch, wie oben erwähnt, „Out-of-Range“-Argumente verbinden, was bedeutet, dass Sie tatsächlich ein Leerzeichen in Argumenten verwenden kann, das als letztes für den angegebenen Befehl definiert ist. Zum Beispiel, `nickname bob Great Bob` wird den Benutzernamen des Bots `bob` richtig auf "Great Bob" setzen. Auf die gleiche Weise können Sie Namen, die Leerzeichen enthalten, im Befehl `owns` abgleichen.
 
 ---
 
-Einige Befehle sind auch mit Ihrem jeweiligen Alias verfügbar, hauptsächlich um Sie beim Tippen oder Konto für verschiedene Dialekte zu unterstützen:
+Einige Befehle sind auch mit ihrem jeweiligen Alias verfügbar, hauptsächlich um sie beim Tippen oder Konto für verschiedene Dialekte zu unterstützen:
 
 | Befehl           | Alias              |
 | ---------------- | ------------------ |
@@ -155,7 +155,7 @@ Einige Befehle sind auch mit Ihrem jeweiligen Alias verfügbar, hauptsächlich u
 
 ### `[Bots]` Argument
 
-`[Bots]` Argument ist eine spezielle Variante des Plural Arguments, da es neben der Annahme mehrerer Werte auch zusätzliche Funktionalität bietet.
+`[Bots]` Argument ist eine spezielle Variante des Plural-Arguments, da es neben der Annahme mehrerer Werte auch zusätzliche Funktionalität bietet.
 
 Das `[Bots]`-Argument unterstützt vordefinierte "Botgruppen", die folgendermaßen definiert sind:
 
@@ -167,17 +167,17 @@ Das `[Bots]`-Argument unterstützt vordefinierte "Botgruppen", die folgendermaß
 | `@offline`    | Bots die aktuell **nicht** eingeloggt sind |
 | `@online`     | Bots die aktuell eingeloggt sind           |
 
-Beispielsweise ist der Befehl `status ASF` gleichbedeutend mit ` status all,deine,bots,hier,aufgelistet`. Dies kann auch verwendet werden, um die Bots zu identifizieren, auf die du Zugriff hast, da das `ASF` Schlüsselwort, trotz der Ausrichtung auf alle Bots, nur von den Bots eine Antwort generiert, an die du den Befehl tatsächlich senden kannst. Andere Gruppen sind auch verfügbar, um die Ausführung des gegebenen Befehls einfacher nur auf bestimmten Bots durchzuführen, die die Bedingung erfüllen.
+Beispielsweise ist der Befehl `status ASF` gleichbedeutend mit ` status all,deine,bots,hier,aufgelistet`. Dies kann auch verwendet werden, um die Bots zu identifizieren, auf die Sie Zugriff haben, da das `ASF`-Schlüsselwort, trotz der Ausrichtung auf alle Bots, nur von den Bots eine Antwort generiert, an die Sie den Befehl tatsächlich senden können. Andere Gruppen sind auch verfügbar, um die Ausführung des gegebenen Befehls einfacher nur auf bestimmten Bots durchzuführen, die die Bedingung erfüllen.
 
-Das `[Bots]`-Argument unterstützt außerdem eine spezielle "Reichweiten"-Syntax, die es dir vereinfacht, eine Reihe an spezifischen Bots zu selektieren. Die allgemeine Syntax für `[Bots]` in diesem Fall ist `[FirstBot]..[LastBot]`. Mindestens eines der Argumente muss definiert werden. Bei `<FirstBot>..`sind alle Bots von `FirstBot` betroffen. Bei der Verwendung von `..<LastBot>`sind alle Bots bis `LastBot` betroffen. Bei `<FirstBot>..<LastBot>`sind alle Bots im Bereich von `FirstBot` bis `LastBot` betroffen. Wenn du zum Beispiel Bots mit den Namen `A, B, C, D, E, F` hast, kannst du `status B..E` ausführen, was in diesem Fall gleich `status B,C,D,E` ist. Bei Verwendung dieser Syntax verwendet ASF die alphabetische Sortierung, um festzustellen, welche Bots sich in dem von dir angegebenen Bereich befinden. Argumente müssen gültige Bot-Namen sein, die von ASF erkannt werden, sonst wird die Bereichssyntax komplett übersprungen.
+Das `[Bots]`-Argument unterstützt außerdem eine spezielle „Reichweiten“-Syntax, die es Ihnen vereinfacht, eine Reihe an spezifischen Bots zu selektieren. Die allgemeine Syntax für `[Bots]` in diesem Fall ist `[FirstBot]..[LastBot]`. Mindestens eines der Argumente muss definiert werden. Bei `<FirstBot>..`sind alle Bots von `FirstBot` betroffen. Bei der Verwendung von `..<LastBot>`sind alle Bots bis `LastBot` betroffen. Bei `<FirstBot>..<LastBot>`sind alle Bots im Bereich von `FirstBot` bis `LastBot` betroffen. Wenn Sie etwa Bots mit den Namen `A, B, C, D, E, F` haben, können Sie `status B..E` ausführen, was in diesem Fall gleichbedeutend mit `status B,C,D,E` ist. Bei Verwendung dieser Syntax verwendet ASF die alphabetische Sortierung, um festzustellen, welche Bots sich in dem von dir angegebenen Bereich befinden. Argumente müssen gültige Bot-Namen sein, die von ASF erkannt werden, sonst wird die Bereichssyntax komplett übersprungen.
 
-Zusätzlich zur obigen Bereichssyntax unterstützt `[Bots]` Argument auch **[regex](https://en.wikipedia.org/wiki/Regular_expression)** Übereinstimmung. Sie können regex-Muster aktivieren, indem Sie `r!<Pattern>` als Bot-Namen verwenden, wobei `r!` ist ASF-Aktivierer für Regex-Matching, und `<Pattern>` ist Ihr Regex-Muster. Ein Beispiel für einen regex-basierten Bot-Befehl wäre `Status r! \d{3}`, der den `Status` an Bots sendet, die einen Namen bestehend aus 3 Ziffern (z. B. `123` und `981`) haben. Werfen Sie einen Blick auf die **[Dokumentation](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** für weitere Erläuterungen und weitere Beispiele verfügbarer Regex-Patterns.
+Zusätzlich zur obigen Bereichssyntax unterstützt `[Bots]` Argument auch **[regex](https://en.wikipedia.org/wiki/Regular_expression)** Übereinstimmung. Sie können regex-Muster aktivieren, indem Sie `r!<Pattern>` als Bot-Namen verwenden, wobei `r!` das Regex-Matching in ASF aktiviert, und `<Pattern>` ist Ihr Regex-Muster. Ein Beispiel für einen regex-basierten Bot-Befehl wäre `Status r! \d{3}`, der den `Status` an Bots sendet, die einen Namen bestehend aus 3 Ziffern (z. B. `123` und `981`) haben. Werfen Sie einen Blick auf die **[Dokumentation](https://learn.microsoft.com/de-de/dotnet/standard/base-types/regular-expression-language-quick-reference)** für weitere Erläuterungen und weitere Beispiele verfügbarer Regex-Patterns.
 
 ---
 
 ## `privacy` Einstellungen
 
-`<Settings>` Argument akzeptiert **bis zu 7** verschiedene Optionen, getrennt wie üblich durch das standard ASF-Trennzeichen, das Komma. Diese sind, in der Reihenfolge:
+`<Settings>` Argument akzeptiert **bis zu 7** verschiedene Optionen, getrennt wie üblich durch das Standard-ASF-Trennzeichen; das Komma. Diese sind, in der Reihenfolge:
 
 | Argument | Name           | Untergeordnet von |
 | -------- | -------------- | ----------------- |
@@ -199,7 +199,7 @@ Für alle Argumente sind folgende Werte gültig:
 | 2    | `FriendsOnly` |
 | 3    | `Public`      |
 
-Du kannst entweder den case-insensitiven Namen oder den numerischen Wert verwenden. Argumente, die weggelassen wurden, werden standardmäßig auf `Private` gesetzt. Es ist wichtig, die Beziehung zwischen Kind und Eltern von oben genannten Argumenten zu beachten, da das Kind nie mehr offene Berechtigung haben kann als sein Elternteil. Zum Beispiel können Sie **nicht** über `Öffentliche` Spiele im Besitz haben, während Sie `Private` Profileinstellungen haben.
+Sie können entweder den case-insensitiven Namen oder den numerischen Wert verwenden. Argumente, die weggelassen wurden, werden standardmäßig auf `Private` gesetzt. Es ist wichtig, die Beziehung zwischen Kind und Eltern von oben genannten Argumenten zu beachten, da das Kind nie mehr offene Berechtigung haben kann als sein Elternteil. Sie können **nicht** etwa über `Öffentliche` Spiele besitzen, während Ihr Profil auf `Private` eingestellt ist.
 
 ### Beispiel
 
@@ -210,26 +210,26 @@ privacy Main 1
 privacy Main Private
 ```
 
-Dies liegt daran, dass ASF automatisch alle anderen Einstellungen als `Private` ansieht, so dass es nicht notwendig ist, sie anzugeben. Wenn du dagegen alle Privatsphäre-Einstellungen auf `Public` setzen möchtest, dann musst du eine der folgenden Optionen verwenden:
+Dies liegt daran, dass ASF automatisch alle anderen Einstellungen als `Private` ansieht, sodass es nicht notwendig ist, sie anzugeben. Wenn Sie dagegen alle Privatsphäre-Einstellungen auf `Public` setzen möchten, dann muss eine der folgenden Optionen verwendet werden:
 
 ```text
 privacy Main 3,3,3,3,3,3,3
 privacy Main Public,Public,Public,Public,Public,Public,Public
 ```
 
-Auf diese Weise kannst du auch einzelne Einstellungen so vornehmen, wie du willst:
+Auf diese Weise können Sie auch unabhängige Einstellungen so vorgenommen, sofern gewünscht:
 
 ```text
 privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 ```
 
-Das oben genannte wird das Profil auf öffentlich setzen, eigene Spiele auf nur für Freunde, Spielzeit auf privat, Freundesliste auf öffentlich, Inventar auf öffentlich, Inventar Geschenke auf privat und Profil-Kommentare auf öffentlich. Das Gleiche kann man mit numerischen Werten erreichen, wenn man dies möchte.
+Das oben genannte wird das Profil auf öffentlich setzen, eigene Spiele auf nur für Freunde, Spielzeit auf privat, Freundesliste auf öffentlich, Inventar auf öffentlich, Inventar Geschenke auf privat und Profil-Kommentare auf öffentlich. Das Gleiche können Sie alternativ mit numerischen Werten erreichen.
 
 ---
 
 ## Lizenzen
 
-`addlicense` und `rmlicense` Befehle unterstützen zwei verschiedene Lizenztypen, die sind:
+`addlicense` und `rmlicense` Befehle unterstützen zwei verschiedene Lizenztypen, nämlich:
 
 | Typ   | Alias | Beispiel     | Beschreibung                                                                      |
 | ----- | ----- | ------------ | --------------------------------------------------------------------------------- |
@@ -238,11 +238,11 @@ Das oben genannte wird das Profil auf öffentlich setzen, eigene Spiele auf nur 
 
 Die Unterscheidung ist wichtig, da ASF die Steam-Netzwerk-Methode für Apps und die Steam-Store-Methode für Pakete verwenden wird. Diese beiden sind nicht miteinander kompatibel.
 
-Wenn du neue Lizenzen aktivierst, solltest du normalerweise die App für kostenlose Wochenende/dauerhaft F2P-Spiele angeben und anderweitig Pakete angeben.
+Wenn Sie neue Lizenzen aktivieren sollte Sie normalerweise die App für kostenlose Wochenende/dauerhaft F2P-Spiele, und anderweitig Pakete angeben.
 
-Für das Entfernen bestehender Lizenzen werden beide Methoden funktionieren, obwohl wir empfehlen, Pakete zu entfernen, um deterministische und explizite Anfrage zu haben andernfalls könnte Steam Pakete entfernen, die du nicht entfernt hast, insbesondere, wenn Ihr Konto mehr als ein Paket hat, das Zugriff auf die angegebene App gewährt.
+Für das Entfernen bestehender Lizenzen funktionieren beide Methoden, obwohl wir empfehlen, Pakete zu entfernen, um deterministische und explizite Anfragen zu stellen. Andernfalls könnte Steam Pakete entfernen, die Sie nicht beabsichtigten zu entfernen, insbesondere, wenn Ihr Konto mehr als ein Paket hat, das Zugriff auf die angegebene App gewährt.
 
-Wir empfehlen, die Art jedes Eintrags explizit zu definieren, um zweideutige Ergebnisse zu vermeiden, aber für die Abwärtskompatibilität, wenn Sie den Typ vollständig weglassen, wird ASF in diesem Fall davon ausgehen, dass Sie `sub` beantragen. Sie können auch eine oder mehrere Lizenzen gleichzeitig abfragen, indem Sie das standarmäßige ASF-Trennzeichen (`,`) verwenden.
+Wir empfehlen, die Art jedes Eintrags explizit zu definieren, um zweideutige Ergebnisse zu vermeiden. Zwecks der Abwärtskompatibilität, sofern Sie den Typ vollständig weglassen, wird ASF in diesem Fall davon ausgehen, dass Sie nach `sub` fragen. Sie können auch eine oder mehrere Lizenzen gleichzeitig abfragen, indem Sie das standarmäßige ASF-Trennzeichen (`,`) verwenden.
 
 Vollständige Befehlsbeispiele:
 
@@ -265,7 +265,7 @@ Der `owns` Befehl unterstützt verschiedene Spielarten, die für das `<games>` A
 | `regex` | `r`   | `regex/^\d{4}:` | **[Regex](https://de.wikipedia.org/wiki/Regulärer_Ausdruck)** der sich auf den Namen des Spiels bezieht, Groß- und Kleinschreibung wird berücksichtigt. Siehe **[docs](https://docs.microsoft.com/de-de/dotnet/standard/base-types/regular-expression-language-quick-reference)** für den vollständige Syntax und weitere Beispiele. |
 | `name`  | `n`   | `name/Witcher`   | Teil des Namens des Spiels, Groß- und Kleinschreibung wird nicht berücksichtigt.                                                                                                                                                                                                                                                     |
 
-Wir empfehlen, die Art jedes Eintrags explizit zu definieren, um zweideutige Ergebnisse zu vermeiden, aber für die Abwärtskompatibilität, wird ASF wenn Sie einen ungültigen Typ angeben oder ihn komplett weglassen, davon ausgehen, dass Sie `app` verlangen, wenn Ihre Eingabe eine Nummer ist, und `name` falls nicht. Sie können auch eine oder mehrere Lizenzen gleichzeitig abfragen, indem Sie die Standard ASF-Trennzeichen (`,`) verwenden.
+Wir empfehlen, die Art jedes Eintrags explizit zu definieren, um zweideutige Ergebnisse zu vermeiden. Zwecks der Abwärtskompatibilität, sofern Sie einen ungültigen Typ angeben oder ihn komplett weglassen, wird ASF davon ausgehen, dass Sie `app` verlangen, wenn Ihre Eingabe eine Nummer ist, und `name` falls nicht. Sie können auch eine oder mehrere Lizenzen gleichzeitig abfragen, indem Sie die Standard ASF-Trennzeichen (`,`) verwenden.
 
 Beispiel für einen vollständigen Befehl:
 
@@ -277,9 +277,9 @@ owns ASF app/292030,name/Witcher
 
 ## `redeem^` Modi
 
-Der Befehl `redeem^` ermöglicht es dir, die Modi zu optimieren, die für ein einzelnes Einlöse-Szenario verwendet werden. Dies funktioniert als temporäre Überschreibung von `Einlösen Einstellungen` **[Bot config Eigenschaft](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
+Der Befehl `redeem^` ermöglicht Ihnen das Optimieren von Modi, die für ein einzelnes Einlöse-Szenario verwendet werden. Dies funktioniert als temporäre Überschreibung der `RedeemingPreferences` **[Bot-Einstellungsvariable](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#bot-konfiguration)**.
 
-`<Modes>` Argument akzeptiert mehrere Modus-Werte, die, wie üblich, durch ein Komma getrennt werden. Die verfügbaren Modus-Werte sind im Folgenden aufgeführt:
+`<Modes>` Argument akzeptiert mehrere Modus-Werte, die üblicherweise durch ein Komma getrennt werden. Die verfügbaren Modus-Werte sind im Folgenden aufgeführt:
 
 | Wert | Name                  | Beschreibung                                                                                                  |
 | ---- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -294,33 +294,33 @@ Der Befehl `redeem^` ermöglicht es dir, die Modi zu optimieren, die für ein ei
 | SKMG | SkipKeepMissingGames  | Erzwingt die Deaktivierung der `KeepMissingGames` Einlöse-Präferenz                                           |
 | V    | Validate              | Überprüft die Produktschlüssel auf das richtige Format und überspringt automatisch ungültige Produktschlüssel |
 
-Zum Beispiel möchten wir drei Produktschlüssel auf einem unserer Bots einlösen, der noch keine Spiele besitzt, aber nicht auf unserem `primary` Bot. Um das zu erreichen, können wir Folgendes nutzen:
+Als Beispiel möchten wir drei Produktschlüssel auf einem unserer Bots einlösen, der noch keine Spiele besitzt, aber nicht auf unserem `primary` Bot. Um das zu erreichen, können wir Folgendes nutzen:
 
 `redeem^ primary FF,SI key1,key2,key3`
 
-Es ist wichtig zu beachten, dass fortgeschrittenes Einlösen nur die `RedeemingPreferences` überschreibt, die Sie **im Befehl angegeben haben**. Wenn Sie zum Beispiel `Distributing` in Ihren `RedeemingPreferences` aktiviert haben, dann macht es keinen Unterschied, ob der `FD` Modus genutzt wird oder nicht, weil die Verteilung trotzdem bereits aktiv ist, aufgrund der `RedeemingPreferences` die Sie verwenden. Deshalb hat jede zwangsweise aktivierte Überschreibung auch zwangsläufig eine deaktivierte. Sie können selbst entscheiden, ob die deaktivierte mit der aktivierten überschrieben werden soll oder umgekehrt.
+Es ist wichtig zu beachten, dass fortgeschrittenes Einlösen nur die `RedeemingPreferences` überschreibt, die Sie **im Befehl angegeben haben**. Wenn Sie beispielsweise `Distributing` in Ihren `RedeemingPreferences` aktiviert haben, dann macht es keinen Unterschied, ob der `FD`-Modus genutzt wird oder nicht, weil die Verteilung trotzdem bereits aktiv ist, aufgrund der `RedeemingPreferences`, die Sie verwenden. Deshalb hat jede zwangsweise aktivierte Überschreibung auch eine deaktivierte… Sie können selbst entscheiden, ob die deaktivierte mit der aktivierten überschrieben werden soll oder umgekehrt.
 
 ---
 
 ## `encrypt` Befehl
 
-`encrypt` erlaubt es Ihnen beliebige Strings mit ASF-Verschlüsselungsmethoden zu verschlüsseln. `<encryptionMethod>` muss eine der in **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** angegebenen und erklärten Verschlüsselungsmethoden sein. Wir empfehlen, diesen Befehl über sichere Kanäle zu verwenden (ASF-Konsole oder IPC-Schnittstelle, für die es auch einen dedizierten API-Endpunkt gibt), da sonst sensible Details von verschiedenen Dritten protokolliert werden könnten (z. B. Chat-Nachrichten, die von Steam-Servern protokolliert werden).
+`encrypt` erlaubt Ihnen das Verschlüsseln beliebiger Strings mit ASF-Verschlüsselungsmethoden. `<encryptionMethod>` muss eine der unter **[Sicherheit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Sicherheit-de-DE)** angegebenen und erklärten Verschlüsselungsmethoden sein. Wir empfehlen, diesen Befehl über sichere Kanäle zu verwenden (ASF-Konsole oder IPC-Schnittstelle, für die es auch einen dedizierten API-Endpunkt gibt), da sonst sensible Details von verschiedenen Dritten protokolliert werden könnten (z. B. Chat-Nachrichten, die von Steam-Servern protokolliert werden).
 
 ---
 
 ## `hash` Befehl
 
-Der Befehl `hash` erlaubt Ihnen Hashes beliebiger Zeichenketten mit ASF’s hash-Methoden zu generieren. `<hashingMethod>` muss eine der Hashing-Methoden sein, die in **[Security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** angegeben und erklärt werden. Wir empfehlen, diesen Befehl über sichere Kanäle zu verwenden (ASF-Konsole oder IPC-Schnittstelle, für die es auch einen dedizierten API-Endpunkt gibt), da sonst sensible Details von verschiedenen Dritten protokolliert werden könnten (z. B. Chat-Nachrichten, die von Steam-Servern protokolliert werden).
+Der Befehl `hash` ermöglicht die Generierung von Hashes beliebiger Zeichenketten mit ASF’s hash-Methoden. `<hashingMethod>` muss eine der Hashing-Methoden sein, die in **[Sicherheit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Sicherheit-de-DE)** angegeben und erklärt werden. Wir empfehlen, diesen Befehl über sichere Kanäle zu verwenden (ASF-Konsole oder IPC-Schnittstelle, für die es auch einen dedizierten API-Endpunkt gibt), da sonst sensible Details von verschiedenen Dritten protokolliert werden könnten (z. B. Chat-Nachrichten, die von Steam-Servern protokolliert werden).
 
 ---
 
 ## `input` Befehl
 
-`Eingabe` Befehl kann nur im `Kopflosen` Modus verwendet werden, für die Eingabe von Daten über **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** oder Steam Chat wenn ASF ohne Unterstützung für Benutzerinteraktion läuft.
+`input` Befehl kann nur im `headless` Modus verwendet werden, für die Eingabe von Daten über **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-de-DE)** oder Steam Chat, wenn ASF ohne Unterstützung für Benutzerinteraktion läuft.
 
-Allgemeine Syntax ist `Eingabe [Bots] <Type> <Value>`.
+Allgemeine Syntax ist `input [Bots] <Type> <Value>`.
 
-`<Type>` ist Groß-/Kleinschreibung unabhängig und definiert einen von ASF unterstützten Eingabetyp. Derzeit unterstützt ASF folgende Typen:
+`<Type>` ist unabhängig vonGroß-/Kleinschreibung und definiert einen von ASF unterstützten Eingabetyp. Derzeit unterstützt ASF folgende Typen:
 
 | Typ                             | Beschreibung                                                                                              |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -334,13 +334,13 @@ Allgemeine Syntax ist `Eingabe [Bots] <Type> <Value>`.
 
 ### Beispiel
 
-Lass uns annehmen, dass wir einen Bot haben, der durch SteamGuard (nicht im Zwei-Faktor-Modus) geschützt wird. Wir möchten diesen Bot starten während das Konfigurationsfeld `Headless` auf `true` gesetzt ist.
+Angenommen, dass wir einen Bot haben, der durch SteamGuard (nicht im 2FA-Modus) geschützt wird. Wir möchten diesen Bot starten während das Konfigurationsfeld `Headless` auf `true` gesetzt ist.
 
-Um das zu tun müssen wir folgende Befehle ausführen:
+Um das zu erreichen, müssen wir folgende Befehle ausführen:
 
-`start MySteamGuardBot` -> Bot wird versuchen sich anzumelden; dies schlägt jedoch fehl, da AuthCode benötigt; schließlich wird der Vorgang gestoppt, da dieser im `Headless`-Modus ausgeführt wird. Wir brauchen dies, damit das Steam-Netzwerk uns den Authentisierungscode an unsere E-Mail sendet - wenn es keinen Bedarf dafür gibt, würden wir diesen Schritt komplett überspringen.
+`start MySteamGuardBot` -> Bot wird versuchen sich anzumelden; dies schlägt jedoch fehl, wegen des benötigten AuthCode; schließlich wird der Vorgang gestoppt, da dieser im `Headless`-Modus ausgeführt wird. Wir benötigen dies, damit das Steam-Netzwerk uns den Authentifizierungscode an unsere E-Mail sendet – wenn es keinen Bedarf dafür gibt, würden wir diesen Schritt komplett überspringen.
 
-`input MySteamGuardBot SteamGuard ABCDE` -> Wir setzen die `SteamGuard` Eingabe vom `MySteamGuardBot` Bot auf `ABCDE`. Natürlich sollte `ABCDE` der Code sein, den du in deiner E-Mail erhalten hast.
+`input MySteamGuardBot SteamGuard ABCDE` -> Wir setzen die `SteamGuard` Eingabe vom `MySteamGuardBot` Bot auf `ABCDE`. Natürlich sollte `ABCDE` der Code sein, den Sie in deiner E-Mail erhielten.
 
 `start MySteamGuardBot` -> Wir starten erneut unseren (gestoppten) Bot dieses Mal verwendet es automatisch den Auth-Code, den wir im vorherigen Befehl gesetzt haben, ordnungsgemäß einloggen und dann löschen.
 
@@ -352,17 +352,17 @@ Auf dem selben Weg können wir auf Bots, die durch Zwei-Faktor-Authentifizierung
 
 ASF erkennt folgende Raritäten:
 
-| Seltenheit    | Alias             |
-| ------------- | ----------------- |
-| `Unknown`     |                   |
-| `Gewöhnlich`  |                   |
-| `Selten`      |                   |
-| `Selten`      |                   |
-| `Mystisch`    | `Episch`          |
-| `Legendär`    | `Exotisch`        |
-| `Antike`      | `Außerordentlich` |
-| `Unsterblich` | `Kontraband`      |
-| `Arcana`      |                   |
-| `Ungewohnt`   |                   |
+| Seltenheit  | Alias           |
+| ----------- | --------------- |
+| `Unknown`   |                 |
+| `Common`    |                 |
+| `Uncommon`  |                 |
+| `Rare`      |                 |
+| `Mythical`  | `Epic`          |
+| `Legendary` | `Exotic`        |
+| `Ancient`   | `Extraordinary` |
+| `Immortal`  | `Contraband`    |
+| `Arcana`    |                 |
+| `Unusual`   |                 |
 
-Nicht von ASF-Raritäten erkannt (außer oben definiert) werden als `Unbekannte` definiert.
+Nicht von ASF-Raritäten erkannt (außer oben definiert) werden als `Unknown` definiert.
