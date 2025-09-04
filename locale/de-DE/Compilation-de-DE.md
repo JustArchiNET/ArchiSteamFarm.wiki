@@ -62,7 +62,7 @@ Alternativ können Sie ASF-ui einfach erstellen (entweder manuell oder mit Hilfe
 
 Wenn Sie ASF-Quelltext bearbeiten möchten, können Sie zu diesem Zweck jede .NET kompatible IDE verwenden, obwohl selbst das optional ist. Sie können auch mit einem Notepad arbeiten und mit dem oben beschriebenen `dotnet` Befehl kompilieren.
 
-Falls Sie nicht wissen, welches Programm Sie verwenden sollen, können wir die **[neueste Version von Visual Studio Code](https://code.visualstudio.com/download)** empfehlen, welche auch für fortgeschrittenere Benutzer gut funktionieren. Natürlich können Sie auch jedes Programm verwenden, welches Sie verwenden wollen. Wir nutzen z.B. **[JetBrains Rider](https://www.jetbrains.com/de-de/rider)** für ASF-Entwicklung, allerdings ist es keine kostenlose Lösung.
+Falls Sie nicht wissen, welches Programm Sie verwenden sollen, können wir die **[neueste Version von Visual Studio Code](https://code.visualstudio.com/download)** empfehlen, welche sich auch für fortgeschrittenere Benutzer gut eignet. Natürlich können Sie auch jedes Programm verwenden, welches Sie verwenden wollen. Wir nutzen z.B. **[JetBrains Rider](https://www.jetbrains.com/de-de/rider)** für ASF-Entwicklung, allerdings ist es keine kostenlose Lösung.
 
 ---
 

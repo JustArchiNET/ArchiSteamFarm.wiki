@@ -693,15 +693,15 @@ UNLES U KNOE WUT URE DOIN, U SHUD KEEP IT WIF DEFAULT VALUE OV `5`.
 
 `ushort flags` TYPE WIF DEFAULT VALUE OV `0`. DIS PROPERTY WERKZ AS SUPPLEMENT 2 **[`OnlineStatus`](#onlinestatus)** AN SPECIFIEZ ADDISHUNAL ONLINE PRESENCE FEATUREZ ANNOUNCD 2 STEAM NETWORK. REQUIREZ **[`OnlineStatus`](#onlinestatus)** OTHR THAN `Offline`, AN IZ DEFIND AS BELOW:
 
-| VALUE | NAYM               | DESCRIPSHUN                                  |
-| ----- | ------------------ | -------------------------------------------- |
-| 0     | None               | NO SPESHUL ONLINE PRESENCE FLAGS, DEFAULT    |
-| 2     | InJoinableGame     | Client is in joinable game                   |
-| 8     | RemotePlayTogether | Client is using remote play together session |
-| 256   | ClientTypeWeb      | CLIENT IZ USIN WEB INTERFACE                 |
-| 512   | ClientTypeMobile   | CLIENT IZ USIN MOBILE APP                    |
-| 1024  | ClientTypeTenfoot  | CLIENT IZ USIN HOOJ PICCHUR                  |
-| 2048  | ClientTypeVR       | CLIENT IZ USIN VR HEADSET                    |
+| VALUE | NAYM               | DESCRIPSHUN                                |
+| ----- | ------------------ | ------------------------------------------ |
+| 0     | None               | NO SPESHUL ONLINE PRESENCE FLAGS, DEFAULT  |
+| 2     | InJoinableGame     | CLIENT IZ IN JOINABLE GAME                 |
+| 8     | RemotePlayTogether | CLIENT IZ USIN REMOTE PULAY TOGETHR SESHUN |
+| 256   | ClientTypeWeb      | CLIENT IZ USIN WEB INTERFACE               |
+| 512   | ClientTypeMobile   | CLIENT IZ USIN MOBILE APP                  |
+| 1024  | ClientTypeTenfoot  | CLIENT IZ USIN HOOJ PICCHUR                |
+| 2048  | ClientTypeVR       | CLIENT IZ USIN VR HEADSET                  |
 
 PLZ NOTICE DAT DIS PROPERTY IZ `flags` FIELD, THEREFORE IZ POSIBLE 2 CHOOSE ANY COMBINASHUN OV AVAILABLE VALUEZ. CHECK OUT **[JSON MAPPIN](#json-mappin)** IF UD LIEK 2 LERN MOAR. NOT ENABLIN ANY OV FLAGS RESULTS IN `None` OPSHUN.
 
