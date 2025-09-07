@@ -615,7 +615,7 @@ Typ `ImmutableHashSet<uint>` mit einem leeren Standardwert. Wenn ASF nichts zu s
 | 1    | Standard PC | Kein spezieller Modus, Standard |
 | 544  | SteamDeck   | Stellt sich als Steam Deck vor  |
 
-Der zugrunde liegende `EGamingDeviceType` Typ, auf dem diese Eigenschaft basiert, enthält mehr verfügbare Werte; doch nach bestem Wissen haben sie ab heute überhaupt keine Wirkung, deshalb wurden sie wegen ihrer Sichtbarkeit abgeschnitten.
+Der zugrunde liegende `EGamingDeviceType` Typ, auf dem diese Variable basiert, enthält mehr verfügbare Werte; doch nach bestem Wissen haben sie derzeit keine Wirkung, deshalb wurden sie wegen ihrer Sichtbarkeit abgeschnitten.
 
 Wenn Sie sich nicht sicher sind, wie Sie diese Option konfigurieren, belassen Sie den Standardwert `1`.
 
@@ -932,7 +932,7 @@ Typ `byte` mit einem Standardwert `0`. Diese Eigenschaft legt den Benutzeroberfl
 | `3`  | Web        | Web-Browsersitzung          |
 | `5`  | MobileChat | Mobile Steam Chat-App       |
 
-Der zugrunde liegende `EUIMode` Typ, auf dem diese Eigenschaft basiert, enthält jedoch mehr verfügbare Werte nach bestem Wissen haben sie ab heute absolut keine Wirkung, deshalb wurden sie wegen ihrer Sichtbarkeit abgeschnitten. Sie könnten auch daran interessiert sein, `GamingDeviceType`zu überprüfen, da einige zusätzliche Funktionen dort aktiviert sind.
+Der zugrunde liegende `EUIMode` Typ, auf dem diese Eigenschaft basiert, enthält jedoch mehr verfügbare Werte; nach bestem Wissen haben diese derzeit absolut keine Wirkung, deshalb wurden sie von der Sichtbarkeit ausgegrenzt. Sie könnten auch daran interessiert sein, `GamingDeviceType`zu überprüfen, da einige zusätzliche Funktionen dort aktiviert sind.
 
 Wenn Sie sich nicht sicher sind, wie Sie diese Option konfigurieren, belassen Sie den Standardwert `0`.
 
