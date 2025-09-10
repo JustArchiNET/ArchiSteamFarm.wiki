@@ -415,6 +415,7 @@ La configurazione del bot ha la seguente struttura:
     "GamingDeviceType": 1,
     "OrarioUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -654,6 +655,16 @@ Tipo `ImmutableHashSet<byte>` con valore predefinito di tipi di oggetti `1, 3, 5
 Si prega di notare che indipendentemente dalle impostazioni sopra riportate, ASF chiederà solo gli elementi **[della comunità di Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` di 753, `contextID` di 6), quindi tutti gli articoli di gioco, i regali e allo stesso modo, sono esclusi dall'offerta di commercio per definizione.
 
 L'impostazione predefinita di ASF è basata sull'uso più comune del bot, con il saccheggio solo pacchetti di booster e carte di trading (comprese le lampade). La proprietà qui definita consente di modificare quel comportamento in qualsiasi modo che ti soddisfi. Tieni presente che tutti i tipi non definiti sopra mostreranno come tipo `Sconosciuto` , che è particolarmente importante quando Valve rilascia qualche nuovo elemento Steam, che sarà contrassegnato come `Sconosciuto` anche da ASF, fino a quando non viene aggiunto qui (nella versione futura). Ecco perché in generale non è consigliabile includere il tipo `Sconosciuto` nel tuo `LootableTypes`, a meno che tu non sappia cosa stai facendo, e capisci anche che ASF invierà l'intero inventario in un'offerta commerciale se Steam Network viene rotto di nuovo e segnala tutti i tuoi articoli come `Sconosciuto`. Il mio forte suggerimento è di non includere il tipo `Sconosciuto` nel tipo `LootableTypes`, anche se ci si aspetta di bottinare tutto (altro).
+
+---
+
+### `MachineName`
+
+Tipo `stringa` con valore predefinito `null`. ASF userà questa proprietà quando si accede alla rete di Steam, che può essere utilizzato per la personalizzazione per quanto riguarda come esattamente Steam visualizzerà macchina ASF e sessione, e. . quando si visualizzano dispositivi che sono attualmente collegati.
+
+ASF fornisce alcune variabili speciali che è possibile utilizzare opzionalmente nel testo. `{0}` sarà sostituito dal nome della macchina fornito dal tuo sistema operativo, `{1}` sarà sostituito dall'identificatore pubblico di ASF, mentre `{2}` sarà sostituita dalla versione di ASF.
+
+A meno che tu non sappia cosa stai facendo, dovresti tenerlo con il valore predefinito di `null`. In questo caso, ASF deciderà internamente circa il valore corretto, che è `{0} ({1}/{2})` a partire da oggi.
 
 ---
 

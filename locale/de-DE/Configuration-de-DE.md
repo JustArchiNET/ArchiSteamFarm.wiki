@@ -403,35 +403,36 @@ Die Bot-Konfiguration hat folgende Struktur:
 
 ```json
 {
-    "AcceptGifts": false,
+    "AcceptGifts": falsch,
     "BotBehaviour": 0,
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Enabled": false,
+    "Aktiviert": falsch,
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
-    "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "LootableTypen": [1, 3, 5],
+    "Maschinenname": null,
+    "MatchableTypen": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
-    "RedeemingPreferences": 0,
+    "Einlösen Präferenzen": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
     "SteamParentalCode": null,
-    "SteamPassword": null,
+    "SteamPasswort": null,
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
-    "TradeCheckPeriod": 60,
+    "TradeCheckZeit": 60,
     "TradingPreferences": 0,
-    "TransferableTypes": [1, 3, 5],
-    "UseLoginKeys": true,
+    "TransferableTypen": [1, 3, 5],
+    "UseLoginKeys": true
     "UserInterfaceMode": 0,
     "WebProxy": null,
     "WebProxyPassword": null,
@@ -657,6 +658,16 @@ Die Standard-ASF-Einstellung basiert auf der gebräuchlichsten Verwendung des Bo
 
 ---
 
+### `Maschinenname`
+
+Typ `string` mit dem Standardwert `null`. ASF verwendet diese Eigenschaft, wenn du dich im Steam Netzwerk einloggst die für die Anpassung verwendet werden kann, um zu sehen, wie genau Steam die ASF Maschine und Session anzeigt, z. , wenn Geräte angezeigt werden, die derzeit angemeldet sind.
+
+ASF bietet einige spezielle Variablen, die Sie optional in ihrem Text verwenden können. `{0}` wird durch den von Ihrem Betriebssystem angegebenen Maschinennamen ersetzt, `{1}` wird durch ASF's public identifier, ersetzt während `{2}` durch die ASF-Version ersetzt wird.
+
+Wenn Sie nicht wissen, was Sie tun, sollten Sie es mit dem Standardwert `Null` behalten. In diesem Fall entscheidet ASF intern über den richtigen Wert, der `{0} ({1}/{2})` von heute.
+
+---
+
 ### `MatchableTypes`
 
 Typ `ImmutableHashSet<byte>` mit dem Standardwert `5` als Steam-Gegenstandstyp. Diese Variable definiert, welche Steam Gegenstandstypen zusammengestellt werden dürfen, wenn die Option `SteamTradeMatcher` in `TradingPreferences` aktiviert ist. Die Arten sind wie folgt definiert:
@@ -804,7 +815,7 @@ Normalerweise sollten Sie **[ASF-2FA](https://github.com/JustArchiNET/ArchiSteam
 
 ### `SteamLogin`
 
-Typ `string` mit dem Standardwert `null`. Diese Variable definiert den Steam-Login – mit welchem Sie sich bei Steam anmelden. Zusätzlich zur Definition des Steam-Logins können Sie hier auch den Standardwert `null` beibehalten, wenn Sie den Steam-Login bei jedem ASF-Start eingeben möchten, anstatt es in die Konfiguration einzutragen. Dies kann für Sie nützlich sein, wenn Sie sensible Daten nicht in der Konfigurationsdatei speichern möchten.
+Typ `string` mit einem Standardwert `null`. Diese Variable definiert den Steam-Login – mit welchem Sie sich bei Steam anmelden. Zusätzlich zur Definition des Steam-Logins können Sie hier auch den Standardwert `null` beibehalten, wenn Sie den Steam-Login bei jedem ASF-Start eingeben möchten, anstatt es in die Konfiguration einzutragen. Dies kann für Sie nützlich sein, wenn Sie sensible Daten nicht in der Konfigurationsdatei speichern möchten.
 
 ---
 
@@ -816,7 +827,7 @@ Typ `ulong` mit einem Standardwert `0`. Diese Variable definiert die steamID der
 
 ### `SteamParentalCode`
 
-Typ `string` mit einem Standardwert `null`. Diese Eigenschaft definiert den Steam-Familienansicht-Code. ASF erfordert Zugriff auf Familienansicht-Ressourcen. Wenn Sie diese Funktion verwenden, sollten Sie ASF für eine problemlose Ausführung die PIN zum entsperren verraten. Der Standardwert `null` bedeutet, dass für die Freischaltung dieses Kontos kein Steam-Familienansicht-Code erforderlich ist, und das ist wahrscheinlich das, was Sie wollen, wenn Sie nicht die Steam-Elternfunktionalität verwenden.
+Typ `string` mit dem Standardwert `null`. Diese Eigenschaft definiert den Steam-Familienansicht-Code. ASF erfordert Zugriff auf Familienansicht-Ressourcen. Wenn Sie diese Funktion verwenden, sollten Sie ASF für eine problemlose Ausführung die PIN zum entsperren verraten. Der Standardwert `null` bedeutet, dass für die Freischaltung dieses Kontos kein Steam-Familienansicht-Code erforderlich ist, und das ist wahrscheinlich das, was Sie wollen, wenn Sie nicht die Steam-Elternfunktionalität verwenden.
 
 Unter bestimmten Umständen kann ASF auch selbst einen gültigen Steam-Elterncode generieren, obwohl dies eine übermäßige Menge an Betriebssystem-Ressourcen und zusätzliche Zeit zum Fertigstellen erfordert, ganz zu schweigen davon, dass es nicht immer erfolgreich ist. Daher empfehlen wir, sich nicht auf diese Funktion zu verlassen und stattdessen einen gültigen `SteamParentalCode` in der Konfiguration für ASF einzutragen. Wenn ASF feststellt, dass eine PIN erforderlich ist und keine eigene generieren kann, wird es Sie um Eingabe bitten.
 

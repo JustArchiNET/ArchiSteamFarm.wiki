@@ -415,11 +415,12 @@ Konfigureringen av boten har følgende struktur:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTyper": [1, 3, 5],
-    "Matchbletyper": [5],
-    "Onlineflagger": 0,
+    "Maskinnavn": null,
+    "MatchbleTyper": [5],
+    "OnlineFlagger": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
-    "RedeemingPreferanser": 0, 0,
+    "RedeemingPreferanser": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -431,7 +432,7 @@ Konfigureringen av boten har følgende struktur:
     "TradeCheckPeriod": 60,
     "TradingPreferanser": 0,
     "TransferableTyper": [1, 3, 5],
-    "Bruksikabjer": sann:
+    "UseLoginKeys": Sant,
     "Brukergrensesnitt": 0,
     "WebProxy": null,
     "WebProxyPassword": null,
@@ -654,6 +655,16 @@ Hvis du er usikker på hvordan du setter denne egenskapen, la den være med stan
 Vær oppmerksom på at uansett instillingene ovenfor ASF vil kun be om **[Steam-fellesskapsposter](https://steamcommunity.com/my/inventory/#753_6)** (`appID` av 753, `kontekstID` av 6), så alle spill, gaver og på samme måte er utelukket fra fagtilbudet som definisjon.
 
 Standard ASF-innstilling er basert på den vanligste bruken av botten med kun plyndring av boosterpakker, og handelskort (inkludert folier). Egenskapen som defineres her lar deg endre oppførselen på hvilken måte som er oppfylt for deg. Husk at alle typer som ikke er definert ovenfor, vil vises som `Ukjent` type, noe som er spesielt viktig når ventilen frigir nye Steam-elementer, som vil bli merket som `Ukjent` av ASF også, til det er lagt til her (i fremtidig utgivelse). That's why in general it's not recommended to include `Unknown` type in your `LootableTypes`, unless you know what you're doing, and you also understand that ASF will send your entire inventory in a trade offer if Steam Network gets broken again and reports all your items as `Unknown`. Min sterke forslag er ikke å inkludere `Ukjent` -type i `LootableTypes`, selv om du forventer å plyndre alt (annet).
+
+---
+
+### `Maskinnavn`
+
+`string` type with default value of `null`. ASF vil bruke denne egenskapen når du logger inn på Steam-nettverk, som kan brukes til tilpasninger når det gjelder hvordan nøyaktig Steam vil vise ASF-maskin og økt e. . når du viser enheter som er logget inn.
+
+ASF tilbyr noen spesielle variabler som du eventuelt kan bruke i teksten din. `{0}` blir erstattet med maskinnavn som angitt av OS, `{1}` blir erstattet med ASFs offentlige identifikator, mens `{2}` erstattes av ASFs versjon.
+
+Med mindre du vet hva du gjør, bør du holde den med standardverdien av `null`. I dette tilfellet vil ASF beslutte internt om riktig verdi, som er `{0} ({1}/{2})` per i dag.
 
 ---
 

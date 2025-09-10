@@ -415,6 +415,7 @@ Bot設定檔具有以下結構：
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -654,6 +655,16 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 請注意，不論上述如何設定，ASF都只會處理&#8203;**[Steam社群物品](https://steamcommunity.com/my/inventory/#753_6)**&#8203;（&#8203;`appID`&#8203;為753，&#8203;`contextID`&#8203;為6），因此依據定義所有遊戲物品、禮物等物品都會被排除在交易提案之外。
 
 ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交換卡片（包含閃亮卡片）。 本處定義的屬性使您能夠依自己所需自訂該行為。 請注意，上述所有未定義的類型都會顯示成&#8203;`Unknown`&#8203;類型，特別是在Valve發布一些新的Steam物品時，ASF也會將它們標示成&#8203;`Unknown`&#8203;，直到它們（在未來的版本中）被加入於本表格中。 這也是在一般情形下不建議在&#8203;`LootableTypes`&#8203;中選擇&#8203;`Unknown`&#8203;類型的原因，除非您知道自己正在做什麼，且您也了解萬一Steam網路再次損毀時，會將您的所有物品標示成&#8203;`Unknown`&#8203;，並在交易提案中發送出您物品庫中的所有物品。 我強烈建議即使您希望獲得所有（其他的）物品，也不要在&#8203;`LootableTypes`&#8203;中選擇&#8203;`Unknown`&#8203;類型。
+
+---
+
+### `MachineName`
+
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in.
+
+ASF提供了數種您能在本文中使用的特殊變數。 `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+
+Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
 
 ---
 

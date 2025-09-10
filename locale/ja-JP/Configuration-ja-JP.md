@@ -556,6 +556,7 @@ Botの設定は以下の構造を持っています:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -850,6 +851,20 @@ This option is called "risky" for a very good reason - it's extremely slow and r
 Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
 
 デフォルトのASF設定は、ボットの最も一般的な使用法に基づいており、ブースターパックのみを略奪し、トレーディングカード(フォイルを含む)を使用しています。 ここで定義されたプロパティでは、満足する方法でその振る舞いを変更できます。 Please keep in mind that all types not defined above will show as `Unknown` type, which is especially important when Valve releases some new Steam item, that will be marked as `Unknown` by ASF as well, until it's added here (in the future release). That's why in general it's not recommended to include `Unknown` type in your `LootableTypes`, unless you know what you're doing, and you also understand that ASF will send your entire inventory in a trade offer if Steam Network gets broken again and reports all your items as `Unknown`. `Unknown` 型を `LootableTypes`に含めないことが私の強い提案です。たとえすべてを略奪することを期待している場合でも (そうでなければ) 。
+
+
+
+---
+
+
+
+### `マシン名`
+
+`文字列` 型のデフォルト値は `null` です。 ASFはSteamネットワークにログインするときにこのプロパティを使用します スチームがASFマシンとセッションをどのように正確に表示するかに関して、カスタマイズに使用することができます。 をクリックします。
+
+ASFには、テキストでオプションで使用できる特殊変数がいくつか用意されています。 `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+
+何をしているのかわからない限り、デフォルト値の `null` に保持する必要があります。 この場合、ASFは内部的に適切な値を決定します。これは、今日の `{0} ({1}/{2})` です。
 
 
 

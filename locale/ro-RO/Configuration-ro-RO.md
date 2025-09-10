@@ -415,15 +415,16 @@ Configurarea botului are următoarea structură:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
-    "Steaguri Online": 0,
+    "MachineName": null,
+    "MatchableTypes": [5]
+    "Semnale Online": 0,
     "Stare Online": 1,
-    "Parolă Format": 0,
+    "Format": 0,
     "Renunţare": 0,
-    "Comunicare": 3,
+    "Telecomunicaţie": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
-    "SteamMasterClanID": 0,
+    "SteamMasterClanID": 0;
     "SteamParentalCode": null,
     "SteamPassword": null,
     "SteamTradeToken": null,
@@ -654,6 +655,16 @@ Dacă nu sunteți sigur cum să setați această proprietate, lăsați-o cu valo
 Vă rugăm să reţineţi că indiferent de setările de mai sus, ASF va cere doar **[Articole ale comunității Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` din 753, `context` din 6), astfel încât toate obiectele de joc, cadourile și de asemenea sunt excluse prin definiție din oferta comercială.
 
 Setarea implicită ASF se bazează pe utilizarea cea mai frecventă a botului, cu jefuirea numai a pachetelor de rapel și a cardurilor de tranzacționare (inclusiv a foliilor). Proprietatea definită aici vă permite să modificaţi acest comportament în orice mod care vă satisface pe dumneavoastră. Vă rugăm să reţineţi că toate tipurile care nu sunt definite mai sus vor fi afişate ca tip `Necunoscut` , care este deosebit de important atunci când Valve eliberează un nou articol Steam, care va fi marcat și ca `Necunoscut` de ASF până când va fi adăugat aici (în versiunile viitoare). De aceea, în general, nu este recomandat să includeți `Unknown` type in your `LootableTypes`, dacă nu știi ce faci, și de asemenea înțelegeți că ASF va trimite întregul dvs. inventar într-o ofertă de tranzacționare dacă rețeaua Steam primește din nou defecțiune și raportează toate articolele dvs. ca `` Necunoscut . Sugestia mea puternică este de a nu include `Necunoscut` type în `LootableTypes`, chiar dacă te aștepți să lootezi totul (altele).
+
+---
+
+### `Mașină/Nume`
+
+`șir` tip cu valoarea implicită `null`. ASF va utiliza această proprietate atunci când se conectează la rețeaua Steam, care poate fi folosit pentru personalizare în ceea ce privește modul exact de afișare a aburului ASF și a sesiunii, e. . la afișarea dispozitivelor care sunt în prezent conectate.
+
+ASF oferă câteva variabile speciale pe care le poți folosi opțional în textul tău. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+
+Dacă nu știi ce faci, ar trebui să o păstrezi cu valoarea implicită de `null`. În acest caz, ASF va decide intern cu privire la valoarea corectă, care este `{0} ({1}/{2})` începând de astăzi.
 
 ---
 

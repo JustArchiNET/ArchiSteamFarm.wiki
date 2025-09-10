@@ -415,6 +415,7 @@ La configuración del bot tiene la siguiente estructura:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -654,6 +655,16 @@ Tipo `ImmutableHashSet<byte>` con valor predeterminado de `1, 3, 5`. Esta propie
 Ten en cuenta que independientemente de la configuración anterior, ASF solo pedirá **[artículos de la comunidad de Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` de 753, `contextID` de 6), por lo que todos los artículos de juegos, regalos y demás, por definición se excluyen del intercambio.
 
 La configuración por defecto de ASF está basada en el uso más común de un bot, solo saqueando (loot) packs de refuerzo y cromos (incluyendo los reflectantes). Esta propiedad te permite alterar ese comportamiento de cualquier modo que gustes. Ten en cuenta que todos los tipos no definidos arriba se mostrarán como tipo `Unknown`, lo que es especialmente importante cuando Valve lanza un nuevo artículo de Steam, el cual también será marcado por ASF como `Unknown`, hasta que sea añadido aquí (en futuras versiones). Es por eso que en general no se recomienda incluir el tipo `Unknown` en `LootableTypes`, a menos que sepas lo que haces, y entiendes que ASF enviará todo tu inventario en una oferta de intercambio si la red de Steam tiene errores y marca todos tus artículos como `Unknown`. Mi recomendación es no incluir el tipo `Unknown` en `LootableTypes`, incluso si esperas saquear todo (lo demás).
+
+---
+
+### `Nombre de máquina`
+
+Tipo `string` con valor predeterminado de `null`. ASF utilizará esta propiedad al iniciar sesión en la red de Steam, que puede ser usado para personalizar en cuanto a cómo exactamente Steam mostrará la máquina y sesión ASF. . al mostrar los dispositivos que están conectados actualmente.
+
+ASF proporciona algunas variables especiales que puedes usar opcionalmente en tu texto. `{0}` será reemplazado por el nombre de la máquina según sea proporcionado por tu sistema operativo, `{1}` será reemplazado por el identificador público de ASF, y `{2}` será reemplazado por la versión de ASF.
+
+A menos que sepas lo que estás haciendo, deberías mantenerlo con el valor predeterminado de `null`. En este caso, ASF decidirá internamente sobre el valor adecuado, que es `{0} ({1}/{2})` a partir de hoy.
 
 ---
 

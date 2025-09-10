@@ -415,13 +415,14 @@ Bot config har følgende struktur:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTyper": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
-    "PasswordFormat": 0,
-    "ReemingPreferences": 0,
+    "Adgangskodeformat": 0,
+    "Indløsningspræferencer": 0,
     "Fjernkommunikation": 3,
-    "SendTradePeriod": 0
+    "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
     "SteamParentalCode": null,
@@ -654,6 +655,16 @@ Hvis du ikke er sikker på, hvordan du sætter denne ejendom, så lad den være 
 Bemærk venligst, at uanset ovenstående indstillinger ASF vil kun bede om **[Steam community elementer](https://steamcommunity.com/my/inventory/#753_6)** (`appID` på 753, `contextID` af 6), så alle spilelementer, gaver og ligeledes er udelukket fra handelstilbuddet pr. definition.
 
 Standard ASF indstilling er baseret på den mest almindelige brug af bot, med plyndring kun booster pakker og handelskort (herunder folie). Den her definerede egenskab giver dig mulighed for at ændre denne adfærd på en eller anden måde, der tilfredsstiller dig. Husk venligst at alle typer der ikke er defineret ovenfor vil blive vist som `Ukendt` type hvilket er særlig vigtigt, når Ventilen frigiver et nyt Steam-element det vil også blive markeret som `Unknown` af ASF, indtil det er tilføjet her (i den fremtidige udgivelse). Det er derfor, det generelt ikke anbefales at inkludere `Ukendt` type i din `LootableTypes`, medmindre du ved, hvad du laver, og du forstår også, at ASF vil sende hele dit inventar i et handelstilbud, hvis Steam Network bliver brudt igen og rapporterer alle dine varer som `Ukendt`. Mit stærke forslag er ikke at inkludere `Ukendt` type i `LootableTypes`, selv om du forventer at plyndre alt (ellers).
+
+---
+
+### `MachineName`
+
+`streng` type med standardværdi af `null`. ASF vil bruge denne egenskab, når du logger på Steam-netværket, som kan bruges til tilpasning i forhold til, hvordan præcis Steam vil vise ASF maskine og session, e. . ved visning af enheder, der i øjeblikket er logget ind.
+
+ASF giver et par specielle variabler, som du eventuelt kan bruge i din tekst. `{0}` vil blive erstattet af maskinens navn som angivet af dit operativsystem `{1}` vil blive erstattet af ASF's offentlige id, mens `{2}` vil blive erstattet af ASF's version.
+
+Medmindre du ved, hvad du laver, skal du holde det med standardværdien af `null`. I dette tilfælde vil ASF internt beslutte den korrekte værdi, som er `{0} ({1}/{2})` fra i dag.
 
 ---
 

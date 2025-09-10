@@ -415,12 +415,13 @@ De bot-configuratie heeft de volgende structuur:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineNaam": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
     "PasswordFormaat": 0,
-    "RedeemingPreferences": 0,
-    "RemoteCommunicatie": 3,
+    "RuilingVoorkeuren": 0,
+    "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
@@ -431,7 +432,7 @@ De bot-configuratie heeft de volgende structuur:
     "TradeCheckPerie": 60,
     "TradingPreferences": 0,
     "Overdraagbare Types": [1, 3, 5],
-    "UseLoginKey": waar,
+    "UseLoginKeys": waar,
     "UserInterfaceModus": 0,
     "WebProxy": null,
     "WebProxyPassword": null,
@@ -654,6 +655,16 @@ Als u niet zeker weet hoe u deze eigenschap instelt, laat dan staan met de stand
 Houd er rekening mee dat, ongeacht de bovenstaande instellingen, ASF zal alleen vragen naar **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` van 753, `contextID` van 6), dus alle spelitems, geschenken en op vergelijkbare wijze zijn per definitie uitgesloten van het handelsaanbod.
 
 Standaard ASF-instelling is gebaseerd op het meest voorkomende gebruik van de bot, met het plunderen van alleen boosterpakketten, en handelskaarten (inclusief foils). De hier gedefinieerde eigenschap laat u toe om dat gedrag te veranderen op de manier die u tevreden stelt. Houd er rekening mee dat alle types die niet zijn gedefinieerd zullen worden weergegeven als `Onbekend` type, wat vooral belangrijk is wanneer Radiatorkraan nieuwe Steam items uitbrengt, die ook wordt gemarkeerd als `Unknown` door ASF, totdat het hier wordt toegevoegd (in de toekomstige release). Daarom is het over het algemeen niet aanbevolen om `Onbekend` type op te nemen in je `LootableTypes`, tenzij je weet wat je aan het doen bent en je begrijpt ook dat ASF je volledige voorraad in een trade aanbieding zal sturen als Steam netwerk opnieuw gebroken wordt en al je items als `Onbekend` rapporteren. Mijn sterke suggestie is om geen `Onbekend` type in de `LootableTypes`op te nemen, zelfs als je verwacht alles te plunderen (anders).
+
+---
+
+### `MachineNaam`
+
+`string` type met standaard waarde van `nul`. ASF zal deze eigenschap gebruiken bij het inloggen op het Steam netwerk welke gebruikt kan worden voor aanpassingen met betrekking tot hoe Steam precies de ASF-machine en sessie zal weergeven. . bij het weergeven van apparaten die momenteel zijn ingelogd.
+
+ASF biedt een paar speciale variabelen die je optioneel in je tekst kunt gebruiken. `{0}` zal worden vervangen door de naam van de machine zoals voorzien door uw OS, `{1}` zal worden vervangen door ASF's publieke identificatie, terwijl `{2}` wordt vervangen door ASF's versie.
+
+Tenzij je weet wat je aan het doen bent, moet je het houden met de standaardwaarde van `null`. In dit geval beslist ASF intern over de juiste waarde, dat is `{0} ({1}/{2})` vanaf vandaag.
 
 ---
 

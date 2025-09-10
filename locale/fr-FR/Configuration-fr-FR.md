@@ -416,11 +416,12 @@ La configuration du bot a la structure suivante :
     "GamingDeviceType": 1,
     "HeuresUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "Types de correspondance": [5],
-    "Drapeaux Online": 0,
+    "NomMachine": null,
+    "Types Matchable": [5],
+    "OnlineFlags": 0,
     "OnlineStatus": 1,
     "Format du mot de passe": 0,
-    "PréférencesRedeeming": 0,
+    "Préférences": 0,
     "Télécommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -655,6 +656,16 @@ Si vous n'êtes pas sur du réglage de cette propriété, laissez-la à la valeu
 Veuillez noter que quels que soient les paramètres ci-dessus, ASF ne demandera que les éléments **[de la communauté Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` de 753, `contextID` de 6), donc tous les objets du jeu, les cadeaux et les autres sont exclus de l'offre commerciale par définition.
 
 Le paramètre ASF par défaut est basé sur l'utilisation la plus courante du bot, avec des packs de booster de pillage et des cartes de trading (y compris les foils). La propriété définie ici vous permet de modifier ce comportement d'une manière qui vous convient. Veuillez garder à l’esprit que tous les types non définis ci-dessus apparaîtront comme type `Unknown`, ce qui est particulièrement important lorsque Valve publie un nouvel objet Steam, qui sera également marqué comme `Unknown` par ASF, jusqu’à ce qu’il soit ajouté ici (dans une future version). C'est pourquoi, en général, il n'est pas recommandé d'inclure le type `inconnu` dans votre `LootableTypes`, sauf si vous savez ce que vous faites, et vous comprenez également qu'ASF enverra votre inventaire entier dans une offre commerciale si le réseau Steam est cassé à nouveau et signale tous vos éléments comme `Inconnu`. Ma forte suggestion est de ne pas inclure le type `inconnu` dans le `LootableTypes`, même si vous vous attendez à tout ramasser (sinon).
+
+---
+
+### `Nom de la machine`
+
+`chaîne` avec la valeur par défaut `null`. ASF utilisera cette propriété lors de la connexion au réseau Steam, qui peut être utilisé pour la personnalisation en ce qui concerne la façon dont Steam affichera exactement la machine et la session ASF. . lors de l'affichage des périphériques qui sont actuellement connectés.
+
+ASF fournit quelques variables spéciales que vous pouvez éventuellement utiliser dans votre texte. `{0}` sera remplacé par le nom de la machine fournie par votre OS, `{1}` sera remplacé par l'identifiant public de ASF, tandis que `{2}` sera remplacé par la version d'ASF.
+
+À moins que vous ne sachiez ce que vous faites, vous devriez le conserver avec la valeur par défaut de `null`. Dans ce cas, ASF décidera en interne de la valeur appropriée, qui est `{0} ({1}/{2})` à partir d'aujourd'hui.
 
 ---
 

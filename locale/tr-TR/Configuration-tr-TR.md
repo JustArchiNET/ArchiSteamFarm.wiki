@@ -431,6 +431,7 @@ Bot yapılandırması aşağıdaki yapıya sahiptir:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -732,6 +733,20 @@ Varsayılan ASF ayarı, botun en yaygın kullanımına dayanır ve yalnızca tak
 
 
 
+### `MachineName`
+
+Varsayılan değeri `null` olan `string` türü. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in.
+
+ASF, metninizde isteğe bağlı olarak kullanabileceğiniz birkaç özel değişken sunar. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+
+Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
+
+
+
+---
+
+
+
 ### `MatchableTypes`
 
 Varsayılan değeri `5` Steam eşya türünü içeren `ImmutableHashSet<byte>` türü. Bu özellik, `TradingPreferences` içindeki `SteamTradeMatcher` seçeneği etkinleştirildiğinde hangi Steam eşya türlerinin eşleştirilmesine izin verildiğini tanımlar. Türler aşağıda tanımlanmıştır:
@@ -932,7 +947,7 @@ Varsayılan değeri `0` olan `ulong` türü. Bu özellik, botun grup sohbeti de 
 
 ### `SteamParentalCode`
 
-Varsayılan değeri `null` olan `string` türü. Bu özellik, Steam ebeveyn PIN'inizi tanımlar. ASF, buhar ebeveyninin koruduğu kaynaklara erişim gerektirir, bu nedenle bu özelliği kullanırsanız, normal çalışabilmesi için ASF'ye ebeveyn kilidi açma PIN'i sağlamalısınız. `null` varsayılan değeri, bu hesabın kilidini açmak için gereken bir buhar ebeveyn PIN'i olmadığı anlamına gelir ve buhar ebeveyn işlevini kullanmıyorsanız muhtemelen istediğiniz şey budur.
+`string` türünde ve varsayılan değeri `null` olan bir özellik. Bu özellik, Steam ebeveyn PIN'inizi tanımlar. ASF, buhar ebeveyninin koruduğu kaynaklara erişim gerektirir, bu nedenle bu özelliği kullanırsanız, normal çalışabilmesi için ASF'ye ebeveyn kilidi açma PIN'i sağlamalısınız. `null` varsayılan değeri, bu hesabın kilidini açmak için gereken bir buhar ebeveyn PIN'i olmadığı anlamına gelir ve buhar ebeveyn işlevini kullanmıyorsanız muhtemelen istediğiniz şey budur.
 
 Sınırlı durumlarda, ASF geçerli bir Steam ebeveyn kodu da oluşturabilir, ancak bu, aşırı miktarda işletim sistemi kaynağı ve tamamlanması için ek süre gerektirir, başarılı olması garanti edilmez, bu nedenle buna güvenmemeyi öneririz. ASF'nin kullanması için konfigürasyonda geçerli bir `SteamParentalCode` yerine koyun. ASF, PIN'in gerekli olduğunu belirlerse ve kendi başına bir PIN oluşturamazsa, sizden girdi ister.
 
@@ -944,7 +959,7 @@ Sınırlı durumlarda, ASF geçerli bir Steam ebeveyn kodu da oluşturabilir, an
 
 ### `SteamPassword`
 
-Varsayılan değeri `null` olan `string` türü. Bu özellik, Steam parolanızı tanımlar - buhara giriş yapmak için kullandığınız parola. Steam parolanızı buraya tanımlamanın yanı sıra, her ASF başlangıcında yapılandırmaya koymak yerine Steam parolanızı girmek istiyorsanız varsayılan `null` değerini de koruyabilirsiniz. Hassas verileri yapılandırma dosyasına kaydetmek istemiyorsanız bu sizin için yararlı olabilir.
+Varsayılan değeri `null` olan `string` (metin) türü. Bu özellik, Steam parolanızı tanımlar - buhara giriş yapmak için kullandığınız parola. Steam parolanızı buraya tanımlamanın yanı sıra, her ASF başlangıcında yapılandırmaya koymak yerine Steam parolanızı girmek istiyorsanız varsayılan `null` değerini de koruyabilirsiniz. Hassas verileri yapılandırma dosyasına kaydetmek istemiyorsanız bu sizin için yararlı olabilir.
 
 
 
@@ -954,7 +969,7 @@ Varsayılan değeri `null` olan `string` türü. Bu özellik, Steam parolanızı
 
 ### `SteamTradeToken`
 
-`string` türünde ve varsayılan değeri `null` olan bir özellik. Botunuz arkadaş listenizde olduğunda, bot ticaret jetonuyla uğraşmadan size hemen bir ticaret gönderebilir, bu nedenle bu özelliği varsayılan `null` değeriyle bırakabilirsiniz. Ancak botunuzu arkadaş listenizde BULUNDURMAMAYA karar verirseniz, bu botun işlem göndermeyi beklediği kullanıcı olarak bir ticaret jetonu oluşturmanız ve doldurmanız gerekecektir. Başka bir deyişle, bu özellik, **bu** bot örneğinin `SteamUserPermissions` içinde `Master` izniyle tanımlanan hesabın ticaret jetonuyla doldurulmalıdır.
+Varsayılan değeri `null` olan `string` (metin) türü. Botunuz arkadaş listenizde olduğunda, bot ticaret jetonuyla uğraşmadan size hemen bir ticaret gönderebilir, bu nedenle bu özelliği varsayılan `null` değeriyle bırakabilirsiniz. Ancak botunuzu arkadaş listenizde BULUNDURMAMAYA karar verirseniz, bu botun işlem göndermeyi beklediği kullanıcı olarak bir ticaret jetonu oluşturmanız ve doldurmanız gerekecektir. Başka bir deyişle, bu özellik, **bu** bot örneğinin `SteamUserPermissions` içinde `Master` izniyle tanımlanan hesabın ticaret jetonuyla doldurulmalıdır.
 
 Jetonunuzu, `Master` iznine sahip oturum açmış kullanıcı olarak bulmak için **[buraya](https://steamcommunity.com/my/tradeoffers/privacy)** gidin ve ticaret URL'nize bir göz atın. Aradığımız jeton, ticaret URL'nizdeki `&token=` kısmından sonraki 8 karakterden oluşur. Bu 8 karakteri `SteamTradeToken` olarak kopyalayıp buraya koymalısınız. Tüm ticaret URL'sini ve `&token=` kısmını değil, yalnızca jetonun kendisini (8 karakter) ekleyin.
 

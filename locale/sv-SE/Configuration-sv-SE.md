@@ -415,10 +415,11 @@ bot konfigurationen har följande struktur:
     "GamingDeviceType": 1,
     "TimmarUntilCardDrops": 3,
     "LootableTyper": [1, 3, 5],
+    "MachineName": noll,
     "Matchbara typer": [5],
     "OnlineFlaggor": 0,
     "OnlineStatus": 1,
-    "Lösenordsformat": 0,
+    "PasswordFormat": 0,
     "LösningPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
@@ -654,6 +655,16 @@ Om du inte är säker på hur du ställer in denna egenskap, lämna den med stan
 Observera att oavsett inställningarna ovan, ASF kommer endast be om **[Steam-community-objekt](https://steamcommunity.com/my/inventory/#753_6)** (`appID` av 753, `contextID` av 6), så alla spelföremål, gåvor och likaså utesluts från handelserbjudandet per definition.
 
 Standard ASF inställning är baserad på den vanligaste användningen av botten, med plundring endast booster paket och kort handel (inklusive folier). Egenskapen som definieras här kan du ändra detta beteende på vilket sätt som helst som tillfredsställer dig. Tänk på att alla typer som inte är definierade ovan kommer att visas som `Okänd` -typ, vilket är särskilt viktigt när Valve släpper några nya Steam-objekt, som kommer att markeras som `Unknown` av ASF också, tills den har lagts till här (i den framtida utgåvan). Det är därför det i allmänhet inte rekommenderas att inkludera `Okänt` typ i din `LootableTypes`, om du inte vet vad du gör, och du förstår också att ASF kommer att skicka hela ditt lager i ett byteserbjudande om Steam-nätverket bryts igen och rapporterar alla dina objekt som `Okänt`. Mitt starka förslag är att inte inkludera `Okänt` i `LootableTypes`, även om du förväntar dig att plundra allt (annat).
+
+---
+
+### `Maskinnamn`
+
+`sträng` typ med standardvärdet `null`. ASF kommer att använda den här egenskapen när du loggar in på Steam-nätverket, som kan användas för anpassning när det gäller exakt hur Steam kommer att visa ASF maskin och session, e. . när du visar enheter som för närvarande är inloggade.
+
+ASF innehåller några speciella variabler som du kan använda i din text. `{0}` kommer att ersättas av maskinnamn som anges av ditt operativsystem, `{1}` kommer att ersättas av ASF:s publika identifierare, medan `{2}` kommer att ersättas av ASF:s version.
+
+Om du inte vet vad du gör, bör du hålla det med standardvärdet `null`. I detta fall kommer ASF att besluta internt om rätt värde, vilket är `{0} ({1}/{2})` från och med idag.
 
 ---
 

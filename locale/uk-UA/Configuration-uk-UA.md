@@ -403,23 +403,24 @@ If you require proxying internal Steam network communication (CMs) as well, then
 
 ```json
 {
-    "Прийнятні Gifts": false,
-    "Ботбогавіур": 0,
+    "AcceptGifts": false,
+    "BotBehaviour": 0,
     "CompleteTypesToSend": [],
-    "CustomGamePlayedWhileFarming": нуль,
+    "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Увімкнено": false,
+    "Enabled": false,
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
     "GamingDeviceType": 1,
-    "HoursUntilCards": 3,
+    "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
-    "ОнлайнСтан": 1,
-    "Пароль Формату": 0,
-    "Повторити" Налаштування": 0,
+    "OnlineStatus": 1,
+    "PasswordFormat": 0,
+    "RedeemingPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -429,8 +430,8 @@ If you require proxying internal Steam network communication (CMs) as well, then
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
     "TradeCheckPeriod": 60,
-    "Традиції переваги": 0,
-    "Передача потужних типів": [1, 3, 5],
+    "TradingPreferences": 0,
+    "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
@@ -654,6 +655,16 @@ If you're not sure how to set this property, leave it with default value of `1`.
 Будь ласка, зверніть увагу, що незалежно від наведених вище налаштувань, ASF буде запитувати лише **[пунктів Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` з 753, `contextID` із 6), так що всі ігрові предмети, подарунки і так само виключаються з пропозиції торгівлі за визначенням.
 
 Налаштування ASF за замовчуванням базується на найбільш поширеному використанні бота, що лише завантажує пакети і торгівельні картки (включаючи фони). Властивість тут дозволяє змінити цю поведінку будь-яким способом, що задовольняє вас. Please keep in mind that all types not defined above will show as `Unknown` type, which is especially important when Valve releases some new Steam item, that will be marked as `Unknown` by ASF as well, until it's added here (in the future release). That's why in general it's not recommended to include `Unknown` type in your `LootableTypes`, unless you know what you're doing, and you also understand that ASF will send your entire inventory in a trade offer if Steam Network gets broken again and reports all your items as `Unknown`. My strong suggestion is to not include `Unknown` type in the `LootableTypes`, even if you expect to loot everything (else).
+
+---
+
+### `Назва машини`
+
+параметр типу `string` зі значенням за замовчуванням `null`. ASF буде використовувати цей параметр при вході до мережі Steam, які можуть бути використані для налаштування регулярних виразів як саме Steam буде відображати машину ASF і сесію. . Під час відображення пристроїв, що увійшли в систему.
+
+ASF надає кілька спеціальних змінних, які ви можете за бажанням використовувати у вашому тексті. `{0}` буде замінено на ім'я комп'ютера так, як зазначено у ОС, `{1}` буде замінено на публічний ідентифікатор ASF, а `{2}` буде замінено версією ASF.
+
+Якщо ви не знаєте, що робите, вам варто залишити її значення за замовчуванням `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
 
 ---
 

@@ -415,12 +415,13 @@ Konfiguracja bota ma następującą strukturę:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MechableTypes": [5],
+    "MachineName": null,
+    "MatchableTypes": [5]
     "OnlineFlags": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
     "RedeemingPreferences": 0,
-    "Zdalna Komunikacja": 3,
+    "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
@@ -654,6 +655,16 @@ Jeśli nie jesteś pewien, jak ustawić tę właściwość, pozostaw ją z domy�
 Pamiętaj, że niezależnie od powyższych ustawień, ASF zapyta tylko o **[elementy społeczności Steam](https://steamcommunity.com/my/inventory/#753_6)** (`appID` z 753, `contextID` z 6), więc wszystkie przedmioty gry, prezenty i podobne, są z definicji wyłączone z oferty handlowej.
 
 Domyślne ustawienie ASF opiera się na najczęstszym użyciu bota, z wykorzystaniem tylko pakietów wzmacniających oraz kart handlowych (w tym folii). Zdefiniowana tutaj właściwość pozwala na zmianę tego zachowania w jakikolwiek sposób, który Cię satysfakcjonuje. Pamiętaj, że wszystkie typy nie zdefiniowane powyżej będą wyświetlane jako `Nieznany typ` , co jest szczególnie ważne, gdy zawór uwalnia trochę nowego elementu Steam, który zostanie oznaczony jako `Unknown` również przez ASF, dopóki nie zostanie dodany tutaj (w przyszłej wersji). Dlatego zasadniczo nie zaleca się umieszczania `Nieznany typ` w twoim `LootableTypes`, chyba że wiesz, co robisz, i rozumiesz również, że ASF wyśle cały twój ekwipunek w ofercie handlowej, jeśli Steam Network zostanie ponownie zniszczony i zgłosi wszystkie Twoje przedmioty jako `Nieznane`. Moją silną sugestią jest nie uwzględnianie `Unknown` type in the `LootableTypes`, nawet jeśli spodziewasz się wydobyć wszystko (inne).
+
+---
+
+### `Nazwa maszyny`
+
+`string` typ z domyślną wartością `null`. ASF użyje tej właściwości podczas logowania do sieci Steam, który może być używany do dostosowywania w odniesieniu do tego, jak dokładnie Steam wyświetli maszynę ASF i sesję. . podczas wyświetlania aktualnie zalogowanych urządzeń.
+
+ASF dostarcza kilka zmiennych specjalnych, których możesz opcjonalnie użyć w swoim tekście. `{0}` zostanie zastąpiony nazwą maszyny podaną przez system operacyjny, `{1}` zostanie zastąpiony publicznym identyfikatorem ASF, gdy `{2}` zostanie zastąpiony wersją ASF.
+
+Dopóki nie wiesz, co robisz, powinieneś zachować domyślną wartość `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
 
 ---
 

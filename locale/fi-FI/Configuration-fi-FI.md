@@ -415,11 +415,12 @@ Botti configissa on seuraava rakenne:
     "GamingDeviceType": 1,
     "TuntiUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "MatchableTypes": [5],
+    "Koneenimi": null,
+    "MatchableTypes": [5]
     "OnlineFlags": 0,
     "OnlineStatus": 1,
-    "PasswordForma": 0,
-    "RedeemingPreferences": 0,
+    "PasswordFormat": 0,
+    "LunastaminenAsetukset": 0,
     "Etäviestintä": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
@@ -654,6 +655,16 @@ Jos et ole varma kuinka asettaa tämän ominaisuuden, jätä se oletusarvoon `1`
 Huomaa, että riippumatta yllä olevista asetuksista ASF pyytää vain **[Steam-yhteisön kohteita](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `kontekstID` of 6), joten kaikki peliesineet, lahjat ja niin ikään eivät kuulu kauppatarjouksen määritelmän mukaan.
 
 Oletus ASF asetus perustuu yleisimpään käyttöön bot, jossa ryöstää vain booster paketteja, ja kaupankäynnin kortteja (mukaan lukien folio). Tässä määritelty ominaisuus antaa sinulle mahdollisuuden muuttaa tuota käyttäytymistä millä tahansa tavalla, joka tyydyttää sinua. Muista, että kaikki tyypit, joita ei ole määritelty edellä, näytetään `Tuntematon` tyyppinä, mikä on erityisen tärkeää, kun Valve vapauttaa joitakin uusia Steam-kohteita, että merkitään `Tuntematon` ASF samoin, kunnes se on lisätty tähän (tulevaisuudessa julkaisu). Siksi yleensä ei ole suositeltavaa sisällyttää `Tuntematon` tyyppi `LootableTypes`, ellet tiedä mitä olet tekemässä, ja ymmärrät myös, että ASF lähettää koko tavaraluettelosi kauppatarjouksessa, jos Steam Network hajoaa uudelleen ja raportoi kaikki tavarasi `Tuntematon`. Minun vahva ehdotukseni ei ole sisällyttää `Tuntematon` tyyppi `LootableTypes`, vaikka odotat ryöstää kaikki (muu).
+
+---
+
+### `Konenimi`
+
+`merkkijono` jonka oletusarvo on `null`. ASF käyttää tätä ominaisuutta kirjautuessaan Steamin verkkoon, jota voidaan käyttää räätälöinnin suhteen miten tarkalleen Steam näyttää ASF kone ja istunto, e. . kun näytetään laitteita, jotka ovat tällä hetkellä kirjautuneet sisään.
+
+ASF tarjoaa muutamia erityisiä muuttujia, joita voit halutessasi käyttää tekstissäsi. `{0}` korvataan koneen nimellä käyttöjärjestelmäsi mukaisesti, `{1}` korvataan ASF:n julkisella tunnisteella, kun taas `{2}` korvataan ASF:n versiolla.
+
+Ellet tiedä mitä olet tekemässä, sinun pitäisi pitää se oletusarvo `null`. Tässä tapauksessa ASF päättää sisäisesti asianmukaisesta arvosta, joka on `{0} ({1}/{2})` tästä päivästä alkaen.
 
 ---
 

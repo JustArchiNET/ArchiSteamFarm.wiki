@@ -408,14 +408,15 @@ Konfigurace bota má následující strukturu:
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Povoleno": false,
+    "Enabled": false,
     "FarmingOrders": [],
-    "Předvolby zemědělství": 0,
-    "Herní PlayedWhileIdle": [],
+    "FarmingPreferences": 0,
+    "GamesPlayedWhileIdle": [],
     "GamingDeviceType": 1,
-    "HodinaUntilCardDrops": 3,
+    "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
-    "Typy Matchable": [5],
+    "MachineName": null,
+    "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
@@ -429,8 +430,8 @@ Konfigurace bota má následující strukturu:
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
     "TradeCheckPeriod": 60,
-    "Předvolby obchodování": 0,
-    "Převoditelné Types": [1, 3, 5],
+    "TradingPreferences": 0,
+    "TransferableTypes": [1, 3, 5],
     "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
@@ -654,6 +655,16 @@ Pokud si nejste jisti, jak nastavit tuto vlastnost, nechte ji výchozí hodnotou
 Vezměte prosím na vědomí, že bez ohledu na výše uvedené nastavení. ASF se zeptá pouze na **[Steam komunitní položky](https://steamcommunity.com/my/inventory/#753_6)** (`appID` z 753, `kontextID` z 6) takže všechny herní předměty, dárky a podobně, jsou z obchodní nabídky vyloučeny podle definice.
 
 Výchozí ASF nastavení je založeno na nejběžnějším používání bota, s lootováním balíčků pouze booster a obchodních karet (včetně fólií). Zde definovaná vlastnost vám umožňuje změnit toto chování jakýmkoli způsobem, který vám vyhovuje. Mějte prosím na paměti, že všechny typy nedefinované výše budou zobrazeny jako `Neznámý` typ. což je zvláště důležité, když Valve uvolní nějakou novou Steam položku, který bude také označen jako `Neznámý` ASF, dokud nebude přidán zde (v budoucí verzi). To je důvod, proč obecně není doporučeno zahrnout `Neznámý` typ do `LootableTypy`, pokud nevíte, co děláte, a také chápete, že ASF odešle celý váš inventář v obchodní nabídce, pokud Steam Network znovu rozbije a nahlásí všechny vaše předměty jako `Neznámý`. Můj silný návrh je nezahrnout `Neznámý` typ do `LootableTypy`, i když očekáváte, že vše (jinak).
+
+---
+
+### `Jméno stroje`
+
+Typ `string` s výchozí hodnotou `null`. ASF použije tuto vlastnost při přihlášení do sítě Steam, které lze použít pro přizpůsobení s ohledem na to, jak přesně bude Steam zobrazovat ASF stroj a relaci. . při zobrazování zařízení, která jsou aktuálně přihlášena.
+
+ASF poskytuje několik speciálních proměnných, které můžete volitelně použít ve svém textu. `{0}` bude nahrazeno názvem stroje poskytnutým vaším OS, `{1}` bude nahrazeno veřejným identifikátorem ASF, zatímco `{2}` bude nahrazeno verzí ASF.
+
+Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `null`. V tomto případě bude ASF interně rozhodovat o správné hodnotě, která je `{0} ({1}/{2})` od dneška.
 
 ---
 

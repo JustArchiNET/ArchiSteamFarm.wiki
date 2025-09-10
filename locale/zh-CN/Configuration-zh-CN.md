@@ -415,6 +415,7 @@ ASF 的更新过程会完全更新 ASF 使用的目录结构，但不包括您�
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -654,6 +655,16 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 请注意，无论如何设置上述选项，ASF 都只会处理 [**Steam 社区物品**](https://steamcommunity.com/my/inventory/#753_6)（`appID` 为 753，`contextID` 为 6），所以所有的游戏物品、礼物等都会被排除在交易报价之外。
 
 默认值的设定基于机器人的最常见用法，即仅仅拾取补充包和集换式卡牌（包括闪亮卡牌）。 您可以更改此属性，将机器人的行为调整至令您满意。 请记住，上表未定义的所有类型都会显示为 `Unknown`，特别是在 Valve 发布一些新 Steam 物品时，ASF 也会将它们标记为 `Unknown`，直到它们（在未来版本中）被添加到这个表格中。 这也是为何一般不建议在 `LootableTypes` 中包含 `Unknown` 类型，除非您了解您正在做什么，并且明白如果 Steam 网络出现故障，将所有物品当作 `Unknown`，ASF 将会在交易报价中发送整个库存内的物品。 我强烈建议，即使您希望拾取所有（其他）类型的物品，也不要在 `LootableTypes` 中包含 `Unknown`。
+
+---
+
+### `MachineName`
+
+这是一个默认值为 `null` 的 `string` 类型属性。 当登录 Steam 网络时，ASF 会使用此属性，这可以用来自定义 Steam 如何显示 ASF 所在设备和会话，例如，显示当前登录的设备。
+
+ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 将会被您操作系统提供的计算机名替换。 `{1}` 将会被 ASF 公开标识符替换， `{2}` 将会被 ASF 版本替换。
+
+除非您了解自己在做什么，否则请将其保留为默认值 `null`。 在这种情况下，ASF 会在内部设定正确的值，当前这一值为 `{0} ({1}/{2})`。
 
 ---
 

@@ -415,6 +415,7 @@ TEH BOT CONFIG HAS FOLLOWIN STRUCCHUR:
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
     "LootableTypes": [1, 3, 5],
+    "MachineName": null,
     "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
@@ -654,6 +655,16 @@ IF URE NOT SURE HOW 2 SET DIS PROPERTY, LEEF IT WIF DEFAULT VALUE OV `1`.
 PLZ NOWT DAT REGARDLES OV TEH SETTINGS ABOOV, ASF WILL ONLY ASK 4 **[STEAM COMMUNITY ITEMS](https://steamcommunity.com/my/inventory/#753_6)** (`appID` OV 753,`contextID` OV 6), SO ALL GAME ITEMS, GIFTS AN LIKEWIZE, R EXCLUDD FRUM TEH TRADE OFFR BY DEFINISHUN.
 
 DEFAULT ASF SETTIN IZ BASD ON TEH MOST COMMON USAGE OV TEH BOT, WIF LOOTIN ONLY BOOSTR PACKZ, AN TRADIN CARDZ (INCLUDIN FOILS). TEH PROPERTY DEFIND HER ALLOWS U 2 ALTR DAT BEHAVIOUR IN WHATEVR WAI DAT SATISFIEZ U. PLZ KEEP IN MIND DAT ALL TYPEZ NOT DEFIND ABOOV WILL SHOW AS `Unknown` TYPE, WHICH IZ ESPECIALLY IMPORTANT WHEN VALVE RELEASEZ SUM NEW STEAM ITEM, DAT WILL BE MARKD AS `Unknown` BY ASF AS WELL, TIL IZ ADDD HER (IN DA FUCHUR RELEASE). THAZ Y IN GENERAL IZ NOT RECOMMENDD 2 INCLUDE `Unknown` TYPE IN UR `LootableTypes`, UNLES U KNOE WUT URE DOIN, AN U ALSO UNDERSTAND DAT ASF WILL SEND UR ENTIRE INVENTORY IN TRADE OFFR IF STEAM NETWORK GETS BROKD AGAIN AN REPORTS ALL UR ITEMS AS `Unknown`. MAH STRONG SUGGESHUN IZ 2 NOT INCLUDE `Unknown` TYPE IN DA `LootableTypes`, EVEN IF U EXPECT 2 LOOT EVRYTHIN (ELSE).
+
+---
+
+### `MachineName`
+
+`string` TYPE WIF DEFAULT VALUE OV `null`. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in.
+
+ASF PROVIDEZ FEW SPESHUL VARIABLEZ DAT U CAN OPSHUNALLY USE IN UR TEXT. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+
+Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
 
 ---
 
