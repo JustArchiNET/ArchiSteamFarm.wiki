@@ -403,36 +403,36 @@ Die Bot-Konfiguration hat folgende Struktur:
 
 ```json
 {
-    "AcceptGifts": falsch,
+    "AcceptGifts": false,
     "BotBehaviour": 0,
     "CompleteTypesToSend": [],
     "CustomGamePlayedWhileFarming": null,
     "CustomGamePlayedWhileIdle": null,
-    "Aktiviert": falsch,
+    "Enabled": false,
     "FarmingOrders": [],
     "FarmingPreferences": 0,
     "GamesPlayedWhileIdle": [],
     "GamingDeviceType": 1,
     "HoursUntilCardDrops": 3,
-    "LootableTypen": [1, 3, 5],
-    "Maschinenname": null,
-    "MatchableTypen": [5],
+    "LootableTypes": [1, 3, 5],
+    "MachineName": null,
+    "MatchableTypes": [5],
     "OnlineFlags": 0,
     "OnlineStatus": 1,
     "PasswordFormat": 0,
-    "Einlösen Präferenzen": 0,
+    "RedeemingPreferences": 0,
     "RemoteCommunication": 3,
     "SendTradePeriod": 0,
     "SteamLogin": null,
     "SteamMasterClanID": 0,
     "SteamParentalCode": null,
-    "SteamPasswort": null,
+    "SteamPassword": null,
     "SteamTradeToken": null,
     "SteamUserPermissions": {},
-    "TradeCheckZeit": 60,
+    "TradeCheckPeriod": 60,
     "TradingPreferences": 0,
-    "TransferableTypen": [1, 3, 5],
-    "UseLoginKeys": true
+    "TransferableTypes": [1, 3, 5],
+    "UseLoginKeys": true,
     "UserInterfaceMode": 0,
     "WebProxy": null,
     "WebProxyPassword": null,
@@ -658,7 +658,7 @@ Die Standard-ASF-Einstellung basiert auf der gebräuchlichsten Verwendung des Bo
 
 ---
 
-### `Maschinenname`
+### `MachineName`
 
 Typ `string` mit dem Standardwert `null`. ASF verwendet diese Eigenschaft, wenn du dich im Steam Netzwerk einloggst die für die Anpassung verwendet werden kann, um zu sehen, wie genau Steam die ASF Maschine und Session anzeigt, z. , wenn Geräte angezeigt werden, die derzeit angemeldet sind.
 
