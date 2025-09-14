@@ -4,7 +4,7 @@
 
 Το ASF είναι ένα εργαλείο τροφοδοσίας με Steam, το οποίο σας επιτρέπει να αυτοματοποιήσετε ορισμένες δραστηριότητες και να διαχειριστείτε ταυτόχρονα πολλούς από τους λογαριασμούς Steam σας.
 
-Ενώ είναι πρωταρχικός σκοπός ήταν και παραμένει η γεωργία κάρτες Steam, σήμερα μπορεί να κάνει πολλά περισσότερα για εσάς, όπως:
+Ενώ πρωταρχικός της σκοπός ήταν και παραμένει η γεωργία κάρτες Steam, σήμερα μπορεί να κάνει πολλά περισσότερα για εσάς, όπως:
 - Διεκδικώντας δωρεάν άδειες και σημεία Steam καταστήματος, μέσω `addlicense` και `εξαργυρώνει πόντους` **[εντολές](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 - Αποδοχή επιβεβαιώσεων και κωδικών δημιουργίας 2FA, μέσω ενότητας **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
 - Παθητικά ή ενεργά λαμβάνοντας μέρος σε συναλλαγές 1:1 STM για να ολοκληρώσετε τα σετ Steam σας (μπάντες), μέσω **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** και **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** ιδιότητες διαμόρφωσης.

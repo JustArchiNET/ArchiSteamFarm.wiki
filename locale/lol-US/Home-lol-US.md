@@ -4,7 +4,7 @@ WELCOM 2 ASF WIKI. U CAN CHANGE TEH WIKI LANGUAGE BY CLICKIN TEH APPROPRIATE FLA
 
 ASF IZ STEAM POWR TOOL, WHICH ALLOWS U 2 AUTOMATE CERTAIN ACTIVITIEZ AN OTHERWIZE MANAGE LOTZ DA OV UR STEAM ACCOUNTS AT TEH SAME TIEM.
 
-WHILE IZ PRIMARY PURPOSE WUZ AN REMAINS FARMIN STEAM TRADIN CARDZ, NOWADAIS IT CAN DO MUTCH MOAR 4 U, SUCH AS:
+While its primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
 - CLAIMIN FREE LICENSEZ AN STEAM POINTS SHOP ITEMS, THRU `addlicense` AN `redeempoints` **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**.
 - ACCEPTIN 2FA CONFIRMASHUNS AN GENERATIN CODEZ, THRU **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-lol-US)** MODULE.
 - PASIVELY OR ACTIVELY TAKIN PART IN 1:1 STM TRADIN IN ORDR 2 FINISH UR STEAM SETS (BADGEZ), THRU **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** AN **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US#tradingpreferences)** CONFIGURASHUN PROPERTIEZ.

@@ -4,7 +4,7 @@ Velkommen til ASF wiki. Du kan ændre wiki-sproget ved at klikke på det relevan
 
 ASF er et Steam-strømværktøj, som giver dig mulighed for at automatisere visse aktiviteter og ellers administrere mange af dine Steam-konti på samme tid.
 
-Mens det primære formål var og forbliver landbrug Steam-handelskort, kan det i dag gøre meget mere for dig, såsom:
+Mens dens primære formål var og forbliver landbrug Steam-handelskort, kan det i dag gøre meget mere for dig, såsom:
 - Gør krav på gratis licenser og Steam-point shop elementer via `addlicense` og `indløse` **[kommandoer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 - Accepterer 2FA-bekræftelser og genererer koder via modulet **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
 - Passivt eller aktivt at deltage i 1:1 STM-handel for at færdiggøre dine Steam-sæt (badges), gennem **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** og **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** konfigurationsegenskaber.

@@ -4,7 +4,7 @@ Bun venit la ASF wiki. Puteți schimba limba wiki făcând clic pe pictograma de
 
 ASF este un instrument de putere Steam, care îți permite să automatizezi anumite activități și altfel să gestionezi multe dintre conturile tale de Steam în același timp.
 
-Deşi scopul principal a fost şi rămâne cardurile de comerţ cu Steam, în prezent acesta poate face mult mai multe pentru voi, cum ar fi:
+Deşi scopul său principal a fost şi rămâne cardurile comerciale cu aburi, în prezent acesta poate face mult mai multe pentru dumneavoastră, cum ar fi:
 - Solicitarea licenţelor gratuite şi a obiectelor din magazinul de puncte Steam prin intermediul `addlicence` şi `reempoints` **[comenzi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 - Acceptarea confirmărilor 2FA și generarea codurilor, prin modulul **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
 - Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.

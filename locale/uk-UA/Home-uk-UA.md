@@ -4,7 +4,7 @@
 
 ASF це інструмент для живлення Steam, який дозволяє автоматизувати певні види діяльності, інакше керувати вашими акаунтами Steam одночасно.
 
-Поки вона є основною метою і залишається фермерською торговою карткою в Steam, в даний час вона може зробити для вас набагато більше таких як:
+Хоча його основна мета була і залишається землеробством торгових карт, у наш час він може зробити набагато більше для вас, таких як:
 - Твердження вільних ліцензій і предмети магазину Steam за допомогою `addlicense` та `отримати бали` **[команди](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 - Accepting 2FA confirmations and generating codes, through **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** module.
 - Passively or actively taking part in 1:1 STM trading in order to finish your Steam sets (badges), through **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** configuration properties.

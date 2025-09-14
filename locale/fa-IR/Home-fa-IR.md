@@ -4,7 +4,7 @@
 
 برنامه ی ASF یک ابزار قدرتی برای استیم است که به شما اجاره می دهد کار های مختلفی را به صورت اتومات انجام دهید و تعداد بالایی از اکانت های استیم خود را همزمان مدیریت کنید.
 
-با این حال که هدف اصلی برنامه فارم کردن تریدینگ کارت های استیم بوده و خواهد بود، امروزه می تواند کار های بیشتری برای شما انجام دهد، مانند:
+While its primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
 - کلیم کردن لایسنس ها و ایتم های پوینت شاپ رایگان در استیم از طریق `addlicense` و `redeempoints` به صورت **[دستورات](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 - قبول کردن تأیید های دومرحله ای و تولید کردن کد ها از طریق ماژول **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**.
 - منفعلانه یا فعالانه در مبادله ی تریدینگ کارت ها برای کامل کردن ست ها(بج ها)ی استیم شما، از طریق **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** و **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** به صورت مقادیر قابل تنظیم.
