@@ -4,7 +4,7 @@ Bienvenido a la wiki de ASF. Puedes cambiar el idioma de la wiki haciendo clic e
 
 ASF es una herramienta poderosa para Steam, que te permite automatizar ciertas actividades y administrar muchas de tus cuentas de Steam al mismo tiempo.
 
-Si bien su principal propósito era y sigue siendo la cría de cartas de intercambio de Steam, hoy en día puede hacer mucho más por ti, tales como:
+Aunque su propósito principal era y sigue siendo recolectar cromos de Steam, hoy en día puede hacer mucho más, por ejemplo:
 - Obtener licencias gratuitas y artículos de la tienda de puntos de Steam, a través de los **[comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-es-ES)** `addlicense` y `redeempoints`.
 - Aceptar confirmaciones 2FA y generar códigos, a través del módulo **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-es-ES)**
 - Participar activa o pasivamente en intercambios 1:1 STM para completar tus sets de Steam (insignias), a través de las propiedades de configuración **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#tradingpreferences)** y **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES#tradingpreferences)**.
