@@ -607,16 +607,16 @@ Tipo `ImmutableHashSet<uint>` con valor predeterminado estando vacío. Si ASF no
 
 ---
 
-### `Tipo de dispositivo`
+### `GamingDeviceType`
 
 Tipo `ushort` con valor predeterminado de `1`. Esta propiedad puede habilitar algunas características en línea adicionales en la plataforma de Steam, y se define a continuación:
 
-| Valor | Nombre          | Descripción                    |
-| ----- | --------------- | ------------------------------ |
-| 1     | PC estándar     | Sin modo especial, por defecto |
-| 544   | Baraja de vapor | Se presenta como Steam Deck    |
+| Valor | Nombre     | Descripción                       |
+| ----- | ---------- | --------------------------------- |
+| 1     | StandardPC | Sin modo especial, predeterminado |
+| 544   | SteamDeck  | Se presenta como Steam Deck       |
 
-El tipo `EGamingDeviceType` subyacente en el que esta propiedad está basada incluye más valores disponibles. Sin embargo, hasta el día de hoy no tienen absolutamente ningún efecto, por lo que fueron recortados para su visibilidad.
+El tipo `EGamingDeviceType` subyacente en el que se basa esta propiedad incluye más banderas disponibles, sin embargo, hasta donde sabemos no tienen ningún efecto actualmente, por lo que fueron omitidas.
 
 Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `1`.
 
@@ -658,13 +658,13 @@ La configuración por defecto de ASF está basada en el uso más común de un bo
 
 ---
 
-### `Nombre de máquina`
+### `MachineName`
 
-Tipo `string` con valor predeterminado de `null`. ASF utilizará esta propiedad al iniciar sesión en la red de Steam, que puede ser usado para personalizar en cuanto a cómo exactamente Steam mostrará la máquina y sesión ASF. . al mostrar los dispositivos que están conectados actualmente.
+Tipo `string` con valor predeterminado de `null`. ASF utilizará esta propiedad al iniciar sesión en la red de Steam, que puede ser usado para personalizar cómo exactamente Steam mostrará la máquina y sesión de ASF, por ejemplo, al mostrar los dispositivos que están conectados actualmente.
 
 ASF proporciona algunas variables especiales que puedes usar opcionalmente en tu texto. `{0}` será reemplazado por el nombre de la máquina según sea proporcionado por tu sistema operativo, `{1}` será reemplazado por el identificador público de ASF, y `{2}` será reemplazado por la versión de ASF.
 
-A menos que sepas lo que estás haciendo, deberías mantenerlo con el valor predeterminado de `null`. En este caso, ASF decidirá internamente sobre el valor adecuado, que es `{0} ({1}/{2})` a partir de hoy.
+A menos que sepas lo que estás haciendo, deberías mantenerlo con el valor predeterminado de `null`. En este caso, ASF decidirá internamente sobre el valor adecuado, que es `{0} ({1}/{2})`.
 
 ---
 
@@ -704,15 +704,15 @@ A menos que sepas lo que haces, deberías dejarlo con el valor predeterminado de
 
 Tipo `ushort flags` con valor predeterminado de `0`. Esta propiedad funciona como suplemento de **[`OnlineStatus`](#onlinestatus)** y especifica características adicionales de presencia en línea anunciadas a la red de Steam. Requiere que **[`OnlineStatus`](#onlinestatus)** esté configurado a otro que no sea `Offline`, y se define a continuación:
 
-| Valor | Nombre            | Descripción                                           |
-| ----- | ----------------- | ----------------------------------------------------- |
-| 0     | None              | Sin presencia en línea especial, por defecto          |
-| 2     | InJoinableGame    | El cliente está en juego suscribible                  |
-| 8     | Reproducir juntos | El cliente está usando la sesión de juego a distancia |
-| 256   | ClientTypeWeb     | El cliente está usando la interfaz web                |
-| 512   | ClientTypeMobile  | El cliente está usando la aplicación móvil            |
-| 1024  | ClientTypeTenfoot | El cliente está usando Big Picture                    |
-| 2048  | ClientTypeVR      | El cliente está usando un casco de realidad virtual   |
+| Valor | Nombre             | Descripción                                               |
+| ----- | ------------------ | --------------------------------------------------------- |
+| 0     | None               | Sin presencia en línea especial, por defecto              |
+| 2     | InJoinableGame     | El cliente está en un juego al que es posible unirse      |
+| 8     | RemotePlayTogether | El cliente está usando una sesión de Remote Play Together |
+| 256   | ClientTypeWeb      | El cliente está usando la interfaz web                    |
+| 512   | ClientTypeMobile   | El cliente está usando la aplicación móvil                |
+| 1024  | ClientTypeTenfoot  | El cliente está usando Big Picture                        |
+| 2048  | ClientTypeVR       | El cliente está usando un casco de realidad virtual       |
 
 Ten en cuenta que esta propiedad es de campo `flags`, por lo tanto es posible elegir cualquier combinación de valores disponibles. Revisa **[mapeo de json](#mapeo-json)** si quieres aprender más. No habilitar ninguna bandera es equivalente a la opción `None`.
 
@@ -943,7 +943,7 @@ Tipo `byte` con valor predeterminado de `0`. Esta propiedad especifica el modo d
 | `3`   | Web        | Sesión en navegador web            |
 | `5`   | MobileChat | Aplicación móvil del chat de Steam |
 
-El tipo `EUIMode` subyacente en el que esta propiedad está basada incluye más valores disponibles, sin embargo, a lo mejor de nuestros conocimientos no tienen ningún efecto a partir de hoy, por lo tanto fueron recortados para su visibilidad. Además, podría estar interesado en comprobar `GamingDeviceType`, ya que algunas características adicionales están habilitadas allí.
+El tipo `EUIMode` subyacente en el que se basa esta propiedad incluye más banderas disponibles, sin embargo, hasta donde sabemos no tienen ningún efecto actualmente, por lo que fueron omitidas. Además, podría interesarte revisar `GamingDeviceType`, ya que algunas características adicionales están habilitadas allí.
 
 Si no estás seguro de cómo establecer esta propiedad, déjala con su valor predeterminado de `0`.
 
@@ -951,7 +951,7 @@ Si no estás seguro de cómo establecer esta propiedad, déjala con su valor pre
 
 ### `WebProxy`
 
-Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que se utilizará para la comunicación interna específica del bot, especialmente para servicios como `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Si no se establece, en su lugar ASF usará la configuración global `WebProxy` especificada anteriormente. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
+Tipo `string` con valor predeterminado de `null`. Esta propiedad define una dirección proxy web que se utilizará para la comunicación http interna específica del bot, especialmente para servicios como `api.steampowered.com`, `steamcommunity.com` y `store.steampowered.com`. Si no se establece, en su lugar ASF usará la configuración global `WebProxy` especificada anteriormente. Hacer proxy a las solicitudes de ASF puede ser especialmente útil para evadir varios tipos de cortafuegos, especialmente el gran cortafuegos en China.
 
 Esta propiedad está definida como una cadena uri:
 
@@ -1015,9 +1015,9 @@ Aparte de los archivos de configuración, ASF también usa el directorio `config
 
 `BotName.db` es la base de datos de una determinada instancia de bot. Este archivo se utiliza para almacenar información crucial sobre una determinada instancia de bot en almacenamiento persistente, como claves de acceso o ASF 2FA. **No debes editar este archivo**.
 
-`BotName.keys` es un archivo especial que puede ser utilizado para importar claves en **[juegos en segundo plano canjean](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. No es obligatorio y no se genera, pero ASF lo reconoce. Este archivo se elimina automáticamente después de que las claves son importadas exitosamente.
+`BotName.keys` es un archivo especial que puede usarse para importar claves al **[activador de juegos en segundo plano](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-es-ES)**. No es obligatorio y no se genera, pero ASF lo reconoce. Este archivo se elimina automáticamente después de que las claves son importadas exitosamente.
 
-`BotName.maFile` es un archivo especial que puede ser usado para importar **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. No es obligatorio y no se genera, pero ASF lo reconoce si tu `BotName` todavía no usa ASF 2FA. Este archivo se elimina automáticamente después de que ASF 2FA es importado exitosamente.
+`BotName.maFile` es un archivo especial que puede usarse para importar **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-es-ES)**. No es obligatorio y no se genera, pero ASF lo reconoce si tu `BotName` todavía no usa ASF 2FA. Este archivo se elimina automáticamente después de que ASF 2FA es importado exitosamente.
 
 ---
 
@@ -1025,7 +1025,7 @@ Aparte de los archivos de configuración, ASF también usa el directorio `config
 
 Cada propiedad de configuración tiene su tipo. El tipo de la propiedad define los valores que son válidos para esta. Solo puedes usar valores que sean válidos para un determinado tipo - si usas un valor inválido, ASF no será capaz de analizar tu configuración.
 
-**Recomendamos fuertemente usar ConfigGenerator para generar las configuraciones** - maneja por ti la mayoría de las cosas de bajo nivel (como validación de los tipos), para que solo tengas que introducir los valores apropiados, y no tengas que entender los tipos de variables especificados a continuación. Esta sección es principalmente para las personas que generan/editan las configuraciones manualmente, para que sepan qué valores pueden usar.
+**Recomendamos usar ConfigGenerator para generar configuraciones** - se encarga de la mayoría de cosas básicas (como la validación de los tipos), para que solo tengas que introducir los valores correctos, y tampoco tengas que entender los tipos de variables especificados a continuación. Esta sección es principalmente para las personas que generan/editan las configuraciones manualmente, para que sepan qué valores pueden usar.
 
 Los tipos usados por ASF son tipos nativos de C#, y se describen a continuación:
 
@@ -1055,7 +1055,7 @@ Ejemplo: `"WebLimiterDelay": 300`
 
 `ulong` - tipo entero largo sin signo, solo acepta números enteros desde `0` hasta `18446744073709551615` (inclusive).
 
-Ejemplo: `"SteamMasterClanID": 103582791440160998`
+Example: `"SteamMasterClanID": 103582791440160998`
 
 ---
 
@@ -1077,19 +1077,19 @@ Ejemplo para `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ---
 
-`ImmutableHashSet<valueType>` - Colección inmutable (set) de valores únicos en `valueType` dado. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `HashSet` para indicar que una propiedad determinada solo tiene sentido para valores únicos y que su orden no importa, por lo tanto, intencionalmente ignorará cualquier posible duplicado durante el análisis (si por alguna razón los proporcionas).
+`ImmutableHashSet<valueType>` - Colección (conjunto) inmutable de valores únicos en determinado `valueType`. En JSON, está definido como una matriz de elementos en determinado `valueType`. ASF usa `HashSet` para indicar que una propiedad determinada solo tiene sentido para valores únicos y que su orden no importa, por lo tanto, intencionalmente ignorará cualquier posible duplicado durante el análisis (si por alguna razón los proporcionas).
 
 Ejemplo para `ImmutableHashSet<uint>`: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` - Diccionario inmutable (mapa) que mapea una clave única especificada en su `keyType`, para el valor especificado en su `valueType`. En JSON, está definida como un objeto con pares clave-valor. Ten en cuenta que `keyType` siempre va entre comillas en este caso, incluso si es un tipo de valor, tal como `ulong`. También existe un requisito estricto de que la clave sea única en el mapa, esta vez también impuesto por JSON.
+`ImmutableDictionary<keyType, valueType>` - Diccionario (mapa) inmutable que mapea una clave única especificada en su `keyType`, al valor especificado en su `valueType`. En JSON, está definido como un objeto con pares clave-valor. Ten en cuenta que `keyType` siempre va entre comillas en este caso, incluso si es un tipo de valor, tal como `ulong`. También existe un requisito estricto de que la clave sea única en el mapa, también impuesto por JSON.
 
 Ejemplo para `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
 ---
 
-`flags` - Los atributos de bandera combinan varias propiedades diferentes en un valor final aplicando operaciones bit a bit. Esto permite elegir cualquier combinación posible de diferentes valores permitidos al mismo tiempo. El valor final es el resultado de la suma de los valores de todas las opciones habilitadas.
+`flags` - Los atributos de bandera combinan varias propiedades diferentes en un valor final aplicando operaciones de bits. Esto permite elegir cualquier combinación posible de diferentes valores permitidos al mismo tiempo. El valor final es el resultado de la suma de los valores de todas las opciones habilitadas.
 
 Por ejemplo, dados los siguientes valores:
 
@@ -1128,7 +1128,7 @@ Es de prioridad alta para ASF permanecer compatible con configuraciones antiguas
 
 Recomendamos limitar las propiedades de configuración definidas solo a aquellas que quieres cambiar, ya que de esta manera automáticamente se adquieren los valores por defecto para todas las demás, no solo manteniendo limpia tu configuración sino además aumentando la compatibilidad en caso de que decidamos cambiar el valor por defecto de una propiedad que no quieras establecer explícitamente tú mismo (por ejemplo, `WebLimiterDelay`).
 
-Debido a lo anterior, ASF automáticamente migrará/optimizará tus configuraciones dándoles formato y eliminando los campos que tengan el valor predeterminado. Puedes desactivar este comportamiento con `--no-config-migrate` **[argumento de línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** si tienes una razón específica. por ejemplo, estás proporcionando archivos de sólo lectura y no quieres que ASF los modifique.
+Debido a lo anterior, ASF automáticamente migrará/optimizará tus configuraciones dándoles formato y eliminando los campos que tengan el valor predeterminado. Puedes desactivar este comportamiento con el **[argumento de la línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-es-ES#argumentos)** `--no-config-migrate` si tienes una razón específica, por ejemplo, si estás proporcionando archivos de configuración de solo lectura y no deseas que ASF los modifique.
 
 ---
 
@@ -1144,4 +1144,4 @@ Todo lo anterior es transparente y se hará automáticamente sin necesidad de re
 
 Además, ASF también se reiniciará a sí mismo (si `AutoRestart` lo permite) si modificas el archivo de configuración principal de ASF `ASF.json`. Del mismo modo, el programa se cerrará si eliminas o renombras este archivo.
 
-Puedes desactivar este comportamiento con `--no-config-watch` **[argumento de línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** si tienes una razón específica. por ejemplo no quieres que ASF reaccione a los cambios de archivo en la carpeta `config`.
+Puedes desactivar este comportamiento con el **[argumento de la línea de comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-es-ES#argumentos)** `--no-config-watch` si tienes una razón específica, por ejemplo, si no deseas que ASF reaccione a cambios de archivos en la carpeta `config`.

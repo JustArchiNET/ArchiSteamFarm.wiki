@@ -46,7 +46,7 @@ Actualmente es la forma más segura que ofrece ASF para cifrar la contraseña, y
 
 Almacenamiento basado en la memoria definido como `ECryptoMethod` de `3`. ASF leerá la contraseña de la variable de entorno con el nombre especificado en el campo de contraseña (por ejemplo, `SteamPassword`). Por ejemplo, establecer `SteamPassword` a `ASF_PASSWORD_MYACCOUNT` y `PasswordFormat` a `3` causará que ASF evalúe la variable de entorno `${ASF_PASSWORD_MYACCOUNT}` y usará como contraseña de la cuenta lo que esté asignado a dicha variable.
 
-Recuerde asegurarse de que las variables de entorno del proceso ASF no sean accesibles por los usuarios no autorizados. ya que esto derriba todo el propósito de utilizar este método.
+Recuerda asegurarte de que las variables de entorno del proceso ASF no sean accesibles por usuarios no autorizados, ya que esto frustra todo el propósito de utilizar este método.
 
 ---
 
