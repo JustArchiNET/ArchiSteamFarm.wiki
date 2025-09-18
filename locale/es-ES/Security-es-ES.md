@@ -14,7 +14,7 @@ Actualmente ASF soporta los siguientes métodos de cifrado como una definición 
 
 La descripción exacta y comparación de las mismas están disponibles a continuación.
 
-### Ajustes
+### Configuración
 
 Para generar una contraseña cifrada, por ejemplo, para uso de `SteamPassword`, debes ejecutar el **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-es-ES)** `encrypt` con el cifrado que elegiste y tu contraseña en texto plano. Posteriormente, introduce la cadena de caracteres cifrada obtenida en la propiedad de configuración del bot `SteamPassword`, y finalmente cambia `PasswordFormat` al que corresponda con el método de cifrado elegido. Algunos formatos no requieren el comando `encrypt`, por ejemplo, `EnvironmentVariable` o `File`, solo poner la ruta apropiada para estos.
 
@@ -88,7 +88,7 @@ Actualmente ASF soporta los siguientes métodos de hashing como una definición 
 
 La descripción exacta y comparación de las mismas están disponibles a continuación.
 
-### Ajustes
+### Configuración
 
 Para generar un hash, por ejemplo, para uso de `IPCPassword`, debes ejecutar el **[comando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-es-ES)** `hash` con el método de hash que elegiste y tu contraseña en texto plano. Posteriormente, introduce la cadena de caracteres con hash obtenida en la propiedad de configuración de ASF `IPCPassword`, y finalmente cambia `IPCPasswordFormat` al que corresponda con el método de hash elegido.
 

@@ -73,7 +73,7 @@ Suponiendo que todo funcionó correctamente, el archivo `<Bot>.maFile.PENDING` p
 
 En cuanto a los detalles técnicos, el archivo `maFile` generado incluye todos los detalles que hemos recibido del servidor de Steam durante la vinculación del autenticador, además del campo `device_id`, que podría ser necesario para otros autenticadores (de terceros), si alguna vez decides importar a ellos el archivo `maFile`.
 
-ASF importa automáticamente tu autenticador una vez terminado el procedimiento, por lo tanto `2FA` y otros comandos relacionados ahora deberían ser operativos para la cuenta bot a la que vinculaste el autenticador. Te recomendamos que lo verifiques.
+ASF importa automáticamente tu autenticador una vez terminado el procedimiento, por lo tanto `2fa` y otros comandos relacionados ahora deberían ser operativos para la cuenta bot a la que vinculaste el autenticador. Te recomendamos que lo verifiques.
 
 ---
 

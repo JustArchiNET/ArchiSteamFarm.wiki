@@ -218,7 +218,7 @@ No, no es posible porque ASF (a diferencia de Idle Master o SAM) no interfiere d
 
 ---
 
-### ¿Usar ASF puede evitar que juegue en servidores asegurados por VAC, como se indica **[aquí](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**?
+### ¿Usar ASF puede evitar que juegue en servidores asegurados por VAC, como se indica **[aquí](https://help.steampowered.com/es/faqs/view/22C0-03D0-AE4B-04E8)**?
 
 ASF no requiere que el cliente de Steam esté en ejecución o siquiera que esté instalado. De acuerdo a este concepto, **no** debería causar ningún problema relacionado con VAC, porque ASF garantiza que no interfiere con el cliente de Steam y todos sus procesos - este es el punto principal cuando hablamos de que ASF garantiza ser libre de VAC.
 
@@ -240,7 +240,7 @@ Al final, sin embargo, siempre es una cuestión de confianza en el desarrollador
 
 ### ¿Puedo ser baneado por esto?
 
-Para responder esta pregunta, debemos examinar de cerca el **[acuerdo de suscriptor a Steam](https://store.steampowered.com/subscriber_agreement/spanish/)**. Steam no prohíbe el uso de múltiples cuentas, de hecho, **[lo permite](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** implicando que puedes usar el mismo autenticador móvil en más de una cuenta. Lo que no permite es compartir cuentas con otras personas, pero no estamos haciendo eso aquí.
+Para responder esta pregunta, debemos examinar de cerca el **[acuerdo de suscriptor a Steam](https://store.steampowered.com/subscriber_agreement/spanish/)**. Steam no prohíbe el uso de múltiples cuentas, de hecho, **[lo permite](https://help.steampowered.com/es/faqs/view/7EFD-3CAE-64D3-1C31#share)** implicando que puedes usar el mismo autenticador móvil en más de una cuenta. Lo que no permite es compartir cuentas con otras personas, pero no estamos haciendo eso aquí.
 
 El único punto real que considera a ASF es el siguiente:
 > No está permitido utilizar Trampas, software automatizado (bots), mods, aplicaciones de trampas (hacks) ni cualquier otro software de terceros no autorizado para modificar o automatizar cualquier proceso del bazar de suscripciones.
@@ -258,7 +258,7 @@ Por lo tanto, como con cada software de Steam, ASF no está autorizado por Valve
 Especialmente porque:
 > En cuanto a las suscripciones y los contenidos y servicios ajenos a Valve, Valve no filtra ese contenido de terceros disponible en Steam o a través de otras fuentes. Valve no acepta responsabilidad ni obligación alguna por el contenido de terceros. Algunas aplicaciones de software de terceros pueden utilizarse con fines comerciales; no obstante, si usted adquiere ese software a través de Steam, solo puede utilizarlo con fines privados.
 
-Sin embargo, Valve claramente admite la existencia de los "recolectores de Steam", como se indica **[aquí](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, si me preguntas, estoy bastante seguro de que si no estuvieran de acuerdo con ellos, ya hubieran hecho algo en lugar de señalar que podrían causar problemas relacionados con VAC. La palabra clave aquí es recolectores de **Steam**, por ejemplo ASF, y no recolectores de **juegos**.
+Sin embargo, Valve claramente admite la existencia de los "recolectores de Steam", como se indica **[aquí](https://help.steampowered.com/es/faqs/view/22C0-03D0-AE4B-04E8)**, si me preguntas, estoy bastante seguro de que si no estuvieran de acuerdo con ellos, ya hubieran hecho algo en lugar de señalar que podrían causar problemas relacionados con VAC. La palabra clave aquí es recolectores de **Steam**, por ejemplo ASF, y no recolectores de **juegos**.
 
 Ten en cuenta que lo anterior solo es nuestra interpretación de los **[Términos de Servicio de Steam](https://store.steampowered.com/subscriber_agreement/spanish)** y varios puntos - ASF está bajo la licencia Apache 2.0, que claramente establece:
 
@@ -278,7 +278,7 @@ Usas este software bajo tu propio riesgo. Es extremadamente improbable que pueda
 
 El primer caso involucra a individuo con más de 1000 bots que recibió un bloqueo de intercambio (junto con todos los bots), muy probablemente debido al excesivo uso de `loot ASF` ejecutado en todos los bots al mismo tiempo, u otra cantidad sospechosa de intercambios en un corto periodo de tiempo.
 
-> Hola XXX, Gracias por contactar con el Soporte de Steam. Parece que esta cuenta fue utilizada para administrar una red de bots. Usar bots es una violación al Acuerdo de Suscriptor a Steam.
+> Hola, XXX, Gracias por contactar con el Soporte de Steam. Parece que esta cuenta fue utilizada para administrar una red de bots. Usar bots es una violación al Acuerdo de Suscriptor a Steam.
 
 Por favor, usa algo de sentido común y no asumas que puedes hacer tales locuras solo porque ASF te permite hacerlo. Ejecutar el comando `loot ASF` en más de 1000 bots fácilmente puede ser considerado como un ataque **[DDoS](https://es.wikipedia.org/wiki/Ataque_de_denegaci%C3%B3n_de_servicio)**, y personalmente no me sorprende que alguien haya sido baneado por ello. Mantén por lo menos un uso justo en lo que respecta al servicio de Steam, y **muy probablemente** estarás bien.
 
@@ -290,7 +290,7 @@ Este caso es, una vez más, muy difícil de analizar, por la respuesta vaga del 
 
 El tercer caso implica a un usuario con más de 120 bots que fue baneado por incumplimiento de las **[normas de conducta online de Steam](https://store.steampowered.com/online_conduct?l=spanish)**.
 
-> Hola XXX, Gracias por contactar con el Soporte de Steam. Esta y otras cuentas fueron usadas para inundar nuestra infraestructura de red, lo cual es una violación de las normas de conducta online de Steam. Esta cuenta ha sido bloqueada permanentemente y el Soporte de Steam no puede proporcionar soporte adicional con este problema.
+> Hola XXX, Gracias por contactar con el Soporte de Steam. Esta y otras cuentas fueron usadas para hacer flooding en nuestra infraestructura de red, lo cual es una violación de las normas de conducta online de Steam. Esta cuenta ha sido bloqueada permanentemente y el Soporte de Steam no puede proporcionar soporte adicional con este problema.
 
 Este caso es un poco más fácil de analizar por los detalles adicionales proporcionados por el usuario. Aparentemente el usuario estaba usando **una versión de ASF muy desactualizada** la cual incluía un bug causando que ASF envíe un número excesivo de solicitudes a los servidores de Steam. El bug no existía inicialmente pero fue activado debido a cambios importantes en Steam y fue corregido en futuras versiones. **ASF solo tiene soporte para la [última versión estable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) publicada en GitHub**. El software es escrito por humanos, y los humanos tienden a cometer errores. Si el error tiene un alcance global, es solucionado rápidamente y liberado a todos los usuarios como un bugfix. Valve no baneará repentinamente a más de un millón de usuarios de ASF debido a mi error, por obvias razones. Sin embargo, si intencionalmente te niegas a usar una versión actualizada de ASF, entonces por definición estás en una muy pequeña minoría de usuarios que están **expuestos a incidentes como estos** debido a **no tener soporte**, ya que nadie está vigilando tu versión desactualizada de ASF, nadie la está arreglando y nadie asegura que no serás baneado solo por ejecutarlo. **Por favor, usa software actualizado**, no solo ASF, sino también todas las demás aplicaciones.
 

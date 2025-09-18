@@ -144,7 +144,7 @@ La siguiente configuración permitirá el acceso remoto desde todas las fuentes,
 }
 ```
 
-Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por ejemplo, entonces es mejor idea comprobar las direcciones IP de la máquina alojando ASF, por ejemplo `192.168.0.10` y usarlo en lugar de `*` mencionado en el ejemplo de configuración anterior. Lamentablemente eso solo es posible si tu dirección LAN es siempre la misma, ya que de lo contrario probablemente tendrás mejores resultados con `*` y tu propio firewall adicionalmente, permitiendo solo subredes locales para acceder al puerto de ASF.
+Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por ejemplo, entonces es mejor idea comprobar las direcciones IP de la máquina que aloja a ASF, por ejemplo `192.168.0.10` y usarlo en lugar de `*` mencionado en el ejemplo de configuración anterior. Lamentablemente eso solo es posible si tu dirección LAN es siempre la misma, ya que de lo contrario probablemente tendrás mejores resultados con `*` y tu propio firewall adicionalmente, permitiendo solo subredes locales para acceder al puerto de ASF.
 
 ---
 

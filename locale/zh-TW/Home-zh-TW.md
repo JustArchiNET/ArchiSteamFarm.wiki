@@ -4,7 +4,7 @@
 
 ASF是款強大的Steam工具，使您能夠自動化一些特定的行為，並同時管理多個Steam帳號。
 
-While its primary purpose was and remains farming Steam trading cards, nowadays it can do much more for you, such as:
+雖然它的主要目的仍是掛取Steam交換卡片，但如今它也能做更多事情了，例如：
 - 透過&#8203;`addlicense`&#8203;及&#8203;`redeempoints`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;，來領取免費的授權及Steam點數商店物品。
 - 透過&#8203;**[ASF雙重驗證](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**&#8203;模組，來接受雙重驗證並生成驗證碼。
 - 透過&#8203;**[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#tradingpreferences交易偏好)**&#8203;及&#8203;**[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#tradingpreferences交易偏好)**&#8203;設定屬性，來被動或主動參與1:1的STM交易，以集齊您的Steam卡片套組（徽章）。
