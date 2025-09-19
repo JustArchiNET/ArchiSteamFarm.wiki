@@ -658,13 +658,13 @@ ASF的預設設定是依據最常見的Bot用法，即只獲得擴充包及交�
 
 ---
 
-### `MachineName`
+### `MachineName（設備名稱）`
 
-`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in.
+`string`&#8203;型別，預設值為&#8203;`null`&#8203;。 ASF會在登入至Steam網路時使用本屬性，用於自訂Steam如何顯示ASF所在的設備及連線階段。例如顯示當前登入的設備。
 
-ASF提供了數種您能在本文中使用的特殊變數。 `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被取代成您的作業系統的設備名稱；&#8203;`{1}`&#8203;會被取代成ASF的公開識別碼；而&#8203;`{2}`&#8203;會被取代成ASF版本。
 
-Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
+除非您知道您在做什麼，否則請保留預設值&#8203;`null`&#8203;。 在這種情形下，ASF會在內部設定正確的值，目前為&#8203;`{0} ({1}/{2})`&#8203;。
 
 ---
 
