@@ -179,7 +179,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 `<Settings>` argument accepts **up to 7** different options, separated as usual with standard comma ASF delimiter. Those are, in order:
 
-Argument | Name | Child of
+Argument | Name | Depends on
 --- | --- | ---
 1 | Profile |
 2 | OwnedGames | Profile
@@ -199,7 +199,7 @@ Value | Name
 2 | `FriendsOnly`
 3 | `Public`
 
-You can use either a case-insensitive name, or a numeric value. Arguments that were omitted will default to being set to `Private`. It's important to note relation between child and parent of arguments specified above, as child can never have more open permission than its parent. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+You can use either a case-insensitive name, or a numeric value. Arguments that were omitted will default to being set to `Private`. It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
 
 ### Example
 
