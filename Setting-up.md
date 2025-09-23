@@ -134,6 +134,8 @@ Assuming everything went well, which mostly considers installing all required de
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
+ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard complketely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
+
 Something went wrong?
 
 #### ASF doesn't start at all, no console window
@@ -149,8 +151,6 @@ You didn't put generated config into the `config` directory. Some other common m
 You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
 
 #### All good?
-
-ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard complketely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
 
 After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't touch as of now:
 
