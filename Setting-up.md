@@ -120,10 +120,6 @@ After following with everything above, so once again, **bot name**, **enabled sw
 
 You can now hit "download" button and our web config generator will generate new `json` file based on your chosen name. Save that file into `config` directory which is located in the folder inside which you've extracted the zip file in the previous step.
 
-Your `config` directory will now look like this:
-
-![Structure 2](https://i.imgur.com/crWdjcp.png)
-
 Congratulations! You've just finished the very basic ASF bot configuration. There's a lot more to discover, but for now this is everything that you need.
 
 ---
