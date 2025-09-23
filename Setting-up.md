@@ -134,7 +134,7 @@ Assuming everything went well, which mostly considers installing all required de
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard complketely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
+ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard completely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
 
 Something went wrong?
 
