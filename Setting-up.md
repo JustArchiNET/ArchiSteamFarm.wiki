@@ -114,7 +114,7 @@ If you decided to input your credentials, ASF will be able to automatically log 
 
 As a side note, you can also decide to leave just one field empty, such as `SteamPassword`. ASF will then be able to use your login automatically, but will still ask for password if needed (similar to Steam Client). If by any chance you're using 4-digit parental pin to unlock your account, we also recommend to put it inside `SteamParentalPin` box, although also in this case you can just leave this empty, and instead observe how weak that protection is, because ASF can also "crack" it itself within mere seconds after logging in. Oops.
 
-After following with everything about, so once again, **bot name**, **enabled switch**, and **login credentials** , your web page will now look similar to the one below:
+After following with everything above, so once again, **bot name**, **enabled switch**, and **login credentials** , your web page will now look similar to the one below:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
