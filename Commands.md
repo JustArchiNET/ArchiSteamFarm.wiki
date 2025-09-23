@@ -199,7 +199,9 @@ Value | Name
 2 | `FriendsOnly`
 3 | `Public`
 
-You can use either a case-insensitive name, or a numeric value. Arguments that were omitted will default to being set to `Private`. It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have. For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
+You can use either a case-insensitive name, or a numeric value. Arguments that were omitted will default to being set to `Private`. It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have.
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### Example
 
