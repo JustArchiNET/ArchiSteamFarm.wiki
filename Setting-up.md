@@ -195,7 +195,7 @@ That makes sense, after all ASF just told the Steam platform that we're playing 
 
 Now download the new config file in exactly the same way, then **overwrite** your old config file with new one. You can also delete your old config file and put the new one in its place of course.
 
-ASF is pretty smart and it'll notice that you've changed the config, which it should automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
+ASF is pretty smart and it should notice that you've changed the config, which it should then automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
