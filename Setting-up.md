@@ -152,7 +152,7 @@ You forgot to flip the `Enabled` switch which tells ASF to start your bot automa
 
 #### `InvalidPassword`
 
-Your login credentials are most likely wrong. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. If you're still having issues, try to use the same login credentials in your own Steam client - it should also prevent you from logging in, and perhaps you'll get more information on what's wrong this way.
+Your login credentials are most likely wrong. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. If you're still having issues, try to use the same login credentials in your own Steam client - you should also fail to log in, and perhaps you'll get more information on what's wrong this way.
 
 #### All good?
 
