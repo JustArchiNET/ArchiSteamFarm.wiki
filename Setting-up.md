@@ -144,7 +144,7 @@ Either you're missing .NET prerequisites, or you've downloaded incorrect variant
 
 #### No bots defined
 
-You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (like Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
+You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (e.g. Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
 
 #### Not starting this bot because it's disabled in configuration file
 
