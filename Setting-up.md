@@ -150,6 +150,10 @@ You didn't put generated config into the `config` directory. Some other common m
 
 You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
 
+#### `InvalidPassword`
+
+Your login credentials are most likely wrong. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. If you're still having issues, try to use the same login credentials in your own Steam client - it should also prevent you from logging in, and perhaps you'll get more information on what's wrong this way.
+
 #### All good?
 
 After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't touch as of now:
