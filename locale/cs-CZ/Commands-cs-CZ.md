@@ -128,11 +128,11 @@ Jako příklad `status` odeslaný botovi `B` je stejný jako odeslání `stavu` 
 
 **Access** příkazu definuje **minimum** `EPermission` of `SteamUserPermissions` , které je vyžadováno pro použití příkazu, s výjimkou `vlastníka` , který je `SteamOwnerID` definované v globálním konfiguračním souboru (a nejvyšší dostupné oprávnění).
 
-Argumenty plurálu, jako je `[Bots]`, `<Keys>` nebo `<AppIDs>` znamená, že příkaz podporuje více argumentů daného typu, odděleno čárkou. Například `status [Bots]` lze použít jako `status MyBot,MyOtherBot,Primary`. To způsobí spuštění příkazu na **všech cílových botech** stejně jako byste poslali `status` každému botovi do samostatného okna chatu. Vezměte prosím na vědomí, že po `,`.
+Argumenty plurálu, jako je `[Bots]`, `<Keys>` nebo `<AppIDs>` znamená, že příkaz podporuje více argumentů daného typu, odděleno čárkou. Například `status [Bots]` lze použít jako `status MyBot,MyOtherBot,Primary`. To způsobí spuštění příkazu na **všech cílových botech** stejně jako byste poslali `status` každému botovi do samostatného okna chatu. Vezměte prosím na vědomí, že za čárkou `není místo`.
 
 ASF používá všechny znaky mezery jako možné oddělovače pro příkaz, jako je mezera a nové znaky. To znamená, že nemusíte používat prostor pro vymezení vašich argumentů, můžete také použít jiný znak mezery (např. záložka nebo nová řádka).
 
-ASF se „připojí“ k dalším argumentům mimo rozsah pro pluralitní typ posledního argumentu v rozsahu. To znamená, že `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` bude pracovat přesně stejně jako `redeem bota key1, očí 2,key3`. Společně s přijetím nové řádky jako oddělovače příkazů to vám umožní zapsat `redeem bota` a pak vložit seznam klíčů oddělených jakýmkoliv přijatelným oddělovačem (např. novým), nebo standard `,` ASF oddělovač. Mějte na paměti, že tento trik lze použít pouze pro variantu příkazu, která používá nejvíce argumentů (takže je v tomto případě povinná `[Bots]`.
+ASF se „připojí“ k dalším argumentům mimo rozsah pro pluralitní typ posledního argumentu v rozsahu. To znamená, že `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` bude pracovat přesně stejně jako `redeem bota key1, očí 2,key3`. Společně s přijetím nové řádky jako oddělovače příkazů to vám umožní zapsat `redeem bota` a pak vložit seznam klíčů oddělených jakýmkoliv přijatelným oddělovačem (např. novým), nebo standard `,` ASF oddělovač. Mějte na paměti, že tento trik lze použít pouze pro variantu příkazu, která používá nejvíce argumentů (takže je v tomto případě povinná `[Bots]` jinak bude váš první klíč interpretován jako cílový bot, který spustí příkaz).
 
 Jak jsi četl výše, mezerní znak se používá jako oddělovač příkazu, proto jej nelze použít v argumentech. Jak je však uvedeno výše, ASF se může připojit k argumentům mimo rozsah, což znamená, že jste skutečně schopni použít parametr mezerního znaku, který je definován jako poslední pro daný příkaz. Například `přezdívka velkého Bob` správně nastaví přezdívku `bob` na "Velký Bob". Podobně můžete zkontrolovat jména obsahující mezery v `vlastní`.
 
@@ -179,7 +179,7 @@ Kromě rozsahu syntaxe nad rámec `[Bots]` argument také podporuje **[regex](ht
 
 `<Settings>` argument přijímá **až 7** různé možnosti, oddělené jako obvykle standardní čárkou ASF oddělovačem. Jedná se v pořadí:
 
-| Argument | Jméno          | Dítě z        |
+| Argument | Jméno          | Závisí na     |
 | -------- | -------------- | ------------- |
 | 1        | Profil         |               |
 | 2        | Vlastněné hry  | Profil        |
@@ -199,7 +199,9 @@ Zatímco platné hodnoty pro všechny jsou:
 | 2       | `Pouze přátelé` |
 | 3       | `Veřejnost`     |
 
-Můžete použít buď název necitlivý na malá a velká písmena, nebo číselnou hodnotu. Vynechané argumenty budou nastaveny na `Private`. Je důležité vzít na vědomí vztah mezi dítětem a rodiči výše uvedených argumentů, protože dítě nemůže mít nikdy více otevřeného oprávnění než jeho rodiče. Například **nemůže mít** vlastněné nastavení `Public` her při nastavení profilu `Private`.
+Můžete použít buď název necitlivý na malá a velká písmena, nebo číselnou hodnotu. Vynechané argumenty budou nastaveny na `Private`. Je důležité vzít na vědomí výše uvedené závislosti, protože daná vlastnost závisí na tom, zda specifikuje nejotevřenější oprávnění, které může záznam mít.
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### Příklad
 
@@ -240,7 +242,7 @@ Rozlišování je důležité, protože ASF bude používat metodu Steam sítě 
 
 Při aktivaci nových licencí budete obvykle chtít zadat aplikaci pro víkendy/trvale F2P hry a v opačném případě balíček.
 
-Pro odstranění stávající licence budou obě metody fungovat, i když doporučujeme odebrat balíky, abychom měli deterministickou a výslovnou žádost, jinak Steam může odebrat balíčky, které nemáte v úmyslu odstranit, zejména pokud má váš účet více než jeden balíček poskytující přístup k dané aplikaci.
+Pro odstranění stávající licence budou obě metody fungovat, i když doporučujeme odebrat balíky, abychom měli deterministickou a výslovnou žádost, jinak Steam může odebrat balíčky, které nemáte v úmyslu odstranit, zejména pokud má váš účet více než jeden balíček poskytující přístup k dané aplikaci. Je to proto, že pod holem je licence vždy identifikována balíčkem, ke kterému poskytuje přístup. takže pokud se rozhodnete odstranit `appID`, Steam rozhodne, který `subID` to odstraní.
 
 Doporučujeme výslovně definovat typ každého záznamu, abychom se vyhnuli nejednoznačným výsledkům, ale pro zpětnou kompatibilitu, pokud vynecháte celý typ, ASF předpokládá, že v tomto případě požádáte o `subb`. Můžete se také dotazovat na jednu nebo více licencí současně pomocí standardního ASF `,` oddělovače.
 

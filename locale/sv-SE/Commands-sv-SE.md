@@ -128,11 +128,11 @@ Som ett exempel, `status A` skickad till bot `B` är samma som att skicka `statu
 
 **Åtkomst** för kommandot definierar **minimum** `EPermission` av `SteamUserPermissions` som krävs för att använda kommandot, med undantag för `Owner` som är `SteamOwnerID` definierat i global konfigurationsfil (och högsta behörighet tillgänglig).
 
-Plurala argument, såsom `[Bots]`, `<Keys>` eller `<AppIDs>` betyder att kommandot stöder flera argument av given typ, separerad med ett kommatecken. Till exempel kan `status [Bots]` användas som `status MyBot,MyOtherBot,Primär`. Detta kommer att orsaka att givet kommando körs på **alla målrobotar** på samma sätt som du skickar `status` till varje bot i ett separat chattfönster. Observera att det inte finns något utrymme efter `,`.
+Plurala argument, såsom `[Bots]`, `<Keys>` eller `<AppIDs>` betyder att kommandot stöder flera argument av given typ, separerad med ett kommatecken. Till exempel kan `status [Bots]` användas som `status MyBot,MyOtherBot,Primär`. Detta kommer att orsaka att givet kommando körs på **alla målrobotar** på samma sätt som du skickar `status` till varje bot i ett separat chattfönster. Please note that there is no space after the comma `,`.
 
 ASF använder alla blanksteg som möjligt avgränsare för ett kommando, till exempel mellanslag och nya tecken. Detta innebär att du inte behöver använda utrymme för att avgränsa dina argument, du kan också använda någon annan blanksteg tecken (såsom flik eller ny rad).
 
-ASF kommer att "förena" extra argument utanför intervallet till pluraltyp av det sista in-range-argumentet. Detta innebär att `lösa in bot key1 key2 key3` för `lösa in [Bots] <Keys>` kommer att fungera exakt samma som `lösa in bot key1, ey2,key3`. Tillsammans med att acceptera newline som kommandoavgränsare, detta gör det möjligt för dig att skriva `lösa in bot` sedan klistra in en lista med nycklar separerade med alla acceptabla avgränsare tecken (såsom newline), eller standard `,` ASF avgränsare. Tänk på att detta trick endast kan användas för kommandovariant som använder flest argument (så att ange `[Bots]` är obligatoriskt i detta fall).
+ASF kommer att "förena" extra argument utanför intervallet till pluraltyp av det sista in-range-argumentet. Detta innebär att `lösa in bot key1 key2 key3` för `lösa in [Bots] <Keys>` kommer att fungera exakt samma som `lösa in bot key1, ey2,key3`. Tillsammans med att acceptera newline som kommandoavgränsare, detta gör det möjligt för dig att skriva `lösa in bot` sedan klistra in en lista med nycklar separerade med alla acceptabla avgränsare tecken (såsom newline), eller standard `,` ASF avgränsare. Tänk på att detta trick endast kan användas för kommandovariant som använder flest argument (så att ange `[Bots]` är obligatoriskt i detta fall, annars din första nyckel skulle tolkas som målet bot att köra kommandot på).
 
 Som du har läst ovan används ett mellanslag som avgränsare för ett kommando, därför kan det inte användas i argument. Men, även som anges ovan, ASF kan ansluta out-of-range argument, vilket innebär att du faktiskt kan använda en blanksteg i argument som definieras som en sista för ett givet kommando. Till exempel, `smeknamn bob Great Bob` kommer korrekt att sätta smeknamn på `bob` bot till "Great Bob". På liknande sätt kan du kontrollera namn som innehåller mellanslag i `äger kommandot`.
 
@@ -179,7 +179,7 @@ Förutom syntaxen ovan stöder `[Bots]` argumentet även **[regex](https://en.wi
 
 `<Settings>` argument accepterar **upp till 7** olika alternativ, separerade som vanligt med standard kommatecken ASF avgränsare. De är, i ordning:
 
-| Argument | Namn             | Barn till  |
+| Argument | Namn             | Beror på   |
 | -------- | ---------------- | ---------- |
 | 1        | Profil           |            |
 | 2        | Ägandespel       | Profil     |
@@ -199,7 +199,9 @@ Giltiga värden för alla är:
 | 2     | `Endast vänner` |
 | 3     | `Publik`        |
 
-Du kan använda antingen ett ärende-okänsligt namn eller ett numeriskt värde. Argument som utelämnats kommer att vara standard för att vara inställd på `Privat`. Det är viktigt att notera förhållandet mellan barn och förälder till argument som anges ovan, eftersom barn aldrig kan ha öppnare tillstånd än sin förälder. Till exempel kan du **inte** ha `Public` spelägd inställning medan du har `Privat` profilinställning.
+Du kan använda antingen ett ärende-okänsligt namn eller ett numeriskt värde. Argument som utelämnats kommer att vara standard för att vara inställd på `Privat`. Det är viktigt att notera beroenden som anges ovan, eftersom egenskapen given post beror på anger mest öppna tillstånd som post kan ha.
+
+Till exempel, du **kan inte** ha `Public` speltidsinställning medan du har `Privat` ägd spelinställning, men du kan helt ha `Privat` ägda spel inställning samtidigt som `Offentlig` profil.
 
 ### Exempel
 
@@ -240,7 +242,7 @@ Distinktionen är viktig, eftersom ASF kommer att använda Steam nätverksmetod 
 
 När du aktiverar nya licenser, vanligtvis vill du ange app för gratis helger/permanent F2P-spel och paketera annars.
 
-För att ta bort befintlig licens kommer båda metoderna att fungera, även om vi rekommenderar att ta bort paket för att ha deterministiska och explicita önskemål, eftersom Steam annars kan ta bort paket som du inte har för avsikt att tas bort, särskilt om ditt konto har mer än ett paket som ger tillgång till given app.
+För att ta bort befintlig licens kommer båda metoderna att fungera, även om vi rekommenderar att ta bort paket för att ha deterministiska och explicita önskemål, eftersom Steam annars kan ta bort paket som du inte har för avsikt att tas bort, särskilt om ditt konto har mer än ett paket som ger tillgång till given app. Detta beror på att under huven identifieras licensen alltid av paketet som den ger tillgång till, så om du bestämmer dig för att ta bort av `appID`, så bestämmer Steam vilken `subID` det kommer att ta bort.
 
 Vi rekommenderar att uttryckligen definiera vilken typ av varje post för att undvika tvetydiga resultat, men för bakåtkompatibilitet, om du utelämnar skriva helt, ASF kommer att anta att du ber om `sub` i detta fall. Du kan också fråga en eller flera av licenserna samtidigt, med standard ASF `,` avgränsare.
 

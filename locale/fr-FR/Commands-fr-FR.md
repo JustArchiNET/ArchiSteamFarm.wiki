@@ -69,11 +69,11 @@ L'argument `[Bots]` tel qu'indiqué par les crochets, est facultatif dans toutes
 
 **Accès** de la commande définit **minimum** `EPermission` de `SteamUserPermissions` qui est nécessaire pour utiliser la commande, à l'exception de `Propriétaire` qui est `SteamOwnerID` défini dans le fichier de configuration global (et la plus haute permission disponible).
 
-Arguments pluriels, tels que `[Bots]`, `<Keys>` ou `<AppIDs>` signifie que la commande prend en charge plusieurs arguments de type donné, séparés par une virgule. Par exemple, le statut ` [Bots]` peut être utilisé comme `statut MyBot, MyOtherBot, Primary`. Ainsi, la commande donnée sera exécutée sur ** tous les bots cibles </ 0> de la même manière que si vous envoyiez ` status </ 1> à chaque bot dans une fenêtre de discussion distincte. Veuillez noter qu'il n'y a pas d'espace après <code>, </ 0>.</p>
+Arguments pluriels, tels que `[Bots]`, `<Keys>` ou `<AppIDs>` signifie que la commande prend en charge plusieurs arguments de type donné, séparés par une virgule. Par exemple, le statut ` [Bots]` peut être utilisé comme `statut MyBot, MyOtherBot, Primary`. Ainsi, la commande donnée sera exécutée sur ** tous les bots cibles </ 0> de la même manière que si vous envoyiez ` status </ 1> à chaque bot dans une fenêtre de discussion distincte. Veuillez noter qu'il n'y a pas d'espace après la virgule <code>,`.</p> 
 
-<p spaces-before="0">ASF utilise tous les caractères de ponctuation comme délimiteurs possibles pour une commande, tels que les caractères de ponctuation et de nouvelle ligne. Cela signifie que vous ne devez pas utiliser d'espace pour délimiter vos arguments, vous pouvez également utiliser n'importe quel autre caractère de ponctuation (tel que tabulation ou nouvelle ligne).</p>
+ASF utilise tous les caractères de ponctuation comme délimiteurs possibles pour une commande, tels que les caractères de ponctuation et de nouvelle ligne. Cela signifie que vous ne devez pas utiliser d'espace pour délimiter vos arguments, vous pouvez également utiliser n'importe quel autre caractère de ponctuation (tel que tabulation ou nouvelle ligne).
 
-<p spaces-before="0">ASF "joindra" des arguments supplémentaires hors de la plage au type pluriel du dernier argument de la gamme. Cela signifie que <code>redeem bot key1 key2 key3` pour `redeem [Bots] <Keys>` fonctionnera exactement de la même manière que `redeem bot key1,key2,key3`. En même temps que l’acceptation de newline en tant que délimiteur de commande, cela vous permet d’écrire `redeem bot`, puis de coller une liste de clés séparées par tout caractère séparateur acceptable (tel que newline) ou standard `,` délimiteur ASF. Gardez à l'esprit que cette astuce ne peut être utilisée que pour la variante de commande qui utilise le plus grand nombre d'arguments (donc spécifier `[Bots]` est obligatoire dans ce cas).</p> 
+ASF "joindra" des arguments supplémentaires hors de la plage au type pluriel du dernier argument de la gamme. Cela signifie que `redeem bot key1 key2 key3` pour `redeem [Bots] <Keys>` fonctionnera exactement de la même manière que `redeem bot key1,key2,key3`. En même temps que l’acceptation de newline en tant que délimiteur de commande, cela vous permet d’écrire `redeem bot`, puis de coller une liste de clés séparées par tout caractère séparateur acceptable (tel que newline) ou standard `,` délimiteur ASF. Gardez à l'esprit que cette astuce ne peut être utilisée que pour la variante de commande qui utilise le plus d'arguments (donc spécifier `[Bots]` est obligatoire dans ce cas, sinon votre première clé serait interprétée comme le bot cible sur lequel exécuter la commande).
 
 Comme vous l'avez lu plus haut, un caractère d'espacement est utilisé comme délimiteur pour une commande. Par conséquent, il ne peut pas être utilisé dans les arguments. Toutefois, comme indiqué ci-dessus, ASF peut également joindre des arguments hors de portée, ce qui signifie que vous pouvez réellement utiliser un caractère d'espacement dans un argument défini comme dernier pour une commande donnée. Par exemple, `nickname bob Great Bob` définit correctement le surnom de ` bob` à "Great Bob". De la même manière, vous pouvez vérifier les noms contenant des espaces dans `owns`.
 
@@ -132,15 +132,15 @@ En plus de la syntaxe d'intervalle ci-dessus, l'argument `[Bots]` prend égaleme
 
 <p spaces-before="0"><code><Settings>`argument accepté **jusqu'à 7**différentes options, séparées comme d'habitude avec le séparateur ASF standard par virgule. Ce sont, dans l'ordre:</p> 
 
-| Argument | Nom            | Verrouillage |
-| -------- | -------------- | ------------ |
-| 1        | Profile        |              |
-| 2        | OwnedGames     | Profile      |
-| 3        | Playtime       | OwnedGames   |
-| 4        | FriendsList    | Profile      |
-| 5        | Inventory      | Profile      |
-| 6        | InventoryGifts | Inventory    |
-| 7        | Comments       | Profile      |
+| Argument | Nom            | Dépend de  |
+| -------- | -------------- | ---------- |
+| 1        | Profile        |            |
+| 2        | OwnedGames     | Profile    |
+| 3        | Playtime       | OwnedGames |
+| 4        | FriendsList    | Profile    |
+| 5        | Inventory      | Profile    |
+| 6        | InventoryGifts | Inventory  |
+| 7        | Comments       | Profile    |
 
 
 Pour la description des champs ci-dessus, veuillez visiter **[Paramètres de confidentialité Steam](https://steamcommunity.com/my/edit/settings)**.
@@ -154,7 +154,9 @@ Tandis que les valeurs valides pour tous sont:
 | 3       | `Publique`      |
 
 
-Vous pouvez utiliser un nom ne tenant pas compte de la casse ou une valeur numérique. Les arguments qui ont été omis seront par défaut définis sur ` Privé </ 0>. Il est important de noter la relation entre l'enfant et le parent des arguments spécifiés ci-dessus, car l'enfant ne peut jamais avoir plus de permission ouverte que ses parent. Par exemple, vous ne <strong x-id="1">pouvez pas</strong> avoir le paramètre de possession de jeux en <code>Public` tout en ayant le profil défini sur `Privé`.
+Vous pouvez utiliser un nom ne tenant pas compte de la casse ou une valeur numérique. Les arguments qui ont été omis seront par défaut définis sur ` Privé </ 0>. Il est important de noter les dépendances spécifiées ci-dessus, car la propriété donnée dépend de la permission la plus ouverte que l'entrée puisse avoir.</p>
+
+<p spaces-before="0">Par exemple, votre <strong x-id="1">ne peut pas</strong> avoir un réglage de temps de jeu <code>public` alors que vous avez un paramètre de jeu `privé` , mais vous pouvez totalement avoir un réglage de jeu `Privé` tout en ayant un profil `Public`.
 
 
 
@@ -211,7 +213,7 @@ La distinction est importante, car ASF utilisera la méthode réseau Steam pour 
 
 Lors de l'activation de nouvelles licences, vous voudrez généralement spécifier l'application pour les week-ends gratuits/jeux F2P en permanence, et le paquet autrement.
 
-Pour la suppression de la licence existante, les deux méthodes fonctionneront, bien que nous recommandons de supprimer des paquets afin d'avoir une requête déterministe et explicite, sinon Steam pourrait supprimer les paquets que vous n'avez pas l'intention d'être supprimés, surtout si votre compte a plus d'un paquet donnant accès à une application donnée.
+Pour la suppression de la licence existante, les deux méthodes fonctionneront, bien que nous recommandons de supprimer des paquets afin d'avoir une requête déterministe et explicite, sinon Steam pourrait supprimer les paquets que vous n'avez pas l'intention d'être supprimés, surtout si votre compte a plus d'un paquet donnant accès à une application donnée. C'est parce que sous le capot, la licence est toujours identifiée par le paquet auquel elle donne accès, donc si vous décidez de supprimer par `appID`, Steam décide quel `sous-ID` il va supprimer.
 
 Nous recommandons de définir explicitement le type de chaque entrée afin d’éviter des résultats ambigus. Toutefois, pour des raisons de compatibilité ascendante, si vous omettez complètement le type, ASF considérera que vous demandez un `sub` dans ce cas. Vous pouvez également interroger une ou plusieurs licences en utilisant le délimiteur standard ASF `,`.
 

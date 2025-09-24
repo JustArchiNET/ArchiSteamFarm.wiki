@@ -128,11 +128,11 @@ Como ejemplo, `status A` enviado al bot `B` es lo mismo que enviar `status` al b
 
 El **acceso** del comando define el `EPermission` permiso **mínimo** de `SteamUserPermissions` que se requiere para usar el comando, con la excepción de `Owner` (propietario) que se define en `SteamOwnerID` en el archivo de configuración global (y que es el permiso más alto disponible).
 
-Los argumentos plurales, como `[Bots]`, `<Keys>` o `<AppIDs>` significan que el comando soporta múltiples argumentos de un tipo dado, separados por una coma. Por ejemplo, `status [Bots]` puede ser usado como `status MyBot,MyOtherBot,Primary`. Esto causará que el comando se ejecute en **todos los bots objetivo** de la misma forma que si enviaras `status` a cada bot en una ventana de chat separada. Por favor, ten en cuenta que no hay espacio después de la coma `,`.
+Los argumentos plurales, como `[Bots]`, `<Keys>` o `<AppIDs>` significan que el comando soporta múltiples argumentos de un tipo dado, separados por una coma. Por ejemplo, `status [Bots]` puede ser usado como `status MyBot,MyOtherBot,Primary`. Esto causará que el comando se ejecute en **todos los bots objetivo** de la misma forma que si enviaras `status` a cada bot en una ventana de chat separada. Ten en cuenta que no hay espacio después de la coma `,`.
 
 ASF usa todos los caracteres en blanco como posibles delimitadores para un comando, tal como espacio y caracteres de nueva línea. Esto significa que no tienes que usar espacio para delimitar tus argumentos, puedes usar cualquier otro carácter en blanco (como tabulador o nueva línea).
 
-ASF "unirá" argumentos adicionales fuera de rango a tipo plural del último argumento en rango. Esto significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exactamente igual que `redeem bot key1,key2,key3`. Junto con el hecho de aceptar una nueva línea como delimitador de comandos, esto hace posible que escribas `redeem bot` y luego pegues una lista de claves separadas por cualquier delimitador aceptable (tal como nueva línea), o el delimitador estándar `,` de ASF. Ten en cuenta que este truco solo puede ser usado para una variante del comando que use la mayor cantidad de argumentos (así que especificar `[Bots]` es obligatorio en este caso).
+ASF "unirá" argumentos adicionales fuera de rango a tipo plural del último argumento en rango. Esto significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exactamente igual que `redeem bot key1,key2,key3`. Junto con el hecho de aceptar una nueva línea como delimitador de comandos, esto hace posible que escribas `redeem bot` y luego pegues una lista de claves separadas por cualquier delimitador aceptable (tal como nueva línea), o el delimitador estándar `,` de ASF. Ten en cuenta que este truco solo se puede usar para variantes de comandos que utilicen la mayor cantidad de argumentos (así que especificar `[Bots]` es obligatorio en este caso, de lo contrario tu primera clave sería interpretada como el bot objetivo en el que ejecutar el comando).
 
 Como leíste arriba, se usa un carácter de espacio como delimitador para un comando, por lo tanto no puede ser usado en los argumentos. Sin embargo, como se ha dicho anteriormente, ASF puede unir argumentos fuera de rango, esto significa que realmente puedes usar un carácter de espacio en el último argumento definido para un comando especificado. Por ejemplo, `nickname bob Great Bob` establecerá correctamente el nombre de perfil del bot `bob` a "Great Bob". De la misma manera puedes comprobar nombres que contengan espacios en el comando `owns`.
 
@@ -179,7 +179,7 @@ Además de la sintaxis de rango anterior, el argumento `[Bots]` también soporta
 
 Los argumentos `<Settings>` aceptan **hasta 7** opciones diferentes, separadas como es habitual por una coma, que es el delimitador estándar de ASF. Esas son, en orden:
 
-| Argumento | Nombre              | Hijo de        |
+| Argumento | Nombre              | Depende de     |
 | --------- | ------------------- | -------------- |
 | 1         | Perfil              |                |
 | 2         | JuegosPoseídos      | Perfil         |
@@ -199,7 +199,9 @@ Mientras que los valores válidos para todos ellos son:
 | 2     | `FriendsOnly` |
 | 3     | `Public`      |
 
-Puedes usar un nombre, sin distinción de mayúsculas y minúsculas, o un valor numérico. Los argumentos omitidos por defecto se establecerán a `Private` privado. Es importante tener en cuenta la relación entre padre e hijo de los argumentos especificados anteriormente, ya que el hijo nunca puede tener permisos más abiertos que el padre. Por ejemplo,  **no puedes** tener juegos poseídos en `Public` y al mismo tiempo tener el perfil en `Private`.
+Puedes usar un nombre, sin distinción de mayúsculas y minúsculas, o un valor numérico. Los argumentos omitidos por defecto se establecerán a `Private` privado. Es importante tener en cuenta las dependencias especificadas anteriormente, ya que la propiedad de la que depende una entrada determinada especifica el permiso más abierto que esa entrada puede tener.
+
+Por ejemplo, **no puedes** tener el ajuste tiempo de juego en `Public` y al mismo tiempo tener los juegos poseídos en `Private`, pero puedes tener juegos poseídos en `Private` mientras tienes el perfil en `Public`.
 
 ### Ejemplo
 
@@ -240,9 +242,9 @@ La diferencia es importante, ya que ASF usará el método de la red de Steam par
 
 Al activar nuevas licencias, normalmente querrás especificar la app para los fines de semana gratuitos/juegos permanentemente F2P, y los paquetes en los demás casos.
 
-Para eliminar licencias existentes, ambos métodos funcionarán, aunque recomendamos eliminar los paquetes para tener una solicitud determinista y explícita, ya que de lo contrario Steam podría eliminar paquetes que no querías eliminar, especialmente si tu cuenta tiene más de un paquete que otorga acceso a determinada app.
+Para eliminar licencias existentes, ambos métodos funcionarán, aunque recomendamos eliminar los paquetes para tener una solicitud determinista y explícita, ya que de lo contrario Steam podría eliminar paquetes que no querías eliminar, especialmente si tu cuenta tiene más de un paquete que otorga acceso a determinada app. Esto se debe a que por debajo, la licencia siempre es identificada por el paquete al que concede acceso, así que si decides eliminar por `appID`, entonces Steam decide qué subID</code> `va a eliminar.</p>
 
-Recomendamos definir explícitamente el tipo de cada entrada para evitar resultados ambiguos, pero por retrocompatibilidad, si omites especificar el tipo, ASF asumirá que te refieres a `sub` en este caso. También puedes consultar una o más de las licencias al mismo tiempo, usando la coma `,` que es el el delimitador estándar de ASF.
+<p spaces-before="0">Recomendamos definir explícitamente el tipo de cada entrada para evitar resultados ambiguos, pero por retrocompatibilidad, si omites especificar el tipo, ASF asumirá que te refieres a <code>sub` en este caso. También puedes consultar una o más de las licencias al mismo tiempo, usando la coma `,` que es el el delimitador estándar de ASF.
 
 Ejemplos del comando completo:
 

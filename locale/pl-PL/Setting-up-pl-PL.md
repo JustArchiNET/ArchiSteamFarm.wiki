@@ -1,148 +1,166 @@
 # Konfiguracja
 
-Jeśli przyjechałeś tu po raz pierwszy, witamy! Bardzo cieszymy się, widząc jeszcze jednego podróżnego, który jest zainteresowany naszym projektem, chociaż należy pamiętać, że z wielką potęgą wiąże się wielka odpowiedzialność - ASF jest w stanie robić wiele różnych rzeczy związanych z Steamem, ale tylko tak długo, jak jesteś **wystarczająco troszczy, aby dowiedzieć się jak używać go**. Istnieje tutaj stroma krzywa uczenia się i oczekujemy od ciebie przeczytania wiki w tym względzie, która szczegółowo wyjaśnia, jak wszystko działa.
+Jeśli przyjechałeś tu po raz pierwszy, witamy! Bardzo cieszymy się, widząc jeszcze jednego podróżnego, który jest zainteresowany naszym projektem, chociaż należy pamiętać, że z wielką potęgą wiąże się wielka odpowiedzialność - ASF jest w stanie wykonywać wiele różnych zadań związanych z Steamem, ale tylko tak długo, jak jesteś **wystarczająco troszczy, aby dowiedzieć się jak używać go**. Faktycznie czytanie wiki, zgodnie z naszymi wytycznymi i dowiedzieć się więcej o różnych koncepcjach ASF ostatecznie wynagrodzi Cię unikalną umiejętnością korzystania z jednego z najpotężniejszych narzędzi Steam dostępnych od dziś.
 
-Jeśli nadal jesteś tu obecny, oznacza to, że przetrwał pan nasz tekst, który jest miły. Unless you skipped over it, then you're going to have a **[bad time](https://www.youtube.com/watch?v=WJgt6m6njVw)** soon enough... W każdym razie, ASF jest aplikacją konsoli, co oznacza, że sam program nie posiada przyjaznego interfejsu graficznego, do którego zazwyczaj używasz, przynajmniej poza polem użytkownika. ASF miał być głównie uruchomiony na serwerach, więc działa jako usługa (demo), a nie aplikacja stacjonarna.
+Zalecamy wykonanie **jednej rzeczy na raz**. ASF dotyka wielu różnych aspektów, z których niektóre są raczej trywialne, a inne mogą być zbyt skomplikowane. Nie musisz rozumieć ani przeczytać wszystkiego na raz i tak naprawdę zalecamy Ci to łatwo. Uluźnij się, wybierz swój wybór. poświęć godzinę czasu i włożyć do naszego wykładu - możemy obiecać, że będzie warty twojego czasu.
 
-Nie oznacza to jednak, że nie możesz używać go na swoim komputerze lub korzystanie z niego jest w jakiś sposób bardziej skomplikowane niż zwykle, nic takiego nie ma. ASF jest autonomicznym programem, który nie wymaga instalacji i działa od razu, ale wymaga konfiguracji zanim stanie się użyteczny. Konfiguracja mówi ASF, co w rzeczywistości powinno zrobić po jej uruchomieniu. Jeśli uruchomisz go bez konfiguracji, ASF nic nie zrobi prostej.
+Zacznijmy od podstaw - ASF jest aplikacją konsoli w zasadzie co oznacza, że nie pojawi się automatycznie interfejs graficzny, do którego zazwyczaj używasz. ASF jest uniwersalną aplikacją, która działa głównie jako usługa (demon), a nie aplikacja stacjonarna. Jedno z przypadków jego głównego zastosowania rozważa działanie na urządzeniach serwera, dla których aplikacje stacjonarne są całkowicie nieodpowiednie. That considers only the absolute core of the program though, because ASF actually **does** include its own graphical interface - in form of its built-in ASF-ui frontend, but we'll get down to that part in due time - we're just mentioning this right away so you won't panic when seeing black console screen or something.
+
+Po otrzymaniu plików binarnych ASF program będzie wymagał od Ciebie konfiguracji, która określa, czego dokładnie oczekujesz od ASF. Możesz uruchomić program bez konfiguracji, w tym przypadku ASF uruchomi się w ustawieniach domyślnych, umożliwiając Ci użycie. . ASF-ui dla początkowej konfiguracji, ale inne niż ta nie zrobią zbyt wiele bez wcześniejszego działania.
+
+Na razie to zrobimy zaczynajmy!
 
 ---
 
 ## Ustawienia specyficzne dla systemu
 
 Ogólnie rzecz biorąc, oto co zrobimy w ciągu najbliższych kilku minut:
-- Install **[.NET prerequisites](#net-prerequisites)**.
-- Pobierz **[najnowszą wersję ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** w odpowiednim wariancie specyficznym dla OS.
-- Wypakuj archiwum do nowej lokalizacji.
-- **[Konfiguruj ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- Uruchom ASF i zobacz magię.
+- We'll install **[.NET prerequisites](#net-prerequisites)**.
+- Then we'll download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
+- Następnie wyodrębnimy archiwum do nowej lokalizacji.
+- Następnie **[skonfigurujemy ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- I wreszcie, uruchomimy ASF i zobaczymy jego magię.
 
-Brzmi wystarczająco prosto, prawda? Więc przejdźmy przez to.
+Niektóre z tych działań są bardzo zrozumiałe, inne będą wymagać od Ciebie większej uwagi. Nie martw się, mamy cię zająć.
 
 ---
 
 ### Wymagania wstępne .NET
 
-Pierwszym krokiem jest zapewnienie, że system operacyjny może nawet prawidłowo uruchomić ASF. ASF jest napisany w C#, w oparciu o platformę .NET i może wymagać rodzimych bibliotek, które nie są jeszcze dostępne na Twojej platformie. W zależności od tego, czy używasz Windows, Linux czy macOS, będziesz miał różne wymagania. chociaż wszystkie z nich są wymienione w **[. Wymagania ET](https://docs.microsoft.com/dotnet/core/install)** dokument, który powinieneś śledzić. To jest nasz materiał odniesienia, który należy wykorzystać, ale dla uproszczenia wyszczególniliśmy również wszystkie potrzebne pakiety, więc nie musisz czytać pełnego dokumentu.
+Pierwszym krokiem jest zapewnienie, że system operacyjny może nawet prawidłowo uruchomić ASF. Nie musisz tego wiedzieć, ale ASF jest napisany w C#, na podstawie . Platforma ET i może wymagać bibliotek natywnych, które nie są jeszcze dostępne na Twojej platformie. Pomyśl jak DirectX dla gier 3D lub silnik do uruchamiania samochodu.
 
-To zupełnie normalne, że niektóre (lub nawet wszystkie) zależności już istnieją w Twoim systemie z powodu zainstalowania przez oprogramowanie innych firm, których używasz. Mimo to powinieneś upewnić się, że tak naprawdę jest poprzez uruchomienie odpowiedniego instalatora dla systemu operacyjnego - bez tych zależności ASF nie uruchomi się w ogóle.
+W zależności od tego, czy używasz Windows, Linux czy macOS, będziesz miał różne wymagania. Dokument referencyjny to **[. Wymagania ET](https://docs.microsoft.com/dotnet/core/install)**, ale dla uproszczenia wyszczególniliśmy również wszystkie potrzebne pakiety, więc nie musisz ich w pełni przeczytać.
 
-Pamiętaj, że nie musisz robić nic innego dla specyficznych dla OS, zwłaszcza instalacji. ET SDK lub nawet czas uruchomienia, ponieważ pakiet specyficzny dla OSS obejmuje już wszystkie te elementy. Potrzebujesz tylko warunków wstępnych .NET (zależności) aby uruchomić .NET czas pracy zawarty w ASF.
+To zupełnie normalne, że niektóre (lub nawet wszystkie) zależności już istnieją w Twoim systemie z powodu zainstalowania przez oprogramowanie innych firm, których używasz. Mimo to nie musi tak być, więc powinieneś uruchomić odpowiedni instalator dla systemu operacyjnego - bez tych zależności ASF nie uruchomi się w ogóle, i nie otrzymasz praktycznie żadnych przydatnych informacji do powiedzenia ci, co jest nie tak.
+
+Pamiętaj, że nie musisz robić nic innego dla specyficznych dla OS, zwłaszcza instalacji. ET SDK lub nawet czas uruchomienia, ponieważ pakiet specyficzny dla OSS obejmuje już wszystkie te elementy. Do uruchomienia potrzebne są tylko warunki wstępne .NET (zależności). Czas pracy ET zawarty w ASF - tylko te rzeczy, które wyszczególnimy, bez żadnych innych uzupełnień.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** dla 64-bitów, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** dla 32-bitowych lub **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** dla 64-bitowych ARM)
-- Jest wysoce zalecane, aby upewnić się, że wszystkie aktualizacje systemu Windows są już zainstalowane. Jeśli nie masz ich włączonych, następnie co najmniej potrzebujesz **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** i **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, ale może być potrzebne więcej aktualizacji. Nie musisz ich instalować, jeśli Twój system Windows jest aktualny.
+- Jest wysoce zalecane, aby upewnić się, że wszystkie aktualizacje systemu Windows są już zainstalowane. Jeśli nie masz ich włączonych, następnie co najmniej potrzebujesz **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** i **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, ale może być potrzebne więcej aktualizacji. Nie musisz się o to martwić, jeśli Twój system Windows jest aktualny lub przynajmniej aktualny.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
-Nazwy pakietów zależą od dystrybucji, której używasz, wyszczególniliśmy najczęstsze z nich. Możesz uzyskać je z natywnym menedżera pakietów dla systemu operacyjnego (jak np. `apt` dla Debiana lub `yum` dla CentOS).
+Nazwy pakietów zależą od dystrybucji, której używasz, wyszczególniliśmy najczęstsze z nich. Możesz uzyskać je z natywnym menedżera pakietów dla systemu operacyjnego (jak np. `apt` dla Debiana lub `yum` dla CentOS). Są to całkiem standardowe biblioteki, które powinny być dostępne niezależnie od tego, której dystrybucji używasz, to tylko kwestia dowiedzenia się, jak są nazywane w wybranym przez Ciebie środowisku.
 
 - `ca-certificates` (standardowe zaufane certyfikaty SSL do tworzenia połączeń HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, najnowsza wersja Twojej dystrybucji, na przykład `libicu72`)
+- `libicu` (`icu-libs`, najnowsza wersja Twojej dystrybucji, na przykład `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libssl3` (`libssl`, `openssl-libs`, najnowsza wersja Twojej dystrybucji, co najmniej `1.1.X`)
 - `libstdc++6` (`libstdc++`, w wersji `5.0` lub wyższej)
 - `zlib1g` (`zlib`)
 
-Przynajmniej większość z nich powinna być już dostępna w Twoim systemie. Minimalna instalacja Debian jest stabilna tylko `libicu72`.
+Przynajmniej większość z nich powinna być już dostępna w Twoim systemie. Na przykład minimalna instalacja Debian stabilna wymaga zwykle tylko `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Brak na razie ale powinieneś mieć zainstalowaną najnowszą wersję macOS, co najmniej 12.0 +
+- Nie potrzebujesz niczego konkretnie, ale powinieneś mieć zainstalowaną najnowszą wersję macOS, co najmniej 12.0 +
 
 ---
 
 ### Pobieranie
 
-Ponieważ mamy już wszystkie wymagane zależności, następnym krokiem jest pobieranie **[najnowszej wersji ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF jest dostępny w wielu wariantach, ale jesteś zainteresowany pakietem, który pasuje do Twojego systemu operacyjnego i architektury. Na przykład, jeśli używasz `64`-bit `Win`dows, wtedy chcesz `ASF win-x64`. Aby uzyskać więcej informacji o dostępnych wariantach, odwiedź sekcję **[kompatybilność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**. ASF jest również w stanie działać na systemie OSes, które nie budujemy pakietu specyficznego dla OS, na przykład **32-bitowych Windows**, kieruj się do **[ogólna konfiguracja](#generic-setup)** dla tego.
+Ponieważ mamy już wszystkie wymagane zależności, następnym krokiem jest pobieranie **[najnowszej wersji ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF jest dostępny w wielu wariantach, ale jesteś zainteresowany pakietem, który pasuje do Twojego systemu operacyjnego i architektury. Na przykład, jeśli używasz `64`-bit `Win`dows, wtedy chcesz `ASF win-x64`. Aby uzyskać więcej informacji o dostępnych wariantach, odwiedź sekcję **[kompatybilność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**. ASF jest również w stanie działać w środowiskach, dla których nie budujemy specyficznego dla OS. Na przykład **32-bit Windows**, ale do tego będziesz potrzebował **[ogólnej konfiguracji](#generic-setup)**.
 
 ![Zasoby](https://i.imgur.com/Ym2xPE5.png)
 
-Po pobraniu, zacznij rozpakowywać plik zip do własnego folderu. Jeśli potrzebujesz specjalnego narzędzia do tego celu **[7-zip](https://www.7-zip.org)** zrobi to, ale wszystkie standardowe narzędzia takie jak `unzip` z Linux/macOS również powinny działać bez problemów.
+Po pobraniu, zacznij rozpakowywać plik zip do własnego folderu. Jeśli potrzebujesz do tego konkretnego narzędzia, **[7-zip](https://www.7-zip.org)** to zrobi, ale wszystkie standardowe narzędzia takie jak wbudowana ekstrakcja Windows lub `unzip` z Linux/macOS również powinny działać bez problemów.
 
-Polecamy rozpakować ASF do **swojego własnego katalogu** , a nie do żadnego istniejącego katalogu, którego używasz już dla czegoś innego - funkcja automatycznego aktualizacji ASF usunie wszystkie stare i niepowiązane pliki podczas aktualizacji, co może prowadzić do utraty czegokolwiek niepowiązanego z Tobą umieszczonego w katalogu ASF. Jeśli masz dodatkowe skrypty lub pliki, których chcesz użyć z ASF, umieść je w jednym folderze powyżej.
+Polecamy rozpakować ASF do **swojego własnego katalogu** , a nie do żadnego istniejącego katalogu, którego już używasz dla czegoś innego - to jest ważne. ASF zawiera funkcję auto-aktualizacji, która zastępuje własne pliki, a która zwykle usunie wszystkie stare i niepowiązane pliki podczas aktualizacji, co z kolei może doprowadzić do utraty wszystkiego, co nie jest możliwe w katalogu ASF. Jeśli masz dodatkowe skrypty lub pliki, których chcesz używać z ASF, to nie jest to problem, utwórz dedykowany katalog dla nich, zawsze możesz umieścić ASF w jednym folderze głębszej.
 
-Przykładowa struktura wyglądałaby tak:
+Przykładowa struktura może wyglądać tak:
 
 ```text
 C:\ASF (gdzie umieścisz swoje własne rzeczy)
-    <unk> <unk> <unk> <unk> <unk> <unk> ASF shortcut.lnk (opcjonalnie)
-    <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> \ASF (gdzie umieść własne rzeczy) 
- <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> nk (fakultatywnie)
-    † Commands.txt (fakultatywnie)
-    ◆ MyExtraScript.bat (fakultatywnie)
-    → (... (wszelkie inne wybrane pliki, opcjonalne)
-    <unk> Core (przeznaczone tylko dla ASF, gdzie rozpakowujesz archiwum)
-         ◆ ArchiSteamFarm(. xe)
+    <unk> ·MyNotes. xt (opcjonalnie)
+    † AsfMakeMeCoffeeScript.bat (opcjonalnie)
+    † (... (wszelkie inne wybrane pliki, opcjonalne)
+    <unk> Core (przeznaczone tylko dla ASF, gdzie wyodrębniasz archiwum)
+         <unk> <unk> <unk> ArchiSteamFarm(. xe)
          <unk> config
          <unk> logi
-         <unk> pluginy
-         † (...)
+         <unk> wtyczki
+         † www
+         <unk> <unk> (...)
 ```
 
 ---
 
 ### Konfiguracja
 
-Jesteśmy teraz gotowi do wykonania ostatniego kroku, konfiguracji. Ogólna reguła kciuka jest taka, że **jeśli nie wiesz lub nie rozumiesz jakiegoś ustawienia, powinieneś zostawić go z jego wartością domyślną, bez zmiany niczego**. ASF oferuje niezliczone sposoby konfiguracji, dostosowywania i dostosowywania prawie wszystkich jego funkcji, ale powinieneś tego unikać na początku, najpierw mają dobry przykład i dopiero potem zacznij kopać dodatkowe opcje; z pomocą strony **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** na wiki, która wyjaśnia **wszystko** odnoszące się do konfiguracji.
+Jesteśmy teraz gotowi do wykonania ostatniego kroku, konfiguracji. ASF działa z koncepcją "botów", każdy bot jest zwykle pojedynczym kontem Steam, które chcesz używać w ASF. Możesz zadeklarować tyle botów ile chcesz, ale dla początkujących skupimy się tylko na jednym z nich - zazwyczaj na Twoim głównym koncie. ASF posiada również pliki konfiguracyjne inne niż boty, najważniejszy jest globalny plik konfiguracyjny, który dotyczy wszystkich botów w tej instancji.
 
-Konfiguracja ASF może być wykonana na co najmniej trzy sposoby - poprzez nasz generator konfiguracji, ASF-ui lub ręcznie. Zostało to szczegółowo wyjaśnione w sekcji **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , więc zapoznaj się z tym, jeśli chcesz uzyskać bardziej szczegółowe informacje. Jako punkt wyjścia użyjemy generatora konfiguracji sieci.
+Ogólna reguła kciuka jest taka, że **jeśli nie wiesz lub nie rozumiesz jakiegoś ustawienia, powinieneś zostawić go z jego wartością domyślną, bez zmiany niczego**. ASF oferuje niezliczone sposoby konfiguracji, dostosowywania i dostosowywania prawie wszystkich swoich funkcji, ale jak wspomniano powyżej, próba zrozumienia go od razu u u nietoperza jest dziurą królika, która może szybko przeciągnąć pacjenta w stan poważnego splątania, jeśli nie **[wprost do przełamania](https://www.youtube.com/watch?v=KK3KXAECte4)**. Zamiast tego zalecamy najpierw stworzenie sprawdzającego się przykładu, a dopiero potem zacznij kopać w dodatkowe opcje. z pomocą strony **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** na wiki, podczas zmiany **jedna rzecz na raz**.
 
-Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser, you'll need to have javascript enabled in case you manually disabled it. Zalecamy Chrome lub Firefox, ale powinien działać na wszystkich najpopularniejszych przeglądarkach.
+Konfiguracja ASF może być wykonana na kilka sposobów - poprzez nasz wbudowany interfejs ASF-ui, samodzielny generator konfiguracji sieci lub ręcznie. Zostało to szczegółowo wyjaśnione w sekcji **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , więc zapoznaj się z tym, jeśli chcesz uzyskać bardziej szczegółowe informacje. Jako punkt wyjścia użyjemy samodzielnego generatora konfiguracji sieci, ponieważ działa nawet jeśli z jakiegoś powodu ASF-ui nie zacznie działać poprawnie.
+
+Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser. Zalecamy Chrome lub Firefox, ale nie powinno to mieć znaczenia tak długo, jak Twoja przeglądarka działa dla wszystkich innych.
 
 Po otwarciu strony, przejdź na zakładkę "Bot". Powinieneś teraz zobaczyć stronę podobną do tej poniżej:
 
 ![Zakładka z botami](https://i.imgur.com/aF3k8Rg.png)
 
-Jeśli jakakolwiek szansa wersja ASF, którą właśnie pobrałeś, jest starsza niż domyślnie ustawiony generator konfiguracji, po prostu wybierz swoją wersję ASF z rozwijanego menu. Może się to zdarzyć, ponieważ generator konfiguracyjny może być używany do generowania konfiguracji do nowszych (wstępnych) wersji ASF, które nie zostały jeszcze oznaczone jako stabilne. Pobrano najnowszą stabilną wersję ASF, która jest weryfikowana aby działać niezawodnie.
+Jeśli jakakolwiek szansa wersja ASF, którą właśnie pobrałeś, jest starsza niż domyślnie ustawiony generator konfiguracji, po prostu wybierz swoją wersję ASF z rozwijanego menu. Może się to zdarzyć (rzadko), ponieważ generator konfiguracyjny może być używany do generowania konfiguracji do nowszych (wstępnych) wersji ASF, które nie zostały jeszcze oznaczone jako stabilne. Pobrano najnowszą stabilną wersję ASF, która jest weryfikowana aby działać niezawodnie, więc może być nieco starsza niż wersja bezwzględnej krawędzi, która jest całkowicie nieodpowiednia do pierwszego użycia.
 
-Zacznij umieszczać nazwę bota w polu podświetlonym jako czerwony. To może być każda nazwa, którą chcesz użyć, taka jak pseudonim, nazwa konta, numer lub cokolwiek innego. Jest tylko jedno słowo, którego nie możesz użyć, `ASF`, ponieważ to słowo kluczowe jest zarezerwowane dla globalnego pliku konfiguracyjnego. Ponadto nazwa bota nie może zaczynać się od kropki (ASF celowo ignoruje te pliki). Zalecamy również, abyś unikał korzystania ze spacji, możesz użyć `_` jako separatora słów w razie potrzeby.
+Zacznij od **umieszczając nazwę bota** w polu podświetlonym jako czerwony, o nazwie `Nazwa`. To może być każda nazwa, którą chcesz użyć, taka jak pseudonim, nazwa konta, numer lub cokolwiek innego. Jest tylko jedno słowo, którego nie możesz użyć, `ASF`, ponieważ to słowo kluczowe jest zarezerwowane dla globalnego pliku konfiguracyjnego. Ponadto nazwa bota nie może zaczynać się od kropki (ASF celowo ignoruje te pliki). Zalecamy również unikanie korzystania z spacji, możesz użyć `_` jako separatora słów w razie potrzeby - a nie ścisłego wymogu, ale będziesz miał trudny czas przy użyciu komend ASF.
 
-Po podjęciu decyzji o swojej nazwie, zmień `Włączony` przełącznik, aby był włączony, to określa, czy bot ma być uruchamiany automatycznie przez ASF po uruchomieniu (programu).
+Nazwa bota została ustalona? Świetnie, w następnym kroku **change `Włączone` włączone, aby być na**, określa, czy bot ma być uruchamiany automatycznie przez ASF po uruchomieniu (programu). Brak tego spowoduje, że ASF stwierdzi, że Twój bot jest wyłączony w pliku konfiguracyjnym, i będzie czekać na uruchomienie twojego wejścia, co nie jest tym, co chcemy robić w tym przykładzie.
 
-Teraz można zdecydować o dwóch sprawach:
-- Możesz umieścić swój login w polu `SteamLogin` i hasło w polu `SteamPassword`
-- Lub możesz pozostawić je puste
+Teraz pojawiają się dwie wrażliwe właściwości: `SteamLogin` i `SteamPassword`. Możesz podjąć kolejną decyzję tutaj - albo możesz umieścić swoje dane logowania do Steam w tych dwóch właściwościach, lub mogą Państwo zdecydować się przeciwko takiemu postępowaniu, pozostawiając je puste.
 
-Wykonanie pierwszej rzeczy pozwoli ASF na automatyczne korzystanie z danych konta podczas uruchamiania, więc nie musisz wprowadzać ich ręcznie za każdym razem, gdy ASF ich potrzebuje. Możesz jednak zdecydować o ich pominięciu, w którym to przypadku nie są zapisywane, więc ASF nie będzie w stanie automatycznie uruchomić bez Twojej pomocy i będziesz musiał je wprowadzić podczas pracy.
+ASF wymaga Twoich danych logowania, ponieważ zawiera własną implementację klienta Steam i potrzebuje tych samych danych, aby zalogować się jak ta, z której korzystasz. Twoje dane logowania nie są nigdzie zapisywane, ale tylko na komputerze ASF `config` (po pobraniu wygenerowanej konfiguracji). Nasz generator konfiguracji sieci web jest aplikacją opartą na kliencie, co oznacza, że wszystko, co robisz wewnątrz naszej autonomicznej strony konfig-generator sieci web działa lokalnie w przeglądarce, aby wygenerować prawidłowe konfiguracje ASF, bez szczegółowych informacji wprowadzasz kiedykolwiek w pierwszym rzędzie swoje komputery osobiste, więc nie ma potrzeby martwić się o ewentualne wycieki wrażliwych danych. Jeśli jednak z jakiegoś powodu nie chcesz tam umieszczać swoich poświadczeń, rozumiemy, że i możesz umieścić je ręcznie później w wygenerowanych plikach lub pominąć je całkowicie i działać bez nich.
 
-ASF wymaga Twoich danych logowania, ponieważ zawiera własną implementację klienta Steam i potrzebuje tych samych danych, aby zalogować się jak ta, z której korzystasz. Twoje dane logowania nie są nigdzie zapisywane, ale tylko na komputerze ASF `config` w katalogu nasz generator konfiguracji sieci web jest oparty na kliencie, co oznacza, że kod jest uruchamiany lokalnie w przeglądarce, aby wygenerować prawidłowe konfiguracje ASF, bez szczegółowych informacji wprowadzasz kiedykolwiek w pierwszym rzędzie swoje komputery osobiste, więc nie ma potrzeby martwić się o ewentualne wycieki wrażliwych danych. Jeśli jednak z jakiegoś powodu nie chcesz tam umieszczać swoich poświadczeń, rozumiemy, że i możesz umieścić je ręcznie później w wygenerowanych plikach lub pominąć je całkowicie i umieścić tylko w wierszu polecenia ASF. Więcej na temat bezpieczeństwa można znaleźć w sekcji **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+Jeśli zdecydowałeś się wprowadzić swoje poświadczenia, ASF będzie mógł automatycznie zalogować się podczas uruchamiania, które wraz z opcjonalnym 2FA skutecznie pozwoli ci kliknąć dwukrotnie na program aby uruchomić wszystko. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. To zależy od ciebie, w jaki sposób wolisz więcej i jak zwykle znajdziesz dodatkowe informacje w sekcji **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
 
-Możesz również zdecydować o pozostawieniu tylko jednego pola pustego, takiego jak `SteamPassword`, ASF będzie wtedy mógł używać twojego logowania automatycznie, ale nadal będzie prosić o hasło (podobne do Steam Client). Jeśli używasz Steam parental do odblokowania konta, musisz umieścić go w polu `SteamParentalCode`.
+Na odwrocie możesz również zdecydować o pozostawieniu tylko jednego pola pustego, takiego jak `SteamPassword`. ASF będzie wtedy mógł używać twojego logowania automatycznie, ale w razie potrzeby poprosi o hasło (podobnie jak Steam Client). Jeśli masz jakąś szansę, używasz 4-cyfrowego pinu rodzicielskiego do odblokowania konta, zalecamy również umieszczenie go w polu `SteamParentalPin` , choć w tym przypadku można po prostu pozostawić to puste, a zamiast tego obserwować, jak słaba jest ta ochrona, ponieważ ASF może również "pęknąć" sam w ciągu zaledwie kilku sekund po zalogowaniu. Ups.
 
-Po podjęciu decyzji i fakultatywnych szczegółów, twoja strona będzie wyglądała podobnie jak poniżej:
+Po podążaniu ze wszystkimi powyższymi, więc po raz kolejny **nazwa bota**, **włączono przełącznik**, i **poświadczenia logowania** , twoja strona internetowa będzie wyglądała podobnie jak poniżej:
 
 ![Zakładka z botami 2](https://i.imgur.com/yf54Ouc.png)
 
 Teraz możesz kliknąć przycisk "pobierz", a nasz generator konfiguracyjny wygeneruje nowy plik `json` na podstawie wybranej nazwy. Zapisz ten plik w katalogu `config` , który znajduje się w folderze, w którym rozpakowałeś plik zip w poprzednim kroku.
 
-Twój katalog `config` będzie teraz wyglądał tak:
-
-![Struktura 2](https://i.imgur.com/crWdjcp.png)
-
-Gratulacje! Właśnie ukończyłeś bardzo prostą konfigurację bota ASF. Wkrótce to rozszerzymy, na razie jest to wszystko, czego potrzebujesz.
+Gratulacje! Właśnie ukończyłeś bardzo prostą konfigurację bota ASF. Jest dużo więcej do odkrycia, ale na razie jest to wszystko, czego potrzebujesz.
 
 ---
 
 ### Uruchamianie ASF
 
-Jesteś teraz gotowy do uruchomienia programu po raz pierwszy. Po prostu dwukrotnie kliknij `ArchiSteamFarm` w pliku binarnym ASF. Możesz to również uruchomić z konsoli.
+Wiem, że czekałeś na tę chwilę i nie możemy cię dłużej przetrzymywać, kiedy jesteś teraz gotowy do uruchomienia programu po raz pierwszy. Po prostu dwukrotnie kliknij `ArchiSteamFarm` w pliku binarnym ASF. Możesz to również uruchomić z konsoli.
 
-Po wykonaniu tego założenia, zakładając, że zainstalowałeś wszystkie wymagane zależności w pierwszym kroku, ASF powinien uruchomić poprawnie, zauważyć swojego pierwszego bota (jeśli nie zapomniałeś umieścić wygenerowanej konfiguracji w katalogu `config` i spróbować się zalogować:
+Teraz byłby dobry czas, aby przejrzeć naszą sekcję **[zdalna komunikacja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** jeśli jesteś zaniepokojony tym, co ASF jest zaprogramowane, zwłaszcza działania, które podejmie w Twoim imieniu, takie jak domyślne dołączenie do naszej grupy Steam. Zawsze możesz wyłączyć wybrane funkcje później, jeśli ich nie spodobają, ASF po prostu ma sensowne wartości domyślne, i musieliśmy podjąć decyzję w sprawie ogólnego zastosowania, która ma zastosowanie do większości naszej bazy użytkowników; jak również nasz własny pogląd na ten program w swojej zasadzie.
+
+Zakładając, że wszystko poszło dobrze, w pierwszym kroku rozważa się zainstalowanie wszystkich wymaganych zależności, i konfigurowanie ASF w trzecim miejscu, ASF powinien uruchomić poprawnie, odkryć swojego pierwszego bota i spróbować zalogować się:
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-Jeśli podałeś `SteamLogin` i `SteamPassword` aby ASF mógł użyć, zostaniesz poproszony tylko o token SteamGuard (e-mail, 2FA lub żadne, w zależności od ustawień Steam). Jeśli tego nie zrobiłeś, zostaniesz również poproszony o logowanie i hasło do Steam.
+ASF będzie prawdopodobnie wymagał więcej szczegółów od Ciebie - 2FA aby uzyskać dostęp do konta (chyba że całkowicie wyłączyłeś SteamGuard, a następnie nie). Po prostu postępuj zgodnie z instrukcjami na ekranie, możesz podać kod z uwierzytelniacza/e-maila lub zaakceptować potwierdzenie w aplikacji mobilnej.
 
-Teraz byłby dobry czas, aby przejrzeć naszą sekcję **[zdalna komunikacja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** jeśli jesteś zaniepokojony tym, co ASF jest zaprogramowane, włączając akcje, które podejmie w Twoim imieniu, takie jak dołączenie do naszej grupy Steam.
+Coś poszło nie tak?
 
-Po przejściu przez początkową bramkę logowania, zakładając, że dane są poprawne, zalogujesz się pomyślnie, i ASF rozpocznie działalność rolniczą przy użyciu domyślnych ustawień, których nie zmieniłeś:
+#### ASF nie zaczyna się wcale, nie ma okna konsoli
+
+Albo brakuje warunków .NET, albo pobrałeś niepoprawny wariant ASF dla swojego komputera. Jeśli nie wiesz, co jest źle, sprawdź nasz **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#asf-doesnt-start-the-program-window-closes-immediately)** aby uzyskać dokładny problem, i jeśli nadal utkniesz, skontaktuj się z naszym **[wsparciem](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**.
+
+#### Nie zdefiniowano botów
+
+Nie umieściłeś wygenerowanej konfiguracji w katalogu `config`. Niektóre częste błędy w tym kroku mogą obejmować ręczną zmianę rozszerzenia z `.json` np. na `. xt`i niektóre systemy operacyjne (takie jak Windows) pozwalają domyślnie ukryć wspólne rozszerzenia, więc upewnij się, że plik jest w odpowiednim miejscu i posiada odpowiednią nazwę.
+
+#### Nie uruchamianie tego bota, ponieważ jest ono wyłączone w pliku konfiguracyjnym
+
+Zapomniałeś obrócić `Włączony` przełącznik, który informuje ASF o automatycznym uruchomieniu bota. O ile nie było to oczywiste, ale wtedy powinieneś wiedzieć, jak wykonywać polecenia, po prostu `uruchom` swojego bota po tej wiadomości.
+
+#### Wszystko dobrze?
+
+Po przejściu przez początkową bramkę logowania, zakładając, że dane są poprawne, zalogujesz się pomyślnie, i ASF rozpocznie działalność rolniczą przy użyciu domyślnych ustawień, których nie dotknąłeś:
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-To dowodzi, że ASF z powodzeniem wykonuje swoje zadanie na Twoim koncie, więc możesz teraz zminimalizować program i zrobić coś innego. Po upływie wystarczająco dużo czasu (w zależności od **[wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**zobaczysz, że karty handlowe są powoli odrzucane. Oczywiście, aby tak się stało, musisz mieć ważne gry do hodowli, pokazując jako "możesz uzyskać więcej X kropli kart, grając w tę grę" na swojej stronie **[odznaki](https://steamcommunity.com/my/badges)** - jeśli nie ma żadnych gier do hodowli, wtedy ASF oświadczy, że nie ma nic do zrobienia, jak stwierdzono w naszym **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**.
+To dowodzi, że ASF z powodzeniem wykonuje swoje zadanie na Twoim koncie, więc możesz teraz zminimalizować program i zrobić coś innego. Idź dalej, na to zasługowałeś, być może napełnij co najmniej wybrane przez siebie napoje!
 
-Na tym kończy się nasz podstawowy przewodnik po ustanowieniu. Teraz możesz zdecydować, czy chcesz skonfigurować ASF dalej, czy też pozwól mu wykonać swoje zadanie w ustawieniach domyślnych. Obejmiemy jeszcze kilka podstawowych szczegółów, a następnie zostawimy cię całą wiki w celu odkrycia.
+Karty rolnicze są przedmiotem innego długiego artykułu takiego jak ten, ale co do zasady: po upływie wystarczająco czasu (w zależności od **[wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), zobaczysz, że karty handlowe są powoli odrzucane. Oczywiście, aby tak się stało, musisz mieć ważne gry do hodowli, pokazując jako "możesz uzyskać więcej X kropli kart, grając w tę grę" na swojej stronie **[odznaki](https://steamcommunity.com/my/badges)** - jeśli nie ma żadnych gier do hodowli, wtedy ASF poinformuje, że nie ma nic do zrobienia, jak stwierdzono w naszym **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**, który odpowiada na najczęściej zadawane pytania w tym momencie, zastanawia się, dlaczego mimo zabudowy 14 gier na ich koncie, ASF twierdzi, że nic nie ma do zrobienia - nie, nie jest to błąd.
+
+Na tym kończy się nasz podstawowy przewodnik po ustanowieniu. Podobnie jak w każdej grze RPG, ukończyłeś samouczek, a teraz zostawiamy Ci cały świat ASF. Na przykład możesz teraz zdecydować, czy chcesz skonfigurować ASF dalej, czy też pozwól mu wykonać swoje zadanie w ustawieniach domyślnych. Zajmiemy się kilkoma dodatkowymi szczegółami, jeśli chcesz przeczytać trochę więcej, a następnie zostaw cię całą wiki do odkrycia.
 
 ---
 
@@ -152,28 +170,28 @@ Na tym kończy się nasz podstawowy przewodnik po ustanowieniu. Teraz możesz zd
 
 ASF wspiera rolnictwo więcej niż jeden rachunek w danym czasie, który jest jego podstawową funkcją. Możesz dodać więcej kont do ASF generując więcej plików konfiguracyjnych bota, w dokładnie taki sam sposób, jak kilka minut temu wygenerowałeś. Musisz zapewnić tylko dwie rzeczy:
 
-- Unikalna nazwa bota, jeśli masz już swojego pierwszego bota o nazwie "MainAccount", nie możesz mieć innego bota o tej samej nazwie.
-- Prawidłowe dane logowania, takie jak `SteamLogin`, `SteamPassword` i `SteamParentalCode` (jeśli używasz ustawień rodzicielskich Steam)
+- Unikalna nazwa bota, jeśli masz już swojego pierwszego bota o nazwie `MainAccount`, nie możesz mieć innego bota o tej samej nazwie.
+- Prawidłowe dane logowania, takie jak `SteamLogin`, `SteamPassword` i `SteamParentalCode` (jeśli zdecydowałeś się je wypełnić)
 
-Innymi słowy, po prostu przejdź ponownie do konfiguracji i zrób to samo, tylko na drugie lub trzecie konto. Pamiętaj, aby używać unikalnych nazw dla wszystkich twoich botów.
+Innymi słowy, po prostu przejdź ponownie do konfiguracji i zrób to samo, tylko na drugie lub trzecie konto. Pamiętaj, aby używać unikalnych nazw dla wszystkich botów, aby nie nadpisywać istniejących konfiguracji.
 
 ---
 
 #### Zmiana ustawień
 
-Zmieniasz istniejące ustawienia w taki sam sposób - generując nowy plik konfiguracyjny. Jeśli jeszcze nie zamknąłeś naszego generatora konfiguracji, kliknij "przełącz ustawienia zaawansowane" i zobacz co możesz odkryć. W tym samouczku zmienimy ustawienia `CustomGamePlayedWhileFarming` , która pozwala ustawić niestandardową nazwę wyświetlaną podczas hodowli ASF, zamiast pokazywać rzeczywistą grę.
+W naszym autonomicznym generatorze konfiguracji, zmieniasz istniejące ustawienia w taki sam sposób - generując nowy plik konfiguracyjny. Kliknij na "przełącz zaawansowane ustawienia" i zobacz co jest dla ciebie do odkrycia. W tym przykładzie zmienimy ustawienie `CustomGamePlayedWhileFarming` , która pozwala ustawić niestandardową nazwę wyświetlaną podczas hodowli ASF, zamiast pokazywać rzeczywistą grę.
 
-Zróbmy to, jeśli uruchomisz ASF i rozpoczniesz działalność rolniczą, w ustawieniach domyślnych zobaczysz, że Twoje konto Steam jest teraz w grze:
+Najpierw przeanalizujmy to. Jeśli uruchomisz ASF i rozpoczniesz działalność rolniczą, w ustawieniach domyślnych zobaczysz, że Twoje konto Steam jest w grze:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Wtedy zmienimy to. Przełącz zaawansowane ustawienia w generatorze konfiguracji sieci web i znajdź `CustomGamePlayedWhileFarming`. Kiedy to zrobisz, umieść tam swój własny własny tekst, który chcesz wyświetlić, taki jak "Idling kart":
+Ma to sens po tym, jak ASF właśnie powiedział platformie Steam, że gramy w grę, potrzebujemy z niej kart - prawda? Ale hej, możemy to dostosować! Przełącz ustawienia zaawansowane, jeśli jeszcze nie skończyłeś, a następnie znajdź `CustomGamePlayedWhileFarming`. Po prostu wprowadź dowolny niestandardowy tekst, który chcesz tam wyświetlić, taki jak "Idling kart":
 
 ![Zakładka z botami 3](https://i.imgur.com/gHqdEqb.png)
 
 Now download the new config file in exactly the same way, then **overwrite** your old config file with new one. Możesz również usunąć stary plik konfiguracyjny i umieścić nowy w jego miejscu.
 
-Gdy zrobisz to i znowu zaczniesz ASF, zauważysz, że ASF wyświetla teraz niestandardowy tekst w poprzednim miejscu:
+ASF jest dość inteligentny i zauważysz, że zmieniłeś konfigurację, którą powinien automatycznie odebrać i zastosować bez ponownego uruchomienia programu. Jeśli jakakolwiek szansa na to, że się nie wydarzyła, możesz po prostu uruchomić ponownie program, aby upewnić się, że Twoja nowa konfiguracja zostanie podniesiona. Po tym powinieneś zauważyć, że ASF wyświetla teraz niestandardowy tekst w poprzednim miejscu:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -185,13 +203,13 @@ Edycja Twoich konfiguracji ASF może być znacznie łatwiejsza poprzez korzystan
 
 #### Używając interfejsu ASF
 
-ASF jest aplikacją konsoli i nie zawiera graficznego interfejsu użytkownika. Jednakże aktywnie pracujemy nad **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend do naszego interfejsu IPC, który może być bardzo przyzwoitym i przyjaznym dla użytkownika sposobem dostępu do różnych funkcji ASF.
+Jak już wspomnialiśmy, ASF jest aplikacją konsoli i domyślnie nie nie uruchamia graficznego interfejsu użytkownika. Jednakże aktywnie pracujemy nad **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** frontend do naszego interfejsu IPC, który może być bardzo przyzwoitym i przyjaznym dla użytkownika sposobem dostępu do różnych funkcji ASF.
 
-Aby używać ASF-ui, musisz mieć włączoną `IPC` , co jest domyślną opcją. Po uruchomieniu ASF powinieneś być w stanie potwierdzić, że poprawnie uruchomił interfejs IPC automatycznie:
+Aby używać ASF-ui, musisz mieć włączoną `IPC` , która jest domyślną opcją, więc jeśli nie wyłączysz jej ręcznie, jest już aktywna. Po uruchomieniu ASF powinieneś być w stanie potwierdzić, że poprawnie uruchomił interfejs IPC automatycznie:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-Możesz uzyskać dostęp do interfejsu IPC ASF w ramach **[ten link](http://localhost:1242)** tak długo, jak ASF jest uruchomiony, z tego samego komputera. Możesz użyć ASF-ui do różnych celów, np. edycji plików konfiguracyjnych na miejscu lub wysyłania poleceń **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Nie zapoznaj się ze wszystkimi funkcjami ASF.
+IPC w skrócie jest wbudowanym serwerem ASF, który rozpoczyna się lokalnie na Twoim komputerze, pozwalając na interakcję z nim za pomocą swojej ulubionej przeglądarki internetowej. Zakładając, że rozpoczął się on poprawnie, możesz uzyskać dostęp do interfejsu IPC ASF klikając **[ten link](http://localhost:1242)** , tak długo, jak ASF działa z tej samej maszyny. Możesz użyć ASF-ui do różnych celów, np. edycji plików konfiguracyjnych na miejscu lub wysyłania poleceń **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Nie zapoznaj się ze wszystkimi funkcjami ASF.
 
 ![Interfejs-ASF](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -199,30 +217,41 @@ Możesz uzyskać dostęp do interfejsu IPC ASF w ramach **[ten link](http://loca
 
 ### Podsumowanie
 
-Pomyślnie skonfigurowałeś ASF aby używać swoich kont Steam i już niewiele go dostosowałeś. Jeśli śledziłeś cały nasz przewodnik, wtedy udało Ci się również dostosować ASF poprzez nasz interfejs ASF-ui i dowiedzieć się, że ASF ma jakąś formę GUI. Teraz jest dobry czas na przeczytanie całej naszej sekcji **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , aby dowiedzieć się, co faktycznie robią wszystkie te różne ustawienia, które widziałeś, i co ASF ma do zaoferowania. Jeśli masz jakiś problem lub masz jakieś pytanie ogólne, przeczytaj nasz **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)** , który powinien obejmować wszystkich, lub przynajmniej zdecydowana większość pytań, które mogą państwo mieć. Jeśli chcesz dowiedzieć się wszystkiego o ASF i jak może to ułatwić Twoje życie, wróć do reszty **[naszej wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Jeśli okaże się, że nasz program jest dla Ciebie przydatny i doceniasz ogromną ilość pracy, którą włożono, możesz również rozważyć darowiznę **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** dla naszej przyczyny. W każdym razie baw się dobrze!
+Pomyślnie skonfigurowałeś ASF aby używać swoich kont Steam i już niewiele go dostosowałeś. Jeśli postępowałeś zgodnie z naszym całym przewodnikiem, udało Ci się również dostosować ASF za pośrednictwem naszego interfejsu ASF i odkryć jego funkcjonalność. Na tym kończy się nasz samouczek, ale zostawiamy Ci kilka dodatkowych wskazówek, które możesz zainteresować, "boczne zadania", jeśli nalegasz:
+
+- Nasza sekcja **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** wyjaśni Ci co **wszystkie** te różne ustawienia, które faktycznie widziałeś, i co może zaoferować ASF. Pamiętaj po prostu o prawidłowo uwodnionym podczas czytania, zostaniesz ostrzeżony.
+- If you've stumbled upon some issue or you have some generic question, consider our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, which should cover all, or at least a vast majority of questions and issues that you may have.
+- Jeśli chcesz dowiedzieć się wszystkiego o ASF i jak może to ułatwić Twoje życie, wróć do reszty **[naszej wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**.
+- I wreszcie, jeśli dowiedziałeś, że nasz program jest dla Ciebie przydatny i doceniasz ogromną ilość pracy, którą włożono, możesz również rozważyć mały **[darowizna](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** dla naszej przyczyny. ASF jest pracownikiem miłości, ciężko pracowaliśmy w naszym wolnym czasie przez ostatnie 10 lat, aby umożliwić Ci to doświadczenie, i jesteśmy z tego dumni. W każdym razie dużo zabawy!
 
 ---
 
 ## Konfiguracja ogólna
 
-Ta konfiguracja jest dla zaawansowanych użytkowników, którzy chcą skonfigurować ASF do uruchomienia w wariancie **[Ogólne](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)**. Chociaż jest to bardziej kłopotliwe w użytkowaniu niż **[specyficzne warianty](#os-specific-setup)**, to przynoszą one również dodatkowe korzyści.
+Ten dodatek jest przeznaczony dla zaawansowanych użytkowników, którzy chcą skonfigurować ASF do uruchomienia w wariancie **[ogólny](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)**. Chociaż jest to bardziej problematyczne w użytkowaniu niż **[specyficzne warianty](#os-specific-setup)**, to wiąże się z dodatkowymi korzyściami.
 
-Chcesz użyć wariantu `Ogólne` głównie w tych sytuacjach (ale oczywiście możesz z niego korzystać):
-- Gdy używasz systemu operacyjnego, który nie budujemy pakietu specyficznego dla systemu operacyjnego (takiego jak 32-bitowy Windows)
-- Kiedy masz już .NET Runtime/SDK lub chcesz zainstalować i użyć jednego
-- Kiedy chcesz zminimalizować rozmiar struktury ASF i ślad pamięci poprzez samodzielne obsługę wymagań czasu pracy
-- When you want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+Chcesz użyć wariantu `Ogólne` głównie gdy:
+- Używasz systemu operacyjnego, który nie budujemy pakietu specyficznego dla systemu operacyjnego (takiego jak 32-bitowy Windows)
+- Masz już .NET Runtime/SDK lub chcesz zainstalować i użyć jednego
+- Chcesz zminimalizować rozmiar struktury ASF i ślad pamięci poprzez samodzielne obsługę wymagań czasu pracy
+- You want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
 
-Należy jednak pamiętać, że w tym przypadku jesteś odpowiedzialny za czas pracy .NET. Oznacza to, że jeśli twój .NET SDK (czas pracy) jest niedostępny, przestarzały lub uszkodzony, ASF nie zadziała. Dlatego nie zalecamy tej konfiguracji dla użytkowników dorywczych, ponieważ teraz musisz się upewnić. ET SDK (czas pracy) pasuje do wymagań ASF i może uruchamiać ASF, w przeciwieństwie do **nas** zapewniając, że nasz . Może to zrobić ET runtime dołączony do ASF.
+Oczywiście można z niego korzystać również w każdym innym scenariuszu, który chcecie, ale powyższe mają najwięcej sensu.
 
-W przypadku `ogólny pakiet` możesz postępować zgodnie z całym przewodnikiem dotyczącym konkretnego OS, z dwoma małymi zmianami. Oprócz zainstalowania warunków wstępnych .NET, chcesz również zainstalować .NET SDK i zamiast mieć specyficzne `ArchiSteamFarm(. xe)` plik wykonywalny, teraz masz tylko plik binarny `ArchiSteamFarm.dll`. Wszystko inne jest dokładnie takie same.
+Pamiętaj, że ogólna konfiguracja ma skręt - **** jest w tym przypadku odpowiedzialna za .NET runtime Oznacza to, że jeśli twój .NET SDK (czas uruchomienia) jest niedostępny, nieaktualny lub uszkodzony, ASF po prostu nie zadziała. Dlatego nie polecamy tej konfiguracji dla dorywczych użytkowników, ponieważ teraz musisz się upewnić. ET SDK (czas pracy) pasuje do wymagań ASF i może uruchamiać ASF, w przeciwieństwie do **nas** zapewniając, że nasz . Może to zrobić ET runtime dołączony do ASF.
+
+W przypadku `ogólny pakiet` możesz postępować zgodnie z całym przewodnikiem dotyczącym konkretnego OS, z tylko dwoma małymi zmianami. Oprócz warunków instalacji .NET chcesz również zainstalować .NET SDK, zamiast pobierać i mieć specyficzne funkcje `ArchiSteamFarm(. xe)` plik wykonywalny, teraz pobierzesz i będziesz mieć ogólny `ArchiSteamFarm.dll`. Wszystko inne jest dokładnie takie same.
 
 Z dodatkowymi krokami:
 - Install **[.NET prerequisites](#net-prerequisites)**.
 - Zainstaluj **[.NET SDK](https://www.microsoft.com/net/download)** (lub co najmniej ASP.NET Core i .NET runtimes) odpowiednie dla systemu operacyjnego. Najprawdopodobniej chcesz użyć instalatora. Zobacz **[wymagania czasu pracy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** jeśli nie jesteś pewien, która wersja ma zostać zainstalowana.
 - Download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in `generic` variant.
 - Wypakuj archiwum do nowej lokalizacji.
-- **[Konfiguruj ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- **[Konfiguruj ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**w dokładnie taki sam sposób, jak opisano powyżej.
 - Uruchom ASF używając skryptu pomocniczego lub wykonując `dotnet /path/to/ArchiSteamFarm.dll` ręcznie z twojej ulubionej powłoki.
 
-Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. Możesz ich użyć, jeśli nie chcesz ręcznie wykonywać polecenia `dotnet`. Oczywiście skrypty pomocy nie zadziałają, jeśli nie zainstalowałeś. ET SDK i nie masz `dotnet` pliku wykonywalnego w `PATH`. Skrypty pomocnicze są całkowicie opcjonalne do użycia, zawsze możesz ręcznie `dotnet /path/to/ArchiSteamFarm.dll`.
+Ogólny wariant ASF nie posiada binarnego specyficznego dla maszyny, po tym jak `General` z powodu - jest to platforma-agnostyczna budowa, która może działać wszędzie.
+
+Właśnie dlatego połączyliśmy je ze skryptami pomocniczymi (takimi jak `ArchiSteamFarm.cmd` dla Windows i `ArchiSteamFarm. h` dla Linux/macOS), które znajdują się obok `ArchiSteamFarm.dll`. Możesz ich użyć jeśli nie chcesz ręcznie wykonać polecenia `dotnet`.
+
+Oczywiście skrypty pomocy nie zadziałają, jeśli nie zainstalowałeś. ET SDK i nie masz `dotnet` pliku wykonywalnego w `PATH`. They're also entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually if you'd like to, as under the hood with some extra tweaks, that's exactly what those scripts are doing anyway.

@@ -128,11 +128,11 @@ De exemplu, `status A` trimis către botul `B` este la fel ca trimiterea `status
 
 **Acces** la comanda definește **minimum** `EPermisiunea` din `SteamUserPermisiuni` care este necesară pentru a utiliza comanda, cu excepția proprietarului `` care este `SteamOwnerID` definit în fișierul de configurare globală (și cea mai mare permisiune disponibilă).
 
-Argumente plural, cum ar fi `[Bots]`, `<Keys>` sau `<AppIDs>` înseamnă că această comandă acceptă argumente multiple de tip dat, separate prin virgulă. De exemplu, `status [Bots]` poate fi folosit ca `status MyBot,MyOtherBot,Primary`. Acest lucru va face ca o comandă dată să fie executată pe **toţi roboţii ţintă** în acelaşi fel în care aţi trimite `status` fiecărui bot într-o fereastră de chat separată. Vă rugăm să reţineţi că nu există spaţiu după `,`.
+Argumente plural, cum ar fi `[Bots]`, `<Keys>` sau `<AppIDs>` înseamnă că această comandă acceptă argumente multiple de tip dat, separate prin virgulă. De exemplu, `status [Bots]` poate fi folosit ca `status MyBot,MyOtherBot,Primary`. Acest lucru va face ca o comandă dată să fie executată pe **toţi roboţii ţintă** în acelaşi fel în care aţi trimite `status` fiecărui bot într-o fereastră de chat separată. Vă rugăm să rețineți că nu există spațiu după virgula `,`.
 
 ASF folosește toate caracterele din spațiul alb ca posibile delimitări pentru o comandă, cum ar fi spațiul și caracterele noi. Asta înseamnă că nu trebuie să folosești spațiu pentru delimitarea argumentelor tale, poți folosi orice alt caracter în spațiul alb (cum ar fi filă sau linie nouă).
 
-ASF se va „asocia” în plus unor argumente extrajudiciare pentru tipul plural al ultimului argument in raza de acțiune. Acest lucru înseamnă că `revendică tasta robot2` pentru `revendică [Bots] <Keys>` va funcționa exact la fel ca și tasta `răscumpărare bot 1, ey2,key3`. Împreună cu acceptarea noii linii ca delimitator de comenzi, acest lucru vă face posibil să scrieți `redenumiți bot` și apoi lipiți o listă de chei separate prin orice caracter de delimitare acceptabil (cum ar fi noua linie), sau delimitator standard `,` ASF. Țineți cont că acest truc poate fi folosit doar pentru varianta de comandă care folosește cea mai mare cantitate de argumente (astfel încât specificarea `[Bots]` este obligatorie în acest caz).
+ASF se va „asocia” în plus unor argumente extrajudiciare pentru tipul plural al ultimului argument in raza de acțiune. Acest lucru înseamnă că `revendică tasta robot2` pentru `revendică [Bots] <Keys>` va funcționa exact la fel ca și tasta `răscumpărare bot 1, ey2,key3`. Împreună cu acceptarea noii linii ca delimitator de comenzi, acest lucru vă face posibil să scrieți `redenumiți bot` și apoi lipiți o listă de chei separate prin orice caracter de delimitare acceptabil (cum ar fi noua linie), sau delimitator standard `,` ASF. Țineți cont că acest truc poate fi folosit doar pentru varianta de comandă care folosește cea mai mare cantitate de argumente (astfel încât specificarea `[Bots]` este obligatorie în acest caz, altfel prima cheie ar fi interpretată ca un bot țintă pentru a executa comanda pe).
 
 După cum ați citit mai sus, un caracter spațial este folosit ca delimitator pentru o comandă, prin urmare nu poate fi folosit în argumente. Cu toate acestea, după cum s-a menționat mai sus, ASF se poate alătura argumentelor din afara razei de acțiune, ceea ce înseamnă că poți folosi un caracter spațial în argument care este definit ca ultimul pentru o anumită comandă. De exemplu, `nickname bob Great Bob` va seta corect porecla botului `bob` în "Great Bob". În mod similar, puteţi verifica numele care conţin spaţii în comanda `owns`.
 
@@ -179,7 +179,7 @@ De exemplu, comanda `status ASF` este egală cu `status toate,ta,bots,listat,aic
 
 `<Settings>Argumentul` acceptă **până la 7** opțiuni diferite, separate ca de obicei cu un delimitator standard de virgulă ASF. Acestea sunt, în ordine:
 
-| Argument | Nume             | Copilul lui      |
+| Argument | Nume             | Depinde de       |
 | -------- | ---------------- | ---------------- |
 | 1        | Profil           |                  |
 | 2        | Partide deținute | Profil           |
@@ -199,7 +199,9 @@ Pentru descrierea câmpurilor de mai sus, te rugăm să vizitezi **[Setările de
 | 2       | `PrieteniDoar` |
 | 3       | `Publice`      |
 
-Puteți utiliza fie un nume insensibil la majuscule, fie o valoare numerică. Argumentele care au fost omise vor fi setate în mod implicit la `Private`. Este important să rețineți relația dintre copil și părintele argumentelor specificate mai sus, deoarece copilul nu poate avea niciodată mai multă permisiune deschisă decât părintele său. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+Puteți utiliza fie un nume insensibil la majuscule, fie o valoare numerică. Argumentele care au fost omise vor fi setate în mod implicit la `Private`. Este important să notați dependențele specificate mai sus, deoarece proprietatea dată intrare depinde de specificarea celei mai deschise permisiuni pe care o poate avea intrarea.
+
+De exemplu, tu **nu poți** să ai setarea `Public` a timpului de joacă în timp ce ai `Private` în care deții jocuri dar poți avea în totalitate setarea jocurilor `Private` în timp ce ai profilul `Public`.
 
 ### Exemplu
 
@@ -240,7 +242,7 @@ Distincția este importantă, deoarece ASF va utiliza metoda de rețea Steam pen
 
 Când activați licențe noi, de obicei doriți să specificați aplicația pentru weekend-uri gratuite/permanent F2P și pachetele altfel.
 
-Pentru eliminarea licențelor existente, ambele metode vor funcționa, deși recomandăm eliminarea pachetelor pentru a avea cerere deterministică și explicită, cu toate că în caz contrar Steam ar putea elimina pachete pe care nu intenționați să le eliminați, mai ales în cazul în care contul dvs. are mai multe pachete care acordă acces la aplicația dată.
+Pentru eliminarea licențelor existente, ambele metode vor funcționa, deși recomandăm eliminarea pachetelor pentru a avea cerere deterministică și explicită, cu toate că în caz contrar Steam ar putea elimina pachete pe care nu intenționați să le eliminați, mai ales în cazul în care contul dvs. are mai multe pachete care acordă acces la aplicația dată. Acest lucru se datorează faptului că licența este întotdeauna identificată în pachetul la care se face referire, dacă decizi să ștergi de `appID`, atunci Steam decide ce `subID` va elimina.
 
 Vă recomandăm să definiţi în mod explicit tipul fiecărei intrări pentru a evita rezultatele ambigue, dar pentru compatibilitatea cu cele din urmă, dacă omite complet să tasteze, ASF va presupune că vei cere `sub` în acest caz. De asemenea, puteți interoga una sau mai multe dintre licențe în același timp, folosind delimitatorul standard ASF `,`.
 

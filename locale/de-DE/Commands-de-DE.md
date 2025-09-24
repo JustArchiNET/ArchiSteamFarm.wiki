@@ -128,11 +128,11 @@ Als Beispiel `status A` an den Bot `B` ist das Gleiche wie das Senden von `statu
 
 **Zugriff** des Befehls definiert **mindestens** `EPermission` von `SteamUserPermissions` die benötigt werden, um den Befehl zu verwenden, mit Ausnahme von `Owner`, welche `SteamOwnerID` in der globalen Konfigurationsdatei definiert ist (und höchste verfügbare Berechtigung).
 
-Plurale Argumente wie `[Bots]`, `<Keys>` oder `<AppIDs>` bedeutet, dass der Befehl mehrere Argumente des angegebenen Typs unterstützt, durch Komma getrennt. Der Befehl `status [Bots]` kann zum Beispiel als `status MeinBot,MeinAndererBot,Primärer` verwendet werden. Dies führt dazu, dass der angegebene Befehl auf **alle Ziel-Bots** auf die gleiche Weise ausgeführt wird, als ob Sie `status` an jeden Bot in einem separaten Chat-Fenster senden würden. Es gilt zu beachten, dass nach `,` kein Leerzeichen steht.
+Plurale Argumente wie `[Bots]`, `<Keys>` oder `<AppIDs>` bedeutet, dass der Befehl mehrere Argumente des angegebenen Typs unterstützt, durch Komma getrennt. Der Befehl `status [Bots]` kann zum Beispiel als `status MeinBot,MeinAndererBot,Primärer` verwendet werden. Dies führt dazu, dass der angegebene Befehl auf **alle Ziel-Bots** auf die gleiche Weise ausgeführt wird, als ob Sie `status` an jeden Bot in einem separaten Chat-Fenster senden würden. Bitte beachten Sie, dass nach dem Komma `,` kein Platz vorhanden ist.
 
 ASF behandelt alle Leerraumzeichen als mögliche Trennzeichen für einen Befehl (etwa Leerzeichen und Zeilenumbrüche). Das bedeutet, dass Sie zur Eingrenzung der Argumente kein Leerzeichen verwenden müssen; stattdessen kann auch jedes andere Leerraumzeichen (z. B. Tabulator oder Zeilenumbruch) verwenden.
 
-ASF wird zusätzliche „Out-of-Range“-Argumente mit dem Plural-Typ des letzten „In-Range“-Arguments „verbinden“. Dies bedeutet, dass `redeem bot key1 key2 key3` für `redeem [Bots] <Keys>` genauso funktionieren wird, wie `redeem bot key1,key2,key3`. Da ein Zeilenumbruch als Trennzeichen verwendet werden kann, können Sie dies, `redeem bot` zu schreiben und dann eine Liste von Produktschlüsseln einzufügen, die durch ein beliebiges zulässiges Trennzeichen (z. B. Zeilenumbruch), oder das Standard `,` ASF-Trennzeichen getrennt sind. Bedenken Sie, dass dieser Trick nur für eine Befehlsvariante verwendet werden kann, welche von vielen Argumenten verwendet wird (daher ist die Angabe von `[Bots]` in diesem Fall notwendig).
+ASF wird zusätzliche „Out-of-Range“-Argumente mit dem Plural-Typ des letzten „In-Range“-Arguments „verbinden“. Dies bedeutet, dass `redeem bot key1 key2 key3` für `redeem [Bots] <Keys>` genauso funktionieren wird, wie `redeem bot key1,key2,key3`. Da ein Zeilenumbruch als Trennzeichen verwendet werden kann, können Sie dies, `redeem bot` zu schreiben und dann eine Liste von Produktschlüsseln einzufügen, die durch ein beliebiges zulässiges Trennzeichen (z. B. Zeilenumbruch), oder das Standard `,` ASF-Trennzeichen getrennt sind. Beachten Sie, dass dieser Trick nur für die Befehlsvariante verwendet werden kann, die die meisten Argumente verwendet (so dass die Angabe von `[Bots]` in diesem Fall obligatorisch ist Andernfalls wird Ihr erster Schlüssel als Zielbot interpretiert, auf dem der Befehl ausgeführt wird).
 
 Wie Sie oben gelesen haben, wird ein Leerzeichen als Trennzeichen für einen Befehl verwendet, daher darf es nicht in Argumenten stehen. Allerdings kann ASF auch, wie oben erwähnt, „Out-of-Range“-Argumente verbinden, was bedeutet, dass Sie tatsächlich ein Leerzeichen in Argumenten verwenden kann, das als letztes für den angegebenen Befehl definiert ist. Zum Beispiel, `nickname bob Great Bob` wird den Benutzernamen des Bots `bob` richtig auf "Great Bob" setzen. Auf die gleiche Weise können Sie Namen, die Leerzeichen enthalten, im Befehl `owns` abgleichen.
 
@@ -179,15 +179,15 @@ Zusätzlich zur obigen Bereichssyntax unterstützt `[Bots]` Argument auch **[reg
 
 `<Settings>` Argument akzeptiert **bis zu 7** verschiedene Optionen, getrennt wie üblich durch das Standard-ASF-Trennzeichen; das Komma. Diese sind, in der Reihenfolge:
 
-| Argument | Name           | Untergeordnet von |
-| -------- | -------------- | ----------------- |
-| 1        | Profile        |                   |
-| 2        | OwnedGames     | Profile           |
-| 3        | Playtime       | OwnedGames        |
-| 4        | FriendsList    | Profile           |
-| 5        | Inventory      | Profile           |
-| 6        | InventoryGifts | Inventory         |
-| 7        | Comments       | Profile           |
+| Argument | Name           | Abhängig von |
+| -------- | -------------- | ------------ |
+| 1        | Profile        |              |
+| 2        | OwnedGames     | Profile      |
+| 3        | Playtime       | OwnedGames   |
+| 4        | FriendsList    | Profile      |
+| 5        | Inventory      | Profile      |
+| 6        | InventoryGifts | Inventory    |
+| 7        | Comments       | Profile      |
 
 Für eine Beschreibung der obigen Felder besuchen Sie bitte **[Steam Privacy Einstellungen](https://steamcommunity.com/my/edit/settings)**.
 
@@ -199,7 +199,9 @@ Für alle Argumente sind folgende Werte gültig:
 | 2    | `FriendsOnly` |
 | 3    | `Public`      |
 
-Sie können entweder den case-insensitiven Namen oder den numerischen Wert verwenden. Argumente, die weggelassen wurden, werden standardmäßig auf `Private` gesetzt. Es ist wichtig, die Beziehung zwischen Kind und Eltern von oben genannten Argumenten zu beachten, da das Kind nie mehr offene Berechtigung haben kann als sein Elternteil. Sie können **nicht** etwa über `Öffentliche` Spiele besitzen, während Ihr Profil auf `Private` eingestellt ist.
+Sie können entweder den case-insensitiven Namen oder den numerischen Wert verwenden. Argumente, die weggelassen wurden, werden standardmäßig auf `Private` gesetzt. Es ist wichtig, die oben angegebenen Abhängigkeiten zu beachten, da der eingegebene Eintrag von der am meisten offenen Berechtigung abhängt, die der Eintrag haben kann.
+
+Zum Beispiel du **kann keine** `öffentliche` Spielzeit einstellen während du `Private` eigene Spieleinstellungen hast aber Sie können komplett `Private` eigene Spiele einstellen, während Sie `Öffentliches` Profil haben.
 
 ### Beispiel
 
@@ -217,13 +219,13 @@ privacy Main 3,3,3,3,3,3,3
 privacy Main Public,Public,Public,Public,Public,Public,Public
 ```
 
-Auf diese Weise können Sie auch unabhängige Einstellungen so vorgenommen, sofern gewünscht:
+Auf diese Weise kannst du auch einzelne Einstellungen so vornehmen, wie du willst:
 
 ```text
 privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 ```
 
-Das oben genannte wird das Profil auf öffentlich setzen, eigene Spiele auf nur für Freunde, Spielzeit auf privat, Freundesliste auf öffentlich, Inventar auf öffentlich, Inventar Geschenke auf privat und Profil-Kommentare auf öffentlich. Das Gleiche können Sie alternativ mit numerischen Werten erreichen.
+Das oben genannte wird das Profil auf öffentlich setzen, eigene Spiele auf nur für Freunde, Spielzeit auf privat, Freundesliste auf öffentlich, Inventar auf öffentlich, Inventar Geschenke auf privat und Profil-Kommentare auf öffentlich. Das Gleiche kann man mit numerischen Werten erreichen, wenn man dies möchte.
 
 ---
 
@@ -240,7 +242,7 @@ Die Unterscheidung ist wichtig, da ASF die Steam-Netzwerk-Methode für Apps und 
 
 Wenn Sie neue Lizenzen aktivieren sollte Sie normalerweise die App für kostenlose Wochenende/dauerhaft F2P-Spiele, und anderweitig Pakete angeben.
 
-Für das Entfernen bestehender Lizenzen funktionieren beide Methoden, obwohl wir empfehlen, Pakete zu entfernen, um deterministische und explizite Anfragen zu stellen. Andernfalls könnte Steam Pakete entfernen, die Sie nicht beabsichtigten zu entfernen, insbesondere, wenn Ihr Konto mehr als ein Paket hat, das Zugriff auf die angegebene App gewährt.
+Für das Entfernen bestehender Lizenzen funktionieren beide Methoden, obwohl wir empfehlen, Pakete zu entfernen, um deterministische und explizite Anfragen zu stellen. Andernfalls könnte Steam Pakete entfernen, die Sie nicht beabsichtigten zu entfernen, insbesondere, wenn Ihr Konto mehr als ein Paket hat, das Zugriff auf die angegebene App gewährt. Dies liegt daran, dass unter der Haube die Lizenz immer durch das Paket identifiziert wird, auf das der Zugriff gewährt wird Wenn Sie sich also entschließen, mit `appID`zu entfernen, dann entscheidet Steam, welche `SubID` entfernt wird.
 
 Wir empfehlen, die Art jedes Eintrags explizit zu definieren, um zweideutige Ergebnisse zu vermeiden. Zwecks der Abwärtskompatibilität, sofern Sie den Typ vollständig weglassen, wird ASF in diesem Fall davon ausgehen, dass Sie nach `sub` fragen. Sie können auch eine oder mehrere Lizenzen gleichzeitig abfragen, indem Sie das standarmäßige ASF-Trennzeichen (`,`) verwenden.
 

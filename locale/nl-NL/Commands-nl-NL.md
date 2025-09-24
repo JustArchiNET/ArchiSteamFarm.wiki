@@ -128,11 +128,11 @@ As an example, `status A` sent to bot `B` is the same as sending `status` to bot
 
 **Access** of the command definieert **minimum** `EPermission` of `SteamUserPermissions` die vereist is voor het gebruik van het commando, met uitzondering van `Eigenaar` dat `SteamOwnerID` gedefinieerd in het globale configuratiebestand (en de hoogste rechten beschikbaar).
 
-Meervoud argumenten, zoals `[Bots]`, `<Keys>` of `<AppIDs>` betekenen dat de opdracht meerdere argumenten van het gegeven type ondersteunt, gescheiden door een komma. Bijvoorbeeld, `status [Bots]` kan worden gebruikt als `status MyBot,MyAndere, Primaire`. Dit zorgt ervoor dat een gegeven commando wordt uitgevoerd op **alle bots** op dezelfde manier als je `status` naar elke bot in een apart chatvenster zou sturen. Let op: er is geen ruimte na `,`.
+Meervoud argumenten, zoals `[Bots]`, `<Keys>` of `<AppIDs>` betekenen dat de opdracht meerdere argumenten van het gegeven type ondersteunt, gescheiden door een komma. Bijvoorbeeld, `status [Bots]` kan worden gebruikt als `status MyBot,MyAndere, Primaire`. Dit zorgt ervoor dat een gegeven commando wordt uitgevoerd op **alle bots** op dezelfde manier als je `status` naar elke bot in een apart chatvenster zou sturen. Let op: er is geen spatie na de komma `,`.
 
 ASF gebruikt alle wittetekens, zo mogelijk scheidingstekens voor een komma, zoals spaties en nieuwregeltekens. Dit betekent dat je geen ruimte hoeft te gebruiken om je argumenten te scheiden, je kan net zo goed elk ander teken van de witruimte gebruiken (zoals tab of nieuwe regel).
 
-ASF zal "voeg toe" extra buiten bereik argumenten aan het meervoudstype van het laatste in-range argument. Dit betekent dat `bot key1 key3` voor `<code> [Bots] <Keys>` precies hetzelfde zal werken als `gebruik maakt van bot key1, ey2,key3`. Samen met het accepteren van nieuwe regel als commando scheidingsteken, dit maakt het mogelijk om een `redeem bot` te schrijven en vervolgens een lijst met sleutels te plakken gescheiden door een aanvaardbaar scheidingsteken (zoals newline), of standaard `,` ASF scheidingsteken. Houd er rekening mee dat deze truc alleen kan worden gebruikt voor de opdrachtvariant die de meeste argumenten gebruikt (in dit geval is het verplicht om `[Bots]` te specificeren).
+ASF zal "voeg toe" extra buiten bereik argumenten aan het meervoudstype van het laatste in-range argument. Dit betekent dat `bot key1 key3` voor `<code> [Bots] <Keys>` precies hetzelfde zal werken als `gebruik maakt van bot key1, ey2,key3`. Samen met het accepteren van nieuwe regel als commando scheidingsteken, dit maakt het mogelijk om een `redeem bot` te schrijven en vervolgens een lijst met sleutels te plakken gescheiden door een aanvaardbaar scheidingsteken (zoals newline), of standaard `,` ASF scheidingsteken. Houd er rekening mee dat deze truc alleen kan worden gebruikt voor de opdrachtvariant die de meeste argumenten gebruikt (dus opgeven van `[Bots]` is in dit geval verplicht. anders zou je eerste sleutel worden geïnterpreteerd als de bot om het commando uit te voeren op).
 
 Zoals je hierboven hebt gelezen, wordt een spatie als scheidingsteken gebruikt voor een commando, daarom kan het niet in argumenten worden gebruikt. Maar zoals hierboven gezegd, kan ASF zich aansluiten bij argumenten die buiten het bereik liggen, dit betekent dat je echt in staat bent om een spatie teken te gebruiken in het argument dat is gedefinieerd als laatste voor een opdracht. Bijvoorbeeld, `bijnaam bob Great Bob` zet de bijnaam van `bob` bot naar "Grote Bob". Op dezelfde manier kun je namen controleren die spaties bevatten in `owns` commando.
 
@@ -179,7 +179,7 @@ Naast het bereik hierboven ondersteunt `[Bots]` argument ook **[regex](https://e
 
 `<Settings>` argument accepteert **tot 7** verschillende opties, gescheiden zoals gewoonlijk met een standaard komma ASF scheidingsteken. Dat is de volgorde:
 
-| Argument | Naam                 | Kind van         |
+| Argument | Naam                 | Afhankelijk van  |
 | -------- | -------------------- | ---------------- |
 | 1        | Profiel              |                  |
 | 2        | Eigendom Spellen     | Profiel          |
@@ -199,7 +199,9 @@ Terwijl alle waarden geldig zijn:
 | 2      | `Alleen Vrienden` |
 | 3      | `Openbaar`        |
 
-U kunt een hoofdletterongevoelige naam of een numerieke waarde gebruiken. Argumenten die weggelaten werden, worden standaard ingesteld op `Privé`. Het is belangrijk om een relatie op te merken tussen het kind en de ouder van de argumenten die hierboven zijn gespecificeerd, omdat het kind nooit meer open toestemming kan hebben dan zijn ouder. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+U kunt een hoofdletterongevoelige naam of een numerieke waarde gebruiken. Argumenten die weggelaten werden, worden standaard ingesteld op `Privé`. Het is belangrijk om hierboven gespecificeerde afhankelijkheden te noteren, aangezien de invoer afhankelijk is van de meest open machtiging die het item kan hebben.
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### Voorbeeld
 
@@ -240,7 +242,7 @@ Het onderscheid is belangrijk, omdat ASF Steam-netwerkmethode zal gebruiken voor
 
 Wanneer je nieuwe licenties activeert, wil je meestal de app specificeren voor gratis weekends/permanent F2P games, en package anders.
 
-Voor de afschaffing van de bestaande licentie zullen beide methoden werken, hoewel we aanbevelen om pakketten te verwijderen om een deterministische en expliciete aanvraag te hebben. omdat Steam anders mogelijk pakketten verwijdert die je niet wilde verwijderen, vooral als je account meer dan één pakket heeft dat toegang geeft tot de gegeven app.
+Voor de afschaffing van de bestaande licentie zullen beide methoden werken, hoewel we aanbevelen om pakketten te verwijderen om een deterministische en expliciete aanvraag te hebben. omdat Steam anders mogelijk pakketten verwijdert die je niet wilde verwijderen, vooral als je account meer dan één pakket heeft dat toegang geeft tot de gegeven app. Dit is omdat onder de motorkap de licentie altijd geïdentificeerd is door het pakket waartoe het toegang geeft, dus als je besluit om te verwijderen door `appID`, dan beslist Steam welke `subID` het gaat verwijderen.
 
 We raden aan om het type van elke aanmelding expliciet te definiëren om dubbelzinnige resultaten te voorkomen, maar voor de achterwaartse compatibiliteit als je het hele type weglaat zal ASF ervan uitgaan dat je om `sub` vraagt in dit geval. Je kunt ook een of meerdere licenties tegelijkertijd opvragen met behulp van standaard ASF `,` scheidingsteken.
 

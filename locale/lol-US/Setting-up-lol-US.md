@@ -1,81 +1,86 @@
 # SETTIN UP
 
-IF U ARRIVD HER 4 DA FURST TIEM, WELCOM! WERE VRY HAPPEH 2 C YET ANOTHR TRAVELR DAT IZ INTERESTD IN R PROJECT, ALTHOUGH BEAR IN MIND DAT WIF GREAT POWR COMEZ GREAT RESPONSIBILITY - ASF IZ CAPABLE OV DOIN LOT OV DIFFERENT STEAM-RELATD THINGS, BUT ONLY AS LONG AS U **CARE ENOUGH 2 LERN HOW 2 USE IT** THAR IZ STEEP LERNIN CURVE INVOLVD HER, AN WE EXPECT FRUM U 2 READ TEH WIKI IN DIS REGARD, WHICH EXPLAINS IN DETAIL HOW EVRYTHIN OPERATEZ.
+IF U ARRIVD HER 4 DA FURST TIEM, WELCOM! We're very happy to see yet another traveler that is interested in our project, although bear in mind that with great power comes great responsibility - ASF is capable of doing a lot of different Steam-related tasks, but only as long as you **care enough to learn how to use it**. Indeed, reading wiki, following our guidelines and learning more about various ASF concepts will eventually reward you with unique skill of using one of the most powerful Steam tools available as of today.
 
-IF URE STILL HER DEN IT MEANZ DAT U ENDURD R TEXT ABOOV, WHICH IZ NICE. UNLES U SKIPPD OVAR IT, DEN URE GOIN 2 HAS **[BAD TIEM](https://www.youtube.com/watch?v=WJgt6m6njVw)** SOON ENOUGH... ANYWAY, ASF IZ CONSOLE APP, WHICH MEANZ DAT TEH PROGRAM ITSELF DOESNT HAS FRIENDLY GUI DAT URE IN GENERAL USD 2, AT LEAST OUT OV TEH BOX. ASF WUZ MAINLY SUPPOSD 2 BE RUN ON SERVERS, SO IT ACTS AS SERVICE (DAEMON) AN NOT DESKTOP APP.
+We recommend you to do **one thing at a time**. ASF touches a lot of different aspects, some of which are rather trivial, other can be overly complex. You don't need to understand or read about everything at once, and we actually recommend you to take it easy. Relax, pick yourself a beverage of choice, dedicate an hour of your time and dive into our lecture - we can promise that it'll be well worth your time.
 
-DIS HOWEVR DOESNT MEEN DAT U CANT USE IT ON UR PC OR USIN IT IN SUM WAI MOAR COMPLICATD THAN USUAL, NOTHIN LIEK DAT. ASF IZ STANDALONE PROGRAM DAT DOESNT NED INSTALLASHUN, AN WERKZ OUT OV TEH BOX RITE AWAY, BUT REQUIREZ CONFIGURASHUN PRIOR 2 BECOMIN USEFUL. CONFIGURASHUN IZ TELLIN ASF WUT IT SHUD IN FACT DO AFTR U LAUNCH IT. IF U LAUNCH IT WITHOUT CONFIGURASHUN, DEN ASF WONT DO ANYTHIN, SIMPLE.
+Let's start from the basics - ASF is a console app in its principle, which means that it won't automatically spawn a graphical interface that you're in general used to. ASF is universal app that mainly acts as a service (daemon), and not a desktop app. One of its main use cases considers running on the server machines, which desktop apps are entirely unsuitable for. That considers only the absolute core of the program though, because ASF actually **does** include its own graphical interface - in form of its built-in ASF-ui frontend, but we'll get down to that part in due time - we're just mentioning this right away so you won't panic when seeing black console screen or something.
+
+Once you obtain ASF binary files, the program will require configuration from you, which specifies what exactly you expect for ASF to achieve. You can start the program without configuration, in this case ASF will launch in default settings, allowing you to use e.g. ASF-ui for the initial configuration, but other than that it won't do much without your prior action.
+
+That will do for now, let's start!
 
 ---
 
 ## OS-SPECIFIC SETUP
 
 IN GENERAL, HER IZ WUT WELL DO IN DA NEXT FEW MINUTEZ:
-- INSTALL **[.NET PREREQUIZIETS](#net-prerequiziets)**.
-- DOWNLOAD **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** IN APPROPRIATE OS-SPECIFIC VARIANT.
-- EXTRACT TEH ARCHIV INTO NEW LOCASHUN.
-- **[CONFIGURE ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**.
-- LAUNCH ASF AN C TEH MAGIC.
+- We'll install **[.NET prerequisites](#net-prerequisites)**.
+- Then we'll download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
+- Next we'll extract the archive into new location.
+- Then we'll **[configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+- And finally, we'll launch ASF and see its magic.
 
-SOUNDZ SIMPLE ENOUGH, RITE? SO LETS GIT THRU IT.
+Some of the steps are self-explanatory, other will require more attention from you. Don't worry, we've got you covered.
 
 ---
 
 ### .NET PREREQUIZIETS
 
-FURST STEP IZ ENSURIN DAT UR OS CAN EVEN LAUNCH ASF PROPERLY. ASF IZ WRITTEN IN C#, BASD ON .NET PLATFORM AN CUD REQUIRE NATIV LIBRARIEZ DAT R NOT AVAILABLE ON UR PLATFORM YET. DEPENDIN ON WHETHR U USE WINDOWS, LINUX OR MACOS, U WILL HAS DIFFERENT REQUIREMENTS, ALTHOUGH ALL OV THEM R LISTD IN **[.NET PREREQUIZIETS](https://docs.microsoft.com/dotnet/core/install)** DOCUMENT DAT U SHUD FOLLOW. DIS AR TEH R REFERENCE MATERIAL DAT SHUD BE USD, BUT 4 DA SAEK OV SIMPLICITY WEVE ALSO DETAILD ALL NEEDD PACKAGEZ BELOW, SO U DOAN NED 2 READ TEH FULL DOCUMENT.
+FURST STEP IZ ENSURIN DAT UR OS CAN EVEN LAUNCH ASF PROPERLY. You don't need to know that, but ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Think of it like DirectX for the 3D games, or engine for starting your car.
 
-IZ PERFECTLY NORMAL DAT SUM (OR EVEN ALL) DEPENDENCIEZ ALREADY EXIST ON UR SISTEM DUE 2 BEAN INSTALLD BY THIRD-PARTY SOFTWARE DAT URE USIN. STILL, U SHUD ENSURE DAT IZ TRULY TEH CASE BY RUNNIN APPROPRIATE INSTALLR 4 UR OS - WITHOUT DOSE DEPENDENCIEZ ASF WONT LAUNCH AT ALL.
+Depending on whether you use Windows, Linux or macOS, you will have different requirements. The reference document is **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)**, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read it in full.
 
-KEEP IN MIND DAT U DOAN NED 2 DO ANYTHIN ELSE 4 OS-SPECIFIC BUILDZ, ESPECIALLY INSTALLIN .NET SDK OR EVEN RUNTIME, SINCE OS-SPECIFIC PACKAGE INCLUDEZ ALL OV DAT ALREADY. U NED ONLY .NET PREREQUIZIETS (DEPENDENCIEZ) 2 RUN .NET RUNTIME INCLUDD IN ASF.
+IZ PERFECTLY NORMAL DAT SUM (OR EVEN ALL) DEPENDENCIEZ ALREADY EXIST ON UR SISTEM DUE 2 BEAN INSTALLD BY THIRD-PARTY SOFTWARE DAT URE USIN. Still, that doesn't need to be the case, so you should run appropriate installer for your OS - without those dependencies ASF won't launch at all, and you'll barely get any useful information for telling you what's wrong.
+
+KEEP IN MIND DAT U DOAN NED 2 DO ANYTHIN ELSE 4 OS-SPECIFIC BUILDZ, ESPECIALLY INSTALLIN .NET SDK OR EVEN RUNTIME, SINCE OS-SPECIFIC PACKAGE INCLUDEZ ALL OV DAT ALREADY. You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF - so only the things that we specify below, without any other additions.
 
 #### **[WINDOWS](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** 4 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** 4 32-bit OR **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** 4 64-bit ARM)
-- IZ HIGHLY RECOMMENDD 2 ENSURE DAT ALL WINDOWS UPDATEZ R ALREADY INSTALLD. IF U DOAN HAS THEM ENABLD, DEN AT TEH VRY LEAST U NED **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** AN **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, BUT MOAR UPDATEZ CUD BE NEEDD. U DOAN NED 2 INSTALL THEM IF UR WINDOWS IZ UP-2-DATE.
+- IZ HIGHLY RECOMMENDD 2 ENSURE DAT ALL WINDOWS UPDATEZ R ALREADY INSTALLD. IF U DOAN HAS THEM ENABLD, DEN AT TEH VRY LEAST U NED **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** AN **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, BUT MOAR UPDATEZ CUD BE NEEDD. You don't need to worry about that if your Windows is up-to-date, or at least recent enough.
 
 #### **[LINUX](https://docs.microsoft.com/dotnet/core/install/linux)**:
-PACKAGE NAMEZ DEPEND ON TEH LINUX DISTRIBUSHUN DAT URE USIN, WEVE LISTD TEH MOST COMMON ONEZ. U CAN OBTAIN ALL OV THEM WIF NATIV PACKAGE MANAGR 4 UR OS (SUCH AS `apt` 4 DEBIAN OR `yum` 4 SENTOS).
+PACKAGE NAMEZ DEPEND ON TEH LINUX DISTRIBUSHUN DAT URE USIN, WEVE LISTD TEH MOST COMMON ONEZ. U CAN OBTAIN ALL OV THEM WIF NATIV PACKAGE MANAGR 4 UR OS (SUCH AS `apt` 4 DEBIAN OR `yum` 4 SENTOS). Those are pretty standard libraries that should be available regardless of what distribution you're using, it's only a matter of finding out how they're called in your environment of choice.
 
 - `ca-certificates` (STANDARD TRUSTD SSL CERTIFICATEZ 2 MAK HTTPS CONNECSHUNS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, 4 EXAMPLE `libicu72`)
+- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - code>libssl3</code> (`libssl`, `openssl-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, AT LEAST `1.1.X`)
 - `libstdc++6` (`libstdc++`, IN VERSHUN `5.0` OR HIGHR)
 - `zlib1g` (`zlib`)
 
-AT LEAST MAJORITY OV DOSE SHUD BE ALREADY NATIVELY AVAILABLE ON UR SISTEM. TEH MINIMAL INSTALLASHUN OV DEBIAN STABLE REQUIRD ONLY `libicu72`.
+AT LEAST MAJORITY OV DOSE SHUD BE ALREADY NATIVELY AVAILABLE ON UR SISTEM. For example, the minimal installation of Debian stable usually requires only `libicu76`.
 
 #### **[MACOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- NONE 4 NAO, BUT U SHUD HAS LATEST VERSHUN OV MACOS INSTALLD, AT LEAST 12.0+
+- You don't need anything specifically, but you should have latest version of macOS installed, at least 12.0+
 
 ---
 
 ### DOWNLOADIN
 
-SINCE WE HAS ALL REQUIRD DEPENDENCIEZ ALREADY, TEH NEXT STEP IZ DOWNLOADIN **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF IZ AVAILABLE IN LOTZ DA VARIANTS, BUT URE INTERESTD IN PACKAGE DAT MATCHEZ UR OPERATIN SISTEM AN ARCHITECCHUR. 4 EXAMPLE, IF URE USIN `64`-BIT `Win`DOWS, DEN U WANTS `ASF-win-x64` PACKAGE. 4 MOAR INFORMASHUN BOUT AVAILABLE VARIANTS, VISIT **[COMPATIBILITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US)** SECSHUN. ASF IZ ALSO ABLE 2 RUN ON OSEZ DAT WERE NOT BUILDIN OS-SPECIFIC PACKAGE 4, SUCH AS **32-BIT WINDOWS**, HEAD OVAR 2 **[GENERIC SETUP](#generic-setup)** 4 DAT.
+SINCE WE HAS ALL REQUIRD DEPENDENCIEZ ALREADY, TEH NEXT STEP IZ DOWNLOADIN **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. ASF IZ AVAILABLE IN LOTZ DA VARIANTS, BUT URE INTERESTD IN PACKAGE DAT MATCHEZ UR OPERATIN SISTEM AN ARCHITECCHUR. 4 EXAMPLE, IF URE USIN `64`-BIT `Win`DOWS, DEN U WANTS `ASF-win-x64` PACKAGE. 4 MOAR INFORMASHUN BOUT AVAILABLE VARIANTS, VISIT **[COMPATIBILITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US)** SECSHUN. ASF is also able to run in the environments that we're not building OS-specific package for, such as **32-bit Windows**, but you'll need **[generic setup](#generic-setup)** for that.
 
 ![Assets](https://i.imgur.com/Ym2xPE5.png)
 
-AFTR DOWNLOAD, START FRUM EXTRACTIN TEH ZIP FILE INTO ITZ OWN FOLDR. IF U REQUIRE SPECIFIC TOOL 4 DAT, **[7-zip](https://www.7-zip.org)** WILL DO IT, BUT ALL STANDARD UTILITIEZ LIEK `unzip` FRUM LINUX/MACOS SHUD WERK WITHOUT PROBLEMS AS WELL.
+AFTR DOWNLOAD, START FRUM EXTRACTIN TEH ZIP FILE INTO ITZ OWN FOLDR. If you require a specific tool for that, **[7-zip](https://www.7-zip.org)** will do, but all standard utilities like built-in Windows extraction or `unzip` from Linux/macOS should work without problems as well.
 
-BE ADVISD 2 UNPACK ASF 2 **ITZ OWN DIRECTORY** AN NOT 2 ANY EXISTIN DIRECTORY URE ALREADY USIN 4 SOMETHIN ELSE - ASFS AUTO-UPDATEZ FEACHUR WILL DELETE ALL OLD AN UNRELATD FILEZ WHEN UPGRADIN, WHICH CUD LEAD 2 U LOSIN ANYTHIN UNRELATD U PUT IN ASF DIRECTORY. IF U HAS ANY EXTRA SCRIPTS OR FILEZ DAT U WANTS 2 USE WIF ASF, PUT THEM IN WAN FOLDR ABOOV.
+Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - that's important. ASF includes auto-updates feature, which replaces its own files, and that will usually delete all old and unrelated files when upgrading, which in turn may lead to you losing anything unrelated you put into the ASF directory. If you have any extra scripts or files that you want to use with ASF, that's not a problem, create a dedicated folder for those, you can always put ASF in one folder deeper.
 
-AN EXAMPLE STRUCCHUR WUD LOOK LIEK DIS:
+An example structure could look like this:
 
 ```text
 C:\ASF (where you put your own things)
-    ├── ASF shortcut.lnk (optional)
-    ├── Config shortcut.lnk (optional)
-    ├── Commands.txt (optional)
-    ├── MyExtraScript.bat (optional)
+    ├── MyNotes.txt (optional)
+    ├── AsfMakeMeCoffeeScript.bat (optional)
     ├── (...) (any other files of your choice, optional)
     └── Core (dedicated to ASF only, where you extract the archive)
          ├── ArchiSteamFarm(.exe)
          ├── config
          ├── logs
          ├── plugins
+         ├── www
          └── (...)
 ```
 
@@ -83,65 +88,79 @@ C:\ASF (where you put your own things)
 
 ### CONFIGURASHUN
 
-WERE NAO READY 2 DO TEH VRY LAST STEP, TEH CONFIGURASHUN. TEH GENERAL RULE OV THUMB IZ DAT **IF U DOAN KNOE OR DOAN UNDERSTAND SUM SETTIN, U SHUD LEEF IT WIF ITZ DEFAULT VALUE, WITHOUT CHANGIN ANYTHIN**. ASF OFFERS COUNTLES WAYS 2 CONFIGURE, CUSTOMIZE AN TWEAK ALMOST ALL OV ITZ FEATUREZ, BUT U SHUD AVOID DAT IN DA BEGINNIN, RATHR HAS WERKIN EXAMPLE FURST, AN ONLY DEN START DIGGIN INTO ADDISHUNAL OPSHUNS, WIF TEH HALP OV **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** PAEG ON TEH WIKI DAT EXPLAINS **EVRYTHIN** DAT RELATEZ 2 CONFIGURASHUN.
+WERE NAO READY 2 DO TEH VRY LAST STEP, TEH CONFIGURASHUN. ASF works with concept of "bots", each bot is usually a single Steam account that you'd like to use inside ASF. You can declare as many bots as you'd like, but for the starter we'll focus on just one of them - usually your main account. ASF also has non-bot configuration files, the most important one is global configuration file, which affects all bots in the instance.
 
-ASF CONFIGURASHUN CAN BE DUN IN AT LEAST 3 WAYS - THRU R WEB CONFIG GENERATOR, ASF-UI OR MANUALLY. DIS AR TEH EXPLAIND IN-DEPTH IN **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN, SO REFR 2 DAT IF U WANTS MOAR DETAILD INFORMASHUN. WELL USE WEB CONFIG GENERATOR AS STARTIN POINT.
+The general rule of thumb is that **if you don't know, or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but like mentioned above, trying to understand it right off the bat is a rabbit hole that may quickly drag you into severe confusion, if not **[straight into the abyss](https://www.youtube.com/watch?v=KK3KXAECte4)**. Instead, we recommend to have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki, while changing **one thing at a time**.
 
-NAVIGATE 2 R **[WEB CONFIG GENERATOR](https://justarchinet.github.io/ASF-WebConfigGenerator)** PAEG WIF UR FAVOURITE BROWSR, ULL NED 2 HAS JAVASCRIPT ENABLD IN CASE U MANUALLY DISABLD IT. WE RECOMMEND CHROME OR FIREFOX, BUT IT SHUD WERK ON ALL MOST POPULAR BROWSERS.
+ASF configuration can be done in several ways - through our built-in ASF-ui frontend, a standalone web config generator, or manually. DIS AR TEH EXPLAIND IN-DEPTH IN **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN, SO REFR 2 DAT IF U WANTS MOAR DETAILD INFORMASHUN. We'll use standalone web config generator as a starting point, because it works even if for some reason ASF-ui fails to start or work correctly.
+
+Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser. We recommend Chrome or Firefox, but it should not matter as long as your browser works for everything else.
 
 AFTR OPENIN TEH PAEG, SWITCH 2 "BOT" TAB. U SHUD NAO C PAEG SIMILAR 2 TEH WAN BELOW:
 
 ![Bot tab](https://i.imgur.com/aF3k8Rg.png)
 
-IF BY ANY CHANCE TEH VERSHUN OV ASF DAT UVE JUS DOWNLOADD IZ OLDR THAN WUT CONFIG GENERATOR IZ SET 2 USE BY DEFAULT, SIMPLY CHOOSE UR ASF VERSHUN FRUM TEH DROPDOWN MENU. DIS CAN HAPPEN AS TEH CONFIG GENERATOR CAN BE USD 4 GENERATIN CONFIGS 2 NEWR (PRE-RELEASE) ASF VERSHUNS DAT WUZ NOT MARKD AS STABLE YET. UVE DOWNLOADD LATEST STABLE RELEASE OV ASF DAT IZ VERIFID 2 WERK RELIABLY.
+IF BY ANY CHANCE TEH VERSHUN OV ASF DAT UVE JUS DOWNLOADD IZ OLDR THAN WUT CONFIG GENERATOR IZ SET 2 USE BY DEFAULT, SIMPLY CHOOSE UR ASF VERSHUN FRUM TEH DROPDOWN MENU. This can (rarely) happen, as the config generator can be used for generating configs to newer (pre-release) ASF versions that weren't marked as stable yet. You've downloaded latest stable release of ASF that is verified to work reliably, so it might be a bit older than the absolute cutting edge version, which is totally not suitable for the first-time use.
 
-START FRUM PUTTIN NAYM 4 UR BOT INTO TEH FIELD HIGHLIGHTD AS RED. DIS CAN BE ANY NAYM UD LIEK 2 USE, SUCH AS UR NICKNAME, AKOWNT NAYM, NUMBR, OR ANYTHIN ELSE. THAR IZ ONLY WAN WERD DAT U CANT USE, `ASF`, AS DAT KEYWORD IZ RESERVD 4 GLOBAL CONFIG FILE. IN ADDISHUN 2 DAT UR BOT NAYM CANT START WIF DOT (ASF INTENSHUNALLY IGNOREZ DOSE FILEZ). WE ALSO RECOMMEND DAT U AVOID USIN SPACEZ, U CAN USE `_` AS WERD SEPARATOR IF NEEDD.
+Start from **putting name for your bot** into the field highlighted as red, called `Name`. DIS CAN BE ANY NAYM UD LIEK 2 USE, SUCH AS UR NICKNAME, AKOWNT NAYM, NUMBR, OR ANYTHIN ELSE. THAR IZ ONLY WAN WERD DAT U CANT USE, `ASF`, AS DAT KEYWORD IZ RESERVD 4 GLOBAL CONFIG FILE. IN ADDISHUN 2 DAT UR BOT NAYM CANT START WIF DOT (ASF INTENSHUNALLY IGNOREZ DOSE FILEZ). We also recommend that you avoid using spaces, you can use `_` as a word separator if needed - not a strict requirement, but you'll have hard time using ASF commands otherwise.
 
-AFTR U DECIDD BOUT UR NAYM, CHANGE `Enabled` SWITCH 2 BE ON, DIS DEFINEZ WHETHR UR BOT IZ SUPPOSD 2 BE STARTD BY ASF AUTOMATICALLY AFTR LAUNCH (OV TEH PROGRAM).
+Bot name decided? Great, in the next step, **change `Enabled` switch to be on**, that one defines whether your bot is supposed to be started by ASF automatically after launch (of the program). Not doing that will cause ASF to state that your bot is disabled in the configuration file, and it'll wait for your input to start it, which is not what we want to be doing in this example.
 
-NAO U CAN DECIDE UPON 2 THINGS:
-- U CAN PUT UR LOGIN IN `SteamLogin` FIELD AN UR PASWORD IN `SteamPassword` FIELD
-- OR U CAN LEEF THEM EMPTY
+Now, there are two sensitive properties coming up next: `SteamLogin` and `SteamPassword`. You can make another decision here - either you can put your Steam login details in those two properties, or you can decide against doing that, leaving them empty.
 
-DOIN TEH FURST TING WILL ALLOW ASF 2 AUTOMATICALLY USE UR AKOWNT CREDENTIALS DURIN STARTUP, SO U WONT NED 2 INPUT THEM MANUALLY EACH TIEM ASF NEEDZ THEM. U CAN HOWEVR DECIDE 2 OMIT THEM, IN WHICH CASE THEYRE NOT BEAN SAVD, SO ASF WONT BE ABLE 2 AUTOMATICALLY START WITHOUT UR HALP AN ULL NED 2 INPUT THEM DURIN RUNTIME.
+ASF REQUIREZ UR LOGIN CREDENTIALS CUZ IT INCLUDEZ ITZ OWN IMPLEMENTASHUN OV STEAM CLIENT AN NEEDZ TEH SAME DETAILS 2 LOG IN AS TEH WAN DAT U USE YOURSELF. Your login credentials are not saved anywhere but on your PC in ASF `config` directory only (once you download the generated config). Our web config generator is client-based application which means that everything you're doing inside our standalone web config-generator website is running locally in your browser to generate valid ASF configs, without details you're inputting ever leaving your PC in the first place, so there is no need to worry about any possible sensitive data leak. Still, if you for whatever reason don't want to put your credentials there, we understand that, and you can put them manually later in generated files, or omit them entirely and operate without them.
 
-ASF REQUIREZ UR LOGIN CREDENTIALS CUZ IT INCLUDEZ ITZ OWN IMPLEMENTASHUN OV STEAM CLIENT AN NEEDZ TEH SAME DETAILS 2 LOG IN AS TEH WAN DAT U USE YOURSELF. UR LOGIN CREDENTIALS R NOT SAVD ANYWHERE BUT ON UR PC IN ASF `config` DIRECTORY ONLY, R WEB CONFIG GENERATOR IZ CLIENT-BASD WHICH MEANZ DAT TEH CODE IZ RUN LOCALLY IN UR BROWSR 2 GENERATE VALID ASF CONFIGS, WITHOUT DETAILS URE INPUTTIN EVR LEAVIN UR PC IN DA FURST PLACE, SO THAR IZ NO NED 2 WORRY BOUT ANY POSIBLE SENSITIV DATA LEAK.TAILS 2 LOG IN AS TEH WAN DAT U USE YOURSELF. STILL, IF U 4 WHATEVR REASON DOAN WANTS 2 PUT UR CREDENTIALS THAR, WE UNDERSTAND DAT, AN U CAN PUT THEM MANUALLY LATR IN GENERATD FILEZ, OR OMIT THEM ENTIRELY AN PUT THEM ONLY IN ASF COMMAND PROMPT. MOAR ON SECURITY MATTR CAN BE FINDZ IN **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN.
+If you decided to input your credentials, ASF will be able to automatically log in during startup, which together with optional 2FA will effectively allow you to just double-click the program to run everything. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. It's up to you which way you prefer more, and you can also find additional information in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, as usual.
 
-U CAN ALSO DECIDE 2 LEEF JUS WAN FIELD EMPTY, SUCH AS `SteamPassword`, ASF WILL DEN BE ABLE 2 USE UR LOGIN AUTOMATICALLY, BUT WILL STILL ASK 4 PASWORD (SIMILAR 2 STEAM CLIENT). IF URE USIN STEAM PARENTAL 2 UNLOCK TEH AKOWNT, ULL NED 2 PUT IT INTO `SteamParentalCode` FIELD.
+As a side note, you can also decide to leave just one field empty, such as `SteamPassword`. ASF will then be able to use your login automatically, but will still ask for password if needed (similar to Steam Client). If by any chance you're using 4-digit parental pin to unlock your account, we also recommend to put it inside `SteamParentalPin` box, although also in this case you can just leave this empty, and instead observe how weak that protection is, because ASF can also "crack" it itself within mere seconds after logging in. Oops.
 
-AFTR TEH DECISHUN AN OPSHUNAL DETAILS, UR WEB PAEG WILL NAO LOOK SIMILAR 2 TEH WAN BELOW:
+After following with everything above, so once again, **bot name**, **enabled switch**, and **login credentials** , your web page will now look similar to the one below:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
-U CAN NAO HIT "DOWNLOAD" BUTN AN R WEB CONFIG GENERATOR WILL GENERATE NEW `json` FILE BASD ON UR CHOSEN NAYM. SAVE DAT FILE INTO `config` DIRECTORY WHICH IZ LOCATD IN DA FOLDR WER UVE EXTRACTD R ZIP FILE IN DA PREVIOUS STEP.
+U CAN NAO HIT "DOWNLOAD" BUTN AN R WEB CONFIG GENERATOR WILL GENERATE NEW `json` FILE BASD ON UR CHOSEN NAYM. Save that file into `config` directory which is located in the folder inside which you've extracted the zip file in the previous step.
 
-UR `config` DIRECTORY WILL NAO LOOK LIEK DIS:
-
-![Structure 2](https://i.imgur.com/crWdjcp.png)
-
-CONGRATULASHUNS! UVE JUS FINISHD TEH VRY BASIC ASF BOT CONFIGURASHUN. WELL EXTEND DIS SHORTLY, 4 NAO DIS AR TEH EVRYTHIN DAT U NED.
+CONGRATULASHUNS! UVE JUS FINISHD TEH VRY BASIC ASF BOT CONFIGURASHUN. There's a lot more to discover, but for now this is everything that you need.
 
 ---
 
 ### RUNNIN ASF
 
-URE NAO READY 2 LAUNCH TEH PROGRAM 4 DA FURST TIEM. SIMPLY DOUBLE-CLICK `ArchiSteamFarm` BINARY IN ASF DIRECTORY. U CAN ALSO START IT FRUM TEH CONSOLE.
+I know you've been waiting for this moment, and we can't hold you longer, as you're now ready to launch the program for the first time. SIMPLY DOUBLE-CLICK `ArchiSteamFarm` BINARY IN ASF DIRECTORY. U CAN ALSO START IT FRUM TEH CONSOLE.
 
-AFTR DOIN SO, ASSUMIN U INSTALLD ALL REQUIRD DEPENDENCIEZ IN DA FURST STEP, ASF SHUD LAUNCH PROPERLY, NOTICE UR FURST BOT (IF U DIDNT FORGET 2 PUT GENERATD CONFIG IN `config` DIRECTORY), AN ATTEMPT 2 LOG IN:
+Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff that ASF is programmed to do, especially actions that it'll take in your name, such as joining our Steam group by default. You can always disable selected functionalities later on if you won't like them, ASF simply comes with sensible defaults, and we had to make some decision about general use that applies to the majority of our userbase, as well as our own view on the program in its principle.
+
+Assuming everything went well, which mostly considers installing all required dependencies in the first step, and configuring ASF in the third one, ASF should launch properly, discover your first bot, and attempt to log in:
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-IF U SUPPLID `SteamLogin` AN `SteamPassword` 4 ASF 2 USE, ULL BE ASKD 4 UR STEAMGUARD TOKEN ONLY (E-MAIL, 2FA OR NONE, DEPENDIN ON UR STEAM SETTINGS). IF U DIDNT, ULL ALSO BE ASKD 4 UR STEAM LOGIN AN PASWORD.
+ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard completely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
 
-NAO WUD BE GUD TIEM 2 REVIEW R **[REMOTE COMMUNICASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-lol-US)** SECSHUN IF URE CONCERND BOUT STUFF ASF IZ PROGRAMMD 2 DO, INCLUDIN ACSHUNS ITLL TAEK IN UR NAYM, SUCH AS JOININ R STEAM GROUP.
+Something went wrong?
 
-AFTR PASIN THRU INITIAL LOGIN GATE, ASSUMIN UR DETAILS R CORRECT, ULL SUCCESFULLY LOG IN, AN ASF WILL START FARMIN USIN DEFAULT SETTINGS DAT U DIDNT CHANGE AS OV NAO:
+#### ASF doesn't start at all, no console window
+
+Either you're missing .NET prerequisites, or you've downloaded incorrect variant of ASF for your machine. If you don't know what's wrong, check our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#asf-doesnt-start-the-program-window-closes-immediately)** for a possible way to find out exact problem, and if you're still stuck, reach for our **[support](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**.
+
+#### No bots defined
+
+You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (like Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
+
+#### Not starting this bot because it's disabled in configuration file
+
+You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+
+#### All good?
+
+After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't touch as of now:
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-DIS PROVEZ DAT ASF IZ NAO SUCCESFULLY DOIN ITZ JOB ON UR AKOWNT, SO U CAN NAO MINIMIZE TEH PROGRAM AN DO SOMETHIN ELSE. AFTR ENOUGH OV TIEM (DEPENDIN ON **[PERFORMANCE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-lol-US)**), ULL C STEAM TRADIN CARDZ SLOWLY BEAN DROPPD. OV COURSE, 4 DAT 2 HAPPEN U MUST HAS VALID GAMEZ 2 FARM, SHOWIN AS "U CAN GIT X MOAR CARD DROPS FRUM PLAYIN DIS GAME" ON UR **[BADGEZ PAEG](https://steamcommunity.com/my/badges)** - IF THAR R NO GAMEZ 2 FARM, DEN ASF WILL STATE DAT THAR IZ NOTHIN 2 DO, AS STATD IN R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US#wut-iz-asf)**.
+DIS PROVEZ DAT ASF IZ NAO SUCCESFULLY DOIN ITZ JOB ON UR AKOWNT, SO U CAN NAO MINIMIZE TEH PROGRAM AN DO SOMETHIN ELSE. Go ahead, you deserved it, maybe refill that drink of your choice at least!
 
-DIS CONCLUDEZ R VRY BASIC SETTIN UP GUIDE. U CAN NAO DECIDE WHETHR U WANTS 2 CONFIGURE ASF FURTHR, OR LET IT DO ITZ JOB IN DEFAULT SETTINGS. WELL COVR FEW MOAR BASIC DETAILS, DEN LEEF U ENTIRE WIKI 4 DISCOVERY.
+Farming cards is a subject for another lengthy article like this, but in principle: after enough of time (depending on **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), you'll see Steam trading cards slowly being dropped. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**, which answers the most common question people have at this point, wondering why despite owning whopping 14 games on their account, ASF claims there's nothing to do - no, it's not a bug.
+
+DIS CONCLUDEZ R VRY BASIC SETTIN UP GUIDE. Like in every RPG game, you've finished the tutorial, and we're leaving you whole ASF world to explore now. For example you can now decide whether you want to configure ASF further, or let it do its job in default settings. We'll cover a few more basic details if you'd like to read a bit more, then leave you entire wiki for discovery.
 
 ---
 
@@ -151,28 +170,28 @@ DIS CONCLUDEZ R VRY BASIC SETTIN UP GUIDE. U CAN NAO DECIDE WHETHR U WANTS 2 CON
 
 ASF SUPPORTS FARMIN MOAR THAN WAN AKOWNT AT TIEM, WHICH IZ ITZ PRIMARY FUNCSHUN. U CAN ADD MOAR ACCOUNTS 2 ASF BY GENERATIN MOAR BOT CONFIG FILEZ, IN EGSAKTLY TEH SAME WAI AS UVE GENERATD UR FURST WAN JUS FEW MINUTEZ AGO. U NED 2 ENSURE ONLY 2 THINGS:
 
-- UNIQUE BOT NAYM, IF U ALREADY HAS UR FURST BOT NAMD "MAINACCOUNT", U CANT HAS ANOTHR WAN WIF TEH SAME NAYM.
-- VALID LOGIN DETAILS, SUCH AS `SteamLogin`, `SteamPassword` AN `SteamParentalCode` (IF USIN STEAM PARENTAL SETTINGS)
+- Unique bot name, if you already have your first bot named `MainAccount`, you can't have another one with the same name.
+- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if you've decided to fill them)
 
-IN OTHR WERDZ, SIMPLY JUMP 2 CONFIGURASHUN AGAIN AN DO EGSAKTLY TEH SAME, JUS 4 UR SECOND OR THIRD AKOWNT. REMEMBR 2 USE UNIQUE NAMEZ 4 ALL OV UR BOTS.
+IN OTHR WERDZ, SIMPLY JUMP 2 CONFIGURASHUN AGAIN AN DO EGSAKTLY TEH SAME, JUS 4 UR SECOND OR THIRD AKOWNT. Remember to use unique names for all of your bots, to not overwrite existing configs.
 
 ---
 
 #### CHANGIN SETTINGS
 
-U CHANGE EXISTIN SETTINGS IN EGSAKTLY TEH SAME WAI - BY GENERATIN NEW CONFIG FILE. IF U DIDNT CLOSE R WEB CONFIG GENERATOR YET, CLICK ON "TOGGLE ADVANCD SETTINGS" AN C WUT IZ THAR 4 U 2 DISCOVR. 4 DIS TUTORIAL WELL CHANGE `CustomGamePlayedWhileFarming` SETTIN, WHICH ALLOWS U 2 SET CUSTOM NAYM BEAN DISPLAYD WHEN ASF IZ FARMIN, INSTEAD OV SHOWIN AKSHUL GAME.
+In our standalone web config-generator, you change existing settings in exactly the same way - by generating a new config file. Click on "toggle advanced settings" and see what is there for you to discover. In this example, we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
 
-SO LETS DO DAT, IF U RUN ASF AN START FARMIN, IN DEFAULT SETTINGS ULL C DAT UR STEAM AKOWNT IZ IN-GAME NAO:
+Let's analyze this a bit first. If you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-LETS CHANGE DAT DEN. TOGGLE ADVANCD SETTINGS IN WEB CONFIG GENERATOR AN FIND `CustomGamePlayedWhileFarming`. ONCE U DO DAT, PUT UR OWN CUSTOM TEXT THAR DAT U WANTS 2 DISPLAY, SUCH AS "IDLIN CARDZ":
+That makes sense, after all ASF just told the Steam platform that we're playing the game, we need cards from it, right? But hey, we can customize this! Toggle advanced settings if you haven't done in yet, then find `CustomGamePlayedWhileFarming`. Simply put any custom text that you want to display there, such as "Idling cards":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-NAO DOWNLOAD TEH NEW CONFIG FILE IN EGSAKTLY TEH SAME WAI, DEN **OVERWRITE** UR OLD CONFIG FILE WIF NEW WAN. U CAN ALSO DELETE UR OLD CONFIG FILE AN PUT NEW WAN IN ITZ PLACE OV COURSE.
+NAO DOWNLOAD TEH NEW CONFIG FILE IN EGSAKTLY TEH SAME WAI, DEN **OVERWRITE** UR OLD CONFIG FILE WIF NEW WAN. You can also delete your old config file and put the new one in its place of course.
 
-ONCE U DO DAT AN START ASF AGAIN, ULL NOTICE DAT ASF NAO DISPLAYS UR CUSTOM TEXT IN PREVIOUS PLACE:
+ASF is pretty smart and it'll notice that you've changed the config, which it should automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -184,13 +203,13 @@ EDITIN UR ASF CONFIGS CAN BE DUN MUTCH EASIR BY USIN R ASF-UI FRONTEND, WHICH WI
 
 #### USIN ASF-UI
 
-ASF IZ CONSOLE APP AN DOESNT INCLUDE GRAFICAL USR INTERFACE. HOWEVR, WERE ACTIVELY WERKIN ON **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-lol-US#asf-ui)** FRONTEND 2 R IPC INTERFACE, WHICH CAN BE VRY DESENT AN USR-FRIENDLY WAI 2 ACCES VARIOUS ASF FEATUREZ.
+As we mentioned before, ASF is a console app and doesn't launch a graphical user interface by default. HOWEVR, WERE ACTIVELY WERKIN ON **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-lol-US#asf-ui)** FRONTEND 2 R IPC INTERFACE, WHICH CAN BE VRY DESENT AN USR-FRIENDLY WAI 2 ACCES VARIOUS ASF FEATUREZ.
 
-IN ORDR 2 USE ASF-UI, U NED 2 HAS `IPC` ENABLD, WHICH IZ TEH DEFAULT OPSHUN. ONCE U LAUNCH ASF, U SHUD BE ABLE 2 CONFIRM DAT IT PROPERLY STARTD TEH IPC INTERFACE AUTOMATICALLY:
+In order to use ASF-ui, you need to have `IPC` enabled, which is the default option, so unless you manually disabled it, it's already active. ONCE U LAUNCH ASF, U SHUD BE ABLE 2 CONFIRM DAT IT PROPERLY STARTD TEH IPC INTERFACE AUTOMATICALLY:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-U CAN ACCES ASFS IPC INTERFACE UNDR **[DIS](http://localhost:1242)** LINK, AS LONG AS ASF IZ RUNNIN, FRUM TEH SAME MACHINE. U CAN USE ASF-UI 4 VARIOUS PURPOSEZ, E.G. EDITIN TEH CONFIG FILEZ IN-PLACE OR SENDIN **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. FEELZ FREE 2 TAEK LOOK AROUND IN ORDR 2 FIND OUT ALL ASF-UI FUNCSHUNALITIEZ.
+IPC, in a nutshell, is built-in ASF's web server that starts locally on your machine, allowing you to interact with it using your favourite web browser. Assuming that it started correctly, you can access ASF's IPC interface by clicking **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. U CAN USE ASF-UI 4 VARIOUS PURPOSEZ, E.G. EDITIN TEH CONFIG FILEZ IN-PLACE OR SENDIN **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. FEELZ FREE 2 TAEK LOOK AROUND IN ORDR 2 FIND OUT ALL ASF-UI FUNCSHUNALITIEZ.
 
 ![ASF-UI](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -198,30 +217,41 @@ U CAN ACCES ASFS IPC INTERFACE UNDR **[DIS](http://localhost:1242)** LINK, AS LO
 
 ### SUMMARY
 
-UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. IF U FOLLOWD R ENTIRE GUIDE, DEN U ALSO MANAGD 2 TWEAK ASF THRU R ASF-UI INTERFACE AN FINDZ OUT DAT ASF AKSHULLY HAS GUI OV SUM SORT. NAO IZ GUD TIEM 2 READ R ENTIRE **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN IN ORDR 2 LERN WUT ALL DOSE DIFFERENT SETTINGS UVE SEEN AKSHULLY DO, AN WUT ASF HAS 2 OFFR. IF UVE STUMBLD UPON SUM ISSUE OR U HAS SUM GENERIC QUESHUN, READ R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US)** INSTEAD WHICH SHUD COVR ALL, OR AT LEAST VAST MAJORITY OV QUESHUNS DAT U CUD HAS. IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**. IF U FINDZ OUT R PROGRAM 2 BE USEFUL 4 U AN U APPRECIATE TEH MASIF AMOUNT OV WERK DAT WUZ PUT INTO IT, U CAN ALSO CONSIDR **[DONASHUN](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#archisteamfarm)** 2 R CAUSE. IN ANY CASE, HAS FUN!
+UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and started discovering its functionality. This concludes our tutorial, but we're leaving you with some additional pointers to stuff that you may be interested in, "side quests", if you insist:
+
+- Our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section will explain to you  what **all** those different settings you've seen actually do, and what else ASF can offer to you. Just remember to hydrate properly while reading, you've been warned.
+- If you've stumbled upon some issue or you have some generic question, consider our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, which should cover all, or at least a vast majority of questions and issues that you may have.
+- IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**.
+- And finally, if you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a small **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** to our cause. ASF is labor of love, we've been working hard in our free time for the last 10+ years to make this experience possible for you, and we're very proud of it. In any case, have lots of fun!
 
 ---
 
 ## GENERIC SETUP
 
-DIS SETUP IZ 4 ADVANCD USERS DAT WANTS 2 SET UP ASF 2 RUN IN **[GENERIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#generic)** VARIANT. WHILE BEAN MOAR TROUBLESOME IN USAGE THAN **[OS-SPECIFIC VARIANTS](##os-specific-setup)**, THEY ALSO COME WIF ADDISHUNAL BENEFITS.
+This appendix is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, it also comes with additional benefits.
 
-U WANTS 2 USE `generic` VARIANT MAINLY IN DOSE SITUASHUNS (BUT OV COURSE U CAN USE IT REGARDLES):
-- WHEN URE USIN OS DAT WE DOAN BUILD OS-SPECIFIC PACKAGE 4 (SUCH AS 32-BIT WINDOWS)
-- WHEN U ALREADY HAS .NET RUNTIME/SDK, OR WANTS 2 INSTALL AN USE WAN
-- WHEN U WANTS 2 MINIMIZE ASF STRUCCHUR SIZE AN MEMS FOOTPRINT BY HANDLIN RUNTIME REQUIREMENTS YOURSELF
-- WHEN U WANTS 2 USE CUSTOM **[PLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)** WHICH REQUIREZ `generic` SETUP OV ASF 2 RUN PROPERLY (DUE 2 MISIN NATIV DEPENDENCIEZ)
+You want to use `generic` variant mainly when:
+- You're using OS that we don't build OS-specific package for (such as 32-bit Windows)
+- You already have .NET Runtime/SDK, or want to install and use one
+- You want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
+- You want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
 
-HOWEVR, KEEP IN MIND DAT URE IN CHARGE OV .NET RUNTIME IN DIS CASE. DIS MEANZ DAT IF UR .NET SDK (RUNTIME) IZ UNAVAILABLE, OUTDATD OR BROKD, ASF WONT WERK. DIS AR TEH Y WE DOAN RECOMMEND DIS SETUP 4 CASUAL USERS, SINCE U NAO NED 2 ENSURE DAT UR .NET SDK (RUNTIME) MATCHEZ ASF REQUIREMENTS AN CAN RUN ASF, AS OPPOSD 2 **US** ENSURIN DAT R .NET RUNTIME BUNDLD WIF ASF CAN DO SO.
+Of course, you can use it also in any other scenario you want, but the above make the most sense.
 
-4 `generic` PACKAGE, U CAN FOLLOW ENTIRE OS-SPECIFIC GUIDE ABOOV, WIF 2 SMALL CHANGEZ. IN ADDISHUN 2 INSTALLIN .NET PREREQUIZIETS, U ALSO WANTS 2 INSTALL .NET SDK, AN INSTEAD OV HAVIN OS-SPECIFIC `ArchiSteamFarm(.exe)` EXECUTABLE FILE, U NAO HAS GENERIC `ArchiSteamFarm.dll` BINARY ONLY. EVRYTHIN ELSE IZ EGSAKTLY TEH SAME.
+However, keep in mind that generic setup comes with a twist - **you** are in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated, or broken, ASF simply won't work. This is why we totally don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+
+For `generic` package, you can follow entire OS-specific guide above, with only two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of downloading and having OS-specific `ArchiSteamFarm(.exe)` executable file, you'll now download and have a generic `ArchiSteamFarm.dll` binary only. EVRYTHIN ELSE IZ EGSAKTLY TEH SAME.
 
 WIF EXTRA STEPS:
 - INSTALL **[.NET PREREQUIZIETS](#net-prerequiziets)**.
 - INSTALL **[.NET SDK](https://www.microsoft.com/net/download)** (OR AT LEAST ASP.NET CORE AN .NET RUNTIMEZ) APPROPRIATE 4 UR OS. U MOST LIKELY WANTS 2 USE AN INSTALLR. REFR 2 **[RUNTIME REQUIREMENTS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#runtime-requirements)** IF URE NOT SURE WHICH VERSHUN 2 INSTALL.
 - DOWNLOAD **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** IN `generic` VARIANT.
 - EXTRACT TEH ARCHIV INTO NEW LOCASHUN.
-- **[CONFIGURE ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**.
+- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, in exactly the same way as described above.
 - LAUNCH ASF BY EITHR USIN HELPR SCRIPT OR EXECUTIN `dotnet /path/to/ArchiSteamFarm.dll` MANUALLY FRUM UR FAVOURITE SHELL.
 
-HELPR SCRIPTS (SUCH AS `ArchiSteamFarm.cmd` 4 WINDOWS AN `ArchiSteamFarm.sh` 4 LINUX/MACOS) R LOCATD NEXT 2 `ArchiSteamFarm.dll` BINARY - DOSE R INCLUDD IN `generic` VARIANT ONLY. U CAN USE THEM IF U DOAN WANTS 2 EXECUTE `dotnet` COMMAND MANUALLY. OBVIOUSLY HELPR SCRIPTS WONT WERK IF U DIDNT INSTALL .NET SDK AN U DOAN HAS `dotnet` EXECUTABLE AVAILABLE IN UR `PATH`. HELPR SCRIPTS R ENTIRELY OPSHUNAL 2 USE, U CAN ALWAYS `dotnet /path/to/ArchiSteamFarm.dll` MANUALLY.
+Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere.
+
+This is why we've bundled it with helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS), which are located next to `ArchiSteamFarm.dll` binary. You can use those if you don't want to execute `dotnet` command manually.
+
+Obviously, helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. They're also entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually if you'd like to, as under the hood with some extra tweaks, that's exactly what those scripts are doing anyway.

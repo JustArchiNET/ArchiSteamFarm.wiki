@@ -128,11 +128,11 @@ As an example, `status A` sent to bot `B` is the same as sending `status` to bot
 
 **Pääsy** komennon **minimi** `EPermission` of `SteamUserPermissions` , joka on tarpeen komentoa käyttämiseksi, lukuun ottamatta `Omistaja` , joka on `SteamOwnerID` määritelty globaalissa asetustiedostossa (ja korkein käyttöoikeus).
 
-Monikon argumentit, kuten `[Bots]`, `<Keys>` tai `<AppIDs>` tarkoittaa, että komento tukee useita tietyn tyyppisiä argumentteja, erotettu pilkulla. Esimerkiksi, `tila [Bots]` voidaan käyttää `tila MyBot,MyOtherBot,Primary`. Tämä aiheuttaa sen, että annettu komento suoritetaan **kaikilla kohdeboteilla** samalla tavalla kuin lähetät `tilan` jokaiselle botelle erillisessä chat-ikkunassa. Huomaa, että `,` ei ole välilyöntiä .
+Monikon argumentit, kuten `[Bots]`, `<Keys>` tai `<AppIDs>` tarkoittaa, että komento tukee useita tietyn tyyppisiä argumentteja, erotettu pilkulla. Esimerkiksi, `tila [Bots]` voidaan käyttää `tila MyBot,MyOtherBot,Primary`. Tämä aiheuttaa sen, että annettu komento suoritetaan **kaikilla kohdeboteilla** samalla tavalla kuin lähetät `tilan` jokaiselle botelle erillisessä chat-ikkunassa. Huomaathan, että pilkun `,` jälkeen ei ole välilyöntiä .
 
 ASF käyttää kaikkia sallittuja merkkejä mahdollisina erottimina komennolle, kuten tilaa ja uusia merkkejä. Tämä tarkoittaa sitä, että sinun ei tarvitse käyttää tilaa argumenttien rajaamiseen, voit myös käyttää mitä tahansa muuta valkotilan merkkiä (kuten välilehti tai uusi rivi).
 
-ASF "liity" ylimääräinen out-of-range argumentit monikkomerroksinen tyyppi viimeinen kantaman sisällä. Tämä tarkoittaa, että `lunastaa botin avaimen1 key2 key3` `lunastaa [Bots] <Keys>` toimii täsmälleen samalla tavalla kuin `lunastaa botin avaimen1, ey2,key3`. Yhdessä uuden linjan hyväksymisen komennon erottimena tämä mahdollistaa sen, että voit kirjoittaa `lunastaa botin` liitä sitten luettelo avaimista, jotka on erotettu hyväksyttävällä erottimella (kuten newline), tai standardi `,` ASF erotin. Muista, että tätä temppu voidaan käyttää vain komentoriaan, joka käyttää eniten argumentteja (joten määrittely `[Bots]` on tässä tapauksessa pakollinen).
+ASF "liity" ylimääräinen out-of-range argumentit monikkomerroksinen tyyppi viimeinen kantaman sisällä. Tämä tarkoittaa, että `lunastaa botin avaimen1 key2 key3` `lunastaa [Bots] <Keys>` toimii täsmälleen samalla tavalla kuin `lunastaa botin avaimen1, ey2,key3`. Yhdessä uuden linjan hyväksymisen komennon erottimena tämä mahdollistaa sen, että voit kirjoittaa `lunastaa botin` liitä sitten luettelo avaimista, jotka on erotettu hyväksyttävällä erottimella (kuten newline), tai standardi `,` ASF erotin. Muista, että tätä temppua voidaan käyttää vain komentoriaan, joka käyttää eniten argumentteja (joten määrittely `[Bots]` on tässä tapauksessa pakollinen, muuten ensimmäinen avaimesi tulkitaan kohdebotiksi suorittaaksesi komennon päällä).
 
 Kuten olet lukenut edellä, tilaa merkkiä käytetään erottimen komennon, joten sitä ei voi käyttää argumenteissa. Kuten edellä on todettu, ASF voi kuitenkin liittyä kantamattomiin argumentteihin. mikä tarkoittaa, että voit todella käyttää välilyöntiä argumentissa, joka on määritelty viimeiseksi tietylle komennolle. Esimerkiksi, `lempinimi bob Great Bob` oikein asettaa lempinimi `bob` botti "Great Bob". Vastaavasti voit tarkistaa nimet, jotka sisältävät välilyöntejä `omistaa` komennon.
 
@@ -179,7 +179,7 @@ Edellä mainitun vaihtelun lisäksi `[Bots]` -argumentti tukee myös **[regex](h
 
 `<Settings>` argumentti hyväksyy **jopa 7** eri valintoja, jotka on erotettu normaalisti ASF erottimella. Ne ovat järjestyksessä:
 
-| Argumentti | Nimi            | Lapsi,         |
+| Argumentti | Nimi            | Riippuu        |
 | ---------- | --------------- | -------------- |
 | 1          | Profiili        |                |
 | 2          | Omistuspelit    | Profiili       |
@@ -199,7 +199,9 @@ Vaikka kelvolliset arvot kaikille niistä ovat:
 | 2    | `Vain Ystävät` |
 | 3    | `Julkinen`     |
 
-Voit käyttää joko tapauskohtaista nimeä tai numeerista arvoa. Argumentit, jotka jätettiin pois, oletusarvoisesti asetetaan `Yksityinen`. On tärkeää huomata suhde lapsen ja vanhemman argumenttien edellä, koska lapsella ei voi koskaan olla avoimempaa lupaa kuin vanhemmillaan. Esimerkiksi, sinulla **ei voi** olla `Public` -pelejä, kun sinulla on `Private` -profiiliasetus.
+Voit käyttää joko tapauskohtaista nimeä tai numeerista arvoa. Argumentit, jotka jätettiin pois, oletusarvoisesti asetetaan `Yksityinen`. On tärkeää huomata edellä mainitut riippuvuudet, sillä annettu ominaisuus riippuu siitä, määritelläänkö avoimin lupa että merkintä voi olla.
+
+Esimerkiksi sinulla **ei voi** olla `Public` -soittoaikaa kun sinulla on `Private` -omistama peliasetus, mutta sinulla voi olla täysin `Private` -omistuksessa olevia pelejä samalla kun sinulla on `julkinen` -profiili.
 
 ### Esimerkki
 
@@ -240,7 +242,7 @@ Erot ovat tärkeitä, sillä ASF käyttää Steam-verkkomenetelmää sovelluksii
 
 Kun aktivoit uusia lisenssejä, yleensä haluat määrittää sovelluksen ilmaisille viikonloppuisille / pysyvästi F2P-peleille ja paketin muuten.
 
-Olemassa olevan lisenssin poistamiseksi molemmat menetelmät toimivat, vaikka suosittelemme poistamaan paketteja, jotta ne saisivat aikaan deterministisen ja nimenomaisen pyynnön. koska muuten Steam saattaa poistaa paketteja, joita et aikonut poistaa, varsinkin jos tililläsi on useampi kuin yksi paketti, joka myöntää pääsyn annettuun sovellukseen.
+Olemassa olevan lisenssin poistamiseksi molemmat menetelmät toimivat, vaikka suosittelemme poistamaan paketteja, jotta ne saisivat aikaan deterministisen ja nimenomaisen pyynnön. koska muuten Steam saattaa poistaa paketteja, joita et aikonut poistaa, varsinkin jos tililläsi on useampi kuin yksi paketti, joka myöntää pääsyn annettuun sovellukseen. Tämä johtuu siitä, että hupun alla lisenssi on aina yksilöity paketissa, jossa myönnetään käyttöoikeus, joten jos päätät poistaa `appID`, sitten Steam päättää mikä `alatunniste` se tulee poistamaan.
 
 Suosittelemme, että määritellään erikseen kunkin merkinnän tyyppi, jotta vältettäisiin epäselvät tulokset, mutta takautuvasti yhteensopivuus, jos jätät tyypin kokonaan, ASF olettaa, että pyydät tässä tapauksessa `alakohdalle`. Voit myös hakea yhtä tai useampaa lisenssiä samaan aikaan, käyttäen standardia ASF `,` erotinr.
 

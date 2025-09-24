@@ -128,11 +128,11 @@ As an example, `status A` sent to bot `B` is the same as sending `status` to bot
 
 **Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
 
-Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. 例えば、 `ステータス [Bots]` は `ステータス MyBot,MyOtherBot,Primary` として使用できます。 This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. `,` の後にスペースはありませんのでご注意ください。
+Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. 例えば、 `ステータス [Bots]` は `ステータス MyBot,MyOtherBot,Primary` として使用できます。 This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. コンマ `,` の後にスペースはありませんのでご注意ください。
 
 ASFは、スペースや改行文字などのコマンドに可能な区切り文字としてすべての空白文字を使用します。 つまり、引数を区切るためにスペースを使用する必要はありません。 他の空白文字 (タブや新しい行など) を使用することもできます。
 
-ASFは、最後の範囲内引数の複数型に余分な範囲外の引数を「結合」します。 This means that `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. Together with accepting newline as command delimiter, this makes it possible for you to write `redeem bot` then paste a list of keys separated by any acceptable delimiter character (such as newline), or standard `,` ASF delimiter. このトリックは、最も多くの引数を使用するコマンドバリアントにのみ使用できることに注意してください (この場合、 `[Bots]` を指定することは必須です)。
+ASFは、最後の範囲内引数の複数型に余分な範囲外の引数を「結合」します。 This means that `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. Together with accepting newline as command delimiter, this makes it possible for you to write `redeem bot` then paste a list of keys separated by any acceptable delimiter character (such as newline), or standard `,` ASF delimiter. このトリックは、最も多くの引数を使用するコマンドバリアントにのみ使用できることに留意してください (この場合、 `[Bots]` を指定することは必須です)。 そうでなければ、最初のキーはコマンドを実行するためのターゲットボットと解釈されます。
 
 上記のように、空白文字がコマンドの区切り文字として使用されているため、引数には使用できません。 しかし、上記のように、ASFは範囲外の引数を結合することができます。 つまり引数に空白文字を使うことができます 指定されたコマンドの最後の文字として定義されています 例えば、 `ニックネームボブグレート・ボブ` は、 `bob` ボットのニックネームを "Great Bob" に正しく設定します。 同様の方法で、 `` コマンドでスペースを含む名前を確認できます。
 
@@ -179,7 +179,7 @@ ASFは、最後の範囲内引数の複数型に余分な範囲外の引数を�
 
 `<Settings>` 引数は **最大 7 つの** 異なるオプションを受け付けます。通常のコンマASFの区切り文字で区切られます。 順番は以下の通りです：
 
-| 引数 | 名前            | 子要素:       |
+| 引数 | 名前            | 以下に依存します   |
 | -- | ------------- | ---------- |
 | 1  | プロファイル        |            |
 | 2  | OwnedGames    | プロファイル     |
@@ -199,7 +199,9 @@ ASFは、最後の範囲内引数の複数型に余分な範囲外の引数を�
 | 2 | `フレンドのみ` |
 | 3 | `公開`     |
 
-大文字小文字を区別しない名前、または数値を使用できます。 省略された引数はデフォルトで `Private` に設定されます。 子が親よりもオープンな権限を持つことはできないため、上記で指定された引数の子と親の関係に注意することが重要です。 たとえば、 **** には、 `Publicの` ゲームが所有する設定を、 `Private` プロファイル設定を持つことはできません。
+大文字小文字を区別しない名前、または数値を使用できます。 省略された引数はデフォルトで `Private` に設定されます。 プロパティがエントリを与えることによって、エントリが持つことができる最もオープンな権限が指定されているため、上記で指定された依存関係に注意することが重要です。
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### 例
 
@@ -240,7 +242,7 @@ ASFはアプリにSteamネットワークメソッドを、パッケージにSte
 
 新しいライセンスを有効にする場合、通常は無料の週末/恒久的なF2Pゲーム用のアプリを指定し、それ以外の場合はパッケージを指定します。
 
-既存のライセンスを削除する場合、両方のメソッドは動作しますが、確定的で明示的な要求をするためにパッケージを削除することをお勧めします。 Steamが削除しようとしていなかったパッケージを削除する可能性があるため、 特に、あなたのアカウントに、特定のアプリへのアクセスを許可する複数のパッケージがある場合。
+既存のライセンスを削除する場合、両方のメソッドは動作しますが、確定的で明示的な要求をするためにパッケージを削除することをお勧めします。 Steamが削除しようとしていなかったパッケージを削除する可能性があるため、 特に、あなたのアカウントに、特定のアプリへのアクセスを許可する複数のパッケージがある場合。 これは、内部で、ライセンスは常にそれがアクセスを許可するパッケージによって識別されるためです。 `appID`で削除することにした場合、Steamはどの `subID` を削除するかを決定します。
 
 曖昧な結果を避けるために、しかし後方互換性のために、各エントリの型を明示的に定義することをお勧めします。 型が完全に省略された場合、ASFはこの場合、 `サブ` を要求すると仮定します。 また、標準の ASF `,` デリミタを使用して、1つまたは複数のライセンスを同時に照会することもできます。
 

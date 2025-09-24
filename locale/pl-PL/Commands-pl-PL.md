@@ -128,11 +128,11 @@ Ekspozycje wobec samorządów regionalnych lub władz lokalnych `status A` wysł
 
 **Access** komendy definiuje **minimum** `EPermission` of `SteamUserPermissions` , które są wymagane do użycia komendy, z wyjątkiem `Właściciel` , który jest `SteamOwnerID` zdefiniowany w globalnym pliku konfiguracyjnym (i najwyższe dostępne uprawnienia).
 
-Argumenty liczby mnogiej, takie jak `[Bots]`, `<Keys>` lub `<AppIDs>` oznacza, że polecenie obsługuje wiele argumentów danego typu, oddzielone przecinkami. Na przykład `status [Bots]` może być używany jako `status MyBot, MyOtherBot, Primary`. This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. Pamiętaj, że nie ma miejsca po `,`.
+Argumenty liczby mnogiej, takie jak `[Bots]`, `<Keys>` lub `<AppIDs>` oznacza, że polecenie obsługuje wiele argumentów danego typu, oddzielone przecinkami. Na przykład `status [Bots]` może być używany jako `status MyBot, MyOtherBot, Primary`. This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. Pamiętaj, że nie ma miejsca po przecinku `,`.
 
 ASF używa wszystkich znaków spacji jako możliwych ograniczników dla polecenia, takich jak spacja i nowe znaki. Oznacza to, że nie musisz używać miejsca do rozgraniczenia argumentów, możesz również użyć innych znaków o białych znakach (takich jak zakładka lub nowa linia).
 
-ASF będzie "dołączyć" dodatkowych argumentów poza zasięgiem do typu mnogiego ostatniego argumentu w zasięgu. Oznacza to, że `realizuje bot key1 key2 key3` dla `realizuje [Bots] <Keys>` będzie działać dokładnie tak samo, jak `realizuje klucz bota1, ey2,key3`. Wraz z akceptacją nowej linii jako ogranicznika poleceń, umożliwia to zapisanie `reem bot` , a następnie wklej listę kluczy oddzielonych dowolnymi dopuszczalnymi znakami ograniczników (takimi jak newline), lub ogranicznik standardowego `,` ASF. Pamiętaj, że ten trik może być użyty tylko dla wariantu poleceń, który używa największej ilości argumentów (określając `[Bots]` jest w tym przypadku obowiązkowy).
+ASF będzie "dołączyć" dodatkowych argumentów poza zasięgiem do typu mnogiego ostatniego argumentu w zasięgu. Oznacza to, że `realizuje bot key1 key2 key3` dla `realizuje [Bots] <Keys>` będzie działać dokładnie tak samo, jak `realizuje klucz bota1, ey2,key3`. Wraz z akceptacją nowej linii jako ogranicznika poleceń, umożliwia to zapisanie `reem bot` , a następnie wklej listę kluczy oddzielonych dowolnymi dopuszczalnymi znakami ograniczników (takimi jak newline), lub ogranicznik standardowego `,` ASF. Pamiętaj, że ten trik może być użyty tylko dla wariantu poleceń, który używa największej ilości argumentów (określając `[Bots]` jest w tym przypadku obowiązkowy. w przeciwnym razie twój pierwszy klucz będzie interpretowany jako docelowy bot do wykonania polecenia).
 
 Jak przeczytałeś powyżej, znak kosmiczny jest używany jako ogranicznik polecenia, dlatego nie może być używany w argumentach. Jednakże, jak stwierdzono powyżej, ASF może łączyć argumenty poza zasięgiem, co oznacza, że możesz użyć znaku spacji w argumentie, który jest zdefiniowany jako ostatni dla danego polecenia. Na przykład `pseudonim bob Great Bob` poprawnie ustaw pseudonim `bob` na "Great Bob". W podobny sposób możesz sprawdzić nazwy zawierające spacje w poleceniu `posiada polecenie`.
 
@@ -179,7 +179,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 `<Settings>` argument akceptuje **do 7** różne opcje, oddzielone jak zwykle standardowym separatorem przecinków ASF. Są nimi kolejno:
 
-| Argument | Nazwa                | Dziecko       |
+| Argument | Nazwa                | Zależnie od   |
 | -------- | -------------------- | ------------- |
 | 1        | Profil               |               |
 | 2        | Posiadane gry        | Profil        |
@@ -199,7 +199,9 @@ Prawidłowe wartości dla wszystkich z nich to:
 | 2       | `FriendsOnly` |
 | 3       | `Public`      |
 
-Możesz użyć nazwy nieuwzględnionej w literach lub wartości liczbowej. Argumenty, które zostały pominięte, będą domyślnie ustawione na `Private`. Ważne jest, aby zwrócić uwagę na związek pomiędzy podrzędnym i rodzicem argumentów podanych powyżej, ponieważ dziecko nigdy nie może mieć bardziej otwartych uprawnień niż jego rodzic. Na przykład, **nie może** mieć ustawień `Publicznych` gier posiadających ustawienia `Prywatne`.
+Możesz użyć nazwy nieuwzględnionej w literach lub wartości liczbowej. Argumenty, które zostały pominięte, będą domyślnie ustawione na `Private`. Ważne jest, aby zauważyć zależności określone powyżej, ponieważ właściwość danego wpisu zależy od określenia najbardziej otwartych uprawnień, które może mieć wpis.
+
+Na przykład **nie może** mieć `Publiczne` ustawienie czasu gry, podczas gdy `Prywatne` jest ustawieniem gier, ale możesz mieć całkowicie `Prywatne ustawienia gier` podczas gdy masz profil `Publiczny`.
 
 ### Przykład
 
@@ -240,7 +242,7 @@ Rozróżnienie jest ważne, ponieważ ASF użyje metody sieci Steam dla aplikacj
 
 Podczas aktywowania nowych licencji zwykle chcesz określić aplikację na darmowe weekendy lub trwale gry F2P i pakiet w inny sposób.
 
-W celu usunięcia istniejącej licencji, obie metody będą działać, chociaż zalecamy usunięcie paczek w celu uzyskania deterministycznego i wyraźnego żądania, ponieważ w przeciwnym razie Steam może usunąć pakiety, których nie zamierzałeś usunąć, zwłaszcza jeśli Twoje konto ma więcej niż jeden pakiet przyznający dostęp do danej aplikacji.
+W celu usunięcia istniejącej licencji, obie metody będą działać, chociaż zalecamy usunięcie paczek w celu uzyskania deterministycznego i wyraźnego żądania, ponieważ w przeciwnym razie Steam może usunąć pakiety, których nie zamierzałeś usunąć, zwłaszcza jeśli Twoje konto ma więcej niż jeden pakiet przyznający dostęp do danej aplikacji. Dzieje się tak, ponieważ na podstawie hoodu, licencja jest zawsze identyfikowana przez pakiet, do którego udziela dostępu, więc jeśli zdecydujesz się usunąć przez `appID`, Steam zdecyduje, który `subID` zostanie usunięty.
 
 Zalecamy wyraźne zdefiniowanie typu każdego wpisu w celu uniknięcia niejednoznacznych wyników, ale dla kompatybilności wstecznej, jeśli pominniesz typ całkowicie, ASF zakłada, że poprosisz o `pod` w tym przypadku. Możesz również zapytać jedną lub więcej licencji jednocześnie, używając standardowego separatora ASF `,`.
 

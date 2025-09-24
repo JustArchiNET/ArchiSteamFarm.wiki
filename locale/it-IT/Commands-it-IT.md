@@ -128,11 +128,11 @@ Ad esempio, `stato A` inviato al bot `B` è lo stesso che inviare lo stato `` al
 
 **Access** del comando definisce **minimum** `EPermission` di `SteamUserPermissions` che è necessario per utilizzare il comando, ad eccezione di `Proprietario` che è `SteamOwnerID` definito nel file di configurazione globale (e il più alto permesso disponibile).
 
-Argomenti plurali, come `[Bots]`, `<Keys>` o `<AppIDs>` significa che il comando supporta più argomenti di un dato tipo, separati da una virgola. Ad esempio, `stato [Bots]` può essere usato come `stato MyBot,MyOtherBot,Primary`. Questo causerà che il comando dato venga eseguito su **tutti i bot di destinazione** nello stesso modo in cui invii `stato` a ogni bot in una finestra di chat separata. Si prega di notare che non c'è spazio dopo `,`.
+Argomenti plurali, come `[Bots]`, `<Keys>` o `<AppIDs>` significa che il comando supporta più argomenti di un dato tipo, separati da una virgola. Ad esempio, `stato [Bots]` può essere usato come `stato MyBot,MyOtherBot,Primary`. Questo causerà che il comando dato venga eseguito su **tutti i bot di destinazione** nello stesso modo in cui invii `stato` a ogni bot in una finestra di chat separata. Si prega di notare che non c'è spazio dopo la virgola `,`.
 
 ASF utilizza tutti i caratteri dello spazio bianco come delimitatori possibili per un comando, come lo spazio e i caratteri a riga recente. Ciò significa che non devi usare lo spazio per delimitare i tuoi argomenti, è anche possibile utilizzare qualsiasi altro carattere di spazio bianco (come scheda o nuova riga).
 
-ASF "unirà" argomenti extra fuori gamma al tipo plurale dell'ultimo argomento in-range. Ciò significa che `riscatta il bot key1 key2 key3` per `riscattare [Bots] <Keys>` funzionerà esattamente come `riscattare la chiave bot 1, ey2,key3`. Insieme ad accettare newline come delimitatore di comando, questo ti permette di scrivere il bot `di riscattare` quindi incollare una lista di chiavi separate da qualsiasi carattere delimitatore accettabile (come newline), o delimitatore ASF standard `,`. Tieni presente che questo trucco può essere usato solo per la variante di comando che utilizza la maggior parte degli argomenti (quindi specificare `[Bots]` è obbligatorio in questo caso).
+ASF "unirà" argomenti extra fuori gamma al tipo plurale dell'ultimo argomento in-range. Ciò significa che `riscatta il bot key1 key2 key3` per `riscattare [Bots] <Keys>` funzionerà esattamente come `riscattare la chiave bot 1, ey2,key3`. Insieme ad accettare newline come delimitatore di comando, questo ti permette di scrivere il bot `di riscattare` quindi incollare una lista di chiavi separate da qualsiasi carattere delimitatore accettabile (come newline), o delimitatore ASF standard `,`. Tieni presente che questo trucco può essere usato solo per la variante di comando che utilizza la maggior parte degli argomenti (quindi specificare `[Bots]` è obbligatorio in questo caso, altrimenti la tua prima chiave sarebbe interpretata come il bot di destinazione su cui eseguire il comando).
 
 Come hai letto sopra, un carattere spazio viene usato come delimitatore per un comando, quindi non può essere usato negli argomenti. Tuttavia, anche come indicato in precedenza, la ASF può unirsi a argomenti fuori banda, il che significa che in realtà sei in grado di usare un carattere spazio nell'argomento che è definito come un ultimo per un determinato comando. Ad esempio, `nickname bob Great Bob` imposterà correttamente il nickname del bot `bob` su "Great Bob". In modo simile puoi controllare i nomi contenenti spazi in `possiede il comando`.
 
@@ -179,7 +179,7 @@ Oltre alla sintassi di intervallo sopra, l'argomento `[Bots]` supporta anche la 
 
 `<Settings>` argomento accetta **fino a 7** diverse opzioni, separate come al solito con delimitatore ASF di virgola standard. Questi sono, in ordine:
 
-| Argomento | Nome             | Figlio di  |
+| Argomento | Nome             | Dipende da |
 | --------- | ---------------- | ---------- |
 | 1         | Profilo          |            |
 | 2         | OwnedGames       | Profilo    |
@@ -199,7 +199,9 @@ Mentre i valori validi per tutti loro sono:
 | 2      | `Solo Amici` |
 | 3      | `Pubblico`   |
 
-È possibile utilizzare un nome insensibile o un valore numerico. Gli argomenti che sono stati omessi saranno di default per essere impostati su `Private`. È importante notare la relazione tra figlio e genitore degli argomenti sopra specificati, poiché il figlio non può mai avere più permessi aperti rispetto al suo genitore. Ad esempio, **non può** avere l'impostazione dei giochi `Public` mentre hai l'impostazione del profilo `Private`.
+È possibile utilizzare un nome insensibile o un valore numerico. Gli argomenti che sono stati omessi saranno di default per essere impostati su `Private`. È importante notare le dipendenze specificate sopra, poiché la proprietà data voce dipende da specifica il permesso più aperto che la voce può avere.
+
+Ad esempio, tu **non puoi** avere `Public` impostazione del tempo di gioco mentre hai `Private` impostazione dei giochi, ma è possibile avere totalmente `Private` di proprietà di gioco impostando il profilo `Pubblico`.
 
 ### Esempio
 
@@ -240,7 +242,7 @@ La distinzione è importante, in quanto ASF utilizzerà il metodo di rete Steam 
 
 Quando si attivano nuove licenze, in genere si desidera specificare l'app per i fine settimana gratis/permanentemente i giochi F2P e pacchetti altrimenti.
 
-Per la rimozione della licenza esistente, entrambi i metodi funzioneranno, anche se si consiglia di rimuovere i pacchetti al fine di avere una richiesta deterministica ed esplicita, altrimenti Steam potrebbe rimuovere i pacchetti che non intendi essere rimossi, specialmente se il tuo account ha più di un pacchetto che consente l'accesso a una data app.
+Per la rimozione della licenza esistente, entrambi i metodi funzioneranno, anche se si consiglia di rimuovere i pacchetti al fine di avere una richiesta deterministica ed esplicita, altrimenti Steam potrebbe rimuovere i pacchetti che non intendi essere rimossi, specialmente se il tuo account ha più di un pacchetto che consente l'accesso a una data app. Questo perché sotto il cofano, la licenza è sempre identificata dal pacchetto a cui concede l'accesso, quindi se decidi di rimuovere da `appID`, poi Steam decide quale `subID` sta per rimuovere.
 
 Si consiglia di definire esplicitamente il tipo di ogni voce al fine di evitare risultati ambigui, ma per la compatibilità all'indietro, se ometti del tutto, ASF supporrà che in questo caso chiedi `sub`. Puoi anche interrogare una o più licenze allo stesso tempo, utilizzando il delimitatore standard ASF `,`.
 

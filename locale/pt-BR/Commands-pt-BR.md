@@ -128,11 +128,11 @@ Como exemplo, `status A` enviado ao bot `B` é o mesmo que enviar `status` ao bo
 
 O **acesso** do comando define o **mínimo** `EPermission` de `SteamUserPermissions` que é necessário para usar o comando, com uma exceção de `Owner`, que é o `SteamOwnerID` definido no arquivo de configuração global (e a permissão mais alta disponível).
 
-Argumentos no plural, como `[Bots]`, `<Keys>` ou `<AppIDs>`, significam que o comando suporta múltiplos argumentos do tipo fornecido, separados por vírgula. Por exemplo, `status [Bots]` pode ser usado da seguinte forma: `status MyBot,MyOtherBot,Primary`. Isso fará com que o comando seja executado em **todos os bots de destino** da mesma forma que seria caso você mandasse o comando `status` para cada bot em uma janela separada. Note que não há espaço após a `,` (vírgula).
+Argumentos no plural, como `[Bots]`, `<Keys>` ou `<AppIDs>`, significam que o comando suporta múltiplos argumentos do tipo fornecido, separados por vírgula. Por exemplo, `status [Bots]` pode ser usado da seguinte forma: `status MyBot,MyOtherBot,Primary`. Isso fará com que o comando seja executado em **todos os bots de destino** da mesma forma que seria caso você mandasse o comando `status` para cada bot em uma janela separada. Note que não há espaço após a vírgula `,`.
 
 O ASF usa todos os caracteres em branco, como espaço e quebras de linha, como possíveis delimitadores para um comando. Isto significa que você não precisa usar o espaço para delimitar seus argumentos, você pode usar qualquer outro caractere de espaço em branco (tal como tab ou quebra de linha).
 
-O ASF "combina" os argumentos extras como sendo do tipo múltiplo do último argumento válido. Isso significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exatamente da mesma forma que `redeem bot key1,key2,key3`. Junto com o fato de aceitar a quebra de linha como comando delimitador, isso torna possível que você escreva `redeem bot` e então cole uma lista de keys separadas por qualquer caractere delimitador aceitável (tal qual a quebra de linha), ou o delimitador padrão do ASF `,`. Tenha em mente que esse truque só pode ser usado nas variantes de comando que usam um grande número de argumentos (então especificar os `[Bots]` é obrigatório nesse caso).
+O ASF "combina" os argumentos extras como sendo do tipo múltiplo do último argumento válido. Isso significa que `redeem bot key1 key2 key3` para `redeem [Bots] <Keys>` funcionará exatamente da mesma forma que `redeem bot key1,key2,key3`. Junto com o fato de aceitar a quebra de linha como comando delimitador, isso torna possível que você escreva `redeem bot` e então cole uma lista de keys separadas por qualquer caractere delimitador aceitável (tal qual a quebra de linha), ou o delimitador padrão do ASF `,`. Tenha em mente que este truque só pode ser usado para variantes de comando que usam a maioria dos argumentos (então especificar `[Bots]` é obrigatório neste caso, caso contrário, sua primeira chave seria interpretada como o bot de destino para executar o comando).
 
 Como você leu acima, um caractere de espaço está sendo usado como um delimitador para um comando, portanto não pode ser usado nos argumentos. No entanto, também como mencionado acima, o ASF pode combinar parâmetros redundantes, o que significa que você pode usar um espaço nos últimos parâmetros definidos para esse comando. Por exemplo, `nickname bob Great Bob` irá definir corretamente o apelido do bot `bob` como "Great Bob". De forma semelhante, você pode verificar nomes que contenham espaços no comando `owns`.
 
@@ -179,7 +179,7 @@ Além da sintaxe de intervalo acima, o argumento `[Bots]` também suporta corres
 
 `<Settings>` aceita argumentos com **até 7** opções diferentes, separadas, como de costume, por vírgula, que é o delimitador padrão do ASF. Esses argumentos são, em ordem:
 
-| Argumento | Nome           | Filho de   |
+| Argumento | Nome           | Depende de |
 | --------- | -------------- | ---------- |
 | 1         | Profile        |            |
 | 2         | OwnedGames     | Profile    |
@@ -199,7 +199,9 @@ Enquanto os valores válidos para todas elas são:
 | 2     | `FriendsOnly` |
 | 3     | `Public`      |
 
-Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Privado`. É importante notar a relação entre argumentos filhos e pais especificados acima, uma vez que um filho nunca pode ter permissão mais ampla que o seu pai. Por exemplo, você **não pode** ter a configuração de jogos `Public` enquanto tem a configuração de perfil `Private`.
+Você pode tanto usar um nome que não distingue maiúsculas de minúsculas, quanto um valor numérico. Argumentos que foram omitidos serão definidos por padrão como `Privado`. É importante notar dependências especificadas acima, pois a propriedade determinada depende da especificação da permissão mais aberta que a entrada pode ter.
+
+Por exemplo, você **não pode** ter `Public` configuração de tempo de jogo enquanto tem `Private` propriedade de jogos configurando, mas você pode ter o perfil `Private` que possui a propriedade de jogos enquanto tem o perfil `Public`.
 
 ### Exemplo
 
@@ -240,7 +242,7 @@ A distinção é importante, pois o ASF usará o método da rede do Steam para a
 
 Ao ativar novas licenças, normalmente você vai querer especificar "app" para jogos gratuitos de fim de semana ou permanentemente F2P, e "sub" nos demais casos.
 
-Para remoção de licenças existentes, ambos os métodos funcionam, embora recomendemos remover pacotes para garantir uma solicitação determinística e explícita, pois do contrário o Steam pode remover pacotes que você não pretendia remover, especialmente se sua conta tiver mais de um pacote que conceda acesso ao mesmo app.
+Para remoção de licenças existentes, ambos os métodos funcionam, embora recomendemos remover pacotes para garantir uma solicitação determinística e explícita, pois do contrário o Steam pode remover pacotes que você não pretendia remover, especialmente se sua conta tiver mais de um pacote que conceda acesso ao mesmo app. Isto porque, por debaixo do capô, a licença é sempre identificada pelo pacote que concede acesso, então se você decidir remover pelo `appID`, então o Steam decide qual número `subID` irá remover.
 
 Recomendamos definir explicitamente o tipo de cada entrada para evitar resultados ambíguos, mas para manter a compatibilidade com versões anteriores, caso você omita o tipo, o ASF assumirá que você está solicitando um `sub` nesse caso. Você também pode consultar uma ou mais licenças ao mesmo tempo, usando o delimitador padrão do ASF `,`.
 

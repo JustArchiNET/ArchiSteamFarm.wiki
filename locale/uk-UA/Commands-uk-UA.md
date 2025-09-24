@@ -128,11 +128,11 @@ As an example, `status A` sent to bot `B` is the same as sending `status` to bot
 
 **Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, with an exception of `Owner` which is `SteamOwnerID` defined in global configuration file (and highest permission available).
 
-Аргументи множини, наприклад `[Bots]`, `<Keys>` або `<AppIDs>` означає, що команда підтримує декілька аргументів даного типу, розділених комою. For example, `status [Bots]` can be used as `status MyBot,MyOtherBot,Primary`. This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. Please note that there is no space after `,`.
+Аргументи множини, наприклад `[Bots]`, `<Keys>` або `<AppIDs>` означає, що команда підтримує декілька аргументів даного типу, розділених комою. For example, `status [Bots]` can be used as `status MyBot,MyOtherBot,Primary`. This will cause given command to be executed on **all target bots** in the same way as you'd send `status` to each bot in a separate chat window. Please note that there is no space after the comma `,`.
 
 ASF використовує всі символи пробілів, як можливо роздільники для команди, наприклад пробіли та нові символи. Це означає, що ви не повинні використовувати простір для обмеження ваших аргументів, ви можете також використовувати будь-який інший символ пробілу (наприклад, вкладку або новий рядок).
 
-ASF "приєднатися" додаткові аргументи поза діапазоном для множинного типу аргументу останнього в діапазоні. This means that `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. Together with accepting newline as command delimiter, this makes it possible for you to write `redeem bot` then paste a list of keys separated by any acceptable delimiter character (such as newline), or standard `,` ASF delimiter. Keep in mind that this trick can be used only for command variant that uses the most amount of arguments (so specifying `[Bots]` is mandatory in this case).
+ASF "приєднатися" додаткові аргументи поза діапазоном для множинного типу аргументу останнього в діапазоні. This means that `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. Together with accepting newline as command delimiter, this makes it possible for you to write `redeem bot` then paste a list of keys separated by any acceptable delimiter character (such as newline), or standard `,` ASF delimiter. Keep in mind that this trick can be used only for command variant that uses the most amount of arguments (so specifying `[Bots]` is mandatory in this case, otherwise your first key would be interpreted as the target bot to execute command on).
 
 Як ви прочитали вище, символ пробілу використовується як роздільник для команди, тому його не можна використовувати в аргументах. Однак, як вказано вище, ASF може приєднатися до аргументів поза діапазоном, а це значить, що ви фактично можете використовувати символ пробілу в аргументі, який визначається як останній для заданої команди. Наприклад, `nickname bob Great Bob` буде належним чином встановити нікнейм `bob` бота "Великий Боб". In the similar way you can check names containing spaces in `owns` command.
 
@@ -179,7 +179,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 `<Settings>` argument accepts **up to 7** different options, separated as usual with standard comma ASF delimiter. Ось так і є в порядку:
 
-| Аргумент | Ім'я                  | Нащадок       |
+| Аргумент | Ім'я                  | Залежить від  |
 | -------- | --------------------- | ------------- |
 | 1        | Анкета                |               |
 | 2        | Весільні ігри         | Анкета        |
@@ -199,7 +199,9 @@ For description of above fields, please visit **[Steam privacy settings](https:/
 | 2        | `Тільки друзі`     |
 | 3        | `Загальнодоступна` |
 
-Ви можете використовувати ім'я без урахування регістру або числове значення. Аргументи, які були пропущені, за замовчуванням будуть встановлено `Приватний`. Важливо відзначити зв'язок між дочірньою та батьківською аргументами, зазначеними вище, оскільки дитина ніколи не може мати більш відкритого дозволу, ніж її батько. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+Ви можете використовувати ім'я без урахування регістру або числове значення. Аргументи, які були пропущені, за замовчуванням будуть встановлено `Приватний`. Потрібно відзначити залежності, зазначені вище, тому що даний параметр залежить від визначеного найбільш відкритого дозволу, який може мати запис.
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### Приклад
 
@@ -240,7 +242,7 @@ This is because ASF will automatically assume all other settings to be `Private`
 
 При активації нових ліцензій, як правило, ви захочете вказати програму для безкоштовних вихідних / постійних ігор F2P і зробити пакет в іншому випадку.
 
-Для видалення існуючої ліцензії обидва методи будуть працювати, хоча ми рекомендуємо видалити пакети, щоб мати детермінований і явний запит, тому що Steam може видалити пакунки, яких ви не мали наміру видалити, особливо, якщо у вашому обліковому записі є більше одного пакета, що дає доступ до вказаного додатку.
+Для видалення існуючої ліцензії обидва методи будуть працювати, хоча ми рекомендуємо видалити пакети, щоб мати детермінований і явний запит, тому що Steam може видалити пакунки, яких ви не мали наміру видалити, особливо, якщо у вашому обліковому записі є більше одного пакета, що дає доступ до вказаного додатку. This is because under the hood, license is always identified by the package it grants access to, so if you decide to remove by `appID`, then Steam decides which `subID` it's going to remove.
 
 We recommend to explicitly define the type of each entry in order to avoid ambiguous results, but for the backwards compatibility, if you omit type entirely, ASF will assume that you ask for `sub` in this case. Ви також можете надіслати запит на одну чи більше ліцензій одночасно, використовуючи стандартну ASF `, роздільник`.
 

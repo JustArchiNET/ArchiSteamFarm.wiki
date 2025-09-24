@@ -128,11 +128,11 @@ Som eksempel `status A` sendt til bot `B` er det samme som at sende `status` til
 
 **Access** of the command defines **minimum** `EPermission` of `SteamUserPermissions` that is required to use the command, med en undtagelse af `Ejer` som er `SteamOwnerID` defineret i global konfigurationsfil (og højeste tilladelse tilgængelig).
 
-Flertalsargumenter, såsom `[Bots]`, `<Keys>` eller `<AppIDs>` betyder, at kommandoen understøtter flere argumenter af given type, adskilt af komma. For eksempel kan `status [Bots]` bruges som `status MyBot,MyOtherBot,Primary`. Dette vil få en given kommando til at blive udført på **alle mål bots** på samme måde som du ville sende `status` til hver bot i et separat chatvindue. Bemærk, at der ikke er plads efter `,`.
+Flertalsargumenter, såsom `[Bots]`, `<Keys>` eller `<AppIDs>` betyder, at kommandoen understøtter flere argumenter af given type, adskilt af komma. For eksempel kan `status [Bots]` bruges som `status MyBot,MyOtherBot,Primary`. Dette vil få en given kommando til at blive udført på **alle mål bots** på samme måde som du ville sende `status` til hver bot i et separat chatvindue. Bemærk, at der ikke er plads efter komma `,`.
 
 ASF bruger alle blanke tegn som mulige afgrænsere for en kommando, såsom mellemrum og newline tegn. Det betyder, at du ikke behøver at bruge plads til at afgrænse dine argumenter, du kan så godt bruge enhver anden blanke tegn (såsom fane eller ny linje).
 
-ASF vil "join" ekstra out-of-range argumenter til flertal type af det sidste in-range argument. Det betyder, at `indløse bot key1 key2 key3` for `indløse [Bots] <Keys>` vil fungere præcis det samme som `indløse bot key1, ey2,key3`. Sammen med at acceptere newline som kommandoafgrænser Dette gør det muligt for dig at skrive `indløse bot` og derefter indsætte en liste over nøgler adskilt af ethvert acceptabelt afgrænser tegn (såsom newline), eller standard `,` ASF delimiter. Husk, at dette trick kun kan bruges til kommandovariant, der bruger flest argumenter (så det er obligatorisk at angive `[Bots]` i dette tilfælde).
+ASF vil "join" ekstra out-of-range argumenter til flertal type af det sidste in-range argument. Det betyder, at `indløse bot key1 key2 key3` for `indløse [Bots] <Keys>` vil fungere præcis det samme som `indløse bot key1, ey2,key3`. Sammen med at acceptere newline som kommandoafgrænser Dette gør det muligt for dig at skrive `indløse bot` og derefter indsætte en liste over nøgler adskilt af ethvert acceptabelt afgrænser tegn (såsom newline), eller standard `,` ASF delimiter. Husk på, at dette trick kun kan bruges til kommandovariant, der bruger flest argumenter (så det er obligatorisk at angive `[Bots]` i dette tilfælde ellers ville din første nøgle blive fortolket som målet bot til at udføre kommando på).
 
 Som du har læst ovenfor, bliver et mellemrumstegn brugt som delimiter for en kommando, derfor kan det ikke bruges i argumenter. Som nævnt ovenfor kan ASF dog tilslutte sig argumenter, der ikke er afrundede hvilket betyder, at du faktisk er i stand til at bruge et mellemrumstegn i argument, der defineres som en sidste for en given kommando. For eksempel, `kaldenavn bob Great Bob` vil korrekt indstille kaldenavnet på `bob` bot til "Great Bob". På samme måde kan du kontrollere navne der indeholder mellemrum i `ejer` -kommandoen.
 
@@ -179,15 +179,15 @@ Ud over range syntax ovenfor, `[Bots]` argument understøtter også **[regex](ht
 
 `<Settings>` argument accepterer **op til 7** forskellige muligheder, adskilt som sædvanligt med standard komma ASF delimiter. Disse er, i rækkefølge:
 
-| Argument | Navn           | Barn af    |
-| -------- | -------------- | ---------- |
-| 1        | Profile        |            |
-| 2        | OwnedGames     | Profile    |
-| 3        | Playtime       | OwnedGames |
-| 4        | FriendsList    | Profile    |
-| 5        | Inventory      | Profile    |
-| 6        | InventoryGifts | Inventory  |
-| 7        | Comments       | Profile    |
+| Argument | Navn           | Afhænger af |
+| -------- | -------------- | ----------- |
+| 1        | Profile        |             |
+| 2        | OwnedGames     | Profile     |
+| 3        | Playtime       | OwnedGames  |
+| 4        | FriendsList    | Profile     |
+| 5        | Inventory      | Profile     |
+| 6        | InventoryGifts | Inventory   |
+| 7        | Comments       | Profile     |
 
 For beskrivelse af ovenstående felter, besøg **[Steam privatlivsindstillinger](https://steamcommunity.com/my/edit/settings)**.
 
@@ -199,7 +199,9 @@ Mens gyldige værdier for dem alle er:
 | 2     | `FriendsOnly` |
 | 3     | `Public`      |
 
-Du kan enten bruge et bogstavs følsomt navn eller en numerisk værdi. Argumenter, der blev udeladt, indstilles som standard til `Private`. Det er vigtigt at bemærke forholdet mellem child og parent til de argumenter, der er specificeret ovenfor, da child aldrig kan have mere åben tilladelse end parent. For eksempel kan du **ikke** have `Public` spil ejet indstilling, mens `Private` profil indstilling.
+Du kan enten bruge et bogstavs følsomt navn eller en numerisk værdi. Argumenter, der blev udeladt, indstilles som standard til `Private`. Det er vigtigt at bemærke afhængigheder angivet ovenfor, da den angivne indgang afhænger af angiver den mest åbne tilladelse som indgangen kan have.
+
+For eksempel du **kan ikke** have `Public` spilletid indstilling mens `Private` ejede spil indstilling, men du kan helt have `Private` ejede spil indstilling, mens du har `Offentlig` profil.
 
 ### Eksempel
 
@@ -240,7 +242,7 @@ Sondringen er vigtig, da ASF vil bruge Steam-netværksmetode for apps og Steam-b
 
 Når du aktiverer nye licenser, vil du typisk angive app til gratis weekender/permanent F2P-spil, og ellers pakke.
 
-For fjernelse af eksisterende licens, vil begge metoder virke, selvom vi anbefaler at fjerne pakker for at have deterministisk og eksplicit anmodning, da Steam ellers kan fjerne pakker, du ikke havde til hensigt at blive fjernet, især hvis din konto har mere end en pakke, der giver adgang til den givne app.
+For fjernelse af eksisterende licens, vil begge metoder virke, selvom vi anbefaler at fjerne pakker for at have deterministisk og eksplicit anmodning, da Steam ellers kan fjerne pakker, du ikke havde til hensigt at blive fjernet, især hvis din konto har mere end en pakke, der giver adgang til den givne app. Dette skyldes, at licensen altid er identificeret af den pakke, den giver adgang til, under emhætten, så hvis du beslutter dig for at fjerne ved `appID`, så Steam beslutter hvilken `subID` det vil fjerne.
 
 Vi anbefaler udtrykkeligt at definere typen af hver post for at undgå tvetydige resultater, men for bagudkompatibilitet, hvis du udelader at skrive helt, vil ASF antage, at du beder om `sub` i dette tilfælde. Du kan også forespørge en eller flere af licenser på samme tid ved hjælp af standard ASF `,` afgrænsning.
 

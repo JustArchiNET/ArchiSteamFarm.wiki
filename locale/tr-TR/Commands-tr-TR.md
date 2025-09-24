@@ -128,11 +128,11 @@ Argümanlar UNIX felsefesini takip eder: Köşeli parantezler `[İsteğe Bağlı
 
 Bir komutun <strong x-id="1>Erişim Seviyesi</strong>, o komutu kullanmak için gereken <strong x-id="1>minimum</strong> `SteamUserPermissions` yetkisini (`EPermission`) tanımlar. Tek istisna, genel yapılandırma dosyasında tanımlanan ve mevcut en yüksek yetki olan `Owner` (`SteamOwnerID`) seviyesidir.
 
-`[Bots]`, `<Keys>` veya `<AppIDs>` gibi çoğul argümanlar, komutun virgülle ayrılmış birden fazla aynı türde argümanı desteklediği anlamına gelir. Örneğin, `status [Bots]` komutu, `status Botum,DigerBotum,AnaBot` şeklinde kullanılabilir. Bu, komutun **tüm hedef botlar** üzerinde, sanki her bir bota ayrı bir sohbet penceresinden `status` komutu göndermişsiniz gibi çalışmasını sağlar. Lütfen `,` karakterinden sonra boşluk bırakılmadığına dikkat edin.
+`[Bots]`, `<Keys>` veya `<AppIDs>` gibi çoğul argümanlar, komutun virgülle ayrılmış birden fazla aynı türde argümanı desteklediği anlamına gelir. Örneğin, `status [Bots]` komutu, `status Botum,DigerBotum,AnaBot` şeklinde kullanılabilir. Bu, komutun **tüm hedef botlar** üzerinde, sanki her bir bota ayrı bir sohbet penceresinden `status` komutu göndermişsiniz gibi çalışmasını sağlar. Please note that there is no space after the comma `,`.
 
 ASF, komut için boşluk ve yeni satır karakterleri gibi tüm boşluk karakterlerini olası ayırıcılar olarak kullanır. Bu, argümanlarınızı ayırmak için boşluk kullanmak zorunda olmadığınız, bunun yerine sekme (tab) veya yeni satır gibi herhangi bir boşluk karakterini de kullanabileceğiniz anlamına gelir.
 
-ASF, fazladan girilen argümanları, komutun kabul ettiği son çoğul argümana "birleştirir". Bu, `redeem [Bots] <Keys>` komutu için `redeem bot key1 key2 key3` yazmanın, `redeem bot key1,key2,key3` ile tamamen aynı şekilde çalışacağı anlamına gelir. Yeni satır karakterinin de bir ayırıcı olarak kabul edilmesi sayesinde, `redeem bot` yazdıktan sonra, yeni satır gibi kabul edilebilir herhangi bir ayırıcıyla veya standart ASF ayırıcısı olan `,` ile ayrılmış bir anahtar listesini yapıştırabilirsiniz. Bu hilenin yalnızca en fazla sayıda argümanı kullanan komut varyantı için geçerli olduğunu unutmayın (bu nedenle bu durumda `[Bots]` belirtmek zorunludur).
+ASF, fazladan girilen argümanları, komutun kabul ettiği son çoğul argümana "birleştirir". Bu, `redeem [Bots] <Keys>` komutu için `redeem bot key1 key2 key3` yazmanın, `redeem bot key1,key2,key3` ile tamamen aynı şekilde çalışacağı anlamına gelir. Yeni satır karakterinin de bir ayırıcı olarak kabul edilmesi sayesinde, `redeem bot` yazdıktan sonra, yeni satır gibi kabul edilebilir herhangi bir ayırıcıyla veya standart ASF ayırıcısı olan `,` ile ayrılmış bir anahtar listesini yapıştırabilirsiniz. Keep in mind that this trick can be used only for command variant that uses the most amount of arguments (so specifying `[Bots]` is mandatory in this case, otherwise your first key would be interpreted as the target bot to execute command on).
 
 Yukarıda okuduğunuz gibi, boşluk karakteri komutlar için bir ayırıcı olarak kullanıldığından, argümanların içinde kullanılamaz. Ancak, yine yukarıda belirtildiği gibi, ASF fazladan argümanları birleştirebildiği için, bir komut için son olarak tanımlanan argümanda boşluk karakteri kullanabilirsiniz. Örneğin, `nickname bob Harika Bob` komutu, `bob` adlı botun takma adını "Harika Bob" olarak doğru bir şekilde ayarlar. Benzer şekilde, `owns` komutunda boşluk içeren isimleri de kontrol edebilirsiniz.
 
@@ -179,7 +179,7 @@ Yukarıdaki aralık sözdizimine ek olarak, `[Bots]` argümanı **[regex](https:
 
 `<Settings>` (Ayarlar) argümanı, standart ASF virgül ayırıcısıyla ayrılmış **en fazla 7** farklı seçeneği kabul eder. Bunlar sırasıyla:
 
-| Argüman | Ad                   | Üst Ayarı            |
+| Argüman | Ad                   | Depends on           |
 | ------- | -------------------- | -------------------- |
 | 1       | Profil               |                      |
 | 2       | Sahip Olunan Oyunlar | Profil               |
@@ -199,7 +199,9 @@ Tümü için geçerli değerler ise şunlardır:
 | 2     | `Sadece Arkadaşlar` |
 | 3     | `Herkese Açık`      |
 
-Büyük/küçük harfe duyarsız adı veya sayısal değeri kullanabilirsiniz. Atlanan argümanlar varsayılan olarak `Gizli` şeklinde ayarlanacaktır. Yukarıda belirtilen argümanların alt-üst ilişkisini not etmek önemlidir, çünkü bir alt ayar asla üst ayarından daha geniş bir izne sahip olamaz. Örneğin, profil ayarınız `Gizli` iken sahip olunan oyunlar ayarınız `Herkese Açık` **olamaz**.
+Büyük/küçük harfe duyarsız adı veya sayısal değeri kullanabilirsiniz. Atlanan argümanlar varsayılan olarak `Gizli` şeklinde ayarlanacaktır. It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have.
+
+For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
 ### Örnek
 
@@ -240,7 +242,7 @@ Bu ayrım önemlidir, çünkü ASF uygulamalar için Steam ağ yöntemini, paket
 
 Yeni lisansları etkinleştirirken, genellikle ücretsiz hafta sonu/kalıcı F2P oyunları için "app", diğer durumlar için ise "package" belirtmek istersiniz.
 
-Mevcut bir lisansı kaldırmak için her iki yöntem de işe yarar. Ancak, belirgin ve net bir istekte bulunmak için paketleri kaldırmanızı öneririz. Aksi takdirde, özellikle hesabınızda belirli bir uygulamaya erişim sağlayan birden fazla paket varsa, Steam kaldırmayı düşünmediğiniz paketleri de kaldırabilir.
+Mevcut bir lisansı kaldırmak için her iki yöntem de işe yarar. Ancak, belirgin ve net bir istekte bulunmak için paketleri kaldırmanızı öneririz. Aksi takdirde, özellikle hesabınızda belirli bir uygulamaya erişim sağlayan birden fazla paket varsa, Steam kaldırmayı düşünmediğiniz paketleri de kaldırabilir. This is because under the hood, license is always identified by the package it grants access to, so if you decide to remove by `appID`, then Steam decides which `subID` it's going to remove.
 
 Belirsiz sonuçlardan kaçınmak için her girdinin türünü açıkça belirtmenizi öneririz. Ancak geriye dönük uyumluluk için, türü tamamen atlarsanız, ASF bu durumda `sub` istediğinizi varsayacaktır. Ayrıca standart ASF ayırıcısı olan `,` kullanarak aynı anda bir veya daha fazla lisansı sorgulayabilirsiniz.
 

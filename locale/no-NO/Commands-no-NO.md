@@ -128,11 +128,11 @@ Som et eksempel, `status A` sendt til bot `B` er det samme som å sende `status`
 
 **Access** av kommandoen definerer **minimum** `Tillatelse` av `SteamUserTillatelser` som er nødvendig for å bruke kommandoen, med et unntak av `eier` som er `SteamOwnerID` definert i den globale konfigurasjonsfilen (og den høyeste tillatelsen tilgjengelig).
 
-Flertallsargumenter, for eksempel `[Bots]`, `<Keys>` eller `<AppIDs>` betyr at kommandoen støtter flere argumenter for gitt type, atskilt med komma. For eksempel kan `status [Bots]` brukes som `status MyBot,MyOtherBot,Primary`. Dette vil forårsake at gitt kommando utføres på **alle målbots** på samme måte som du ønsker å sende `status` til hver bot i et separat chat-vindu. Vær oppmerksom på at det ikke er plass etter `,`.
+Flertallsargumenter, for eksempel `[Bots]`, `<Keys>` eller `<AppIDs>` betyr at kommandoen støtter flere argumenter for gitt type, atskilt med komma. For eksempel kan `status [Bots]` brukes som `status MyBot,MyOtherBot,Primary`. Dette vil forårsake at gitt kommando utføres på **alle målbots** på samme måte som du ønsker å sende `status` til hver bot i et separat chat-vindu. Vær oppmerksom på at det ikke er noe mellomrom etter komma `,`.
 
 ASF bruker alle skilletegn i mellomrommet som mulige skillelinjer til en kommando, som for eksempel mellomrom og linjetegn. Dette betyr at du ikke trenger å bruke plass til å avgrense argumentene dine, du kan også bruke andre typer blanke tegn (f.eks. fane eller ny linje).
 
-ASF vil "join" ekstra ut-av-av-argumenter til flertallstypen til den siste interne argumenten. Dette betyr at `redeem bot key1 key3` for `redeem [Bots] <Keys>` vil fungere nøyaktig som det samme som `innløse bot key1, <code> øyne2,key3`. Sammen med godtatt newline som kommandotelegant dette gjør det mulig for deg å skrive `løser bot` og lim så inn en liste med nøkler atskilt med akseptabelt skilletegn (for eksempel nylinje), eller standard `,` ASF-skilletegn. Husk at denne triksen bare kan brukes for kommando varianten som bruker flest argumenter (slik at du spesifiserer `[Bots]` er obligatorisk i denne saken).
+ASF vil "join" ekstra ut-av-av-argumenter til flertallstypen til den siste interne argumenten. Dette betyr at `redeem bot key1 key3` for `redeem [Bots] <Keys>` vil fungere nøyaktig som det samme som `innløse bot key1, <code> øyne2,key3`. Sammen med godtatt newline som kommandotelegant dette gjør det mulig for deg å skrive `løser bot` og lim så inn en liste med nøkler atskilt med akseptabelt skilletegn (for eksempel nylinje), eller standard `,` ASF-skilletegn. Husk at denne triksen bare kan brukes for kommandolinjen som bruker flest argumenter (slik at du spesifiserer `[Bots]` er obligatorisk i dette tilfellet. Ellers vil din første nøkkel bli tolket som målbot til å utføre kommandoen på).
 
 Som du har lest over, brukes et romtegn som en skilletegn til en kommando, derfor kan den ikke brukes i argumenter. Men som angitt over, kan ASF også delta utenfor rekkevidde-argumenter, som betyr at det faktisk er mulig å bruke et romtegn i argument som er definert som siste en for gitt kommando. For example, `nickname bob Great Bob` will properly set nickname of `bob` bot to "Great Bob". På den lignende måten kan du sjekke navn som inneholder mellomrom i `eier` -kommandoen.
 
@@ -179,15 +179,15 @@ I tillegg til rekkeviddesyntaks ovenfor støtter `[Bots]` argument også **[rege
 
 `<Settings>` argument godtar **opp til 7** forskjellige alternativer, atskilt som vanlig med standard komma ASF-skilletegn. De er i rekkefølgen:
 
-| Argumentet | Navn           | Barn av    |
-| ---------- | -------------- | ---------- |
-| 1          | Profil         |            |
-| 2          | Egne spill     | Profil     |
-| 3          | Spilletid      | Egne spill |
-| 4          | Vennelista     | Profil     |
-| 5          | Inventar       | Profil     |
-| 6          | InventoryGaver | Inventar   |
-| 7          | Kommentarer    | Profil     |
+| Argumentet | Navn           | Avhenger av |
+| ---------- | -------------- | ----------- |
+| 1          | Profil         |             |
+| 2          | Egne spill     | Profil      |
+| 3          | Spilletid      | Egne spill  |
+| 4          | Vennelista     | Profil      |
+| 5          | Inventar       | Profil      |
+| 6          | InventoryGaver | Inventar    |
+| 7          | Kommentarer    | Profil      |
 
 For beskrivelse av de ovennevnte feltene, vennligst besøk **[Steam personverninnstillinger](https://steamcommunity.com/my/edit/settings)**.
 
@@ -199,7 +199,9 @@ Mens gyldige verdier for alle er:
 | 2     | `VennerBare` |
 | 3     | `Offentlig`  |
 
-Du kan bruke enten et saks-infølsomt navn eller en numerisk verdi. Argumenter som ble utelatt vil som standard settes til `Private`. Det er viktig å legge merke til forholdet mellom barn og foreldre med argumenter som er angitt ovenfor, da barn aldri vil ha mer åpne rettigheter enn overordnet. For example, you **can't** have `Public` games owned setting while having `Private` profile setting.
+Du kan bruke enten et saks-infølsomt navn eller en numerisk verdi. Argumenter som ble utelatt vil som standard settes til `Private`. Det er viktig å merke seg avhengighetene angitt ovenfor, siden egenskapen som er oppgitt, avhenger av de mest åpne rettighetene som oppføringen kan ha.
+
+For eksempel, du **kan ikke format@@0** ha spilt `Offentlige` mens du har eid spill som bruker `Private` men du kan totalt ha `Private` egne spill som du setter mens du har profilen `Offentlig`.
 
 ### Eksempel
 
@@ -240,7 +242,7 @@ Forskjellen er viktig, siden ASF vil bruke Steam nettverksmetode for apps, og St
 
 Når du aktiverer nye lisenser, vil du vanligvis spesifisere app for gratis helger/permanent F2P-spill og andre pakker.
 
-For fjerning av eksisterende lisens vil begge metodene virke, selv om vi anbefaler å fjerne pakker for å ha deterministiske og eksplisitt forespørsel, siden Steam ellers kunne fjerne pakker du ikke har tenkt å bli fjernet, hvis kontoen din har mer enn én pakke som gir tilgang til den gitte appen.
+For fjerning av eksisterende lisens vil begge metodene virke, selv om vi anbefaler å fjerne pakker for å ha deterministiske og eksplisitt forespørsel, siden Steam ellers kunne fjerne pakker du ikke har tenkt å bli fjernet, hvis kontoen din har mer enn én pakke som gir tilgang til den gitte appen. Det skyldes at det under selve lisensen alltid identifiseres gjennom pakken det gir tilgang til, så hvis du bestemmer deg for å fjerne `appID`, så bestemmer Steam hvilken `underID` den skal fjerne.
 
 Vi anbefaler å eksplisitt definere typen av hver oppføring for å unngå tvetydige resultater, men for bakoverkompatibiliteten hvis du utelater typen helt, ASF vil anta at du spør om `sub` i dette tilfellet. Du kan også spørre en eller flere av lisensene samtidig ved hjelp av standard ASF `,` skilletegn.
 
