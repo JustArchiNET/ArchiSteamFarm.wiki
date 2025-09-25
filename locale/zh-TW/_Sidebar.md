@@ -11,7 +11,6 @@
 ## 👨‍🏫 基礎
 
 * **[🏡 首頁](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**
-* **[🔧 組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**
 * **[💬 常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW)**
 * **[⚙️ 新手上路](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-zh-TW)**&#8203;**（由此開始）**
 
@@ -21,12 +20,13 @@
 * **[👥 背景序號啟動器](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-zh-TW)**
 * **[📢 指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**
 * **[🛠️ 相容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW)**
-* **[🧩 Items Matcher 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW)**
-* **[📋 管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-TW)**
-* **[⏱️ 效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-TW)**
-* **[📡 遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-TW)**
-* **[👪 Steam 親友同享](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-zh-TW)**
-* **[🔄 交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-zh-TW)**
+* **[🔧 組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**
+* **[🧩 Items Matcher 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[📋 管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
+* **[⏱️ 效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[📡 遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
+* **[👪 Steam 親友同享](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
+* **[🔄 交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 進階

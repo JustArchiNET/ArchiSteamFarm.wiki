@@ -11,7 +11,6 @@
 ## 👨‍🏫 Base
 
 * **[🏡 Početna](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Konfiguracija](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Najčešća pitanja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Podešavanje](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(počnite ovdje)**
 
@@ -21,6 +20,7 @@
 * **[👥 Pozadinsko unošenje ključeva za igrice](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Komande](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Kompatibilnost](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Konfiguracija](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Performanse](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

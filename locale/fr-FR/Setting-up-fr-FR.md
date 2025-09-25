@@ -29,14 +29,14 @@ Certaines étapes sont explicatives et d'autres nécessitent plus d'attention de
 
 La première étape consiste à vérifier que votre OS peut lancer ASF correctement. Vous n'avez pas besoin de le savoir, mais ASF est écrit en C#, basé sur . La plate-forme ET peut nécessiter des bibliothèques natives qui ne sont pas encore disponibles sur votre plateforme. Pensez-y comme DirectX pour les jeux 3D, ou le moteur pour démarrer votre voiture.
 
-Selon que vous utilisiez Windows, Linux ou macOS, vous aurez des exigences différentes. Le document de référence est **[. ET prérequis](https://docs.microsoft.com/dotnet/core/install)**, mais pour des raisons de simplicité, nous avons aussi détaillé tous les paquets nécessaires ci-dessous, donc vous n'avez pas besoin de le lire dans son intégralité.
+Selon que vous utilisiez Windows, Linux ou macOS, vous aurez des exigences différentes. Le document de référence est **[. ET prérequis](https://docs.microsoft.com/dotnet/core/install)**, mais par souci de simplicité, nous avons aussi détaillé tous les paquets nécessaires ci-dessous, pour que vous n'ayez pas besoin de le lire du tout, sauf si vous rencontrez des problèmes ou si vous avez des questions supplémentaires.
 
 Il est parfaitement normal que quelques (ou mêmes tous) les prérequis soient déjà installés sur votre système, notamment par des programmes tiers qui les nécessitent. Pourtant, cela n'a pas besoin d'être le cas, donc vous devriez exécuter l'installateur approprié pour votre système d'exploitation - sans ces dépendances, ASF ne se lancera pas du tout, et vous obtiendrez à peine des informations utiles pour vous dire ce qui ne va pas.
 
 Gardez à l'esprit que vous n'avez pas besoin de faire autre chose pour les versions spécifiques au système d'exploitation, en particulier pour l'installation . ET SDK ou même runtime, puisque les paquets spécifiques à un système d'exploitation incluent déjà tout cela. Vous n'avez besoin que des prérequis .NET (dépendances) pour exécuter . ET runtime inclus dans ASF - donc seulement les choses que nous spécifions ci-dessous, sans aucun autre ajout.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pour 64 bits, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pour 32 bits ou **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pour ARM 64 bits
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pour 64 bits, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pour 32 bits ou **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pour ARM 64 bits
 - Il est fortement recommandé de s'assurer que toutes les mises à jour de Windows sont déjà installées. Si vous ne les avez pas activés, alors au moins vous avez besoin de **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** et **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, mais d'autres mises à jour peuvent être nécessaires. Vous n'avez pas besoin de vous inquiéter si votre Windows est à jour, ou au moins assez récent.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -110,7 +110,7 @@ Maintenant, il y a deux propriétés sensibles à venir : `SteamLogin` et `Steam
 
 ASF a besoin de vos identifiants de connexion, car il inclut sa propre implémentation du client Steam et a besoin des mêmes détails pour se connecter que celui que vous utilisez. Vos identifiants de connexion ne sont enregistrés nulle part, mais sur votre PC dans le répertoire de configuration `` ASF uniquement (lorsque vous téléchargez la configuration générée). Notre générateur de configuration web est une application basée sur le client, ce qui signifie que tout ce que vous faites à l'intérieur de notre site web de générateur de configuration Web autonome s'exécute localement dans votre navigateur pour générer des configurations ASF valides, sans les détails que vous saisissez jamais de quitter votre PC en premier lieu, il n'y a donc pas besoin de s'inquiéter de toute fuite de données sensibles. Néanmoins, si vous pour quelque raison que ce soit ne voulez pas y mettre vos identifiants, nous comprenons cela, et vous pouvez les mettre manuellement plus tard dans les fichiers générés, ou les omettre entièrement et fonctionner sans eux.
 
-Si vous avez décidé de saisir vos identifiants, ASF sera en mesure de vous connecter automatiquement au démarrage, qui, avec l'option 2FA optionnelle, vous permettra effectivement de double-cliquer sur le programme pour tout exécuter. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. C'est à vous de choisir la façon dont vous préférez plus, et vous pouvez également trouver des informations supplémentaires dans la section **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , comme d'habitude.
+Si vous décidez de saisir vos identifiants, ASF sera en mesure de se connecter automatiquement au démarrage, qui, avec l'option 2FA optionnelle, vous permettra effectivement de double-cliquer sur le programme pour tout exécuter. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. C'est à vous de choisir la façon dont vous préférez plus, et vous pouvez également trouver des informations supplémentaires dans la section **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , comme d'habitude.
 
 Comme note secondaire, vous pouvez également décider de ne laisser qu'un seul champ vide, comme `SteamPassword`. ASF pourra alors utiliser votre connexion automatiquement, mais demandera quand même un mot de passe (similaire à Steam Client). Si par hasard vous utilisez le code d'accès parental à 4 chiffres pour déverrouiller votre compte, nous vous recommandons également de le mettre dans la boîte `SteamParentalPin` , bien que dans ce cas, vous pouvez simplement laisser ce vide et plutôt observer à quel point cette protection est faible, parce qu'ASF peut également le "craquer" lui-même en quelques secondes après sa connexion. Oups.
 
@@ -144,11 +144,15 @@ Soit il vous manque les pré-requis .NET, soit vous avez téléchargé une varia
 
 #### Aucun bot défini
 
-Vous n'avez pas mis la configuration générée dans le répertoire `config`. D'autres erreurs courantes dans cette étape peuvent inclure le changement manuel de l'extension de `.json` par exemple à `. xt`, et certains systèmes d'exploitation (comme Windows) aiment masquer les extensions communes par défaut, donc assurez-vous que votre dossier est au bon endroit et aussi avec le nom approprié.
+Vous n'avez pas mis la configuration générée dans le répertoire `config`. D'autres erreurs courantes dans cette étape peuvent inclure le changement manuel de l'extension de `.json` par exemple à `. xt`, et certains systèmes d'exploitation (par ex. Windows) aiment cacher les extensions courantes par défaut, donc assurez-vous que votre fichier est au bon endroit et aussi avec le nom approprié.
 
 #### Ne pas démarrer ce bot car il est désactivé dans le fichier de configuration
 
 Vous avez oublié de retourner le commutateur `Activé` qui dit à ASF de démarrer votre bot automatiquement. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+
+#### `Mot de passe incorrect`
+
+Vos identifiants de connexion sont probablement erronés. Vérifiez votre `SteamLogin` et `SteamPassword` dans la configuration générée, si elles sont incorrectes, corrigez-les en revenant à l'étape de configuration. Si vous rencontrez encore des problèmes, essayez d'utiliser les mêmes identifiants de connexion dans votre propre client Steam - vous ne devriez pas non plus vous connecter, et vous obtiendrez peut-être plus d'informations sur ce qui ne va pas de cette façon.
 
 #### « Très bien? »
 
@@ -191,7 +195,7 @@ Cela a du sens, après que tout ASF vient de dire à la plateforme Steam que nou
 
 Téléchargez maintenant le nouveau fichier de configuration exactement de la même manière, puis **écrasez** votre ancien fichier de configuration avec le nouveau. Vous pouvez également supprimer votre ancien fichier de configuration et en mettre le nouveau à sa place bien sûr.
 
-ASF est assez intelligent et vous remarquerez que vous avez modifié la configuration, qu'elle devrait automatiquement ramasser et appliquer, sans redémarrage du programme. Si par hasard cela ne s'est pas produit, vous pouvez simplement redémarrer le programme pour vous assurer que votre nouvelle configuration est récupérée. Après avoir fait cela, vous devriez noter qu'ASF affiche maintenant votre texte personnalisé à la place précédente:
+ASF est assez intelligent et devrait remarquer que vous avez modifié la configuration, qui devrait alors être automatiquement ramassée et appliquée, sans redémarrage du programme. Si par hasard cela ne s'est pas produit, vous pouvez simplement redémarrer le programme pour vous assurer que votre nouvelle configuration est récupérée. Après avoir fait cela, vous devriez noter qu'ASF affiche maintenant votre texte personnalisé à la place précédente:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -221,8 +225,8 @@ Vous avez configuré ASF avec succès pour utiliser vos comptes Steam et vous l'
 
 - Our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section will explain to you  what **all** those different settings you've seen actually do, and what else ASF can offer to you. Rappelez-vous juste de vous hydrater correctement en lisant, vous avez été averti.
 - Si vous avez rencontré un problème ou si vous avez une question générique, considérez notre FAQ **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, qui devrait couvrir toutes, ou au moins une grande majorité des questions et des questions que vous pourriez avoir.
-- Si vous voulez tout apprendre sur ASF et comment cela peut vous faciliter la vie, aller au reste de **[notre wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**.
-- Et enfin, si vous avez découvert que notre programme était utile pour vous et que vous appréciez le travail énorme qui a été investi, vous pouvez également envisager un petit don **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** à notre cause. ASF est un travail d'amour, nous travaillons dur pendant notre temps libre depuis plus de 10 ans pour vous permettre cette expérience et nous en sommes très fiers. Quoi qu'il en soit, amusez-vous !
+- Si vous voulez tout apprendre sur ASF et comment cela peut vous faciliter la vie, aller au reste de **[notre wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Utilisez la barre latérale à droite pour choisir le sujet qui vous intéresse.
+- Et enfin, si vous avez découvert que notre programme était utile pour vous et que vous appréciez le travail énorme qui a été investi, vous pouvez également envisager un petit don **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** à notre cause. ASF est un travail d'amour, nous travaillons dur pendant notre temps libre depuis plus de 10 ans pour vous permettre cette expérience et nous en sommes très fiers - même $1 est très apprécié et montre que vous aimez. Quoi qu'il en soit, amusez-vous !
 
 ---
 

@@ -11,7 +11,6 @@
 ## :man_leraar: Basis
 
 * **[🏡 Start](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ instellen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start hier)**
 
@@ -21,12 +20,13 @@
 * **[👥 Productcode-activering op de achtergrond](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Opdrachten](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Compatibiliteit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Beheer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Prestatie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[⏱️ Uitvoering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[:satelliite_antenne: communicatie op afstand](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
 * **[👪 Steam-gezinsbibliotheek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Handelen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🔄 Ruilhandel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 Geavanceerd

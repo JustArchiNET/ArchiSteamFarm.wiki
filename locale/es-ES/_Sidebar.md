@@ -11,7 +11,6 @@
 ## 👨‍🏫 Básico
 
 * **[🏡 Inicio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-es-ES)**
-* **[🔧 Configuración](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES)**
 * **[💬 Preguntas frecuentes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-es-ES)**
 * **[⚙️ Instalación](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-es-ES)** **(empezar aquí)**
 
@@ -21,12 +20,13 @@
 * **[👥 Activador de juegos en segundo plano](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-es-ES)**
 * **[📢 Comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-es-ES)**
 * **[🛠️ Compatibilidad](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-es-ES)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-es-ES)**
-* **[📋 Gestión](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-ES)**
-* **[⏱️ Rendimiento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-es-ES)**
-* **[📡 Comunicación remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-es-ES)**
-* **[👪 Préstamo familiar de Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-es-ES)**
-* **[🔄 Intercambios](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-es-ES)**
+* **[🔧 Configuración](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-es-ES)**
+* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[📋 Gestión](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
+* **[⏱️ Rendimiento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[📡 Comunicación remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
+* **[👪 Préstamo familiar de Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
+* **[🔄 Intercambios](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 Avanzado

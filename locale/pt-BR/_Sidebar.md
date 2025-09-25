@@ -11,7 +11,6 @@
 ## 👨‍🏫 Básico
 
 * **[🏡 Início](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR)**
-* **[🔧 Configuração](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)**
 * **[💬 Perguntas frequentes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-pt-BR)**
 * **[⚙️ Primeiros passos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pt-BR)** **(comece aqui)**
 
@@ -21,12 +20,13 @@
 * **[👥 Ativador de códigos em segundo plano](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-pt-BR)**
 * **[📢 Comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR)**
 * **[🛠️ Compatibilidade](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pt-BR)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-pt-BR)**
-* **[📋 Gerenciamento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-pt-BR)**
-* **[⏱️ Desempenho](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-pt-BR)**
-* **[📡 Comunicação remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-pt-BR)**
-* **[👪 Compartilhamento de Biblioteca Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-pt-BR)**
-* **[🔄 Trocas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-pt-BR)**
+* **[🔧 Configuração](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pt-BR)**
+* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[📋 Gerenciamento](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
+* **[⏱️ Desempenho](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[📡 Comunicação remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
+* **[👪 Compartilhamento de Biblioteca Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
+* **[🔄 Trocas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 Avançado

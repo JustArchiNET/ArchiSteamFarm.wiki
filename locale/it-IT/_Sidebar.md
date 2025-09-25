@@ -11,7 +11,6 @@
 ## 👨‍🏫 Base
 
 * **[🏡 Casa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Configurazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Domande frequenti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[Installazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(inizia qui)**
 
@@ -21,12 +20,13 @@
 * **[👥 Riscatto giochi in background](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Comandi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Compatibilità](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Configurazione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Gestione](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Prestazioni](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 Comunicazione remota](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
 * **[👪 Condivisione familiare di Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🔄 Scambi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 Avanzato

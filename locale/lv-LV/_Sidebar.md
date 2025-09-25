@@ -11,7 +11,6 @@
 ## 👨‍🏫 Pamats
 
 * **[🏡 Sākums](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Iestatījumi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 BUJ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Iestatīšana](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(sākt šeit)**
 
@@ -21,6 +20,7 @@
 * **[👥 Spēļu iegūšana fonā](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Komandas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Savienojamība](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Iestatījumi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 Lietu salīdzinājuma spraudnis](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Vadība](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Veiktspēja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

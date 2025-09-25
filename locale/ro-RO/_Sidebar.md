@@ -11,7 +11,6 @@
 ## 👨‍🏫 Bază
 
 * **[🏡 Pagina principală](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Întrebări frecvente (FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(începeți aici)**
 
@@ -21,6 +20,7 @@
 * **[👥 Activatorul de coduri în plan secundar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Comenzi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Compatibilitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Gestionare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Performanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

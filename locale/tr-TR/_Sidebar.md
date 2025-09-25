@@ -11,7 +11,6 @@
 ## 👨‍🏫 Temel
 
 * **[🏡 Ana Sayfa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Yapılandırma](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 SSS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Kurulum](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-tr-TR)** **(buradan başlayın)**
 
@@ -21,6 +20,7 @@
 * **[👥 Arkaplan oyun etkinleştirici](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Komutlar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Uyumluluk](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Yapılandırma](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcher Eklentisi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Yönetim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Performans](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

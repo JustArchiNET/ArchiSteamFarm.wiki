@@ -11,7 +11,6 @@
 ## 👨‍🏫 Basis
 
 * **[🏡 Hjem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Oppsett](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start her)**
 
@@ -21,6 +20,7 @@
 * **[👥 Bakgrunn-spillinnløser](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Kommandoer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Kompatibilitet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Konfigurasjon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Håndtering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Ytelse](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

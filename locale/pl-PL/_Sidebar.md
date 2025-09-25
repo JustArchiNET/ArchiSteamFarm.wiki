@@ -11,7 +11,6 @@
 ## 👨‍🏫 Bazowe
 
 * **[🏡 Strona główna](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pl-PL)**
-* **[🔧 Konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pl-PL)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-pl-PL)**
 * **[⚙️ Podstawy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)** **(zacznij tutaj)**
 
@@ -21,6 +20,7 @@
 * **[👥 Aktywacja gier w tle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-pl-PL)**
 * **[📢 Komendy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pl-PL)**
 * **[🛠️ Kompatybilność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pl-PL)**
+* **[🔧 Konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pl-PL)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Zarządzanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

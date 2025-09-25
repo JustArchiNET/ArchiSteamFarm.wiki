@@ -29,14 +29,14 @@ Sommige stappen zijn vanzelfsprekend, andere vereisen meer aandacht van u. Maak 
 
 De eerste stap is ervoor zorgen dat je OS zelfs ASF correct kan starten. Je hoeft dat niet te weten, maar ASF is geschreven in C#, gebaseerd op . ET platform en vereist mogelijk native libraries die nog niet beschikbaar zijn op je platform. Denk eraan als DirectX voor de 3D-spellen, of motor voor het starten van je auto.
 
-Afhankelijk van of u Windows, Linux of macOS gebruikt, hebt u verschillende vereisten. Het referentiedocument is **[. ET voorwaarden](https://docs.microsoft.com/dotnet/core/install)**, maar omwille van de eenvoud hebben we ook alle onderstaande pakketten gedetailleerd opgesomd, zodat je het niet volledig hoeft te lezen.
+Afhankelijk van of u Windows, Linux of macOS gebruikt, hebt u verschillende vereisten. Het referentiedocument is **[. ET voorwaarden](https://docs.microsoft.com/dotnet/core/install)**, maar omwille van de eenvoud hebben we ook alle benodigde pakketten hieronder gedetailleerd uitgewerkt Dus je hoeft het helemaal niet te lezen, tenzij je problemen hebt of extra vragen hebt.
 
 Het is heel normaal dat sommige (of zelfs alle) afhankelijkheden al bestaan op je systeem omdat je geïnstalleerd bent door software van derden die je gebruikt. Toch hoeft dat niet het geval te zijn dus moet je de juiste installatie voor je OS uitvoeren - zonder die afhankelijkheden zal ASF helemaal niet starten. en je krijgt nauwelijks bruikbare informatie om je te vertellen wat er mis is.
 
 Houd er rekening mee dat je niets anders hoeft te doen voor OS-specifieke versies, vooral het installeren . ET SDK of zelfs runtime omdat het OS-specifieke pakket dat alles al bevat. Je hebt alleen .NET voorwaarden (afhankelijkheden) nodig om uit te voeren. ET runtime opgenomen in ASF - dus alleen de dingen die we hieronder specificeren, zonder enige andere toevoeging.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Herdistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** voor 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** voor 32-bit of **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** voor 64-bit ARM)
+- **[Microsoft Visual C++ Herdistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** voor 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** voor 32-bit of **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** voor 64-bit ARM)
 - Het wordt sterk aanbevolen om ervoor te zorgen dat alle Windows updates al geïnstalleerd zijn. Als je ze niet hebt ingeschakeld dan op zijn minst heb je **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** en **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, maar er zijn misschien meer updates nodig. U hoeft zich daar geen zorgen over te maken als uw Windows up-to-date is, of ten minste recent genoeg.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -111,7 +111,7 @@ Nu verschijnen er twee gevoelige eigenschappen: `SteamLogin` en `SteamPassword`.
 
 ASF heeft je inloggegevens nodig omdat het de eigen implementatie van je Steam client bevat en dezelfde gegevens nodig heeft om in te loggen als degene die je gebruikt. Uw inloggegevens worden nergens opgeslagen, maar op uw PC in de ASF `config` map (zodra u de gegenereerde configuratie downloadt). Onze webconfiguratie generator is een client-gebaseerde applicatie, wat betekent dat alles wat je doet in onze zelfstandige web config-generator website lokaal in je browser draait om geldige ASF configuraties te genereren, zonder details dat je ooit je pc op de eerste plaats plaatst, dus je hoeft je geen zorgen te maken over een mogelijk 'gevoelige gegevenslek'. Maar als u om welke reden dan ook uw geloofsbrieven daar niet wilt plaatsen, begrijpen wij dat: en je kunt ze later handmatig in de gegenereerde bestanden zetten, of ze volledig weglaten en zonder ze te werken.
 
-Als u besluit om uw inloggegevens in te voeren, kan ASF automatisch inloggen tijdens het opstarten, die u samen met optionele 2FA effectief in staat stellen om het programma te dubbelklikken om alles uit te voeren. Als je besluit om ze weg te laten dan zal ASF **je** vragen om die details in te voeren als dat nodig is - die aanpak zal ze nergens opslaan. maar natuurlijk kan ASF niet werken zonder jouw hulp. Het is aan u op welke manier u meer wilt, en u kunt zoals gewoonlijk ook aanvullende informatie vinden in **[configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sectie.
+Als u besluit om uw referenties in te voeren, kan ASF automatisch inloggen tijdens het opstarten, die u samen met optionele 2FA effectief in staat stellen om het programma te dubbelklikken om alles uit te voeren. Als je besluit om ze weg te laten dan zal ASF **je** vragen om die details in te voeren als dat nodig is - die aanpak zal ze nergens opslaan. maar natuurlijk kan ASF niet werken zonder jouw hulp. Het is aan u op welke manier u meer wilt, en u kunt zoals gewoonlijk ook aanvullende informatie vinden in **[configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sectie.
 
 Als nevenopmerking kunt u ook besluiten om slechts één veld leeg te laten, zoals `SteamPassword`. ASF kan je login dan automatisch gebruiken, maar zal indien nodig om een wachtwoord vragen (vergelijkbaar met de Steam Client). Als je toevallig 4-cijferige ouderlijk pin gebruikt om je account te ontgrendelen, we raden ook aan om het in het kader van `SteamParentalPin` te plaatsen, Maar ook in dit geval kun je dat gewoon leeg laten en in plaats daarvan zien hoe zwak die bescherming is. omdat ASF zelf ook kan "kraken" binnen enkele seconden na het inloggen. Oeps.
 
@@ -145,11 +145,15 @@ Je mist .NET benodigdheden, of je hebt onjuiste ASF-variant voor je machine gedo
 
 #### Geen bots gedefinieerd
 
-Je hebt geen gegenereerde configuratie in de `config` map geplaatst. Sommige andere veelvoorkomende fouten in deze stap kunnen de extensie handmatig wijzigen van `.json` bijvoorbeeld naar `. xt`, en sommige besturingssystemen (zoals Windows) willen standaard gemeenschappelijke extensies verbergen dus zorg ervoor dat je bestand op de juiste plaats is en ook met de juiste naam.
+Je hebt geen gegenereerde configuratie in de `config` map geplaatst. Sommige andere veelvoorkomende fouten in deze stap kunnen de extensie handmatig wijzigen van `.json` bijvoorbeeld naar `. xt`, en sommige besturingssystemen (bijv. Windows) zijn geschikt om standaard extensies te verbergen, dus zorg ervoor dat je bestand op de juiste plaats is en ook met de juiste naam.
 
 #### Start deze bot niet omdat het uitgeschakeld is in het configuratiebestand
 
 Je bent vergeten om de `Ingeschakelde` schakelaar om ASF automatisch te laten starten. Tenzij u dat natuurlijk uw bedoeling was, maar dan moet u al weten hoe u opdrachten moet uitvoeren. Start `` je bot na dat bericht.
+
+#### `Ongeldig wachtwoord`
+
+Uw inloggegevens zijn waarschijnlijk verkeerd. Controleer uw `SteamLogin` en `SteamPassword` in de gegenereerde configuratie, als ze verkeerd zijn, corrigeer ze door terug te gaan naar de configuratiestap. Als je nog steeds problemen hebt, probeer dan om dezelfde inloggegevens te gebruiken in je eigen Steam client - je moet ook niet inloggen en misschien krijg je op deze manier meer informatie over wat er mis is.
 
 #### Allemaal goed?
 
@@ -192,7 +196,7 @@ Dat is zinvol, nadat ASF zojuist het Steam platform heeft verteld dat we het spe
 
 Download nu het nieuwe configuratiebestand op precies dezelfde manier, dan **overschrijf** je oude configuratiebestand met de nieuwe. U kunt ook uw oude configuratiebestand verwijderen en de nieuwe op zijn plaats plaatsen natuurlijk.
 
-ASF is redelijk slim en zal merken dat je de configuratie hebt gewijzigd, die het automatisch moet oppakken en toepassen, zonder dat je het programma opnieuw opstart. Als er een kans is dat het niet is gebeurd, kunt u het programma gewoon opnieuw opstarten om ervoor te zorgen dat uw nieuwe configuratie is opgehaald. Daarna zou je moeten zien dat ASF nu je aangepaste tekst op de vorige plaats weergeeft:
+ASF is erg slim en het zal merken dat je de configuratie hebt gewijzigd, die dan automatisch moeten oppakken en toepassen, zonder een programma opnieuw op te starten. Als er een kans is dat het niet is gebeurd, kunt u het programma gewoon opnieuw opstarten om ervoor te zorgen dat uw nieuwe configuratie is opgehaald. Daarna zou je moeten zien dat ASF nu je aangepaste tekst op de vorige plaats weergeeft:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -218,12 +222,12 @@ IPC, in een notendop, is de webserver van ASF die lokaal begint op uw machine, g
 
 ### Summary
 
-Je hebt ASF ingesteld om je Steam accounts te gebruiken en je hebt het al een beetje naar je zin aangepast. Als je onze hele handleiding gevolgd hebt, dan ben je er ook in geslaagd om ASF aan te passen via onze ASF-ui interface en begin je de functionaliteit ervan te ontdekken. Dit concludeert onze tutorial, maar we laten je een aantal extra aanwijzers achter die je misschien interesseren, "kant opdrachten", als je wilt:
+Je hebt ASF ingesteld om je Steam accounts te gebruiken en je hebt het al een beetje naar je zin aangepast. Als je onze hele handleiding gevolgd hebt, dan ben je er ook in geslaagd om ASF aan te passen via onze ASF-ui interface en begin je de functionaliteiten ervan te ontdekken. Dit concludeert onze tutorial, maar we laten je een aantal extra aanwijzers achter die je misschien interesseren, "kant opdrachten", als je wilt:
 
 - Onze **[configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** sectie zal u uitleggen wat **al die verschillende** instellingen die je gezien hebt ook hebben en wat ASF je nog meer kan bieden. Vergeet niet om tijdens het lezen goed te hydraten, u bent gewaarschuwd.
 - Als je een probleem hebt opgelopen of algemene vragen hebt, denk dan aan onze **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, die iedereen, of in ieder geval een overgrote meerderheid van de vragen en kwesties die u kunt hebben, moet behandelen.
-- Als je alles wilt weten over ASF en hoe het je leven gemakkelijker kan maken, Ga naar de rest van **[onze wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**.
-- En tot slot als je erachter kwam dat ons programma nuttig voor je zou zijn en je waardeert de enorme hoeveelheid werk die erin is gestoken. je kunt ook een kleine **[donatie](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** overwegen voor onze zaak. ASF is een arbeider van liefde, we hebben de afgelopen 10 jaar hard gewerkt in onze vrije tijd om deze ervaring mogelijk te maken voor jou, en we zijn er erg trots op. Heb in ieder geval veel plezier!
+- Als je alles wilt weten over ASF en hoe het je leven gemakkelijker kan maken, Ga naar de rest van **[onze wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Gebruik de zijbalk aan de rechterkant om het onderwerp te kiezen dat je interesseert.
+- En tot slot als je erachter kwam dat ons programma nuttig voor je zou zijn en je waardeert de enorme hoeveelheid werk die erin is gestoken. je kunt ook een kleine **[donatie](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** overwegen voor onze zaak. ASF is een arbeider van liefde, we hebben de afgelopen 10 jaar hard gewerkt in onze vrije tijd om deze ervaring mogelijk te maken voor jou, en we zijn er erg trots op - zelfs $1 is zeer gewaardeerd en laat zien dat het je iets kan schelen. Heb in ieder geval veel plezier!
 
 ---
 

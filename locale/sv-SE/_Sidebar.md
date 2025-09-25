@@ -11,7 +11,6 @@
 ## 👨‍🏫 Bas
 
 * **[🏡 Hem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[:skiftnyckel: Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Ställa in](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(börja här)**
 
@@ -21,12 +20,13 @@
 * **[:busts_in_siluett: Bakgrundsspel inlösare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Kommandon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[:hammer_and_skiftnyckel: Kompatibilitet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[:skiftnyckel: Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 FöremålMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Hantering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[:stoppur: Prestanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
+* **[⏱️ Prestanda](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 Fjärrkommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
 * **[👪 Steam Familjedelning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[:moturs_pilar handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🔄 Handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
 
 
 ## 🧙 Avancerat

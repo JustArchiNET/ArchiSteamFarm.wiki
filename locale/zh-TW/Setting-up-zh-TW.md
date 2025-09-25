@@ -4,39 +4,39 @@
 
 我們建議您&#8203;**一次只做一件事**&#8203;。 ASF涉及的領域非常廣泛，部分較為簡單，而另一些則相當複雜。 您不需要立即理解或閱讀一切，我們建議您以輕鬆的態度一點一點地來。 放輕鬆，拿杯喜歡的飲料，抽出一個小時進入我們的課堂⸺我們保證它值得。
 
-讓我們從基礎開始：ASF本質上是一款控制台應用程式，這代表它不會生成您經常使用的圖形化介面。 ASF作為一個通用應用程式，主要以服務（常駐程式）的形式執行，而非桌面應用程式。 它的其中一個使用範例為在伺服器設備上執行，而桌面應用程式完全不適合在這個情境下使用。 That considers only the absolute core of the program though, because ASF actually **does** include its own graphical interface - in form of its built-in ASF-ui frontend, but we'll get down to that part in due time - we're just mentioning this right away so you won't panic when seeing black console screen or something.
+讓我們從基礎開始：ASF本質上是一款控制台應用程式，這代表它不會生成您經常使用的圖形化介面。 ASF作為一個通用應用程式，主要以服務（常駐程式）的形式執行，而非桌面應用程式。 它的其中一個使用範例為在伺服器設備上執行，而桌面應用程式完全不適合在這個情境下使用。 不過，這僅描述了程式的核心，因為事實上ASF&#8203;**確實**&#8203;有圖形化介面⸺也就是內建的前端，ASF-ui，我們會在稍後討論這部分⸺我們先提這部分，是為了避免您被黑色控制台視窗之類的東西嚇到。
 
-Once you obtain ASF binary files, the program will require configuration from you, which specifies what exactly you expect for ASF to achieve. You can start the program without configuration, in this case ASF will launch in default settings, allowing you to use e.g. ASF-ui for the initial configuration, but other than that it won't do much without your prior action.
+在您取得ASF二進制檔案後，程式需要您來設定，也就是您指定ASF要來做哪些事情。 您可以在尚未設定的情形下直接啟動程式，在這種情形下，ASF會以預設設定啟動，能夠讓您進行部分操作，例如透過ASF-ui設定，但除此之外就無法在未經預先設定的情形下發揮出更多功能了。
 
-That will do for now, let's start!
+大概就先說這些吧，讓我們先開始！
 
 ---
 
 ## 適用於您的作業系統的設定
 
 在一般情形下，這是我們在接下來的幾分鐘內要做的事情：
-- We'll install **[.NET prerequisites](#net-prerequisites)**.
-- Then we'll download **[latest ASF release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** in appropriate OS-specific variant.
-- Next we'll extract the archive into new location.
-- Then we'll **[configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
-- And finally, we'll launch ASF and see its magic.
+- 先安裝&#8203;**[.NET需求套件](#net-需求套件)**&#8203;。
+- 然後，下載適合您作業系統的&#8203;**[最新 ASF 版本](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;變體。
+- 接下來將壓縮檔解壓縮至一個新資料夾中。
+- 然後我們來&#8203;**[設定ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;。
+- 最後，執行ASF並感受它強大的功能。
 
-Some of the steps are self-explanatory, other will require more attention from you. Don't worry, we've got you covered.
+某些步驟一目了然，但其他的可能需要您稍加注意。 別擔心，我們會手把手帶您進入。
 
 ---
 
 ### .NET 需求套件
 
-首要步驟，是確保您的作業系統可以正確地啟動ASF。 You don't need to know that, but ASF is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Think of it like DirectX for the 3D games, or engine for starting your car.
+首要步驟，是確保您的作業系統可以正確地啟動ASF。 這部分您不必特別了解，但ASF是用C#語言編寫的，基於.NET平台，並可能需要您平台上尚未擁有的原生函式庫。 您可以把它想像成3D遊戲需要DirectX，或是車子需要引擎發動。
 
-Depending on whether you use Windows, Linux or macOS, you will have different requirements. The reference document is **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)**, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read it in full.
+依據您是使用Windows、Linux或macOS，您將需要滿足不同的需求。 The reference document is **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)**, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read it at all, unless you run into problems or you'll have additional questions.
 
 若您已安裝並使用了其他第三方軟體，一些（甚至全部）相依性套件已存在於您的作業系統上，是很正常的。 Still, that doesn't need to be the case, so you should run appropriate installer for your OS - without those dependencies ASF won't launch at all, and you'll barely get any useful information for telling you what's wrong.
 
 請注意，您不需要特地為特定作業系統的組建版本做其他任何事情，特別是.NET SDK的安裝或執行環境，因為它們已包含於作業系統套件中。 You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF - so only the things that we specify below, without any other additions.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**&#8203;：
-- **[&#8203;Microsoft Visual C++可轉散發套件更新](https://learn.microsoft.com/zh-tw/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)**&#8203;（64位元組使用&#8203;**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**&#8203;、32位元組使用&#8203;**[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**&#8203;、64位元組ARM使用&#8203;**[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**&#8203;）
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
 - 強烈建議您，務必確保已安裝所有的Windows更新。 若您尚未啟用自動更新，您最少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/zh-tw/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;及&#8203;**[KB2999226](https://support.microsoft.com/zh-tw/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但有可能還需要安裝更多更新。 You don't need to worry about that if your Windows is up-to-date, or at least recent enough.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**&#8203;：
@@ -110,7 +110,7 @@ Now, there are two sensitive properties coming up next: `SteamLogin` and `SteamP
 
 ASF需要您的登入憑證，因為它是透過內建的Steam用戶端來實現的，且需要跟您自己使用的用戶端相同的登入資訊。 Your login credentials are not saved anywhere but on your PC in ASF `config` directory only (once you download the generated config). Our web config generator is client-based application which means that everything you're doing inside our standalone web config-generator website is running locally in your browser to generate valid ASF configs, without details you're inputting ever leaving your PC in the first place, so there is no need to worry about any possible sensitive data leak. Still, if you for whatever reason don't want to put your credentials there, we understand that, and you can put them manually later in generated files, or omit them entirely and operate without them.
 
-If you decided to input your credentials, ASF will be able to automatically log in during startup, which together with optional 2FA will effectively allow you to just double-click the program to run everything. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. It's up to you which way you prefer more, and you can also find additional information in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, as usual.
+If you decide to input your credentials, ASF will be able to automatically log in during startup, which together with optional 2FA will effectively allow you to just double-click the program to run everything. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. It's up to you which way you prefer more, and you can also find additional information in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, as usual.
 
 As a side note, you can also decide to leave just one field empty, such as `SteamPassword`. ASF will then be able to use your login automatically, but will still ask for password if needed (similar to Steam Client). If by any chance you're using 4-digit parental pin to unlock your account, we also recommend to put it inside `SteamParentalPin` box, although also in this case you can just leave this empty, and instead observe how weak that protection is, because ASF can also "crack" it itself within mere seconds after logging in. Oops.
 
@@ -144,11 +144,15 @@ Either you're missing .NET prerequisites, or you've downloaded incorrect variant
 
 #### No bots defined
 
-You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (like Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
+You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (e.g. Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
 
 #### Not starting this bot because it's disabled in configuration file
 
 You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+
+#### `InvalidPassword`
+
+Your login credentials are most likely wrong. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. If you're still having issues, try to use the same login credentials in your own Steam client - you should also fail to log in, and perhaps you'll get more information on what's wrong this way.
 
 #### All good?
 
@@ -191,7 +195,7 @@ That makes sense, after all ASF just told the Steam platform that we're playing 
 
 現在跟之前一樣下載新的設定檔，然後用新的設定檔&#8203;**取代**&#8203;舊的。 You can also delete your old config file and put the new one in its place of course.
 
-ASF is pretty smart and it'll notice that you've changed the config, which it should automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
+ASF is pretty smart and it should notice that you've changed the config, which it should then automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -217,12 +221,12 @@ IPC, in a nutshell, is built-in ASF's web server that starts locally on your mac
 
 ### 總結
 
-您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and started discovering its functionality. This concludes our tutorial, but we're leaving you with some additional pointers to stuff that you may be interested in, "side quests", if you insist:
+您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and started discovering its functionalities. This concludes our tutorial, but we're leaving you with some additional pointers to stuff that you may be interested in, "side quests", if you insist:
 
 - Our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section will explain to you  what **all** those different settings you've seen actually do, and what else ASF can offer to you. Just remember to hydrate properly while reading, you've been warned.
 - If you've stumbled upon some issue or you have some generic question, consider our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, which should cover all, or at least a vast majority of questions and issues that you may have.
-- 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。
-- And finally, if you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a small **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** to our cause. ASF is labor of love, we've been working hard in our free time for the last 10+ years to make this experience possible for you, and we're very proud of it. In any case, have lots of fun!
+- 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。 Use the sidebar on the right to pick the subject that interests you.
+- And finally, if you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a small **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** to our cause. ASF is labor of love, we've been working hard in our free time for the last 10+ years to make this experience possible for you, and we're very proud of it - even $1 is highly appreciated and shows that you care. In any case, have lots of fun!
 
 ---
 

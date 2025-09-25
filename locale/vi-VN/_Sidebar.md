@@ -11,7 +11,6 @@
 ## 👨‍🏫 Căn bản
 
 * **[🏡 Trang chủ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Cấu hình](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Câu hỏi thường gặp](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Thiết lập](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-vi-VN)** **(bắt đầu tại đây)**
 
@@ -21,6 +20,7 @@
 * **[👥 Công cụ kích hoạt trò chơi trong nền](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Lệnh](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Khả năng tương thích](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Cấu hình](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Quản lý](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Hiệu năng](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

@@ -11,7 +11,6 @@
 ## 👨‍🏫 Bázis
 
 * **[🏡 Főoldal](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Beállítások](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 GYIK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Beállítások](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(Ezzel kezd)**
 
@@ -21,6 +20,7 @@
 * **[👥 Játék beváltás](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Parancsok](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Kompatibilitás](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Beállítások](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Management](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Teljesítmény](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

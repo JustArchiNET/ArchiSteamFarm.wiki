@@ -29,14 +29,14 @@ Unii dintre paşi sunt de la sine înţeleşi, alţii vor necesita mai multă at
 
 Primul pas este să vă asigurați că sistemul dvs. de operare poate lansa ASF în mod corespunzător. Nu trebuie să știi asta, dar ASF este scris în C#, pe baza . Platforma ET și poate avea nevoie de biblioteci native care nu sunt încă disponibile pe platforma dvs. Gândiți-vă ca DirectX pentru jocurile 3D, sau ca motor pentru pornirea mașinii.
 
-În funcţie de modul în care utilizaţi Windows, Linux sau macOS, veţi avea cerinţe diferite. Documentul de referinţă este **[. condiţiile preliminare ale ET](https://docs.microsoft.com/dotnet/core/install)**dar de dragul simplității am detaliat, de asemenea, toate pachetele necesare mai jos, astfel încât să nu trebuiască să le citești în întregime.
+În funcţie de modul în care utilizaţi Windows, Linux sau macOS, veţi avea cerinţe diferite. Documentul de referinţă este **[. Premisele ET](https://docs.microsoft.com/dotnet/core/install)**, dar de dragul simplităţii am detaliat toate pachetele necesare mai jos, așa că nu trebuie să-l citești deloc, cu excepția cazului în care întâmpini probleme sau vei avea întrebări suplimentare.
 
 Este perfect normal ca unele (sau chiar toate) dependențe să existe deja în sistemul tău datorită faptului că sunt instalate de un software terț pe care îl folosești. Totuşi, nu trebuie să fie aşa, ar trebui să rulați instalatorul adecvat pentru sistemul de operare - fără ca ASF să nu fie lansat deloc, și abia veți primi informații utile pentru a vă spune ce e în neregulă.
 
 Țineți cont de faptul că nu trebuie să faceți nimic altceva pentru construcțiile specifice OS, în special instalând . ET, SDK sau chiar perioada de execuție, deoarece pachetul specific privind OS, include deja toate acestea. Aveți nevoie doar de .NET condiții (dependență) pentru a rula . Intervalul de timp al ET inclus în ASF - deci numai lucrurile pe care le specificăm mai jos, fără alte completări.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Actualizare de redistribuire Microsoft C++](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pentru 64 biți, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pentru 32-bit sau **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pentru 64-bit ARM)
+- **[Actualizare de redistribuire Microsoft C++](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pentru 64 biți, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pentru 32-bit sau **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pentru 64-bit ARM)
 - Este foarte recomandat să te asiguri că toate actualizările Windows sunt deja instalate. Dacă nu le aveți activate, apoi cel puţin ai nevoie de **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** şi **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**dar este posibil să fie necesare mai multe actualizări. Nu trebuie să vă faceţi griji pentru asta dacă Windows este actualizat sau cel puţin recent suficient.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -110,7 +110,7 @@ Urmează două proprietăți sensibile: `SteamLogin` și `SteamPassword`. Puteţ
 
 ASF are nevoie de datele de autentificare pentru că include propria sa implementare a clientului Steam și are nevoie de aceleași detalii pentru a te autentifica ca și cel pe care îl folosești. Datele de autentificare nu sunt salvate nicăieri, ci doar pe calculatorul tău din ASF `config` (odată ce descarci configurația generată). Generatorul nostru de configurări web este o aplicație bazată pe client, ceea ce înseamnă că tot ce faceți în interiorul site-ului nostru standalone web config-generator de configurări web rulează local în browser pentru a genera configurații ASF valabile, fără detalii puneţi vreodată la loc PC-ul vostru, aşa că nu trebuie să vă faceţi griji cu privire la o posibilă scurgere de date sensibilă. Totuşi, dacă din orice motiv nu vrei să îţi pui acreditările acolo, noi înţelegem asta, şi le puteţi pune manual în fişiere generate mai târziu, sau le omiţi în întregime şi funcţiona fără ele.
 
-Dacă ați decis să introduceți credențialele, ASF va putea să se autentifice automat la pornire, care împreună cu 2FA opţional vă va permite să faceţi doar un dublu clic pe program pentru a rula totul. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. Depinde de tine în ce fel preferi mai mult și poți găsi și informații suplimentare în secțiunea **[configurația](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , ca de obicei.
+Dacă decideți să introduceți credențialele, ASF va putea să se autentifice automat la pornire, care împreună cu 2FA opţional vă va permite să faceţi doar un dublu clic pe program pentru a rula totul. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. Depinde de tine în ce fel preferi mai mult și poți găsi și informații suplimentare în secțiunea **[configurația](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , ca de obicei.
 
 Ca o notă laterală, puteți decide, de asemenea, să lăsați un singur câmp gol, cum ar fi `SteamPassword`. ASF va putea utiliza autentificarea automat, dar va solicita în continuare parola dacă este necesar (similar cu Steam Client). Dacă cu orice șansă folosești un pin parental de 4 cifre pentru a-ți debloca contul, recomandăm, de asemenea, să fie plasat în căsuța `SteamParentalPin` , chiar şi în acest caz, puteţi să lăsaţi acest lucru gol şi să observaţi în schimb cât de slabă este protecţia, pentru că ASF poate "crăpa" și ea însăși în doar câteva secunde după autentificare. Ups.
 
@@ -144,11 +144,15 @@ Fie lipsesc condițiile .NET, fie ați descărcat o variantă incorectă de ASF 
 
 #### Niciun bot definit
 
-Nu ați pus configurația generată în directorul `config`. Alte greșeli comune din acest pas ar putea include schimbarea manuală a extensiei de la `.json` de ex. la `. xt`și unele sisteme de operare (cum ar fi Windows) ca să ascundă extensiile comune în mod implicit, astfel încât să vă asiguraţi că fişierul este în locul potrivit şi de asemenea cu numele potrivit.
+Nu ați pus configurația generată în directorul `config`. Alte greșeli comune din acest pas ar putea include schimbarea manuală a extensiei de la `.json` de ex. la `. xt`și unele sisteme de operare (de ex. Ferestre) le place să ascundă extensiile comune în mod implicit, astfel încât să te asiguri că fișierul tău este în locul potrivit și cu numele corespunzător.
 
 #### Nu pornește acest bot pentru că este dezactivat în fișierul de configurare
 
 Ai uitat să reîntoarci comutatorul `Activat` , care spune ASF să pornească robotul automat Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+
+#### `Parolă invalidă`
+
+Acreditările dvs. de conectare sunt cel mai probabil greșite. Verifică `SteamLogin` și `SteamPassword` în configurația generată, dacă sunt greșite, corectați-le revenind la pasul de configurare. Dacă încă întâmpini probleme, încearcă să folosești aceleași date de autentificare în propriul tău client Steam - ar trebui să nu te autentifici, şi poate veţi obţine mai multe informaţii despre ce e greşit în acest mod.
 
 #### Totul e bun?
 
@@ -191,7 +195,7 @@ E logic, după ce ASF tocmai a spus platformei Steam că jucăm jocul, avem nevo
 
 Acum descarcă fișierul de configurare nou exact în același mod, apoi **suprascrie** vechiul fișier de configurare cu unul nou. De asemenea, poți șterge vechiul fișier de configurare și să îl pui pe cel nou în locul lui desigur.
 
-ASF este destul de inteligent și va observa că ați schimbat configurația, pe care ar trebui să o aleagă și să o aplice automat, fără repornirea programului. Dacă nu s-a întâmplat cu orice șansă, pur și simplu poți reporni programul pentru a te asigura că noua configurație este preluată. După ce faceți acest lucru, ar trebui să observați că ASF afișează acum textul personalizat în locul anterior:
+ASF este destul de inteligent și ar trebui să observe că ai schimbat configurarea, pe care apoi ar trebui să o preia și să o aplice automat, fără repornirea programului. Dacă nu s-a întâmplat cu orice șansă, pur și simplu poți reporni programul pentru a te asigura că noua configurație este preluată. După ce faceți acest lucru, ar trebui să observați că ASF afișează acum textul personalizat în locul anterior:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -217,12 +221,12 @@ IPC, pe scurt, este încorporat în serverul web ASF care pornește local pe cal
 
 ### Rezumat
 
-Ați configurat cu succes ASF pentru a utiliza conturile Steam și l-ați personalizat deja unui pic mai mult decât vă place dvs. Dacă ai urmat întregul nostru ghid, ai reușit să ajustezi ASF prin interfața noastră ASF-ui și ai început să descoperi funcționalitatea acestuia. Aici încheiem tutorialul, dar vă lăsăm cu câteva indicii suplimentare la lucruri de care ați putea fi interesat, "misiuni laterale", dacă insistați:
+Ați configurat cu succes ASF pentru a utiliza conturile Steam și l-ați personalizat deja unui pic mai mult decât vă place dvs. Dacă ai urmat întregul nostru ghid, ai reușit, de asemenea, să ajustezi ASF prin interfața noastră ASF-ui și ai început să descoperi funcționalitățile acestuia. Aici încheiem tutorialul, dar vă lăsăm cu câteva indicii suplimentare la lucruri de care ați putea fi interesat, "misiuni laterale", dacă insistați:
 
 - Secţiunea noastră **[configuraţia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** vă va explica ce **toate** toate setările diferite pe care le-aţi văzut de fapt fac, și ce altceva vă poate oferi ASF. Nu uita să hidratezi corect în timpul citirii, ai fost avertizat.
 - Dacă ați dat peste o problemă sau aveți o întrebare generică, luați în considerare **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, care ar trebui să acopere totul, sau cel puţin marea majoritate a întrebărilor şi problemelor pe care le puteţi avea.
-- Dacă vrei să înveți totul despre ASF și cum îți poate face viața mai ușoară, mergi înainte la restul lui **[wiki-ul nostru](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**.
-- Şi în final, dacă ați aflat că programul nostru este util pentru dvs. și apreciați volumul uriaș de muncă care a fost depus, poți lua în considerare și o mică donație **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** pentru cauza noastră. ASF este o muncă de dragoste, am muncit din greu în timpul nostru liber în ultimii 10 ani pentru a vă face posibilă această experiență, şi suntem foarte mândri de asta. În orice caz, distracție plăcută!
+- Dacă vrei să înveți totul despre ASF și cum îți poate face viața mai ușoară, mergi înainte la restul lui **[wiki-ul nostru](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Utilizați bara laterală din dreapta pentru a alege subiectul care vă interesează.
+- Şi în final, dacă ați aflat că programul nostru este util pentru dvs. și apreciați volumul uriaș de muncă care a fost depus, poți lua în considerare și o mică donație **[](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** pentru cauza noastră. ASF este o muncă de dragoste, am muncit din greu în timpul nostru liber în ultimii 10 ani pentru a vă face posibilă această experiență, și suntem foarte mândri de ea - până și $1 este foarte apreciat și arată că îți pasă. În orice caz, distracție plăcută!
 
 ---
 

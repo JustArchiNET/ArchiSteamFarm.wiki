@@ -11,7 +11,6 @@
 ## 👨‍🏫 مرکز
 
 * **[🏡 خانه](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 پیکربندی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 سوالات متعدد](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ راه‌اندازی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(از اینجا شروع کنید)**
 
@@ -21,6 +20,7 @@
 * **[👥 بازخرید پس زمینه ای بازی ها](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 دستورات](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ سازگاری](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 پیکربندی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 افزونه ی مچ کردن آیتم](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 مدیریت](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ سرعت/کارایی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

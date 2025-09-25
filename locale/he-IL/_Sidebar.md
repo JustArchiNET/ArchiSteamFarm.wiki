@@ -11,7 +11,6 @@
 ## 👨‍🏫 בסיס
 
 * **[🏡 דף הבית](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 תצורה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 שאלות ותשובות](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ התחלת הגדרה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(התחל כאן)**
 
@@ -21,6 +20,7 @@
 * **[👥 רקע משחק](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 פקודות](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ תאימות](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 תצורה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 ניהול](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ ביצועים](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

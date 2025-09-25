@@ -11,7 +11,6 @@
 ## 👨‍🏫基本
 
 * **[ホーム](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ セットアップ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(ここから始める)**
 
@@ -21,6 +20,7 @@
 * **[👥 ゲームのバックグラウンド有効化](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ 互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 Items Matcher プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 マネジメント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ 性能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

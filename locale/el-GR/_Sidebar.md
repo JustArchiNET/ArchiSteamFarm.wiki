@@ -11,7 +11,6 @@
 ## Κεντρική
 
 * **[🏡 Αρχική](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Παραμετροποίηση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Συχνές Ερωτήσεις](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Ρύθμιση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(ξεκινήστε εδώ)**
 
@@ -21,6 +20,7 @@
 * **[👥 Εξαργύρωση παιχνιδιών παρασκηνίου](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Εντολές](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Συμβατότητα](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Παραμετροποίηση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Διαχείριση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Επιδόσεις](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

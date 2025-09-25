@@ -11,7 +11,6 @@
 ## 👨‍🏫 Базови
 
 * **[🏡 Начало](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Настройка](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 Често Задавани Въпроси](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Начални настройки](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(започнете от тук)**
 
@@ -21,6 +20,7 @@
 * **[👥 Активатор на игри на заден фон](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Команди](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Съвместимост](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Настройка](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋Управление](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Производителност](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

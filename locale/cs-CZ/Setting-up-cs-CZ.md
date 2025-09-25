@@ -29,14 +29,14 @@ Některé kroky jsou samozřejmé, jiné od vás budou vyžadovat více pozornos
 
 Prvním krokem je zajistit, aby váš OS mohl dokonce správně spustit ASF. Nepotřebujete to vědět, ale ASF je napsán v C#, na základě . ET platforma a může vyžadovat původní knihovny, které zatím nejsou dostupné na vaší platformě. Přemýšlejte o tom jako DirectX pro 3D hry nebo engine pro spouštění auta.
 
-V závislosti na tom, zda používáte Windows, Linux nebo macOS, budete mít různé požadavky. Referenční dokument je **[. ET prerequisites](https://docs.microsoft.com/dotnet/core/install)**ale v zájmu jednoduchosti jsme také podrobně popsali všechny potřebné balíčky níže, takže je nemusíte číst v plném rozsahu.
+V závislosti na tom, zda používáte Windows, Linux nebo macOS, budete mít různé požadavky. Referenční dokument je **[. ET předpokladů](https://docs.microsoft.com/dotnet/core/install)**, ale z důvodu jednoduchosti jsme také podrobně popsali všechny potřebné balíčky níže, takže si ji nemusíte vůbec přečíst, pokud narazíte na problémy nebo nebudete mít další otázky.
 
 Je naprosto běžné, že některé (nebo dokonce všechny) závislosti na vašem systému již existují kvůli instalaci pomocí softwaru třetích stran, který používáte. K tomu však nemusí docházet. , takže byste měli spustit vhodný instalační program pro váš OS - bez těchto závislostí se ASF vůbec nespustí. a sotva získáte nějaké užitečné informace, abyste vám řekli, co je špatně.
 
 Mějte na paměti, že nemusíte dělat nic jiného pro konkrétní operační systémy, zejména pro instalaci . ET SDK nebo dokonce runtime, protože balíček specifický pro OS, již všechny obsahuje. Potřebujete pouze .NET předpoklady (závislosti) ke spuštění . ET runtime zahrnuto do ASF - takže pouze věci, které specifikujeme níže, bez jakýchkoli dalších dodatků.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** na 64 bitů, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pro 32 bitové nebo **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pro 64 bitových ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** na 64 bitů, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pro 32 bitové nebo **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pro 64 bitových ARM)
 - Je velmi doporučeno zajistit, aby všechny aktualizace systému Windows byly již nainstalovány. Pokud je nemáte povoleno, pak alespoň potřebujete **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** a **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**ale může být potřeba více aktualizací. Nemusíte se toho obávat, pokud jsou vaše Windows aktuální, nebo alespoň nové.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -110,7 +110,7 @@ Nyní jsou další dvě citlivé vlastnosti: `SteamLogin` a `SteamPassword`. Mů
 
 ASF vyžaduje vaše přihlašovací údaje, protože obsahuje vlastní implementaci Steam klienta a potřebuje stejné údaje pro přihlášení jako ten, který používáte. Vaše přihlašovací údaje nejsou ukládány nikde kromě vašeho PC v adresáři ASF `config` pouze (jakmile si stáhnete vygenerovanou konfiguraci). Naším webovým konfiguračním generátorem je aplikace založená na klientech, což znamená, že vše, co děláte na našem samostatném web config-generator webu, běží lokálně ve vašem prohlížeči, aby bylo možné generovat platné ASF konfigurace, bez podrobností, které vkládáte z vašeho počítače vůbec někdy, takže není třeba se obávat o případný únik citlivých dat. Přesto pokud nechcete z nějakého důvodu vložit Vaše přihlašovací údaje, chápeme, že a můžete je ručně vložit do generovaných souborů nebo je zcela vynechat a bez nich fungovat.
 
-Pokud jste se rozhodli vložit vaše přihlašovací údaje, ASF se bude moci automaticky přihlásit během spuštění, které spolu s volitelnými 2FA umožní pouze dvojkliknout na program a spustit vše. If you decided to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. Je na vás, jak dáváte přednost víc, a jako obvykle můžete najít další informace v **[konfiguraci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
+Pokud se rozhodnete vložit vaše přihlašovací údaje, ASF se bude moci automaticky přihlásit během spuštění, které spolu s volitelnými 2FA umožní pouze dvojkliknout na program a spustit vše. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. Je na vás, jak dáváte přednost víc, a jako obvykle můžete najít další informace v **[konfiguraci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**.
 
 Jako postranní poznámku můžete také rozhodnout, že ponecháte pouze jedno pole prázdné, například `SteamPassword`. ASF pak bude moci používat vaše přihlašovací údaje automaticky, ale v případě potřeby bude stále požadovat heslo (podobně jako Steam Client). Pokud s jakoukoli šancí používáte čtyřmístný rodičovský pin k odemknutí vašeho účtu, také doporučujeme vložit do `SteamParentalPin` , i když v tomto případě můžete nechat toto prázdné a místo toho si všímat, jak slabá je tato ochrana, protože ASF může také "prasknout" sám během pouhých sekund po přihlášení. Jejda.
 
@@ -144,11 +144,15 @@ Buď Vám chybí .NET předpoklady, nebo jste si stáhli nesprávnou variantu AS
 
 #### Nejsou definováni žádní boti
 
-Nevložili jste vygenerované nastavení do adresáře `configu`. Některé další běžné chyby v tomto kroku mohou zahrnovat manuální změnu rozšíření z `.json` např. na `. xt`a některé operační systémy (jako Windows) chtějí ve výchozím nastavení skrýt běžná rozšíření, se ujistěte, že váš soubor je na vhodném místě a také s odpovídajícím názvem.
+Nevložili jste vygenerované nastavení do adresáře `configu`. Některé další běžné chyby v tomto kroku mohou zahrnovat manuální změnu rozšíření z `.json` např. na `. xt`a některé operační systémy (např. Windows) chtějí skrýt běžné přípony, takže se ujistěte, že váš soubor je na vhodném místě a také s odpovídajícím názvem.
 
 #### Není spuštěn tento bot, protože je zakázán v konfiguračním souboru
 
 Zapomněl jsi přeskočit `povolil přepínač` , který říká ASF automatickému spuštění bota. Pokud to samozřejmě nebylo vaším záměrem, ale pak byste již měli vědět, jak provádět příkazy, jednoduše `spusťte` svého bota po této zprávě.
+
+#### `Neplatné heslo`
+
+Vaše přihlašovací údaje jsou s největší pravděpodobností nesprávné. Zkontrolujte `SteamLogin` a `SteamPassword` ve vygenerovaném nastavení, pokud se mýlí, opravte je zpětným nastavením. Pokud stále máte problémy, zkuste použít stejné přihlašovací údaje ve svém vlastním Steam klientovi - měli byste se také přihlásit, a možná získáte více informací o tom, co je takto špatné.
 
 #### Všechno dobré?
 
@@ -191,7 +195,7 @@ To dává smysl, když aplikace ASF řekla platformě Steam, že hrajeme hru, po
 
 Nyní stáhněte nový konfigurační soubor stejným způsobem, a pak **přepište** váš starý konfigurační soubor novým. Můžete také smazat svůj starý konfigurační soubor a samozřejmě umístit nový do jeho umístění.
 
-ASF je docela chytrý a všimne si, že jste změnili konfiguraci, kterou by měl automaticky zvednout a aplikovat bez restartu programu. Pokud se náhodou nestane, můžete jednoduše restartovat program, abyste zajistili, že bude vaše nová konfigurace vyzvednuta. Poté byste si měli všimnout, že ASF nyní zobrazuje váš vlastní text na předchozím místě:
+ASF je poměrně chytrý a měla by si všimnout, že jste změnili konfiguraci, který by pak měl automaticky spustit a spustit bez restartu programu. Pokud se náhodou nestane, můžete jednoduše restartovat program, abyste zajistili, že bude vaše nová konfigurace vyzvednuta. Poté byste si měli všimnout, že ASF nyní zobrazuje váš vlastní text na předchozím místě:
 
 ![Pára 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -217,12 +221,12 @@ IPC ve skoku, je vestavěný webový server ASF, který začíná lokálně na v
 
 ### Summary
 
-Úspěšně jste nastavili ASF pro používání svých Steam účtů a již jste ho trochu přizpůsobili. Pokud jste následovali po celém našem průvodci, pak se vám také podařilo vylepšit ASF prostřednictvím našeho rozhraní ASF-ui a začít objevovat jeho funkčnost. Tímto uzavíráme náš kurz, ale necháváme tě s dalšími ukazateli na věci, které tě mohou zajímat "boční úkoly", pokud trváte:
+Úspěšně jste nastavili ASF pro používání svých Steam účtů a již jste ho trochu přizpůsobili. Pokud jste následovali po celém našem průvodci, pak se vám také podařilo vylepšit ASF prostřednictvím našeho rozhraní ASF-ui a začít objevovat jeho funkce. Tímto uzavíráme náš kurz, ale necháváme tě s dalšími ukazateli na věci, které tě mohou zajímat "boční úkoly", pokud trváte:
 
 - Naše sekce **[konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** vám vysvětlí, co **všechno** ta různá nastavení, která jste viděli, a co dalšího vám může ASF nabídnout. Jen nezapomeňte při čtení správně hydratovat, byli jste varováni.
 - Pokud jste narazili na nějaký problém nebo máte nějakou obecnou otázku, podívejte se na náš **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**které by měly pokrývat všechny nebo alespoň převážnou většinu otázek a otázek, které můžete mít.
-- Pokud se chcete dozvědět vše o aplikaci ASF a o tom, jak může usnadnit život, přejděte na zbytek **[naší wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**.
-- A konečně, pokud jste zjistili, že náš program je pro vás užitečný a oceňujete obrovské množství práce, která do něj byla vložena, můžete také zvážit malý **[dar](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** pro naši věc. ASF je práce lásky, pracujeme tvrdě v našem volném čase posledních 10 let, abychom vám umožnili tuto zkušenost. a jsme na to velmi hrdí. Každopádně máte spoustu zábavy!
+- Pokud se chcete dozvědět vše o aplikaci ASF a o tom, jak může usnadnit život, přejděte na zbytek **[naší wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**. Použijte postranní panel vpravo k výběru předmětu, který vás zajímá.
+- A konečně, pokud jste zjistili, že náš program je pro vás užitečný a oceňujete obrovské množství práce, která do něj byla vložena, můžete také zvážit malý **[dar](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** pro naši věc. ASF je práce lásky, pracujeme tvrdě v našem volném čase posledních 10 let, abychom vám umožnili tuto zkušenost. a jsme na to velmi hrdí - dokonce i $1 je vysoce oceněno a ukazuje, že vám záleží. Každopádně máte spoustu zábavy!
 
 ---
 

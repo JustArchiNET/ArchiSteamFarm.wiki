@@ -11,7 +11,6 @@
 ## 👨‍🏫 Perusasiat
 
 * **[🏡 Koti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[🔧 Asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[💬 UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
 * **[⚙️ Käytön aloittaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(aloita tästä)**
 
@@ -21,6 +20,7 @@
 * **[👥 Pelien lunastaminen taustalla](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
 * **[📢 Komennot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Yhteensopivuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
+* **[🔧 Asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
 * **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Hallinta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Suorituskyky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**

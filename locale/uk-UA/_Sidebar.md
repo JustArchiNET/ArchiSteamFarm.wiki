@@ -11,7 +11,6 @@
 ## 👨‍🏫 Основи
 
 * **[🏡 Головна](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-uk-UA)**
-* **[🔧 Конфігурація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-uk-UA)**
 * **[💬 ЧаПи](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-uk-UA)**
 * **[⚙️ Налаштування](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-uk-UA)** **(почніть тут)**
 
@@ -21,6 +20,7 @@
 * **[👥 Активація ігор у фоновому режимі](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-uk-UA)**
 * **[📢 Команди](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-uk-UA)**
 * **[🛠️ Сумісність](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-uk-UA)**
+* **[🔧 Конфігурація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-uk-UA)**
 * **[🧩Плагін співставлення предметів](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Управління](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Продуктивність](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
