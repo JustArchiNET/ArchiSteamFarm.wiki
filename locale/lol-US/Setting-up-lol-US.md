@@ -148,11 +148,11 @@ U DIDNT PUT GENERATD CONFIG INTO TEH `config` DIRECTORY. SUM OTHR COMMON MISTAKE
 
 #### NOT STARTIN DIS BOT CUZ IZ DISABLD IN CONFIGURASHUN FILE
 
-You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+U FORGOT 2 FLIP TEH `Enabled` SWITCH WHICH TELLS ASF 2 START UR BOT AUTOMATICALLY. UNLES DAT WUZ UR INTENSHUN OV COURSE, BUT DEN U SHUD ALREADY KNOE HOW 2 EXECUTE COMMANDZ, SIMPLY `start` UR BOT AFTR DAT MESAGE.
 
 #### `InvalidPassword`
 
-UR LOGIN CREDENTIALS R MOST LIKELY WRONG. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. IF URE STILL HAVIN ISSUEZ, TRY 2 USE TEH SAME LOGIN CREDENTIALS IN UR OWN STEAM CLIENT - U SHUD ALSO FAIL 2 LOG IN, AN PERHAPS ULL GIT MOAR INFORMASHUN ON WUTS WRONG DIS WAI.
+UR LOGIN CREDENTIALS R MOST LIKELY WRONG. CHECK UR `SteamLogin` AN `SteamPassword` IN DA GENERATD CONFIG, IF THEYRE WRONG, CORRECT THEM BY GOIN BAK 2 TEH CONFIGURASHUN STEP. IF URE STILL HAVIN ISSUEZ, TRY 2 USE TEH SAME LOGIN CREDENTIALS IN UR OWN STEAM CLIENT - U SHUD ALSO FAIL 2 LOG IN, AN PERHAPS ULL GIT MOAR INFORMASHUN ON WUTS WRONG DIS WAI.
 
 #### ALL GUD?
 
@@ -162,7 +162,7 @@ AFTR PASIN THRU INITIAL LOGIN GATE, ASSUMIN UR DETAILS R CORRECT, ULL SUCCESFULL
 
 DIS PROVEZ DAT ASF IZ NAO SUCCESFULLY DOIN ITZ JOB ON UR AKOWNT, SO U CAN NAO MINIMIZE TEH PROGRAM AN DO SOMETHIN ELSE. GO AHEAD, U DESERVD IT, MAYBE REFILL DAT DRINK OV UR CHOICE AT LEAST!
 
-Farming cards is a subject for another lengthy article like this, but in principle: after enough of time (depending on **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), you'll see Steam trading cards slowly being dropped. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**, which answers the most common question people have at this point, wondering why despite owning whopping 14 games on their account, ASF claims there's nothing to do - no, it's not a bug.
+FARMIN CARDZ IZ SUBJECT 4 ANOTHR LENGTHY ARTICLE LIEK DIS, BUT IN PRINCIPLE: AFTR ENOUGH OV TIEM (DEPENDIN ON **[PERFORMANCE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-lol-US)**), ULL C STEAM TRADIN CARDZ SLOWLY BEAN DROPPD. OV COURSE, 4 DAT 2 HAPPEN U MUST HAS VALID GAMEZ 2 FARM, SHOWIN AS "U CAN GIT X MOAR CARD DROPS FRUM PLAYIN DIS GAME" ON UR **[BADGEZ PAEG](https://steamcommunity.com/my/badges)** - IF THAR R NO GAMEZ 2 FARM, DEN ASF WILL STATE DAT THAR IZ NOTHIN 2 DO, AS STATD IN R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US#wut-iz-asf)**, WHICH ANZWERS TEH MOST COMMON QUESHUN PEEPS HAS AT DIS POINT, WONDERIN Y DESPITE OWNIN WHOPPIN 14 GAMEZ ON THEIR AKOWNT, ASF CLAIMS THARS NOTHIN 2 DO - NO, IZ NOT BUG.
 
 DIS CONCLUDEZ R VRY BASIC SETTIN UP GUIDE. LIEK IN EVRY RPG GAME, UVE FINISHD TEH TUTORIAL, AN WERE LEAVIN U WHOLE ASF WURLD 2 EXPLORE NAO. 4 EXAMPLE U CAN NAO DECIDE WHETHR U WANTS 2 CONFIGURE ASF FURTHR, OR LET IT DO ITZ JOB IN DEFAULT SETTINGS. WELL COVR FEW MOAR BASIC DETAILS IF UD LIEK 2 READ BIT MOAR, DEN LEEF U ENTIRE WIKI 4 DISCOVERY.
 
@@ -174,8 +174,8 @@ DIS CONCLUDEZ R VRY BASIC SETTIN UP GUIDE. LIEK IN EVRY RPG GAME, UVE FINISHD TE
 
 ASF SUPPORTS FARMIN MOAR THAN WAN AKOWNT AT TIEM, WHICH IZ ITZ PRIMARY FUNCSHUN. U CAN ADD MOAR ACCOUNTS 2 ASF BY GENERATIN MOAR BOT CONFIG FILEZ, IN EGSAKTLY TEH SAME WAI AS UVE GENERATD UR FURST WAN JUS FEW MINUTEZ AGO. U NED 2 ENSURE ONLY 2 THINGS:
 
-- Unique bot name, if you already have your first bot named `MainAccount`, you can't have another one with the same name.
-- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if you've decided to fill them)
+- UNIQUE BOT NAYM, IF U ALREADY HAS UR FURST BOT NAMD `MainAccount`, U CANT HAS ANOTHR WAN WIF TEH SAME NAYM.
+- VALID LOGIN DETAILS, SUCH AS `SteamLogin`, `SteamPassword` AN `SteamParentalCode` (IF UVE DECIDD 2 FILL THEM)
 
 IN OTHR WERDZ, SIMPLY JUMP 2 CONFIGURASHUN AGAIN AN DO EGSAKTLY TEH SAME, JUS 4 UR SECOND OR THIRD AKOWNT. REMEMBR 2 USE UNIQUE NAMEZ 4 ALL OV UR BOTS, 2 NOT OVERWRITE EXISTIN CONFIGS.
 
@@ -183,19 +183,19 @@ IN OTHR WERDZ, SIMPLY JUMP 2 CONFIGURASHUN AGAIN AN DO EGSAKTLY TEH SAME, JUS 4 
 
 #### CHANGIN SETTINGS
 
-IN R STANDALONE WEB CONFIG-GENERATOR, U CHANGE EXISTIN SETTINGS IN EGSAKTLY TEH SAME WAI - BY GENERATIN NEW CONFIG FILE. CLICK ON "TOGGLE ADVANCD SETTINGS" AN C WUT IZ THAR 4 U 2 DISCOVR. In this example, we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+IN R STANDALONE WEB CONFIG-GENERATOR, U CHANGE EXISTIN SETTINGS IN EGSAKTLY TEH SAME WAI - BY GENERATIN NEW CONFIG FILE. CLICK ON "TOGGLE ADVANCD SETTINGS" AN C WUT IZ THAR 4 U 2 DISCOVR. IN DIS EXAMPLE, WELL CHANGE `CustomGamePlayedWhileFarming` SETTIN, WHICH ALLOWS U 2 SET CUSTOM NAYM BEAN DISPLAYD WHEN ASF IZ FARMIN, INSTEAD OV SHOWIN AKSHUL GAME.
 
 LETS ANALYZE DIS BIT FURST. IF U RUN ASF AN START FARMIN, IN DEFAULT SETTINGS ULL C DAT UR STEAM AKOWNT IZ IN-GAME NAO:
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-DAT MAKEZ SENSE, AFTR ALL ASF JUS TOLD TEH STEAM PLATFORM DAT WERE PLAYIN TEH GAME, WE NED CARDZ FRUM IT, RITE? BUT HAY, WE CAN CUSTOMIZE DIS! Toggle advanced settings if you haven't done in yet, then find `CustomGamePlayedWhileFarming`. Simply put any custom text that you want to display there, such as "Idling cards":
+DAT MAKEZ SENSE, AFTR ALL ASF JUS TOLD TEH STEAM PLATFORM DAT WERE PLAYIN TEH GAME, WE NED CARDZ FRUM IT, RITE? BUT HAY, WE CAN CUSTOMIZE DIS! TOGGLE ADVANCD SETTINGS IF U HAVENT DUN IN YET, DEN FIND `CustomGamePlayedWhileFarming`. SIMPLY PUT ANY CUSTOM TEXT DAT U WANTS 2 DISPLAY THAR, SUCH AS "IDLIN CARDZ":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 
-NAO DOWNLOAD TEH NEW CONFIG FILE IN EGSAKTLY TEH SAME WAI, DEN **OVERWRITE** UR OLD CONFIG FILE WIF NEW WAN. You can also delete your old config file and put the new one in its place of course.
+NAO DOWNLOAD TEH NEW CONFIG FILE IN EGSAKTLY TEH SAME WAI, DEN **OVERWRITE** UR OLD CONFIG FILE WIF NEW WAN. U CAN ALSO DELETE UR OLD CONFIG FILE AN PUT TEH NEW WAN IN ITZ PLACE OV COURSE.
 
-ASF is pretty smart and it should notice that you've changed the config, which it should then automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
+ASF IZ PRITEE SMART AN IT SHUD NOTICE DAT UVE CHANGD TEH CONFIG, WHICH IT SHUD DEN AUTOMATICALLY PICK UP AN APPLY, WITHOUT PROGRAM RESTART. IF BY ANY CHANCE DAT DIDNT HAPPEN, U CAN SIMPLY RESTART TEH PROGRAM 2 ENSURE UR NEW CONFIG IZ PICKD UP. AFTR DOIN DAT, U SHUD NOTICE DAT ASF NAO DISPLAYS UR CUSTOM TEXT IN DA PREVIOUS PLACE:
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -207,13 +207,13 @@ EDITIN UR ASF CONFIGS CAN BE DUN MUTCH EASIR BY USIN R ASF-UI FRONTEND, WHICH WI
 
 #### USIN ASF-UI
 
-As we mentioned before, ASF is a console app and doesn't launch a graphical user interface by default. HOWEVR, WERE ACTIVELY WERKIN ON **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-lol-US#asf-ui)** FRONTEND 2 R IPC INTERFACE, WHICH CAN BE VRY DESENT AN USR-FRIENDLY WAI 2 ACCES VARIOUS ASF FEATUREZ.
+AS WE MENSHUND BEFORE, ASF IZ CONSOLE APP AN DOESNT LAUNCH GRAFICAL USR INTERFACE BY DEFAULT. HOWEVR, WERE ACTIVELY WERKIN ON **[ASF-UI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-lol-US#asf-ui)** FRONTEND 2 R IPC INTERFACE, WHICH CAN BE VRY DESENT AN USR-FRIENDLY WAI 2 ACCES VARIOUS ASF FEATUREZ.
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option, so unless you manually disabled it, it's already active. ONCE U LAUNCH ASF, U SHUD BE ABLE 2 CONFIRM DAT IT PROPERLY STARTD TEH IPC INTERFACE AUTOMATICALLY:
+IN ORDR 2 USE ASF-UI, U NED 2 HAS `IPC` ENABLD, WHICH IZ TEH DEFAULT OPSHUN, SO UNLES U MANUALLY DISABLD IT, IZ ALREADY ACTIV. ONCE U LAUNCH ASF, U SHUD BE ABLE 2 CONFIRM DAT IT PROPERLY STARTD TEH IPC INTERFACE AUTOMATICALLY:
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-IPC, in a nutshell, is built-in ASF's web server that starts locally on your machine, allowing you to interact with it using your favourite web browser. Assuming that it started correctly, you can access ASF's IPC interface by clicking **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. U CAN USE ASF-UI 4 VARIOUS PURPOSEZ, E.G. EDITIN TEH CONFIG FILEZ IN-PLACE OR SENDIN **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. FEELZ FREE 2 TAEK LOOK AROUND IN ORDR 2 FIND OUT ALL ASF-UI FUNCSHUNALITIEZ.
+IPC, IN NUTSHELL, IZ BUILT-IN ASFS WEB SERVR DAT STARTS LOCALLY ON UR MACHINE, ALLOWIN U 2 INTERACT WIF IT USIN UR FAVOURITE WEB BROWSR. ASSUMIN DAT IT STARTD RITE, U CAN ACCES ASFS IPC INTERFACE BY CLICKIN **[DIS](http://localhost:1242)** LINK, AS LONG AS ASF IZ RUNNIN, FRUM TEH SAME MACHINE. U CAN USE ASF-UI 4 VARIOUS PURPOSEZ, E.G. EDITIN TEH CONFIG FILEZ IN-PLACE OR SENDIN **[COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**. FEELZ FREE 2 TAEK LOOK AROUND IN ORDR 2 FIND OUT ALL ASF-UI FUNCSHUNALITIEZ.
 
 ![ASF-UI](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -221,41 +221,41 @@ IPC, in a nutshell, is built-in ASF's web server that starts locally on your mac
 
 ### SUMMARY
 
-UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and started discovering its functionalities. This concludes our tutorial, but we're leaving you with some additional pointers to stuff that you may be interested in, "side quests", if you insist:
+UVE SUCCESFULLY SET UP ASF 2 USE UR STEAM ACCOUNTS AN UVE ALREADY CUSTOMIZD IT 2 UR LIKIN LIL. IF U FOLLOWD R ENTIRE GUIDE, DEN U ALSO MANAGD 2 TWEAK ASF THRU R ASF-UI INTERFACE AN STARTD DISCOVERIN ITZ FUNCSHUNALITIEZ. DIS CONCLUDEZ R TUTORIAL, BUT WERE LEAVIN U WIF SUM ADDISHUNAL POINTERS 2 STUFF DAT U CUD BE INTERESTD IN, "SIDE QUESTS", IF U INSIST:
 
-- Our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section will explain to you  what **all** those different settings you've seen actually do, and what else ASF can offer to you. Just remember to hydrate properly while reading, you've been warned.
-- If you've stumbled upon some issue or you have some generic question, consider our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, which should cover all, or at least a vast majority of questions and issues that you may have.
-- IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**. Use the sidebar on the right to pick the subject that interests you.
-- And finally, if you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a small **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** to our cause. ASF is labor of love, we've been working hard in our free time for the last 10+ years to make this experience possible for you, and we're very proud of it - even $1 is highly appreciated and shows that you care. In any case, have lots of fun!
+- R **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)** SECSHUN WILL EXPLAIN 2 U  WUT **ALL** DOSE DIFFERENT SETTINGS UVE SEEN AKSHULLY DO, AN WUT ELSE ASF CAN OFFR 2 U. JUS REMEMBR 2 HYDRATE PROPERLY WHILE READIN, UVE BEEN WARND.
+- IF UVE STUMBLD UPON SUM ISSUE OR U HAS SUM GENERIC QUESHUN, CONSIDR R **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-lol-US)**, WHICH SHUD COVR ALL, OR AT LEAST VAST MAJORITY OV QUESHUNS AN ISSUEZ DAT U CUD HAS.
+- IF U WANTS 2 LERN EVRYTHIN BOUT ASF AN HOW IT CAN MAK UR LIFE EASIR, HEAD OVAR 2 TEH REST OV **[R WIKI](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-lol-US)**. USE TEH SIDEBAR ON TEH RITE 2 PICK TEH SUBJECT DAT INTERESTS U.
+- AN FINALLY, IF U FINDZ OUT R PROGRAM 2 BE USEFUL 4 U AN U APPRECIATE TEH MASIF AMOUNT OV WERK DAT WUZ PUT INTO IT, U CAN ALSO CONSIDR SMALL **[DONASHUN](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** 2 R CAUSE. ASF IZ LABOR OV LUV, WEVE BEEN WERKIN HARD IN R FREE TIEM 4 DA LAST 10+ YEERS 2 MAK DIS EXPERIENCE POSIBLE 4 U, AN WERE VRY PROUD OV IT - EVEN $1 IZ HIGHLY APPRECIATD AN SHOWS DAT U CARE. IN ANY CASE, HAS LAWTS OV FUN!
 
 ---
 
 ## GENERIC SETUP
 
-This appendix is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, it also comes with additional benefits.
+DIS APPENDIX IZ 4 ADVANCD USERS DAT WANTS 2 SET UP ASF 2 RUN IN **[GENERIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#generic)** VARIANT. WHILE BEAN MOAR TROUBLESOME IN USAGE THAN **[OS-SPECIFIC VARIANTS](#os-specific-setup)**, IT ALSO COMEZ WIF ADDISHUNAL BENEFITS.
 
-You want to use `generic` variant mainly when:
-- You're using OS that we don't build OS-specific package for (such as 32-bit Windows)
-- You already have .NET Runtime/SDK, or want to install and use one
-- You want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
-- You want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+U WANTS 2 USE `generic` VARIANT MAINLY WHEN:
+- URE USIN OS DAT WE DOAN BUILD OS-SPECIFIC PACKAGE 4 (SUCH AS 32-BIT WINDOWS)
+- U ALREADY HAS .NET RUNTIME/SDK, OR WANTS 2 INSTALL AN USE WAN
+- U WANTS 2 MINIMIZE ASF STRUCCHUR SIZE AN MEMS FOOTPRINT BY HANDLIN RUNTIME REQUIREMENTS YOURSELF
+- U WANTS 2 USE CUSTOM **[PLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)** WHICH REQUIREZ `generic` SETUP OV ASF 2 RUN PROPERLY (DUE 2 MISIN NATIV DEPENDENCIEZ)
 
-Of course, you can use it also in any other scenario you want, but the above make the most sense.
+OV COURSE, U CAN USE IT ALSO IN ANY OTHR SCENARIO U WANTS, BUT TEH ABOOV MAK TEH MOST SENSE.
 
-However, keep in mind that generic setup comes with a twist - **you** are in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated, or broken, ASF simply won't work. This is why we totally don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+HOWEVR, KEEP IN MIND DAT GENERIC SETUP COMEZ WIF TWIST - **U** R IN CHARGE OV .NET RUNTIME IN DIS CASE. DIS MEANZ DAT IF UR .NET SDK (RUNTIME) IZ UNAVAILABLE, OUTDATD, OR BROKD, ASF SIMPLY WONT WERK. DIS AR TEH Y WE TOTALLY DOAN RECOMMEND DIS SETUP 4 CASUAL USERS, SINCE U NAO NED 2 ENSURE DAT UR .NET SDK (RUNTIME) MATCHEZ ASF REQUIREMENTS AN CAN RUN ASF, AS OPPOSD 2 **US** ENSURIN DAT R .NET RUNTIME BUNDLD WIF ASF CAN DO SO.
 
-For `generic` package, you can follow entire OS-specific guide above, with only two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of downloading and having OS-specific `ArchiSteamFarm(.exe)` executable file, you'll now download and have a generic `ArchiSteamFarm.dll` binary only. EVRYTHIN ELSE IZ EGSAKTLY TEH SAME.
+4 `generic` PACKAGE, U CAN FOLLOW ENTIRE OS-SPECIFIC GUIDE ABOOV, WIF ONLY 2 SMALL CHANGEZ. IN ADDISHUN 2 INSTALLIN .NET PREREQUIZIETS, U ALSO WANTS 2 INSTALL .NET SDK, AN INSTEAD OV DOWNLOADIN AN HAVIN OS-SPECIFIC `ArchiSteamFarm(.exe)` EXECUTABLE FILE, ULL NAO DOWNLOAD AN HAS GENERIC `ArchiSteamFarm.dll` BINARY ONLY. EVRYTHIN ELSE IZ EGSAKTLY TEH SAME.
 
 WIF EXTRA STEPS:
 - INSTALL **[.NET PREREQUIZIETS](#net-prerequiziets)**.
 - INSTALL **[.NET SDK](https://www.microsoft.com/net/download)** (OR AT LEAST ASP.NET CORE AN .NET RUNTIMEZ) APPROPRIATE 4 UR OS. U MOST LIKELY WANTS 2 USE AN INSTALLR. REFR 2 **[RUNTIME REQUIREMENTS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US#runtime-requirements)** IF URE NOT SURE WHICH VERSHUN 2 INSTALL.
 - DOWNLOAD **[LATEST ASF RELEASE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** IN `generic` VARIANT.
 - EXTRACT TEH ARCHIV INTO NEW LOCASHUN.
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, in exactly the same way as described above.
+- **[CONFIGURE ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**, IN EGSAKTLY TEH SAME WAI AS DESCRIBD ABOOV.
 - LAUNCH ASF BY EITHR USIN HELPR SCRIPT OR EXECUTIN `dotnet /path/to/ArchiSteamFarm.dll` MANUALLY FRUM UR FAVOURITE SHELL.
 
-Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere.
+GENERIC VARIANT OV ASF DOEZ NOT HAS MACHINE-SPECIFIC BINARY, AFTR ALL IZ CALLD `generic` 4 REASON - IZ PLATFORM-AGNOSTIC BUILD DAT CAN WERK EVRYWHERE.
 
-This is why we've bundled it with helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS), which are located next to `ArchiSteamFarm.dll` binary. You can use those if you don't want to execute `dotnet` command manually.
+DIS AR TEH Y WEVE BUNDLD IT WIF HELPR SCRIPTS (SUCH AS `ArchiSteamFarm.cmd` 4 WINDOWS AN `ArchiSteamFarm.sh` 4 LINUX/MACOS), WHICH R LOCATD NEXT 2 `ArchiSteamFarm.dll` BINARY. U CAN USE DOSE IF U DOAN WANTS 2 EXECUTE `dotnet` COMMAND MANUALLY.
 
-Obviously, helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. They're also entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually if you'd like to, as under the hood with some extra tweaks, that's exactly what those scripts are doing anyway.
+OBVIOUSLY, HELPR SCRIPTS WONT WERK IF U DIDNT INSTALL .NET SDK AN U DOAN HAS `dotnet` EXECUTABLE AVAILABLE IN UR `PATH`. THEYRE ALSO ENTIRELY OPSHUNAL 2 USE, U CAN ALWAYS `dotnet /path/to/ArchiSteamFarm.dll` MANUALLY IF UD LIEK 2, AS UNDR TEH HOOD WIF SUM EXTRA TWEAKZ, THAZ EGSAKTLY WUT DOSE SCRIPTS R DOIN ANYWAY.

@@ -29,42 +29,42 @@
 
 首要步驟，是確保您的作業系統可以正確地啟動ASF。 這部分您不必特別了解，但ASF是用C#語言編寫的，基於.NET平台，並可能需要您平台上尚未擁有的原生函式庫。 您可以把它想像成3D遊戲需要DirectX，或是車子需要引擎發動。
 
-依據您是使用Windows、Linux或macOS，您將需要滿足不同的需求。 The reference document is **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)**, but for the sake of simplicity we've also detailed all needed packages below, so you don't need to read it at all, unless you run into problems or you'll have additional questions.
+依據您是使用Windows、Linux或macOS，您將需要滿足不同的需求。 參考文件為&#8203;**[.NET需求套件](https://docs.microsoft.com/dotnet/core/install)**&#8203;，但為了簡單起見，我們也在下方列出了一切所需，這樣您就不必閱讀整份文件，除非您遇到了問題或有額外需求。
 
-若您已安裝並使用了其他第三方軟體，一些（甚至全部）相依性套件已存在於您的作業系統上，是很正常的。 Still, that doesn't need to be the case, so you should run appropriate installer for your OS - without those dependencies ASF won't launch at all, and you'll barely get any useful information for telling you what's wrong.
+若您已安裝並使用了其他第三方軟體，一些（甚至全部）相依性套件已存在於您的作業系統上，是很正常的。 不過，這種情形並非總是發生，導致您需要在您的作業系統中執行相應的安裝程式⸺沒有這些相依套件的話，ASF將會完全無法啟動，且您在這種情形下也基本不會看到任何有用的錯誤資訊。
 
-請注意，您不需要特地為特定作業系統的組建版本做其他任何事情，特別是.NET SDK的安裝或執行環境，因為它們已包含於作業系統套件中。 You need only .NET prerequisites (dependencies) to run .NET runtime included in ASF - so only the things that we specify below, without any other additions.
+請注意，您不需要特地為特定作業系統的組建版本做其他任何事情，特別是.NET SDK的安裝或執行環境，因為它們已包含於作業系統套件中。 您只需要安裝.NET需求套件（相依套件），使ASF自帶的.NET執行環境能執行即可⸺僅需安裝下列指定的內容，不需安裝其他東西。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**&#8203;：
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit or **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
-- 強烈建議您，務必確保已安裝所有的Windows更新。 若您尚未啟用自動更新，您最少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/zh-tw/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;及&#8203;**[KB2999226](https://support.microsoft.com/zh-tw/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但有可能還需要安裝更多更新。 You don't need to worry about that if your Windows is up-to-date, or at least recent enough.
+- **[&#8203;Microsoft Visual C++可轉散發套件更新](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)**&#8203;（64位元組使用&#8203;**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**&#8203;、32位元組使用&#8203;**[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**&#8203;、64位元組ARM使用&#8203;**[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**&#8203;）
+- 強烈建議您，務必確保已安裝所有的Windows更新。 若您尚未啟用自動更新，您最少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/zh-tw/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;及&#8203;**[KB2999226](https://support.microsoft.com/zh-tw/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但有可能還需要安裝更多更新。 若您的Windows已是最新版本，或足夠新版，則可跳過這項說明。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**&#8203;：
-套件名稱取決於您使用的Linux發行版本，我們列出了最常見的套件名稱。 您可以使用本機中的套件管理系統，為您的作業系統取得全部套件（例如適用於Debian的&#8203;`apt`&#8203;，或適用於CentOS的&#8203;`yum`&#8203;）。 Those are pretty standard libraries that should be available regardless of what distribution you're using, it's only a matter of finding out how they're called in your environment of choice.
+套件名稱取決於您使用的Linux發行版本，我們列出了最常見的套件名稱。 您可以使用本機中的套件管理系統，為您的作業系統取得全部套件（例如適用於Debian的&#8203;`apt`&#8203;，或適用於CentOS的&#8203;`yum`&#8203;）。 這些都是非常標準的函式庫，不論您使用哪種發行版本都應該有對應的可供使用，您只需要弄清楚它們在您的環境中叫什麼名稱。
 
 - `ca-certificates`&#8203;（用於建立HTTPS連線的標準可信賴的SSL憑證）
 - `libc6`&#8203;（&#8203;`libc`&#8203;）
 - `libgcc-s1`&#8203;（&#8203;`libgcc1`&#8203;、&#8203;`libgcc`&#8203;）
-- `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
+- `libicu`&#8203;（&#8203;`icu-libs`&#8203;，您的發行版本的最新版，例如&#8203;`libicu76`&#8203;）
 - `libgssapi-krb5-2`&#8203;（&#8203;`libkrb5-3`&#8203;、&#8203;`krb5-libs`&#8203;）
 - `libssl3`&#8203;（&#8203;`libssl`&#8203;、&#8203;`openssl-libs`&#8203;，您的發行版本的最新版，且至少為&#8203;`1.1.X`&#8203;版本）
 - `libstdc++6`&#8203;（&#8203;`libstdc++`&#8203;，&#8203;`5.0`&#8203;版本或更高）
 - `zlib1g`&#8203;（&#8203;`zlib`&#8203;）
 
-上述大多數套件應早已安裝於您的系統中。 For example, the minimal installation of Debian stable usually requires only `libicu76`.
+上述大多數套件應早已安裝於您的系統中。 舉例來說，Debian穩定版的最小安裝通常也只需再安裝&#8203;`libicu76`&#8203;即可。
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**&#8203;：
-- You don't need anything specifically, but you should have latest version of macOS installed, at least 12.0+
+- 您不必做額外的事情，但您仍應安裝最新版本的macOS，至少為12.0+版本
 
 ---
 
 ### 下載
 
-既然我們有了所有的相依性套件，那麼接下來就是下載&#8203;**[ASF最新版本](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;。 ASF有許多變體版本可供使用，但您應使用符合您作業系統及其架構的版本套件。 舉例來說，假設您使用&#8203;`64`&#8203;位元&#8203;`Win`&#8203;dows，那麼您需使用&#8203;`ASF-win-x64`&#8203;版本的套件。 欲取得關於可用變體的更多資訊，請參閱&#8203;**[相容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW)**&#8203;章節。 ASF is also able to run in the environments that we're not building OS-specific package for, such as **32-bit Windows**, but you'll need **[generic setup](#generic-setup)** for that.
+既然我們有了所有的相依性套件，那麼接下來就是下載&#8203;**[ASF最新版本](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;。 ASF有許多變體版本可供使用，但您應使用符合您作業系統及其架構的版本套件。 舉例來說，假設您使用&#8203;`64`&#8203;位元&#8203;`Win`&#8203;dows，那麼您需使用&#8203;`ASF-win-x64`&#8203;版本的套件。 欲取得關於可用變體的更多資訊，請參閱&#8203;**[相容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW)**&#8203;章節。 ASF也可以執行於沒有提供組建版本的環境中，例如&#8203;**32位元Windows**&#8203;，但您需要&#8203;**[安裝Generic版本](#安裝-generic-版本套件)**&#8203;。
 
 ![資源檔案](https://i.imgur.com/Ym2xPE5.png)
 
-下載完成後，請先解壓縮.zip檔至一個資料夾中。 If you require a specific tool for that, **[7-zip](https://www.7-zip.org)** will do, but all standard utilities like built-in Windows extraction or `unzip` from Linux/macOS should work without problems as well.
+下載完成後，請先解壓縮.zip檔至一個資料夾中。 若您需要特定的工具，&#8203;**[7-zip](https://www.7-zip.org)**&#8203;即可做到，不過使用任何標準工具（例如Windows內建的解壓縮，或Linux/macOS中的&#8203;`unzip`&#8203;工具）應該也沒有問題。
 
 Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - that's important. ASF includes auto-updates feature, which replaces its own files, and that will usually delete all old and unrelated files when upgrading, which in turn may lead to you losing anything unrelated you put into the ASF directory. If you have any extra scripts or files that you want to use with ASF, that's not a problem, create a dedicated folder for those, you can always put ASF in one folder deeper.
 
