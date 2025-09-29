@@ -66,16 +66,16 @@
 
 下載完成後，請先解壓縮.zip檔至一個資料夾中。 若您需要特定的工具，&#8203;**[7-zip](https://www.7-zip.org)**&#8203;即可做到，不過使用任何標準工具（例如Windows內建的解壓縮，或Linux/macOS中的&#8203;`unzip`&#8203;工具）應該也沒有問題。
 
-Be advised to unpack ASF to **its own directory** and not to any existing directory you're already using for something else - that's important. ASF includes auto-updates feature, which replaces its own files, and that will usually delete all old and unrelated files when upgrading, which in turn may lead to you losing anything unrelated you put into the ASF directory. If you have any extra scripts or files that you want to use with ASF, that's not a problem, create a dedicated folder for those, you can always put ASF in one folder deeper.
+請注意，務必將ASF解壓縮至&#8203;**獨立的資料夾中**&#8203;，不要解壓縮至有其它用途的資料夾⸺這非常重要。 ASF含有自動更新功能，也就是會取代自身的檔案，在升級時，通常會刪除舊的或不相關的檔案，會使得您在ASF資料夾中放置的任何的無關檔案遺失。 若您擁有與ASF相關的額外腳本或檔案，那也沒問題，您可以為其建立一個獨立資料夾，或是將ASF放在其子資料夾中。
 
-An example structure could look like this:
+一個檔案結構範例，看起來會像是這樣：
 
 ```text
-C:\ASF (where you put your own things)
-    ├── MyNotes.txt (optional)
-    ├── AsfMakeMeCoffeeScript.bat (optional)
-    ├── (...) (any other files of your choice, optional)
-    └── Core (dedicated to ASF only, where you extract the archive)
+C:\ASF（可存放您自己的東西）
+    ├── MyNotes.txt（選擇性）
+    ├── AsfMakeMeCoffeeScript.bat（選擇性）
+    ├── (...)（其餘您想存放的檔案，選擇性）
+    └── Core（ASF專用資料夾，也就是您解壓縮壓縮檔的地方）
          ├── ArchiSteamFarm(.exe)
          ├── config
          ├── logs
@@ -88,9 +88,9 @@ C:\ASF (where you put your own things)
 
 ### 組態設定
 
-現在只剩最後一步：組態設定。 ASF works with concept of "bots", each bot is usually a single Steam account that you'd like to use inside ASF. You can declare as many bots as you'd like, but for the starter we'll focus on just one of them - usually your main account. ASF also has non-bot configuration files, the most important one is global configuration file, which affects all bots in the instance.
+現在只剩最後一步：組態設定。 ASF基於「Bot」的概念運作，每個Bot對應了您要在ASF中使用的每個Steam帳號。 您可以定義任意數量的Bot，但對於初學者而言，我們將專注於單一一個⸺通常是您的主要帳號。 ASF也擁有非Bot的設定檔，最重要的當屬全域設定檔，它會影響到實例中的所有Bot。
 
-The general rule of thumb is that **if you don't know, or don't understand some setting, you should leave it with its default value, without changing anything**. ASF offers countless ways to configure, customize and tweak almost all of its features, but like mentioned above, trying to understand it right off the bat is a rabbit hole that may quickly drag you into severe confusion, if not **[straight into the abyss](https://www.youtube.com/watch?v=KK3KXAECte4)**. Instead, we recommend to have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki, while changing **one thing at a time**.
+建議您，&#8203;**如果不清楚、或不了解某個設定，最好維持預設值，不要隨意修改**&#8203;。 ASF offers countless ways to configure, customize and tweak almost all of its features, but like mentioned above, trying to understand it right off the bat is a rabbit hole that may quickly drag you into severe confusion, if not **[straight into the abyss](https://www.youtube.com/watch?v=KK3KXAECte4)**. Instead, we recommend to have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki, while changing **one thing at a time**.
 
 ASF configuration can be done in several ways - through our built-in ASF-ui frontend, a standalone web config generator, or manually. 這在&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節中有深入的解釋，若您想要取得更多詳細資訊，請參閱此部分。 We'll use standalone web config generator as a starting point, because it works even if for some reason ASF-ui fails to start or work correctly.
 
