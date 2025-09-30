@@ -90,81 +90,81 @@ C:\ASF（可存放您自己的東西）
 
 現在只剩最後一步：組態設定。 ASF基於「Bot」的概念運作，每個Bot對應了您要在ASF中使用的每個Steam帳號。 您可以定義任意數量的Bot，但對於初學者而言，我們將專注於單一一個⸺通常是您的主要帳號。 ASF也擁有非Bot的設定檔，最重要的當屬全域設定檔，它會影響到實例中的所有Bot。
 
-建議您，&#8203;**如果不清楚、或不了解某個設定，最好維持預設值，不要隨意修改**&#8203;。 ASF offers countless ways to configure, customize and tweak almost all of its features, but like mentioned above, trying to understand it right off the bat is a rabbit hole that may quickly drag you into severe confusion, if not **[straight into the abyss](https://www.youtube.com/watch?v=KK3KXAECte4)**. Instead, we recommend to have a working example first, and only then start digging into additional options, with the help of **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** page on the wiki, while changing **one thing at a time**.
+建議您，&#8203;**如果不清楚、或不了解某個設定，最好維持預設值，不要隨意修改**&#8203;。 ASF提供了多種方式來設定、自訂及調整幾乎所有的功能，但如同前面所提到的，貿然嘗試理解其所有功能可能會讓你陷入困境，甚至&#8203;**[墜入深淵](https://www.youtube.com/watch?v=KK3KXAECte4)**&#8203;。 我們建議您先擁有正常運作的ASF，然後再探索額外的功能。可以參考Wiki上的&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;頁面，且&#8203;**一次只改一個功能**&#8203;。
 
-ASF configuration can be done in several ways - through our built-in ASF-ui frontend, a standalone web config generator, or manually. 這在&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節中有深入的解釋，若您想要取得更多詳細資訊，請參閱此部分。 We'll use standalone web config generator as a starting point, because it works even if for some reason ASF-ui fails to start or work correctly.
+ASF可以由不同方式設定⸺透過內建的ASF-ui前端、獨立的設定檔生成器網頁工具，或手動設定。 這在&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節中有深入的解釋，若您想要取得更多詳細資訊，請參閱此部分。 我們將從獨立的設定檔生成器網頁工具開始，因為萬一ASF-ui啟動失敗，它仍能使用。
 
-Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser. We recommend Chrome or Firefox, but it should not matter as long as your browser works for everything else.
+使用您偏好的瀏覽器前往我們的&#8203;**[設定檔生成器網頁工具](https://justarchinet.github.io/ASF-WebConfigGenerator)**&#8203;頁面（別忘了在左上角選擇繁體中文）。 我們建議您使用Chrome或Firefox，但其它任何能正常瀏覽網頁的瀏覽器也可以。
 
 開啟頁面後，切換到「Bot」分頁。 您應該會看見類似於下圖的頁面：
 
 ![Bot 分頁](https://i.imgur.com/aF3k8Rg.png)
 
-如果您剛剛下載的ASF版本低於設定檔生成器的預設值，只需在下拉式選單中選擇您的ASF版本。 This can (rarely) happen, as the config generator can be used for generating configs to newer (pre-release) ASF versions that weren't marked as stable yet. You've downloaded latest stable release of ASF that is verified to work reliably, so it might be a bit older than the absolute cutting edge version, which is totally not suitable for the first-time use.
+如果您剛剛下載的ASF版本低於設定檔生成器的預設值，只需在下拉式選單中選擇您的ASF版本。 這種（罕見）情形會在設定檔生成器用於尚未標示為穩定版的更新版本（預覽版）ASF時發生。 您下載了最新的穩定版本ASF，已被驗證能夠可靠的運作，因此它可能比最新的開發版本略舊，但對於新手而言，最新的預覽版並不適合使用。
 
-Start from **putting name for your bot** into the field highlighted as red, called `Name`. 您可以使用任何名稱，例如您的暱稱、帳號名稱、一串數字或是任何其他文字。 其中只有一個您無法使用的名稱，&#8203;`ASF`&#8203;，因為這個關鍵字是為全域設定檔保留的。 除此之外，Bot的名稱不能以一個點作為開頭（ASF會略過那些檔案）。 We also recommend that you avoid using spaces, you can use `_` as a word separator if needed - not a strict requirement, but you'll have hard time using ASF commands otherwise.
+首先在紅色高亮&#8203;`Name`&#8203;欄位中填入&#8203;**您的Bot的名稱**&#8203;。 您可以使用任何名稱，例如您的暱稱、帳號名稱、一串數字或是任何其他文字。 其中只有一個您無法使用的名稱，&#8203;`ASF`&#8203;，因為這個關鍵字是為全域設定檔保留的。 除此之外，Bot的名稱不能以一個點作為開頭（ASF會略過那些檔案）。 我們還建議您避免使用空格，如果需要，您可以使用底線&#8203;`_`&#8203;作為單字的分隔符號⸺這非強制性的，但若您使用了空格，您可能會在使用ASF指令時遭遇困難。</p>
 
-Bot name decided? Great, in the next step, **change `Enabled` switch to be on**, that one defines whether your bot is supposed to be started by ASF automatically after launch (of the program). Not doing that will cause ASF to state that your bot is disabled in the configuration file, and it'll wait for your input to start it, which is not what we want to be doing in this example.
+確定Bot的名稱了嗎？ 非常好。在下一步中，&#8203;**更改&#8203;`Enabled`&#8203;開關至「勾」**&#8203;，該選項會決定您的Bot是否會在ASF程式啟動後自動執行。 如果不啟用，會使得ASF認為設定檔中您的Bot被停用，且需要您的指令才能啟動，在本範例中，這並不是我們要的效果。
 
-Now, there are two sensitive properties coming up next: `SteamLogin` and `SteamPassword`. You can make another decision here - either you can put your Steam login details in those two properties, or you can decide against doing that, leaving them empty.
+現在，來處理兩個敏感屬性：&#8203;`SteamLogin`&#8203;與&#8203;`SteamPassword`&#8203;。 您這裡可以再次做出自己的判斷⸺您可以在這兩個屬性中填入您的Steam登入資訊，或是留空。
 
-ASF需要您的登入憑證，因為它是透過內建的Steam用戶端來實現的，且需要跟您自己使用的用戶端相同的登入資訊。 Your login credentials are not saved anywhere but on your PC in ASF `config` directory only (once you download the generated config). Our web config generator is client-based application which means that everything you're doing inside our standalone web config-generator website is running locally in your browser to generate valid ASF configs, without details you're inputting ever leaving your PC in the first place, so there is no need to worry about any possible sensitive data leak. Still, if you for whatever reason don't want to put your credentials there, we understand that, and you can put them manually later in generated files, or omit them entirely and operate without them.
+ASF需要您的登入憑證，因為它是透過內建的Steam用戶端來實現的，且需要跟您自己使用的用戶端相同的登入資訊。 您的登入憑證只會儲存於您電腦中ASF的&#8203;`config`&#8203;資料夾中（在您下載生成好的設定檔後）。 我們的設定檔生成器網頁工具是執行於用戶端的應用程式，這代表您在該頁面上的任何操作或行為，都只會在您的本機瀏覽器中執行，包含生成可用的ASF設定檔，您輸入的資訊不會被傳送至他處，因此您無須擔心任何敏感性資料會洩漏。 以防萬一您還是不想要輸入您的憑證（我們可以理解這點），您可以在稍後手動填入已生成完畢的設定檔中，或是完全忽略這兩個屬性，並在留白的情形下操作。
 
-If you decide to input your credentials, ASF will be able to automatically log in during startup, which together with optional 2FA will effectively allow you to just double-click the program to run everything. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. It's up to you which way you prefer more, and you can also find additional information in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section, as usual.
+如果您決定輸入您的憑證，ASF將能在啟動過程中自動登入，並結合選擇性的雙重驗證功能，使您能夠按兩下執行程式就能完成一切。 若您決定省略它們，那麼ASF將會在需要時&#8203;**詢問您**&#8203;所需資訊⸺這樣系統不會存有這些資訊，但顯然，如果您在被詢問時仍不提供，則ASF將無法運作。 使用何種方式取決於您，與平時一樣，您可以在&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節中找到更多資訊。
 
-As a side note, you can also decide to leave just one field empty, such as `SteamPassword`. ASF will then be able to use your login automatically, but will still ask for password if needed (similar to Steam Client). If by any chance you're using 4-digit parental pin to unlock your account, we also recommend to put it inside `SteamParentalPin` box, although also in this case you can just leave this empty, and instead observe how weak that protection is, because ASF can also "crack" it itself within mere seconds after logging in. Oops.
+順道一提，您也可以只留空一個欄位，例如&#8203;`SteamPassword&#8203;`。 之後ASF就可以自動使用您的登入資訊，但仍會在需要時向您詢問密碼（與Steam用戶端行為相似）。 如果您需要使用4位數的家庭監護PIN碼來解鎖您的帳號，我們也建議將其填入&#8203;`SteamParentalPin&#8203;`欄位。當然您也可以直接留空就好，順便見證這種保護機制究竟多麼脆弱，因為ASF可以在登入後的數秒內直接「破解」它。 哎喲喂呀！
 
-After following with everything above, so once again, **bot name**, **enabled switch**, and **login credentials** , your web page will now look similar to the one below:
+完成上述所有步驟後⸺再說一次，&#8203;**Bot名稱**&#8203;、&#8203;**啟用開關**&#8203;，以及&#8203;**登入憑證**&#8203;⸺您的頁面應該會與下面類似：
 
 ![Bot 分頁 2](https://i.imgur.com/yf54Ouc.png)
 
-現在您可以點擊「下載」按鈕，設定檔生成器會生成一個名為您剛才輸入的名稱的&#8203;`.json`&#8203;檔。 Save that file into `config` directory which is located in the folder inside which you've extracted the zip file in the previous step.
+現在您可以點擊「下載」按鈕，設定檔生成器會生成一個名為您剛才輸入的名稱的&#8203;`.json`&#8203;檔。 將該檔案儲存至&#8203;`config`&#8203;資料夾中，位於您上個步驟中解壓縮.zip檔案所得到的資料夾中。
 
-恭喜！ 您剛剛完成了最基本的ASF Bot組態設定。 There's a lot more to discover, but for now this is everything that you need.
+恭喜！ 您剛剛完成了最基本的ASF Bot組態設定。 還有許許多多功能等待您去發現，但現在這就是您需要的一切。
 
 ---
 
 ### 執行 ASF
 
-I know you've been waiting for this moment, and we can't hold you longer, as you're now ready to launch the program for the first time. 只需雙擊ASF資料夾中的&#8203;`ArchiSteamFarm`&#8203;二進制執行檔即可。 您也可以使用控制台來開啟它。
+我知道您一直都在等這一刻的到來，我也不應該再讓您等下去了，因為您已經準備好第一次啟動程式了。 只需點兩下ASF資料夾中的&#8203;`ArchiSteamFarm`&#8203;二進制執行檔即可。 您也可以使用控制台來開啟它。
 
-Now would be a good time to review our **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section if you're concerned about stuff that ASF is programmed to do, especially actions that it'll take in your name, such as joining our Steam group by default. You can always disable selected functionalities later on if you won't like them, ASF simply comes with sensible defaults, and we had to make some decision about general use that applies to the majority of our userbase, as well as our own view on the program in its principle.
+如果您會擔心ASF會做哪些事情，特別是它會以您的身分來執行何種操作，例如預設會加入我們的Steam群組，現在您正是您查看我們的&#8203;**[遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-TW)**&#8203;章節的好時機。 若您不喜歡，隨時都可以停用特定的功能：ASF擁有精心設計過的預設設定，我們需要依據多數使用者的普遍需求，以及我們自身對程式的一般性的原則，做出相應的設定。
 
-Assuming everything went well, which mostly considers installing all required dependencies in the first step, and configuring ASF in the third one, ASF should launch properly, discover your first bot, and attempt to log in:
+假設一切順利，特別是在第一個步驟中安裝所需的相依套件，及第三個步驟中的輸入設定，ASF應該會正確地啟動、自動偵測到您的第一個Bot，並嘗試登入：
 
 ![ASF](https://i.imgur.com/u5hrSFz.png)
 
-ASF will most likely still require one more detail from you - 2FA to access the account (unless you disabled SteamGuard completely, then no). Simply follow the instructions on the screen, you can provide code from authenticator/e-mail, or accept the confirmation in the mobile app.
+ASF很可能還需要您提供更多資訊⸺雙重驗證代碼，以存取您的帳號（除非您完全停用了Steam Guard）。 您只需依照畫面中的指示，提供來自驗證器或電子郵件的代碼，或在行動裝置應用程式中接受登入即可。
 
-Something went wrong?
+出錯了嗎？
 
-#### ASF doesn't start at all, no console window
+#### ASF 根本沒有啟動，沒有控制台視窗
 
-Either you're missing .NET prerequisites, or you've downloaded incorrect variant of ASF for your machine. If you don't know what's wrong, check our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#asf-doesnt-start-the-program-window-closes-immediately)** for a possible way to find out exact problem, and if you're still stuck, reach for our **[support](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**.
+您要嘛是缺少了.NET需求套件，要嘛是下載了不符合您設備的ASF版本。 如果您不知道哪裡有問題，可以試著在&#8203;**[常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW#無法開啟-asf程式視窗會立刻關閉)**&#8203;中找到對應的狀況；若您仍無法解決此問題，可以在我們的&#8203;**[支援站](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**&#8203;中尋求協助。
 
-#### No bots defined
+#### 沒有已定義的 Bot
 
-You didn't put generated config into the `config` directory. Some other common mistakes in this step might include manually changing extension from `.json` e.g. to `.txt`, and some operating systems (e.g. Windows) like to hide common extensions by default, so ensure your file is in appropriate place and also with appropriate name.
+您沒有將已生成的設定檔放入&#8203;`config`&#8203;資料夾中。 該步驟其餘常見的錯誤還有：手動把副檔名從&#8203;`.json`&#8203;更改為&#8203;`.txt`&#8203;等。部分作業系統（例如Windows）預設會隱藏常見的附檔名，您需要確保您的檔案位於正確的位置，也擁有正確的名稱。
 
-#### Not starting this bot because it's disabled in configuration file
+#### 這個 Bot 將不會啟動，因為它在設定檔中被停用
 
-You forgot to flip the `Enabled` switch which tells ASF to start your bot automatically. Unless that was your intention of course, but then you should already know how to execute commands, simply `start` your bot after that message.
+您忘記將&#8203;`Enabled`&#8203;開關打開了，這個選項會告訴ASF是否自動啟動您的Bot。 當然，除非您本來就希望如此。如果是這種情形，則您應該已經知道如何執行指令，在看到這個訊息後直接執行&#8203;`start`&#8203;即可。
 
-#### `InvalidPassword`
+#### `InvalidPassword（無效的密碼）`
 
-Your login credentials are most likely wrong. Check your `SteamLogin` and `SteamPassword` in the generated config, if they're wrong, correct them by going back to the configuration step. If you're still having issues, try to use the same login credentials in your own Steam client - you should also fail to log in, and perhaps you'll get more information on what's wrong this way.
+您的登入憑證很大的機率是錯誤的。 在已生成的設定檔中檢查您的&#8203;`SteamLogin`&#8203;與&#8203;`SteamPassword`&#8203;，如果出錯了，請回到設定步驟來更正它們。 若仍有問題，請嘗試在您自己的Steam用戶端中使用相同的憑證登入⸺應該也會失敗，且您有機會看到更具體的出錯原因。
 
-#### All good?
+#### 一切正常？
 
-After passing through initial login gate, assuming your details are correct, you'll successfully log in, and ASF will start farming using default settings that you didn't touch as of now:
+如果您輸入的資訊都正確，在經過登入驗證後，您將會成功登入，ASF會以您尚未更改的預設設定開始掛卡：
 
 ![ASF 2](https://i.imgur.com/Cb7DBl4.png)
 
-這代表ASF現在已成功地在您的帳號上運作，您可以將程式最小化，然後去做其他事情。 Go ahead, you deserved it, maybe refill that drink of your choice at least!
+這代表ASF現在已成功地在您的帳號上運作，您可以將程式最小化，然後去做其他事情。 不妨再去倒杯飲料，享受片刻放鬆再回來。
 
-Farming cards is a subject for another lengthy article like this, but in principle: after enough of time (depending on **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**), you'll see Steam trading cards slowly being dropped. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then ASF will state that there is nothing to do, as stated in our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-asf)**, which answers the most common question people have at this point, wondering why despite owning whopping 14 games on their account, ASF claims there's nothing to do - no, it's not a bug.
+掛卡是個需要單開一頁來深入討論的話題，但一般來說，在經過足夠的時間後（取決於&#8203;**[效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-TW)**&#8203;），您會看到Steam交換卡片逐漸掉落。 當然，這件事要發生的前提是，您需要有可以掛卡的遊戲，在您的&#8203;**[徽章頁面](https://steamcommunity.com/my/badges)**&#8203;中會顯示「還有X張卡片會掉落」；如果沒有可供掛卡的遊戲，ASF將不做任何事情，如&#8203;**[常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW#什麼是-asf)**&#8203;中所述。
 
-我們最基本的新手上路指南到此結束。 Like in every RPG game, you've finished the tutorial, and we're leaving you whole ASF world to explore now. For example you can now decide whether you want to configure ASF further, or let it do its job in default settings. We'll cover a few more basic details if you'd like to read a bit more, then leave you entire wiki for discovery.
+我們最基本的新手上路指南到此結束。 像每個RPG遊戲一樣，您已完成了新手教學，而我們為您準備了整個ASF世界來探索。 舉例來說，您現在可以決定要進一步設定ASF，或是讓ASF以預設設定運作。 若您想要了解更多資訊，我們將會介紹更多基本細節，然後您可以自己探索整個Wiki。
 
 ---
 
@@ -174,28 +174,28 @@ Farming cards is a subject for another lengthy article like this, but in princip
 
 ASF支援一個帳號以上的同時掛卡，這也是它的主要功能。 您可以透過生成更多Bot設定檔來增加更多帳號，方法跟您幾分鐘前產生的第一個設定檔完全相同。 您只需要確保兩件事：
 
-- Unique bot name, if you already have your first bot named `MainAccount`, you can't have another one with the same name.
-- Valid login details, such as `SteamLogin`, `SteamPassword` and `SteamParentalCode` (if you've decided to fill them)
+- 唯一的Bot名稱，假如您的第一個Bot叫做「&#8203;`MainAccount`&#8203;」，您就不能擁有另一個跟它名稱一樣的Bot。
+- 有效的登入資訊，例如&#8203;`SteamLogin`&#8203;、&#8203;`SteamPassword`&#8203;及&#8203;`SteamParentalCode`&#8203;（如果您決定填入它們）
 
-也就是說，就是再次回到組態設定的部分，然後做完全一樣的事情，只不過這次要填入您第二或是第三個帳號的資訊。 Remember to use unique names for all of your bots, to not overwrite existing configs.
+也就是說，就是再次回到組態設定的部分，然後做完全一樣的事情，只不過這次要填入您第二或是第三個帳號的資訊。 別忘了您的每個Bot的名稱都需要是獨一無二的，避免覆蓋掉已有的設定檔。
 
 ---
 
 #### 修改設定
 
-In our standalone web config-generator, you change existing settings in exactly the same way - by generating a new config file. Click on "toggle advanced settings" and see what is there for you to discover. In this example, we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when ASF is farming, instead of showing actual game.
+在我們的獨立設定檔生成器網頁工具，修改現有設定的方式完全相同⸺生成一個新的設定檔。 點擊「開啟／關閉進階設定」，查看有哪些可供調整的設定。 在本範例中，我們會修改&#8203;`CustomGamePlayedWhileFarming`&#8203;選項，這個選項可以使ASF在掛卡時顯示自訂名稱，而不是實際上的遊戲名稱。
 
-Let's analyze this a bit first. If you run ASF and start farming, in default settings you'll see that your Steam account is in-game now:
+讓我們先簡單分析一下。 如果您執行了ASF並開始掛卡，在預設情形下，您會看到您的Steam帳號正在遊戲中：
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-That makes sense, after all ASF just told the Steam platform that we're playing the game, we need cards from it, right? But hey, we can customize this! Toggle advanced settings if you haven't done in yet, then find `CustomGamePlayedWhileFarming`. Simply put any custom text that you want to display there, such as "Idling cards":
+這很合理，因為ASF告訴了Steam平台我們正在玩這款遊戲，因為我們需要它的交換卡片，對吧？ 但我們可以自訂這個！ 按一下「開啟／關閉進階設定」（若您還沒開啟），然後找到&#8203;`CustomGamePlayedWhileFarming`&#8203;。 在這裡輸入任何您想要顯示的文字，例如「Idling cards」（正在掛卡）：
 
 ![Bot 分頁 3](https://i.imgur.com/gHqdEqb.png)
 
-現在跟之前一樣下載新的設定檔，然後用新的設定檔&#8203;**取代**&#8203;舊的。 You can also delete your old config file and put the new one in its place of course.
+現在跟之前一樣下載新的設定檔，然後用新的設定檔&#8203;**取代**&#8203;舊的。 當然，您也可以先刪除舊的設定檔，然後再放置新的。
 
-ASF is pretty smart and it should notice that you've changed the config, which it should then automatically pick up and apply, without a program restart. If by any chance that didn't happen, you can simply restart the program to ensure your new config is picked up. After doing that, you should notice that ASF now displays your custom text in the previous place:
+ASF足夠聰明，它應當會注意到您修改了設定，然後自動讀取並套用新的設定，不需要重新啟動程式。 萬一沒有自動套用新設定，您只要直接重新啟動程式來載入您的新設定即可。 完成後，您應該會看到ASF在剛剛提到的地方顯示您自訂的文字：
 
 ![Steam 2](https://i.imgur.com/vZg0G8P.png)
 
@@ -207,13 +207,13 @@ ASF is pretty smart and it should notice that you've changed the config, which i
 
 #### 使用 ASF-ui
 
-As we mentioned before, ASF is a console app and doesn't launch a graphical user interface by default. 但是，我們也積極開發使用IPC介面的&#8203;**[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW#ASF-ui)**&#8203;前端，它能夠存取各種ASF功能，是個非常方便的使用者友好方式。
+正如我們剛剛所提到的，ASF是一個控制台應用程式，預設情形下不會啟動圖形化的使用者介面。 但是，我們也積極開發使用IPC介面的&#8203;**[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW#ASF-ui)**&#8203;前端，它能夠存取各種ASF功能，是個非常方便的使用者友好方式。
 
-In order to use ASF-ui, you need to have `IPC` enabled, which is the default option, so unless you manually disabled it, it's already active. 啟動ASF之後，您應該能夠看到它自動成功開啟IPC介面的訊息：
+要使用ASF-ui，您需要擁有啟用的&#8203;`IPC`&#8203;，這是ASF預設開啟的，所以直到您手動停用它，都會保持啟用。 啟動ASF之後，您應該能夠看到它自動成功開啟IPC介面的訊息：
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-IPC, in a nutshell, is built-in ASF's web server that starts locally on your machine, allowing you to interact with it using your favourite web browser. Assuming that it started correctly, you can access ASF's IPC interface by clicking **[this](http://localhost:1242)** link, as long as ASF is running, from the same machine. 您可以使用ASF-ui來進行各種操作，例如直接編輯設定檔，或是傳送&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。 您可以隨意瀏覽它，來發現ASF-ui的全部功能。
+簡單來說，IPC是ASF內建的網頁伺服器，執行於您的本機設備中，使您能夠透過偏好的瀏覽器來與之互動。 假設IPC正常啟動，您就可以在與執行ASF相同的設備上，透過點擊&#8203;**[這個連結](http://localhost:1242)**&#8203;，來存取ASF的IPC介面。 您可以使用ASF-ui來進行各種操作，例如直接編輯設定檔，或是傳送&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。 您可以隨意瀏覽它，來發現ASF-ui的全部功能。
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -221,41 +221,41 @@ IPC, in a nutshell, is built-in ASF's web server that starts locally on your mac
 
 ### 總結
 
-您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 If you followed our entire guide, then you also managed to tweak ASF through our ASF-ui interface and started discovering its functionalities. This concludes our tutorial, but we're leaving you with some additional pointers to stuff that you may be interested in, "side quests", if you insist:
+您已成功設定了ASF，讓它使用您的Steam帳號，並依據您的喜好進行了客製化。 若您按照我們的整個指南進行操作，那麼您應已成功透過ASF-ui介面來調整ASF，並已開始探索更多功能了。 本教學到此結束，但我們也想向您推薦一下其他內容（也可以稱為「支線任務」），如果您願意的話：
 
-- Our **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** section will explain to you  what **all** those different settings you've seen actually do, and what else ASF can offer to you. Just remember to hydrate properly while reading, you've been warned.
-- If you've stumbled upon some issue or you have some generic question, consider our **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, which should cover all, or at least a vast majority of questions and issues that you may have.
-- 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。 Use the sidebar on the right to pick the subject that interests you.
-- And finally, if you found out our program to be useful for you and you appreciate the massive amount of work that was put into it, you can also consider a small **[donation](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** to our cause. ASF is labor of love, we've been working hard in our free time for the last 10+ years to make this experience possible for you, and we're very proud of it - even $1 is highly appreciated and shows that you care. In any case, have lots of fun!
+- 我們的&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節會詳細解釋您看到的&#8203;**各種**&#8203;設定的實際功能，以及ASF還可以提供您哪些功能。 別忘了在閱讀時適當地補充水分，我們已經提醒過您了。
+- 如果您遇到問題或有疑問，請參考我們的&#8203;**[常見問題](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-zh-TW)**&#8203;，它應該涵蓋了所有，或至少絕大多數您可能會遇到的問題。
+- 如果您想了解關於ASF的一切資訊，及它如何讓您的掛卡事半功倍，請閱讀&#8203;**[ASF Wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-zh-TW)**&#8203;的剩餘部分。 使用右方的側邊欄來挑選您感興趣的主題。
+- 最後，若您覺得我們的程式對您有幫助，且感謝我們這份經大量努力的成果，也可以考慮&#8203;**[贊助我們](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)**&#8203;。 我們為愛發電，這才有了ASF。在過去的10多年裡，我們一直利用空閒時間努力開發，為您帶來更進一步的體驗，我們對此感到非常自豪⸺即使是如$1美元的小額贊助，也會讓我們倍感珍惜，這代表了您的支持與關心。 無論如何，祝您使用愉快！
 
 ---
 
 ## 安裝 Generic 版本套件
 
-This appendix is for advanced users that want to set up ASF to run in **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#generic)** variant. While being more troublesome in usage than **[OS-specific variants](#os-specific-setup)**, it also comes with additional benefits.
+本篇附錄是針對那些想要執行&#8203;**[Generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW#generic)**&#8203;版本的ASF進階使用者所準備的。 雖然比起&#8203;**[適用於特定作業系統的版本](#適用於您的作業系統的設定)**&#8203;使用起來更加麻煩，但這也讓它擁有了其他的優點。
 
-You want to use `generic` variant mainly when:
-- You're using OS that we don't build OS-specific package for (such as 32-bit Windows)
-- You already have .NET Runtime/SDK, or want to install and use one
-- You want to minimize ASF structure size and memory footprint by handling runtime requirements yourself
-- You want to use a custom **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** which requires a `generic` setup of ASF to run properly (due to missing native dependencies)
+您可能會在擁有下列情形時使用&#8203;`Generic`&#8203;版本：
+- 我們準備的套件的組建版本，沒有一種適用於您的作業系統（例如32位元Windows）
+- 您已安裝.NET執行環境／SDK，或者打算安裝它們
+- 您想自行管理執行環境需求，來最小化ASF的結構大小及記憶體使用量
+- 您想要使用自訂&#8203;**[外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**&#8203;，且它需要Generic版本的ASF才能正常運作（因為缺少原生相依套件）
 
-Of course, you can use it also in any other scenario you want, but the above make the most sense.
+當然，您也可以在任何情境中使用它，但上述是您最有可能用到的時機。
 
-However, keep in mind that generic setup comes with a twist - **you** are in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated, or broken, ASF simply won't work. This is why we totally don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches ASF requirements and can run ASF, as opposed to **us** ensuring that our .NET runtime bundled with ASF can do so.
+但請注意，Generic安裝方式需要額外注意⸺在這種情形下，&#8203;**您**&#8203;必須負責管理.NET執行環境。 這代表只要您的.NET SDK（執行環境）無法使用、過舊或損毀，ASF就會無法運作。 這就是為什麼我們完全不建議普通使用者使用這個版本的原因，因為現在您需要確保您的.NET SDK（執行環境）與ASF的要求相符，並能執行ASF，而不是使用&#8203;**我們**&#8203;驗證過的ASF自帶的.NET執行環境。
 
-For `generic` package, you can follow entire OS-specific guide above, with only two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of downloading and having OS-specific `ArchiSteamFarm(.exe)` executable file, you'll now download and have a generic `ArchiSteamFarm.dll` binary only. 而其他步驟都是完全相同的。
+對於&#8203;`Generic`&#8203;套件，您需要參考上述適用於您的作業系統的安裝指南，但僅有兩處微小的差別。 除了安裝.NET需求套件外，您還需要安裝.NET SDK，且不要下載特定作業系統的&#8203;`ArchiSteamFarm(.exe)`&#8203;執行檔，而是使用&#8203;`ArchiSteamFarm.dll`&#8203;二進制檔案。 而其他步驟都是完全相同的。
 
 增加了額外步驟之後：
 - 安裝&#8203;**[.NET需求套件](#net-需求套件)**&#8203;。
 - 安裝適合您的作業系統的&#8203;**[.NET SDK](https://www.microsoft.com/net/download)**&#8203;（或至少安裝ASP.NET Core及.NET執行環境）。 大部分情形下您會需要一個安裝程式。 如果您不知道要安裝.NET Core的哪一個版本，請參閱&#8203;**[執行環境需求](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW#執行環境需求)**&#8203;。
 - 在&#8203;**[ASF發布頁面](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;下載&#8203;`Generic`&#8203;版本變體。
 - 將壓縮檔解壓縮至一個新資料夾中。
-- **[Configure ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, in exactly the same way as described above.
+- **[設定ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**&#8203;，方式與上述內容完全相同。
 - 透過輔助腳本或是手動在Shell中執行&#8203;`dotnet /路徑/至/ArchiSteamFarm.dll`&#8203;指令來啟動ASF。
 
-Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere.
+ASF的Generic版本不包含特定系統的二進制檔案，這也是它被稱作&#8203;`Generic`&#8203;的原因⸺它能跨平台使用，並於任何地方執行。
 
-This is why we've bundled it with helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS), which are located next to `ArchiSteamFarm.dll` binary. You can use those if you don't want to execute `dotnet` command manually.
+這也是為什麼我們要將輔助腳本（例如用於Windows的&#8203;`ArchiSteamFarm.cmd`&#8203;，以及用於Linux／macOS的&#8203;`ArchiSteamFarm.sh`&#8203;），附隨至&#8203;`ArchiSteamFarm.dll`&#8203;二進制檔案旁。 若您不想手動執行&#8203;`dotnet`&#8203;指令，就可以使用輔助腳本。
 
-Obviously, helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. They're also entirely optional to use, you can always `dotnet /path/to/ArchiSteamFarm.dll` manually if you'd like to, as under the hood with some extra tweaks, that's exactly what those scripts are doing anyway.
+當然，如果您沒有安裝.NET SDK，或您的&#8203;`PATH`&#8203;中沒有可用的&#8203;`dotnet`&#8203;執行檔，則輔助腳本會無法運作。 這些腳本用與不用取決於個人，您也可以手動執行&#8203;`dotnet /path/to/ArchiSteamFarm.dll`&#8203;命令，這些腳本就是在做這件事情，只不過對這個命令做了些額外的調整。
