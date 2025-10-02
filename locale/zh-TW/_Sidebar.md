@@ -21,12 +21,12 @@
 * **[📢 指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**
 * **[🛠️ 相容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW)**
 * **[🔧 組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**
-* **[🧩 Items Matcher 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ 效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Steam 親友同享](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🧩 Items Matcher 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW)**
+* **[📋 管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-TW)**
+* **[⏱️ 效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-TW)**
+* **[📡 遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-TW)**
+* **[👪 Steam 親友同享](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-zh-TW)**
+* **[🔄 交易](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-zh-TW)**
 
 
 ## 🧙 進階
@@ -40,7 +40,7 @@
 * **[🌐 在地化翻譯](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-zh-TW)**
 * **[📝 紀錄日誌](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-zh-TW)**
 * **[💾 低記憶體設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-zh-TW)**
-* **[🕵🏼‍♂️ 監控外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[🕵🏼‍♂️ 監控外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-zh-TW)**
 * **[🔌 外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-TW)**
 * **[🔐 安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**
 * **[🧩 Steam Token 輸出外掛程式](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-zh-TW)**
@@ -53,5 +53,5 @@
 * **[🏗️ 編譯](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-zh-TW)**
 * **[🤝 貢獻指南](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ 授權條款](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-zh-TW)**
-* **[🥷 外掛程式開發](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 外掛程式開發](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-zh-TW)**
 * **[🏭 發布週期](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-TW)**

@@ -21,12 +21,12 @@
 * **[📢 COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**
 * **[🛠️ COMPATIBILITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US)**
 * **[🔧 CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**
-* **[🧩 ITEMSMATCHERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 MANAGEMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ PERFORMANCE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 REMOTE COMMUNICASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 STEAM PPLZ SHARIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 TRADIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🧩 ITEMSMATCHERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-lol-US)**
+* **[📋 MANAGEMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-US)**
+* **[⏱️ PERFORMANCE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-lol-US)**
+* **[📡 REMOTE COMMUNICASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-lol-US)**
+* **[👪 STEAM PPLZ SHARIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-lol-US)**
+* **[🔄 TRADIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-lol-US)**
 
 
 ## 🧙 ADVANCD
