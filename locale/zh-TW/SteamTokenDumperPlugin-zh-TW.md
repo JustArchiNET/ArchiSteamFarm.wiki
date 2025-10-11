@@ -6,7 +6,7 @@
 
 ## 啟用外掛程式
 
-ASF在釋出時附帶了&#8203;`SteamTokenDumperPlugin`&#8203;外掛程式，但是外掛本身預設是停用的。 您可以將ASF全域設定屬性&#8203;`SteamTokenDumperPluginEnabled`&#8203;設定成&#8203;`true`&#8203;來啟用外掛程式，採用JSON語法：
+ASF在釋出時即附隨&#8203;`SteamTokenDumperPlugin`&#8203;外掛程式，但是外掛本身預設是停用的。 您可以將ASF全域設定屬性&#8203;`SteamTokenDumperPluginEnabled`&#8203;設定成&#8203;`true`&#8203;來啟用外掛程式，採用JSON語法：
 
 ```json
 {

@@ -99,7 +99,7 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 假設您擁有能夠正常使用的官方&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;（需要您的設備已有Root權限）：
 
 - 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
-- 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203; (for Zygisk)，並確保它能夠運作。
+- 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203;（為Zygisk安裝），並確保它能夠運作。
 - 安裝&#8203;**[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)**&#8203;的LSPosed模組，並在LSPosed的設定中啟用它。
 - 強制終止Steam應用程式，然後打開它，&#8203;**[一個含有擷取出的詳細資訊的視窗](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)**&#8203;應該會彈出，點擊複製。
 
