@@ -660,11 +660,11 @@ L'impostazione predefinita di ASF è basata sull'uso più comune del bot, con il
 
 ### `MachineName`
 
-Tipo `stringa` con valore predefinito `null`. ASF userà questa proprietà quando si accede alla rete di Steam, che può essere utilizzato per la personalizzazione per quanto riguarda come esattamente Steam visualizzerà macchina ASF e sessione, e. . quando si visualizzano dispositivi che sono attualmente collegati.
+Tipo `stringa` con valore predefinito `null`. ASF userà questa proprietà quando si accede alla rete di Steam, che può essere utilizzato per la personalizzazione per quanto riguarda come esattamente Steam visualizzerà macchina ASF e sessione, e. . quando si visualizzano dispositivi che sono attualmente connessi in **[qui](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF fornisce alcune variabili speciali che è possibile utilizzare opzionalmente nel testo. `{0}` sarà sostituito dal nome della macchina fornito dal tuo sistema operativo, `{1}` sarà sostituito dall'identificatore pubblico di ASF, mentre `{2}` sarà sostituita dalla versione di ASF.
 
-A meno che tu non sappia cosa stai facendo, dovresti tenerlo con il valore predefinito di `null`. In questo caso, ASF deciderà internamente circa il valore corretto, che è `{0} ({1}/{2})` a partire da oggi.
+A meno che tu non sappia cosa stai facendo, dovresti tenerlo con il valore predefinito di `null`. In questo caso, ASF deciderà internamente circa il valore corretto, che è `{0} ({1}/{2})` a partire da oggi. Tenete a mente che questo è solo un suggerimento che la rete di Steam può, o non può rispettare, in pieno.
 
 ---
 

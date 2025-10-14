@@ -660,11 +660,11 @@ Standard ASF inställning är baserad på den vanligaste användningen av botten
 
 ### `Maskinnamn`
 
-`sträng` typ med standardvärdet `null`. ASF kommer att använda den här egenskapen när du loggar in på Steam-nätverket, som kan användas för anpassning när det gäller exakt hur Steam kommer att visa ASF maskin och session, e. . när du visar enheter som för närvarande är inloggade.
+`sträng` typ med standardvärdet `null`. ASF kommer att använda den här egenskapen när du loggar in på Steam-nätverket, som kan användas för anpassning när det gäller exakt hur Steam kommer att visa ASF maskin och session, e. . när du visar enheter som är inloggade i **[här](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF innehåller några speciella variabler som du kan använda i din text. `{0}` kommer att ersättas av maskinnamn som anges av ditt operativsystem, `{1}` kommer att ersättas av ASF:s publika identifierare, medan `{2}` kommer att ersättas av ASF:s version.
 
-Om du inte vet vad du gör, bör du hålla det med standardvärdet `null`. I detta fall kommer ASF att besluta internt om rätt värde, vilket är `{0} ({1}/{2})` från och med idag.
+Om du inte vet vad du gör, bör du hålla det med standardvärdet `null`. I detta fall kommer ASF att besluta internt om rätt värde, vilket är `{0} ({1}/{2})` från och med idag. Tänk på att detta bara är ett förslag om att Steam-nätverket kan, eller inte, respektera till fullo.
 
 ---
 

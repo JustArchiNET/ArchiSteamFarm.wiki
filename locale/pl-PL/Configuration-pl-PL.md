@@ -660,11 +660,11 @@ Domyślne ustawienie ASF opiera się na najczęstszym użyciu bota, z wykorzysta
 
 ### `Nazwa maszyny`
 
-`string` typ z domyślną wartością `null`. ASF użyje tej właściwości podczas logowania do sieci Steam, który może być używany do dostosowywania w odniesieniu do tego, jak dokładnie Steam wyświetli maszynę ASF i sesję. . podczas wyświetlania aktualnie zalogowanych urządzeń.
+`string` typ z domyślną wartością `null`. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF dostarcza kilka zmiennych specjalnych, których możesz opcjonalnie użyć w swoim tekście. `{0}` zostanie zastąpiony nazwą maszyny podaną przez system operacyjny, `{1}` zostanie zastąpiony publicznym identyfikatorem ASF, gdy `{2}` zostanie zastąpiony wersją ASF.
 
-Dopóki nie wiesz, co robisz, powinieneś zachować domyślną wartość `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
+Dopóki nie wiesz, co robisz, powinieneś zachować domyślną wartość `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today. Pamiętaj, że jest to tylko sugestia, że sieć Steam może lub nie może w pełni szanować.
 
 ---
 

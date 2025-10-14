@@ -660,11 +660,11 @@ If you're not sure how to set this property, leave it with default value of `1`.
 
 ### `Назва машини`
 
-параметр типу `string` зі значенням за замовчуванням `null`. ASF буде використовувати цей параметр при вході до мережі Steam, які можуть бути використані для налаштування регулярних виразів як саме Steam буде відображати машину ASF і сесію. . Під час відображення пристроїв, що увійшли в систему.
+параметр типу `string` зі значенням за замовчуванням `null`. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF надає кілька спеціальних змінних, які ви можете за бажанням використовувати у вашому тексті. `{0}` буде замінено на ім'я комп'ютера так, як зазначено у ОС, `{1}` буде замінено на публічний ідентифікатор ASF, а `{2}` буде замінено версією ASF.
 
-Якщо ви не знаєте, що робите, вам варто залишити її значення за замовчуванням `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
+Якщо ви не знаєте, що робите, вам варто залишити її значення за замовчуванням `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today. Майте на увазі, що це лише пропозиція, яку може парова мережа, або, можливо, не буде повністю поважною.
 
 ---
 

@@ -660,11 +660,11 @@ Setarea implicită ASF se bazează pe utilizarea cea mai frecventă a botului, c
 
 ### `Mașină/Nume`
 
-`șir` tip cu valoarea implicită `null`. ASF va utiliza această proprietate atunci când se conectează la rețeaua Steam, care poate fi folosit pentru personalizare în ceea ce privește modul exact de afișare a aburului ASF și a sesiunii, e. . la afișarea dispozitivelor care sunt în prezent conectate.
+`șir` tip cu valoarea implicită `null`. ASF va utiliza această proprietate atunci când se conectează la rețeaua Steam, care poate fi folosit pentru personalizare în ceea ce privește modul exact de afișare a aburului ASF și a sesiunii, e. . la afișarea dispozitivelor care sunt în prezent înregistrate în **[aici](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF oferă câteva variabile speciale pe care le poți folosi opțional în textul tău. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
 
-Dacă nu știi ce faci, ar trebui să o păstrezi cu valoarea implicită de `null`. În acest caz, ASF va decide intern cu privire la valoarea corectă, care este `{0} ({1}/{2})` începând de astăzi.
+Dacă nu știi ce faci, ar trebui să o păstrezi cu valoarea implicită de `null`. În acest caz, ASF va decide intern cu privire la valoarea corectă, care este `{0} ({1}/{2})` începând de astăzi. Reţineţi că aceasta este doar o sugestie conform căreia reţeaua Steam poate sau nu să respecte pe deplin această situaţie.
 
 ---
 

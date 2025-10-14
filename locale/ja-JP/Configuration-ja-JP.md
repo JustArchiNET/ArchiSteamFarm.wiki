@@ -860,11 +860,11 @@ Please note that regardless of the settings above, ASF will only ask for **[Stea
 
 ### `マシン名`
 
-`文字列` 型のデフォルト値は `null` です。 ASFはSteamネットワークにログインするときにこのプロパティを使用します スチームがASFマシンとセッションをどのように正確に表示するかに関して、カスタマイズに使用することができます。 をクリックします。
+`文字列` 型のデフォルト値は `null` です。 ASFはSteamネットワークにログインするときにこのプロパティを使用します スチームがASFマシンとセッションをどのように正確に表示するかに関して、カスタマイズに使用することができます。 をクリックします。 **[](https://store.steampowered.com/account/authorizeddevices)** にログインしているデバイスを表示するとき。
 
 ASFには、テキストでオプションで使用できる特殊変数がいくつか用意されています。 `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
 
-何をしているのかわからない限り、デフォルト値の `null` に保持する必要があります。 この場合、ASFは内部的に適切な値を決定します。これは、今日の `{0} ({1}/{2})` です。
+何をしているのかわからない限り、デフォルト値の `null` に保持する必要があります。 この場合、ASFは内部的に適切な値を決定します。これは、今日の `{0} ({1}/{2})` です。 これはSteamネットワークが完全に尊重する可能性がある、またはそうでない可能性がある提案のみであることに留意してください。
 
 
 

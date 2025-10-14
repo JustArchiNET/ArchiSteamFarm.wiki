@@ -660,11 +660,11 @@ Oletus ASF asetus perustuu yleisimpään käyttöön bot, jossa ryöstää vain 
 
 ### `Konenimi`
 
-`merkkijono` jonka oletusarvo on `null`. ASF käyttää tätä ominaisuutta kirjautuessaan Steamin verkkoon, jota voidaan käyttää räätälöinnin suhteen miten tarkalleen Steam näyttää ASF kone ja istunto, e. . kun näytetään laitteita, jotka ovat tällä hetkellä kirjautuneet sisään.
+`merkkijono` jonka oletusarvo on `null`. ASF käyttää tätä ominaisuutta kirjautuessaan Steamin verkkoon, jota voidaan käyttää räätälöinnin suhteen miten tarkalleen Steam näyttää ASF kone ja istunto, e. . kun näytetään laitteita, jotka ovat tällä hetkellä kirjautuneet **[tässä](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF tarjoaa muutamia erityisiä muuttujia, joita voit halutessasi käyttää tekstissäsi. `{0}` korvataan koneen nimellä käyttöjärjestelmäsi mukaisesti, `{1}` korvataan ASF:n julkisella tunnisteella, kun taas `{2}` korvataan ASF:n versiolla.
 
-Ellet tiedä mitä olet tekemässä, sinun pitäisi pitää se oletusarvo `null`. Tässä tapauksessa ASF päättää sisäisesti asianmukaisesta arvosta, joka on `{0} ({1}/{2})` tästä päivästä alkaen.
+Ellet tiedä mitä olet tekemässä, sinun pitäisi pitää se oletusarvo `null`. Tässä tapauksessa ASF päättää sisäisesti asianmukaisesta arvosta, joka on `{0} ({1}/{2})` tästä päivästä alkaen. Muista, että tämä on vain ehdotus, jonka mukaan Steam-verkko voi tai ei voi täysin kunnioittaa.
 
 ---
 

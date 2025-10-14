@@ -661,11 +661,11 @@ Le paramètre ASF par défaut est basé sur l'utilisation la plus courante du bo
 
 ### `Nom de la machine`
 
-`chaîne` avec la valeur par défaut `null`. ASF utilisera cette propriété lors de la connexion au réseau Steam, qui peut être utilisé pour la personnalisation en ce qui concerne la façon dont Steam affichera exactement la machine et la session ASF. . lors de l'affichage des périphériques qui sont actuellement connectés.
+`chaîne` avec la valeur par défaut `null`. ASF utilisera cette propriété lors de la connexion au réseau Steam, qui peut être utilisé pour la personnalisation en ce qui concerne la façon dont Steam affichera exactement la machine et la session ASF. . lors de l'affichage des appareils qui sont actuellement connectés à **[ici](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF fournit quelques variables spéciales que vous pouvez éventuellement utiliser dans votre texte. `{0}` sera remplacé par le nom de la machine fournie par votre OS, `{1}` sera remplacé par l'identifiant public de ASF, tandis que `{2}` sera remplacé par la version d'ASF.
 
-À moins que vous ne sachiez ce que vous faites, vous devriez le conserver avec la valeur par défaut de `null`. Dans ce cas, ASF décidera en interne de la valeur appropriée, qui est `{0} ({1}/{2})` à partir d'aujourd'hui.
+À moins que vous ne sachiez ce que vous faites, vous devriez le conserver avec la valeur par défaut de `null`. Dans ce cas, ASF décidera en interne de la valeur appropriée, qui est `{0} ({1}/{2})` à partir d'aujourd'hui. Gardez à l'esprit qu'il ne s'agit là que d'une suggestion que le réseau Steam peut, ou ne peut pas, respecter intégralement.
 
 ---
 

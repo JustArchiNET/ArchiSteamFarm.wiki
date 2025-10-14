@@ -660,11 +660,11 @@ ASF 預設基於機器人的最常見用法，僅拾取擴充包和交易卡片�
 
 ### `MachineName`
 
-預設值為 `null` 的 `string` 類型。 ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in.
+預設值為 `null` 的 `string` 類型。 ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF provides a few special variables that you can optionally use in your text. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
 
-Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today.
+Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today. Keep in mind that this is only a suggestion that Steam network may, or may not, respect in full.
 
 ---
 

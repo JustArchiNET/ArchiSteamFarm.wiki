@@ -660,11 +660,11 @@ A configuração padrão do ASF baseia-se no uso mais comum do bot, coletando ap
 
 ### `Nome`
 
-Tipo `string` com valor padrão `null`. O ASF usará essa propriedade ao fazer login na rede Steam, que pode ser usado para personalização em relação a como exatamente o Steam exibirá a sessão e o computador do ASF. . ao exibir dispositivos que estão logados no momento.
+Tipo `string` com valor padrão `null`. O ASF usará essa propriedade ao fazer login na rede Steam, que pode ser usado para personalização em relação a como exatamente o Steam exibirá a sessão e o computador do ASF. . ao exibir dispositivos que estão logados em **[aqui](https://store.steampowered.com/account/authorizeddevices)**.
 
 O ASF fornece algumas variáveis especiais que você pode opcionalmente usar em seu texto. `{0}` será substituído pelo nome da máquina como fornecido pelo seu SO, `{1}` será substituído pelo identificador público do ASF, enquanto `{2}` será substituído pela versão do ASF.
 
-A menos que você saiba o que está fazendo, você deve mantê-lo com o valor padrão de `null`. Neste caso, o ASF decidirá internamente sobre o valor correto, que é `{0} ({1}/{2})` a partir de hoje.
+A menos que você saiba o que está fazendo, você deve mantê-lo com o valor padrão de `null`. Neste caso, o ASF decidirá internamente sobre o valor correto, que é `{0} ({1}/{2})` a partir de hoje. Tenha em mente que isso é apenas uma sugestão de que a rede Steam pode, ou não, respeitar na íntegra.
 
 ---
 

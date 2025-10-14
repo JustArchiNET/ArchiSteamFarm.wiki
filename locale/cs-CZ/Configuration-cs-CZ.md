@@ -660,11 +660,11 @@ Výchozí ASF nastavení je založeno na nejběžnějším používání bota, s
 
 ### `Jméno stroje`
 
-Typ `string` s výchozí hodnotou `null`. ASF použije tuto vlastnost při přihlášení do sítě Steam, které lze použít pro přizpůsobení s ohledem na to, jak přesně bude Steam zobrazovat ASF stroj a relaci. . při zobrazování zařízení, která jsou aktuálně přihlášena.
+Typ `string` s výchozí hodnotou `null`. ASF použije tuto vlastnost při přihlášení do sítě Steam, které lze použít pro přizpůsobení s ohledem na to, jak přesně bude Steam zobrazovat ASF stroj a relaci. . při zobrazování zařízení, která jsou aktuálně přihlášena v **[zde](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF poskytuje několik speciálních proměnných, které můžete volitelně použít ve svém textu. `{0}` bude nahrazeno názvem stroje poskytnutým vaším OS, `{1}` bude nahrazeno veřejným identifikátorem ASF, zatímco `{2}` bude nahrazeno verzí ASF.
 
-Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `null`. V tomto případě bude ASF interně rozhodovat o správné hodnotě, která je `{0} ({1}/{2})` od dneška.
+Pokud nevíte, co děláte, měli byste jej zachovat s výchozí hodnotou `null`. V tomto případě bude ASF interně rozhodovat o správné hodnotě, která je `{0} ({1}/{2})` od dneška. Mějte na paměti, že je to pouze návrh, že síť Steam může nebo nemusí plně respektovat.
 
 ---
 

@@ -660,11 +660,11 @@ Standard ASF indstilling er baseret på den mest almindelige brug af bot, med pl
 
 ### `MachineName`
 
-`streng` type med standardværdi af `null`. ASF vil bruge denne egenskab, når du logger på Steam-netværket, som kan bruges til tilpasning i forhold til, hvordan præcis Steam vil vise ASF maskine og session, e. . ved visning af enheder, der i øjeblikket er logget ind.
+`streng` type med standardværdi af `null`. ASF vil bruge denne egenskab, når du logger på Steam-netværket, som kan bruges til tilpasning i forhold til, hvordan præcis Steam vil vise ASF maskine og session, e. . ved visning af enheder, der er logget ind **[her](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF giver et par specielle variabler, som du eventuelt kan bruge i din tekst. `{0}` vil blive erstattet af maskinens navn som angivet af dit operativsystem `{1}` vil blive erstattet af ASF's offentlige id, mens `{2}` vil blive erstattet af ASF's version.
 
-Medmindre du ved, hvad du laver, skal du holde det med standardværdien af `null`. I dette tilfælde vil ASF internt beslutte den korrekte værdi, som er `{0} ({1}/{2})` fra i dag.
+Medmindre du ved, hvad du laver, skal du holde det med standardværdien af `null`. I dette tilfælde vil ASF internt beslutte den korrekte værdi, som er `{0} ({1}/{2})` fra i dag. Husk, at dette kun er et forslag om, at Steam-netværket kan, eller måske ikke, fuldt ud respekteres.
 
 ---
 
