@@ -660,11 +660,11 @@ DEFAULT ASF SETTIN IZ BASD ON TEH MOST COMMON USAGE OV TEH BOT, WIF LOOTIN ONLY 
 
 ### `MachineName`
 
-`string` TYPE WIF DEFAULT VALUE OV `null`. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
+`string` TYPE WIF DEFAULT VALUE OV `null`. ASF WILL USE DIS PROPERTY WHEN LOGGIN IN 2 STEAM NETWORK, WHICH CAN BE USD 4 CUSTOMIZASHUN IN REGARDZ 2 HOW EGSAKTLY STEAM WILL DISPLAY ASF MACHINE AN SESHUN, E.G. WHEN DISPLAYIN DEVICEZ DAT R CURRENTLY LOGGD IN  **[HER](https://store.steampowered.com/account/authorizeddevices)**.
 
 ASF PROVIDEZ FEW SPESHUL VARIABLEZ DAT U CAN OPSHUNALLY USE IN UR TEXT. `{0}` WILL BE REPLACD BY MACHINE NAYM AS PROVIDD BY UR OS, `{1}` WILL BE REPLACD BY ASFS PUBLIC IDENTIFIR, WHILE `{2}` WILL BE REPLACD BY ASFS VERSHUN.
 
-UNLES U KNOE WUT URE DOIN, U SHUD KEEP IT WIF DEFAULT VALUE OV `null`. IN DIS CASE, ASF WILL DECIDE INTERNALLY BOUT TEH PROPR VALUE, WHICH IZ `{0} ({1}/{2})` AS OV TODAI. Keep in mind that this is only a suggestion that Steam network may, or may not, respect in full.
+UNLES U KNOE WUT URE DOIN, U SHUD KEEP IT WIF DEFAULT VALUE OV `null`. IN DIS CASE, ASF WILL DECIDE INTERNALLY BOUT TEH PROPR VALUE, WHICH IZ `{0} ({1}/{2})` AS OV TODAI. KEEP IN MIND DAT DIS AR TEH ONLY SUGGESHUN DAT STEAM NETWORK CUD, OR CUD NOT, RESPECT IN FULL.
 
 ---
 
