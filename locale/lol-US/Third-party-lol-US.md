@@ -41,7 +41,7 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 ## INTEGRASHUNS
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, TELEGRAM BOT WRITTEN IN PYTHON WIF ASF INTEGRASHUN.
-- **[ASF STM USERSCRIPT](https://greasyfork.org/en/scripts/404754-asf-stm)**, 4 DOSE HOO WANTS 2 SEND AUTOMATD TRADE OFFERS 2 BOTS ON R **[ASF STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** THRU WEB BROWSR, WITHOUT USIN `MatchActively` FEACHUR PROVIDD BY ASF.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, 4 DOSE HOO WANTS 2 SEND AUTOMATD TRADE OFFERS 2 BOTS ON R **[ASF STM LISTIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** THRU WEB BROWSR, WITHOUT USIN `MatchActively` FEACHUR PROVIDD BY ASF.
 - **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ANOTHR (MINIMAL) TELEGRAM BOT WRITTEN IN PYTHON FEATURIN ASF INTEGRASHUN.
 
 ---
@@ -66,8 +66,9 @@ PLZ NOWT DAT BELOW PROGRAMS R **NOT** MAINTAIND BY ASF DEVELOPERS AN THEREFORE *
 
 ## TOOLS
 
-- **[KEYS EXTRACTOR](https://umaim.github.io/SKE)**, ALLOWS U 2 COPY-PASTE KEYS IN VARIOUS FORMATS AN CREATE `redeem` COMMAND 4 ASF. CHECK **[GITHUB REPO](https://github.com/PixvIO/SKE)** 4 MOAR DETAILS.
-- **[ASF MAS CONFIG EDITOR](https://github.com/genesix-eu/ASF_MCE)**, WHICH ALLOWS 2 MANAGE MULTIPLE ASF CONFIGS MOAR EASILY.
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, ALLOWS U 2 MANAGE UR COUNTR-STRIKE 2 STORAGE UNITS WIF HALP OV **[CS2Interface](https://github.com/Citrinate/CS2Interface)** PLUGIN.
+- **[Keys extractor](https://umaim.github.io/SKE)**, ALLOWS U 2 COPY-PASTE KEYS IN VARIOUS FORMATS AN CREATE `redeem` COMMAND 4 ASF. CHECK **[GITHUB REPO](https://github.com/PixvIO/SKE)** 4 MOAR DETAILS.
+- **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, WHICH ALLOWS 2 MANAGE MULTIPLE ASF CONFIGS MOAR EASILY.
 
 ---
 

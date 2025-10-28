@@ -66,6 +66,7 @@ Te rugăm să reții că programele de mai jos **nu sunt** menținute de către 
 
 ## Unelte
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, vă permite să vă gestionați unitățile de stocare Counter-Strike 2 cu ajutorul **[CS2Interface](https://github.com/Citrinate/CS2Interface)**.
 - **[Keys extractor](https://umaim.github.io/SKE)**, care îți permite să copiezi și să lipești chei în diverse formate și să creezi comanda de `activare` pentru ASF. Verifică **[repo-ul GitHub](https://github.com/PixvIO/SKE)** pentru mai multe detalii.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, care permite gestionarea mai ușoară a mai multor configurații ASF.
 

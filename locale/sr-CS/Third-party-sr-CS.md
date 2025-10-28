@@ -66,6 +66,7 @@ Zapamtite da programi ispod **nisu** održavati od strane ASF developera i zbog 
 
 ## Alati
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **[Keys extractor](https://umaim.github.io/SKE)**, omogućava vam da kopirate ključeve u različitim formama i da napravite `redeem` komande za ASF. Pogledajte **[GitHubrepo](https://github.com/PixvIO/SKE)** za više detalja.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, omogućava vam da mnogo lakše podesite više ASF konfiguracija.
 

@@ -66,6 +66,7 @@ Houd er rekening mee dat onderstaande programma's **niet** onderhouden worden do
 
 ## Hulpmiddelen
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, stelt u in staat om uw Counter-Strike 2-opslageenheden te beheren met behulp van **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **[Keys extractor](https://umaim.github.io/SKE)**, geeft je de mogelijkheid om toetsen te kopiëren en plakken in verschillende formaten en een `inwisselopdracht te maken` voor ASF. Bekijk **[GitHub repo](https://github.com/PixvIO/SKE)** voor meer details.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, waarmee u meerdere ASF configuraties makkelijker kunt beheren.
 

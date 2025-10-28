@@ -66,6 +66,7 @@ Vær oppmerksom på at programmet under er **ikke** vedlikeholdt av ASF-utvikler
 
 ## Verktøy
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, gir deg mulighet til å administrere dine To-Strike 2 lagringsenheter ved hjelp av **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **[Keys extractor](https://umaim.github.io/SKE)**, lar deg kopiere og lime tastene i ulike formater og lage `innløser` kommando for ASF. Sjekk **[GitHub repo](https://github.com/PixvIO/SKE)** for mer informasjon.
 - **[ASF-Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, som gjør det enklere å administrere flere ASF-konfigurasjoner samtidig.
 

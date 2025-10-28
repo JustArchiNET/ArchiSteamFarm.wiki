@@ -66,6 +66,7 @@ Huomaa, että alla olevat ohjelmat eivät ole **** ASF kehittäjien ylläpitäm�
 
 ## Työkalut
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, voit hallita Counter-Strike 2 tallennusyksikköjä **[CS2Interface](https://github.com/Citrinate/CS2Interface)** -liitännäisen avulla.
 - **[avainten puristin](https://umaim.github.io/SKE)**, voit kopioida avaimet eri muodoissa ja luoda `lunastaa` komennon ASF:lle. Katso lisätietoja **[GitHub repo](https://github.com/PixvIO/SKE)**
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, jonka avulla voit hallita useita ASF configs helpommin.
 

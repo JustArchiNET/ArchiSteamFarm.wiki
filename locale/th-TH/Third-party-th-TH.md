@@ -66,6 +66,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## Tools
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **[Keys extractor](https://umaim.github.io/SKE)**, allows you to copy-paste keys in various formats and create `redeem` command for ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, which allows to manage multiple ASF configs more easily.
 

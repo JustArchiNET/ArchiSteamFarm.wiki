@@ -66,6 +66,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## 工具
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **
 
 Keys extractor</0 >, 允許您從各種格式的文本中複製/粘貼金鑰，並為 ASF創建 `redeem` 命令。 有關詳細資訊, 請查看 **[GitHub repo](https://github.com/PixvIO/SKE)**。</li> 

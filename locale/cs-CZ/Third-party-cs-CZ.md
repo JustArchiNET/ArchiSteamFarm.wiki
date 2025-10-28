@@ -66,6 +66,7 @@ Vezměte prosím na vědomí, že níže uvedené programy nejsou **** udržová
 
 ## Nástroje
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, umožňuje spravovat vaše jednotky Counter-Strike 2 úložiště s pomocí **[CS2Interface](https://github.com/Citrinate/CS2Interface)**.
 - **[Extraktor kláves](https://umaim.github.io/SKE)**, umožňuje kopírovat klíče v různých formátech a vytvořit příkaz `redeem` pro ASF. Zkontrolujte **[GitHub repozitář](https://github.com/PixvIO/SKE)** pro více informací.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, který umožňuje snadněji spravovat více konfigurací ASF.
 

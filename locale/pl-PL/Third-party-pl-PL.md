@@ -66,6 +66,7 @@ Pamiętaj, że poniżej programy są **nie** obsługiwane przez programistów AS
 
 ## Narzędzia
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, pozwala zarządzać swoimi urządzeniami magazynowymi kontrStrike 2 z pomocą wtyczki **[CS2Interface](https://github.com/Citrinate/CS2Interface)**.
 - **[Wypakowacz kluczy](https://umaim.github.io/SKE)**, umożliwia kopiowanie i wklejanie kluczy w różnych formatach i tworzenie komendy `wykup` dla ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, co pozwala na łatwiejsze zarządzanie wieloma konfiguracjami ASF.
 

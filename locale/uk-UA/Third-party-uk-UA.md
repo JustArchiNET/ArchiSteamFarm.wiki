@@ -66,6 +66,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## Інструменти
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**- дає змогу керувати плагіном Counter-Strike 2 складових за допомогою **[CS2Interface](https://github.com/Citrinate/CS2Interface)**
 - **[Keys extractor](https://umaim.github.io/SKE)**, allows you to copy-paste keys in various formats and create `redeem` command for ASF. Check **[GitHub repo](https://github.com/PixvIO/SKE)** for more details.
 - **[Масовий редактор ASF](https://github.com/genesix-eu/ASF_MCE)**, який дозволяє більш легко керувати кількома конфігураціями ASF.
 

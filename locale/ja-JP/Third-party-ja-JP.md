@@ -66,6 +66,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## ツール
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**を使用すると、 **[CS2Interface](https://github.com/Citrinate/CS2Interface)** プラグインを使用してカウンターストライク2ストレージユニットを管理できます。
 - **[キー抽出器](https://umaim.github.io/SKE)**を使用すると、さまざまな形式のキーをコピー&ペーストし、ASF用の `` コマンドを作成できます。 詳細については、 **[GitHubリポジトリ](https://github.com/PixvIO/SKE)** を確認してください。
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, 複数のASF設定をより簡単に管理できます.
 

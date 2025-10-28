@@ -66,6 +66,7 @@ Xin lưu ý rằng các chương trình bên dưới **không** được duy tr�
 
 ## Công cụ
 
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **[Trình trích mã](https://umaim.github.io/SKE)** cho phép bạn sao chép-dán mã ở nhiều định dạng khác nhau và tạo lệnh `redeem` cho ASF. Kiểm tra **[kho GitHub](https://github.com/PixvIO/SKE)** để biết thêm chi tiết.
 - **[Trình biên tập Cấu hình ASF Hàng loạt](https://github.com/genesix-eu/ASF_MCE)** cho phép bạn quản lý nhiều cấu hình ASF dễ dàng hơn.
 
