@@ -620,7 +620,7 @@ A konečně, stejně jako u každého Steam požadavku - ASF může pouze **zkus
 ### `Systém.IOVýjimka: Chyba vložení/výstupu`
 ### `Zadání RequestInput() je neplatné!`
 
-Pokud k této chybě došlo během ASF vstupu (např. můžete vidět `GetUserInput()` ve stacktrace, pak je to způsobeno vaším prostředím, které zakazuje ASF číst standardní vstup do konzoly. K tomu může dojít z mnoha důvodů, ale nejčastěji používáte ASF ve špatném prostředí (např. v `systemd`, `nohup` nebo `&` místo `obrazovky` na Linuxu). Pokud ASF nemá přístup ke svému standardnímu vstupu, uvidíte tuto chybu a neschopnost ASF použít vaše údaje během běhu.
+Pokud k této chybě došlo během ASF vstupu (např. můžete vidět `GetUserInput()` ve stacktrace, pak je to způsobeno vaším prostředím, které zakazuje ASF číst standardní vstup do konzoly. K tomu může dojít z mnoha důvodů, ale nejčastěji používáte ASF ve špatném prostředí (např. v `systemd`, `nohup` nebo `&` místo e. . `obrazovka` na Linuxu. Pokud ASF nemá přístup ke svému standardnímu vstupu, uvidíte tuto chybu a neschopnost ASF použít vaše údaje během běhu.
 
 Za normálních okolností byste měli opravit výše uvedený problém, tj. umožnit aplikaci ASF přístup ke standardnímu vstupu, abyste mohli poskytnout podrobnosti. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. To aplikaci ASF řekne, že nikdy nepožádá o vstup uživatele za žádných okolností, což vám umožní bezpečný běh aplikace ASF v prostředí bez vstupů. Vybrané dotazy na vstup můžete odpovědět jinými prostředky v tomto režimu, např. v ASF-ui.
 

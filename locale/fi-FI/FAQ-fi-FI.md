@@ -632,7 +632,7 @@ Lopuksi, kuten jokaisella Steam-pyynnöllä - ASF voi vain **yrittää** kirjaut
 
 ### `PyyntöInput() syöte on virheellinen!`
 
-Jos tämä virhe tapahtui ASF syötön aikana (esim. näet `GetUserInput()` pinoamisessa ja sen aiheuttajana on ympäristösi, joka estää ASF:ää lukemasta konsolin vakiosyöttöä. Tämä voi tapahtua monista syistä, mutta yleisin on käyttää ASF väärässä ympäristössä (esim. `systemd`, `nohup` tai `&` tausta `näytön` sijaan Linuxissa). Jos ASF ei pääse käsiksi sen vakiotuloon, näet tämän virheen kirjautuneena ja ASF:n kyvyttömyyden käyttää tietojasi suorituksen aikana.
+Jos tämä virhe tapahtui ASF syötön aikana (esim. näet `GetUserInput()` pinoamisessa ja sen aiheuttajana on ympäristösi, joka estää ASF:ää lukemasta konsolin vakiosyöttöä. Tämä voi tapahtua monista syistä, mutta yleisin on käyttää ASF väärässä ympäristössä (esim. `systemd`, `nohup` tai `&` taustan sijaan e. . `näyttö` Linuxissa). Jos ASF ei pääse käsiksi sen vakiotuloon, näet tämän virheen kirjautuneena ja ASF:n kyvyttömyyden käyttää tietojasi suorituksen aikana.
 
 Normaalisti sinun pitäisi korjata edellä oleva ongelma, eli anna ASF käyttää standardi syöttöä, jotta voit antaa tiedot. Kuitenkin, jos **odottaa** tämän tapahtuvan, joten **aikoo** ajaa ASF käyttökelvottomassa ympäristössä, sitten sinun pitäisi nimenomaisesti kertoa ASF että se on, asettamalla **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** -tila asianmukaisesti. Tämä kertoo ASF:lle, että se ei koskaan pyydä käyttäjäpalautetta missään olosuhteissa, jolloin voit käyttää ASF:ää käyttökelvottomissa ympäristöissä. Voit vastata valittuihin syöttökehotuksiin muilla tämän tilan keinoilla, esim. ASF-uissa.
 

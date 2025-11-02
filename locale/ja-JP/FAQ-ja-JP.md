@@ -620,7 +620,7 @@ Finally, as with every Steam request - ASF can only **try** to log in, using you
 ### `System.IO.IOException: 入出力エラー`
 ### `RequestInput()入力が無効です！`
 
-このエラーがASF入力中に発生した場合 (例: スタックトレースで `GetUserInput()` を見ることができます。それは、ASFがコンソールの標準入力を読み取ることを禁止している環境によって引き起こされます。 That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of `screen` on Linux). ASFが標準入力にアクセスできない場合、このエラーが記録され、実行中にASFの詳細を使用できないことがわかります。
+このエラーがASF入力中に発生した場合 (例: スタックトレースで `GetUserInput()` を見ることができます。それは、ASFがコンソールの標準入力を読み取ることを禁止している環境によって引き起こされます。 That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of e.g. `screen` on Linux). ASFが標準入力にアクセスできない場合、このエラーが記録され、実行中にASFの詳細を使用できないことがわかります。
 
 通常、上記の問題を修正する必要があります。すなわち、ASFが標準入力にアクセスできるようにしてください。 However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. これにより、ASFはいかなる状況下でもユーザーの入力を求めることはなく、入力レス環境で安全にASFを実行することができます。 ASF-uiのように、このモードでは他の方法で選択した入力プロンプトに答えることができます。
 
