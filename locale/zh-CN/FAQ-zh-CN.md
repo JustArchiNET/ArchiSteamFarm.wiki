@@ -622,7 +622,7 @@ ASF 使用登录密钥使凭据长期有效（如果 `UseLoginKeys` 为启用状
 ### `System.IO.IOException: 发生了 I/O 错误。`
 ### `RequestInput() input is invalid!`
 
-如果此错误发生在 ASF 等待输入的过程中（例如，您在堆栈跟踪信息中看到了 `GetUserInput()`），则它是由您的环境导致的，您的环境禁止 ASF 读取控制台标准输入。 这可能是由于许多原因造成的，但最常见的原因是您在错误的环境中运行 ASF (例如)。 在 `systemd`, `nohup` 或 `&` 背景而不是e。 。。 `屏幕` 在 Linux)。 如果 ASF 无法访问标准输入，您就会看到此错误日志，并且 ASF 无法在运行时向您询问信息。
+如果此错误发生在 ASF 等待输入的过程中（例如，您在堆栈跟踪信息中看到了 `GetUserInput()`），则它是由您的环境导致的，您的环境禁止 ASF 读取控制台标准输入。 这可能由多种原因造成，但最常见的原因是您在错误的环境中运行 ASF（例如，在 Linux 上使用 `systemd`、`nohup` 或 `&` 符号使其在后台运行，而没有使用 `screen`）。 如果 ASF 无法访问标准输入，您就会看到此错误日志，并且 ASF 无法在运行时向您询问信息。
 
 一般情况下，您应该修正上面提到的问题，即允许 ASF 访问标准输入，这样您就可以正常输入内容。 但是，如果您**期望**发生这种情况，即您**有意**使 ASF 在无输入环境下运行，那么您就应该正确设置 **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#headless)** 模式，明确地告诉 ASF 这一点。 这将会使 ASF 在任何情况下都不会要求用户进行输入，允许您在无输入环境中安全运行 ASF。 在这种模式下，您可以通过其他方式，例如 ASF-ui 来回答特定的输入提示。
 
