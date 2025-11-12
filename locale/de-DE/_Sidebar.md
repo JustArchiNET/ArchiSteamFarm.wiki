@@ -21,11 +21,11 @@
 * **[📢 Befehle](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-de-DE)**
 * **[🛠️ Kompatibilität](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-de-DE)**
 * **[🔧 Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-DE)**
+* **[🧩 ItemsMatcherPlugin (Gegenstandsabgleich‑Plugin)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-DE)**
 * **[📋 Verwaltung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-de-DE)**
 * **[⏱️ Leistungseffizienz](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-de-DE)**
 * **[📡 Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)**
-* **[👪 Steam Familienbibliothek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-de-DE)**
+* **[👪 Steam-Familienbibliothek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-de-DE)**
 * **[🔄 Handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-de-DE)**
 
 

@@ -31,7 +31,7 @@ Auf der obersten Ebene gibt es **[ASF-UI](#asf-ui)**, das auf unserer ASF-API ba
 
 ASF-UI ist ein Gemeinschaftsprojekt, das darauf abzielt, eine benutzerfreundliche grafische Weboberfläche für Endbenutzer zu erstellen. Um dies zu erreichen, fungiert es als Frontend für unsere **[ASF-API](#asf-api)**, sodass Sie verschiedene Aktionen mit Leichtigkeit durchführen können . Dies ist die Standardoberfläche mit der ASF ausgeliefert wird.
 
-Wie bereits erwähnt, ist ASF-UI ein Community-Projekt, das nicht von den Kern-ASF-Entwicklern betreut wird. Es folgt seinem eigenen Fluss in der **[ASF-UI Repository](https://github.com/JustArchiNET/ASF-UI)**, welches für alle damit verbundenen Fragen, Probleme, Fehlerberichte und Vorschläge verwendet werden sollte.
+als bereits erwähnt, ist ASF-UI ein Community-Projekt, das nicht von den Kern-ASF-Entwicklern betreut wird. Es folgt seinem eigenen Fluss in der **[ASF-UI Repository](https://github.com/JustArchiNET/ASF-UI)**, welches für alle damit verbundenen Fragen, Probleme, Fehlerberichte und Vorschläge verwendet werden sollte.
 
 Sie können ASF-UI für die allgemeine Verwaltung des ASF-Prozesses verwenden. Es erlaubt beispielsweise Bots zu verwalten, Einstellungen zu ändern, Befehle zu senden und ausgewählte andere Funktionen zu erreichen, die normalerweise über ASF verfügbar sind.
 
@@ -97,7 +97,7 @@ Die Konfigurationsdatei basiert auf folgender JSON-Struktur:
 
 `Endpoints` ist eine Sammlung von Endpunkten, wobei jeder Endpunkt seinen eigenen eindeutigen Namen hat (z. B. `example-http4`) und eine `Url` Variable, welche die `Protokoll://Host:Port` Abhöradresse angibt. Standardmäßig hört ASF auf IPv4- und IPv6-Http-Adressen, aber wir haben https-Beispiele hinzugefügt, die Sie bei Bedarf verwenden können. Sie sollten nur die Endpunkte deklarieren, die Sie benötigen. Wir haben oben vier Beispiele hinzugefügt damit Sie diese leichter bearbeiten können.
 
-Ein `Host` akzeptiert entweder `localhost` (eine feste IP-Adresse der Schnittstelle), auf der er lauschen soll (IPv4/IPv6), oder den Wert `*`, der den HTTP-Server von ASF an alle verfügbaren Schnittstellen bindet. Die Verwendung anderer Werte (wie `mydomain.com` oder `192.168.0.`) agiert wie `*`; die IP-Filterung ist damit deaktiviert. Seien Sie daher äußerst vorsichtig, wenn Sie `Host` Werte verwenden, die einen entfernten Zugriff ermöglichen. Dadurch wird der Zugriff auf die IPC-Schnittstelle von ASF von anderen Geräten aus ermöglicht, was ein Sicherheitsrisiko darstellen kann. In diesem Fall empfehlen wir dringend **mindestens** die Nutzung von `IPCPassword` (und vorzugsweise auch einer eigenen Firewall).
+Ein `Host` akzeptiert entweder `localhost` (eine feste IP-Adresse der Schnittstelle), auf der er lauschen soll (IPv4/IPv6), oder den Wert `*`, der den HTTP-Server von ASF an alle verfügbaren Schnittstellen bindet. Die Verwendung anderer Werte (als `mydomain.com` oder `192.168.0.`) agiert als `*`; die IP-Filterung ist damit deaktiviert. Seien Sie daher äußerst vorsichtig, wenn Sie `Host` Werte verwenden, die einen entfernten Zugriff ermöglichen. Dadurch wird der Zugriff auf die IPC-Schnittstelle von ASF von anderen Geräten aus ermöglicht, was ein Sicherheitsrisiko darstellen kann. In diesem Fall empfehlen wir dringend **mindestens** die Nutzung von `IPCPassword` (und vorzugsweise auch einer eigenen Firewall).
 
 `KnownNetworks` – Diese **optionale** Variable gibt Netzwerkadressen an, die wir für vertrauenswürdig halten. Standardmäßig vertraut ASF **nur** der Loopback-Schnittstelle (`localhost`, gleiches Gerät). Diese Variable wird auf zweierlei Weise genutzt. Erstens, wenn Sie `IPCPassword` weglassen, dann erlauben wir den Zugriff nur von Geräte aus bekannten Netzwerken auf die API von ASF, und verweigern allen anderen als Sicherheitsmaßnahme. Zweitens ist diese Variable von entscheidender Bedeutung für den Zugang zu ASF durch umgekehrte Proxys, da ASF seine Header nur dann ehrt, wenn der Reverse-Proxy-Server aus bekannten Netzwerken stammt. Die Anerkennung der Kopfzeilen (Header) ist für ASFs Anti-Bruteforce-Mechanismus von entscheidender Bedeutung, da statt der Sperre des umgekehrten Proxys im Falle eines Problems die vom Reverse-Proxy angegebene IP als Quelle der ursprünglichen Nachricht blockiert wird. Seien Sie sehr vorsichtig mit den Netzwerken, die Sie hier angeben; da es einen potenziellen IP-Spoofing-Angriff und einen unautorisierten Zugriff ermöglicht, falls das vertrauenswürdige Gerät kompromittiert oder falsch konfiguriert ist.
 
@@ -183,7 +183,7 @@ Neben der Verwendung unserer Swagger-Dokumentation als komplette Spezifikation d
 
 ### Ist die IPC-Schnittstelle von ASF geschützt und sicher in der Anwendung?
 
-ASF hört standardmäßig nur auf `localhost` Adressen, was bedeutet, dass der Zugriff auf ASF-IPC von jedem anderen Rechner als Ihrem eigenen **nicht möglich ist**. Wenn Sie keine Standard-Endpunkte ändern, bräuchte der Angreifer einen direkten Zugriff auf Ihren eigenen Computer, um auf ASF-IPC zugreifen zu können, daher ist er so sicher wie möglich und es besteht keine Möglichkeit, dass andere Personen auf ihn zugreifen, auch nicht aus Ihrem eigenen LAN.
+ASF hört standardmäßig nur auf `localhost` Adressen, was bedeutet, dass der Zugriff auf ASF-IPC von jedem anderen Rechner als Ihrem eigenen **nicht möglich ist**. Wenn Sie keine Standard-Endpunkte ändern, bräuchte der Angreifer einen direkten Zugriff auf Ihren eigenen Computer, um auf ASF-IPC zugreifen zu können, daher ist er so sicher als möglich und es besteht keine Möglichkeit, dass andere Personen auf ihn zugreifen, auch nicht aus Ihrem eigenen LAN.
 
 Wenn Sie sich jedoch dazu entscheiden, die standardmäßig eingestellten `localhost` Adressen an etwas anderes zu binden, dann sollten Sie die richtigen Firewall-Regeln **selbst** festlegen, um nur autorisierten IPs den Zugriff auf die IPC-Schnittstelle von ASF zu ermöglichen. Zusätzlich müssen Sie `IPCPassword` einrichten, da ASF sich weigern wird, andere Geräte den Zugriff auf die ASF-API ohne jenes zu verweigern. Dies dient als weitere Sicherheitsmaßnahme. Möglicherweise möchten Sie in diesem Fall auch die IPC-Schnittstelle von ASF hinter einem Reverse-Proxy ausführen, was im Folgenden näher erläutert wird.
 
@@ -195,9 +195,9 @@ Ja, dafür wurde die ASF-API entwickelt und Sie können alles verwenden, was fä
 
 Ja, wir empfehlen dafür einen Reverse-Proxy zu verwenden. Auf diese Weise können Sie wie gewohnt auf Ihren Webserver zugreifen, der dann auf dem gleichen Gerät auf die IPC-Schnittstelle von ASF zugreift. Alternativ können Sie **[benutzerdefinierte Konfiguration](#enabling-access-from-all-ips)** mit entsprechender URL verwenden, wenn Sie keinen Reverse-Proxy verwenden möchten. Wenn sich Ihr Gerät beispielsweise in einem VPN mit der Adresse `10.8.0.1` befindet, dann können Sie als Abhör-URL `http://10.8.0.1:1242` in der IPC-Konfiguration einstellen, was den IPC-Zugriff von Ihrem privaten VPN aus ermöglichen würde, aber nicht von irgendwo anders.
 
-### Kann ich die IPC-Schnittstelle von ASF hinter einem Reverse-Proxy wie Apache oder Nginx verwenden?
+### Kann ich die IPC-Schnittstelle von ASF hinter einem Reverse-Proxy als Apache oder Nginx verwenden?
 
-**Ja**, unser IPC ist vollständig kompatibel mit einem solchen Setup, sodass Sie ihn auch für zusätzliche Sicherheit und Kompatibilität vor Ihren eigenen Programmen hosten können, wenn Sie möchten. Im Allgemeinen ist der Kestrel http-Server von ASF sehr sicher und birgt kein Risiko, wenn er direkt mit dem Internet verbunden ist, aber wenn man ihn hinter einen Reverse-Proxy wie Apache oder Nginx stellt, kann er zusätzliche Funktionen bieten die sonst nicht möglich wären (z. B. die Sicherung der ASF-Schnittstelle mit einer **[Basic Authentication](https://https://de.wikipedia.org/wiki/HTTP-Authentifizierung#Basic_Authentication)**).
+**Ja**, unser IPC ist vollständig kompatibel mit einem solchen Setup, sodass Sie ihn auch für zusätzliche Sicherheit und Kompatibilität vor Ihren eigenen Programmen hosten können, wenn Sie möchten. Im Allgemeinen ist der Kestrel http-Server von ASF sehr sicher und birgt kein Risiko, wenn er direkt mit dem Internet verbunden ist, aber wenn man ihn hinter einen Reverse-Proxy als Apache oder Nginx stellt, kann er zusätzliche Funktionen bieten die sonst nicht möglich wären (z. B. die Sicherung der ASF-Schnittstelle mit einer **[Basic Authentication](https://https://de.wikipedia.org/wiki/HTTP-Authentifizierung#Basic_Authentication)**).
 
 Eine beispielhafte Nginx-Konfiguration finden Sie unten. Wir haben den vollen `server` Block eingefügt, obwohl Sie sich hauptsächlich für `location` interessieren. Bitte lesen Sie die **[nginx-Dokumentation](https://nginx.org/en/docs)**, falls Sie weitere Erklärungen brauchen.
 
@@ -218,7 +218,7 @@ server {
         # Sie sind entscheidend für die korrekte Identifizierung der ursprünglichen IP, erlaubt ASF z. die eigentlichen Straftäter an Stelle des nginx Servers
         # angeben erlaubt ASF die korrekte Auflösung der IP-Adressen von Benutzern die Anfragen stellen - nginx als Reverse-Proxy
         # Nicht anzugeben führt dazu, dass ASF Ihre nginx als Client behandelt - nginx wird in diesem Fall als traditioneller Proxy fungieren,
-        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine wie ASF zu Hosten Sie möchten KnownNetworks wahrscheinlich zusätzlich zu diesen
+        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine als ASF zu Hosten Sie möchten KnownNetworks wahrscheinlich zusätzlich zu diesen
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_forentsprechend einstellen ;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -240,7 +240,7 @@ server {
         # Sie sind entscheidend für die korrekte Identifizierung der ursprünglichen IP, erlaubt ASF z. die eigentlichen Straftäter an Stelle Ihres nginx-Servers
         # angeben erlaubt ASF die korrekte Auflösung der IP-Adressen von Benutzern die Anfragen stellen - nginx als Reverse-Proxy
         # Nicht spezifizieren führt dazu, dass ASF Ihre nginx als Client behandelt - nginx wird in diesem Fall als traditioneller Proxy fungieren,
-        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine wie ASF zu Hosten Sie möchten KnownNetworks höchstwahrscheinlich zusätzlich zu diesen
+        # Wenn Sie nicht in der Lage sind, nginx-Dienst auf derselben Maschine als ASF zu Hosten Sie möchten KnownNetworks höchstwahrscheinlich zusätzlich zu diesen
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_forangemessen setzen;
         proxy_set_header X-Forwarded-Host $host:$server_port;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -271,7 +271,7 @@ Im Folgenden finden Sie ein Beispiel für die Apache-Konfiguration. Bitte lesen 
 
 ### Kann ich über das HTTPS-Protokoll auf die IPC-Schnittstelle zugreifen?
 
-**Ja**, Sie können dies auf zweierlei Weise erreichen. Eine empfohlene Methode wäre die Verwendung eines Reverse-Proxy, bei dem Sie sich wie üblich über https auf Ihren Webserver zugreifen und über ihn mit der IPC-Schnittstelle von ASF auf demselben Gerät verbinden können. Auf diese Weise ist Ihr Datenverkehr vollständig verschlüsselt und Sie müssen IPC keineswegs ändern, um ein solches Setup zu unterstützen.
+**Ja**, Sie können dies auf zweierlei Weise erreichen. Eine empfohlene Methode wäre die Verwendung eines Reverse-Proxy, bei dem Sie sich als üblich über https auf Ihren Webserver zugreifen und über ihn mit der IPC-Schnittstelle von ASF auf demselben Gerät verbinden können. Auf diese Weise ist Ihr Datenverkehr vollständig verschlüsselt und Sie müssen IPC keineswegs ändern, um ein solches Setup zu unterstützen.
 
 Die zweite Möglichkeit besteht darin eine **[benutzerdefinierte Konfiguration](#benutzerdefinierte-konfiguration)** für die IPC-Schnittstelle von ASF zu spezifizieren, wo Sie http-Endpunkt aktivieren und das entsprechende Zertifikat direkt an unseren Kestrel http-Server senden können. Dieser Weg wird empfohlen, wenn Sie keinen anderen Webserver betreiben und auch keinen ausschließlich für ASF betreiben möchten. Andernfalls ist es viel einfacher ein befriedigendes Setup zu erreichen, indem man einen Reverse-Proxy-Mechanismus verwendet.
 

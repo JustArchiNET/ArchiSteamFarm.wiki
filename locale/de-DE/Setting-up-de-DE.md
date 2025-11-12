@@ -68,20 +68,20 @@ Beginnen Sie nach dem Download damit, die Zip-Datei in einen eigenen Ordner zu e
 
 Bitte entpacken Sie ASF nach **das eigene Verzeichnis** und nicht in ein existierendes Verzeichnis, das Sie bereits für etwas anderes verwenden - das ist wichtig. ASF enthält automatische Aktualisierung-Funktion, die eigene Dateien ersetzt und normalerweise alle alten und nicht zusammenhängenden Dateien beim Upgrade löscht, , was wiederum dazu führen kann, dass Sie alles verlieren, was Sie in das ASF-Verzeichnis einfügen. Wenn du zusätzliche Skripte oder Dateien hast, die du mit ASF verwenden möchtest, ist das kein Problem Erstellen Sie einen dedizierten Ordner für diese, können Sie ASF immer in einem Ordner tiefer legen.
 
-Eine Beispielstruktur könnte so aussehen:
+Eine beispielhafte Struktur könnte so aussehen:
 
 ```text
-C:\ASF (wo du deine eigenen Sachen gesetzt hast)
-    <unk> <unk> MyNoes. xt (optional)
-    <unk> 本<unk> AsfMakeMeCoffeeScript.bat (optional)
-    <unk> 本<unk> (... (alle anderen Dateien deiner Wahl, optional)
-    <unk> <unk> Core (nur ASF gewidmet, wo Sie das Archiv extrahieren)
-         <unk> <unk> ArchiSteamFarm(. xe)
-         <unk> 本<unk> config
-         <unk> <unk> <unk> logs
-         <unk> 本<unk> Plugins
-         <unk> <unk> www
-         <unk> 本<unk> (...)
+C:\ASF (wo Sie Ihre eigenen Dateien gespeichert haben)
+    ├── MeineNotizen.txt (optional)
+    ├── AsfMakeMeCoffeeScript.bat (optional)
+    ├── (…) (alle anderen Dateien ihrer Wahl, optional)
+    ├── Core (nur ASF gewidmet, wo Sie das Archiv extrahieren)
+         ├── ArchiSteamFarm(.exe)
+         ├── config
+         ├── logs
+         ├── plugins
+         ├── www
+         ├── (…)
 ```
 
 ---
@@ -110,11 +110,11 @@ Als nächstes stehen zwei empfindliche Eigenschaften an: `SteamLogin` und `Steam
 
 ASF benötigt Ihre Anmeldeinformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die Sie selbst benutzten, um sich anzumelden. Ihre Anmeldedaten werden nicht irgendwo gespeichert, sondern nur auf Ihrem PC im ASF `Konfigurationsverzeichnis` (sobald Sie die generierte Konfiguration heruntergeladen haben). Unser Web-Konfigurationsgenerator ist Client-basierte Anwendung, was bedeutet, dass alles, was Sie auf unserer eigenständigen Web-config-Generator-Website tun, lokal in Ihrem Browser läuft, um gültige ASF-Konfigurationen zu generieren, ohne Details verlassen Sie immer Ihren PC an erster Stelle, so dass Sie sich keine Sorgen um mögliche vertrauliche Daten machen müssen. Trotzdem verstehen wir, wenn du aus welchen Gründen auch immer nicht deine Anmeldeinformationen dort stellen möchtest, das und Sie können sie später manuell in generierte Dateien einfügen, oder sie komplett weglassen und ohne sie arbeiten.
 
-Wenn Sie sich für die Eingabe Ihrer Zugangsdaten entscheiden, kann sich ASF beim Start automatisch anmelden, die zusammen mit der optionalen 2FA Ihnen effektiv die Möglichkeit gibt, das Programm durch einen Doppelklick auszuführen. If you decide to omit them, then ASF will **ask you** to input those details when needed - that approach won't save them anywhere, but naturally ASF won't be able to operate without your help. Es liegt an Ihnen, wie Sie mehr bevorzugen, und Sie können weitere Informationen auch im **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** Abschnitt finden, wie üblich.
+Wenn Sie sich für die Eingabe Ihrer Zugangsdaten entscheiden, kann sich ASF beim Start automatisch anmelden, die zusammen mit der optionalen 2FA Ihnen effektiv die Möglichkeit gibt, das Programm durch einen Doppelklick auszuführen. Möchten Sie diese weglassen, wird ASF **bei Bedarf um** die Eingabe **Ihrer Details bitten**. Auf diese Weise wird nichts gespeichert, allerdings kann ASF nicht ohne Ihre Hilfe arbeiten. Es liegt an Ihnen, was Sie mehr bevorzugen, und Sie können weitere Informationen auch im **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE)** Abschnitt finden, wie üblich.
 
-Als Nebenbemerkung können Sie sich auch dazu entschließen, nur ein Feld leer zu lassen, wie z.B. `SteamPassword`. ASF wird dann in der Lage sein, Ihren Login automatisch zu verwenden, wird aber bei Bedarf immer noch nach Passwort fragen (ähnlich dem Steam Client). If by any chance you're using 4-digit parental pin to unlock your account, we also recommend to put it inside `SteamParentalPin` box, although also in this case you can just leave this empty, and instead observe how weak that protection is, because ASF can also "crack" it itself within mere seconds after logging in. Hoppla.
+Nebenbei bemerkt: Sie können sich auch dazu entschließen, nur ein Feld leer zu lassen, als etwa `SteamPassword`. ASF wird dann in der Lage sein, Ihren Login automatisch zu verwenden, wird aber bei Bedarf immer noch nach Passwort fragen (ähnlich dem Steam Client). Sollten Sie zufällig die vierstellige Kindersicherungs-PIN zur Entsperrung Ihres Accounts verwenden, empfehlen wir Ihnen zudem, diese in das Feld `SteamParentalPin`. Sie können in einigen Fällen das Feld auch leer lassen, und zusehen, wie ASF jene PIN in wenigen Sekunden „errät“. Hoppla.
 
-Nachdem Sie mit allem oben gefolgt sind, also noch einmal **Bot Name**, **aktiviert Schalter**, und **Anmeldeinformationen** , Ihre Webseite sieht nun ähnlich aus wie die untenstehende aus:
+Nachdem Sie den oben aufgeführten Anweisungen gefolgt sind (also **Bot Name**, **Schalter aktiviert**, und **Anmeldeinformationen** eingegeben), sieht Ihre Webseite sieht nun ähnlich aus wie die untenstehende aus:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 

@@ -1,4 +1,4 @@
-# ItemsMatcherPlugin
+# ItemsMatcherPlugin (Gegenstandsabgleich‑Plugin)
 
 `ItemsMatcherPlugin` ist eine offizielle ASF-**[Erweiterung](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-de-DE)**, das ASF um ASF STM Funktionen ergänzt. Insbesondere beinhaltet dies `PublicListing` in **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#remotecommunication)**, sowie `MatchActively` für **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-de-DE#tradingpreferences)**. ASF wird gebündelt mit `ItemsMatcherPlugin` veröffentlicht und ist daher sofort einsatzbereit.
 
