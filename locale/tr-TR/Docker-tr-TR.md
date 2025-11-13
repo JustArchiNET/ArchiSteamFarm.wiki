@@ -93,23 +93,23 @@ Elbette, bu istediğimizi başarmanın yalnızca belirli bir yoludur. Sizi, örn
 
 ASF konteyneri varsayılan olarak `root` kullanıcısıyla başlatılır. Bu, dahili izin işlemlerini halletmesine ve ardından ana sürecin geri kalanı için `asf` (UID `1000`) kullanıcısına geçmesine olanak tanır. Bu durum kullanıcıların büyük çoğunluğu için yeterli olsa da, paylaşılan birimi etkiler; çünkü yeni oluşturulan dosyaların sahibi normalde `asf` kullanıcısı olacaktır. Eğer paylaşılan biriminiz için başka bir kullanıcı atamak istiyorsanız, bu istenmeyen bir durum olabilir.
 
-ASF'nin çalıştığı kullanıcıyı iki şekilde değiştirebilirsiniz. Önerilen ilk yöntem, çalıştırmak istediğiniz hedef UID (kullanıcı kimliği) ile bir `ASF_USER` ortam değişkeni bildirmektir. İkinci alternatif yöntem ise, doğrudan Docker tarafından desteklenen `--user` **[parametresini](https://docs.docker.com/engine/reference/run/#user)** kullanmaktır.
+ASF'nin çalıştığı kullanıcıyı iki şekilde değiştirebilirsiniz. The first one, recommended, is to declare `ASF_UID` environment variable with target UID you want to run under. İkinci alternatif yöntem ise, doğrudan Docker tarafından desteklenen `--user` **[parametresini](https://docs.docker.com/engine/reference/run/#user)** kullanmaktır.
 
 `uid`'nizi örneğin `id -u` komutuyla kontrol edebilir ve ardından yukarıda belirtildiği gibi bildirebilirsiniz. Örneğin, hedef kullanıcınızın `uid`'si 1001 ise:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatif olarak, aşağıdaki sınırlamaları anlıyorsanız
+# Alternatively, if you understand the limitations below
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-`ASF_USER` ile `--user` parametresi arasındaki fark ince ama önemlidir. `ASF_USER`, ASF tarafından desteklenen özel bir mekanizmadır. Bu senaryoda Docker konteyneri yine `root` olarak başlar, ardından ASF başlangıç betiği ana programı `ASF_USER` ile başlatır. `--user` parametresini kullandığınızda ise, ASF başlangıç betiği de dahil olmak üzere tüm süreci belirttiğiniz kullanıcı olarak başlatırsınız. İlk seçenek, ASF başlangıç betiğinin izinleri ve diğer şeyleri sizin için otomatik olarak halletmesine olanak tanır ve neden olabileceğiniz bazı yaygın sorunları çözer. Örneğin, `/app` ve `/asf` dizinlerinizin gerçekten `ASF_USER` tarafından sahiplenildiğinden emin olur. İkinci senaryoda ise, `root` olarak çalışmadığımız için bunu yapamayız ve tüm bu işlemleri önceden kendinizin halletmesi beklenir.
+The difference between `ASF_UID` and `--user` flag is subtle, but important. `ASF_UID` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_UID`. `--user` parametresini kullandığınızda ise, ASF başlangıç betiği de dahil olmak üzere tüm süreci belirttiğiniz kullanıcı olarak başlatırsınız. First option allows ASF startup script to handle permissions and other stuff automatically for you, resolving some common issues that you might've caused, for example it ensures that your `/app` and `/asf` directories are actually owned by `ASF_UID`. İkinci senaryoda ise, `root` olarak çalışmadığımız için bunu yapamayız ve tüm bu işlemleri önceden kendinizin halletmesi beklenir.
 
-Eğer `--user` parametresini kullanmaya karar verdiyseniz, tüm ASF dosyalarının sahipliğini varsayılan `asf` kullanıcısından yeni özel kullanıcınıza değiştirmeniz gerekir. Bunu aşağıdaki komutu çalıştırarak yapabilirsiniz:
+If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `1000` to your new custom user. Bunu aşağıdaki komutu çalıştırarak yapabilirsiniz:
 
 ```shell
-# Sadece ASF_USER kullanmıyorsanız çalıştırın
+# Execute only if you're not using ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

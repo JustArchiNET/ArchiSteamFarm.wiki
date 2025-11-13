@@ -25,12 +25,12 @@ Se hai fatto tutto correttamente, il tuo `csproj` sarà simile a sotto:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.</TargetFramework>
+    <TargetFramework>net10.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Dal momento che stai caricando il plugin nel processo ASF, che include già questa dipendenza, IncludeAssets="compile" ti permette di omettere dall'output finale -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

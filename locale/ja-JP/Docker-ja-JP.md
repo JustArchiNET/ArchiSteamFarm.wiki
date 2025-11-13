@@ -93,23 +93,23 @@ docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always ju
 
 ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. これは大多数のユーザーにとって満足すべきですが。 新しく生成されたファイルは通常、 `asf` ユーザーが所有するため、共有ボリュームに影響します。 共有ボリュームの他のユーザーを望んでいる場合は望ましくないかもしれません。
 
-ASFが実行しているユーザーを変更するには、2つの方法があります。 The first one, recommended, is to declare `ASF_USER` environment variable with target UID you want to run under. 第二に、代替案として、 `--user` **[フラグ](https://docs.docker.com/engine/reference/run/#user)**を渡します。これはdockerが直接サポートしています。
+ASFが実行しているユーザーを変更するには、2つの方法があります。 The first one, recommended, is to declare `ASF_UID` environment variable with target UID you want to run under. 第二に、代替案として、 `--user` **[フラグ](https://docs.docker.com/engine/reference/run/#user)**を渡します。これはdockerが直接サポートしています。
 
 例えば、 `uid` コマンドを `id -u` コマンドでチェックし、上記で指定したように宣言することができます。 例えば、ターゲットユーザーが 1001 の `uid` を持っている場合:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # Alternatively, if you understand the limitations below
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-`ASF_USER` と `--user` フラグの違いは微妙ですが、重要です。 `ASF_USER` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_USER`. `--user` フラグを使用する場合は、指定されたユーザーとしてASF起動スクリプトを含むプロセス全体を開始します。 最初のオプションでは、ASFの起動スクリプトが自動的に権限やその他の要素を処理し、発生した一般的な問題を解決することができます。 例えば、 `/app` と `/asf` ディレクトリが `ASF_USER` によって実際に所有されていることを保証します。 2つ目のシナリオでは、 `root`として実行していないので、 我々はそれを行うことはできませんそして、あなたは事前にすべてのことを自分で処理する必要があります。
+`ASF_UID` と `--user` フラグの違いは微妙ですが、重要です。 `ASF_UID` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_UID`. `--user` フラグを使用する場合は、指定されたユーザーとしてASF起動スクリプトを含むプロセス全体を開始します。 最初のオプションでは、ASFの起動スクリプトが自動的に権限やその他の要素を処理し、発生した一般的な問題を解決することができます。 例えば、 `/app` と `/asf` ディレクトリが実際に `ASF_UID` によって所有されていることを保証します。 2つ目のシナリオでは、 `root`として実行していないので、 我々はそれを行うことはできませんそして、あなたは事前にすべてのことを自分で処理する必要があります。
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. 以下のコマンドを実行することで可能です:
+If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `1000` to your new custom user. 以下のコマンドを実行することで可能です:
 
 ```shell
-# ASF_USER
+# Execute only if you're not using ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

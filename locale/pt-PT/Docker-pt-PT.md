@@ -93,23 +93,23 @@ E é isso, agora o contêiner docker do ASF usará a pasta compartilhada com seu
 
 O contêiner do ASF por padrão é inicializado com o usuário padrão `root` , que lhe permite lidar com as coisas das permissões internas e, eventualmente, mudar para o usuário `asf` (UID `1000`) para a parte restante do processo principal. Embora isso deva ser satisfatório para a grande maioria dos usuários, isso afeta realmente o volume compartilhado, já que os arquivos recém-gerados normalmente pertencerão ao usuário da `asf` , que pode não ser a situação desejada se você quiser outro usuário para seu volume compartilhado.
 
-Há duas maneiras de alterar o usuário em que o ASF está sendo executado. O primeiro, recomendado, é declarar `ASF_USER` variável de ambiente com UID de destino que você deseja executar abaixo. Segundo, um alternativo, é passar `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, que é suportado diretamente pelo docker.
+Há duas maneiras de alterar o usuário em que o ASF está sendo executado. O primeiro, recomendado, é declarar `ASF_UID` variável de ambiente com UID de destino que você deseja executar abaixo. Segundo, um alternativo, é passar `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, que é suportado diretamente pelo docker.
 
 You can check your `uid` for example with `id -u` command, then declare it as specified above. Por exemplo, se o usuário alvo tem `uid` de 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull sempre justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull sempre justarchi/archisteamfarm
 
 # Alternativamente, se você entender as limitações abaixo
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull sempre justarchi/archisteamfarm
 ```
 
-A diferença entre `ASF_USER` e `--user` flag é subtle, mas importante. `ASF_USER` é um mecanismo personalizado suportado pelo ASF, neste cenário o contêiner docker começa como `root`, e então o script de inicialização do ASF inicia o binário principal sob `ASF_USER`. Ao usar `--user` flag, você está iniciando todo o processo, incluindo o script de inicialização do ASF como determinado usuário. A primeira opção permite que o script de inicialização do ASF lide automaticamente com permissões e outras coisas para você, resolvendo alguns problemas comuns que você pode ter causado, por exemplo, garante que os diretórios do seu `/app` e `/asf` sejam realmente propriedade de `ASF_USER`. No segundo cenário, já que não estamos rodando como `root`, nós não podemos fazer isso e você deve lidar com isso você mesmo com antecedência.
+A diferença entre `ASF_UID` e `--user` flag é subtle, mas importante. `ASF_UID` é um mecanismo personalizado suportado pelo ASF, neste cenário o contêiner docker começa como `root`, e então o script de inicialização do ASF inicia o binário principal sob `ASF_UID`. Ao usar `--user` flag, você está iniciando todo o processo, incluindo o script de inicialização do ASF como determinado usuário. A primeira opção permite que o script de inicialização do ASF lide automaticamente com permissões e outras coisas para você, resolvendo alguns problemas comuns que você pode ter causado, por exemplo, garante que os diretórios do seu `/app` e `/asf` sejam realmente propriedade de `ASF_UID`. No segundo cenário, já que não estamos rodando como `root`, nós não podemos fazer isso e você deve lidar com isso você mesmo com antecedência.
 
-Se você decidiu usar a bandeira `--user` , você precisa alterar a propriedade de todos os arquivos ASF do padrão `asf` para o novo usuário personalizado. Você pode fazê-lo executando o comando abaixo:
+Se você decidiu usar a bandeira `--user` , você precisa alterar a propriedade de todos os arquivos do ASF do padrão `1000` para seu novo usuário personalizado. Você pode fazê-lo executando o comando abaixo:
 
 ```shell
-# Executar apenas se você não estiver usando ASF_USER
+# Executar apenas se você não estiver usando ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

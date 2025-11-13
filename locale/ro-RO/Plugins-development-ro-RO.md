@@ -25,12 +25,12 @@ Dacă aţi făcut totul corect, `csproj` va fi similar cu mai jos:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.</TargetFramework>
+    <TargetFramework>net10.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Din moment ce încărcați pluginul în procesul ASF, care include deja această dependență, IncludeAssets="compilare" vă permite să îl omiteți din rezultatul final -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

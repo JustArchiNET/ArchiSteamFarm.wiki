@@ -25,19 +25,19 @@ Wenn Sie alles richtig gemacht haben, wird Ihr `csproj` ähnlich wie unten ausse
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>netto.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Since you're loading plugin into the ASF process, which already includes this dependency, IncludeAssets="compile" allows you to omit it from the final output -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <! - Da Sie das Plugin in den ASF-Prozess laden, der diese Abhängigkeit bereits beinhaltet, IncludeAssets="compile" erlaubt es Ihnen, es von der endgültigen Ausgabe wegzulassen -->
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup><ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
-    <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
+    <! - Wenn Sie mit heruntergeladener DLL Binärdatei erstellen, verwenden Sie dies anstelle von <ProjectReference> oben -->
+    <! - <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
 ```

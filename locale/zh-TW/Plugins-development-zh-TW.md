@@ -25,12 +25,12 @@ ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能�
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- 您正在載入外掛程式至 ASF 程序中，由於其已包含了相依套件，請 IncludeAssets="compile" 來允許在輸出中略過它 -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

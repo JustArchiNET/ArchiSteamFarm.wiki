@@ -93,23 +93,23 @@ docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always ju
 
 ASF 容器默认以 `root` 用户初始化，这样容器就可以在内部处理权限问题，之后再切换到 `asf` 用户（UID 为 `1000`）处理主进程的其他工作。 尽管这样应该足以满足绝大多数用户的需求，但的确会影响共享卷，因为新创建文件的所有者将会是 `asf` 用户，如果您希望共享卷属于其他用户，这种情况就不适合了。
 
-有两种方法修改运行 ASF 的用户。 我们推荐使用第一种方式，即声明 `ASF_USER` 环境变量，其值为您要运行 ASF 的用户 UID。 另一种方式，则需要传入 `--user` **[参数](https://docs.docker.com/engine/reference/run/#user)**，由 Docker 直接支持。
+有两种方法修改运行 ASF 的用户。 我们推荐使用第一种方式，即声明 `ASF_UID` 环境变量，其值为您要运行 ASF 的用户 UID。 另一种方式，则需要传入 `--user` **[参数](https://docs.docker.com/engine/reference/run/#user)**，由 Docker 直接支持。
 
 您可以通过 `id -u` 命令等查询您的 `uid`，然后将其按上文所述配置。 例如，假设您的目标用户的 `uid` 为 1001：
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # 或者，如果您了解下文所述的限制
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-`ASF_USER` 与 `--user` 参数之间的区别很小，但很重要。 `ASF_USER` 是由 ASF 支持的自定义机制，在这个场景下，Docker 容器仍然以 `root` 用户启动，然后 ASF 的启动脚本会以 `ASF_USER` 指定的用户运行主程序。 在使用 `--user` 参数时，您是以指定的用户启动整个进程，包括 ASF 启动脚本。 第一个选项允许 ASF 启动脚本自动为您处理权限等配置，解决一些您可能会造成的常见问题，例如，它能确保您的 `/app` 和 `/asf` 目录的所有者是 `ASF_USER`。 在第二种情况下，因为我们没有以 `root` 运行，就无法做到这一点，您必须自己提前处理好所有问题。
+`ASF_UID` 与 `--user` 参数之间的区别很小，但很重要。 `ASF_UID` 是由 ASF 支持的自定义机制，在这个场景下，Docker 容器仍然以 `root` 用户启动，然后 ASF 的启动脚本会以 `ASF_UID` 指定的用户运行主程序。 在使用 `--user` 参数时，您是以指定的用户启动整个进程，包括 ASF 启动脚本。 第一个选项允许 ASF 启动脚本自动为您处理权限等配置，解决一些您可能会造成的常见问题，例如，它能确保您的 `/app` 和 `/asf` 目录的所有者是 `ASF_UID`。 在第二种情况下，因为我们没有以 `root` 运行，就无法做到这一点，您必须自己提前处理好所有问题。
 
-如果您决定使用 `--user` 参数，您需要将所有 ASF 文件的所有者从默认的 `asf` 更改为您设定的新用户。 您可以执行下面的命令做到这一点：
+如果您决定使用 `--user` 参数，您需要将所有 ASF 文件的所有者从默认的 <code0000</code> 更改为您设定的新用户。 您可以执行下面的命令做到这一点：
 
 ```shell
-# 仅在您未使用 ASF_USER 的情况下执行
+# 仅在您未使用 ASF_UID 的情况下执行
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

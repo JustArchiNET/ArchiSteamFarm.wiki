@@ -93,24 +93,24 @@ docker запустив -it -v /home/archi/ASF/config:/app/config --name asf --p
 
 ASF контейнер за замовчуванням ініціалізований за замовчуванням `root` користувач, це дає змогу обробляти речі з внутрішніми дозволами, а потім зрештою перейти до `asf` (UID `1000`) користувача для решти частини основного процесу. While this should be satisfying for the vast majority of users, it does affect the shared volume as newly-generated files will be normally owned by `asf` user, which may not be desired situation if you'd like some other user for your shared volume.
 
-Є два шляхи, як ви можете змінити користувача ASF працює. Рекомендується оголосити `ASF_USER` змінну середовища з цільовим UID, який ви хочете запустити. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
+Є два шляхи, як ви можете змінити користувача ASF працює. Перше, що рекомендується, - оголосити `ASF_UID` змінну середовища з цільовим UID, який ви хочете запустити under. Second, alternative one, is to pass `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, which is directly supported by docker.
 
 Наприклад, ви можете перевірити `uid` наприклад за допомогою команди `id -u` а потім оголосити його зазначеним вище. Наприклад, якщо ваш цільовий користувач має `uid` в 1001:
 
 ```shell
-docker запустив -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull завжди justarchi/archisteamfarm
+docker запустив -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull завжди justarchi/archisteamfarm
 
 # Або якщо ви розумієте обмеження нижче
 докер запускайте -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull завжди justarchi/archisteamfarm
 ```
 
-The difference between `ASF_USER` and `--user` flag is subtle, but important. `ASF_USER` - це користувацький механізм, який підтримується ASF, у цьому сценарії контейнер docker все ще запускається як `root`, а потім запуск сценарію ASF починається з основного виконуваного файлу в `ASF_USER`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. Перша опція дозволяє запуску сценарію запуску ASF для роботи з дозволами та іншими матеріалами автоматично для вас, вирішення деяких загальних проблем, які ви мабуть спричинили, Наприклад, це гарантує, що директорії `/app` і `/asf` фактично належать `ASF_USER`. У другому сценарії, оскільки ми не виконуємо як `root`, ми не можемо цього зробити, і очікується, що ви впоралися з усім цим і заздалегідь.
+Різниця між `ASF_UID` та `--user` є тонкою, але важливою. `ASF_UID` is custom mechanism supported by ASF, in this scenario docker container still starts as `root`, and then ASF startup script starts main binary under `ASF_UID`. When using `--user` flag, you're starting whole process, including ASF startup script as given user. Перша опція дозволяє запуску сценарію запуску ASF для роботи з дозволами та іншими матеріалами автоматично для вас, вирішення деяких загальних проблем, які ви мабуть спричинили, Наприклад, це гарантує, що директорії `/app` і `/asf` фактично належать `ASF_UID`. У другому сценарії, оскільки ми не виконуємо як `root`, ми не можемо цього зробити, і очікується, що ви впоралися з усім цим і заздалегідь.
 
-If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `asf` to your new custom user. Це можна зробити, виконавши наступну команду:
+If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `1000` to your new custom user. Це можна зробити, виконавши наступну команду:
 
 ```shell
-# Виконати тільки якщо ви не використовуєте ASF_USER
-docker - u root asf створіння -hR 1001 /app /asf
+# Виконати тільки якщо ви не використовуєте ASF_UID
+docker - u root asf файл -hR 1001 /app /asf
 ```
 
 Це потрібно виконати лише один раз після створення контейнера з `докер запускається`і тільки якщо ви вирішили використовувати користувацького користувача через `--user` docker. Також не забудьте змінити аргумент `1001` у команді вище на `UID` ви насправді бажаєте запустити ASF under.

@@ -93,23 +93,23 @@ Selvfølgelig er dette blot én specifik måde at opnå det, vi ønsker, intet e
 
 ASF container som standard er initialiseret med standard `root` bruger, som gør det muligt at håndtere de interne tilladelser ting og derefter i sidste ende skifte til `asf` (UID `1000`) bruger for den resterende del af hovedprocessen. Mens dette bør være tilfredsstillende for langt de fleste brugere, det påvirker det delte volumen, da nyligt genererede filer normalt ejes af `som` -bruger som måske ikke er ønsket situation, hvis du gerne vil have en anden bruger til din delte volumen.
 
-Der er to måder, du kan ændre brugeren ASF kører under. Den første, anbefalede, er at deklarere `ASF_USER` miljøvariabel med mål UID du ønsker at køre under. For det andet, alternativ er, at passere `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, som er direkte understøttet af docker.
+Der er to måder, du kan ændre brugeren ASF kører under. Den første, anbefalede, er at deklarere `ASF_UID` miljøvariabel med mål UID du ønsker at køre under. For det andet, alternativ er, at passere `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, som er direkte understøttet af docker.
 
 Du kan tjekke din `uid` for eksempel med `id -u` kommando, og derefter erklære den som angivet ovenfor. For eksempel, hvis din målbruger har `uid` 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # Alternativt, hvis du forstår begrænsningerne under
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull altid justarchi/archisteamfarm
 ```
 
-Forskellen mellem `ASF_USER` og `--user` flag er subtil, men vigtigt. `ASF_USER` er brugerdefineret mekanisme understøttet af ASF, i dette scenario docker-beholder stadig starter som `root`, og derefter ASF opstart script starter de vigtigste binære under `ASF_USER`. Når du bruger `--user` flag, du starter hele processen, herunder ASF opstart script som given bruger. Første mulighed tillader ASF opstart script til at håndtere tilladelser og andre ting automatisk for dig, at løse nogle almindelige problemer, som du måske har forårsaget, for eksempel sikrer det, at dine `/app` og `/asf` mapper faktisk ejes af `ASF_USER`. I andet scenarie, da vi ikke kører som `root`, vi kan ikke gøre det, og du forventes at håndtere alt det selv på forhånd.
+Forskellen mellem `ASF_UID` og `--user` flag er subtil, men vigtigt. `ASF_UID` er brugerdefineret mekanisme understøttet af ASF, i denne scenarie docker-beholder starter stadig som `root`, og derefter ASF opstart script starter de vigtigste binære under `ASF_UID`. Når du bruger `--user` flag, du starter hele processen, herunder ASF opstart script som given bruger. Første mulighed tillader ASF opstart script til at håndtere tilladelser og andre ting automatisk for dig, at løse nogle almindelige problemer, som du måske har forårsaget, for eksempel sikrer det, at dine `/app` og `/asf` mapper faktisk ejes af `ASF_UID`. I andet scenarie, da vi ikke kører som `root`, vi kan ikke gøre det, og du forventes at håndtere alt det selv på forhånd.
 
-Hvis du har besluttet at bruge `--user` flag, du skal ændre ejerskab af alle ASF-filer fra standard `asf` til din nye brugerdefinerede bruger. Du kan gøre det ved at udføre kommandoen nedenfor:
+Hvis du har besluttet at bruge `--user` flag, du skal ændre ejerskab af alle ASF-filer fra standard `1000` til din nye brugerdefinerede bruger. Du kan gøre det ved at udføre kommandoen nedenfor:
 
 ```shell
-# Kør kun, hvis du ikke bruger ASF_USER
+# Kør kun, hvis du ikke bruger ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

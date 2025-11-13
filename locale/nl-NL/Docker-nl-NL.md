@@ -93,23 +93,23 @@ Dit is natuurlijk maar een concrete manier om te bereiken wat wij willen, niets 
 
 Standaard ASF container wordt geïnitialiseerd met standaard `root` gebruiker, waarmee het de interne machtigingen kan verwerken en vervolgens kan overschakelen naar `asf` (UID `1000`) gebruiker voor het resterende deel van het hoofdproces. Dit zou voor de overgrote meerderheid van de gebruikers bevredigend moeten zijn. het beïnvloedt het gedeelde volume omdat nieuw gegenereerde bestanden normaal eigendom zullen zijn van `asf` gebruiker, welke niet de gewenste situatie is als je een andere gebruiker wilt voor je gedeelde volume.
 
-Er zijn twee manieren waarop je de gebruiker ASF onder kan veranderen. De eerste aanbevolen, is om `ASF_USER` omgevingsvariabele met doel UID waar je onder wilt lopen. Ten tweede, een alternatief, is het slagen van een `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, wat direct wordt ondersteund door een docker.
+Er zijn twee manieren waarop je de gebruiker ASF onder kan veranderen. De eerste aanbevolen, is om `ASF_UID` omgevingsvariabele met doel UID waar je onder wilt draaien. Ten tweede, een alternatief, is het slagen van een `--user` **[flag](https://docs.docker.com/engine/reference/run/#user)**, wat direct wordt ondersteund door een docker.
 
 Je kunt je `uid` bekijken met bijvoorbeeld `id -u` commando, en dan opgeven zoals hierboven gespecificeerd. Bijvoorbeeld, als je doelgebruiker `uid` van 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # als u de beperkingen onder
 docker begrijpt, -it -it 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Het verschil tussen `ASF_USER` en `--user` vlag is subtiel, maar belangrijk. `ASF_USER` is een aangepast mechanisme ondersteund door ASF, in dit scenario begint de docker container nog steeds als `root`, en daarna start ASF opstart script de hoofdbinary onder `ASF_USER`. Wanneer je `--user` vlag gebruikt, start je het hele proces, inclusief ASF opstart script als een gebruiker. De eerste optie staat ASF het opstartscript toe om voor jou automatisch machtigingen en andere dingen te verwerken, om enkele veelvoorkomende problemen op te lossen die je mogelijk hebt gemaakt. bijvoorbeeld zorgt het ervoor dat je `/app` en `/asf` mappen eigendom zijn van `ASF_USER`. In het tweede scenario, omdat we niet draaien als `root`, we kunnen dat niet doen, en je verwacht dat je dat zelf op voorhand zelf aanpast.
+Het verschil tussen `ASF_UID` en `--user` vlag is subtiel, maar belangrijk. `ASF_UID` is een aangepast mechanisme ondersteund door ASF, in dit scenario begint de docker container nog steeds als `root`, en daarna start ASF opstart script de hoofdbinary onder `ASF_UID`. Wanneer je `--user` vlag gebruikt, start je het hele proces, inclusief ASF opstart script als een gebruiker. De eerste optie staat ASF het opstartscript toe om voor jou automatisch machtigingen en andere dingen te verwerken, om enkele veelvoorkomende problemen op te lossen die je mogelijk hebt gemaakt. bijvoorbeeld zorgt het ervoor dat je `/app` en `/asf` mappen eigendom zijn van `ASF_UID`. In het tweede scenario, omdat we niet draaien als `root`, we kunnen dat niet doen, en je verwacht dat je dat zelf op voorhand zelf aanpast.
 
-Als je hebt besloten om `--user` vlag te gebruiken, je moet het eigendom van alle ASF-bestanden veranderen van standaard `asf` naar je nieuwe aangepaste gebruiker. U kunt dit doen door de opdracht hieronder uit te voeren:
+Als je hebt besloten om `--user` vlag te gebruiken, je moet het eigendom van alle ASF-bestanden veranderen van standaard `1000` naar je nieuwe aangepaste gebruiker. U kunt dit doen door de opdracht hieronder uit te voeren:
 
 ```shell
-# Alleen uitvoeren als u geen ASF_USER
+# Alleen uitvoeren als u geen ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf gebruikt
 ```
 

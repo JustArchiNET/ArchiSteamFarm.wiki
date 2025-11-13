@@ -93,23 +93,23 @@ Desigur, acesta este doar un mod specific de a obţine ceea ce ne dorim, nimic n
 
 Containerul ASF în mod implicit este inițializat cu utilizatorul implicit `root` , care îi permite să se ocupe de chestii de permisiuni interne și apoi să comute la `asf` (UID `1000`) pentru partea rămasă din procesul principal. Deși acest lucru ar trebui să fie satisfăcător pentru marea majoritate a utilizatorilor, afectează volumul partajat deoarece fișierele nou generate vor fi în mod normal deținute de utilizatorul `asf` , care ar putea să nu fie situația dorită dacă ați dori un alt utilizator pentru volumul dvs. partajat.
 
-Există două modalități prin care puteți schimba utilizatorul ASF rulează în desfășurare. Primul, recomandat, este să declare `ASF_USER` variabila de mediu cu UID țintă la care vrei să rulezi. În al doilea rând, alternativa este de a trece `--user` **[steag](https://docs.docker.com/engine/reference/run/#user)**, care este direct suportat de docker.
+Există două modalități prin care puteți schimba utilizatorul ASF rulează în desfășurare. Primul, recomandat, este să declare `ASF_UID` variabilă de mediu cu UID țintă la care doriți să executați la . În al doilea rând, alternativa este de a trece `--user` **[steag](https://docs.docker.com/engine/reference/run/#user)**, care este direct suportat de docker.
 
 Puteți verifica comanda `uid` de exemplu cu comanda `id -u` , apoi declarați-o conform specificațiilor de mai sus. De exemplu, dacă utilizatorul țintă are `uid` de 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker rulează -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # Alternativ, dacă înțelegi limitările de mai jos
 docker rulează -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Diferența dintre `ASF_USER` și `--user` steag este subtle, dar important. `ASF_USER` este un mecanism personalizat suportat de ASF, în acest scenariu containerul de andocare încă începe ca `root`, iar apoi scriptul de pornire ASF începe binarul principal la `ASF_USER`. Când utilizați stegulețul `--user` , porniți întregul proces, inclusiv scriptul de pornire ASF ca utilizator dat. Prima opțiune permite scriptului de pornire ASF să gestioneze automat permisiunile și alte lucruri pentru dvs., rezolvând unele probleme comune pe care le-ați cauzat, de exemplu asigură că directoarele tale `/app` şi `/asf` sunt deţinute de `ASF_USER`. În al doilea scenariu, pentru că nu funcționăm ca `root`, Nu putem face asta, și te aștepți să te ocupi de toate astea în avans.
+Diferența dintre `ASF_UID` și `--user` steag este subtle, dar important. `ASF_UID` este un mecanism personalizat suportat de ASF, în acest recipient de andocare încă începe ca `root`, și apoi scriptul de pornire ASF începe binarul principal sub `ASF_UID`. Când utilizați stegulețul `--user` , porniți întregul proces, inclusiv scriptul de pornire ASF ca utilizator dat. Prima opțiune permite scriptului de pornire ASF să gestioneze automat permisiunile și alte lucruri pentru dvs., rezolvând unele probleme comune pe care le-ați cauzat, de exemplu, se asigură că directoarele tale `/app` şi `/asf` sunt deţinute de `ASF_UID`. În al doilea scenariu, pentru că nu funcționăm ca `root`, Nu putem face asta, și te aștepți să te ocupi de toate astea în avans.
 
-Dacă ai decis să folosești steagul `--user` , trebuie să schimbi proprietatea tuturor fișierelor ASF de la `asf` implicit la noul tău utilizator personalizat. Poți face acest lucru executând comanda mai jos:
+Dacă ai decis să folosești steagul `--user` , trebuie să schimbați proprietatea tuturor fișierelor ASF de la `1000` implicit la noul utilizator personalizat. Poți face acest lucru executând comanda mai jos:
 
 ```shell
-# Execută numai dacă nu utilizați ASF_USER
+# Execută numai dacă nu utilizați ASF_UID
 docker exec -u root asf -hR 1001 /app /asf
 ```
 

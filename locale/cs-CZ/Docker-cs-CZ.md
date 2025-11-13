@@ -93,23 +93,23 @@ To je samozřejmě jen jeden konkrétní způsob, jak dosáhnout toho, co chceme
 
 ASF kontejner je ve výchozím nastavení inicializován s výchozím uživatelem `root` , který umožňuje zpracovat vnitřní oprávnění a poté přepnout na `asf` (UID `1000`) uživatele pro zbývající část hlavního procesu. I když by to mělo být uspokojivé pro velkou většinu uživatelů, má vliv na sdílený svazek, protože nově generované soubory budou normálně vlastněny `asf` , který nemusí být žádoucí, pokud chcete jiného uživatele pro svůj sdílený objem.
 
-Existují dva způsoby, které můžete změnit uživatele ASF běží. První doporučeno, je deklarovat `ASF_USER` proměnnou prostředí s cílovým UID, pod kterou chcete běžet. Zadruhé, alternativou je předat `--user` **[vlajku](https://docs.docker.com/engine/reference/run/#user)**, která je přímo podporována dockerem.
+Existují dva způsoby, které můžete změnit uživatele ASF běží. První doporučeno, je deklarovat `ASF_UID` proměnnou prostředí s cílovým UID, pod kterou chcete běžet. Zadruhé, alternativou je předat `--user` **[vlajku](https://docs.docker.com/engine/reference/run/#user)**, která je přímo podporována dockerem.
 
 Můžete zkontrolovat váš `uid` například příkazem `id -u` a pak jej prohlásit, jak je uvedeno výše. Například, pokud má váš cílový uživatel `uid` 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull vždy justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull vždy justarchi/archisteamfarm
 
-# Alternativně, pokud rozumíte omezením uvedeným pod
+# pokud rozumíte omezením uvedeným pod
 spustit - to -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull vždy justarchi/archisteamfarm
 ```
 
-Rozdíl mezi příponou `ASF_USER` a `--user` je podřadný, ale důležitý. `ASF_USER` je vlastní mechanismus podporovaný ASF, v tomto scénáři docker kontejner stále začíná jako `root`. a pak ASF startovací skript spustí hlavní binární program pod `ASF_USER`. Používáte-li `--user` vlajku, spouštíte celý proces, včetně ASF spouštěcího skriptu jako daného uživatele. První možnost umožňuje ASF spouštěcí skript automaticky zpracovat oprávnění a další věci pro vás a vyřešit některé běžné problémy, které jste mohli způsobit, například zajišťuje, že vaše adresáře `/app` a `/asf` jsou ve skutečnosti ve vlastnictví `ASF_USER`. Ve druhém scénáři, protože nepoužíváme `root`to nemůžeme udělat a od vás čeká, že to vše zvládnete předem.
+Rozdíl mezi příznakem `ASF_UID` a `--user` je podřadný, ale důležitý. `ASF_UID` je vlastní mechanismus podporovaný ASF, v tomto scénáři docker kontejner stále začíná jako `root`. a poté ASF startovací skript spustí hlavní binární program pod `ASF_UID`. Používáte-li `--user` vlajku, spouštíte celý proces, včetně ASF spouštěcího skriptu jako daného uživatele. První možnost umožňuje ASF spouštěcí skript automaticky zpracovat oprávnění a další věci pro vás a vyřešit některé běžné problémy, které jste mohli způsobit, například zajišťuje, že vaše adresáře `/app` a `/asf` jsou ve skutečnosti ve vlastnictví `ASF_UID`. Ve druhém scénáři, protože nepoužíváme `root`to nemůžeme udělat a od vás čeká, že to vše zvládnete předem.
 
-Pokud jste se rozhodli použít vlajku `--user` , musíte změnit vlastnictví všech ASF souborů z výchozího `asf` na nového vlastního uživatele. Můžete tak učinit provedením příkazu níže:
+Pokud jste se rozhodli použít vlajku `--user` , musíte změnit vlastnictví všech ASF souborů z výchozího `1000` na nového vlastního uživatele. Můžete tak učinit provedením příkazu níže:
 
 ```shell
-# Proveďte pouze pokud nepoužíváte ASF_USER
+# Spustit pouze pokud nepoužíváte ASF_UID
 docker exec -u root jako chown -hR 1001 /app /asf
 ```
 

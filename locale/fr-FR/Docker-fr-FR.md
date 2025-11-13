@@ -93,23 +93,23 @@ Bien sûr, il ne s'agit là que d'une façon spécifique de réaliser ce que nou
 
 ASF container by default is initialized with default `root` user, which allows it to handle the internal permissions stuff and then eventually switch to `asf` (UID `1000`) user for the remaining part of the main process. Alors que cela devrait être satisfaisant pour la grande majorité des utilisateurs, cela affecte le volume partagé car les fichiers nouvellement générés seront normalement détenus par l'utilisateur `asf` , qui peuvent ne pas être la situation désirée si vous voulez un autre utilisateur pour votre volume partagé.
 
-Il y a deux façons de modifier l'utilisateur sous lequel ASF est en cours d'exécution. La première, recommandée, est de déclarer une variable d'environnement `ASF_USER` avec l'UID cible que vous voulez utiliser. Deuxièmement, l'alternative est de passer `--user` **[drapeau](https://docs.docker.com/engine/reference/run/#user)**, qui est directement supporté par docker.
+Il y a deux façons de modifier l'utilisateur sous lequel ASF est en cours d'exécution. La première, recommandée, est de déclarer une variable d'environnement `ASF_UID` avec l'UID cible que vous voulez exécuter. Deuxièmement, l'alternative est de passer `--user` **[drapeau](https://docs.docker.com/engine/reference/run/#user)**, qui est directement supporté par docker.
 
 Vous pouvez vérifier votre `uid` par exemple avec la commande `id -u` puis la déclarer comme indiqué ci-dessus. Par exemple, si votre utilisateur cible a `uid` de 1001 :
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # Alternativement, si vous comprenez les limitations ci-dessous
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-La différence entre le drapeau `ASF_USER` et `--user` est subtile, mais importante. `ASF_USER` est un mécanisme personnalisé pris en charge par ASF, dans ce conteneur de docker de scénario commence toujours comme `racine`, puis le script de démarrage ASF démarre le binaire principal sous `ASF_USER`. Lorsque vous utilisez le drapeau `--user` , vous démarrez tout le processus, y compris le script de démarrage ASF en tant qu'utilisateur donné. La première option permet au script de démarrage d'ASF de gérer automatiquement les autorisations et autres choses pour vous, en résolvant certains problèmes courants que vous pourriez avoir causés, par exemple, il s'assure que vos répertoires `/app` et `/asf` sont en fait la propriété de `ASF_USER`. Dans le deuxième scénario, puisque nous ne sommes pas en train de fonctionner en tant que `root`, Nous ne pouvons pas faire cela, et vous êtes censé gérer tout cela vous-même à l'avance.
+La différence entre le drapeau `ASF_UID` et `--user` est subtile, mais importante. `ASF_UID` est un mécanisme personnalisé pris en charge par ASF, dans ce conteneur de docker de scénario commence toujours comme `racine`, puis le script de démarrage ASF démarre le binaire principal sous `ASF_UID`. Lorsque vous utilisez le drapeau `--user` , vous démarrez tout le processus, y compris le script de démarrage ASF en tant qu'utilisateur donné. La première option permet au script de démarrage d'ASF de gérer automatiquement les autorisations et autres choses pour vous, en résolvant certains problèmes courants que vous pourriez avoir causés, par exemple, il s'assure que vos répertoires `/app` et `/asf` sont en fait la propriété de `ASF_UID`. Dans le deuxième scénario, puisque nous ne sommes pas en train de fonctionner en tant que `root`, Nous ne pouvons pas faire cela, et vous êtes censé gérer tout cela vous-même à l'avance.
 
-Si vous avez décidé d'utiliser le drapeau `--user` , vous devez changer la propriété de tous les fichiers ASF de `asf` par défaut à votre nouvel utilisateur personnalisé. Vous pouvez le faire en exécutant la commande ci-dessous:
+Si vous avez décidé d'utiliser le drapeau `--user` , vous devez changer la propriété de tous les fichiers ASF de `1000` par défaut à votre nouvel utilisateur personnalisé. Vous pouvez le faire en exécutant la commande ci-dessous:
 
 ```shell
-# Exécuter uniquement si vous n'utilisez pas ASF_USER
+# Exécuter uniquement si vous n'utilisez pas ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

@@ -30,17 +30,17 @@ OS-spesifikk pakning, med unntak av forvaltet kode i generell pakke, inneholder 
 
 ASF er for tiden tilgjengelig i følgende OS-spesifikke varianter:
 
-- `linux-arm` virker på 32-bit ARM-basert (ARMv7+) GNU/Linux OSes med glibc 2.35/musl 1.2.2 og nyere. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-arm64` virker på 64-bit ARM-basert (ARMv8+) GNU/Linux OSes med glibc 2.23/musl 1.2.2 og nyere. Denne varianten dekker plattformer som Raspberry Pi 3 (og nyere) det vil **ikke** arbeide med 32-bit OSes som ikke har krevd tilgjengelige 64-biters biblioteker (som 32-bit Raspberry Pi OS), det vil heller ikke fungere med OSes som ikke har nødvendige GNU/Linux miljø (slik som Android).
-- `linux-x64` virker på 64-bit GNU/Linux OSes med glibc 2.23/musl 1.2.2 og nyere.
+- `linux-arm` virker på 32-bit ARM-basert (ARMv7+) GNU/Linux OSes med glibc 2.35/musl 1.2.3 og nyere. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-arm64` virker på 64-bit ARM-basert (ARMv8+) GNU/Linux OSes med glibc 2.27/musl 1.2.3 og nyere. Denne varianten dekker plattformer som Raspberry Pi 3 (og nyere) det vil **ikke** arbeide med 32-bit OSes som ikke har krevd tilgjengelige 64-biters biblioteker (som 32-bit Raspberry Pi OS), det vil heller ikke fungere med OSes som ikke har nødvendige GNU/Linux miljø (slik som Android).
+- `linux-x64` virker på 64-bit GNU/Linux OSes med glibc 2.27/musl 1.2.3 og nyere.
 - `osx-arm64` virker på 64-bit ARM-basert (Apple silicon) macOS OSer i versjon 13 og nyere.
-- `osx-x64` fungerer på 64-biters macOS OSer i versjon 13 og nyere.
+- `osx-x64` fungerer på 64-biters macOS OSer i versjon 15 og nyere.
 - `win-arm64` fungerer på 64-bit ARM-baserte (ARMv8+) Windows OSer i versjon 10, 11 og nyere.
 - `win-x64` fungerer på 64-bit Windows OSes i versjon 10, 11, Server 2012+ og nyere.
 
 Selvsagt selv om du ikke har OS-spesifikk pakke tilgjengelig for din OS-arkitektur kombinasjon, kan du alltid installere riktig. ET løpe selv og kjør generisk ASF-smak, som også er hovedårsaken til at det finnes på første plass. Generisk ASF-bygg er plattform-agnostisk og skal gå på alle plattformer som har en arbeidstid. Dette er viktig for å notere - ASF krever .NET kjøretid, ikke noen bestemt OS eller arkitektur. For eksempel, hvis du kjører 32-bit Windows, til tross for ingen dedikert `win-x86` ASF-versjon, kan du fortsatt installere . ET SDK i `win-x86` versjon og kjøre generisk ASF helt fint. Vi kan rett og slett ikke mål noen OS-arkitektur kombinasjon som finnes og brukes av noen andre, så vi må avgrense et sted. x86 er et godt eksempel på den linjen, siden den er foreldet arkitektur siden minst 2004.
 
-For en fullstendig liste over alle støttede plattformer og OSer av .NET 9.0, besøk **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+For en fullstendig liste over alle støttede plattformer og OSer ved hjelp av .NET 10.0, besøk **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Hvis du bruker OS-spesifikk pakke, er det ikke nødvendig å bekymre deg for gje
 
 Hvis du derimot prøver å kjøre **generisk** ASF-pakke, må du forsikre deg om at din .NET kjøretid støtter plattformen som kreves av ASF.
 
-ASF som program retter seg mot **.NET 9.0** (`net9.`) akkurat nå, men det kan i fremtiden bli rettet mot nyere plattform. `net9.0` støttes siden 9.0.100 SDK (90. kjøringstid), selv om ASF kan foretrekke **siste løpetid ved kompilering**, så du bør sikre at du har **[siste SDK](https://dotnet.microsoft.com/download)** (eller i det minste kjøretid) som er tilgjengelig for maskinen. Generisk ASF-variant kan nekte å starte hvis runtiden din er eldre enn det angitte minstestøtten som er støttet under kompilering.
+ASF som program retter seg mot **.NET 10.0** (`net10.`) akkurat nå, men det kan i fremtiden bli rettet mot nyere plattform. `net10.0` støttes siden 10.0.100 SDK (10.0. kjøringstid), selv om ASF kan foretrekke **siste løpetid ved kompilering**, så du bør sikre at du har **[siste SDK](https://dotnet.microsoft.com/download)** (eller i det minste kjøretid) som er tilgjengelig for maskinen. Generisk ASF-variant kan nekte å starte hvis runtiden din er eldre enn det angitte minstestøtten som er støttet under kompilering.
 
 Hvis i tvil, sjekk hva vår **[kontinuerlig integrasjon bruker](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** for kompilering og distribusjon av ASF-utgivelser på GitHub. Du kan finne `dotnet --info` utgang i alle versjoner som en del av .NET verifiseringstrinn.

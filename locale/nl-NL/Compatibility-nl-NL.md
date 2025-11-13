@@ -30,17 +30,17 @@ Het OS-specifieke pakket, afgezien van het beheer van de code die is opgenomen i
 
 ASF is momenteel beschikbaar in de volgende OS-specifieke varianten:
 
-- `linux-arm` werkt op 32-bit ARMv7+) GNU/Linux OSes met glibc 2.35/musl 1.2.2 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 2 (en nieuwer), het zal **niet** werken met oudere ARM architecturen, zoals ARMv6 gevonden in de Raspberry Pi 0 & 1, het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
-- `linux-arm64` werkt op 64-bit ARMv8+) GNU/Linux OSes met glibc 2.23/musl 1.2.2 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 3 (en nieuwer), het zal **niet** werken met 32-bit besturingssystemen die geen 64-bit bibliotheken beschikbaar hebben (zoals 32-bit Raspberry Pi OS), het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
-- `linux-x64` werkt op 64-bit GNU/Linux OSes met glibc 2.23/musl 1.2.2 en nieuwer.
+- `linux-arm` werkt op 32-bit ARMv7+) GNU/Linux OSes met glibc 2.35/musl 1.2.3 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 2 (en nieuwer), het zal **niet** werken met oudere ARM architecturen, zoals ARMv6 gevonden in de Raspberry Pi 0 & 1, het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
+- `linux-arm64` werkt op 64-bit ARMv8+) GNU/Linux OSes met glibc 2.27/musl 1.2.3 en nieuwer. Deze variant dekt platformen zoals Raspberry Pi 3 (en nieuwer), het zal **niet** werken met 32-bit besturingssystemen die geen 64-bit bibliotheken beschikbaar hebben (zoals 32-bit Raspberry Pi OS), het zal ook niet werken met besturen, die de vereiste GNU/Linux omgeving (zoals Android) niet implementeren.
+- `linux-x64` werkt op 64-bit GNU/Linux OSes met glibc 2.27/musl 1.2.3 en nieuwer.
 - `osx-arm64` werkt op 64-bit ARM-based (Apple silicon) macOS OS in versie 13 en nieuwer.
-- `osx-x64` werkt op 64-bit macOS OSes in versie 13 en nieuwer.
+- `osx-x64` werkt op 64-bit macOS OS in versie 15 en nieuwer.
 - `win-arm64` werkt op 64-bit ARMv8+) Windows besturingssystemen in versie 10, 11 en nieuwer.
 - `win-x64` werkt op 64-bit Windows besturingssystemen in versie 10, 11, Server 2012+ en nieuwer.
 
 Natuurlijk, zelfs als je geen OS-specifieke pakket beschikbaar hebt voor jouw OS-architectuur-combinatie, kun je altijd de juiste installeren. ET maakt zelf gebruik van de smaak, generieke ASF-smaak, wat ook de belangrijkste reden is waarom het bestaat. Generieke ASF-build is platform-agnostisch en wordt uitgevoerd op elk platform dat een werkende .NET runtime heeft. Dit is belangrijk om op te merken dat ASF .NET runtime nodig heeft, niet sommige specifieke OS of architectuur. Bijvoorbeeld, als u 32-bit Windows gebruikt, dan kan u ondanks geen toegewijde `win-x86` ASF versie installeren . ET SDK in `win-x86` versie en voer de algemene ASF gewoon goed uit. We kunnen ons eenvoudigweg niet op elke OS-architectuur-combinatie richten die door iemand wordt gebruikt, dus we moeten ergens een grens trekken. x86 is een goed voorbeeld van die lijn, omdat het ten minste sinds 2004 verouderde architectuur is.
 
-Voor een volledige lijst van alle ondersteunde platforms en besturingssystemen door .NET 9.0, bezoek **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Voor een volledige lijst van alle ondersteunde platforms en besturingssystemen door .NET 10.0, bezoek **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Als je OS-specifieke pakket gebruikt, hoef je je geen zorgen te maken over runti
 
 Echter, als je **generieke** ASF pakket probeert uit te voeren, dan moet je ervoor zorgen dat het .NET runtime platform vereist is door ASF.
 
-ASF als een programma richt zich op **.NET 9.0** (`net9.`) op dit moment, maar het kan in de toekomst gericht zijn op een nieuwer platform. `net9.0` wordt ondersteund sinds 9.0.100 SDK (9.0. runtime), hoewel ASF de voorkeur kan geven aan de laatste runtime **op het moment van compilatie**, dus moet je ervoor zorgen dat je **[nieuwste SDK](https://dotnet.microsoft.com/download)** (of ten minste runtime) beschikbaar hebt voor je machine. Generieke ASF-variant kan weigeren om te starten als je runtime ouder is dan het gespecificeerde minimum ondersteund tijdens compilatie.
+ASF als een programma richt zich op **.NET 10.0** (`net10.`) op dit moment, maar het kan in de toekomst gericht zijn op een nieuwer platform. `net10.0` wordt ondersteund sinds 10.0.100 SDK (10.0. runtime), hoewel ASF de voorkeur kan geven aan de laatste runtime **op het moment van compilatie**, dus moet je ervoor zorgen dat je **[nieuwste SDK](https://dotnet.microsoft.com/download)** (of ten minste runtime) beschikbaar hebt voor je machine. Generieke ASF-variant kan weigeren om te starten als je runtime ouder is dan het gespecificeerde minimum ondersteund tijdens compilatie.
 
 Als je twijfelt, controleer wat onze continue **[integratie gebruikt als](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** voor het compileren en implementeren van ASF releases op GitHub. Je vindt `dotnet --info` uitvoer in elke build als onderdeel van .NET verificatie stap.

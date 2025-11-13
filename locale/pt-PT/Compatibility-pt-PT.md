@@ -30,17 +30,17 @@ O pacote para Sistema Operacional específico, além do código gerenciado inclu
 
 O ASF está atualmente disponível nas seguintes variantes específicas de Sistema Operacional:
 
-- `linux-arm` funciona com ARM baseado em 32-bit (ARMv7+) GNU/Linux OSes com glibc 2.35/musl 1.2.2 e mais recente. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-arm64` funciona com ARM baseado em 64-bit (ARMv8+) GNU/Linux OS com glibc 2.23/musl 1.2.2 e mais recente. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-x64` funciona em sistemas operacionais GNU/Linux de 64 bits com glibc 2.23/musl 1.2.2 e mais recentes.
+- `linux-arm` funciona com ARM baseado em 32-bit (ARMv7+) GNU/Linux OSes com glibc 2.35/musl 1.2.3 e mais recente. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-arm64` funciona com ARM baseado em 64-bit (ARMv8+) GNU/Linux OS com glibc 2.27/musl 1.2.3 e mais recente. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-x64` funciona em sistemas operacionais GNU/Linux de 64 bits com glibc 2.27/musl 1.2.3 e mais recentes.
 - `osx-arm64` funciona com sistemas operacionais macOS baseados em ARM 64-bit ((Apple silicon) na versão 13 e mais recente.
-- `osx-x64` funciona em Sistemas Operacionais macOS 64-bit na versão 13 e mais recente.
+- `osx-x64` funciona em Sistemas Operacionais macOS 64-bit na versão 15 e mais recente.
 - `win-arm64` funciona com Sistemas Operacionais Windows baseados em 64 bits (ARMv8+) na versão 10, 11 e mais recente.
 - `win-x64` funciona em Sistemas Operacionais Windows 64-bit na versão 10, 11, Server 2012+ e mais recente.
 
 Claro, mesmo que você não tenha um pacote específico para Sistema Operacional disponível para sua combinação de arquitetura de Sistema, você sempre pode instalar o apropriado. OBTENHA o tempo de execução e roda o sabor genérico do ASF, que também é a principal razão pela qual ele existe em primeiro lugar. O pacote genérico do ASF é agnóstico de plataforma e será executado em qualquer plataforma que tenha o tempo de execução .NET funcional. É importante notar: o ASF requer o tempo de execução .NET e não um sistema operacional ou arquitetura específicos. For example, if you're running 32-bit Windows then despite of no dedicated `win-x86` ASF version, you can still install .NET SDK in `win-x86` version and run generic ASF just fine. Nós simplesmente não podemos visar todas as combinações de arquitetura de Sistemas Operacionais que existem e são usadas por alguém, então temos que traçar um limite em algum lugar. O x86 é um bom exemplo dessa linha, já que é uma arquitetura obsoleta desde pelo menos 2004.
 
-Para obter uma lista completa de todas as plataformas e Sistemas Operacionais suportados pelo .NET 9.0, visite as notas de lançamento **[](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Para obter uma lista completa de todas as plataformas e Sistemas Operacionais suportados por .NET 10.0, visite **[notas de lançamento](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Se você estiver usando um pacote específico para Sistema Operacional, então v
 
 No entanto, se você está tentando executar o pacote **genérico** do ASF, então você deve garantir que o seu tempo de execução .NET suporta a plataforma requerida pelo ASF.
 
-O ASF, como programa, visa a **.NET 9.0** (`net9.`) agora, mas pode apontar para a nova plataforma no futuro. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. A variante genérica do ASF pode se recusar a iniciar se o seu tempo de execução for mais antigo que o mínimo suportado durante a compilação.
+O ASF, como programa, destina-se ao **.NET 10.0** (`net10.`) agora, mas pode apontar para a nova plataforma no futuro. `net10.0` is supported since 10.0.100 SDK (10.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. A variante genérica do ASF pode se recusar a iniciar se o seu tempo de execução for mais antigo que o mínimo suportado durante a compilação.
 
 Em caso de dúvida, verifique o que a nossa **[integração contínua usa](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** para compilar e implantar as versões do ASF liberadas no GitHub. Você pode encontrar a saída `dotnet --info` a cada compilação como parte da etapa de verificação do .NET.

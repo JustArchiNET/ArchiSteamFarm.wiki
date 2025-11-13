@@ -25,12 +25,12 @@
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.</TargetFramework>
+    <TargetFramework>net10.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Από τη στιγμή που φορτώνετε plugin στη διαδικασία ASF, η οποία περιλαμβάνει ήδη αυτή την εξάρτηση, ΣυμπεριλήψειςAssets="compile" σας επιτρέπει να το παραλείψετε από την τελική έξοδο -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

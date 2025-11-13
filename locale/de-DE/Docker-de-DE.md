@@ -93,24 +93,24 @@ Natürlich ist dies nur ein konkreter Weg, um das zu erreichen, was wir möchten
 
 ASF Container wird standardmäßig mit dem Standardbenutzer `root` initialisiert, die es ihm erlaubt, die interne Berechtigung zu handhaben und schließlich für den verbleibenden Teil des Hauptprozesses zu `asf` (UID `1000`) wechseln. Während dies für die große Mehrheit der Benutzer zufriedenstellend sein sollte; es wirkt sich auf das geteilte Volume (Laufwerk) aus, da neu generierte Dateien normalerweise im Besitz von `asf` sind. Dies könnte unerwünscht sein, wenn Sie einen anderen Benutzer für Ihr geteiltes Volume (Laufwerk) möchten.
 
-Es gibt zwei Wege, um den Benutzer ASF zu ändern. Die Erste – empfohlene – ist die Umgebungsvariable `ASF_USER` mit Ziel-UID zu deklarieren, unter der sie ausgeführt werden soll. Zweitens – Alternative – die Übergabe des `--user`-**[Flag](https://docs.docker.com/engine/reference/run/#user)**, was direkt von Docker unterstützt wird.
+Es gibt zwei Wege, um den Benutzer ASF zu ändern. Die erste empfohlene ist `ASF_UID` Umgebungsvariable mit Ziel-UID zu deklarieren, unter der Sie laufen möchten. Zweitens – Alternative – die Übergabe des `--user`-**[Flag](https://docs.docker.com/engine/reference/run/#user)**, was direkt von Docker unterstützt wird.
 
 Sie können Ihre `uid` zum Beispiel mit dem Befehl `id -u` überprüfen und es dann wie oben angegeben deklarieren. Zum Beispiel, wenn Ihr Ziel-Benutzer die `uid` von 1001 hat:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternativ, falls Sie die Beschränkungen kennen
-docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+# Alternativ wenn Sie die Einschränkungen unten
+Docker ausführen -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Der Unterschied zwischen `ASF_USER` und `--user` ist subtil, aber wichtig. `ASF_USER` ist ein benutzerdefinierter Mechanismus, der von ASF unterstützt wird. In diesem Szenario startet der Docker-Container immer noch als `root`, und dann startet das Start-Skript ASF als `ASF_USER`. Wenn Sie `--user` verwenden, starten Sie den gesamten Prozess, einschließlich des ASF-Startskripts als gegebener Benutzer. Die erste Option erlaubt es dem ASF-Start-Skript, Berechtigungen und andere Dinge automatisch für Sie zu handeln und löst einige häufige Probleme, die Sie möglicherweise verursacht haben, es stellt beispielsweise stellt es sicher, dass Ihre Verzeichnisse `/app` und `/asf` tatsächlich `ASF_USER` gehören. Im zweiten Szenario, da wir nicht als `root` ausführen, können wir das nicht gewährleisten, und es wird von Ihnen erwartet, dass Sie das alles selbst im Voraus erledigen.
+Der Unterschied zwischen `ASF_UID` und `--user` ist subtil, aber wichtig. `ASF_UID` ist ein benutzerdefinierter Mechanismus, der von ASF unterstützt wird. In diesem Szenario beginnt der Docker Container immer noch als `root`, und dann startet das Start-Skript ASF unter `ASF_UID`. Wenn Sie `--user` verwenden, starten Sie den gesamten Prozess, einschließlich des ASF-Startskripts als gegebener Benutzer. Die erste Option erlaubt es dem ASF-Start-Skript, Berechtigungen und andere Dinge automatisch für Sie zu handhaben und löst einige häufige Probleme, die Sie möglicherweise verursacht haben, zum Beispiel stellt es sicher, dass Ihre `/app` und `/asf` Verzeichnisse tatsächlich `ASF_UID` gehören. Im zweiten Szenario, da wir nicht als `root` ausführen, können wir das nicht gewährleisten, und es wird von Ihnen erwartet, dass Sie das alles selbst im Voraus erledigen.
 
-Wenn Sie sich dazu entschieden haben, das Flag `--user` zu verwenden, dann müssen selbst Sie den Besitz aller ASF-Dateien von Standard `asf` auf Ihren neuen benutzerdefinierten Anwender ändern. Sie können dies erreichen, indem Sie den folgenden Befehl ausführen:
+Wenn Sie sich entschieden haben, `--user` Flag zu verwenden, Sie müssen den Besitz aller ASF-Dateien von Standard `1000` auf Ihren neuen benutzerdefinierten Benutzer ändern. Sie können dies erreichen, indem Sie den folgenden Befehl ausführen:
 
 ```shell
-# Nur ausführen, wenn Sie nicht ASF_USER verwenden
-Docker exec -u root asf chown -hR 1001 /app /asf
+# Führen Sie nur aus, wenn Sie ASF_UID
+Docker exec -u root asf chown -hR 1001 /app /asf verwenden
 ```
 
 Dies muss nur einmal durchgeführt werden, nachdem Sie Ihren Container mit `docker run` erstellt haben, und nur dann, wenn Sie sich dazu entschieden haben, einen benutzerdefinierten Anwender für die Docker-Flag `-user` zu verwenden. Vergessen Sie auch nicht, das Argument `1001` im Befehl oben auf die `UID` zu ändern, unter der Sie ASF ausführen möchten.

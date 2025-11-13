@@ -93,23 +93,23 @@ Tämä on tietenkin vain yksi konkreettinen tapa saavuttaa se, mitä haluamme, m
 
 ASF säiliö on oletusarvoisesti alustettu `root` -käyttäjälle, jonka avulla se voi käsitellä sisäisiä käyttöoikeuksia ja sitten lopulta vaihtaa `asf` (UID `1000`) käyttäjä jäljellä olevan osan pääprosessi. Vaikka tämän pitäisi olla tyydyttävä valtaosa käyttäjistä, se vaikuttaa jaettuun tilavuuteen, koska uudet tiedostot ovat yleensä `asf` -käyttäjän omistuksessa, mikä ei ehkä ole haluttu tilanne, jos haluat jonkin muun käyttäjän jaettua äänenvoimakkuutta.
 
-On kaksi tapaa voit muuttaa käyttäjän ASF on käynnissä. Ensimmäinen suositellaan, on ilmoittaa `ASF_USER` ympäristömuuttuja, jonka tavoite UID haluat suorittaa. Toiseksi, vaihtoehtona on siirtää `--user` **[lippu](https://docs.docker.com/engine/reference/run/#user)**, jota suoraan tukee telakka.
+On kaksi tapaa voit muuttaa käyttäjän ASF on käynnissä. Ensimmäinen suositellaan, on ilmoittaa ympäristömuuttujalle `ASF_UID` ja tavoite UID jonka haluat suorittaa alle. Toiseksi, vaihtoehtona on siirtää `--user` **[lippu](https://docs.docker.com/engine/reference/run/#user)**, jota suoraan tukee telakka.
 
 Voit tarkistaa `uid` esimerkiksi `id -u` -komennon ja ilmoittaa sen siten kuin yllä on määritelty. Esimerkiksi, jos kohdekäyttäjälläsi on `uid` / 1001:
 
 ```shell
-docker run -it -e ASF_USER=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
+docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
 # Vaihtoehtoisesti, jos ymmärrät
 telakan ajon rajoitukset -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
-Ero `ASF_USER` ja `--user` -lipun välillä on hienoa, mutta tärkeää. `ASF_USER` on ASF tukema mukautettu mekanismi, tässä skenaariossa telakkasäiliö alkaa edelleen `root`, ja sitten ASF käynnistyskomentosarja käynnistää pääbinäärin `ASF_USER` alla. Kun käytät `--user` lippua, aloitat koko prosessin, mukaan lukien ASF startup skripti annetun käyttäjän. Ensimmäinen vaihtoehto sallii ASF käynnistyskomentosarjan käsitellä automaattisesti käyttöoikeuksia ja muita asioita sinulle, ratkaista joitakin yhteisiä ongelmia, jotka olet mahdollisesti aiheuttanut, Se esimerkiksi varmistaa, että `/app` ja `/asf` hakemistot ovat todella `ASF_USER`. Toisessa skenaariossa, koska emme ole käynnissä `root`, me emme voi tehdä sitä, ja sinun odotetaan hoitavan kaiken itse etukäteen.
+Ero `ASF_UID` ja `--user` -lipun välillä on hienoa, mutta tärkeää. `ASF_UID` on ASF tukema mukautettu mekanismi, tässä skenaariossa telakkakontti alkaa edelleen `juuri-`, ja sitten ASF käynnistyskomentosarja käynnistää pääbinäärin `ASF_UID`. Kun käytät `--user` lippua, aloitat koko prosessin, mukaan lukien ASF startup skripti annetun käyttäjän. Ensimmäinen vaihtoehto sallii ASF käynnistyskomentosarjan käsitellä automaattisesti käyttöoikeuksia ja muita asioita sinulle, ratkaista joitakin yhteisiä ongelmia, jotka olet mahdollisesti aiheuttanut, Se esimerkiksi varmistaa, että `/app` ja `/asf` hakemistot ovat `ASF_UID` todella omistuksessa. Toisessa skenaariossa, koska emme ole käynnissä `root`, me emme voi tehdä sitä, ja sinun odotetaan hoitavan kaiken itse etukäteen.
 
-Jos olet päättänyt käyttää `--user` lippua, sinun täytyy muuttaa kaikkien ASF tiedostojen omistusoikeus oletuksena `asf` uuteen mukautettuun käyttäjääsi. Voit tehdä niin suorittamalla komennon alla:
+Jos olet päättänyt käyttää `--user` lippua, sinun täytyy vaihtaa kaikkien ASF tiedostojen omistus oletuksena `1000` uudelle mukautetulle käyttäjälle. Voit tehdä niin suorittamalla komennon alla:
 
 ```shell
-# Suorita vain, jos et käytä ASF_USER
+# Suorita vain, jos et käytä ASF_UID
 docker exec -u root asf chown -hR 1001 /app /asf
 ```
 

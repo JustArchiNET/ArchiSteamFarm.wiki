@@ -30,17 +30,17 @@ Pachetul specific OS, în afară de codul gestionat inclus în pachetul generic,
 
 ASF este disponibil în prezent în următoarele variante specifice OS:
 
-- `linux-arm` funcționează pe 32-bit ARM (ARMv7+) GNU/Linux OSes cu glibc 2.35/musl 1.2.2 și mai nou. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-arm64` funcţionează pe 64-bit ARM (ARMv8+) GNU/Linux OSes cu glibc 2.23/musl 1.2.2 şi mai nou. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-x64` funcţionează pe 64-bit GNU/Linux OSes cu glibc 2.23/musl 1.2.2 şi mai nou.
+- `linux-arm` funcționează pe 32-bit ARM (ARMv7+) GNU/Linux OSes cu glibc 2.35/musl 1.2.3 și mai nou. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-arm64` funcţionează pe 64-bit ARM (ARMv8+) GNU/Linux OSes cu glibc 2.27/musl 1.2.3 şi mai nou. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-x64` funcţionează pe 64-bit GNU/Linux OSes cu glibc 2.27/musl 1.2.3 şi mai nou.
 - `osx-arm64` funcționează pe sisteme macOS bazate pe 64-bit (silicon Apple) în versiunea 13 și mai noi.
-- `osx-x64` funcționează pe macOS 64-bit în versiunea 13 și mai nouă.
+- `osx-x64` funcționează pe macOS 64-bit în versiunea 15 și mai nouă.
 - `win-arm64` funcționează pe 64-bit ARM (ARMv8+) Windows OSes în versiunea 10, 11 și mai nouă.
 - `win-x64` funcționează pe 64-bit Windows OSes în versiunea 10, 11, Server 2012+ și mai nou.
 
 Bineînțeles, chiar dacă nu ai un pachet specific OS-ului disponibil pentru combinația de arhitectură OS, poți instala întotdeauna corespunzător. ET vă desfăşoară în timp util şi are aromă ASF generică, acesta fiind şi principalul motiv pentru care există în primul rând. Construirea Generică ASF este de tip platform-agnostic și va rula pe orice platformă care are un .NET runtime funcțional. Acest lucru este important de menționat - ASF necesită .NET runtime, nu un anumit OS sau arhitectură. De exemplu, dacă rulezi Windows cu 32 biți în ciuda faptului că nu ai o versiune `win-x86` dedicată, încă poți instala . ET SDK în versiunea `win-x86` și rulează ASF generic doar bine. Pur şi simplu nu putem ţinti fiecare combinaţie de arhitectură de sistem care există şi este folosită de cineva, aşa că trebuie să desenăm undeva o linie. x86 este un bun exemplu pentru acea linie, deoarece arhitectura este învechită cel puțin din 2004.
 
-Pentru o listă completă a tuturor platformelor suportate și a OS-urilor de .NET 9.0, vizitează **[notele de lansare](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Pentru o listă completă a tuturor platformelor suportate și a OS-urilor de către .NET 10.0, vizitează **[notele de lansare](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Dacă utilizați un pachet specific OS, nu trebuie să vă faceți griji cu priv
 
 Cu toate acestea, dacă încercați să executați pachetul **generic** ASF, atunci trebuie să vă asigurați că platforma dvs. .NET runtime acceptă platforma de suport ASF.
 
-ASF ca program țintește **.NET 9.0** (`net9.`) în prezent, dar poate viza o platformă mai nouă în viitor. `net9.0` este suportat de 9.0.100 SDK (9.0. alergat), deși ASF ar putea prefera **ultimul termen din momentul compilării**, astfel încât să vă asiguraţi că aveţi **[cea mai recentă SDK](https://dotnet.microsoft.com/download)** (sau cel puţin runtime) disponibilă pentru maşina dumneavoastră. Varianta generică ASF poate refuza lansarea dacă timpul tău de execuție este mai mare decât cel minim acceptat în timpul compilării.
+ASF ca program țintește **.NET 10.0** (`net10.`) în prezent, dar poate viza o platformă mai nouă în viitor. `net10.0` este suportat de 10.0.100 SDK (10.0. alergat), deși ASF ar putea prefera **ultimul termen din momentul compilării**, astfel încât să vă asiguraţi că aveţi **[cea mai recentă SDK](https://dotnet.microsoft.com/download)** (sau cel puţin runtime) disponibilă pentru maşina dumneavoastră. Varianta generică ASF poate refuza lansarea dacă timpul tău de execuție este mai mare decât cel minim acceptat în timpul compilării.
 
 Dacă aveți dubii, verificați ce **[integrare continuă folosește](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pentru compilarea și implementarea versiunilor ASF pe GitHub. Poți găsi `dotnet --info` în fiecare construcție ca parte a pasului de verificare .NET.

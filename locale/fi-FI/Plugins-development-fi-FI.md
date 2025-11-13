@@ -25,12 +25,12 @@ Jos teit kaiken kunnolla, `csproj` on samanlainen kuin alla:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>verkko9.</TargetFramework>
+    <TargetFramework>verkko10.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Koska lataat plugin ASF prosessi, joka jo sisältää tämän riippuvuuden, IncludeAssets="compile" sallii sinun jättää sen lopullisesta tulostuksesta -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

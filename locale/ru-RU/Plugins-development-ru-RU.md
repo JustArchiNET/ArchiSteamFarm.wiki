@@ -25,12 +25,12 @@ ASF включает в себя поддержку пользовательск
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.</TargetFramework>
+    <TargetFramework>сеть10.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Поскольку вы загружаете плагин в процесс ASF, который уже включает эту зависимость, IncludeAssets="compile" позволяет исключить его из финального вывода -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="9.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

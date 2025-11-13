@@ -30,17 +30,17 @@ ASF поставляється на 2 основні смаки - звичайн
 
 ASF наразі доступний в наступних варіаціях для конкретної ОС:
 
-- `linux-arm` працює на 32-бітній базі ARMS (ARMv7+) GNU/Linux ОС з glibc 2.35/musl 1.2.2 і новішими. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-arm64` працює на 64-розрядному базі ARMS (ARMv8+) GNU/Linux OSes з glibc 2.23/musl 1.2.2 і новіше. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
-- `linux-x64` працює на 64-bit GNU/Linux OSes з glibc 2.23/musl 1.2.2 і новіше.
+- `linux-arm` працює на 32-розрядному базі ARMS (ARMv7+) GNU/Linux ОС з glibc 2.35/musl 1.2.3 і новішими. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-arm64` працює на базі 64-бітних ARMS (ARMv8+) GNU/Linux OSes з glibc 2.27/musl 1.2.2.3 і новіше. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
+- `linux-x64` працює на 64-bit GNU/Linux OSes з glibc 2.27/musl 1.2.2.3 і новіше.
 - `osx-arm64` працює на базі 64-бітних ARMA (Apple silicon) macOS OSes у версії 13 і новішій версії.
-- `osx-x64` працює на 64-розрядній macOS ОС у версії 13 і новіше.
+- `osx-x64` працює на 64-розрядній macOS ОС у версії 15 та новішій версії.
 - `win-arm64` працює на базі 64-бітних ARMS (ARMv8+) ОС Windows у версії 10, 11 та новіших.
 - `win-x64` працює на 64-розрядних ОС Windows у версії 10, 11, Server 2012 + та новіше.
 
 Звичайно, навіть якщо у вас немає пакетів для конкретної ОС-архітектури, ви завжди можете встановити відповідний пункт. Завдяки ET вона працює самостійно і запускає смак ASF, а також головна причина того, чому вона існує в першу чергу. Звичайний збірка ASF це платформа агностика і буде виконуватися на будь-якій платформі, яка має робочий .NET час. Важливо зазначити. ASF потребує .NET runtime, не якась конкретна ОС чи архітектура. For example, if you're running 32-bit Windows then despite of no dedicated `win-x86` ASF version, you can still install .NET SDK in `win-x86` version and run generic ASF just fine. Ми просто не можемо націлити кожну комбінацію OS-архітектуру, яка існує і використовується чимось, тому ми маємо десь провести лінію. x86 - це хороший приклад цієї лінії, оскільки вона застаріла архітектура, щонайменше з 2004 року.
 
-For a complete list of all supported platforms and OSes by .NET 9.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+For a complete list of all supported platforms and OSes by .NET 10.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ For a complete list of all supported platforms and OSes by .NET 9.0, visit **[re
 
 Проте, якщо ви намагаєтеся запустити **загальний пакет** ASF ви повинні переконатися, що ваш .NET runtime підтримує платформу, необхідну ASF.
 
-ASF як програма призначена на **.NET 9.0** (`net9.`) прямо зараз, але він може націлити на нову платформу в майбутньому. `net9.0` is supported since 9.0.100 SDK (9.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Звичайний варіант ASF може відмовитись від запуску, якщо ваш runtime старший за вказаний мінімально підтримуваний під час компіляції.
+ASF як програма націлена на **.NET 10.0** (`net10.`) прямо зараз, але він може націлити на нову платформу в майбутньому. `net10.0` is supported since 10.0.100 SDK (10.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Звичайний варіант ASF може відмовитись від запуску, якщо ваш runtime старший за вказаний мінімально підтримуваний під час компіляції.
 
 Якщо ви сумніваєтеся, що таке **[безперервна інтеграція використовує](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** для компіляції та розгортання релізів ASF на GitHub. Ви можете знайти `dotnet --info` на кожній збірці цього кроку перевірки .NET.

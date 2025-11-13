@@ -30,17 +30,17 @@ Balíček specifický pro OS, kromě kódu spravovaného v obecném balíčku, o
 
 ASF je v současné době k dispozici v následujících variantách specifických pro OS:
 
-- `linux-arm` pracuje na 32bitovém ARM (ARMv7+) GNU/Linux OSes s glibc 2.35/musl 1.2.2 a novější. Tato varianta zahrnuje platformy, jako je Raspberry Pi 2 (a novější), **nebude** pracovat se staršími architekturami ARM, jako ARMv6 nalezeno v Raspberry Pi 0 & 1, nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
-- `linux-arm64` funguje na 64bitových ARM (ARMv8+) GNU/Linux OSes s glibc 2.23/musl 1.2.2 a novější. Tato varianta zahrnuje platformy jako Raspberry Pi 3 (a novější), **nebude** pracovat s 32bitovými OSes, které nemají k dispozici 64-bitové knihovny (např. 32bitové Raspberry Pi OS), nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
-- `linux-x64` funguje na 64bitovém GNU/Linuxu s glibc 2.23/musl 1.2.2 a novějším.
+- `linux-arm` pracuje na 32bitovém ARM (ARMv7+) GNU/Linux OSes s glibc 2.35/musl 1.2.3 a novější. Tato varianta zahrnuje platformy, jako je Raspberry Pi 2 (a novější), **nebude** pracovat se staršími architekturami ARM, jako ARMv6 nalezeno v Raspberry Pi 0 & 1, nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
+- `linux-arm64` funguje na 64bitových ARM (ARMv8+) GNU/Linux OSes s glibc 2.27/musl 1.2.3 a novější. Tato varianta zahrnuje platformy jako Raspberry Pi 3 (a novější), **nebude** pracovat s 32bitovými OSes, které nemají k dispozici 64-bitové knihovny (např. 32bitové Raspberry Pi OS), nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
+- `linux-x64` funguje na 64bitovém GNU/Linuxu s glibc 2.27/musl 1.2.3 a novějším.
 - `osx-arm64` funguje na 64bitových ARM (Apple silicon) macOS ve verzi 13 a novější.
-- `osx-x64` funguje na 64bitových macOS ve verzi 13 a novější.
+- `osx-x64` funguje na 64bitových macOS ve verzi 15 a novější.
 - `win-arm64` funguje na 64bitových ARM (ARMv8+) Windows OSes ve verzi 10, 11 a novější.
 - `win-x64` funguje na 64bitových Windows OSes ve verzi 10, 11, Server 2012+ a novější.
 
 Samozřejmě, i když nemáte k dispozici balíky specifické pro operační architekturu, můžete vždy nainstalovat odpovídající . ET runtime sám sebe a spustit generickou chuť ASF, což je také hlavní důvod, proč existuje. Obecné ASF sestavení je platforma agnostická a běží na všech platformách, které mají fungující běh .NET. To je důležité vzít na vědomí - ASF vyžaduje běh .NET, ne nějaký konkrétní operační systém nebo architektura. Například pokud používáte 32bitové Windows, tak i přes žádnou speciální verzi `win-x86` , můžete stále nainstalovat . ET SDK ve verzi `win-x86` a spustit generické ASF jen v pořádku. Jednoduše se nemůžeme zaměřovat na každou kombinaci OS-architektury, která existuje a je používána někým člověkem, takže musíme někde nakreslit čáru. x86 je dobrým příkladem této linie, protože je zastaralá architektura alespoň od roku 2004.
 
-Pro kompletní seznam všech podporovaných platforem a OSS od .NET 9.0 navštivte **[release notes](https://github.com/dotnet/core/blob/main/release-notes/9.0/supported-os.md)**.
+Pro kompletní seznam všech podporovaných platforem a OSS od .NET 10.0 navštivte **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Pokud používáte balíček specifický pro OS, nemusíte se obávat požadavk�
 
 Pokud se však pokoušíte spustit **generický** ASF, musíte se ujistit, že váš .NET runtime podporuje platformu vyžadovanou aplikací ASF.
 
-ASF jako program se zaměřuje na **.NET 9.0** (`net9.`) právě teď, ale může se zaměřit na novější platformu v budoucnosti. `net9.0` je podporována od 9.0.100 SDK (9.0. runtime), ačkoliv ASF by mohl preferovat **poslední běh v okamžiku kompilace**, abyste se ujistili, že máte poslední SDK **[](https://dotnet.microsoft.com/download)** (nebo alespoň běh času) k dispozici pro váš počítač. Obecná varianta ASF může odmítnout spustit, pokud je vaše běh starší než stanovená minimální podporovaná varianta během kompilace.
+ASF jako program se zaměřuje na **.NET 10.0** (`net10.`) právě teď, ale může se zaměřit na novější platformu v budoucnosti. `net10.0` je podporována od 10.0.100 SDK (10.0. runtime), ačkoliv ASF by mohl preferovat **poslední běh v okamžiku kompilace**, abyste se ujistili, že máte poslední SDK **[](https://dotnet.microsoft.com/download)** (nebo alespoň běh času) k dispozici pro váš počítač. Obecná varianta ASF může odmítnout spustit, pokud je vaše běh starší než stanovená minimální podporovaná varianta během kompilace.
 
 Pokud máte pochybnosti, podívejte se, co naše **[nepřetržitá integrace používá](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pro kompilaci a nasazení ASF verze na GitHub. Můžete najít `dotnet --info` výstup v každém sestavení jako součást ověřovacího kroku .NET.
