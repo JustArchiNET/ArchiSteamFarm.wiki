@@ -50,7 +50,7 @@ ASF使用您提供的憑證，透過我們內建的自訂Steam用戶端來登入
 
 ### 我必須輸入我的帳號憑證嗎？
 
-**是的**&#8203;。 ASF與Steam官方用戶端相同，需要您的帳號憑證，因為它使用了相同的方法來與Steam網路交互。 但這並不代表您就必須將帳號憑證放在ASF設定檔中，可以在&#8203;`SteamLogin`&#8203;及／或&#8203;`SteamPassword`&#8203;屬性保留&#8203;`null`&#8203;或空值，並在每次執行ASF時輸入所需的資訊（及其他相關的登入憑證，請參閱組態設定章節）。 這樣，您的資訊就不會儲存在任何地方，但在這種情形下，如果沒有您的協助，ASF將會無法自動啟動。 ASF也提供了幾種方式來增加您的&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;，因此若您是進階使用者，可以閱讀該部分的Wiki。 若您只是一般使用者，且您不想要在ASF設定檔中留下您的帳號憑證，則不需要這樣做，並在ASF要求這些資訊時輸入它們。
+**是的**&#8203;。 ASF與Steam官方用戶端相同，需要您的帳號憑證，因為它使用了相同的方法來與Steam網路交互。 This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). 這樣，您的資訊就不會儲存在任何地方，但在這種情形下，如果沒有您的協助，ASF將會無法自動啟動。 ASF也提供了幾種方式來增加您的&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;，因此若您是進階使用者，可以閱讀該部分的Wiki。 若您只是一般使用者，且您不想要在ASF設定檔中留下您的帳號憑證，則不需要這樣做，並在ASF要求這些資訊時輸入它們。
 
 請注意，ASF作為一個個人使用的工具，您的憑證永遠不會離開您的電腦。 您也不應主動將憑證分享給任何人，因為這會違反&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;⸺一份沒人記得但卻非常重要的規定。 您的詳細資料不會被傳送至我們的伺服器或第三方中，只會直接傳送至Valve營運的Steam伺服器中。 不論您是否將憑證放在設定檔中，我們都無從得知您的憑證，亦無法幫您恢復。
 
