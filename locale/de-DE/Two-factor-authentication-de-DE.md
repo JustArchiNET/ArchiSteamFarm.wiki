@@ -64,7 +64,7 @@ Wenn du den gleichen Authentifikator sowohl in ASF als auch in der offiziellen S
 5. Ignoriere die SMS oder den E-Mail-Code, den du im vorherigen Schritt erhalten hast.
 6. Installieren Sie die mobilen Steam App, falls sie bisher nicht installiert ist, und öffnen Sie diese. Navigieren Sie zur Registerkarte „Steam Guard“ und fügen Sie einen neuen Authentifikator hinzu, indem Sie den Anweisungen der App folgen.
 7. Nachdem Ihr Authentifikator in der mobilen App hinzugefügt wurde und funktioniert, kehren Sie zu ASF zurück. Jetzt müssen wir statt der Fertigstellung nur ASF informieren, dass die mobile App bereits unsere zuvor generierten Details aktiviert hat:
- - Warten Sie, bis der nächste 2FA-Code in der Steam Mobile App angezeigt wird, und verwenden Sie den Befehl `2fafinalized [Bot] <2FACodeFromApp>` ersetzt `[Bot]` mit dem Namen Ihres Bots und `<2FACodeFromApp>` mit dem Code, den Sie derzeit in der Steam Mobile App sehen. Wenn der von ASF generierte Code und der von Ihnen angegebene Code gleich sind, ASF wird davon ausgehen, dass ein Authentifikator korrekt hinzugefügt wurde, und mit dem Import Ihres neu erstellten Authentifikators fortfahren.
+ - Warten Sie, bis der nächste 2FA-Code in der Steam Mobile App angezeigt wird, und verwenden Sie den Befehl `2fafinalized [Bot] <2FACodeFromApp>` ersetze `[Bot]` mit dem Namen deines Bots und `<2FACodeFromApp>` mit dem Code, den du derzeit in der Steam Mobile App siehst - der gleiche Code, den du für die Anmeldung bei Steam verwenden würdest (**NICHT** </strong> ** NICHT ** der, den du bereits für die Aktivierung verwendet hast). Wenn der von ASF generierte Code und der von Ihnen angegebene Code gleich sind, ASF wird davon ausgehen, dass ein Authentifikator korrekt hinzugefügt wurde, und mit dem Import Ihres neu erstellten Authentifikators fortfahren.
  - Wir empfehlen dringend, die vorherige Schritte zu befolgen, um sicherzustellen, dass Ihre Anmeldedaten gültig sind. Wenn Sie jedoch nicht überprüfen möchten (oder können), ob Codes identisch sind und Sie wissen, was Sie tun; dann können Sie stattdessen den Befehl `2fafinalizedforce [Bot]` verwenden (`[Bot]` mit dem Namen Ihres Bots ersetzen). ASF geht davon aus, dass der Authentifikator korrekt eingefügt und Sie nun mit dem Import Ihres neuen Authentifikators beginnen werden. Beachten Sie, dass ASF in diesem Modus nicht überprüfen kann, ob die Codes übereinstimmen, was bedeutet, dass Sie möglicherweise ungültige (nicht aktivierte) Zugangsdaten importieren können.
 
 ### Nach Abschluss
@@ -90,8 +90,6 @@ Alle folgenden Anleitungen erfordern von Ihnen, dass Sie bereits einen **funktio
 
 Stellen Sie sicher, dass Ihr Authentifikator funktioniert, indem Sie überprüfen, ob obige Aktionen funktionieren - wenn sie es nicht tun, dann werden sie auch nicht in ASF funktionieren.
 
----
-
 ### Android-Handy
 
 Im Allgemeinen benötigen Sie für den Import des Authentifikators von Ihrem Android-Handy **[root](https://de.wikipedia.org/wiki/Rooting_(Android_OS))**-Zugriff. Die folgenden Anweisungen erfordern von Ihnen gewisse Kenntnisse aus der „Android Modding-Welt“; wir werden definitiv nicht jeden Schritt hier erklären. Besuchen Sie **[XDA](https://xdaforums.com)** und andere Ressourcen für zusätzliche Informationen/Hilfe zum unten stehenden.
@@ -116,8 +114,6 @@ Ersetzen Sie jeden `STRING` Wert durch einen passenden privaten Schlüssel aus d
 
 Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
 
----
-
 ### SteamDesktopAuthenticator (SDA)
 
 Wenn Sie Ihren Authentifikator bereits in SDA nutzen, dann sollten Sie die Datei `steamID.maFile` im Ordner `maFiles` beachten. Vergewissern Sie sich, dass `maFile` in unverschlüsselter Form vorliegt, da ASF diese SDA-Dateien nicht entschlüsseln kann – unverschlüsselte Dateiinhalte sollten mit dem Zeichen `{` beginnen und endet mit `}`. Falls notwendig, können Sie die Verschlüsselung zuerst aus den SDA-Einstellungen entfernen und im Anschluss erneut aktivieren, sobald Sie fertig sind. Sobald die Datei in unverschlüsselter Form vorliegt, kopieren Sie sie in das ASF-Verzeichnis `config`.
@@ -126,8 +122,6 @@ Sie sollten nun `steamID.maFile` in `BotName.maFile` im ASF-Konfigurationsverzei
 
 Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
 
----
-
 ### WinAuth
 
 Erstellen Sie zunächst eine neue, leere `BotName.maFile`-Datei im ASF-Konfigurationsverzeichnis, wobei `BotName` der Name Ihres Bot darstellt, dem Sie ASF-2FA hinzufügen. Falls Sie einen falschen Namen angeben, wird dieser nicht von ASF ausgewählt.
@@ -135,8 +129,6 @@ Erstellen Sie zunächst eine neue, leere `BotName.maFile`-Datei im ASF-Konfigura
 Nun starten Sie WinAuth wie gewohnt. Nach einem Rechtsklick auf das Steam-Symbol wählen Sie *»Show SteamGuard and Recovery Code«*. Dann setzen Sie einen Haken bei *»Allow copy«*. Ihnen sollte die JSON-Struktur am unteren Rand des Fensters vertraut vorkommen – beginnend mit `{`. Kopieren Sie den gesamten Text in die Datei `BotName.maFile`, die Sie im vorherigen Schritt erstellt haben.
 
 Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
-
----
 
 ### Manuell
 
@@ -159,31 +151,21 @@ Standard-Authentifikatordaten beinhalten mehr Felder – sie werden von ASF beim
 
 Wenn ASF-2FA verfügbar ist, wird ASF es für die automatische Bestätigung von Handelsangeboten verwenden, die von ASF gesendet oder akzeptiert werden. Es wird auch in der Lage sein, automatisch 2FA-Codes zu generieren, z. B. um sich anzumelden. Überdies ermöglicht ASF-2FA auch die Verwendung von `2fa`-Befehlen.
 
----
-
 ### Wie kann ich 2FA-Token erhalten?
 
 Sie benötigen einen 2FA-Code, um auf das 2FA-geschützte Konto zuzugreifen, das auch jedes Konto mit ASF-2FA einbezieht. Wenn Sie sich entschieden haben, einen eigenständigen Authentifikator zu verwenden, sollten Sie den Befehl `2fa <BotNames>` verwenden, um temporäre Token für bestimmte Bot-Instanzen zu generieren. In allen anderen Szenarien empfehlen wir Ihnen, den ursprünglichen Authentifikator zu verwenden, den Sie verwendet haben obwohl Sie auch den Befehl verwenden können, wenn es für Sie bequemer ist.
-
----
 
 ### Kann ich nach dem Import zu ASF-2FA meinen Original-Authentifikator verwenden?
 
 Ja, Ihr Original-Authentifikator bleibt funktionsfähig und Sie können ihn zusammen mit ASF-2FA verwenden. Beachten Sie jedoch, dass, wenn Sie es durch eine Methode ungültig machen, verknüpfte ASF 2FA Anmeldedaten ebenfalls nicht mehr gültig sind.
 
----
-
 ### Wie entferne ich ASF-2FA?
 
 Stoppen Sie einfach ASF und entfernen Sie die zugehörige Datei `BotName.db` des Bots mit der verlinkten ASF-2FA, die Sie entfernen möchten. Diese Option wird die zugeordnete 2FA mit ASF entfernen, wird aber Ihren Authentifikator NICHT außer Kraft setzen (unlink). Wenn Sie stattdessen Ihren Authentifikator außer der Entfernung von ASF (zuerst) löschen möchten, sollten Sie ihn im ursprünglichen Authentifikator Ihrer Wahl aufheben. Wenn Sie dies aus irgendeinem Grund nicht tun können, zum Beispiel weil Sie ASF 2FA im Standalone-Modus verwenden, dann verwenden Sie den Widerrufscode, den Sie während der Einrichtung auf der Steam Website erhalten haben. Es ist nicht möglich, den Authentifikator über ASF zu ungültigen.
 
----
-
 ### Ich habe den Authentifikator in der Drittanbieter-App verlinkt und dann in ASF importiert. Kann ich es nun erneut auf meinem Telefon verlinken?
 
 **Nein**. Dadurch werden die zuvor importierten Anmeldeinformationen ungültig gemacht und deine ASF 2FA wird nicht mehr funktionieren (indem du Codes generierst, die von Steam nicht mehr akzeptiert werden). Entscheiden Sie zuerst, wo Sie Ihren Original-Authentifikator oder den Authentifikator finden möchten, und importieren Sie ihn dann als ASF 2FA.
-
----
 
 ### Ist die Verwendung von ASF 2FA besser als der Authentifikator von Drittanbietern gesetzt, um alle Bestätigungen zu akzeptieren?
 

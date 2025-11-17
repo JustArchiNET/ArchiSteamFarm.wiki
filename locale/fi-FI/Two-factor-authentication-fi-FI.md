@@ -64,7 +64,7 @@ Jos haluat olla sama todentaja sekä ASF että virallinen Steam-mobiilisovellus,
 5. Älä huomioi edellisessä vaiheessa saamaasi tekstiviesti- tai sähköpostikoodia.
 6. Asenna Steam-mobiilisovellus, jos sitä ei ole vielä asennettu, ja avaa se. Mene Steam Guard -välilehteen ja lisää uusi todentaja noudattamalla sovelluksen ohjeita.
 7. Kun todentaja mobiilisovelluksessa on lisätty ja toimi, palaa ASF. Nyt viimeistelyn sijaan meidän tarvitsee vain ilmoittaa ASF:lle, että mobiilisovellus on jo aktivoinut aiemmin luodut yksityiskohdat:
- - Odota, kunnes seuraava 2FA-koodi on esitetty Steam-mobiilisovelluksessa, ja käytä komentoa `2fafinalized [Bot] <2FACodeFromApp>` korvaamalla `[Bot]` bottisi nimellä ja `<2FACodeFromApp>` koodilla, jonka näet Steam-mobiilisovelluksessa. Jos ASF:n luoma koodi ja antamasi koodi ovat samanarvoiset, ASF olettaa, että todennus on lisätty oikein ja jatkaa tuonti äskettäin luotu todentaja.
+ - Odota, kunnes seuraava 2FA-koodi on esitetty Steam-mobiilisovelluksessa, ja käytä komentoa `2fafinalized [Bot] <2FACodeFromApp>` korvaten `[Bot]` bottisi nimellä ja `<2FACodeFromApp>` tällä hetkellä Steam-mobiilisovelluksessa olevalla koodilla - sama koodi, jota käytät Steamiin kirjautumiseen (**EI** jota olet jo käyttänyt aktivointiin). Jos ASF:n luoma koodi ja antamasi koodi ovat samanarvoiset, ASF olettaa, että todennus on lisätty oikein ja jatkaa tuonti äskettäin luotu todentaja.
  - Suosittelemme vahvasti tekemään edellä olevan varmistaaksemme, että käyttäjätunnuksesi ovat voimassa. Kuitenkin, jos et halua (tai et voi) tarkistaa, jos koodit ovat samat ja tiedät mitä olet tekemässä, voit sen sijaan käyttää komentoa `2fafinalizedforce [Bot]`, korvataan `[Bot]` bottisi nimellä. ASF olettaa, että todentaja on lisätty oikein ja jatkaa uuden todentajan tuontia. Huomaa, että tässä tilassa ASF ei pysty tarkistamaan, vastaavatko koodit, mikä tarkoittaa, että voit mahdollisesti tuoda virheelliset (ei aktivoidut) käyttäjätunnukset.
 
 ### Viimeistelyn jälkeen
@@ -90,8 +90,6 @@ Kaikki seuraavat oppaat vaativat sinulta, että **toimii ja toimii** varmentajaa
 
 Varmista, että todennuslaitteesi toimii tarkistamalla, toimiiko yllä olevat toiminnot - jos ne eivät toimi, ne eivät myöskään toimi ASF:ssä.
 
----
-
 ### Android puhelin
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. Alla olevat ohjeet vaativat sinulta melko kunnollista tietoa Android-modausmaailmassa, emme varmasti aio selittää joka askel täällä, vieraile **[XDA](https://xdaforums.com)** ja muut resurssit lisätietoihin/apuun.
@@ -116,8 +114,6 @@ Korvaa jokainen `STRING` arvo sopivalla yksityisellä avaimella poimituista yksi
 
 Käynnistä ASF, jonka pitäisi huomata tiedosto ja tuoda se. Oletetaan, että olet tuonut oikean tiedoston voimassa olevine salaisuuksineen, kaiken pitäisi toimia kunnolla, minkä voit tarkistaa käyttämällä `2fa` komentoja. Jos olet tehnyt virheen, voit aina poistaa `Bot.db` ja aloittaa alusta tarvittaessa.
 
----
-
 ### SteamDesktopAuthenticator
 
 Jos sinulla on jo todennustoiminto käynnissä SDA:ssa, sinun pitäisi huomata, että `steamID.maFile` tiedosto on saatavilla `maFiles` -kansiossa. Varmista, että `maFile` on salaamattomassa muodossa, koska ASF ei voi purkaa SDA-tiedostoja - salaamattoman tiedoston sisällön pitäisi alkaa `{` ja päättyä `}` -merkillä. Tarvittaessa voit ensin poistaa SDA- asetuksista salauksen ja ottaa sen käyttöön uudelleen, kun olet valmis. Kun tiedosto on salaamattomassa muodossa, kopioi se ASF:n `config` -hakemistoon.
@@ -126,8 +122,6 @@ Voit nyt uudelleennimetä `steamID.maFile` `BotName. aFile` ASF config-hakemisto
 
 Käynnistä ASF, jonka pitäisi huomata tiedosto ja tuoda se. Oletetaan, että olet tuonut oikean tiedoston voimassa olevine salaisuuksineen, kaiken pitäisi toimia kunnolla, minkä voit tarkistaa käyttämällä `2fa` komentoja. Jos olet tehnyt virheen, voit aina poistaa `Bot.db` ja aloittaa alusta tarvittaessa.
 
----
-
 ### WinAuth
 
 Luo ensin uusi tyhjä `BotName. aFile` ASF config-hakemistossa, jossa `BotName` on botin nimi, johon lisäät ASF 2FA. Jos annat väärän nimen, ASF ei valitse sitä.
@@ -135,8 +129,6 @@ Luo ensin uusi tyhjä `BotName. aFile` ASF config-hakemistossa, jossa `BotName` 
 Käynnistetään nyt WinAuth kuten tavallisesti. Klikkaa hiiren oikealla painikkeella Steam-kuvaketta ja valitse "Show SteamGuard and Recovery Code". Tarkista sitten "Salli kopio". Sinun pitäisi huomata JSON rakenne sinulle tuttu ikkunan alareunassa, alkaen `{`. Kopioi koko teksti `BotName.maFile` tiedostoon, jonka olet luonut edellisessä vaiheessa.
 
 Käynnistä ASF, jonka pitäisi huomata tiedosto ja tuoda se. Oletetaan, että olet tuonut oikean tiedoston voimassa olevine salaisuuksineen, kaiken pitäisi toimia kunnolla, minkä voit tarkistaa käyttämällä `2fa` komentoja. Jos olet tehnyt virheen, voit aina poistaa `Bot.db` ja aloittaa alusta tarvittaessa.
-
----
 
 ### Manuaalinen
 
@@ -159,31 +151,21 @@ Standardissa tunnistautumistiedoissa on enemmän kenttiä - ASF jättää ne kok
 
 Jos ASF 2FA on käytettävissä, ASF käyttää sitä automaattiseen vahvistukseen kaupasta, jonka ASF lähettää/hyväksyy. Se pystyy myös automaattisesti tuottamaan 2FA kuponkia tarpeen mukaan, esimerkiksi jotta kirjautua sisään. Sen lisäksi, että ASF 2FA ottaa käyttöön myös `2fa` komennot sinua varten.
 
----
-
 ### Miten voin saada 2FA-tunnuksen?
 
 Tarvitset 2FA tunnuksen käyttääksesi 2FA-suojattua tiliä, joka sisältää jokaisen ASF 2FA -tilin myös. Jos olet päättänyt käyttää itsenäistä autentikointia, sinun pitäisi käyttää `2fa <BotNames>` -komentoa luodaksesi tilapäisen tunnuksen tietyille bottiinstansseille. Kaikissa muissa skenaarioissa suosittelemme käyttämään alkuperäistä varmentajaa, jota olet käyttänyt, vaikka voit käyttää komentoa myös, jos se on helpompaa sinulle.
-
----
 
 ### Voinko käyttää alkuperäistä varmentajaa, kun se on tuotu ASF 2FA:ksi?
 
 Kyllä, alkuperäinen varmentaja pysyy toiminnallisena ja voit käyttää sitä yhdessä ASF 2FA:n kanssa. Muistakaa kuitenkin, että jos mitätöit sen millä tahansa menetelmällä, linkitetyt ASF 2FA -tunnukset eivät myöskään ole enää voimassa.
 
----
-
 ### Kuinka poistaa ASF 2FA?
 
 Yksinkertaisesti pysäytä ASF ja poista siihen liittyvä ASF 2FA:n `BotName.db` linkitetyllä ASF 2FA:lla. Tämä valinta poistaa liitetyn 2FA:n ASF:llä, mutta ei mitätöi (poista linkkiä) todentajaasi. Jos sen sijaan haluat mitätöidä todentajan sen lisäksi että poistat sen ASF (ensin), sinun pitäisi poistaa se valitsemallasi alkuperäisellä todentajalla. Jos et voi tehdä sitä jostain syystä, esimerkiksi koska käytät ASF 2FA:ta itsenäisessä tilassa, käytä sitten peruutuskoodia, jonka olet saanut asennuksen aikana, Steam-sivustolla. Todentajan mitätöinti ASF: n kautta ei ole mahdollista.
 
----
-
 ### Linkitin todennuksen kolmannen osapuolen sovelluksessa, sitten tuotu ASF. Voinko nyt yhdistää sen uudelleen puhelimeeni?
 
 **No**. Näin mitätöidä aiemmin tuodut käyttäjätunnukset ja ASF 2FA lopettaa toimintansa (tuottamalla koodeja ei enää hyväksytä Steam). Ensiksi päättää, missä haluat alkuperäistä tai kolmannen osapuolen todentajaa paikannetaan, ja sitten tuo se ASF 2FA:ksi.
-
----
 
 ### Käyttääkö ASF 2FA:ta paremmin kuin kolmannen osapuolen todentaja asetettu hyväksymään kaikki vahvistukset?
 

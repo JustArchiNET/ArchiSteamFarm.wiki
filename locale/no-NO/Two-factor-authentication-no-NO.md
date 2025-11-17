@@ -64,7 +64,7 @@ Dersom du ønsker å ha den samme autentiseringsenheten i både ASF og den offis
 5. Ignorer SMS eller e-post koden du har mottatt i forrige trinn.
 6. Installer Steam mobilappen hvis den ikke er installert ennå, og åpne den. Naviger til Steamvern-fanen og legg til en ny autentiserer ved å følge appens instruksjoner.
 7. Etter at autentiseringen i den mobile appen er lagt til og fungerer, gå tilbake til ASF. I stedet for å fullføre, trenger vi bare å informere ASF om at mobilappen allerede aktiverte våre tidligere genererte detaljer:
- - Vent til neste 2FA-kode vises i Steam mobilappen og bruk kommandoen `2fafinalisert [Bot] <2FACodeFromApp>` erstatter `[Bot]` med din bots navn og `<2FACodeFromApp>` med koden du ser i Steam-mobilappen for øyeblikket. Hvis koden som er generert av ASF og koden du oppgitt, er like, ASF vil anta at en autentifikator ble lagt til riktig og fortsette med import av din nyopprettede autentiserer.
+ - Vent til neste 2FA-kode vises i Steam mobilappen og bruk kommandoen `2fafinalisert [Bot] <2FACodeFromApp>` erstatte `[Bot]` med din bots navn og `<2FACodeFromApp>` med koden du ser i Steam mobil-appen - det samme du vil bruke til å logge inn på Steam (**IKKE** den du allerede har brukt til aktivering). Hvis koden som er generert av ASF og koden du oppgitt, er like, ASF vil anta at en autentifikator ble lagt til riktig og fortsette med import av din nyopprettede autentiserer.
  - Vi anbefaler på det sterkeste å gjøre det ovennevnte for å sikre at legitimasjonen er gyldig. Hvis du imidlertid ikke vil (eller ikke kan 't) kontrollere om koder er de samme, og du vet hva du gjør, du kan i stedet bruke kommandoen `2fafinalizedforce [Bot]`erstatte `[Bot]` med navnet på din bot. ASF vil anta at autentifikatoren ble lagt til riktig og fortsette med å importere din nyopprettede autentiserer. Vær oppmerksom på at det i denne modus ASF ikke er mulig å kontrollere om kodene er like, som betyr at du potensielt kan importere ugyldig (ikke aktivert) legitimasjon.
 
 ### Etter ferdigstilling
@@ -90,8 +90,6 @@ Alle følgende guider krever fra deg allerede at **arbeider og drifts-** autenti
 
 Kontroller at autentiseringen fungerer ved å sjekke om ovennevnte handlinger fungerer - hvis de ikke gjør det, virker heller ikke de i ASF.
 
----
-
 ### Android telefon
 
 Vanligvis for import av autentiseringsenhet fra Android-telefonen vil du trenge tilgang **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** Instruksjonene nedenfor krever fra deg ganske anstendig kunnskap i Android-modningsverdenen, vi vil definitivt ikke forklare alle trinn her, besøk **[XDA](https://xdaforums.com)** og andre ressurser for ytterligere informasjon/hjelp med nedenfor.
@@ -116,8 +114,6 @@ Erstatt hver `STRING` verdi med passende privat nøkkel fra utpakkede detaljer. 
 
 Start ASF, som skal merke filen og importere den. Forutsatt at du har importert riktig fil med gyldige hemmeligheter, bør alt fungere ordentlig, som du kan bekrefte ved å bruke `2fa` kommandoer. Hvis du gjorde en feil, kan du alltid fjerne `Bot.db` og begynne på nytt om nødvendig.
 
----
-
 ### SteamDesktopAutentisering
 
 Dersom du allerede har en autentiseringsfil som kjører i SDA allerede, bør du merke deg at det er `steamID.maFile` som er tilgjengelig i `maFiles` -mappen. Kontroller at `maFile` er i ukryptert skjema, siden ASF ikke kan dekryptere SDA filer - ukryptert filinnhold bør starte med `{` og slutte med `}` tegn. Om nødvendig, kan du fjerne krypteringen fra SDA-innstillinger først, og aktivere den på nytt når du er ferdig. Når filen er i ukryptert form, kopier den til `config` mappe med ASF.
@@ -126,8 +122,6 @@ Du kan nå endre navn på `steamID.maFile` til `BotName. aFile` i ASF konfiguras
 
 Start ASF, som skal merke filen og importere den. Forutsatt at du har importert riktig fil med gyldige hemmeligheter, bør alt fungere ordentlig, som du kan bekrefte ved å bruke `2fa` kommandoer. Hvis du gjorde en feil, kan du alltid fjerne `Bot.db` og begynne på nytt om nødvendig.
 
----
-
 ### WinAuth
 
 Opprett først en ny tom `Flaskenavn. aFile` i ASF konfigurasjonsmappen, hvor `BotName` er navnet på botten du legger til ASF 2FA til. Dersom du gir feil navn, vil det ikke bli valgt av ASF.
@@ -135,8 +129,6 @@ Opprett først en ny tom `Flaskenavn. aFile` i ASF konfigurasjonsmappen, hvor `B
 Nå lanseres WinAuth som vanlig. Høyreklikk på Steam-ikonet og velg "Vis SteamGuard og Recovery kode". Deretter sjekk "Tillat kopi". Du bør kjenne deg JSON-strukturen på bunnen av vinduet, som starter med `{`. Kopier hele teksten til en `BotName.maFile` -fil laget av deg i forrige steg.
 
 Start ASF, som skal merke filen og importere den. Forutsatt at du har importert riktig fil med gyldige hemmeligheter, bør alt fungere ordentlig, som du kan bekrefte ved å bruke `2fa` kommandoer. Hvis du gjorde en feil, kan du alltid fjerne `Bot.db` og begynne på nytt om nødvendig.
-
----
 
 ### Manuell
 
@@ -159,31 +151,21 @@ Standard autentiseringsdata har flere felt - de er fullstendig ignorert av ASF u
 
 Hvis ASF 2FA er tilgjengelig, vil ASF benyttes for automatisk trade-bekreftelse som blir sendt/akseptert av ASF. I tillegg vil det være i stand til automatisk å generere 2FA tokens på alminnelig basis, for eksempel for å logge inn. I tillegg til det, med ASF 2FA aktiverer du også `2fa` kommandoer for deg å bruke.
 
----
-
 ### Hvordan kan jeg hente 2FA token?
 
 Du trenger 2FA token for å få tilgang til 2FA-beskyttet konto, som også inkluderer hver konto med ASF 2FA. Hvis du har valgt å bruke frittstående autentisering, bør du bruke `2fa <BotNames>` -kommandoen for å generere midlertidige token for gitte bot forekomster. I alle andre scenarier anbefaler vi å bruke den originale autentiseringen som du har brukt, Selv om du kan bruke kommandoen i tillegg hvis det er enklere for deg.
-
----
 
 ### Kan jeg bruke min opprinnelige autentiseringsenhet etter import som ASF 2FA?
 
 Ja, den opprinnelige autentiseringsenheten din forblir funksjonell, og du kan bruke den sammen med ASF 2FA. Husk imidlertid at hvis du ugyldiggjør det via en metode, vil heller ikke koblet ASF 2FA påloggingsinformasjon lenger være gyldig.
 
----
-
 ### Hvordan fjerne ASF 2FA?
 
 Bare stopp ASF og fjern assosiert `BotName.db` av botten med tilknyttet ASF 2FA du vil fjerne. Dette alternativet vil fjerne tilknyttet 2FA med ASF, men IKKE ugyldiggjør (unlink) din autentiserer. Hvis du i stedet ønsker å ugyldiggjøre autentiseringsenheten din, bortsett fra å fjerne den fra ASF (først), bør du fjerne den i originalautentiseringen av valget ditt. Dersom du av en eller annen grunn ikke kan gjøre det, fordi du bruker ASF 2FA i frittstående modus, bruk da tilbakekallingskode som du har mottatt under konfigurering, på Steam nettside. Det er ikke mulig å ugyldiggjøre din autentisering gjennom ASF.
 
----
-
 ### Jeg koblet autentisering i tredjeparts-app, deretter importert til ASF. Kan jeg nå lenke den igjen på telefonen min?
 
 **No**. Å gjøre det vil ugyldiggjøre tidligere importert legitimasjon og ASF 2FA vil slutte å fungere (ved å generere koder som ikke lenger er akseptert av Steam). Først bestemme seg for hvor du ønsker å ha den originale eller tredjeparts autentiseringsenheten din, og deretter importere den som ASF 2FA.
-
----
 
 ### Bruker ASF 2FA bedre enn tredjeparts autentisering, set til å godta alle bekreftelser?
 

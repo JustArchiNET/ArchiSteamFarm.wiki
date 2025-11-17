@@ -64,7 +64,7 @@ ASFと公式のSteamモバイルアプリの両方で同じ認証システムを
 5. 前のステップで受信したSMSまたは電子メールコードを無視します。
 6. Steamモバイルアプリがまだインストールされていない場合はインストールして開きます。 Steam ガードタブに移動し、アプリの指示に従って新しい認証システムを追加します。
 7. モバイルアプリで認証器が追加されたら、ASFに戻ります。 これで、確定する代わりに、モバイルアプリが既に以前に生成された詳細を有効にしていることをASFに通知するだけです。
- - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app. ASFによって生成されたコードと提供されたコードが等しい場合。 ASFは、認証器が正しく追加されたと仮定し、新しく作成した認証器のインポートを続行します。
+ - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app - the same one you'd use for logging in to Steam (**NOT** the one you've already used for activation). ASFによって生成されたコードと提供されたコードが等しい場合。 ASFは、認証器が正しく追加されたと仮定し、新しく作成した認証器のインポートを続行します。
  - お客様の資格情報が有効であることを確認するために、上記の手順を行うことを強くお勧めします。 However, if you don't want to (or can't) check if codes are the same and you know what you're doing, you can instead use the command `2fafinalizedforce [Bot]`, replacing `[Bot]` with your bot's name. ASFは、認証器が正しく追加されたと仮定し、新しく作成した認証器のインポートを続行します。 このモードでは、ASFはコードが一致するかどうかを検証できないことに注意してください。 つまり、無効な(アクティブではない)資格情報をインポートできる可能性があります。
 
 ### 確定後
@@ -90,8 +90,6 @@ ASFは、手順が完了すると認証器を自動的にインポートしま�
 
 上記のアクションが動作するかどうかを確認することで認証子が動作することを確認します。そうしない場合は、ASFでは動作しません。
 
----
-
 ### アンドロイド電話
 
 一般的に、Android 端末から認証器をインポートするには、 **[ルート](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** アクセスが必要です。 以下の手順は、AndroidのModdingの世界ではかなりまともな知識を必要とします。ここではすべてのステップを説明するつもりはありません。 以下の追加情報/ヘルプについては、 **[XDA](https://xdaforums.com)** およびその他のリソースを参照してください。
@@ -116,8 +114,6 @@ ASFは、手順が完了すると認証器を自動的にインポートしま�
 
 ASFを起動し、ファイルに気づき、インポートします。 有効なシークレットを持つ正しいファイルをインポートしたと仮定すると、すべてが正常に動作し、 `2fa` コマンドを使用して確認できます。 間違いを犯した場合は、 `Bot.db` をいつでも削除して、必要に応じてやり直すことができます。
 
----
-
 ### SteamDesktopAuthenticator
 
 すでにSDAで認証器を実行している場合は、 `maFiles` フォルダに `steamID.maFile` ファイルが存在することに気づくでしょう。 Make sure that `maFile` is in unencrypted form, as ASF can't decrypt SDA files - unencrypted file content should start with `{` and end with `}` character. 必要に応じて、SDA設定から暗号化を最初に削除し、完了したら再び有効にできます。 ファイルが暗号化されていない形式になったら、ASFの `config` ディレクトリにコピーします。
@@ -126,8 +122,6 @@ You can now rename `steamID.maFile` to `BotName.maFile` in ASF config directory,
 
 ASFを起動し、ファイルに気づき、インポートします。 有効なシークレットを持つ正しいファイルをインポートしたと仮定すると、すべてが正常に動作し、 `2fa` コマンドを使用して確認できます。 間違いを犯した場合は、 `Bot.db` をいつでも削除して、必要に応じてやり直すことができます。
 
----
-
 ### WinAuth
 
 Firstly create new empty `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. 間違った名前を指定した場合、ASFによって選択されることはありません。
@@ -135,8 +129,6 @@ Firstly create new empty `BotName.maFile` in ASF config directory, where `BotNam
 通常通りWinAuthを起動します。 Steamアイコンを右クリックし、「SteamGuardとリカバリコードを表示」を選択します。 次に、「コピーを許可する」にチェックを入れます。 `{` から始まるウィンドウの下部にある JSON 構造に慣れていることがわかります。 前のステップで作成した `BotName.maFile` ファイルにテキスト全体をコピーします。
 
 ASFを起動し、ファイルに気づき、インポートします。 有効なシークレットを持つ正しいファイルをインポートしたと仮定すると、すべてが正常に動作し、 `2fa` コマンドを使用して確認できます。 間違いを犯した場合は、 `Bot.db` をいつでも削除して、必要に応じてやり直すことができます。
-
----
 
 ### マニュアル
 
@@ -159,31 +151,21 @@ ASFを起動し、ファイルに気づき、インポートします。 有効�
 
 ASFの2FAが利用可能である場合、ASFはASFによって送受理されている注文の自動確認のためにそれを使用します。 また、ログインするなど、必要に応じて2FAトークンを自動的に生成することもできます。 それに加えて、ASF2FAを使用すると、 `2fa` コマンドを使用することもできます。
 
----
-
 ### 2FAトークンを取得するにはどうしたらいいですか？
 
 2FAで保護されたアカウントにアクセスするには、2FAトークンが必要です。2FAのすべてのアカウントも含まれています。 スタンドアロン認証を使用する場合は、 `2fa <BotNames>` コマンドを使用して、指定されたボットインスタンスに対して一時的なトークンを生成する必要があります。 他のすべてのシナリオでは、使用したオリジナルの認証子を使用することをお勧めします。 もっと便利ならコマンドも使えるけど。
-
----
 
 ### ASF 2FAとしてインポートした後、元の認証器を使用できますか?
 
 はい、元の認証器は機能を維持し、ASF 2FAを使用して一緒に使用することができます。 ただし、いずれかの方法で無効にすると、リンクされた ASF 2FA 資格情報も無効になります。
 
----
-
 ### ASF 2FAを削除する方法は?
 
 ASFを停止し、削除したいASF2FAと関連付けられた `BotName.db` を削除してください。 このオプションは、ASFと関連付けられたインポートされた2FAを削除しますが、認証システムの無効化は行われません。 ASF(最初に)からの削除を除去することを除いて、代わりに認証器を無効にしたい場合は、選択したオリジナルの認証器へのリンクを解除する必要があります。 何らかの理由でそれを行うことができない場合は、たとえばスタンドアロンモードでASFの2FAを使用しているためです。 セットアップ中に受け取った取消コードをSteamのウェブサイトで使用してください。 ASF経由での認証を無効にすることはできません。
 
----
-
 ### サードパーティのアプリで認証器をリンクし、ASFにインポートしました。 携帯電話で再度リンクできますか。
 
 ****. これを行うと、以前にインポートされた資格情報が無効になり、ASFの2FAは機能を停止します(コードを生成することによってSteamによって受け入れられなくなります)。 まず、元の認証器またはサードパーティの認証器をどこに配置するかを決定し、ASF2FAとしてインポートします。
-
----
 
 ### すべての確認を受け入れるためにASFの2FAを使用することはサードパーティーの認証システムよりも優れていますか?
 

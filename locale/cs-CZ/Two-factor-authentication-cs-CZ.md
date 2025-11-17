@@ -64,7 +64,7 @@ Pokud chcete mít stejný autentifikátor jak v ASF, tak v oficiální mobilní 
 5. Ignorovat SMS nebo e-mailový kód, který jste obdrželi v předchozím kroku.
 6. Nainstalujte si mobilní aplikaci Steam, pokud ještě není nainstalována, a otevřete ji. Přejděte na kartu Steam Guard a přidejte nový autentifikátor podle instrukcí aplikace.
 7. Po přidání a funkčnosti autentizátoru v mobilní aplikaci se vraťte do aplikace ASF. Namísto finalizace stačí pouze informovat ASF, že mobilní aplikace již aktivovala naše dříve vytvořené detaily:
- - Počkejte, dokud nebude v mobilní aplikaci Steam zobrazen další 2FA kód, a použijte příkaz `2fafinalized [Bot] <2FACodeFromApp>` nahrazující `[Bot]` jménem vašeho bota a `<2FACodeFromApp>` kódem, který momentálně vidíte v mobilní aplikaci Steam. Pokud je kód vygenerovaný ASF a kód, který jste zadali, stejný, ASF předpokládá, že autentizátor byl správně přidán a pokračuje v importu nově vytvořeného autentifikátoru.
+ - Počkejte, dokud nebude v mobilní aplikaci Steam zobrazen další 2FA kód, a použijte příkaz `2fafinalized [Bot] <2FACodeFromApp>` nahrazující `[Bot]` jménem vašeho bota a `<2FACodeFromApp>` kódem, který právě vidíte v mobilní aplikaci Steam - stejný, jaký byste mohli použít pro přihlášení do Steamu (**NE** ten, který jste již použili pro aktivaci). Pokud je kód vygenerovaný ASF a kód, který jste zadali, stejný, ASF předpokládá, že autentizátor byl správně přidán a pokračuje v importu nově vytvořeného autentifikátoru.
  - Důrazně doporučujeme vykonat výše uvedené, abychom zajistili, že vaše přihlašovací údaje budou platné. Pokud však nechcete (nebo nemůžete) zkontrolovat, zda jsou kódy stejné a víte, co děláte, místo toho můžete použít příkaz `2fafinalizedforce [Bot]`, kterým se nahrazuje `[Bot]` jménem vašeho bota. ASF předpokládá, že autentizátor byl správně přidán a pokračuje v importu nově vytvořeného autentifikátoru. Uvědomte si, že v tomto režimu ASF nemůže ověřit, zda se kódy shodují, což znamená, že můžete potenciálně importovat neplatné (neaktivované) pověření.
 
 ### Po dokončení
@@ -90,8 +90,6 @@ Všechny následující návody od vás vyžadují, abyste již měli **funkčn�
 
 Ujistěte se, že vaše autentifikátor funguje kontrolou, zda výše uvedené akce fungují - pokud nefungují, pak také nebudou fungovat v ASF.
 
----
-
 ### Android telefon
 
 Obecně pro import autentifikátoru z vašeho Android telefonu budete potřebovat **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Níže uvedené instrukce vyžadují od vás docela slušné znalosti ve světě modding Android, určitě nechceme vysvětlit každý krok zde. navštivte **[XDA](https://xdaforums.com)** a další zdroje pro další informace/pomoc níže.
@@ -116,8 +114,6 @@ Nahradit každou hodnotu `STRING` vhodným soukromým klíčem z extrahovaných 
 
 Spusťte ASF, která by měla zaznamenat váš soubor a importovat jej. Předpokládejme, že jste importovali správný soubor s platnými tajnými klíči, vše by mělo fungovat správně, což můžete ověřit pomocí příkazů `2fa`. Pokud jste udělali chybu, můžete vždy odstranit `Bot.db` a v případě potřeby začít znovu.
 
----
-
 ### SteamDesktopAuthenticator
 
 Pokud váš autentifikátor již běží v SDA, měli byste si všimnout, že ve složce `maFiles` je dostupný soubor `steamID.maFile`. Ujistěte se, že `maFile` je v nešifrované podobě, ASF nemůže dešifrovat soubory SDA - nešifrovaný obsah souboru by měl začínat znakem `{` a končit znakem `}`. V případě potřeby můžete nejdříve odstranit šifrování z nastavení SDA a znovu jej povolit, až budete hotovi. Jakmile je soubor v nešifrované podobě, zkopírujte jej do složky `config` ASF.
@@ -126,8 +122,6 @@ Nyní můžete přejmenovat `steamID.maFile` na `BotName. aFile` v adresáři s 
 
 Spusťte ASF, která by měla zaznamenat váš soubor a importovat jej. Předpokládejme, že jste importovali správný soubor s platnými tajnými klíči, vše by mělo fungovat správně, což můžete ověřit pomocí příkazů `2fa`. Pokud jste udělali chybu, můžete vždy odstranit `Bot.db` a v případě potřeby začít znovu.
 
----
-
 ### WinAuth
 
 Nejprve vytvořte nové prázdné `BotName. aFile` v adresáři s konfigurací ASF, kde `BotName` je název vašeho bota, do kterého přidáváte ASF 2FA. Pokud zadáte nesprávný název, nebude vybrán ASF.
@@ -135,8 +129,6 @@ Nejprve vytvořte nové prázdné `BotName. aFile` v adresáři s konfigurací A
 Nyní jako obvykle spusťte WinAuth. Klikněte pravým tlačítkem myši na Steam ikonu a vyberte "Zobrazit SteamGuard a obnovovací kód". Pak zaškrtněte "Povolit kopírování". Měli byste si všimnout JSON struktury v dolní části okna, počínaje `{`. Zkopírujte celý text do `BotName.maFile` , který jste vytvořili v předchozím kroku.
 
 Spusťte ASF, která by měla zaznamenat váš soubor a importovat jej. Předpokládejme, že jste importovali správný soubor s platnými tajnými klíči, vše by mělo fungovat správně, což můžete ověřit pomocí příkazů `2fa`. Pokud jste udělali chybu, můžete vždy odstranit `Bot.db` a v případě potřeby začít znovu.
-
----
 
 ### Ruční
 
@@ -159,31 +151,21 @@ Standardní ověřovací data mají více polí - ASF je během importu zcela ig
 
 Pokud je k dispozici ASF 2FA, ASF jej použije k automatickému potvrzení obchodů, které jsou zasílány/přijaty ASF. Bude také schopen automaticky generovat tokeny 2FA podle potřeby, například pro přihlášení. Kromě toho díky ASF 2FA můžete také povolit `2fa` příkazy, které můžete použít.
 
----
-
 ### Jak mohu získat 2FA token?
 
 Pro přístup k účtu chráněnému 2FA budete potřebovat 2FA token, který zahrnuje každý účet s ASF 2FA. Pokud jste se rozhodli použít samostatný autentifikátor, pak byste měli použít příkaz `2fa <BotNames>` pro generování dočasného tokenu pro dané instance botů. Ve všech ostatních scénářích doporučujeme použít původní autentizátor, který jste použili i když tento příkaz můžeš použít, pokud je pro tebe pohodlnější.
-
----
 
 ### Mohu použít svého původního autentifikátoru po import jako ASF 2FA?
 
 Ano, váš původní autentizátor zůstává funkční a můžete jej použít společně s ASF 2FA. Mějte však na paměti, že pokud jej zneplatníte pomocí libovolné metody, pak již nebudou platné také připojené přihlašovací údaje ASF 2FA.
 
----
-
 ### Jak odstranit ASF 2FA?
 
 Jednoduše ukončete ASF a odstraňte související `BotName.db` bota s propojeným ASF 2FA, který chcete odstranit. Tato volba odstraní související importované 2FA s ASF, ale nezruší platnost vašeho autentifikátoru. Pokud namísto toho chcete zneplatnit autentifikátor, kromě jeho odstranění z aplikace ASF (především), měli byste jej zrušit v původním autentifikátoru dle vašeho výběru. Pokud to z nějakého důvodu nemůžete udělat, například protože používáte ASF 2FA v samostatném režimu, poté použijte odvolací kód, který jste obdrželi během nastavení, na Steam webu. Není možné zneplatnit autentifikátor pomocí ASF.
 
----
-
 ### Připojil jsem autentifikátor v aplikaci třetích stran, poté importován do aplikace ASF. Mohu ho nyní znovu propojit na svém telefonu?
 
 **No**. Tím zneplatníte dříve importované přihlašovací údaje a vaše ASF 2FA přestane fungovat (vytvořením kódů již Steam nepřijímá). Nejprve se rozhodněte, kde chcete, aby byl nalezen původní autentifikátor nebo autentizátor třetí strany, poté jej importujte jako ASF 2FA.
-
----
 
 ### Je používání ASF 2FA lepší než autentizační sada třetích stran pro přijetí všech potvrzení?
 
