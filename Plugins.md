@@ -35,4 +35,4 @@ ASF has built-in mechanism for plugins auto-updates. For that feature to work, f
 
 By default, automatic updates for custom plugins are **disabled**, due to security reasons. You can configure automatic updates in the config by using **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and/or **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, we recommend to read description of those config properties for more info. It's also nice to note that, like with ASF updates, you can decide to keep automatic updates disabled, and then update on as-needed, manual basis, by issuing `updateplugins` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 
-Both approaches allow you to update none, selected few, or all custom plugins that you've loaded into the process.
+Both approaches allow you to update none, some, or all custom plugins that you've loaded into the process.
