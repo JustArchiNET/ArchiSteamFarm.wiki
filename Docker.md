@@ -110,7 +110,7 @@ If you've decided to use `--user` flag, you need to change ownership of all ASF 
 
 ```shell
 # Execute only if you're not using ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. Also don't forget to change `1001` argument in command above to the `UID` you actually want to run ASF under.
