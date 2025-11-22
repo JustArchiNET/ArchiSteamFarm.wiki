@@ -216,7 +216,7 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 
 You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
 
-```
+```yaml
 version: "3.8"
 services:
   asf:
@@ -224,7 +224,8 @@ services:
     container_name: asf
     restart: unless-stopped
     ports:
-      - 1242:1242
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
     volumes:
       - /home/archi/ASF/config:/app/config
       - /home/archi/ASF/plugins:/app/plugins
