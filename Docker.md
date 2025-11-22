@@ -214,7 +214,7 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 }
 ```
 
-You can achieve the same by using the following `docker compose` config:
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
 
 ```
 version: "3.8"
