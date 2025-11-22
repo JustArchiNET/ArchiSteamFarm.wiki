@@ -214,6 +214,22 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 }
 ```
 
+You can achieve the same by using the following `docker compose` config:
+
+```docker
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - 1242:1242
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
 ---
 
 ## Pro tips
