@@ -216,7 +216,7 @@ This assumes that you'll use a single ASF container, with all ASF config files i
 
 You can achieve the same by using the following `docker compose` config:
 
-```docker
+```compose
 version: "3.8"
 services:
   asf:
