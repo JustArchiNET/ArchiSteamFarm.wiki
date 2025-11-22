@@ -2,7 +2,7 @@
 
 ASF має підтримку для користувацьких плагінів, які можуть бути завантажені протягом роботи. Плагіни дозволяють вам налаштувати поведінку ASF, наприклад, додавши власні команди, власну торговельну логіку або всю інтеграцію із сторонніми сервісами та API.
 
-Ця сторінка описує плагіни ASF з погляду користувачів — пояснення, використання і таке ж. If you want to view developer's perspective, move **[here](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)** instead.
+Ця сторінка описує плагіни ASF з погляду користувачів — пояснення, використання і таке ж. Якщо ви хочете переглянути точку зору розробника, перейдіть **[сюди](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**.
 
 ---
 
@@ -22,6 +22,6 @@ You can find some featured plugins in our **[third-party](https://github.com/Jus
 
 ## Сумісність
 
-Depending on plugin's complexity, scope and a lot of other factors, it's entirely possible that it'll require from you to use **[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF variant, instead of usually recommended **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Це тому, що варіант для конкретної ОС подається лише з функціями базового функціоналу для ASF і ваш плагін може вимагати частини, що не входять до головного обсягу ASF, що є несумісними з обрізаними збірками для конкретної ОС.
+Залежно від складності плагіна, його обсягу та багатьох інших факторів, цілком можливо, що вам доведеться використовувати **[загальний](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** варіант ASF замість зазвичай рекомендованого **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Це тому, що варіант для конкретної ОС подається лише з функціями базового функціоналу для ASF і ваш плагін може вимагати частини, що не входять до головного обсягу ASF, що є несумісними з обрізаними збірками для конкретної ОС.
 
 Загалом, коли використовуються сторонні плагіни, ми рекомендуємо використовувати універсальний варіант ASF для максимальної сумісності. Проте, не всі плагіни можуть вимагати цього – будь ласка, зверніться до інформації вашого плагіна, щоб дізнатися, чи потрібно вам користуватися універсальним варіантом ASF, чи ні.
