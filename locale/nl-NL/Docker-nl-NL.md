@@ -110,7 +110,7 @@ Als je hebt besloten om `--user` vlag te gebruiken, je moet het eigendom van all
 
 ```shell
 # Alleen uitvoeren als u geen ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf gebruikt
+docker exec -u root asf_container_name -hR 1001 /app /asf gebruikt
 ```
 
 Dit hoeft slechts één keer te worden gedaan nadat u uw container met `docker`hebt gemaakt, en alleen als u heeft besloten een aangepaste gebruiker via `--user` docker vlag te gebruiken. Vergeet ook niet om het argument `1001` in commando hierboven te veranderen naar de `UID` waar je ASF onder wilt uitvoeren.
@@ -197,7 +197,7 @@ Als je alles correct hebt ingesteld. `docker run` opdracht hierboven maakt **[IP
 Hele kennis hierboven combineren, een voorbeeld van een volledige installatie zou er als volgt uitzien:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always starchi/archich/archiamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archiamfarm
 ```
 
 Dit veronderstelt dat u een enkele ASF container gebruikt, met alle ASF configuratiebestanden in `/home/archi/ASF/config`. Je zou het configuratiepad moeten aanpassen naar het pad dat overeenkomt met je machine. Het is ook mogelijk om aangepaste plug-ins voor ASF te leveren, die je in `/home/archi/ASF/plugins` kunt plaatsen. Deze instelling is ook klaar voor optioneel IPC-gebruik als u heeft besloten om `IPC toe te voegen.` in uw configuratiemap met een inhoud zoals hieronder:
@@ -213,6 +213,25 @@ Dit veronderstelt dat u een enkele ASF container gebruikt, met alle ASF configur
     }
 }
 ```
+
+Je kunt hetzelfde effect bereiken van `docker run` commando hierboven door de volgende `docker samen te stellen` config:
+
+```yaml
+versie: "3. "
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Uit andere zaken dan hierboven hebben we het al gehad, we hebben `--start Onless-stop` toegevoegd aan beide voorbeelden hierboven om deze container automatisch te starten na herstart van je machine. Voel je vrij om het te verwijderen/wijzigen naar jouw behoeften.
 
 ---
 

@@ -110,7 +110,7 @@ docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull a
 
 ```shell
 # 仅在您未使用 ASF_UID 的情况下执行
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root ASF容器名 chown -hR 1001 /app /asf
 ```
 
 在通过 `docker run` 命令创建 Docker 容器之后，您需要仅执行一次该命令，并且只有在您决定通过 Docker 的 `--user` 参数来自定义用户的情况下才需要。 也不要忘记将上述命令中的 `1001` 更改为实际运行 ASF 的用户 `UID`。
@@ -197,7 +197,7 @@ docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull alway
 结合上述的全部内容，完整安装的一个示例如下所示：
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 此示例假定您将使用单个 ASF 容器，所有配置文件都放在 `/home/archi/ASF/config`。 您需要修改此处的配置文件路径以匹配您的环境。 您也可以为 ASF 提供自定义插件，将他们放在 `/home/archi/ASF/plugins`。 如果您打算编写内容如下的 `IPC.config` 配置文件，则此 ASF 也能够正常启用 IPC 接口：
@@ -213,6 +213,25 @@ docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/
     }
 }
 ```
+
+您可以使用如下 `docker compose` 配置来达成与上述 `docker run` 命令相同的效果：
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+除了上述情况以外，我们还在每个示例中添加了 `--restart unless-stopped` 参数，这是为了让容器跟随机器自动重启。 您可以根据需求自行删除或修改。
 
 ---
 

@@ -110,7 +110,7 @@ Se hai deciso di utilizzare il flag `--user` , è necessario modificare la propr
 
 ```shell
 # Esegui solo se non stai usando ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Questo deve essere fatto solo una volta che hai creato il tuo contenitore con `docker run`, e solo se hai deciso di utilizzare il flag docker `--user`. Inoltre non dimenticare di cambiare l'argomento `1001` nel comando sopra al `UID` che vuoi eseguire ASF sotto.
@@ -197,7 +197,7 @@ Se si imposta tutto correttamente, `docker esegue il comando` sopra farà funzio
 Combinando tutta la conoscenza sopra, un esempio di una configurazione completa assomiglia a questo:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull sempre justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull sempre --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Questo presuppone che si utilizzi un singolo contenitore ASF, con tutti i file di configurazione ASF in `/home/archi/ASF/config`. È necessario modificare il percorso di configurazione di quello che corrisponde alla macchina. È anche possibile fornire plugin personalizzati per ASF, che è possibile inserire in `/home/archi/ASF/plugins`. Questa configurazione è anche pronta per l'uso IPC opzionale se hai deciso di includere `IPC. onfig` nella tua cartella di configurazione con un contenuto come sotto:
@@ -213,6 +213,25 @@ Questo presuppone che si utilizzi un singolo contenitore ASF, con tutti i file d
     }
 }
 ```
+
+È possibile ottenere lo stesso effetto di `docker eseguire il comando` sopra utilizzando il seguente `docker compose` config:
+
+```yaml
+versione: "3. "
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumi:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Da cose diverse da quelle già discusse sopra, abbiamo aggiunto `--restart senza sosta` ad entrambi gli esempi sopra per avviare automaticamente questo contenitore dopo il riavvio della macchina. Sentitevi liberi di rimuoverlo / cambiarlo secondo le vostre esigenze.
 
 ---
 

@@ -110,7 +110,7 @@ Hvis du har besluttet at bruge `--user` flag, du skal ændre ejerskab af alle AS
 
 ```shell
 # Kør kun, hvis du ikke bruger ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Dette skal først gøres én gang efter du har oprettet din beholder med `docker run`, og kun hvis du har besluttet at bruge brugerdefineret bruger via `--user` docker flag. Glem heller ikke at ændre `1001` argument i kommandoen ovenfor til `UID` du rent faktisk ønsker at køre ASF under.
@@ -197,7 +197,7 @@ Hvis du sætter alt ordentligt, `docker run` kommando ovenfor vil få **[IPC](ht
 Ved at kombinere hele viden ovenfor, ville et eksempel på en komplet opsætning se sådan ud:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull altid justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Dette forudsætter, at du vil bruge en enkelt ASF container, med alle ASF config filer i `/home/archi/ASF/config`. Du bør ændre config sti til den, der matcher din maskine. Det er også muligt at levere brugerdefinerede plugins til ASF, som du kan sætte i `/home/archi/ASF/plugins`. Denne opsætning er også klar til valgfri IPC-brug, hvis du har besluttet at inkludere `IPC. onfig` i din konfigurationsmappe med et indhold som nedenfor:
@@ -213,6 +213,25 @@ Dette forudsætter, at du vil bruge en enkelt ASF container, med alle ASF config
     }
 }
 ```
+
+Du kan opnå den samme effekt af `docker køre` kommando ovenfor ved at bruge følgende `docker komponere` config:
+
+```yaml
+version: "3. "
+tjenester:
+  som:
+    billede: justarchi/archisteamfarm
+    container_name: asf
+    genstart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    mængder:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Ud fra andre end vi allerede diskuteret ovenfor, vi har tilføjet `--genstart unless-stopped` til begge eksempler ovenfor for at starte denne beholder automatisk efter genstart af din maskine. Du er velkommen til at fjerne/ændre det, der passer til dine behov.
 
 ---
 

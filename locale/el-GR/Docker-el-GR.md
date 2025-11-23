@@ -110,7 +110,7 @@ docker τρέχει -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf
 
 ```shell
 # Εκτέλεση μόνο αν δεν χρησιμοποιείτε ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Αυτό πρέπει να γίνει μόνο μία φορά αφού έχετε δημιουργήσει το δοχείό σας με `docker τρέχει`, και μόνο αν αποφασίσατε να χρησιμοποιήσετε προσαρμοσμένο χρήστη μέσω της σημαίας docker `--user`. Επίσης μην ξεχάσετε να αλλάξετε το όρισμα `1001` στην παραπάνω εντολή στο `UID` που πραγματικά θέλετε να εκτελέσετε το ASF κάτω.
@@ -197,7 +197,7 @@ docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull alway
 Συνδυάζοντας όλη τη γνώση παραπάνω, ένα παράδειγμα μιας πλήρους εγκατάστασης θα μοιάζει κάπως έτσι:
 
 ```shell
-εκτέλεση docker -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+εκτέλεση docker -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Αυτό υποθέτει ότι θα χρησιμοποιήσετε ένα μόνο ASF container, με όλα τα ASF config αρχεία σε `/home/archi/ASF/config`. Θα πρέπει να τροποποιήσετε τη διαδρομή διαμόρφωσης σε αυτή που ταιριάζει με τον υπολογιστή σας. Είναι επίσης δυνατό να παρέχετε προσαρμοσμένα plugins για το ASF, το οποίο μπορείτε να βάλετε σε `/home/archi/ASF/plugins`. Αυτή η ρύθμιση είναι επίσης έτοιμη για προαιρετική χρήση IPC εάν έχετε αποφασίσει να συμπεριλάβετε `IPC. onfig` στον κατάλογο ρυθμίσεων σας με ένα περιεχόμενο όπως παρακάτω:
@@ -213,6 +213,25 @@ docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull alway
     }
 }
 ```
+
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+
+```yaml
+έκδοση: "3. "
+υπηρεσίες:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    τόμοι:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Από άλλα πράγματα εκτός από αυτά που ήδη συζητήσαμε παραπάνω, έχουμε προσθέσει `--restart unless-stopped` και στα δύο παραπάνω παραδείγματα για να ξεκινήσει αυτόματα αυτό το δοχείο μετά την επανεκκίνηση του μηχανήματός σας. Μη διστάσετε να το αφαιρέσετε/αλλάξετε ανάλογα με τις ανάγκες σας.
 
 ---
 

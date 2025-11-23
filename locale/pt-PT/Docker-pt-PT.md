@@ -110,7 +110,7 @@ Se você decidiu usar a bandeira `--user` , você precisa alterar a propriedade 
 
 ```shell
 # Executar apenas se você não estiver usando ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Isso tem que ser feito apenas uma vez depois de criar o seu contêiner com `docker run`, e somente se você decidir usar um usuário personalizado através da bandeira Docker `--user`. Também não se esqueça de alterar o argumento `1001` no comando acima para o `UID` no qual você realmente deseja executar o ASF abaixo.
@@ -197,7 +197,7 @@ Se você definir tudo corretamente, O comando `docker roda` acima fará com que 
 Combinando todo conhecimento acima, um exemplo de uma configuração completa ficaria assim:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull sempre justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/plugins:/app/plugins --name asf --pull sempre --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Isso pressupõe que você vai usar um único contêiner do ASF, com todos os arquivos de configuração do ASF em `/home/archi/ASF/config`. Você deve modificar o caminho de configuração para aquele que corresponde à sua máquina. Também é possível fornecer plugins personalizados para o ASF, que você pode colocar em `/home/archi/ASF/plugins`. Esta configuração também está pronta para o uso opcional do IPC se você decidiu incluir `IPC. onfig` no seu diretório de configuração com um conteúdo como abaixo:
@@ -213,6 +213,25 @@ Isso pressupõe que você vai usar um único contêiner do ASF, com todos os arq
     }
 }
 ```
+
+Você pode alcançar o mesmo efeito do comando `docker executar` acima usando a configuração `docker compose`:
+
+```yaml
+versão: "3. "
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+De outras coisas que não já discutimos acima, Adicionamos `--restart unless-stopped` aos dois exemplos acima para iniciar este contêiner automaticamente após reiniciar sua máquina. Sinta-se à vontade para remover/mudar isso para atender às suas necessidades.
 
 ---
 

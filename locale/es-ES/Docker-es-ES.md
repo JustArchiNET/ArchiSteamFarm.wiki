@@ -109,8 +109,8 @@ La diferencia entre `ASF_UID` y `--user` es sutil, pero importante. `ASF_UID` es
 Si has decidido usar la bandera `--user`, necesitas cambiar la propiedad de todos los archivos de ASF de `1000` por defecto a tu nuevo usuario personalizado. Puedes hacerlo ejecutando el siguiente comando:
 
 ```shell
-# Ejecutar solamente si no estás usando ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+# Ejecutar solo si no estás usando ASF_UID
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Esto solo tiene que hacerse una vez después de crear el contenedor con `docker run`, y solo si decidiste usar usuario personalizado a través del parámetro de docker `--user`. Igualmente, no olvides cambiar el argumento `1001` en el comando anterior al `UID` bajo el que realmente quieres ejecutar ASF.
@@ -197,7 +197,7 @@ Si estableciste todo correctamente, el comando `docker run` hará que la interfa
 Combinando todo el conocimiento anterior, un ejemplo de configuración completa se vería así:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Esto asume que usarás un solo contenedor de ASF, con todos los archivos de configuración de ASF en `/home/archi/ASF/config`. Debes modificar la ruta de configuración a la que coincide con tu máquina. También es posible proporcionar plugins personalizados para ASF, los cuales puedes colocar en `/home/archi/ASF/plugins`. Esta configuración también está lista para el uso opcional de IPC si decidiste incluir `IPC.config` en tu directorio de configuración con un contenido como el siguiente:
@@ -213,6 +213,25 @@ Esto asume que usarás un solo contenedor de ASF, con todos los archivos de conf
     }
 }
 ```
+
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+
+```yaml
+versión: "3. "
+servicios:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless stop
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volúmenes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+De cosas distintas de las que ya hemos discutido anteriormente, hemos añadido `--restart unless-stopped` a ambos ejemplos anteriores para iniciar este contenedor automáticamente después de reiniciar su máquina. Siéntase libre de eliminar/cambiarlo para que se adapte a tus necesidades.
 
 ---
 

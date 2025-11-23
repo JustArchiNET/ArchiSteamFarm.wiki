@@ -25,3 +25,14 @@ Některé doporučené pluginy najdete v sekci **[třetí strany](https://github
 v závislosti na složitosti zásuvného modulu, rozsahu a mnoha dalších faktorech, je zcela možné, že od vás bude vyžadovat použití **[generické](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF varianty, místo obvykle doporučených **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Je tomu tak proto, že varianta specifická pro OS, má pouze základní funkci, která je nutná pro samotné ASF, a váš zásuvný modul může vyžadovat části, které nespadají do hlavního rozsahu ASF, což je nekompatibilní s upravenými prvky pro OS.
 
 Obecně doporučujeme při použití pluginů třetích stran pro maximální kompatibilitu použít ASF generickou variantu. Ovšem ne všechny pluginy to mohou vyžadovat - podívejte se prosím na informace vašeho pluginu, abyste zjistili, zda potřebujete použít generickou variantu ASF nebo ne.
+
+---
+
+
+## Automatické aktualizace
+
+ASF má vestavěný mechanismus pro automatické aktualizace pluginů. Aby tato funkce fungovala, musí váš plugin volby nejprve **[podpořit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** tento mechanismus. Pokud jste načetli plugin, který podporuje automatické aktualizace, ASF jej během inicializace pluginu odpovídajícím způsobem uvede v logu. např. "plugin byl zakázán z automatických aktualizací" nebo "plugin byl zaregistrován a povolen pro automatické aktualizace".
+
+Ve výchozím nastavení jsou automatické aktualizace pro vlastní pluginy **zakázány**, z bezpečnostních důvodů. Automatické aktualizace v konfiguraci můžete nastavit pomocí **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** a/nebo **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, pro více informací doporučujeme přečíst popis těchto vlastností konfigurace. Je také pěkné upozornit, že podobně jako v případě aktualizace aplikace ASF se můžete rozhodnout ponechat automatické aktualizace zakázány a poté aktualizovat podle potřeby, manuální báze, vydáním `updateplugins` **[příkazu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Oba přístupy vám umožňují aktualizovat žádné, některé nebo všechny vlastní pluginy, které jste načetli do procesu.

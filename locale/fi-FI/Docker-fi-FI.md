@@ -110,7 +110,7 @@ Jos olet päättänyt käyttää `--user` lippua, sinun täytyy vaihtaa kaikkien
 
 ```shell
 # Suorita vain, jos et käytä ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+telakkaa exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Tämä on tehtävä vain kerran sen jälkeen, kun olet luonut säiliön `telakalla ajaa`, ja vain jos päätät käyttää mukautettua käyttäjää `--user` -telakkalipun kautta. Älä myöskään unohda muuttaa `1001` -argumenttia yläpuolella olevassa komennossa `UID` -parametriin, jonka haluat todella ajaa ASF:ää.
@@ -197,7 +197,7 @@ Jos asetat kaiken oikein, `docker run` -komento yllä tekee **[IPC](https://gith
 Koko yllä olevan tiedon yhdistäminen, esimerkki täydellisestä asennuksesta näyttäisi tältä:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Tämä olettaa, että käytät yhtä ASF konttia, jossa on kaikki ASF asetustiedostot `/home/archi/ASF/config`. Sinun pitäisi muokata config-polkua sen polun mukaan, joka vastaa konettasi. On myös mahdollista tarjota mukautettuja liitännäisiä ASF, jonka voit laittaa `/home/archi/ASF/plugins`. Tämä asetus on valmis myös valinnaiseen IPC-käyttöön, jos olet päättänyt sisällyttää `IPC: n. onfig` config-hakemistossa, jossa on kuten alla:
@@ -213,6 +213,25 @@ Tämä olettaa, että käytät yhtä ASF konttia, jossa on kaikki ASF asetustied
     }
 }
 ```
+
+Voit saavuttaa saman vaikutuksen kuin `docker run` -komennolla edellä käyttämällä seuraavia `docker compose` config:
+
+```yaml
+versio: "3. "
+palvelut:
+  asf:
+    kuva: justarchi/archisteamfarm
+    container_name: asf
+    uudelleenkäynnistys: ilman pysäytettyä
+    porttia:
+      - "127. .0.1:1242:1242"
+      - "[:1]:1242:1242"
+    tilavuudet:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/pluggins
+```
+
+Muista asioista kuin jo keskustelimme edellä, olemme lisänneet `--uudelleenkäynnistä keskeytymättömästi` kumpaankin yllä olevaan esimerkkiin, jotta tämä säiliö voidaan käynnistää automaattisesti koneen uudelleenkäynnistyksen jälkeen. Voit poistaa tai muuttaa sen tarpeisiisi sopivaksi.
 
 ---
 

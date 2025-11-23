@@ -25,3 +25,14 @@ ASF會從您的ASF資料夾中的&#8203;`plugins`&#8203;資料夾載入外掛程
 取決於外掛程式的複雜程度、功能廣泛性及其他許多因素，有可能會要求您使用&#8203;**[Generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-zh-TW#安裝-generic-版本套件)**&#8203;的ASF變體版本，而非建議的&#8203;**[適用於特定作業系統](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#適用於您的作業系統的設定)**&#8203;的版本。 這是因為適用於特定作業系統的變體版本通常只自帶了ASF所需的核心功能，而您的外掛程式可能會需要ASF沒有的功能，因此導致其與修整過後的特定作業系統組建版本不相容。
 
 在一般情形下，為了最大程度的相容性，在使用第三方外掛程式時，我們建議使用ASF Generic變體版本。 但並非所有的外掛程式都有此需求⸺請參閱您所使用的外掛程式的說明，來確定您是否需要使用ASF Generic版本。
+
+---
+
+
+## 自動更新
+
+ASF has built-in mechanism for plugins auto-updates. For that feature to work, first of all, your plugin of choice needs to **[support](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** that mechanism. If you've loaded a plugin that supports auto-updates, ASF will state it in the log appropriately during plugin initialization, such as "plugin has been disabled from automatic updates" or "plugin has been registered and enabled for automatic updates".
+
+By default, automatic updates for custom plugins are **disabled**, due to security reasons. You can configure automatic updates in the config by using **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and/or **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, we recommend to read description of those config properties for more info. It's also nice to note that, like with ASF updates, you can decide to keep automatic updates disabled, and then update on as-needed, manual basis, by issuing `updateplugins` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Both approaches allow you to update none, some, or all custom plugins that you've loaded into the process.

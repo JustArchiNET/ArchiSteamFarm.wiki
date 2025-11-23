@@ -25,3 +25,14 @@ U CAN FIND SUM FEATURD PLUGINS IN R **[THIRD-PARTY](https://github.com/JustArchi
 DEPENDIN ON PLUGINS COMPLEXITY, SCOPE AN LOT OV OTHR FACTORS, IZ ENTIRELY POSIBLE DAT ITLL REQUIRE FRUM U 2 USE **[GENERIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US#generic-setup)** ASF VARIANT, INSTEAD OV USUALLY RECOMMENDD  **[OS-SPECIFIC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-lol-US#os-specific-setup)**. DIS AR TEH CUZ OS-SPECIFIC VARIANT COMEZ ONLY WIF CORE FUNCSHUNALITY REQUIRD 4 ASF ITSELF, AN UR PLUGIN CUD REQUIRE PARTS DAT FALL OUTSIDE OV MAIN ASF SCOPE, IN RESULT BEAN INCOMPATIBLE WIF TRIMMD OS-SPECIFIC BUILDZ.
 
 IN GENERAL, WHEN USIN THIRD-PARTY PLUGINS, WE RECOMMEND USIN ASF GENERIC VARIANT 4 MAXIMUM COMPATIBILITY. HOWEVR, NOT ALL PLUGINS CUD REQUIRE IT - PLZ REFR 2 UR PLUGINS INFORMASHUN IN ORDR 2 FIND OUT WHETHR U NED 2 USE GENERIC ASF VARIANT OR NOT.
+
+---
+
+
+## AUTOMATIC UPDATEZ
+
+ASF has built-in mechanism for plugins auto-updates. For that feature to work, first of all, your plugin of choice needs to **[support](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** that mechanism. If you've loaded a plugin that supports auto-updates, ASF will state it in the log appropriately during plugin initialization, such as "plugin has been disabled from automatic updates" or "plugin has been registered and enabled for automatic updates".
+
+By default, automatic updates for custom plugins are **disabled**, due to security reasons. You can configure automatic updates in the config by using **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and/or **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, we recommend to read description of those config properties for more info. It's also nice to note that, like with ASF updates, you can decide to keep automatic updates disabled, and then update on as-needed, manual basis, by issuing `updateplugins` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Both approaches allow you to update none, some, or all custom plugins that you've loaded into the process.

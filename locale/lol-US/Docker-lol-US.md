@@ -109,8 +109,8 @@ TEH DIFFERENCE TWEEN `ASF_UID` AN `--user` FLAG IZ SUBTLE, BUT IMPORTANT. `ASF_U
 IF UVE DECIDD 2 USE `--user` FLAG, U NED 2 CHANGE OWNERSHIP OV ALL ASF FILEZ FRUM DEFAULT `1000` 2 UR NEW CUSTOM USR. U CAN DO SO BY EXECUTIN COMMAND BELOW:
 
 ```shell
-# EXECUTE ONLY IF URE NOT USIN ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+# Execute only if you're not using ASF_UID
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 DIS HAS 2 BE DUN ONLY ONCE AFTR U CREATD UR CONTAINR WIF `docker run`, AN ONLY IF U DECIDD 2 USE CUSTOM USR THRU `--user` DOCKR FLAG. ALSO DOAN FORGET 2 CHANGE `1001` ARGUMENT IN COMMAND ABOOV 2 TEH `UID` U AKSHULLY WANTS 2 RUN ASF UNDR.
@@ -197,7 +197,7 @@ IF U SET EVRYTHIN PROPERLY, `docker run` COMMAND ABOOV WILL MAK **[IPC](https://
 COMBININ WHOLE KNOWLEDGE ABOOV, AN EXAMPLE OV COMPLETE SETUP WUD LOOK LIEK DIS:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 DIS ASSUMEZ DAT ULL USE SINGLE ASF CONTAINR, WIF ALL ASF CONFIG FILEZ IN `/home/archi/ASF/config`. U SHUD MODIFY TEH CONFIG PATH 2 TEH WAN DAT MATCHEZ UR MACHINE. IZ ALSO POSIBLE 2 PROVIDE CUSTOM PLUGINS 4 ASF, WHICH U CAN PUT IN `/home/archi/ASF/plugins`. DIS SETUP IZ ALSO READY 4 OPSHUNAL IPC USAGE IF UVE DECIDD 2 INCLUDE `IPC.config` IN UR CONFIG DIRECTORY WIF CONTENT LIEK BELOW:
@@ -213,6 +213,25 @@ DIS ASSUMEZ DAT ULL USE SINGLE ASF CONTAINR, WIF ALL ASF CONFIG FILEZ IN `/home/
     }
 }
 ```
+
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+From things other than we already discussed above, we've added `--restart unless-stopped` to both examples above in order to start this container automatically after restart of your machine. Feel free to remove/change it to suit your needs.
 
 ---
 

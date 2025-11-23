@@ -109,8 +109,8 @@ docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull a
 若您決定使用&#8203;`--user`&#8203;旗標，您需要將所有ASF檔案的擁有者從預設的&#8203;`1000`&#8203;改成您新增的使用者。 您可以使用下列命令變更：
 
 ```shell
-# 只有在您並未使用 ASF_UID 的時候才要執行
-docker exec -u root asf chown -hR 1001 /app /asf
+# Execute only if you're not using ASF_UID
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 在您使用&#8203;`docker run`&#8203;建立容器後，只需執行一次，且只有在您決定透過&#8203;`--user`&#8203; Docker旗標使用自訂使用者時才需執行。 也不要忘記將上述命令中的&#8203;`1001`&#8203;引數更改成您實際想要執行ASF的&#8203;`UID`&#8203;。
@@ -197,7 +197,7 @@ docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 --name asf --pull alway
 綜上所述，完整設定的範例如下所示：
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 這假定您將使用單一ASF容器，且所有ASF設定檔都位於&#8203;`/home/archi/ASF/config`&#8203;中。 您應該將設定的路徑更改成與您設備相符的路徑。 您也可以提供ASF自訂外掛程式，將它們放置於&#8203;`/home/archi/ASF/plugins`&#8203;。 若您決定將&#8203;`IPC.config`&#8203;包含在您的設定資料夾中，此設定也可以用於IPC，內容如下所示：
@@ -213,6 +213,25 @@ docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/
     }
 }
 ```
+
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+From things other than we already discussed above, we've added `--restart unless-stopped` to both examples above in order to start this container automatically after restart of your machine. Feel free to remove/change it to suit your needs.
 
 ---
 

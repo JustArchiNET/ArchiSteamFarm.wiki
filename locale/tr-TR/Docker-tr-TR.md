@@ -110,7 +110,7 @@ If you've decided to use `--user` flag, you need to change ownership of all ASF 
 
 ```shell
 # Execute only if you're not using ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Bu işlem, konteynerinizi `docker run` ile oluşturduktan sonra yalnızca bir kez ve yalnızca `--user` Docker parametresi aracılığıyla özel bir kullanıcı kullanmaya karar verdiyseniz yapılmalıdır. Ayrıca, yukarıdaki komutta yer alan `1001` argümanını, ASF'yi gerçekten altında çalıştırmak istediğiniz `UID` ile değiştirmeyi unutmayın.
@@ -197,7 +197,7 @@ Her şeyi doğru ayarlarsanız, yukarıdaki `docker run` komutu, artık misafir 
 Yukarıdaki tüm bilgileri birleştirerek, eksiksiz bir kurulum örneği şu şekilde görünecektir:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Bu, `/home/archi/ASF/config` içindeki tüm ASF yapılandırma dosyalarıyla tek bir ASF konteyneri kullanacağınızı varsayar. Yapılandırma yolunu makinenizle eşleşen yolla değiştirmelisiniz. Ayrıca ASF için `/home/archi/ASF/plugins` klasörüne koyabileceğiniz özel eklentiler sağlamak da mümkündür. Bu kurulum, eğer yapılandırma dizininize aşağıdaki gibi bir içerikle bir `IPC.config` dosyası eklemeye karar verdiyseniz, isteğe bağlı IPC kullanımı için de hazırdır:
@@ -213,6 +213,25 @@ Bu, `/home/archi/ASF/config` içindeki tüm ASF yapılandırma dosyalarıyla tek
     }
 }
 ```
+
+You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+From things other than we already discussed above, we've added `--restart unless-stopped` to both examples above in order to start this container automatically after restart of your machine. Feel free to remove/change it to suit your needs.
 
 ---
 

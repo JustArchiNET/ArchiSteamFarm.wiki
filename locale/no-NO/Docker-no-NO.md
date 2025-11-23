@@ -109,8 +109,8 @@ Differansen mellom `ASF_UID` og `--user` flagg er delt, men viktig. `ASF_UID` er
 Hvis du har bestemt deg for å bruke `--user` flagg, du må endre eierskapet til alle ASF-filer fra standard `1000` til din nye egendefinerte bruker. Du kan gjøre dette ved å utføre kommandoen nedenfor:
 
 ```shell
-# Kjør bare hvis du ikke bruker ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+# Kjøre bare hvis du ikke bruker ASF_UID
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Dette må gjøres bare én gang etter at du har laget beholderen din med `docker kjørt`, og bare hvis du bestemte deg for å bruke egendefinert bruker gjennom `--user` docker flagg. Ikke glem å endre `1001` argument i kommandoen ovenfor til `UID` du faktisk ønsker å kjøre ASF under.
@@ -197,7 +197,7 @@ Legger du på alt ordentlig, `docker kjøre` kommandoen ovenfor vil gjøre **[IP
 Ved å kombinere hele kunngjøringen ovenfor vil et eksempel på et fullstendig oppsett kunne se slik ut:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull alltid justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull alltid --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Dette forutsetter at du bruker en enkel ASF-beholder, med alle ASF-konfigurasjonsfiler i `/home/archi/ASF/config`. Du bør endre konfigurasjonstien til den som matcher maskinen. Det er også mulig å skrive inn egendefinerte plugins for ASF, som du kan skrive i `/home/archi/ASF/plugins`. Dette oppsettet er også klart for valgfri bruk av IPC hvis du har besluttet å inkludere `IPC. onfig` i konfigurasjonsmappen med et innhold som nedenfor:
@@ -213,6 +213,25 @@ Dette forutsetter at du bruker en enkel ASF-beholder, med alle ASF-konfigurasjon
     }
 
 ```
+
+Du kan oppnå samme effekt av `docker run` kommando ovenfor ved å bruke følgende `docker komponerer` config:
+
+```yaml
+versjon: "3. "
+tjenester:
+  asf:
+    -bilde: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    enheter:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Fra andre ting enn vi allerede har diskutert ovenfor, vi har lagt til `--restart unless-stopped` på begge eksemplene over for å starte denne beholderen automatisk etter omstart av maskinen. Ta deg fri til å fjerne/endre det slik at du passer dine behov.
 
 ---
 

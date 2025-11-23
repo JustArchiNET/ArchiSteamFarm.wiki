@@ -109,8 +109,8 @@ Rozdíl mezi příznakem `ASF_UID` a `--user` je podřadný, ale důležitý. `A
 Pokud jste se rozhodli použít vlajku `--user` , musíte změnit vlastnictví všech ASF souborů z výchozího `1000` na nového vlastního uživatele. Můžete tak učinit provedením příkazu níže:
 
 ```shell
-# Spustit pouze pokud nepoužíváte ASF_UID
-docker exec -u root jako chown -hR 1001 /app /asf
+# Proveďte pouze pokud nepoužíváte ASF_UID
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Toto musí být provedeno pouze jednou poté, co jste vytvořili kontejner s `docker spustil`, a pouze pokud jste se rozhodli použít vlastní uživatele přes `--user` vlajku docker. Také nezapomeňte změnit `1001` v příkazu výše na `UID` opravdu chcete spustit ASF pod.
@@ -197,7 +197,7 @@ Pokud nastavíte vše správně, `docker spustit` příkaz výše zajistí, aby 
 Kombinace celých výše uvedených znalostí by vypadala takto:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [:::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull vždy justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [:::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull vždy --restart --unless-stopped justarchi/archisteamfarm
 ```
 
 To předpokládá, že budete používat jeden ASF kontejner se všemi konfiguračními soubory ASF v `/home/archi/ASF/config`. Měli byste změnit cestu k konfiguraci tak, aby odpovídala vašemu počítači. Je také možné poskytnout vlastní pluginy pro ASF, které můžete vložit do `/home/archi/ASF/plugins`. Toto nastavení je také připraveno k volitelnému využití IPC, pokud jste se rozhodli zahrnout `IPC. onfig` ve vašem konfiguračním adresáři s obsahem, jako je níže:
@@ -213,6 +213,25 @@ To předpokládá, že budete používat jeden ASF kontejner se všemi konfigura
     }
 }
 ```
+
+Stejného efektu můžeš dosáhnout `docker run` pomocí následujícího `docker compose` config:
+
+```yaml
+verze: „3. "
+služby:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    svazky:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+z jiných věcí, než jsme již projednávali výše, přidali jsme `--restart unless-stop` k oběma příkladům výše, abychom mohli automaticky spustit tento kontejner po restartu vašeho počítače. Neváhejte ji odstranit/změnit tak, aby vyhovovala vašim potřebám.
 
 ---
 

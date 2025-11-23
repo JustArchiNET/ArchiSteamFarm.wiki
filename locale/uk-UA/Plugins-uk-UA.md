@@ -25,3 +25,14 @@ You can find some featured plugins in our **[third-party](https://github.com/Jus
 Залежно від складності плагіна, його обсягу та багатьох інших факторів, цілком можливо, що вам доведеться використовувати **[загальний](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** варіант ASF замість зазвичай рекомендованого **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Це тому, що варіант для конкретної ОС подається лише з функціями базового функціоналу для ASF і ваш плагін може вимагати частини, що не входять до головного обсягу ASF, що є несумісними з обрізаними збірками для конкретної ОС.
 
 Загалом, коли використовуються сторонні плагіни, ми рекомендуємо використовувати універсальний варіант ASF для максимальної сумісності. Проте, не всі плагіни можуть вимагати цього – будь ласка, зверніться до інформації вашого плагіна, щоб дізнатися, чи потрібно вам користуватися універсальним варіантом ASF, чи ні.
+
+---
+
+
+## Автоматичне оновлення
+
+ASF має вбудований механізм для автоматичного оновлення плагінів. For that feature to work, first of all, your plugin of choice needs to **[support](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** that mechanism. Якщо ви завантажили плагін, який підтримує авто-оновлення, ASF видасть його у потрібному журналі під час ініціалізації, наприклад, "плагін вимкнено в автоматичному оновленні" або "плагін було зареєстровано та увімкнено для автоматичного оновлення".
+
+By default, automatic updates for custom plugins are **disabled**, due to security reasons. You can configure automatic updates in the config by using **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and/or **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, we recommend to read description of those config properties for more info. Також добре відзначити, що, як і при оновленні ASF, ви можете вирішити залишити автоматичне оновлення вимкненим, а потім оновити як потрібно, ручна основа, випустивши `updateplugins` **[команда](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Обидва підходи дозволяють вам більше не оновлювати, деякі або всі користувацькі плагіни, які ви завантажили в процес.

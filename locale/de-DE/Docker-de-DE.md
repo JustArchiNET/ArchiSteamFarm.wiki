@@ -109,8 +109,8 @@ Der Unterschied zwischen `ASF_UID` und `--user` ist subtil, aber wichtig. `ASF_U
 Wenn Sie sich entschieden haben, `--user` Flag zu verwenden, Sie müssen den Besitz aller ASF-Dateien von Standard `1000` auf Ihren neuen benutzerdefinierten Benutzer ändern. Sie können dies erreichen, indem Sie den folgenden Befehl ausführen:
 
 ```shell
-# Führen Sie nur aus, wenn Sie ASF_UID
-Docker exec -u root asf chown -hR 1001 /app /asf verwenden
+# Nur ausführen, wenn Sie den ASF_UID
+Docker exec -u root asf_container_name chown -hR 1001 /app /asf verwenden
 ```
 
 Dies muss nur einmal durchgeführt werden, nachdem Sie Ihren Container mit `docker run` erstellt haben, und nur dann, wenn Sie sich dazu entschieden haben, einen benutzerdefinierten Anwender für die Docker-Flag `-user` zu verwenden. Vergessen Sie auch nicht, das Argument `1001` im Befehl oben auf die `UID` zu ändern, unter der Sie ASF ausführen möchten.
@@ -197,7 +197,7 @@ Wenn Sie alles richtig eingestellt haben, wird der oben gezeigte `docker run` Be
 Wenn man das gesamte obige Wissen kombiniert, würde ein Beispiel für ein komplettes Setup so aussehen:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker laufen -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stop justarchi/archisteamfarm
 ```
 
 Dies setzt voraus, dass Sie einen einzigen ASF-Container mit allen ASF-Konfigurationsdateien in `/home/archi/ASF/config` verwenden. Sie sollten den Konfigurationspfad zu dem ändern, der zu Ihrem Rechner passt. Es ist auch möglich, eigene Erweiterungen für ASF bereitzustellen, indem Sie diese in `/home/archi/ASF/plugins` Einfügen. Dieses Setup ist auch für die optionale IPC-Nutzung bereit, wenn Sie sich entschieden haben, `IPC.config` in Ihr Konfigurationsverzeichnis mit einem Inhalt wie unten erläutert aufzunehmen:
@@ -213,6 +213,25 @@ Dies setzt voraus, dass Sie einen einzigen ASF-Container mit allen ASF-Konfigura
  }
 }
 ```
+
+Sie können den gleichen Effekt von `Docker führen Sie den` Befehl oben aus, indem Sie den folgenden `Docker aus` konfigurieren:
+
+```yaml
+Version: "3. "
+Dienste:
+  asf:
+    Bild: justarchi/archisteamfarm
+    container_name: asf
+    Neustart: nicht weniger gestoppte
+    Ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    Volumen:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Von anderen Dingen als bereits oben diskutiert, wir haben `--restart unless-stop` zu beiden obigen Beispielen hinzugefügt, um diesen Container nach einem Neustart des Rechners automatisch zu starten. Fühlen Sie sich frei, es nach Ihren Bedürfnissen zu entfernen/zu ändern.
 
 ---
 

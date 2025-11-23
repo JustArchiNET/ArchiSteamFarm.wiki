@@ -110,7 +110,7 @@ Si vous avez décidé d'utiliser le drapeau `--user` , vous devez changer la pro
 
 ```shell
 # Exécuter uniquement si vous n'utilisez pas ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Cela ne doit être fait qu'une fois que vous avez créé votre conteneur avec `docker run`, et seulement si vous avez décidé d'utiliser un utilisateur personnalisé à travers `--user` docker. N'oubliez pas aussi de changer l'argument `1001` dans la commande ci-dessus pour le `UID` dont vous voulez réellement exécuter ASF.
@@ -197,7 +197,7 @@ Si vous définissez tout correctement `docker exécuter la commande` ci-dessus r
 Combinant toute la connaissance ci-dessus, un exemple de configuration complète ressemblerait à ceci :
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Cela suppose que vous utiliserez un seul conteneur ASF, avec tous les fichiers de configuration ASF dans `/home/archi/ASF/config`. Vous devriez modifier le chemin de configuration de celui qui correspond à votre machine. Il est également possible de fournir des plugins personnalisés pour ASF, que vous pouvez mettre dans `/home/archi/ASF/plugins`. Cette configuration est également prête pour l'utilisation optionnelle d'IPC si vous avez décidé d'inclure `IPC. onfig` dans votre répertoire de configuration avec un contenu comme ci-dessous:
@@ -213,6 +213,25 @@ Cela suppose que vous utiliserez un seul conteneur ASF, avec tous les fichiers d
     }
 }
 ```
+
+Vous pouvez obtenir le même effet de la commande `docker exécuter` ci-dessus en utilisant la configuration `docker compose` suivante :
+
+```yaml
+version: "3. "
+services :
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    redémarrage: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+De choses autres que nous avons déjà discuté ci-dessus, nous avons ajouté `--restart unless-stopped` aux deux exemples ci-dessus afin de démarrer ce conteneur automatiquement après le redémarrage de votre machine. N’hésitez pas à le supprimer/modifier pour répondre à vos besoins.
 
 ---
 

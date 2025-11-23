@@ -110,7 +110,7 @@ Jeśli zdecydowałeś się użyć flagi `--user` , musisz zmienić właściciela
 
 ```shell
 # Wykonaj tylko jeśli nie używasz ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Należy to zrobić tylko raz po utworzeniu kontenera z docker `uruchom`, i tylko wtedy, gdy zdecydujesz się używać niestandardowego użytkownika przez flagę docker `--user`. Nie zapomnij również zmienić argumentu `1001` powyżej na `UID` , w którym chcesz uruchomić ASF.
@@ -197,7 +197,7 @@ If you set everything properly, `docker run` command above will make **[IPC](htt
 Łącząc całą powyższą wiedzę, przykład pełnej konfiguracji wyglądałby tak:
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull zawsze justarchi/archisteamfarm
+docker run -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull zawsze --restart unless-stopped justarchi/archisteamfarm
 ```
 
 Zakłada się, że użyjesz pojedynczego kontenera ASF, ze wszystkimi plikami ASF w `/home/archi/ASF/config`. Powinieneś zmodyfikować ścieżkę konfiguracji do tej, która pasuje do Twojego komputera. Można również dostarczyć niestandardowe wtyczki dla ASF, które można umieścić w `/home/archi/ASF/plugins`. Ta konfiguracja jest również gotowa do opcjonalnego użycia IPC, jeśli zdecydowałeś się na włączenie `IPC. onfig` w katalogu konfiguracyjnym z zawartością taką jak poniżej:
@@ -213,6 +213,25 @@ Zakłada się, że użyjesz pojedynczego kontenera ASF, ze wszystkimi plikami AS
     }
 }
 ```
+
+Możesz osiągnąć ten sam efekt polecenia `docker run` powyżej, używając następującej konfiguracji `docker`:
+
+```yaml
+wersja: "3. "
+usługi:
+  jako:
+    obraz: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127. .0.1:1242:1242"
+      - "[::1]:1242"
+    objętość:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+Z innych spraw niż omówiliśmy wyżej, Dodaliśmy `--restart unless-stopped` do obu przykładów powyżej, aby uruchomić ten kontener automatycznie po ponownym uruchomieniu komputera. Możesz go usunąć/zmienić tak, aby odpowiadał Twoim potrzebom.
 
 ---
 

@@ -25,3 +25,14 @@ Usually plugin developers will publish their plugins in form of a `zip` file wit
 Ανάλογα με την πολυπλοκότητα, το πεδίο εφαρμογής και πολλούς άλλους παράγοντες, είναι εντελώς πιθανό ότι θα απαιτήσει από εσάς να χρησιμοποιήσετε την παραλλαγή **[γενικού](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF, αντί να συνιστάται συνήθως **[OS-συγκεκριμένο](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Αυτό οφείλεται στο γεγονός ότι η συγκεκριμένη παραλλαγή OS-έρχεται μόνο με βασική λειτουργικότητα που απαιτείται για το ίδιο το ASF, and your plugin may require parts that fall outside of main ASF scope, in result being incompatible with trimmed OS-specific builds.
 
 Σε γενικές γραμμές, όταν χρησιμοποιείτε πρόσθετα τρίτων, συνιστούμε να χρησιμοποιείτε τη γενική παραλλαγή ASF για μέγιστη συμβατότητα. Ωστόσο, όχι όλα τα plugins μπορεί να το απαιτήσουν - παρακαλούμε ανατρέξτε στις πληροφορίες του plugin σας για να μάθετε αν πρέπει να χρησιμοποιήσετε γενική παραλλαγή ASF ή όχι.
+
+---
+
+
+## Αυτόματες ενημερώσεις
+
+Το ASF έχει ενσωματωμένο μηχανισμό για αυτόματες ενημερώσεις προσθέτων. Για να λειτουργήσει αυτό το χαρακτηριστικό, πρώτα απ 'όλα, plugin της επιλογής σας πρέπει να **[υποστήριξη](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** αυτόν τον μηχανισμό. Αν έχετε φορτώσει ένα plugin που υποστηρίζει αυτόματες ενημερώσεις, ASF θα αναφέρει στο αρχείο καταγραφής κατάλληλα κατά την προετοιμασία του plugin, όπως "plugin έχει απενεργοποιηθεί από αυτόματες ενημερώσεις" ή "plugin έχει καταχωρηθεί και ενεργοποιηθεί για αυτόματες ενημερώσεις".
+
+Από προεπιλογή, οι αυτόματες ενημερώσεις για προσαρμοσμένα πρόσθετα είναι **απενεργοποιημένες**, για λόγους ασφαλείας. Μπορείτε να ρυθμίσετε τις αυτόματες ενημερώσεις στο config χρησιμοποιώντας **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** και/ή **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, συνιστούμε να διαβάσετε την περιγραφή αυτών των ιδιοτήτων config για περισσότερες πληροφορίες. Είναι επίσης ωραίο να σημειωθεί ότι, όπως και με τις ενημερώσεις ASF, μπορείτε να αποφασίσετε να κρατήσετε τις αυτόματες ενημερώσεις απενεργοποιημένες, και στη συνέχεια να ενημερώσετε σχετικά με όπως απαιτείται, χειροκίνητη βάση, εκδίδοντας εντολή `updateplugins` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Και οι δύο προσεγγίσεις σας επιτρέπουν να ενημερώσετε κανένα, μερικά, ή όλα τα προσαρμοσμένα plugins που έχετε φορτώσει στη διαδικασία.

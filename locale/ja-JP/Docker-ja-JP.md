@@ -110,7 +110,7 @@ If you've decided to use `--user` flag, you need to change ownership of all ASF 
 
 ```shell
 # Execute only if you're not using ASF_UID
-docker exec -u root asf chown -hR 1001 /app /asf
+docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 This has to be done only once after you created your container with `docker run`, and only if you decided to use custom user through `--user` docker flag. また、上記コマンドの `1001` 引数を実際にASFを実行したい `UID` に変更することを忘れないでください。
@@ -197,7 +197,7 @@ If you set everything properly, `docker run` command above will make **[IPC](htt
 上記の全知識を組み合わせると、完全なセットアップの例は次のようになります。
 
 ```shell
-docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins asf --name asf --pull always justarchi/archisteamfar
+docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull always --restart unless-stoped justarchi/archistamfar
 ```
 
 これは、すべての ASF 設定ファイルが `/home/archi/ASF/config` に含まれる単一の ASF コンテナを使用することを前提としています。 マシンに一致する設定パスを変更してください。 `/home/archi/ASF/plugins` に入れることができるASF用のカスタムプラグインを提供することもできます。 This setup is also ready for optional IPC usage if you've decided to include `IPC.config` in your config directory with a content like below:
@@ -213,6 +213,25 @@ docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/
     }
 }
 ```
+
+以下の `docker compose` 設定を使用すると、上記の `docker run` コマンドと同じ効果を得ることができます。
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+我々はすでに上で議論した以外の事柄から。 上記の両方の例に `--restart が停止していない` を追加し、マシンの再起動後にこのコンテナを自動的に起動します。 あなたのニーズに合わせて自由に取り外し/変更してください。
 
 ---
 

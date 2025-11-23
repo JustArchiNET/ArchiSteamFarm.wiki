@@ -110,7 +110,7 @@ If you've decided to use `--user` flag, you need to change ownership of all ASF 
 
 ```shell
 # Виконати тільки якщо ви не використовуєте ASF_UID
-docker - u root asf файл -hR 1001 /app /asf
+docker - u root asf_container_name chown -hR 1001 /app /asf
 ```
 
 Це потрібно виконати лише один раз після створення контейнера з `докер запускається`і тільки якщо ви вирішили використовувати користувацького користувача через `--user` docker. Також не забудьте змінити аргумент `1001` у команді вище на `UID` ви насправді бажаєте запустити ASF under.
@@ -197,7 +197,7 @@ If you set everything properly, `docker run` command above will make **[IPC](htt
 Поєднання цілих знань вище, приклад повної установки буде виглядати наступним чином:
 
 ```shell
-docker запустив -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name asf --pull завжди justarchi/archisteamfarm
+docker запустив -p 127.0.0.1:1242:1242 -p [:1]:1242:1242 -v /home/archi/ASF/config:/app/config -v /home/archi/ASF/plugins:/app/plugins --name -- name asf -always --restart unless-stopped justarchi/archisteamfarm
 ```
 
 This assumes that you'll use a single ASF container, with all ASF config files in `/home/archi/ASF/config`. Ви повинні змінити шлях конфігурації до тієї, яка відповідає вашому комп’ютеру. It's also possible to provide custom plugins for ASF, which you can put in `/home/archi/ASF/plugins`. Ці налаштування також готові до додаткового використання IPC, якщо ви вирішили включити `IPC. конфігурація` у вашому каталозі налаштувань з вмістом нижче, як тут:
@@ -213,6 +213,25 @@ This assumes that you'll use a single ASF container, with all ASF config files i
     }
 }
 ```
+
+Ви можете досягти такого ж ефекту `докер запустіть команду` , використовуючи наступний `docker створений` config:
+
+```yaml
+version: "3.8"
+services:
+  asf:
+    image: justarchi/archisteamfarm
+    container_name: asf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1242:1242"
+      - "[::1]:1242:1242"
+    volumes:
+      - /home/archi/ASF/config:/app/config
+      - /home/archi/ASF/plugins:/app/plugins
+```
+
+З речей, окрім того, що ми вже обговорювали вище, ми додали `--restart unless-stopped` до обох прикладів, щоб запустити цей контейнер автоматично після перезавантаження комп'ютера. Ви можете видалити/змінити його відповідно до ваших потреб.
 
 ---
 

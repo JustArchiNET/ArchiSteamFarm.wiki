@@ -25,3 +25,14 @@ Puoi trovare alcuni plugin in evidenza nella nostra sezione **[di terze parti](h
 A seconda della complessità del plugin, della portata e di molti altri fattori, è del tutto possibile che ti richiederà di utilizzare la variante **[generica](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF, invece di solitamente raccomandato **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Questo perché la variante specifica per il sistema operativo viene fornita solo con la funzionalità di base richiesta per ASF stessa, e il tuo plugin può richiedere parti che non rientrano nel campo di applicazione principale di ASF, in conseguenza essere incompatibile con le build tagliati OS-specific .
 
 In generale, quando si utilizzano plugin di terze parti, si consiglia di utilizzare variante generica ASF per la massima compatibilità. Tuttavia, non tutti i plugin potrebbero richiederlo - si prega di fare riferimento alle informazioni del plugin per scoprire se è necessario utilizzare la variante generica di ASF o meno.
+
+---
+
+
+## Aggiornamenti automatici
+
+ASF ha un meccanismo integrato per gli aggiornamenti automatici dei plugin. Perché questa funzione funzioni, prima di tutto, il tuo plugin di scelta deve supportare **[il meccanismo](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)**. Se hai caricato un plugin che supporta gli aggiornamenti automatici, ASF lo indicherà nel registro correttamente durante l'inizializzazione del plugin, come "plugin è stato disabilitato da aggiornamenti automatici" o "plugin è stato registrato e abilitato per aggiornamenti automatici".
+
+Per impostazione predefinita, gli aggiornamenti automatici per i plugin personalizzati sono **disabilitati**, per motivi di sicurezza. È possibile configurare gli aggiornamenti automatici nella configurazione utilizzando **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** e/o **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, si consiglia di leggere la descrizione di queste proprietà di configurazione per ulteriori informazioni. E 'anche bello notare che, come con gli aggiornamenti di ASF, è possibile decidere di mantenere gli aggiornamenti automatici disabilitati, e quindi aggiornare su come necessario, base manuale, emettendo il comando `updateplugins` **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+
+Entrambi gli approcci consentono di aggiornare nessuno, alcuni, o tutti i plugin personalizzati che hai caricato nel processo.
