@@ -109,7 +109,7 @@ La diferencia entre `ASF_UID` y `--user` es sutil, pero importante. `ASF_UID` es
 Si has decidido usar la bandera `--user`, necesitas cambiar la propiedad de todos los archivos de ASF de `1000` por defecto a tu nuevo usuario personalizado. Puedes hacerlo ejecutando el siguiente comando:
 
 ```shell
-# Ejecutar solo si no estás usando ASF_UID
+# Execute only if you're not using ASF_UID
 docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
@@ -214,24 +214,24 @@ Esto asume que usarás un solo contenedor de ASF, con todos los archivos de conf
 }
 ```
 
-You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+Puedes lograr el mismo efecto del comando `docker run` usando la siguiente configuración de `docker compose`:
 
 ```yaml
-versión: "3. "
-servicios:
+version: "3.8"
+services:
   asf:
     image: justarchi/archisteamfarm
     container_name: asf
-    restart: unless stop
+    restart: unless-stopped
     ports:
-      - "127. .0.1:1242:1242"
+      - "127.0.0.1:1242:1242"
       - "[::1]:1242:1242"
-    volúmenes:
+    volumes:
       - /home/archi/ASF/config:/app/config
       - /home/archi/ASF/plugins:/app/plugins
 ```
 
-De cosas distintas de las que ya hemos discutido anteriormente, hemos añadido `--restart unless-stopped` a ambos ejemplos anteriores para iniciar este contenedor automáticamente después de reiniciar su máquina. Siéntase libre de eliminar/cambiarlo para que se adapte a tus necesidades.
+De cosas distintas a las ya mencionadas anteriormente, hemos añadido `--restart unless-stopped` a ambos ejemplos para iniciar el contenedor automáticamente después de reiniciar tu máquina. Siéntete libre de eliminarlo/cambiarlo para que se adapte a tus necesidades.
 
 ---
 
