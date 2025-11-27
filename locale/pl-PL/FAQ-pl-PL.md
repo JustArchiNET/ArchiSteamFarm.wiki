@@ -202,9 +202,9 @@ Jednak **jest** różnicą i możesz wyraźnie zauważyć, że w zależności od
 
 ### Czy mogę zagrać w grę, gdy ASF jest rolnikiem?
 
-**Nr**. ASF w przeciwieństwie do IM posiada niezależnego klienta Steam, a sieć Steam pozwala tylko **jednemu klientowi Steam w czasie** grać. Możesz jednak odłączyć ASF w dowolnym momencie, gdy chcesz, rozpoczynając grę (oraz klikając "OK" kiedy zapytasz, czy sieć Steam powinna odłączyć innego klienta) - ASF będzie cierpliwie czekać, aż skończysz grać, a następnie wznowić proces. Alternatywnie, nadal możesz grać w trybie offline w dowolnym momencie, jeśli to dla Ciebie satysfakcjonuje.
+**Nr**. ASF, w przeciwieństwie do innych narzędzi, które integrują się z Twoim klientem Steam, posiada jego niezależną implementację do tego klienta, i sieć Steam pozwala tylko **jednemu klientowi Steam w czasie** grać. Możesz jednak odłączyć ASF w dowolnym momencie, gdy chcesz, rozpoczynając grę (oraz klikając "OK" kiedy zapytasz, czy sieć Steam powinna odłączyć innego klienta) - ASF będzie cierpliwie czekać, aż skończysz grać, a następnie wznowić proces. Alternatywnie, nadal możesz grać w trybie offline w dowolnym momencie, jeśli to dla Ciebie satysfakcjonuje.
 
-Pamiętaj, że wskaźnik upuszczania kart podczas grania w wiele gier i tak jest bliski 0, w związku z tym nie ma bezpośrednich korzyści z możliwości korzystania z IM, choć istnieją znaczne korzyści z braku ingerencji w inne gry uruchamiane za pomocą ASF, co ma kluczowe znaczenie. . VAC-wise.
+Pamiętaj, że wskaźnik upuszczania kart podczas gry w wielu grach i tak jest bliski zeru, w związku z tym nie ma żadnych bezpośrednich korzyści z możliwości korzystania z kilku innych narzędzi, choć istnieją znaczne korzyści z braku ingerencji w inne gry uruchamiane za pomocą ASF, co ma kluczowe znaczenie. . VAC-wise.
 
 ---
 
@@ -214,7 +214,7 @@ Pamiętaj, że wskaźnik upuszczania kart podczas grania w wiele gier i tak jest
 
 ### Czy mogę dostać banowanie VAC za jego użycie?
 
-Nie, nie jest to możliwe, ponieważ ASF (w przeciwieństwie do Idle Master lub SAM) nie zakłóca w żaden sposób klienta parowego ani jego procesów. fizycznie niemożliwe jest uzyskanie banu VAC za korzystanie z ASF, nawet podczas odtwarzania na zabezpieczonych serwerach, gdy ASF jest uruchomiony - dzieje się tak dlatego, że **ASF nawet nie wymaga zainstalowania Steam Client w ogóle** w celu poprawnego działania. ASF jest jednym z jedynych programów rolniczych, które obecnie mogą gwarantować brak VAC.
+Nie, nie jest to możliwe, ponieważ ASF (w przeciwieństwie do niektórych innych narzędzi), Takie jak Idle Master lub SAM) nie zakłóca w żaden sposób klienta parowego ani jego procesów. fizycznie niemożliwe jest uzyskanie banu VAC za korzystanie z ASF, nawet podczas odtwarzania na zabezpieczonych serwerach, gdy ASF jest uruchomiony - dzieje się tak dlatego, że **ASF nawet nie wymaga zainstalowania Steam Client w ogóle** w celu poprawnego działania. ASF jest jednym z jedynych programów rolniczych, które obecnie mogą gwarantować brak VAC.
 
 ---
 

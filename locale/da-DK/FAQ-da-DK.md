@@ -202,9 +202,9 @@ Men der **er** en forskel, og du kan tydeligt bemærke, at, afhængigt af hvor t
 
 ### Kan jeg spille et spil, mens ASF landbruger?
 
-**Nr.**. ASF i modsætning til IM har en uafhængig Steam-klient inkluderet, og Steam-netværk tillader kun **én Steam-klient ad gangen** at spille et spil. Du kan dog afbryde forbindelsen til ASF, når som helst du vil, ved at starte et spil (og klikke på "OK", når du bliver spurgt om Steam-netværket skal afbryde forbindelsen til en anden klient) - ASF vil derefter tålmodigt vente til du er færdig med at spille, og genoptage processen bagefter. Alternativt kan du stadig spille i offline tilstand når som helst du vil, hvis det er tilfredsstillende for dig.
+**Nr.**. ASF har i modsætning til nogle andre værktøjer, der integreres med din Steam-klient, sin uafhængige implementering af denne klient inkluderet. og Steam-netværket tillader kun **én Steam-klient ad gangen** at spille et spil. Du kan dog afbryde forbindelsen til ASF, når som helst du vil, ved at starte et spil (og klikke på "OK", når du bliver spurgt om Steam-netværket skal afbryde forbindelsen til en anden klient) - ASF vil derefter tålmodigt vente til du er færdig med at spille, og genoptage processen bagefter. Alternativt kan du stadig spille i offline tilstand når som helst du vil, hvis det er tilfredsstillende for dig.
 
-Husk på, at kortene falder sats, når du spiller flere spil er tæt på 0 alligevel, der er derfor ingen direkte fordele ved at kunne gøre det med IM, mens der er stærke fordele ved ikke at blande sig med andre spil lanceret med ASF, som er afgørende e. VAC-klogt.
+Husk på, at kortene falder sats, når du spiller flere spil er tæt på nul alligevel, der er derfor ingen direkte fordele ved at kunne gøre det med andre værktøjer — mens der er stærke fordele ved ikke at blande sig med andre spil lanceret med ASF, som er afgørende e. VAC-klogt.
 
 ---
 
@@ -214,7 +214,7 @@ Husk på, at kortene falder sats, når du spiller flere spil er tæt på 0 allig
 
 ### Kan jeg få VAC forbud for at bruge dette?
 
-Nej, det er ikke muligt, fordi ASF (i modsætning til Idle Master eller SAM) ikke på nogen måde forstyrrer dampklienten eller dens processer. Det er fysisk umuligt at få VAC forbud for at bruge ASF, Selv under afspilning på sikrede servere, mens ASF kører - dette skyldes, at **ASF ikke engang kræver, at Steam-klienten er installeret på alle** for at fungere korrekt. ASF er et af de eneste få landbrugsprogrammer, der i øjeblikket kan garantere at være VAC-fri.
+Nej, det er ikke muligt, fordi ASF (i modsætning til nogle andre værktøjer, såsom Idle Master eller SAM) blander sig ikke på nogen måde i dampklienten eller dens processer. Det er fysisk umuligt at få VAC forbud for at bruge ASF, Selv under afspilning på sikrede servere, mens ASF kører - dette skyldes, at **ASF ikke engang kræver, at Steam-klienten er installeret på alle** for at fungere korrekt. ASF er et af de eneste få landbrugsprogrammer, der i øjeblikket kan garantere at være VAC-fri.
 
 ---
 

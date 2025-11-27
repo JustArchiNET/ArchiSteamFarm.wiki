@@ -202,9 +202,9 @@ Cependant, **il y a** une différence, et vous pouvez clairement remarquer que, 
 
 ### Puis-je jouer à un jeu pendant qu'ASF est en train de farmer ?
 
-**Non** Contrairement à IM, ASF inclut un client Steam indépendant et le réseau Steam ne permet à **qu'un client Steam à la fois ** de jouer à un jeu. Vous pouvez cependant déconnecter ASF à tout moment en démarrant une partie (et en cliquant sur "OK" lorsqu'on lui demande si le réseau Steam doit déconnecter un autre client). ASF attendra alors patiemment jusqu'à ce que vous ayez fini de jouer, puis reprendra le processus. Alternativement, vous pouvez toujours jouer en mode hors connexion à tout moment, si cela vous convient.
+**Non** ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. Vous pouvez cependant déconnecter ASF à tout moment en démarrant une partie (et en cliquant sur "OK" lorsqu'on lui demande si le réseau Steam doit déconnecter un autre client). ASF attendra alors patiemment jusqu'à ce que vous ayez fini de jouer, puis reprendra le processus. Alternativement, vous pouvez toujours jouer en mode hors connexion à tout moment, si cela vous convient.
 
-N'oubliez pas que le taux d'obtention des cartes lorsque vous jouez à plusieurs jeux est proche de 0; il n'y a donc aucun avantage direct à ce que vous puissiez le faire avec IM, alors qu'il existe de solides avantages de ne pas interférer avec d'autres jeux lancés avec ASF, ce qui est crucial. par exemple VAC-sage.
+Gardez à l'esprit que la vitesse d'apparition des cartes lorsque vous jouez à plusieurs parties est proche de zéro de toute façon, donc il n'y a aucun avantage direct à pouvoir le faire avec d'autres outils, alors qu'il ya de grands avantages de ne pas interférer avec d'autres jeux lancés avec ASF, ce qui est crucial e. . - Sens du VAC.
 
 ---
 
@@ -214,7 +214,7 @@ N'oubliez pas que le taux d'obtention des cartes lorsque vous jouez à plusieurs
 
 ### Puis-je obtenir une interdiction VAC en utilsant ASF ?
 
-Non, ce n'est pas possible car ASF (contrairement à Idle Master ou SAM) n'interfère en aucune manière avec le client Steam ni avec ses processus. Il est physiquement impossible d’obtenir une interdiction VAC pour utiliser ASF, même lorsque vous jouez sur des serveurs sécurisés lorsque ASF est en cours d’exécution, car **ASF ne nécessite même pas l’installation de Steam Client** pour fonctionner correctement. ASF est l’un des rares programmes d’agriculture qui peut actuellement garantir l’absence de VAC.
+Non, ce n'est pas possible parce qu'ASF (contrairement à d'autres outils) comme Idle Master ou SAM) n'interfère en aucune manière avec le client Steam ni avec ses processus. Il est physiquement impossible d’obtenir une interdiction VAC pour utiliser ASF, même lorsque vous jouez sur des serveurs sécurisés lorsque ASF est en cours d’exécution, car **ASF ne nécessite même pas l’installation de Steam Client** pour fonctionner correctement. ASF est l’un des rares programmes d’agriculture qui peut actuellement garantir l’absence de VAC.
 
 ---
 

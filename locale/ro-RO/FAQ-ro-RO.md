@@ -216,9 +216,9 @@ carduri de farming. Cardul scade rata atunci când farmarea mai multor jocuri es
 
 ### Pot să joc cât timp ASF cultivă?
 
-**Nu**. ASF, spre deosebire de IM, are inclus un client independent Steam, iar rețeaua Steam permite doar **unui client Steam la un moment dat** să joace un joc. Cu toate acestea, puteți deconecta ASF oricând vă place pornind un joc (și apăsând "OK" când sunteți întrebat dacă rețeaua Steam ar trebui să deconecteze alt client) - ASF va aștepta cu răbdare până când ați terminat de redat, și reluați procesul după aceea. Alternativ, poți continua să te joci în modul offline oricând, îți place, dacă acest lucru este satisfăcător pentru tine.
+**Nu**. ASF, spre deosebire de alte instrumente care se integrează cu clientul tău Steam, are inclusă implementarea independentă a acelui client, și rețeaua Steam permite doar lui **un client Steam la un moment dat** să joace un joc. Cu toate acestea, puteți deconecta ASF oricând vă place pornind un joc (și apăsând "OK" când sunteți întrebat dacă rețeaua Steam ar trebui să deconecteze alt client) - ASF va aștepta cu răbdare până când ați terminat de redat, și reluați procesul după aceea. Alternativ, poți continua să te joci în modul offline oricând, îți place, dacă acest lucru este satisfăcător pentru tine.
 
-Ține cont că rata cărților scade atunci când joci mai multe jocuri este oricum aproape, prin urmare, nu există beneficii directe ca urmare a posibilității de a face acest lucru cu IM, cu toate că există beneficii importante de a nu interveni în alte jocuri lansate cu ASF, ceea ce este esențial. . VAC înţelept.
+Ține cont că rata cărților scade atunci când joci mai multe jocuri este oricum aproape, prin urmare, nu există beneficii directe ca urmare a acestui lucru cu alte instrumente, cu toate că există beneficii importante de a nu interveni în alte jocuri lansate cu ASF, ceea ce este esențial. . VAC înţelept.
 
 
 
@@ -236,7 +236,7 @@ carduri de farming. Cardul scade rata atunci când farmarea mai multor jocuri es
 
 ### Pot obține interdicția VAC pentru utilizarea acestui lucru?
 
-Nu, nu este posibil deoarece ASF (spre deosebire de Idle Master sau SAM) nu interferează în niciun fel cu clientul de abur sau procesele sale. Este fizic imposibil să obții interdicția VAC pentru utilizarea ASF, chiar și în timpul jocului pe servere securizate cât timp ASF rulează - deoarece **ASF nici măcar nu necesită instalarea unui client Steam la un nivel de** pentru a funcționa corect. ASF este unul dintre puținele programe agricole care pot garanta în prezent că nu conțin CAV.
+Nu, nu este posibil deoarece ASF (spre deosebire de alte instrumente) cum ar fi Idle Master sau SAM) nu interferează în niciun fel nici cu clientul cu abur, nici cu procesele sale. Este fizic imposibil să obții interdicția VAC pentru utilizarea ASF, chiar și în timpul jocului pe servere securizate cât timp ASF rulează - deoarece **ASF nici măcar nu necesită instalarea unui client Steam la un nivel de** pentru a funcționa corect. ASF este unul dintre puținele programe agricole care pot garanta în prezent că nu conțin CAV.
 
 
 

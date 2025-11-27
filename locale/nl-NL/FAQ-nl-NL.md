@@ -202,9 +202,9 @@ Er is echter **een verschil** en u kunt dat duidelijk merken, afhankelijk van ho
 
 ### Kan ik een spel spelen terwijl ASF aan het verbouwen is?
 
-**Geen**. ASF heeft in tegenstelling tot IM onafhankelijke Steam client inbegrepen, en het Steam netwerk staat slechts **één Steam client tegelijk** toe om een spel te spelen. Je kan ASF echter op elk moment ontkoppelen door een spel te starten (en op "OK" te klikken wanneer gevraagd wordt of een andere client moet worden losgekoppeld) - ASF zal geduldig wachten tot je klaar bent met spelen, en daarna het proces hervatten. Je kunt ook nog steeds offline modus spelen op elk gewenst moment, als dat voor je bevredigend is.
+**Geen**. ASF heeft, in tegenstelling tot sommige andere tools die integreren met jouw Steam client, zijn onafhankelijke implementatie van die client inclusief en het Steam netwerk staat slechts **één Steam client tegelijk** toe om een spel te spelen. Je kan ASF echter op elk moment ontkoppelen door een spel te starten (en op "OK" te klikken wanneer gevraagd wordt of een andere client moet worden losgekoppeld) - ASF zal geduldig wachten tot je klaar bent met spelen, en daarna het proces hervatten. Je kunt ook nog steeds offline modus spelen op elk gewenst moment, als dat voor je bevredigend is.
 
-Houd in gedachten dat kaarten een drop rate bij het spelen van meerdere spellen toch bijna 0 is, Er zijn dus geen directe voordelen aan te bieden om dat te kunnen doen met IM, terwijl er sterke voordelen zijn dat we ons niet bemoeien met andere spellen die gestart zijn met ASF, wat cruciaal is. . VAC-wijs.
+Houd in gedachten dat kaarten een drop rate hebben bij het spelen van meerdere spellen toch bijna nul is. Er zijn dus geen directe voordelen als we dat met een aantal andere instrumenten kunnen doen. terwijl er sterke voordelen zijn dat we ons niet bemoeien met andere spellen die gestart zijn met ASF, wat cruciaal is. . VAC-wijs.
 
 ---
 
@@ -214,7 +214,7 @@ Houd in gedachten dat kaarten een drop rate bij het spelen van meerdere spellen 
 
 ### Kan ik VAC-verbod krijgen om dit te gebruiken?
 
-Nee, het is niet mogelijk omdat ASF (in tegenstelling tot Idle Master of SAM) op geen enkele manier interfereert met stoomcliënt of zijn processen. Het is fysiek onmogelijk om VAC-ban te krijgen voor het gebruik van ASF. zelfs tijdens het spelen op beveiligde servers terwijl ASF actief is - dit komt omdat **ASF niet eens vereist dat Steam Client helemaal** geïnstalleerd is om goed te werken. ASF is een van de weinige landbouwprogramma's die op dit moment VAC-vrij kunnen garanderen.
+Nee, dat is niet mogelijk omdat ASF (anders dan bij andere tools) zoals Idle Master of SAM) mengt zich op geen enkele manier met Steam client of zijn processen. Het is fysiek onmogelijk om VAC-ban te krijgen voor het gebruik van ASF. zelfs tijdens het spelen op beveiligde servers terwijl ASF actief is - dit komt omdat **ASF niet eens vereist dat Steam Client helemaal** geïnstalleerd is om goed te werken. ASF is een van de weinige landbouwprogramma's die op dit moment VAC-vrij kunnen garanderen.
 
 ---
 

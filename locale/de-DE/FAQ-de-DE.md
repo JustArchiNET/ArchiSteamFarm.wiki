@@ -202,9 +202,9 @@ Jedoch **gibt es** einen Unterschied, und Sie können deutlich feststellen, dass
 
 ### Kann ich ein Spiel spielen während ASF sammelt?
 
-**Nein**. ASF hat im Gegensatz zu IM einen unabhängigen Steam-Client integriert, und das Steam-Netzwerk erlaubt es nur **einem Steam-Client auf einmal**, ein Spiel zu spielen. Sie können die ASF-Verbindung jedoch jederzeit trennen, indem Sie ein Spiel starten (und auf „OK“ klicken, wenn Sie gefragt werden, ob das Steam-Netzwerk einen anderen Client trennen soll) – ASF wird dann geduldig warten, bis Sie fertig sind, um den Prozess anschließend fortsetzen. Alternativ können Sie immer noch jederzeit im Offline-Modus spielen, wenn Ihnen das ausreicht.
+**Nein**. Im Gegensatz zu einigen anderen Tools, die sich mit deinem Steam Client integrieren, hat ASF seine unabhängige Implementierung dieses Clients eingeschlossen, und Steam Netzwerk erlaubt nur **einen Steam Client zur gleichen Zeit** um ein Spiel zu spielen. Sie können die ASF-Verbindung jedoch jederzeit trennen, indem Sie ein Spiel starten (und auf „OK“ klicken, wenn Sie gefragt werden, ob das Steam-Netzwerk einen anderen Client trennen soll) – ASF wird dann geduldig warten, bis Sie fertig sind, um den Prozess anschließend fortsetzen. Alternativ können Sie immer noch jederzeit im Offline-Modus spielen, wenn Ihnen das ausreicht.
 
-Beachten Sie, dass die Drop-Rate der Karten, wenn Sie mehrere Spiele spielen, ohnehin nahe bei 0 liegt, daher gibt es keine direkten Vorteile, wenn Sie das mit IM machen, während es starke Vorteile gibt, wenn Sie sich nicht in andere Spiele einmischen, die mit ASF gestartet wurden, was z. B. für VAC entscheidend ist.
+Beachten Sie, dass die Kartenfallrate beim Spielen mehrerer Spiele ohnehin nahe bei Null liegt Daher hat es keinen direkten Vorteil, dies mit einigen anderen Werkzeugen tun zu können. während es starke Vorteile gibt, wenn nicht in andere Spiele mit ASF gestartet, was entscheidend ist e. . VAC-weise .
 
 ---
 
@@ -214,7 +214,7 @@ Beachten Sie, dass die Drop-Rate der Karten, wenn Sie mehrere Spiele spielen, oh
 
 ### Kann ich eine VAC-Sperre bekommen, wenn ich ASF nutze?
 
-Nein, das ist nicht möglich, da ASF (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF ist eines der wenigen landwirtschaftlichen Programme, die derzeit eine VAC-freie Landwirtschaft garantieren können.
+Nein, es ist nicht möglich, weil ASF (im Gegensatz zu einigen anderen Tools) B. Idle Master oder SAM) stört weder den Dampfclient noch seine Prozesse. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von ASF zu erhalten, selbst wenn man auf gesicherten Servern spielt, während ASF läuft – das liegt daran, dass **ASF nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. ASF ist eines der wenigen landwirtschaftlichen Programme, die derzeit eine VAC-freie Landwirtschaft garantieren können.
 
 ---
 

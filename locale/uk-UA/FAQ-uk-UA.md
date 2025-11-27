@@ -202,9 +202,9 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### Чи можу я грати в гру, поки ASF робиться?
 
-**No**. ASF unlike IM has independent Steam client included, and Steam network allows only **one Steam client at a time** to play a game. Однак ви можете від'єднати ASF у будь-який час, коли вам сподобається, запускаючи гру (і натиснувши кнопку "ОК", коли запит мережі Steam буде запитувати, чи слід від'єднати іншого клієнта) - ASF буде терпляче чекати, поки ви не закінчите гру, і відновіть процес після цього. Крім того, ви можете грати в режимі офлайн у будь-який час, коли ви забажаєте, якщо це необхідно.
+**No**. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. Однак ви можете від'єднати ASF у будь-який час, коли вам сподобається, запускаючи гру (і натиснувши кнопку "ОК", коли запит мережі Steam буде запитувати, чи слід від'єднати іншого клієнта) - ASF буде терпляче чекати, поки ви не закінчите гру, і відновіть процес після цього. Крім того, ви можете грати в режимі офлайн у будь-який час, коли ви забажаєте, якщо це необхідно.
 
-Майте на увазі, що швидкість падіння карт при грі з декількома іграми близька до 0 в будь-якому разі Тому не існує прямих переваг від можливості зробити це з МВФ, хоча є сильні переваги без втручання інших ігор, запущених ASF, що є вирішальним питанням. . VAC-мудро.
+Майте на увазі, що швидкість падіння карт при грі з декількома іграми у будь-якому разі наближається до нуля, Тому не існує прямих переваг від їх використання в роботі з деякими іншими інструментами, хоча є сильні переваги без втручання інших ігор, запущених ASF, що є вирішальним питанням. . VAC-мудро.
 
 ---
 
@@ -214,7 +214,7 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### Чи можу я отримати VAC бан за використання цього?
 
-Ні, це не можливо тому, що ASF (на відміну від Idle Master чи SAM) не заважає жодним чином користуватися steam клієнтами, ні процесами. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF це одна з кількох програм для фермерства, які наразі можуть гарантувати звільнення VAC.
+Ні, це не можливо, тому що ASF (не так як інші інструменти, таких як Idle Master чи AM) не заважають жодним чином паровим клієнтом і процесам. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF це одна з кількох програм для фермерства, які наразі можуть гарантувати звільнення VAC.
 
 ---
 

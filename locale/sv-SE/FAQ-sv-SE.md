@@ -202,9 +202,9 @@ Det finns dock **** en skillnad, och du kan tydligt märka att, beroende på hur
 
 ### Kan jag spela ett spel medan ASF odlas?
 
-**Nej**. ASF till skillnad från IM har oberoende Steam-klient inkluderad, och Steam-nätverket tillåter endast **en Steam-klient åt gången** att spela ett spel. Du kan dock koppla bort ASF när du vill genom att starta ett spel (och klicka på "OK" på frågan om Steam-nätverket ska koppla från andra klienter) - ASF kommer sedan tålmodigt vänta tills du är klar med att spela, och återuppta processen efteråt. Alternativt kan du fortfarande spela i offline-läge när du vill, om det är tillfredsställande för dig.
+**Nej**. ASF, till skillnad från vissa andra verktyg som integrerar med din Steam-klient, har sitt oberoende genomförande av den klienten inkluderat, och Steam-nätverket tillåter endast **en Steam-klient åt gången** att spela ett spel. Du kan dock koppla bort ASF när du vill genom att starta ett spel (och klicka på "OK" på frågan om Steam-nätverket ska koppla från andra klienter) - ASF kommer sedan tålmodigt vänta tills du är klar med att spela, och återuppta processen efteråt. Alternativt kan du fortfarande spela i offline-läge när du vill, om det är tillfredsställande för dig.
 
-Tänk på att kort droppe hastighet när du spelar flera spel är nära 0 ändå, därför finns det inga direkta fördelar med att kunna göra det med IM, samtidigt som det finns starka fördelar med att inte störa andra spel som lanseras med ASF, vilket är avgörande e. . – VAC-klokt.
+Tänk på att kort droppe hastighet när du spelar flera spel är nära noll ändå, därför finns det inga direkta fördelar med att kunna göra det med några andra verktyg, samtidigt som det finns starka fördelar med att inte störa andra spel som lanseras med ASF, vilket är avgörande e. . – VAC-klokt.
 
 ---
 
@@ -214,7 +214,7 @@ Tänk på att kort droppe hastighet när du spelar flera spel är nära 0 ändå
 
 ### Kan jag få VAC förbud för att använda detta?
 
-Nej, det är inte möjligt eftersom ASF (till skillnad från Idle Master eller SAM) inte stör på något sätt med ångklient eller dess processer. Det är fysiskt omöjligt att få VAC förbud för att använda ASF, även under uppspelning på säkra servrar medan ASF körs - detta beror på att **ASF inte ens kräver att Steam-klienten installeras alls** för att fungera korrekt. ASF är ett av de enda få jordbruksprogram som för närvarande kan garantera att vara VAC-fri.
+Nej, det är inte möjligt eftersom ASF (till skillnad från vissa andra verktyg, såsom Idle Master eller SAM) stör inte på något sätt ångklienten eller dess processer. Det är fysiskt omöjligt att få VAC förbud för att använda ASF, även under uppspelning på säkra servrar medan ASF körs - detta beror på att **ASF inte ens kräver att Steam-klienten installeras alls** för att fungera korrekt. ASF är ett av de enda få jordbruksprogram som för närvarande kan garantera att vara VAC-fri.
 
 ---
 

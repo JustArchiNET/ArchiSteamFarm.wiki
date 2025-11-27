@@ -202,9 +202,9 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### Mohu hrát hru, když ASF funguje v zemědělství?
 
-**No**. ASF na rozdíl od PI má i nezávislý Steam klient a Steam síť umožňuje hrát hru pouze **jeden Steam klient v čase**. ASF však můžete kdykoli odpojit tím, že spustíte hru (a po dotazu, zda by se měla síť Steam odpojit od jiného klienta) - ASF bude trpělivě čekat, až budete hrát, a poté pokračujte v procesu. Případně můžete stále hrát v offline režimu, kdykoliv se vám to líbí, pokud je to pro vás uspokojivé.
+**No**. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. ASF však můžete kdykoli odpojit tím, že spustíte hru (a po dotazu, zda by se měla síť Steam odpojit od jiného klienta) - ASF bude trpělivě čekat, až budete hrát, a poté pokračujte v procesu. Případně můžete stále hrát v offline režimu, kdykoliv se vám to líbí, pokud je to pro vás uspokojivé.
 
-Mějte na paměti, že klesající rychlost karet při přehrávání více her je přesto blízko 0, z toho důvodu neexistuje žádný přímý prospěch z toho, že by to bylo možné u PI, Ačkoli existují silné výhody z toho, že nedochází k zásahu do jiných her zahájených s ASF, což je klíčové. . VAC.
+Nezapomeňte, že pokles rychlosti karet při přehrávání více her je i tak blízko nule, Proto neexistuje žádný přímý prospěch z toho, že by to bylo možné s některými jinými nástroji, Ačkoli existují silné výhody z toho, že nedochází k zásahu do jiných her zahájených s ASF, což je klíčové. . VAC.
 
 ---
 
@@ -214,7 +214,7 @@ Mějte na paměti, že klesající rychlost karet při přehrávání více her 
 
 ### Mohu pro toto použití získat zákaz VAC?
 
-Ne, není to možné, protože ASF (na rozdíl od Idle Master nebo SAM) nijak nezasahuje do Steam klienta ani do jeho procesů. Je fyzicky nemožné získat VAC zákaz používání ASF, i během přehrávání na zabezpečených serverech během běhu ASF - je to proto, že **ASF nevyžaduje instalaci Steam Clienta na všech** , aby fungoval správně. ASF je jedním z mála zemědělských programů, které v současné době mohou zaručit, že se jedná o VAC.
+Ne, není to možné, protože ASF (na rozdíl od některých jiných nástrojů), např. Idle Master nebo SAM) nijak nezasahuje do parního klienta ani do jeho procesů. Je fyzicky nemožné získat VAC zákaz používání ASF, i během přehrávání na zabezpečených serverech během běhu ASF - je to proto, že **ASF nevyžaduje instalaci Steam Clienta na všech** , aby fungoval správně. ASF je jedním z mála zemědělských programů, které v současné době mohou zaručit, že se jedná o VAC.
 
 ---
 

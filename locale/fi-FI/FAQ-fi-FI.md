@@ -202,9 +202,9 @@ Kuitenkin, **on** ero, ja voit selvästi huomata, että riippuen kuinka kiireine
 
 ### Voinko pelata peliä, kun ASF on viljelemässä?
 
-**No**. ASF toisin kuin IM on riippumaton Steam-asiakas mukana, ja Steam-verkko sallii vain **yksi Steam-asiakas kerrallaan** pelaamaan peliä. Voit kuitenkin katkaista ASF:n yhteyden milloin tahansa aloittamalla pelin (ja klikkaamalla "OK", kun kysytään, pitäisikö Steam-verkon katkaista yhteys toiseen asiakkaaseen) - ASF odottaa kärsivällisesti kunnes pelaat ja jatkaa prosessia jälkeenpäin. Vaihtoehtoisesti voit silti pelata offline-tilassa milloin haluat, jos se on tyydyttävä sinulle.
+**No**. ASF, toisin kuin jotkut muut työkalut, jotka integroituvat Steam-asiakas, on sen riippumaton täytäntöönpano kyseisen asiakkaan mukana, ja Steam-verkko sallii vain **yhden Steam-asiakkaan kerrallaan** pelaamaan peliä. Voit kuitenkin katkaista ASF:n yhteyden milloin tahansa aloittamalla pelin (ja klikkaamalla "OK", kun kysytään, pitäisikö Steam-verkon katkaista yhteys toiseen asiakkaaseen) - ASF odottaa kärsivällisesti kunnes pelaat ja jatkaa prosessia jälkeenpäin. Vaihtoehtoisesti voit silti pelata offline-tilassa milloin haluat, jos se on tyydyttävä sinulle.
 
-Muista, että kortit pudota hintaa, kun pelaa useita pelejä on lähellä 0 muutenkin, Näin ollen ei ole suoraa hyötyä siitä, että se olisi mahdollista IM:n kanssa, vaikka on olemassa vahvoja etuja ei häiritä muita pelejä käynnistettiin ASF, mikä on ratkaisevan tärkeää. . VAC-viisas.
+Muista, että kortit pudota hintaa, kun pelaa useita pelejä on lähellä nolla joka tapauksessa, näin ollen ei ole suoraa hyötyä siitä, että se on joidenkin muiden välineiden kanssa, vaikka on olemassa vahvoja etuja ei häiritä muita pelejä käynnistettiin ASF, mikä on ratkaisevan tärkeää. . VAC-viisas.
 
 ---
 
@@ -214,7 +214,7 @@ Muista, että kortit pudota hintaa, kun pelaa useita pelejä on lähellä 0 muut
 
 ### Voinko saada VAC kiellon tämän käyttämisestä?
 
-Ei, se ei ole mahdollista, koska ASF (toisin kuin Idle Master tai SAM) ei häiritse millään tavalla höyryasiakkaan tai sen prosesseja. On fyysisesti mahdotonta saada VAC kielto käyttää ASF, jopa pelaamisen aikana suojatuilla palvelimilla, kun ASF on käynnissä - tämä johtuu siitä, että **ASF ei edes vaadi Steam-asiakkaan asentamista kaikkiin** toimiakseen oikein. ASF on yksi harvoista viljelyohjelmista, jotka voivat tällä hetkellä taata VAC-vapauden.
+Ei, se ei ole mahdollista, koska ASF (toisin kuin jotkut muut työkalut, kuten Idle Master tai SAM) ei häiritse millään tavalla höyryasiakkaan tai sen prosesseja. On fyysisesti mahdotonta saada VAC kielto käyttää ASF, jopa pelaamisen aikana suojatuilla palvelimilla, kun ASF on käynnissä - tämä johtuu siitä, että **ASF ei edes vaadi Steam-asiakkaan asentamista kaikkiin** toimiakseen oikein. ASF on yksi harvoista viljelyohjelmista, jotka voivat tällä hetkellä taata VAC-vapauden.
 
 ---
 

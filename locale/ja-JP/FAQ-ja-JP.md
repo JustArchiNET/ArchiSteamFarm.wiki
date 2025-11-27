@@ -202,9 +202,9 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### ASFが農業をしている間にゲームをすることはできますか?
 
-****. ASF unlike IM has independent Steam client included, and Steam network allows only **one Steam client at a time** to play a game. しかし、ゲームを開始すると、好きなときにいつでもASFを切断することができます(Steamネットワークが他のクライアントを切断する必要があるかどうかを尋ねられたら「OK」をクリックします) - ASFはプレイが終わるまで辛抱強く待ってくれます。 その後プロセスを再開します。 または、あなたはまだあなたが好きなときにオフラインモードで再生することができます, それはあなたのために満足している場合.
+****. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. しかし、ゲームを開始すると、好きなときにいつでもASFを切断することができます(Steamネットワークが他のクライアントを切断する必要があるかどうかを尋ねられたら「OK」をクリックします) - ASFはプレイが終わるまで辛抱強く待ってくれます。 その後プロセスを再開します。 または、あなたはまだあなたが好きなときにオフラインモードで再生することができます, それはあなたのために満足している場合.
 
-いずれにせよ、複数のゲームをプレイする際のカードドロップ率は0に近いことに留意してください。 だからIMでそれを行うことができるという直接的な利点はありません 重要なeであるASFで起動された他のゲームに干渉しないことの強い利点があります。 を選択します。
+いずれにせよ、複数のゲームをプレイする際のカードドロップ率はゼロに近いことに留意してください。 従って他のツールを使うことで 直接的な利益は得られません 重要なeであるASFで起動された他のゲームに干渉しないことの強い利点があります。 を選択します。
 
 ---
 
@@ -214,7 +214,7 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### これを使用するVAC禁止にすることはできますか?
 
-ASF(Idle MasterやSAMとは異なり)がスチームクライアントやプロセスに何ら干渉しないので、それは不可能です。 It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASFは、現在VACフリーであることを保証できる数少ない農業プログラムの1つです。
+いいえ、それはASFが他のツールと違っているため可能ではありません Idle MasterやSAMなどは、スチームクライアントやそのプロセスに一切干渉しません。 It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASFは、現在VACフリーであることを保証できる数少ない農業プログラムの1つです。
 
 ---
 

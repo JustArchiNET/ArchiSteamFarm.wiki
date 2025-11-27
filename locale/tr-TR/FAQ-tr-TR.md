@@ -202,9 +202,9 @@ Ancak orada **dır-dir** bir fark vardır ve işletim sisteminizin yoğunluğuna
 
 ### ASF çalışırken oyun oynayabilir miyim?
 
-**Hayır**. ASF, IM'den farklı olarak bağımsız Steam istemcisine sahiptir ve Steam ağı yalnızca **aynı anda bir Steam istemcisi** oyun oynamak. Bununla birlikte, istediğiniz zaman bir oyunu başlatarak (ve Steam ağının diğer istemciyle bağlantısının kesilmesi gerekip gerekmediği sorulduğunda "Tamam"ı tıklayarak) ASF bağlantısını kesebilirsiniz \- ASF, oyun bitene kadar sabırla bekleyecek ve daha sonra işleme devam edecektir. Alternatif olarak, eğer sizin için tatmin ediciyse, istediğiniz zaman çevrimdışı modda oynamaya devam edebilirsiniz.
+**Hayır**. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. Bununla birlikte, istediğiniz zaman bir oyunu başlatarak (ve Steam ağının diğer istemciyle bağlantısının kesilmesi gerekip gerekmediği sorulduğunda "Tamam"ı tıklayarak) ASF bağlantısını kesebilirsiniz \- ASF, oyun bitene kadar sabırla bekleyecek ve daha sonra işleme devam edecektir. Alternatif olarak, eğer sizin için tatmin ediciyse, istediğiniz zaman çevrimdışı modda oynamaya devam edebilirsiniz.
 
-Birden fazla oyun oynarken kartların düşme oranının zaten 0'a yakın olduğunu unutmayın, bu nedenle bunu IM ile yapmanın doğrudan bir faydası yoktur, ancak ASF ile başlatılan diğer oyunlara müdahale edilmemesinin güçlü faydaları vardır ki bu çok önemlidir. Örneğin. VAC açısından.
+Keep in mind that cards drop rate when playing multiple games is close to zero anyway, therefore there are no direct benefits from being able to do that with some other tools, while there are strong benefits of no interfering with other games launched with ASF, which is crucial e.g. VAC-wise.
 
 ---
 
@@ -214,7 +214,7 @@ Birden fazla oyun oynarken kartların düşme oranının zaten 0'a yakın olduğ
 
 ### Bunu kullandığım için VAC ban yiyebilir miyim?
 
-Hayır, bu mümkün değildir çünkü ASF (Idle Master veya SAM'den farklı olarak) steam istemcisine veya onun işlemlerine hiçbir şekilde müdahale etmez. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
 
 ---
 

@@ -202,9 +202,9 @@ Sin embargo, **sí hay** una diferencia, y puedes notar claramente que, dependie
 
 ### ¿Puedo jugar mientras ASF está recolectando?
 
-**No**. ASF a diferencia de IM tiene incluido un cliente de Steam independiente, y la red de Steam solo permite jugar en **un cliente de Steam a la vez**. Sin embargo, puedes desconectar ASF siempre que quieras iniciando un juego (y haciendo clic en "Aceptar" cuando se te pregunta si la red de Steam debe desconectar el otro cliente) - ASF esperará pacientemente hasta que termines de jugar, y reanudará el proceso posteriormente. Alternativamente, puedes jugar en modo desconectado siempre que quieras, si con eso estás satisfecho.
+**No**. ASF, a diferencia de otras herramientas que se integran con tu cliente de Steam, tiene incluida su propia implementación del cliente, y la red de Steam solo permite **un cliente de Steam a la vez** para ejecutar un juego. Sin embargo, puedes desconectar ASF siempre que quieras iniciando un juego (y haciendo clic en "Aceptar" cuando se te pregunta si la red de Steam debe desconectar el otro cliente) - ASF esperará pacientemente hasta que termines de jugar, y reanudará el proceso posteriormente. Alternativamente, puedes jugar en modo desconectado siempre que quieras, si con eso estás satisfecho.
 
-Ten en cuenta que la tasa de obtención de cromos al jugar múltiples juegos es cercana a 0, por lo tanto no hay beneficios directos al poder hacer eso con IM, mientras que hay grandes beneficios de no interferir con otros juegos ejecutados con ASF, lo que es crucial, por ejemplo, en relación al VAC.
+Ten en cuenta que la tasa de obteción de cromos al jugar múltiples juegos es casi cero, por lo tanto no hay beneficios directos de poder hacer eso con otras herramientas, mientras que hay grandes beneficios al no interferir con otros juegos ejecutados con ASF, lo que es crucial, por ejemplo, en lo relativo a VAC.
 
 ---
 
@@ -214,7 +214,7 @@ Ten en cuenta que la tasa de obtención de cromos al jugar múltiples juegos es 
 
 ### ¿Puedo obtener VAC ban por usar esto?
 
-No, no es posible porque ASF (a diferencia de Idle Master o SAM) no interfiere de ninguna manera con el cliente de Steam ni sus procesos. Es físicamente imposible obtener ban VAC por usar ASF, incluso si juegas en servidores seguros mientras ASF se está ejecutando - esto es porque **ASF ni siquiera requiere que el Cliente de Steam esté instalado** para funcionar correctamente. ASF es uno de los pocos programas de recolección que actualmente pueden garantizar ser libres de VAC.
+No, no es posible porque ASF (a diferencia de otras herramientas, tales como Idle Master o SAM) no interfiere de ninguna manera con el cliente de Steam ni sus procesos. Es físicamente imposible obtener ban VAC por usar ASF, incluso si juegas en servidores seguros mientras ASF se está ejecutando - esto es porque **ASF ni siquiera requiere que el Cliente de Steam esté instalado** para funcionar correctamente. ASF es uno de los pocos programas de recolección que actualmente pueden garantizar ser libres de VAC.
 
 ---
 

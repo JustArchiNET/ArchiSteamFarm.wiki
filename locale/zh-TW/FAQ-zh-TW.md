@@ -202,9 +202,9 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。 
 
 ### 我可以在 ASF 掛卡時玩遊戲嗎？
 
-**不能**&#8203;。 ASF與IM不同，含有獨立的Steam用戶端，且Steam網路&#8203;**一次只會允許一個Steam用戶端**&#8203;玩遊戲。 但您可以透過像啟動遊戲等行為來中斷ASF的連線（若Steam詢問您是否要中斷其他連線階段，請點擊「繼續」）⸺ASF將會耐心等待您玩完，並在此之後繼續掛卡。 或您願意的話，也可以在離線模式下遊玩。
+**不能**&#8203;。 ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. 但您可以透過像啟動遊戲等行為來中斷ASF的連線（若Steam詢問您是否要中斷其他連線階段，請點擊「繼續」）⸺ASF將會耐心等待您玩完，並在此之後繼續掛卡。 或您願意的話，也可以在離線模式下遊玩。
 
-請注意，同時遊玩多個遊戲，會使掉卡速率掉至0，因此IM在這個功能上沒有辦法提供任何優點，但若您使用ASF，就不會干擾您其他的遊戲，這對於VAC來說非常重要。
+Keep in mind that cards drop rate when playing multiple games is close to zero anyway, therefore there are no direct benefits from being able to do that with some other tools, while there are strong benefits of no interfering with other games launched with ASF, which is crucial e.g. VAC-wise.
 
 ---
 
@@ -214,7 +214,7 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。 
 
 ### 我會因為使用這個被 VAC 封鎖嗎？
 
-不會，這絕無可能，因為ASF（不同於Idle Master或SAM）不會以任何方式干擾Steam用戶端或其程序。 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
+No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
 
 ---
 

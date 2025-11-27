@@ -202,9 +202,9 @@ No entanto, **há** uma diferença, que pode ser notada, pois dependendo de como
 
 ### Posso jogar algum jogo enquanto o ASF estiver coletando?
 
-**Não**. Diferentemente do IM, o ASF tem um cliente independente do Steam embutido, e a Rede Steam só permite **um cliente Steam por vez** jogando um jogo. No entanto você pode desconectar o ASF sempre que quiser apenas iniciando um jogo (e clicando em "OK" quando perguntado se a Rede Steam deve desconectar o outro Cliente) - O ASF então vai esperar pacientemente até que você termine o jogo, e retomará o processo após isso. Como alternativa, você pode jogar no modo off-line sempre que quiser, se isso for satisfatório para você.
+**Não**. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. No entanto você pode desconectar o ASF sempre que quiser apenas iniciando um jogo (e clicando em "OK" quando perguntado se a Rede Steam deve desconectar o outro Cliente) - O ASF então vai esperar pacientemente até que você termine o jogo, e retomará o processo após isso. Como alternativa, você pode jogar no modo off-line sempre que quiser, se isso for satisfatório para você.
 
-Tenha em mente que a taxa de coleta de cartas quando se joga múltiplos jogos é próxima a 0, portanto não há benefícios diretos em existir essa possibilidade como no IM, enquanto há boas razões de não interferir com outros jogos em execução no ASF, o que pode ser importante, por exemplo, por causa do VAC.
+Tenha em mente que a taxa de coleta de cartas quando se joga vários jogos é próxima a zero, Portanto, não há benefícios directos de ser capaz de fazer isso com outros instrumentos, enquanto há fortes benefícios de não interferir com outros jogos lançados com o ASF, o que é crucial. . VAC-wise.
 
 ---
 
@@ -214,7 +214,7 @@ Tenha em mente que a taxa de coleta de cartas quando se joga múltiplos jogos é
 
 ### Posso ser banido pelo VAC por isso?
 
-Não, isso não é possível porque o ASF (diferente do Idle Master ou SAM) não interfere com o cliente Steam nem com os seus processos. É fisicamente impossível tomar um banimento VAC por usar o ASF, mesmo jogando em servidores seguros enquanto o ASF estiver rodando - isso porque **o ASF nem mesmo precisa que o cliente Steam esteja instalado** para funcionar corretamente. O ASF é um dos únicos programas de coleta que pode garantir ser livre de banimento VAC.
+Não, não é possível porque o ASF (diferente de outras ferramentas, como Idle Master ou SAM) não interfere em nenhuma maneira com o cliente Steam nem com seus processos. É fisicamente impossível tomar um banimento VAC por usar o ASF, mesmo jogando em servidores seguros enquanto o ASF estiver rodando - isso porque **o ASF nem mesmo precisa que o cliente Steam esteja instalado** para funcionar corretamente. O ASF é um dos únicos programas de coleta que pode garantir ser livre de banimento VAC.
 
 ---
 

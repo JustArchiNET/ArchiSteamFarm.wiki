@@ -202,9 +202,9 @@ Tuttavia, c'è **è** una differenza, e si può chiaramente notare che, a second
 
 ### Posso giocare un gioco mentre ASF è agricolo?
 
-**No**. ASF a differenza di IM ha un client di Steam indipendente incluso, e la rete di Steam consente solo a **un client di Steam alla volta** di giocare a un gioco. Puoi comunque disconnettere ASF ogni volta che ti piace avviando una partita (e facendo clic su "OK" quando ti viene chiesto se la rete Steam dovrebbe disconnettere un altro client) - ASF aspetterà pazientemente fino a quando non hai finito di giocare, e riprendere il processo in seguito. In alternativa, puoi ancora giocare in modalità offline ogni volta che vuoi, se questo è soddisfacente per te.
+**No**. ASF, a differenza di alcuni altri strumenti che si integrano con il tuo client Steam, ha la sua implementazione indipendente di quel client incluso, e la rete Steam consente a un solo client di Steam **alla volta** di giocare a un gioco. Puoi comunque disconnettere ASF ogni volta che ti piace avviando una partita (e facendo clic su "OK" quando ti viene chiesto se la rete Steam dovrebbe disconnettere un altro client) - ASF aspetterà pazientemente fino a quando non hai finito di giocare, e riprendere il processo in seguito. In alternativa, puoi ancora giocare in modalità offline ogni volta che vuoi, se questo è soddisfacente per te.
 
-Tenete a mente che il tasso di caduta delle carte quando si giocano più partite è comunque vicino a 0, non vi sono quindi vantaggi diretti derivanti dalla possibilità di farlo con il GI, mentre ci sono forti vantaggi di non interferire con altri giochi lanciati con ASF, che è cruciale e. . VAC-wise.
+Tenete a mente che il tasso di caduta delle carte quando si giocano più partite è comunque vicino a zero, non vi sono quindi vantaggi diretti da poter farlo con altri strumenti, mentre ci sono forti vantaggi di non interferire con altri giochi lanciati con ASF, che è cruciale e. . VAC-wise.
 
 ---
 
@@ -214,7 +214,7 @@ Tenete a mente che il tasso di caduta delle carte quando si giocano più partite
 
 ### Posso ottenere il divieto VAC per l'utilizzo di questo?
 
-No, non è possibile perché ASF (a differenza di Idle Master o SAM) non interferisce in alcun modo con il client di vapore né con i suoi processi. È fisicamente impossibile ottenere il divieto VAC per l'utilizzo di ASF, anche durante la riproduzione su server protetti mentre ASF è in esecuzione - questo è perché **ASF non richiede nemmeno che Steam Client sia installato a tutti** per funzionare correttamente. ASF è uno dei pochi programmi agricoli che attualmente possono garantire di essere VAC-free.
+No, non è possibile perché ASF (a differenza di alcuni altri strumenti, come Idle Master o SAM) non interferisce in alcun modo con il client di vapore né con i suoi processi. È fisicamente impossibile ottenere il divieto VAC per l'utilizzo di ASF, anche durante la riproduzione su server protetti mentre ASF è in esecuzione - questo è perché **ASF non richiede nemmeno che Steam Client sia installato a tutti** per funzionare correttamente. ASF è uno dei pochi programmi agricoli che attualmente possono garantire di essere VAC-free.
 
 ---
 
