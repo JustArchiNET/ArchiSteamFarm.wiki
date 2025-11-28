@@ -31,7 +31,7 @@ ASF會從您的ASF資料夾中的&#8203;`plugins`&#8203;資料夾載入外掛程
 
 ## 自動更新
 
-ASF has built-in mechanism for plugins auto-updates. For that feature to work, first of all, your plugin of choice needs to **[support](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** that mechanism. If you've loaded a plugin that supports auto-updates, ASF will state it in the log appropriately during plugin initialization, such as "plugin has been disabled from automatic updates" or "plugin has been registered and enabled for automatic updates".
+ASF擁有內建的外掛程式自動更新機制。 要讓此功能發揮作用，首先，您的外掛程式需要&#8203;**[支援](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-zh-TW#自動更新)**&#8203;這項機制。 If you've loaded a plugin that supports auto-updates, ASF will state it in the log appropriately during plugin initialization, such as "plugin has been disabled from automatic updates" or "plugin has been registered and enabled for automatic updates".
 
 By default, automatic updates for custom plugins are **disabled**, due to security reasons. You can configure automatic updates in the config by using **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** and/or **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)**, we recommend to read description of those config properties for more info. It's also nice to note that, like with ASF updates, you can decide to keep automatic updates disabled, and then update on as-needed, manual basis, by issuing `updateplugins` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
 

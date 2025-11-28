@@ -29,7 +29,8 @@ Om du gjorde allt på rätt sätt kommer din `csproj` att likna nedan:
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Eftersom du laddar plugin in i ASF-processen, som redan inkluderar detta beroende, IncludeAssets="compile" låter dig utelämna det från den slutliga utmatningen -->
+    <! - Eftersom du laddar plugin in i ASF-processen, som redan innehåller dessa beroenden, IncludeAssets="compile" låter dig utelämna dem från den slutliga utmatningen -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 

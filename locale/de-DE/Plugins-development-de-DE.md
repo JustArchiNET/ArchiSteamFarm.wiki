@@ -29,11 +29,12 @@ Wenn Sie alles richtig gemacht haben, wird Ihr `csproj` ähnlich wie unten ausse
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Da Sie das Plugin in den ASF-Prozess laden, der diese Abhängigkeit bereits beinhaltet, IncludeAssets="compile" erlaubt es Ihnen, es von der endgültigen Ausgabe wegzulassen -->
+    <! - Da Sie das Plugin in den ASF-Prozess laden, der diese Abhängigkeiten bereits beinhaltet, IncludeAssets="compile" erlaubt es Ihnen, sie von der endgültigen Ausgabe wegzulassen -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
-  </ItemGroup>
+  </ItemGroup></ItemGroup>
 
-  <ItemGroup><ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
     <! - Wenn Sie mit heruntergeladener DLL Binärdatei erstellen, verwenden Sie dies anstelle von <ProjectReference> oben -->

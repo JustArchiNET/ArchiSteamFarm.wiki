@@ -29,14 +29,15 @@ Jos teit kaiken kunnolla, `csproj` on samanlainen kuin alla:
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Koska lataat plugin ASF prosessi, joka jo sisältää tämän riippuvuuden, IncludeAssets="compile" sallii sinun jättää sen lopullisesta tulostuksesta -->
+    <! - Koska lataat liitännäisen ASF-prosessiin, joka sisältää jo nämä riippuvuudet, IncludeAssets="compile" avulla voit jättää ne lopullisesta tulostuksesta -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <! - Jos rakennus on ladattu DLL binaarilla, käytä tätä sen sijaan <ProjectReference> yläpuolella -->
+    <! - Jos rakennus ladatulla DLL binaarilla, käytä tätä sen sijaan <ProjectReference> yläpuolella -->
     <! - <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>

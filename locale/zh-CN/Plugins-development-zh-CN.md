@@ -29,14 +29,15 @@ ASF 支持在运行时加载自定义插件。 插件允许您自定义 ASF 行�
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 由于您将插件加载到 ASF 进程中，而 ASF 进程已经包含此依赖项，因此使用 IncludeAssets="compile" 从最终输出中省略它 -->
+    <!-- Since you're loading plugin into the ASF process, which already includes those dependencies, IncludeAssets="compile" allows you to omit them from the final output -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- 如果要使用下载的 DLL 二进制文件构建，使用此设置代替上面的 <ProjectReference> 标签 -->
+    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>

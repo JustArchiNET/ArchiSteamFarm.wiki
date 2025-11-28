@@ -29,14 +29,15 @@ Hvis du gjorde alt ordentlig, vil din `csproj` være lik nedenfor:
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Siden du laster inn plugin i ASF-prosessen, som allerede omfatter denne avhengigheten, IncludeAssets="kompilere" lar deg utelate fra den endelige utgangen -->
+    <! - Siden du laster inn plugin i ASF-prosessen, som allerede omfatter disse avhengighetene, IncludeAssets="kompilere" lar deg utelate dem fra den endelige utgangen -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <! - Hvis en bygning med nedlastet DLL-binær, bruk dette i stedet for <ProjectReference> over -->
+    <! -Hvis en bygning med nedlastet DLL-binær, bruk dette istedet for <ProjectReference> over -->
     <! - <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>

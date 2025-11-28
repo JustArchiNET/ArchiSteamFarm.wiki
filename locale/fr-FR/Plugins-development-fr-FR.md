@@ -29,8 +29,9 @@ Si vous avez tout fait correctement, votre `csproj` sera similaire à ce qui sui
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Puisque vous chargez le plugin dans le processus ASF, qui inclut déjà cette dépendance, IncludeAssets="compile" vous permet de l'omettre de la sortie finale -->
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" /><PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <! - Puisque vous chargez le plugin dans le processus ASF, qui inclut déjà ces dépendances, IncludeAssets="compile" vous permet de les omettre de la sortie finale -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" /><PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>

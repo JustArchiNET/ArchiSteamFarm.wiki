@@ -29,14 +29,15 @@ ASF支援可在執行期間載入的自訂外掛程式。 外掛程式使您能�
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 您正在載入外掛程式至 ASF 程序中，由於其已包含了相依套件，請 IncludeAssets="compile" 來允許在輸出中略過它 -->
+    <!-- Since you're loading plugin into the ASF process, which already includes those dependencies, IncludeAssets="compile" allows you to omit them from the final output -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- 若使用下載的 DLL 二進制檔案進行組建，請使用上述的 <ProjectReference> -->
+    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>

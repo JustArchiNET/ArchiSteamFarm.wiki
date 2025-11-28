@@ -109,7 +109,7 @@ docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull a
 若您決定使用&#8203;`--user`&#8203;旗標，您需要將所有ASF檔案的擁有者從預設的&#8203;`1000`&#8203;改成您新增的使用者。 您可以使用下列命令變更：
 
 ```shell
-# Execute only if you're not using ASF_UID
+# 只有在您並未使用 ASF_UID 的時候才要執行
 docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
@@ -214,7 +214,7 @@ docker run -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -v /home/archi/ASF/config:/
 }
 ```
 
-You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+您可以使用下列&#8203;`docker compose`&#8203;設定，來達成與上述&#8203;`docker run`&#8203;指令一樣的效果：
 
 ```yaml
 version: "3.8"
@@ -231,7 +231,7 @@ services:
       - /home/archi/ASF/plugins:/app/plugins
 ```
 
-From things other than we already discussed above, we've added `--restart unless-stopped` to both examples above in order to start this container automatically after restart of your machine. Feel free to remove/change it to suit your needs.
+除了上述已討論的情形以外，我們還在這兩個範例中加入了&#8203;`--restart unless-stopped`&#8203;，以便在您的設備重新啟動後自動啟動這個容器。 您可以依據需求自行刪除或修改它。
 
 ---
 

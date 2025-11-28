@@ -29,7 +29,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <! - Από τη στιγμή που φορτώνετε plugin στη διαδικασία ASF, η οποία περιλαμβάνει ήδη αυτή την εξάρτηση, ΣυμπεριλήψειςAssets="compile" σας επιτρέπει να το παραλείψετε από την τελική έξοδο -->
+    <! - Από τη στιγμή που φορτώνετε plugin στη διαδικασία ASF, η οποία περιλαμβάνει ήδη αυτές τις εξαρτήσεις, ΣυμπεριλήψειςAssets="compile" σας επιτρέπει να τα παραλείψετε από την τελική έξοδο -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
   </ItemGroup>
 
