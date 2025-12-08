@@ -169,7 +169,7 @@ Simply stop ASF and remove associated `BotName.db` of the bot with linked ASF 2F
 
 ### I'm using joint authenticator, can I move my app to another phone?
 
-**No**. What steam states a "moving" or "transfering" authenticator, is actually equal to invalidating and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
+**No**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
 
 The recommended way is to remove your authenticator entirely and use the joint authenticator method again on the new phone. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
 
