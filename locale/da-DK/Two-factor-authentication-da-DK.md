@@ -167,6 +167,12 @@ Stop ASF og fjern tilknyttede `BotName.db` af botten med linket ASF 2FA, du vil 
 
 **Nr.**. Gør dette vil ugyldiggøre de tidligere importerede legitimationsoplysninger, og din ASF 2FA vil stoppe med at fungere (ved at generere koder ikke længere bliver accepteret af Steam). Først beslutte, hvor du vil have din oprindelige eller tredjeparts autentificering placeret, og derefter importere det som ASF 2FA.
 
+### Jeg bruger fælles autentificering, kan jeg flytte min app til en anden telefon?
+
+**Nr.**. Hvad damp hedder som "flytning" eller "overførsel" autentificering, er faktisk lig med at ugyldiggøre den gamle og tildele en ny, i et trin. Dette giver dig mulighed for at springe f.eks. en vis overdreven nedkøling i forhold til at gøre disse to trin uafhængigt, for så vidt angår ASF dette ugyldiggør faktisk de legitimationsoplysninger, du tidligere har genereret i ASF, hvilket gør hele ASF 2FA-modulet ikke-operativt.
+
+Den anbefalede måde er at fjerne din autentificering helt på den gamle telefon og bruge den fælles autentificeringsmetode igen på den nye telefon. Hvis du allerede har flyttet din autentificering, så er gamle ASF 2FA-legitimationsoplysninger allerede ugyldige, så det eneste tilbage nu fjerner din "flyttede" autentificering, og forbinder en ny med den fælles autentificeringsmetode igen.
+
 ### Bruger du ASF 2FA bedre end tredjeparts autentificering indstillet til at acceptere alle bekræftelser?
 
 **Ja**på flere måder. Første og vigtigste - ved hjælp af ASF 2FA **væsentligt** øger din sikkerhed, da ASF 2FA-modul sikrer, at ASF kun automatisk accepterer sine egne bekræftelser så selv hvis angriber anmoder om en handel, der er skadelig, ASF 2FA vil **ikke** acceptere en sådan handel, da den ikke blev genereret af ASF. Ud over sikkerhed del, ved hjælp af ASF 2FA også bringer ydeevne / optimering fordele, som ASF 2FA henter og accepterer bekræftelser umiddelbart efter de er genereret, og kun derefter, i modsætning til ineffektiv meningsmåling for bekræftelser hver X minutter, som opnås ved andre løsninger. Der er ingen grund til at bruge tredjeparts autentificering over ASF 2FA, hvis du planlægger at automatisere bekræftelser genereret af ASF - det er præcis, hvad ASF 2FA er for, og at bruge det ikke er i strid med dig bekræfter alt andet i autentificering efter eget valg. Vi anbefaler kraftigt at bruge ASF 2FA til hele ASF aktivitet.

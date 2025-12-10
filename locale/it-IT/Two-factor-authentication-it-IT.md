@@ -167,6 +167,12 @@ Basta fermare ASF e rimuovere associati `BotName.db` del bot con ASF 2FA collega
 
 **No**. In questo modo verranno invalidate le credenziali precedentemente importate e la tua ASF 2FA cesserà di funzionare (generando codici non più accettati da Steam). In primo luogo decidere dove si desidera avere il vostro originale o autenticatore di terze parti trovato, quindi importarlo come ASF 2FA.
 
+### Sto usando l'autenticatore congiunto, posso spostare la mia app su un altro telefono?
+
+**No**. Quello che il vapore afferma come autenticatore "in movimento" o "in trasferimento", è in realtà uguale a invalidare il vecchio e assegnarne uno nuovo, in un solo passo. Questo ti permette di saltare ad es. un eccesso di raffreddamento rispetto a queste due fasi in modo indipendente, tuttavia, per quanto riguarda la ASF, questo in realtà annulla le credenziali che hai precedentemente generato in ASF, rendendo l'intero modulo ASF 2FA non operativo.
+
+Il modo consigliato è quello di rimuovere il vostro autenticatore interamente sul vecchio telefono e utilizzare nuovamente il metodo di autenticazione congiunta sul nuovo telefono. Se hai già spostato l'autenticatore, le vecchie credenziali ASF 2FA sono già invalidate, quindi l'unica cosa rimasta ora è rimuovere l'autenticatore "spostato" e collegarne uno nuovo utilizzando nuovamente il metodo dell'autenticatore congiunto.
+
 ### Usare ASF 2FA è meglio di un autenticatore di terze parti impostato per accettare tutte le conferme?
 
 **Sì**, in diversi modi. Il primo e più importante - usando ASF 2FA **significativamente** aumenta la tua sicurezza, poiché il modulo ASF 2FA assicura che ASF accetti automaticamente solo le proprie conferme, quindi anche se l'attaccante richiede un commercio che è dannoso, ASF 2FA **non** accetta tale commercio, in quanto non è stato generato da ASF. Oltre alla parte di sicurezza, l'uso di ASF 2FA porta anche benefici di prestazioni/ottimizzazione, come ASF 2FA recupera e accetta conferme immediatamente dopo la loro generazione, e solo allora, a differenza dei sondaggi inefficienti per le conferme ogni X minuti che si ottengono con altre soluzioni. Non c'è motivo di utilizzare l'autenticatore di terze parti su ASF 2FA, se si prevede di automatizzare le conferme generate da ASF - questo è esattamente ciò che ASF 2FA è, e usarlo non è in conflitto con voi confermando tutto il resto in autenticatore di vostra scelta. Si consiglia vivamente di utilizzare ASF 2FA per l'intera attività di ASF.

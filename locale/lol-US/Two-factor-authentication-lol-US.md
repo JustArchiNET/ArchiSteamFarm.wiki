@@ -167,6 +167,12 @@ SIMPLY STOP ASF AN REMOOV ASSOCIATD `BotName.db` OV TEH BOT WIF LINKD ASF 2FA U 
 
 **NO**. DOIN SO WILL INVALIDATE TEH PREVIOUSLY IMPORTD CREDENTIALS AN UR ASF 2FA WILL STOP FUNCSHUNIN (BY GENERATIN CODEZ NO LONGR BEAN ACCEPTD BY STEAM). FIRSTLY DECIDE WER U WANTS 2 HAS UR ORIGINAL OR THIRD-PARTY AUTHENTICATOR LOCATD, DEN IMPORT IT AS ASF 2FA.
 
+### I'm using joint authenticator, can I move my app to another phone?
+
+**No**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating the old one and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
+
+The recommended way is to remove your authenticator entirely on the old phone and use the joint authenticator method again on the new phone. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
+
 ### IZ USIN ASF 2FA BETTR THAN THIRD-PARTY AUTHENTICATOR SET 2 ACCEPT ALL CONFIRMASHUNS?
 
 **YEZ**, IN SEVERAL WAYS. FURST AN MOST IMPORTANT WAN - USIN ASF 2FA **SIGNIFICANTLY** INCREASEZ UR SECURITY, AS ASF 2FA MODULE ENSUREZ DAT ASF WILL ONLY ACCEPT AUTOMATICALLY ITZ OWN CONFIRMASHUNS, SO EVEN IF ATTACKR DOEZ REQUEST TRADE DAT IZ HARMFUL, ASF 2FA WILL **NOT** ACCEPT SUCH TRADE, AS IT WUZ NOT GENERATD BY ASF. IN ADDISHUN 2 SECURITY PART, USIN ASF 2FA ALSO BRINGS PERFORMANCE/OPTIMIZASHUN BENEFITS, AS ASF 2FA FETCHEZ AN ACCEPTS CONFIRMASHUNS IMMEDIATELY AFTR THEYRE GENERATD, AN ONLY DEN, AS OPPOSD 2 INEFFICIENT POLLIN 4 CONFIRMASHUNS EACH X MINUTEZ WHICH IZ ACHIEVD BY OTHR SOLUSHUNS. THAR IZ NO REASON 2 USE THIRD-PARTY AUTHENTICATOR OVAR ASF 2FA, IF U PLAN ON AUTOMATIN CONFIRMASHUNS GENERATD BY ASF - THAZ EGSAKTLY WUT ASF 2FA IZ 4, AN USIN IT DOEZ NOT CONFLICT WIF U CONFIRMIN EVRYTHIN ELSE IN AUTHENTICATOR OV UR CHOICE. WE STRONGLY RECOMMEND 2 USE ASF 2FA 4 ENTIRE ASF ACTIVITY.
