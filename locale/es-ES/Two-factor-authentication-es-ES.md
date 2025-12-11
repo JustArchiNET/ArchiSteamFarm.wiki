@@ -167,11 +167,11 @@ Simplemente cierra ASF y elimina el archivo `BotName.db` del bot con ASF 2FA que
 
 **No**. Hacerlo invalidará las credenciales previamente importadas y tu ASF 2FA dejará de funcionar (generando códigos que ya no sean aceptados por Steam). Primero decide dónde quieres tener ubicado tu autenticador original o de terceros, luego impórtalo como ASF 2FA.
 
-### Estoy usando el autenticación conjunto, ¿puedo mover mi aplicación a otro teléfono?
+### Estoy usando el autenticador conjunto, ¿puedo mover mi aplicación a otro teléfono?
 
-**No**. ¿Qué estados de vapor como "mover" o "transferir" el autenticador, es realmente igual a invalidar al viejo y asignar uno nuevo, en un solo paso. Esto le permite omitir p.ej. algún tiempo de enfriamiento excesivo en comparación con estos dos pasos independientemente, sin embargo, en lo que se refiere a ASF. esto realmente invalida las credenciales que has generado previamente en ASF, haciendo que todo el módulo de ASF 2FA no sea operativo.
+**NO**. Lo que Steam indica como "mover" o "transferir" el autenticador, realmente equivale a invalidar el anterior y asignar uno nuevo, en un solo paso. Esto te permite omitir, por ejemplo, algunos tiempos de espera excesivos al hacer esos dos pasos independientemente, sin embargo, en lo que se refiere a ASF, esto realmente invalida las credenciales previamente generadas en ASF, volviendo no operativo todo el módulo ASF 2FA.
 
-La forma recomendada es eliminar su autentificador completamente en el teléfono antiguo y utilizar el método de autenticación conjunta de nuevo en el nuevo teléfono. Si ya has movido tu autenticador, entonces las antiguas credenciales de ASF 2FA ya están invalidadas, por lo que lo único que queda ahora es eliminar su autenticador "movido" y enlazar uno nuevo utilizando de nuevo el método de autenticación conjunta.
+La forma recomendada es eliminar tu autenticador en el teléfono anterior y utilizar el método de autenticador conjunto otra vez en el teléfono nuevo. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
 
 ### ¿Usar ASF 2FA es mejor que un autenticador de terceros configurado para aceptar todas las confirmaciones?
 

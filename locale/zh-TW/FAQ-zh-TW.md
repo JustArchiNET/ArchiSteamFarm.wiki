@@ -50,7 +50,7 @@ ASF使用您提供的憑證，透過我們內建的自訂Steam用戶端來登入
 
 ### 我必須輸入我的帳號憑證嗎？
 
-**是的**&#8203;。 ASF與Steam官方用戶端相同，需要您的帳號憑證，因為它使用了相同的方法來與Steam網路交互。 This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). 這樣，您的資訊就不會儲存在任何地方，但在這種情形下，如果沒有您的協助，ASF將會無法自動啟動。 ASF也提供了幾種方式來增加您的&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;，因此若您是進階使用者，可以閱讀該部分的Wiki。 若您只是一般使用者，且您不想要在ASF設定檔中留下您的帳號憑證，則不需要這樣做，並在ASF要求這些資訊時輸入它們。
+**是的**&#8203;。 ASF與Steam官方用戶端相同，需要您的帳號憑證，因為它使用了相同的方法來與Steam網路交互。 但這並不代表您就必須將帳號憑證放在ASF設定檔中，可以在&#8203;SteamLogin&#8203;及／或&#8203;`SteamPassword`&#8203;屬性保留空值，並在每次執行ASF時輸入所需的資訊（及其他相關的登入憑證，請參閱組態設定章節）。 這樣，您的資訊就不會儲存在任何地方，但在這種情形下，如果沒有您的協助，ASF將會無法自動啟動。 ASF也提供了幾種方式來增加您的&#8203;**[安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-TW)**&#8203;，因此若您是進階使用者，可以閱讀該部分的Wiki。 若您只是一般使用者，且您不想要在ASF設定檔中留下您的帳號憑證，則不需要這樣做，並在ASF要求這些資訊時輸入它們。
 
 請注意，ASF作為一個個人使用的工具，您的憑證永遠不會離開您的電腦。 您也不應主動將憑證分享給任何人，因為這會違反&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;⸺一份沒人記得但卻非常重要的規定。 您的詳細資料不會被傳送至我們的伺服器或第三方中，只會直接傳送至Valve營運的Steam伺服器中。 不論您是否將憑證放在設定檔中，我們都無從得知您的憑證，亦無法幫您恢復。
 
@@ -202,9 +202,9 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。 
 
 ### 我可以在 ASF 掛卡時玩遊戲嗎？
 
-**不能**&#8203;。 ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. 但您可以透過像啟動遊戲等行為來中斷ASF的連線（若Steam詢問您是否要中斷其他連線階段，請點擊「繼續」）⸺ASF將會耐心等待您玩完，並在此之後繼續掛卡。 或您願意的話，也可以在離線模式下遊玩。
+**不能**&#8203;。 與整合Steam用戶端的其他工具不同，ASF有獨立的用戶端實作，此外，Steam網路也只允許&#8203;**一次一個Steam用戶端**&#8203;玩遊戲。 但您可以透過像啟動遊戲等行為來中斷ASF的連線（若Steam詢問您是否要中斷其他連線階段，請點擊「繼續」）⸺ASF將會耐心等待您玩完，並在此之後繼續掛卡。 或您願意的話，也可以在離線模式下遊玩。
 
-Keep in mind that cards drop rate when playing multiple games is close to zero anyway, therefore there are no direct benefits from being able to do that with some other tools, while there are strong benefits of no interfering with other games launched with ASF, which is crucial e.g. VAC-wise.
+請注意，同時遊玩多個遊戲，會使掉卡速率掉至0，因此其他工具在這個功能上沒有辦法提供任何優點，但若您使用ASF，就不會干擾您其他的遊戲，這對於VAC來說非常重要。
 
 ---
 
@@ -214,7 +214,7 @@ Keep in mind that cards drop rate when playing multiple games is close to zero a
 
 ### 我會因為使用這個被 VAC 封鎖嗎？
 
-No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
+不會，這絕無可能，因為ASF（不同於其他工具，例如Idle Master或SAM）不會以任何方式干擾Steam用戶端或其程序。 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
 
 ---
 
