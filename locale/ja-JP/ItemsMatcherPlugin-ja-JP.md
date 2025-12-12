@@ -74,11 +74,11 @@ ASFは、2015年10月のプロジェクトの開始時に設立されたオー�
 
 非常に長い間、 `MatchActively` 機能はASFコアの一部であり、誰でも使用できるようになっていました。 2022年10月、Steamの背後にあるValve社。 他のボットの在庫を取得することに非常に厳しいレート制限があります - これは以前の機能が完全に壊れています この問題を解決する可能性はありません そのため、機能が完全に消滅し、固定される可能性もなくなったことから。 時代遅れとしてASFコアから取り除かなければなりませんでした
 
-`MatchActively` は、アクティブなカードマッチング機能でASFをさらに強化する公式の `ItemsMatcher` プラグインの一部として復活させました。 Resurrecting `MatchActively` feature required from us **extraordinary amount of work** to create ASF backend, entirely new service hosted on a server, with more than a hundred of paid proxies attached for resolving inventories, all exclusively to allow ASF clients to make use of `MatchActively` like before. 仕事の量のために、 私たち(ドメイン、サーバー、プロキシ)が毎月支払う必要がある無料のリソースだけでなく、 スポンサーにこの機能を提供することにしました 月単位でASFプロジェクトを支援している人々は、そのおかげで有料のリソースを利用できるようになりました。
+`マッチアクティブ` は、アクティブなカードマッチング機能でASFをさらに強化する公式の `ItemsMatcher` プラグインの一部として復活させました 完全に改良されたコンセプトに基づいています Resurrecting `MatchActively` feature required from us **extraordinary amount of work** to create ASF backend, entirely new service hosted on a server, with more than a hundred of paid proxies attached for resolving inventories, all exclusively to allow ASF clients to make use of `MatchActively` like before. 仕事の量のために、 私たち(ドメイン、サーバー、プロキシ)が毎月支払う必要がある無料のリソースだけでなく、 スポンサーにこの機能を提供することにしました 月単位でASFプロジェクトを支援している人々は、そのおかげで有料のリソースを利用できるようになりました。
 
 私たちの目標はそれから利益を得ることではなく、むしろそれから利益を得ることです。 このオプションを提供することで独占的にリンクされている **月額費用** をカバーします - そのため、基本的には何も提供していません。 1ヶ月に数百ドルは自分のポケットから払えないから少し請求しなければなりません 利用できるようにするためです 私たちは価格について議論する立場にあるわけではありませんが、それらのコストを私たちに押し付けたバルブです。 そしてそのような機能は全く利用できません もちろん理由を問わず我々のプラグインを使うのは正当化できない
 
-いずれにせよ、我々は `マッチアクティブ` が全員のためではないことを理解している。 無料で提供できない理由を理解していただければ幸いです
+いずれにせよ、我々は `マッチアクティブ` が全員のためではないことを理解している。 無料で提供できない理由を理解していただければ幸いです 誰もこの機能のコストをカバーすることに興味がなかった場合、それは簡単には存在しません。 誰も維持したくない月額費用の削減を余儀なくされます
 
 ---
 

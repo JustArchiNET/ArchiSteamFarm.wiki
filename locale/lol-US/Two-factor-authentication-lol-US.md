@@ -167,11 +167,11 @@ SIMPLY STOP ASF AN REMOOV ASSOCIATD `BotName.db` OV TEH BOT WIF LINKD ASF 2FA U 
 
 **NO**. DOIN SO WILL INVALIDATE TEH PREVIOUSLY IMPORTD CREDENTIALS AN UR ASF 2FA WILL STOP FUNCSHUNIN (BY GENERATIN CODEZ NO LONGR BEAN ACCEPTD BY STEAM). FIRSTLY DECIDE WER U WANTS 2 HAS UR ORIGINAL OR THIRD-PARTY AUTHENTICATOR LOCATD, DEN IMPORT IT AS ASF 2FA.
 
-### I'm using joint authenticator, can I move my app to another phone?
+### IM USIN JOINT AUTHENTICATOR, I CAN MOOV MAH APP 2 ANOTHR FONE?
 
-**No**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating the old one and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
+**NO**. WUT STEAM STATEZ AS "MOVIN" OR "TRANZFERIN" AUTHENTICATOR, IZ AKSHULLY EQUAL 2 INVALIDATIN TEH OLD WAN AN ASSIGNIN NEW WAN, IN WAN STEP. DIS ALLOWS U 2 SKIP E.G. SUM EXCESIV COOLDOWN COMPARD 2 DOIN DOSE 2 STEPS INDEPENDENTLY, HOWEVR, AS FAR AS ASF IZ CONCERND, DIS AKSHULLY INVALIDATEZ TEH CREDENTIALS UVE PREVIOUSLY GENERATD IN ASF, MAKIN TEH WHOLE ASF 2FA MODULE NON-OPERATIV.
 
-The recommended way is to remove your authenticator entirely on the old phone and use the joint authenticator method again on the new phone. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
+TEH RECOMMENDD WAI IZ 2 REMOOV UR AUTHENTICATOR ENTIRELY ON TEH OLD FONE AN USE TEH JOINT AUTHENTICATOR METHOD AGAIN ON TEH NEW FONE. IF UVE ALREADY MOVD UR AUTHENTICATOR, DEN OLD ASF 2FA CREDENTIALS R ALREADY INVALIDATD, SO TEH ONLY TING LEFT NAO IZ REMOVIN UR "MOVD" AUTHENTICATOR, AN LINKIN NEW WAN USIN TEH JOINT AUTHENTICATOR METHOD AGAIN.
 
 ### IZ USIN ASF 2FA BETTR THAN THIRD-PARTY AUTHENTICATOR SET 2 ACCEPT ALL CONFIRMASHUNS?
 

@@ -214,7 +214,7 @@ DIS ASSUMEZ DAT ULL USE SINGLE ASF CONTAINR, WIF ALL ASF CONFIG FILEZ IN `/home/
 }
 ```
 
-You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+U CAN ACHIEVE TEH SAME EFFECT OV `docker run` COMMAND ABOOV BY USIN TEH FOLLOWIN `docker compose` CONFIG:
 
 ```yaml
 version: "3.8"
@@ -231,7 +231,7 @@ services:
       - /home/archi/ASF/plugins:/app/plugins
 ```
 
-From things other than we already discussed above, we've added `--restart unless-stopped` to both examples above in order to start this container automatically after restart of your machine. Feel free to remove/change it to suit your needs.
+FRUM THINGS OTHR THAN WE ALREADY DISCUSD ABOOV, WEVE ADDD `--restart unless-stopped` 2 BOTH EXAMPLEZ ABOOV IN ORDR 2 START DIS CONTAINR AUTOMATICALLY AFTR RESTART OV UR MACHINE. FEELZ FREE 2 REMOOV/CHANGE IT 2 SUIT UR NEEDZ.
 
 ---
 
