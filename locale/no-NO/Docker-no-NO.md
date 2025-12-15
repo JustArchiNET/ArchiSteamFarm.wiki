@@ -158,7 +158,7 @@ docker kjør -den -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate"
 
 Dette vil sørge for at `--cryptkey` -argumentet for at ASF-prosessen skal kjøres i beholderen for dokker i tillegg til andre mål. Hvis du er avansert bruker, kan du selvfølgelig også endre `ENTRYPOINT` eller legge til `CMD` og sende dine egendefinerte argumenter selv.
 
-Med mindre du ønsker å legge inn egendefinert krypteringsnøkkel eller andre avanserte alternativer, vanligvis ikke du trenger å inkludere noen spesielle miljøvariabler, siden løsningsbeholderne våre allerede er konfigurert til å kjøre med et sane forventede standardalternativer for `--ingen omstart` `--system-påkrevd`, så disse flaggene trenger ikke angis eksplisitt i `ASF_ARGS`.
+Med mindre du ønsker å legge inn egendefinert krypteringsnøkkel eller andre avanserte alternativer, vanligvis ikke du trenger å inkludere noen spesielle miljøvariabler, siden løsningsbeholderne våre allerede er konfigurert til å kjøre med et san forventet standardalternativ for `--ingen omstart`, slik at flagget ikke må angis eksplisitt i `ASF_ARGS`.
 
 ---
 

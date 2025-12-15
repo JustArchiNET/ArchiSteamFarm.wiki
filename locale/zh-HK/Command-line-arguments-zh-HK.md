@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 ---
 
-`--system-required`──聲明此開關將導致 ASF 嘗試通知操作系統「此進程要求系統在其存留期內處於啟動狀態並正常運行」。 當前，此開關僅對 Windows 電腦有效，只要ASF進程正在運行，它就會阻止您的系統進入睡眠模式。 This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running.
+`--system-required`──聲明此開關將導致 ASF 嘗試通知操作系統「此進程要求系統在其存留期內處於啟動狀態並正常運行」。 This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running. This feature is currently supported on Linux and Windows.
+
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+
+No special requirements on Windows, it should work out of the box.

@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=Parolam" -e "ASF_ARGS=--no-config-migrate" --nam
 
 Bu, `--cryptkey` argümanınızı ve diğer argümanları Docker konteyneri içinde çalışan ASF sürecine düzgün bir şekilde geçirecektir. Elbette, eğer ileri düzey bir kullanıcıysanız, `ENTRYPOINT`'i değiştirebilir veya `CMD` ekleyebilir ve kendi özel argümanlarınızı kendiniz geçirebilirsiniz.
 
-Özel bir şifreleme anahtarı veya diğer gelişmiş seçenekleri sağlamak istemiyorsanız, genellikle herhangi bir özel ortam değişkeni eklemenize gerek yoktur. Çünkü Docker konteynerlerimiz zaten `--no-restart` ve `--system-required` gibi mantıklı varsayılan seçeneklerle çalışacak şekilde yapılandırılmıştır, bu nedenle bu parametrelerin `ASF_ARGS` içinde açıkça belirtilmesi gerekmez.
+Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default option of `--no-restart`, so that flag does not need to be specified explicitly in `ASF_ARGS`.
 
 ---
 

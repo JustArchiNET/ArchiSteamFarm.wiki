@@ -135,4 +135,8 @@ DohaDoha:page_up: log. xt (gegenereerd)
 
 ---
 
-`--systeem-vereiste` - het opgeven van deze schakelaar zal ASF proberen het OS te ondertekenen dat het systeem gedurende zijn hele levensduur open en actief moet zijn. Momenteel heeft deze schakelaar alleen effect op Windows machines waar het uw systeem zal verbieden in slaapmodus te gaan zolang het proces loopt. Dit kan vooral handig blijken als je 's nachts op je pc of laptop kweekt omdat ASF je systeem wakker kan houden terwijl het draait.
+`--systeem-vereiste` - het opgeven van deze schakelaar zal ASF proberen het OS te ondertekenen dat het systeem gedurende zijn hele levensduur open en actief moet zijn. Dit kan vooral handig blijken als je 's nachts op je pc of laptop kweekt omdat ASF je systeem wakker kan houden terwijl het draait. Deze functie is momenteel ondersteund voor Linux en Windows.
+
+In Linux, je moet goed werken **[dbus](https://en.wikipedia.org/wiki/D-Bus)** met inlog daemon die `Inhibit()` functie ondersteunt - zowel `systemd` als `elogind` zijn bevestigd om dat te ondersteunen.
+
+Geen speciale vereisten voor Windows, het zou buiten het kader moeten werken.

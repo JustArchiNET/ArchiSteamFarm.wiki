@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 ---
 
-`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 目前這個開關只對Windows設備有效，只要程序正在執行，它就會阻止您的系統進入睡眠模式。 當您在晚上使用PC或筆電掛卡時，這將會特別有用，因為ASF會在執行時維持系統在甦醒狀態。
+`--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 當您在晚上使用PC或筆電掛卡時，這將會特別有用，因為ASF會在執行時維持系統在甦醒狀態。 This feature is currently supported on Linux and Windows.
+
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+
+No special requirements on Windows, it should work out of the box.

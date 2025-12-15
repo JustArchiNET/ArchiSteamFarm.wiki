@@ -158,7 +158,7 @@ docker rulează -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrat
 
 Acest lucru va trece în mod corespunzător argumentul `--cryptkey` pentru ca procesul ASF să fie rulat în containerul docker, precum și alte args. Desigur, dacă ești utilizator avansat, poți să modifici și `ENTRYPOINT` sau să adaugi `CMD` și să pasezi argumentele tale personale.
 
-Dacă nu doriți să furnizați cheia de criptare personalizată sau alte opțiuni avansate, de obicei nu trebuie să includeți nici o variabilă specială de mediu, ca și cum containerele noastre de andocare sunt deja configurate pentru a rula cu o super variantă implicită așteptată de `--no-restart` `--system-required`, astfel încât aceste steaguri să nu trebuiască specificate explicit în `ASF_ARGS`.
+Dacă nu doriți să furnizați cheia de criptare personalizată sau alte opțiuni avansate, de obicei nu trebuie să includeți nici o variabilă specială de mediu, ca și cum containerele noastre de andocare sunt deja configurate pentru a rula cu o opțiune implicită veche de `--no-restart`, astfel încât să nu fie necesar să fie specificat explicit în `ASF_ARGS`.
 
 ---
 

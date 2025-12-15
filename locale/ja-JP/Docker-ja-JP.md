@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" -n
 
 これはdocker container内で実行されているASFプロセスに、他の引数と同様に、あなたの `--cryptkey` 引数を適切に渡します。 もちろん、上級ユーザーであれば、 `ENTRYPOINT` を変更したり、 `CMD` を追加して、自分でカスタム引数を渡すこともできます。
 
-Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default options of `--no-restart` `--system-required`, so those flags do not need to be specified explicitly in `ASF_ARGS`.
+Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default option of `--no-restart`, so that flag does not need to be specified explicitly in `ASF_ARGS`.
 
 ---
 

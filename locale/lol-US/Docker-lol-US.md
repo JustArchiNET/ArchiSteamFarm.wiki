@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 DIS WILL PROPERLY PAS UR `--cryptkey` ARGUMENT 2 ASF PROCES BEAN RUN INSIDE DOCKR CONTAINR, AS WELL AS OTHR ARGS. OV COURSE, IF URE ADVANCD USR, DEN U CAN ALSO MODIFY `ENTRYPOINT` OR ADD `CMD` AN PAS UR CUSTOM ARGUMENTS YOURSELF.
 
-UNLES U WANTS 2 PROVIDE CUSTOM ENCRYPSHUN KEY OR OTHR ADVANCD OPSHUNS, USUALLY U DOAN NED 2 INCLUDE ANY SPESHUL ENVIRONMENT VARIABLEZ, AS R DOCKR CONTAINERS R ALREADY CONFIGURD 2 RUN WIF SANE EXPECTD DEFAULT OPSHUNS OV  `--no-restart` `--system-required`, SO DOSE FLAGS DO NOT NED 2 BE SPECIFID EXPLICITLY IN `ASF_ARGS`.
+Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default option of `--no-restart`, so that flag does not need to be specified explicitly in `ASF_ARGS`.
 
 ---
 

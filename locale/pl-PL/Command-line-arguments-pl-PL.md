@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # To samo co zm
 
 ---
 
-`--system-required` - oświadczenie, że ten przełącznik spowoduje, że ASF spróbuje podpisać system operacyjny, że proces wymaga uruchomienia systemu przez cały okres jego użytkowania. Obecnie ten przełącznik ma wpływ tylko na maszyny z systemu Windows, w przypadku których system nie będzie mógł wejść w tryb uśpienia tak długo, jak trwa ten proces. Może to być szczególnie przydatne podczas nocnego chowu na komputerze osobistym lub laptopie, ponieważ ASF będzie w stanie obudzić twój system podczas jego działania.
+`--system-required` - oświadczenie, że ten przełącznik spowoduje, że ASF spróbuje podpisać system operacyjny, że proces wymaga uruchomienia systemu przez cały okres jego użytkowania. Może to być szczególnie przydatne podczas nocnego chowu na komputerze osobistym lub laptopie, ponieważ ASF będzie w stanie obudzić twój system podczas jego działania. Ta funkcja jest obecnie obsługiwana przez Linux i Windows.
+
+Na Linuksie potrzebujesz poprawnie pracować **[dbus](https://en.wikipedia.org/wiki/D-Bus)** z demonem logowania, który obsługuje funkcję `Inhibit()` - zarówno `systemd` jak i `elogind` są potwierdzone, aby to wspierać.
+
+Nie ma specjalnych wymogów dotyczących okien i okien nie powinny być wypełniane.

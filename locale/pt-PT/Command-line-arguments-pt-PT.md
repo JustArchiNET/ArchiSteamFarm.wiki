@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Mesma como va
 
 ---
 
-`--system-required` - declarar essa opção fará com que o ASF tente sinalizar ao sistema operacional que o processo precisa que o sistema esteja ativo e rode durante toda a vida. Atualmente, essa opção só tem efeito em máquinas Windows onde o sistema proíbe que ele entre no modo de suspensão enquanto o processo estiver sendo executado. Isso pode ser especialmente útil ao coletar no seu PC ou laptop durante a noite, já que o ASF será capaz de manter seu sistema acordado enquanto está em execução.
+`--system-required` - declarar essa opção fará com que o ASF tente sinalizar ao sistema operacional que o processo precisa que o sistema esteja ativo e rode durante toda a vida. Isso pode ser especialmente útil ao coletar no seu PC ou laptop durante a noite, já que o ASF será capaz de manter seu sistema acordado enquanto está em execução. Este recurso é atualmente suportado no Linux e Windows.
+
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+
+Não há quaisquer requisitos especiais para o Windows, o sistema deve funcionar fora da caixa.

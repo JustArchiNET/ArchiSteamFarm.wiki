@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 Dette vil korrekt videregive dit `--cryptkey` argument til ASF proces der køres inde docker container, samt andre args. Selvfølgelig, hvis du er avanceret bruger, så kan du også ændre `ENTRYPOINT` eller tilføje `CMD` og videregive dine brugerdefinerede argumenter selv.
 
-Medmindre du ønsker at give brugerdefineret krypteringsnøgle eller andre avancerede indstillinger, normalt behøver du ikke at omfatte særlige miljøvariabler, da vores docker-containere allerede er konfigureret til at køre med en sane forventede standardindstillinger for `--no-genstart` `--system-required`, så disse flag ikke behøver udtrykkeligt at være angivet i `ASF_ARGS`.
+Medmindre du ønsker at give brugerdefineret krypteringsnøgle eller andre avancerede indstillinger, normalt behøver du ikke at omfatte særlige miljøvariabler, da vores docker-containere allerede er konfigureret til at køre med en sund forventet standardmulighed for `--no-genstart`, så flaget ikke behøver udtrykkeligt at være angivet i `ASF_ARGS`.
 
 ---
 

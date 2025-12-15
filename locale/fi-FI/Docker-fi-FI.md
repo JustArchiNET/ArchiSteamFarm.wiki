@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 Tämä läpäisee `--cryptkey` -parametrisi ASF-prosessiin, joka suoritetaan telakka-astiassa ja muissa kaarissa. Tietenkin, jos olet kehittynyt käyttäjä, voit myös muokata `ENTRYPOINT` tai lisätä `CMD` ja läpäistä mukautetut argumentit itse.
 
-Ellet halua tarjota mukautettua salausavainta tai muita edistyneitä vaihtoehtoja, sinun ei yleensä tarvitse sisällyttää mitään erityisiä ympäristömuuttujia, koska telakkisäiliömme on jo määritetty suorittamaan järkevä odotettu oletusasetukset `--no-restart` `--system-required`, joten näitä lippuja ei tarvitse erikseen määritellä `ASF_ARGS`.
+Ellet halua tarjota mukautettua salausavainta tai muita edistyneitä vaihtoehtoja, sinun ei yleensä tarvitse sisällyttää mitään erityisiä ympäristömuuttujia, koska meidän telakka säiliöt on jo määritetty ajaa sane odotettu oletusvaihtoehto `--no-restart`, niin , että lippua ei tarvitse erikseen mainita `ASF_ARGS`.
 
 ---
 

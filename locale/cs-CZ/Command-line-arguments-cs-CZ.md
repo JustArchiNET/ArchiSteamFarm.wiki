@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Stejné jako 
 
 ---
 
-`--system-required` - vyhlášení tohoto přepínače způsobí, že ASF zkusí signalizovat operační systém, že proces vyžaduje spuštění systému po celou dobu jeho životnosti. V současné době má tento přepínač vliv pouze na Windows, kde systém nebude moci přejít do režimu spánku tak dlouho, dokud proces běží. To se může ukázat jako zvláště užitečné při farmení na vašem počítači nebo notebooku v noci, protože ASF bude schopen udržet váš systém v režimu spánku.
+`--system-required` - vyhlášení tohoto přepínače způsobí, že ASF zkusí signalizovat operační systém, že proces vyžaduje spuštění systému po celou dobu jeho životnosti. To se může ukázat jako zvláště užitečné při farmení na vašem počítači nebo notebooku v noci, protože ASF bude schopen udržet váš systém v režimu spánku. Tato funkce je v současné době podporována na Linuxu a Windows.
+
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+
+Žádné zvláštní požadavky na systém Windows, měl by se rozpracovat z rámečku.

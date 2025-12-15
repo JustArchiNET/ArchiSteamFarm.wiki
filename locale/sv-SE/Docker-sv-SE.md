@@ -158,7 +158,7 @@ köra -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrera" --namn 
 
 Detta kommer korrekt att skicka argumentet `--cryptkey` till ASF-processen som körs inuti dockerbehållaren, liksom andra args. Självklart, om du är avancerad användare, då kan du också ändra `ENTRYPOINT` eller lägga till `CMD` och skicka dina anpassade argument själv.
 
-Om du inte vill tillhandahålla anpassad krypteringsnyckel eller andra avancerade alternativ, behöver du vanligtvis inte inkludera några speciella miljövariabler, som våra hamncontainrar redan är konfigurerade att köras med en vettig förväntad standardalternativ för `--no-restart` `--system-required`, så dessa flaggor behöver inte uttryckligen anges i `ASF_ARGS`.
+Om du inte vill tillhandahålla anpassad krypteringsnyckel eller andra avancerade alternativ, behöver du vanligtvis inte inkludera några speciella miljövariabler, eftersom våra hamncontainrar redan är konfigurerade att köras med ett förnuftigt förväntat standardalternativ för `--no-restart`, så att flaggan inte behöver anges uttryckligen i `ASF_ARGS`.
 
 ---
 

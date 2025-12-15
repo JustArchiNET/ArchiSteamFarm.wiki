@@ -165,4 +165,8 @@ ASF_PATH=/opt/DossierVoulu dotnet /opt/ASF/ArchiSteamFarm.dll # Pareil qu'avec l
 
 ---
 
---system-required</ 0> - la déclaration de ce commutateur incitera ASF à signaler au système d'exploitation que le processus nécessite que le système soit opérationnel pendant toute sa durée de vie. Actuellement, ce commutateur n'a d'effet que sur les machines Windows où il sera interdit à votre système de passer en mode veille tant que le processus est en cours d'exécution. Cela peut être prouvé particulièrement utile lorsque vous fermez sur votre PC ou votre ordinateur portable pendant la nuit, car ASF sera en mesure de garder votre système éveillé pendant son exécution.</p>
+`--system-required</ 0> - la déclaration de ce commutateur incitera ASF à signaler au système d'exploitation que le processus nécessite que le système soit opérationnel pendant toute sa durée de vie. Cela peut être prouvé particulièrement utile lorsque vous fermez sur votre PC ou votre ordinateur portable pendant la nuit, car ASF sera en mesure de garder votre système éveillé pendant son exécution. Cette fonctionnalité est actuellement prise en charge sous Linux et Windows.</p>
+
+<p spaces-before="0">Sous Linux, vous aurez besoin de fonctionner correctement <strong x-id="1"><a href="https://en.wikipedia.org/wiki/D-Bus">dbus</a></strong> avec le démon de connexion qui prend en charge la fonction <code>Inhibit()` - à la fois `systemd` et `elogind` sont confirmés pour le supporter.
+
+Pas de conditions spéciales sur Windows, il devrait fonctionner par la suite.

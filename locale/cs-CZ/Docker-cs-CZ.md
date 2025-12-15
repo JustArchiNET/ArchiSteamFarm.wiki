@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 To správně projde tvůj argument `--cryptkey` pro ASF proces běh uvnitř docker kontejneru a také pro další arge. Samozřejmě, pokud jste pokročilý uživatel, můžete také upravit `ENTRYPOINT` nebo přidat `CMD` a předat vlastní argumenty sami.
 
-Pokud nechcete poskytnout vlastní šifrovací klíč nebo jiné pokročilé možnosti, obvykle nemusíte obsahovat žádné speciální proměnné prostředí, protože naše kontejnery na docích jsou již nakonfigurovány tak, aby běžely s očekávanými nastaveními `--no-restart` `--system-required`, takže tyto vlajky nemusí být výslovně uvedeny v `ASF_ARGS`.
+Pokud nechcete poskytnout vlastní šifrovací klíč nebo jiné pokročilé možnosti, obvykle nemusíte obsahovat žádné speciální proměnné prostředí, protože naše kontejnery na docích jsou již nakonfigurovány tak, aby běžely s očekávanou volbou `--no-restart`, aby označení nebylo třeba výslovně specifikovat v `ASF_ARGS`.
 
 ---
 

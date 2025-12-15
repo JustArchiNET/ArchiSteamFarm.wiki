@@ -133,4 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Sama kuin env
 
 ---
 
-`--system-vaadittu` - tämän kytkimen ilmoittaminen aiheuttaa sen, että ASF yrittää viestittää käyttöjärjestelmän että prosessi vaatii järjestelmän olevan toiminnassa koko elinkaarensa ajan. Tällä hetkellä tämä kytkin vaikuttaa vain Windows-koneisiin, joissa se kieltää järjestelmäsi menemästä lepotilaan niin kauan kuin prosessi on käynnissä. Tämä voi osoittautua erityisen hyödylliseksi, kun maanviljely tietokoneen tai kannettavan tietokoneen yöllä, koska ASF pystyy pitämään järjestelmän hereillä kun se on käynnissä.
+`--system-vaadittu` - tämän kytkimen ilmoittaminen aiheuttaa sen, että ASF yrittää viestittää käyttöjärjestelmän että prosessi vaatii järjestelmän olevan toiminnassa koko elinkaarensa ajan. Tämä voi osoittautua erityisen hyödylliseksi, kun maanviljely tietokoneen tai kannettavan tietokoneen yöllä, koska ASF pystyy pitämään järjestelmän hereillä kun se on käynnissä. Tämä ominaisuus on tällä hetkellä tuettu Linuxissa ja Windowsissa.
+
+Linuxissa Tarvitset kunnolla toimivat **[dbus](https://en.wikipedia.org/wiki/D-Bus)** ja kirjautuminen tukee `Inhibit()` -funktio - molemmat `systemd` sekä `elogind` vahvistuvat tukemaan sitä.
+
+Ikkunoita koskevia erityisvaatimuksia ei ole, sen pitäisi toimia laatikossa.

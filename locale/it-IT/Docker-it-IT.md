@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 Questo passerà correttamente il tuo argomento `--cryptkey` al processo ASF in esecuzione all'interno del contenitore docker, così come altri args. Naturalmente, se sei utente avanzato, puoi anche modificare `ENTRYPOINT` o aggiungere `CMD` e passare i tuoi argomenti personalizzati da solo.
 
-A meno che non si desidera fornire chiave di crittografia personalizzata o altre opzioni avanzate, di solito non è necessario includere alcuna variabile di ambiente speciale, poiché i nostri contenitori docker sono già configurati per essere eseguiti con le opzioni predefinite di `--no-restart` `--system-required`, quindi non è necessario specificare esplicitamente tali flag in `ASF_ARGS`.
+A meno che non si desidera fornire chiave di crittografia personalizzata o altre opzioni avanzate, di solito non è necessario includere alcuna variabile di ambiente speciale, poiché i nostri contenitori docker sono già configurati per essere eseguiti con una sane opzione predefinita di `--no-restart`, in modo che il contrassegno non debba essere specificato esplicitamente in `ASF_ARGS`.
 
 ---
 

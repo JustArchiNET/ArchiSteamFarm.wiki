@@ -133,4 +133,8 @@ ASF_PATH=/opt/HedefDizin dotnet /opt/ASF/ArchiSteamFarm.dll # Çevre değişkeni
 
 ---
 
-`--system-required` - bu argümanı belirtmek, ASF'nin işletim sistemine, çalıştığı süre boyunca sistemin de açık ve çalışır durumda kalması gerektiğini bildirmeye çalışmasını sağlar. Bu argüman şu anda yalnızca Windows makinelerinde etkilidir ve süreç çalıştığı sürece sisteminizin uyku moduna geçmesini engeller. Bu, özellikle gece boyunca PC'nizde veya dizüstü bilgisayarınızda kart düşürürken kullanışlı olabilir, çünkü ASF çalıştığı sürece sisteminizi uyanık tutabilecektir.
+`--system-required` - bu argümanı belirtmek, ASF'nin işletim sistemine, çalıştığı süre boyunca sistemin de açık ve çalışır durumda kalması gerektiğini bildirmeye çalışmasını sağlar. Bu, özellikle gece boyunca PC'nizde veya dizüstü bilgisayarınızda kart düşürürken kullanışlı olabilir, çünkü ASF çalıştığı sürece sisteminizi uyanık tutabilecektir. This feature is currently supported on Linux and Windows.
+
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+
+No special requirements on Windows, it should work out of the box.

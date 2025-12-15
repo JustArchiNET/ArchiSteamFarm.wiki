@@ -133,4 +133,8 @@ ASF_PATH=/opt/DirectorDorit dotnet /opt/ASF/ArchiSteamFarm.dll # La fel ca varia
 
 ---
 
-`--system-required` - declararea acestui întrerupător va determina ASF să încerce să semnalizeze sistemului de operare că procesul necesită ca sistemul să fie funcțional pe toată durata sa de viață. În prezent, acest comutator are efect numai pe mașinile Windows unde va interzice sistemului să intre în modul de suspendare atâta timp cât procesul rulează. Acest lucru poate fi deosebit de util atunci când faci farming pe PC sau laptop în timpul nopții, deoarece ASF va putea menține sistemul activ cât timp rulează.
+`--system-required` - declararea acestui întrerupător va determina ASF să încerce să semnalizeze sistemului de operare că procesul necesită ca sistemul să fie funcțional pe toată durata sa de viață. Acest lucru poate fi deosebit de util atunci când faci farming pe PC sau laptop în timpul nopții, deoarece ASF va putea menține sistemul activ cât timp rulează. Această caracteristică este suportată în prezent pe Linux și Windows.
+
+Pe Linux, Veți avea nevoie să funcționați corect **[dbus](https://en.wikipedia.org/wiki/D-Bus)** cu daemon de conectare care suportă funcția `Inhibit()` - ambele `sistem` precum și `elogind` sunt confirmate pentru a sprijini acest lucru.
+
+Fără cerinţe speciale pe Windows, trebuie să calculeze din cutie.
