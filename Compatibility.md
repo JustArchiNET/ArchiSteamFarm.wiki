@@ -36,7 +36,7 @@ ASF is currently available in following OS-specific variants:
 - `osx-arm64` works on 64-bit ARM-based (Apple silicon) macOS OSes in version 13 and newer.
 - `osx-x64` works on 64-bit macOS OSes in version 15 and newer.
 - `win-arm64` works on **up-to-date** 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
-- `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2012+ and newer.
+- `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2016+ and newer.
 
 Of course, even if you don't have OS-specific package available for your OS-architecture combination, you can always install appropriate .NET runtime yourself and run generic ASF flavour, which is also the main reason why it exists in the first place. Generic ASF build is platform-agnostic and will run on any platform that has a working .NET runtime. This is important to note - ASF requires .NET runtime, not some specific OS or architecture. For example, if you're running 32-bit Windows then despite of no dedicated `win-x86` ASF version, you can still install .NET SDK in `win-x86` version and run generic ASF just fine. We simply can't target every OS-architecture combination that exists and is used by somebody, so we have to draw a line somewhere. x86 is a good example of that line, as it's obsolete architecture since at least 2004.
 
