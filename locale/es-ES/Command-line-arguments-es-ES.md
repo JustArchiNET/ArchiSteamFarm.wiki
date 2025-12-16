@@ -133,8 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Igual que la 
 
 ---
 
-`--system-required` - declarar esto causará que ASF intente indicar al sistema operativo que el proceso requiere que el sistema esté activo y ejecutándose durante todo su tiempo de vida. Esto puede ser especialmente útil al recolectar en tu PC o laptop durante la noche, ya que ASF podrá mantener tu sistema despierto mientras se está ejecutando. Esta característica está soportada actualmente en Linux y Windows.
+`--system-required` - declarar esto causará que ASF intente indicar al sistema operativo que el proceso requiere que el sistema esté activo y ejecutándose durante todo su tiempo de vida. Esto puede ser especialmente útil al recolectar en tu PC o laptop durante la noche, ya que ASF podrá mantener tu sistema despierto mientras se está ejecutando. Esta característica es soportada actualmente en Linux y Windows.
 
-En Linux, necesitarás trabajar adecuadamente **[dbus](https://en.wikipedia.org/wiki/D-Bus)** con un daemon de inicio de sesión que soporta una función `Inhibit()` - tanto `sistema` como `elogind` se confirman para soportar esto.
+En Linux, necesitarás **[dbus](https://en.wikipedia.org/wiki/D-Bus)** que funcione correctamente con login daemon que soporte la función `Inhibit()` - tanto `systemd` como `elogind` está confirmado que soportan eso.
 
-The room was very small and the staff were very friendly and helpful.
+Sin requerimientos especiales en Windows, debería funcionar inmediatamente.
