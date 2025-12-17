@@ -35,8 +35,8 @@ ASF è attualmente disponibile nelle seguenti varianti specifiche per OS:
 - `linux-x64` funziona su sistemi operativi GNU/Linux a 64 bit con glibc 2.27/musl 1.2.3 e successivi.
 - `osx-arm64` funziona su OS macOS a 64 bit basati su ARM (silicone Apple) nella versione 13 e versioni successive.
 - `osx-x64` funziona su Mac OS a 64 bit nella versione 15 e versioni successive.
-- `win-arm64` funziona su sistemi operativi Windows basati su ARM a 64 bit (ARMv8+) nella versione 10, 11 e successivi.
-- `win-x64` funziona su sistemi operativi Windows a 64 bit nella versione 10, 11, Server 2012+ e versioni successive.
+- `win-arm64` funziona su **up-to-date** 64-bit ARM basato (ARMv8+) sistemi operativi Windows nella versione 10, 11 e versioni successive.
+- `win-x64` funziona su **up-to-date** 64-bit Windows OS nella versione 10, 11, Server 2016+ e versioni successive.
 
 Naturalmente, anche se non si dispone di un pacchetto specifico per il sistema operativo disponibile per la combinazione di architettura OS, è sempre possibile installare appropriato. ET runtime te stesso ed eseguire il sapore generico di ASF, che è anche il motivo principale per cui esiste in primo luogo. Generico ASF build è platform-agnostic e funzionerà su qualsiasi piattaforma che ha un funzionamento .NET runtime. Questo è importante da notare - ASF richiede .NET runtime, non alcuni specifici OS o architettura. Ad esempio, se stai eseguendo Windows a 32 bit, nonostante nessuna versione di ASF dedicata `win-x86` , puoi ancora installare. ET SDK in `versione win-x86` ed esegui ASF generico appena bene. Semplicemente non possiamo mirare ad ogni combinazione OS-architettura che esiste ed è usata da qualcuno, quindi dobbiamo tracciare una linea da qualche parte. x86 è un buon esempio di quella linea, poiché è un'architettura obsoleta almeno dal 2004.
 

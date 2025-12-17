@@ -548,8 +548,8 @@ Typ `ImmutableList<byte>` mit einem leeren Standardwert. Diese Eigenschaft defin
 | 11   | BadgeLevelsDescending     | Versuche Spiele mit dem höchsten Abzeichen-Level zuerst zu sammeln                                                      |
 | 12   | RedeemDateTimesAscending  | Versuche die ältenen Spiele auf unserem Konto zuerst zu sammeln                                                         |
 | 13   | RedeemDateTimesDescending | Versuche die neuesten Spiele auf unserem Konto zuerst zu sammeln                                                        |
-| 14   | MarketableAscending       | Versuche Spiele mit nicht marktfähigen Karten zuerst zu sammeln                                                         |
-| 15   | MarketableDescending      | Versuche Spiele mit marktfähigen Karten zuerst zu sammeln                                                               |
+| 14   | MarketableAscending       | Versuche zuerst Spiele mit nicht vermarktbaren Karten zu bewirtschaften (Warnung: teuer zu berechnen)                   |
+| 15   | MarketableDescending      | Versuche zuerst Spiele mit markierbaren Kartenabfällen zu bewirtschaften (Warnung: teuer zu berechnen)                  |
 
 Da es sich bei dieser Variable um ein Array (Anordnung) (Anordnung) handelt, können mehrere verschiedene Einstellungen in einer festen Reihenfolge kombiniert werden. Beispielsweise indem Sie Werte von `15`, `11` und `7` einbeziehen; um zuerst nach marktfähigen Spielen, dann nach denen mit dem höchsten Abzeichen-Level, und schließlich alphabetisch zu sortieren. Wie Sie erraten können, dass Ihr die Reihenfolge ist tatsächlich entscheidend; umgekehrt (`7`, `11` und `15`) erzielt ein komplett anderes Ergebnis. Wenn zuerst Spiele alphabetisch sortiert werden, dann macht dies die anderen beiden praktisch nutzlos (Spielnamen sind einzigartig). Die Mehrheit der Benutzer wird wahrscheinlich nur eine Reihenfolge aus den Möglichen wählen, aber falls gewünscht, können Sie auch weiter nach zusätzlichen Parametern sortieren.
 

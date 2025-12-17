@@ -532,24 +532,24 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 `ImmutableList<byte>`&#8203;型別，預設值為空。 本屬性定義了指定Bot帳號的&#8203;**首選**&#8203;掛卡順序。 目前有以下可供使用的掛卡順序：
 
-| 值  | 名稱                                  | 描述                                 |
-| -- | ----------------------------------- | ---------------------------------- |
-| 0  | Unordered（無序）                       | 無序，略微提升CPU效能                       |
-| 1  | AppIDsAscending（AppID升序）            | 嘗試由最小的遊戲&#8203;`appIDs`&#8203;開始掛卡 |
-| 2  | AppIDsDescending（AppID降序）           | 嘗試由最大的遊戲&#8203;`appIDs`&#8203;開始掛卡 |
-| 3  | CardDropsAscending（交換卡片掉落升序）        | 嘗試由最少剩餘卡片的遊戲開始掛卡                   |
-| 4  | CardDropsDescending（交換卡片掉落降序）       | 嘗試由最多剩餘卡片的遊戲開始掛卡                   |
-| 5  | HoursAscending（遊玩時數升序）              | 嘗試由最少遊玩時數的遊戲開始掛卡                   |
-| 6  | HoursDescending（遊玩時數降序）             | 嘗試由最高遊玩時數的遊戲開始掛卡                   |
-| 7  | NamesAscending（遊戲名稱升序）              | 嘗試以字母順序掛卡，從A開始                     |
-| 8  | NamesDescending（遊戲名稱降序）             | 嘗試以逆字母順序掛卡，從Z開始                    |
-| 9  | Random（隨機）                          | 嘗試以完全隨機順序掛卡（每次執行程式都不同）             |
-| 10 | BadgeLevelsAscending（徽章等級升序）        | 嘗試由最低的遊戲徽章等級開始掛卡                   |
-| 11 | BadgeLevelsDescending（徽章等級降序）       | 嘗試由最高的遊戲徽章等級開始掛卡                   |
-| 12 | RedeemDateTimesAscending（遊戲啟用日期升序）  | 嘗試由帳號內最舊的遊戲開始掛卡                    |
-| 13 | RedeemDateTimesDescending（遊戲啟用日期降序） | 嘗試由帳號內最新的遊戲開始掛卡                    |
-| 14 | MarketableAscending（可交易升序）          | 嘗試由掉落不可交易交換卡片的遊戲開始掛卡               |
-| 15 | MarketableDescending（可交易降序）         | 嘗試由掉落可交易交換卡片的遊戲開始掛卡                |
+| 值  | 名稱                                  | 描述                                                                                     |
+| -- | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| 0  | Unordered（無序）                       | 無序，略微提升CPU效能                                                                           |
+| 1  | AppIDsAscending（AppID升序）            | 嘗試由最小的遊戲&#8203;`appIDs`&#8203;開始掛卡                                                     |
+| 2  | AppIDsDescending（AppID降序）           | 嘗試由最大的遊戲&#8203;`appIDs`&#8203;開始掛卡                                                     |
+| 3  | CardDropsAscending（交換卡片掉落升序）        | 嘗試由最少剩餘卡片的遊戲開始掛卡                                                                       |
+| 4  | CardDropsDescending（交換卡片掉落降序）       | 嘗試由最多剩餘卡片的遊戲開始掛卡                                                                       |
+| 5  | HoursAscending（遊玩時數升序）              | 嘗試由最少遊玩時數的遊戲開始掛卡                                                                       |
+| 6  | HoursDescending（遊玩時數降序）             | 嘗試由最高遊玩時數的遊戲開始掛卡                                                                       |
+| 7  | NamesAscending（遊戲名稱升序）              | 嘗試以字母順序掛卡，從A開始                                                                         |
+| 8  | NamesDescending（遊戲名稱降序）             | 嘗試以逆字母順序掛卡，從Z開始                                                                        |
+| 9  | Random（隨機）                          | 嘗試以完全隨機順序掛卡（每次執行程式都不同）                                                                 |
+| 10 | BadgeLevelsAscending（徽章等級升序）        | 嘗試由最低的遊戲徽章等級開始掛卡                                                                       |
+| 11 | BadgeLevelsDescending（徽章等級降序）       | 嘗試由最高的遊戲徽章等級開始掛卡                                                                       |
+| 12 | RedeemDateTimesAscending（遊戲啟用日期升序）  | 嘗試由帳號內最舊的遊戲開始掛卡                                                                        |
+| 13 | RedeemDateTimesDescending（遊戲啟用日期降序） | 嘗試由帳號內最新的遊戲開始掛卡                                                                        |
+| 14 | MarketableAscending（可交易升序）          | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
+| 15 | MarketableDescending（可交易降序）         | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
 
 由於本屬性為一個陣列，因此它允許您以多個設定值來設定您的掛卡順序。 舉例來說，您可以依序設定數值&#8203;`15`&#8203;、&#8203;`11`&#8203;及&#8203;`7`&#8203;，來先以掉落可交易卡片的遊戲排序，然後再以最高徽章等級排序，最後才以字母順序排序。 正如您所猜測的，實際上順序非常重要，因為反向的排序（&#8203;`7`&#8203;、&#8203;`11`&#8203;及&#8203;`15`&#8203;）會造成截然不同的結果（首先由字母順序排序，但由於遊戲名稱是唯一的，其他兩個排序實際上是無作用的）。 大多數的人可能只會使用其中一個順序，但如果您想要，您也可以透過額外的參數來進一步排序。
 

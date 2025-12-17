@@ -532,24 +532,24 @@ ASF oferă câteva variabile speciale pe care le poți folosi opțional în text
 
 `ImmutableLista<byte>` tip cu valoarea implicită a fi goală. Această proprietate definește comanda agricolă **preferată** folosită de ASF pentru un anumit cont de bot. În prezent sunt disponibile următoarele comenzi de curs:
 
-| Valoare | Nume                    | Descriere                                                                                         |
-| ------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| 0       | Neordonat               | Nicio sortare, îmbunătățire ușoară a performanței procesorului                                    |
-| 1       | AppIDsCrescător         | Încercaţi să creşteţi jocurile cu cele mai mici `appID-uri`                                       |
-| 2       | AppIDsDescrescător      | Încercaţi să creşteţi jocurile cu cel mai înalt `appIDs` primul                                   |
-| 3       | CardDropsCrescător      | Încearcă să faci jocuri cu cel mai mic număr de cărți rămase mai întâi                            |
-| 4       | CardDropsDescendent     | Încearcă să faci jocuri cu cel mai mare număr de cărți rămase mai întâi                           |
-| 5       | Ore ascendent           | Încercați să faceți jocuri cu cel mai mic număr de ore jucate mai întâi                           |
-| 6       | OoreiDescendent         | Încercaţi să creşteţi jocurile cu cel mai mare număr de ore jucate primul                         |
-| 7       | NumeCrescător           | Încercați să faceți jocuri în ordine alfabetică, începând de la A                                 |
-| 8       | NumesDescendent         | Încercați să faceți jocuri în ordine alfabetică inversă, începând de la Z                         |
-| 9       | Aleator                 | Încercați să faceți jocuri în ordine total aleatorie (diferită pe fiecare derulare a programului) |
-| 10      | BadgeLevelsCrescător    | Încercați mai întâi să faceți jocuri cu cele mai mici niveluri de insignă                         |
-| 11      | BadgeLevelsDescendent   | Încercați mai întâi să faceți jocuri cu cele mai mari niveluri de insignă                         |
-| 12      | RedeDateTimesCrescător  | Încercați mai întâi să cultivați cele mai vechi jocuri de pe contul nostru                        |
-| 13      | RedeDateTimesDescendent | Încercați mai întâi să cultivați cele mai noi jocuri de pe contul nostru                          |
-| 14      | MarketableCrescător     | Încercaţi să creşteţi jocurile cu cartele necomandabile mai întâi                                 |
-| 15      | MarketableDescendent    | Încearcă să faci jocuri cu cartele comercializabile mai întâi                                     |
+| Valoare | Nume                    | Descriere                                                                                            |
+| ------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| 0       | Neordonat               | Nicio sortare, îmbunătățire ușoară a performanței procesorului                                       |
+| 1       | AppIDsCrescător         | Încercaţi să creşteţi jocurile cu cele mai mici `appID-uri`                                          |
+| 2       | AppIDsDescrescător      | Încercaţi să creşteţi jocurile cu cel mai înalt `appIDs` primul                                      |
+| 3       | CardDropsCrescător      | Încearcă să faci jocuri cu cel mai mic număr de cărți rămase mai întâi                               |
+| 4       | CardDropsDescendent     | Încearcă să faci jocuri cu cel mai mare număr de cărți rămase mai întâi                              |
+| 5       | Ore ascendent           | Încercați să faceți jocuri cu cel mai mic număr de ore jucate mai întâi                              |
+| 6       | OoreiDescendent         | Încercaţi să creşteţi jocurile cu cel mai mare număr de ore jucate primul                            |
+| 7       | NumeCrescător           | Încercați să faceți jocuri în ordine alfabetică, începând de la A                                    |
+| 8       | NumesDescendent         | Încercați să faceți jocuri în ordine alfabetică inversă, începând de la Z                            |
+| 9       | Aleator                 | Încercați să faceți jocuri în ordine total aleatorie (diferită pe fiecare derulare a programului)    |
+| 10      | BadgeLevelsCrescător    | Încercați mai întâi să faceți jocuri cu cele mai mici niveluri de insignă                            |
+| 11      | BadgeLevelsDescendent   | Încercați mai întâi să faceți jocuri cu cele mai mari niveluri de insignă                            |
+| 12      | RedeDateTimesCrescător  | Încercați mai întâi să cultivați cele mai vechi jocuri de pe contul nostru                           |
+| 13      | RedeDateTimesDescendent | Încercați mai întâi să cultivați cele mai noi jocuri de pe contul nostru                             |
+| 14      | MarketableCrescător     | Încercați mai întâi să cultivați jocuri cu cartele necomercializate (avertisment: scump de calculat) |
+| 15      | MarketableDescendent    | Încercați mai întâi să cultivați jocuri cu cartele comercializabile (avertisment: scump de calculat) |
 
 Deoarece această proprietate este o array, vă permite să utilizaţi mai multe setări diferite în comanda dvs. fixă. De exemplu, poți include valori `15`, `11` și `7` pentru a sorta mai întâi după jocurile comercializabile, apoi de cei cu cel mai înalt nivel de insignă, şi în final alfabetic. După cum puteți ghici, ordinea contează de fapt, ca una inversă (`7`, `11` și `15`) realizează ceva complet diferit (sortează jocurile alfabetic mai întâi, și datorită faptului că numele jocurilor sunt unice, celelalte două sunt efectiv inutile). Majoritatea oamenilor vor folosi probabil doar o singură ordine din toate astea, dar în cazul în care vrei, poți sorta mai departe cu parametri în plus.
 

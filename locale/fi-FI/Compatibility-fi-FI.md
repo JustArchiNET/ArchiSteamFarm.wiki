@@ -35,8 +35,8 @@ ASF on tällä hetkellä saatavilla seuraavissa OS-spesifisissä varianteissa:
 - `linux-x64` toimii 64-bittisellä GNU/Linux-käyttöjärjestelmällä, jossa on glibc 2.27/musl 1.2.3 ja uudempi.
 - `osx-arm64` toimii 64-bittisessä ARM-pohjaisessa (Apple silicon) macOS OS:ssa versiossa 13 ja uudemmassa versiossa.
 - `osx-x64` toimii 64-bittisissä macOS-käyttöjärjestelmissä versiossa 15 ja uudemmissa versioissa.
-- `win-arm64` toimii 64-bittisessä ARM-pohjaisessa (ARMv8+) Windows-käyttöjärjestelmissä versiossa 10, 11 ja uudemmissa versioissa.
-- `win-x64` toimii 64-bittisissä Windows-käyttöjärjestelmissä versiossa 10, 11, Server 2012+ ja uudemmissa versioissa.
+- `win-arm64` toimii **ajan tasalla** 64-bittisessä ARM-pohjaisessa (ARMv8+) Windows-käyttöjärjestelmissä versiossa 10, 11 ja uudemmissa versioissa.
+- `win-x64` toimii **ajan tasalla** 64-bittinen Windows-käyttöjärjestelmä versiossa 10, 11, Server 2016+ ja uudempi.
 
 Tietenkin, vaikka sinulla ei olisi OS-spesifistä pakettia OS-arkkitehtuuriyhdistelmää varten, voit aina asentaa sopivan paketin. ET juoksee itseäsi ja ajaa yleistä ASF-makua, mikä on myös tärkein syy siihen, miksi se on alun perin olemassa. Generic ASF build is platform-agnostic and will run on any platform that has a working .NET runtime. Tämä on tärkeää huomata - ASF vaatii .NET ajoaika, ei mitään tiettyä käyttöjärjestelmää tai arkkitehtuuria. Esimerkiksi, jos käytät 32-bittinen Windows sitten huolimatta ei omistettu `win-x86` ASF versio, voit silti asentaa . ET SDK in `win-x86` versio ja suorita yleinen ASF vain hienosti. Emme yksinkertaisesti voi kohdistaa jokaista OS-arkkitehtuuriyhdistelmää, joka on olemassa ja jota joku käyttää, joten meidän on piirrettävä jonnekin. x86 on hyvä esimerkki tästä linjasta, koska se on vanhentunut arkkitehtuuri ainakin vuodesta 2004.
 

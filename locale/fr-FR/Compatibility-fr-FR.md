@@ -36,8 +36,8 @@ Le package spécifique au système d'exploitation, outre le code géré inclus d
 - `linux-x64` fonctionne sur des systèmes GNU/Linux 64 bits avec glibc 2.27/musl 1.2.3 et plus récents.
 - `osx-arm64` fonctionne sur les OS macOS 64 bits basés sur ARM (Apple silicon) en version 13 et plus récente.
 - `osx-x64` fonctionne sur les OS macOS 64 bits dans la version 15 et plus récente.
-- `win-arm64` fonctionne sur les systèmes d'exploitation Windows basés sur ARMv8+ 64 bits en version 10, 11 et plus récent.
-- `win-x64` fonctionne sur les systèmes d'exploitation Windows 64 bits en version 10, 11, Serveur 2012+ et plus récent.</ul>
+- `win-arm64` fonctionne sur les systèmes d'exploitation Windows **à jour** 64 bits basés sur ARMv8+ (ARMv8+) en version 10, 11 et plus récent.
+- `win-x64` fonctionne sur **à jour** OS Windows 64 bits dans la version 10, 11, Server 2016+ et plus récente.</ul>
 
 Bien sûr, même si vous n'avez pas de paquet spécifique au système d'exploitation disponible pour votre combinaison d'architecture d'exploitation, vous pouvez toujours installer le paquet approprié . ET exécutez vous-même et exécutez une saveur ASF générique, ce qui est également la principale raison pour laquelle elle existe en premier lieu. La version générique d'ASF est agnostique de la plate-forme et fonctionnera sur toute plate-forme ayant un runtime .NET fonctionnel. Ceci est important à noter - ASF nécessite .NET runtime, pas un OS ou une architecture spécifique. Par exemple, si vous utilisez Windows 32 bits alors malgré aucune version `dédiée` version ASF, vous pouvez quand même l'installer. ET SDK en `version win-x86` et exécutez ASF générique très bien. Nous ne pouvons simplement pas cibler toutes les combinaisons architecture-système existantes qui sont utilisées par quelqu'un, nous devons donc tracer une ligne quelque part. x86 est un bon exemple de cette ligne car son architecture est obsolète depuis au moins 2004.
 

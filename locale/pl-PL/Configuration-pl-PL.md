@@ -548,8 +548,8 @@ ASF dostarcza kilka zmiennych specjalnych, których możesz opcjonalnie użyć w
 | 11      | BadgeLevelsDescending     | Najpierw spróbuj polować gry z najwyższymi poziomami odznaki                                           |
 | 12      | RedeemDateTimesAscending  | Najpierw wypróbuj najstarsze gry na naszym koncie                                                      |
 | 13      | RedeemDateTimesDescending | Najpierw pogospodaruj najnowsze gry na naszym koncie                                                   |
-| 14      | MarketableAscending       | Spróbuj najpierw rozgrywać gry z niezbywalnymi kartami                                                 |
-| 15      | MarketableDescending      | Najpierw staraj się uprawiać gry z kartami marketingowymi                                              |
+| 14      | MarketableAscending       | Najpierw staraj się rozgrywać gry z niezbywalnymi kartami (ostrzeżenie: drogie do obliczenia)          |
+| 15      | MarketableDescending      | Spróbuj najpierw rozgrywać gry z marketingowymi kroplami karty (ostrzeżenie: drogie obliczenia)        |
 
 Ponieważ ta właściwość jest tablicą, pozwala ci używać kilku różnych ustawień w Twoim stałym zamówieniu. Na przykład możesz uwzględnić wartości `15`, `11` i `7` w celu sortowania najpierw według gier marketingowych, następnie przez tych, którzy mają najwyższy poziom odznaki i w końcu alfabetycznie. Jak można się zgadzać, zamówienie ma znaczenie jako odwrócone (`7`, `11` i `15`) osiąga coś zupełnie innego (najpierw sortuje gry alfabetycznie, i ze względu na unikalne nazwy gry, pozostałe dwie są faktycznie bezużyteczne). Większa liczba osób prawdopodobnie wykorzysta tylko jedną kolejność spośród wszystkich z nich, ale jeśli chcesz, możesz również sortować dalej według dodatkowych parametrów.
 

@@ -532,24 +532,24 @@ Tipo `stringa` con valore predefinito `null`. Simile a `CustomGamePlayedWhileFar
 
 Tipo `ImmutableList<byte>` con valore predefinito di essere vuoto. Questa proprietà definisce l'ordine di allevamento **preferito** utilizzato da ASF per un determinato account bot. Attualmente sono disponibili i seguenti ordini di allevamento:
 
-| Valore | Nome                       | Descrizione                                                                              |
-| ------ | -------------------------- | ---------------------------------------------------------------------------------------- |
-| 0      | Non Ordinato               | Nessun smistamento, migliorando leggermente le prestazioni della CPU                     |
-| 1      | AppIDsAscendente           | Cerca prima di coltivare i giochi con `più bassi appID`                                  |
-| 2      | AppIDsDecrescente          | Prova ad abbinare i giochi con `più alti appID` prima                                    |
-| 3      | CardDropsAscendente        | Prova a giocare con il numero più basso di gocce di carta rimanenti prima                |
-| 4      | CardDropsDecrescente       | Prova a giocare con il maggior numero di gocce di carta rimanenti prima                  |
-| 5      | OrariaAscendente           | Prova a giocare con il numero più basso di ore giocate prima                             |
-| 6      | Ore Decrescenti            | Prova a giocare con il più alto numero di ore giocate prima                              |
-| 7      | NomiAscendente             | Prova a giocare in ordine alfabetico, a partire da A                                     |
-| 8      | NomiDecrescente            | Prova a coltivare i giochi in ordine alfabetico inverso, a partire da Z                  |
-| 9      | Casuale                    | Prova a giocare in ordine totalmente casuale (diverso per ogni esecuzione del programma) |
-| 10     | BadgeLevelsAscendente      | Prova prima a giocare con i livelli di distintivo più bassi                              |
-| 11     | BadgeLevelsDecrescente     | Prova a giocare con i livelli di distintivo più alti prima                               |
-| 12     | RedeemDateTimesAscendente  | Prova a coltivare i giochi più vecchi sul nostro account prima                           |
-| 13     | RedeemDateTimesDecrescente | Prova a coltivare i giochi più recenti sul nostro account prima                          |
-| 14     | MarketableAscending        | Prova a giocare con le gocce di carta non commerciabili prima                            |
-| 15     | MarketableDeccending       | Prova a giocare con le gocce di carta commerciabili prima                                |
+| Valore | Nome                       | Descrizione                                                                                      |
+| ------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
+| 0      | Non Ordinato               | Nessun smistamento, migliorando leggermente le prestazioni della CPU                             |
+| 1      | AppIDsAscendente           | Cerca prima di coltivare i giochi con `più bassi appID`                                          |
+| 2      | AppIDsDecrescente          | Prova ad abbinare i giochi con `più alti appID` prima                                            |
+| 3      | CardDropsAscendente        | Prova a giocare con il numero più basso di gocce di carta rimanenti prima                        |
+| 4      | CardDropsDecrescente       | Prova a giocare con il maggior numero di gocce di carta rimanenti prima                          |
+| 5      | OrariaAscendente           | Prova a giocare con il numero più basso di ore giocate prima                                     |
+| 6      | Ore Decrescenti            | Prova a giocare con il più alto numero di ore giocate prima                                      |
+| 7      | NomiAscendente             | Prova a giocare in ordine alfabetico, a partire da A                                             |
+| 8      | NomiDecrescente            | Prova a coltivare i giochi in ordine alfabetico inverso, a partire da Z                          |
+| 9      | Casuale                    | Prova a giocare in ordine totalmente casuale (diverso per ogni esecuzione del programma)         |
+| 10     | BadgeLevelsAscendente      | Prova prima a giocare con i livelli di distintivo più bassi                                      |
+| 11     | BadgeLevelsDecrescente     | Prova a giocare con i livelli di distintivo più alti prima                                       |
+| 12     | RedeemDateTimesAscendente  | Prova a coltivare i giochi più vecchi sul nostro account prima                                   |
+| 13     | RedeemDateTimesDecrescente | Prova a coltivare i giochi più recenti sul nostro account prima                                  |
+| 14     | MarketableAscending        | Prova a giocare con le gocce di carta non commerciabili prima (attenzione: costoso da calcolare) |
+| 15     | MarketableDeccending       | Prova a giocare con le gocce di carte commerciabili prima (attenzione: costoso da calcolare)     |
 
 Poiché questa proprietà è un array, ti permette di utilizzare diverse impostazioni nel tuo ordine fisso. Ad esempio, puoi includere i valori di `15`, `11` e `7` al fine di ordinare prima le partite commercializzabili, poi da quelli con il livello di distintivo più alto, e infine alfabeticamente. Come puoi indovinare, l'ordine in realtà conta, come inverso uno (`7`, `11` e `15`) realizza qualcosa di completamente diverso (ordina prima i giochi alfabeticamente, e a causa del fatto che i nomi di gioco sono unici, gli altri due sono effettivamente inutili). La maggioranza delle persone probabilmente userà solo un ordine fuori di tutti, ma nel caso in cui si desideri, è anche possibile ordinare ulteriormente per ulteriori parametri.
 

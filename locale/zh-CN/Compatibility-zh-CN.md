@@ -35,8 +35,8 @@ ASF 目前提供以下几种 OS-specific 包：
 - `linux-x64` 支持 64 位并包含 glibc 2.27 / musl 1.2.4 或更新版本的 GNU/Linux 操作系统。
 - `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 13 或更新版本的操作系统。
 - `osx-x64` 支持 64 位 macOS 15 或更新版本的操作系统。
-- `win-arm64`，支持 64 位 ARM 架构（ARMv8+）的 Windows 10、11 或者更新版本的操作系统。
-- `win-x64`，支持 64 位 Windows 10、11、Server 2012+ 或者更新版本的操作系统。
+- `双臂64` 适合 **最新** 64位ARM基础(ARMv8+)版本10、11及更高版本的Windows。
+- `win-x64` 适用于 **最新的** 64 位 Windows OSes 版本10, 11, Server 2016+ 及更高版本。
 
 当然，即使没有适合您操作系统及架构的 OS-specific 包，您也可以手动安装适当的 .NET 运行时环境并运行 Generic ASF 包，这也是这个包存在的主要原因。 Generic ASF 包与平台无关，可在任何具有可用 .NET 运行时环境的平台上运行。 需要注意——ASF 需要的是 .NET 运行时环境，而不是特定的操作系统或架构。 例如，如果您使用的是 32 位 Windows，但 ASF 没有 `win-x86` 版本，您仍然可以安装 `win-x86` 版本的 .NET SDK，然后运行 Generic 版本的 ASF。 我们无法为所有操作系统和架构组合都生成一份可执行文件，所以我们为此画下一道分隔线。 x86 就是这条线之一，因为这种架构自 2004 年开始就过时了。
 

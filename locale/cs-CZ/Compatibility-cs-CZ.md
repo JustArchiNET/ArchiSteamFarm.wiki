@@ -35,8 +35,8 @@ ASF je v současné době k dispozici v následujících variantách specifický
 - `linux-x64` funguje na 64bitovém GNU/Linuxu s glibc 2.27/musl 1.2.3 a novějším.
 - `osx-arm64` funguje na 64bitových ARM (Apple silicon) macOS ve verzi 13 a novější.
 - `osx-x64` funguje na 64bitových macOS ve verzi 15 a novější.
-- `win-arm64` funguje na 64bitových ARM (ARMv8+) Windows OSes ve verzi 10, 11 a novější.
-- `win-x64` funguje na 64bitových Windows OSes ve verzi 10, 11, Server 2012+ a novější.
+- `win-arm64` funguje na **aktuálním** 64bitovém ARM (ARMv8+) Windows OSes ve verzi 10, 11 a novější.
+- `win-x64` funguje na **aktuálním** 64bitovém Windows OSes ve verzi 10, 11, Server 2016+ a novější.
 
 Samozřejmě, i když nemáte k dispozici balíky specifické pro operační architekturu, můžete vždy nainstalovat odpovídající . ET runtime sám sebe a spustit generickou chuť ASF, což je také hlavní důvod, proč existuje. Obecné ASF sestavení je platforma agnostická a běží na všech platformách, které mají fungující běh .NET. To je důležité vzít na vědomí - ASF vyžaduje běh .NET, ne nějaký konkrétní operační systém nebo architektura. Například pokud používáte 32bitové Windows, tak i přes žádnou speciální verzi `win-x86` , můžete stále nainstalovat . ET SDK ve verzi `win-x86` a spustit generické ASF jen v pořádku. Jednoduše se nemůžeme zaměřovat na každou kombinaci OS-architektury, která existuje a je používána někým člověkem, takže musíme někde nakreslit čáru. x86 je dobrým příkladem této linie, protože je zastaralá architektura alespoň od roku 2004.
 

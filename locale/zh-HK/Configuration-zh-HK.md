@@ -532,24 +532,24 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableList<byte>` type with default value of being empty. 此屬性定義ASF用於給定機械人帳戶的**首選**掛卡順序。 當前可選的掛卡佇列如下：
 
-| 值  | 名稱                        | 描述                       |
-| -- | ------------------------- | ------------------------ |
-| 0  | Unordered                 | 無序，略微提高CPU性能             |
-| 1  | AppIDsAscending           | 嘗試優先對 `appIDs` 最小的遊戲進行掛卡 |
-| 2  | AppIDsDescending          | 嘗試優先對 `appIDs` 最大的遊戲進行掛卡 |
-| 3  | CardDropsAscending        | 嘗試優先對剩餘掉落卡片數目最少的遊戲進行掛卡   |
-| 4  | CardDropsDescending       | 嘗試優先對剩餘掉落卡片數目最多的遊戲進行掛卡   |
-| 5  | HoursAscending            | 嘗試優先對已遊玩時間最短的遊戲進行掛卡      |
-| 6  | HoursDescending           | 嘗試優先對已遊玩時間最長的遊戲進行掛卡      |
-| 7  | NamesAscending            | 嘗試按字母升序掛卡，從 A 開始         |
-| 8  | NamesDescending           | 嘗試按字母降序掛卡，從 Z 開始         |
-| 9  | Random                    | 嘗試完全隨機掛卡（每次進程的掛卡佇列不同）    |
-| 10 | BadgeLevelsAscending      | 嘗試優先對徽章等級最低的遊戲進行掛卡       |
-| 11 | BadgeLevelsDescending     | 嘗試優先對徽章等級最高的遊戲進行掛卡       |
-| 12 | RedeemDateTimesAscending  | 嘗試先對我們的帳戶裏最舊的遊戲進行掛卡      |
-| 13 | RedeemDateTimesDescending | 嘗試先對我們的帳戶裏最新的遊戲進行掛卡      |
-| 14 | MarketableAscending       | 嘗試先對掉落不可售卡片的遊戲進行掛卡       |
-| 15 | MarketableDescending      | 嘗試先對掉落可售卡片的遊戲進行掛卡        |
+| 值  | 名稱                        | 描述                                                                                     |
+| -- | ------------------------- | -------------------------------------------------------------------------------------- |
+| 0  | Unordered                 | 無序，略微提高CPU性能                                                                           |
+| 1  | AppIDsAscending           | 嘗試優先對 `appIDs` 最小的遊戲進行掛卡                                                               |
+| 2  | AppIDsDescending          | 嘗試優先對 `appIDs` 最大的遊戲進行掛卡                                                               |
+| 3  | CardDropsAscending        | 嘗試優先對剩餘掉落卡片數目最少的遊戲進行掛卡                                                                 |
+| 4  | CardDropsDescending       | 嘗試優先對剩餘掉落卡片數目最多的遊戲進行掛卡                                                                 |
+| 5  | HoursAscending            | 嘗試優先對已遊玩時間最短的遊戲進行掛卡                                                                    |
+| 6  | HoursDescending           | 嘗試優先對已遊玩時間最長的遊戲進行掛卡                                                                    |
+| 7  | NamesAscending            | 嘗試按字母升序掛卡，從 A 開始                                                                       |
+| 8  | NamesDescending           | 嘗試按字母降序掛卡，從 Z 開始                                                                       |
+| 9  | Random                    | 嘗試完全隨機掛卡（每次進程的掛卡佇列不同）                                                                  |
+| 10 | BadgeLevelsAscending      | 嘗試優先對徽章等級最低的遊戲進行掛卡                                                                     |
+| 11 | BadgeLevelsDescending     | 嘗試優先對徽章等級最高的遊戲進行掛卡                                                                     |
+| 12 | RedeemDateTimesAscending  | 嘗試先對我們的帳戶裏最舊的遊戲進行掛卡                                                                    |
+| 13 | RedeemDateTimesDescending | 嘗試先對我們的帳戶裏最新的遊戲進行掛卡                                                                    |
+| 14 | MarketableAscending       | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
+| 15 | MarketableDescending      | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
 
 由於此屬性是一個數組，因此它允許您按固定順序使用多個不同的設置。 例如，您可以設置` 15 `，` 11 `和` 7 `的值，以便先按會掉落可交易卡的遊戲進行排序，然後按徽章級別最高的遊戲進行排序 ，最後按遊戲名稱字母順序排列。 As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). 大多數人可能只使用其中一個順序，但如果您願意，您還可以通過額外的參數進一步排序。
 

@@ -548,8 +548,8 @@ ASF tarjoaa muutamia erityisiä muuttujia, joita voit halutessasi käyttää tek
 | 11   | MerkkitasoLaskeva        | Yritä maatilan pelejä korkein kunniamerkki tasot ensin                              |
 | 12   | Lunasta Ajat Nousevasti  | Yritä maatilan vanhimmat pelit tilillämme ensin                                     |
 | 13   | Lunasta Ajat Laskeva     | Yritä maatilan uusimmat pelit tilillämme ensin                                      |
-| 14   | Marketable Nouseva       | Yritä maatilan pelejä ei myyntikelpoinen kortti putoaa ensin                        |
-| 15   | Marketable Laskeva       | Yritä maatilan pelejä myyntikelpoinen kortti putoaa ensin                           |
+| 14   | Marketable Nouseva       | Yritä maatilan pelejä markkinoimaton kortti putoaa ensin (varoitus: kallis laskea)  |
+| 15   | Marketable Laskeva       | Yritä maatilan pelejä myyntikelpoinen kortti putoaa ensin (varoitus: kallis laskea) |
 
 Koska tämä ominaisuus on taulukko, sen avulla voit käyttää useita eri asetuksia kiinteässä järjestyksessä. Voit esimerkiksi sisällyttää arvot `15`, `11` ja `7` lajitellakseen ensin markkinakelpoisten pelien mukaan, sitten ne, joilla on korkein merkki tasolla, ja lopulta aakkosjärjestyksessä. Kuten arvata, tilauksella todella on merkitystä, käänteinen yksi (`7`, `11` ja `15`saavuttavat jotain täysin erilaista (lajittelee pelit aakkosjärjestyksessä ensiksi, ja koska pelien nimet ovat ainutlaatuisia, kaksi muuta ovat tehokkaasti hyödytön). Suurin osa ihmisistä käyttää todennäköisesti vain yhtä tilausta kaikista niistä, mutta jos haluat, voit myös lajitella edelleen ylimääräisiä parametreja.
 

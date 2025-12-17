@@ -548,8 +548,8 @@ ASF biedt een paar speciale variabelen die je optioneel in je tekst kunt gebruik
 | 11     | Aflopend               | Probeer spellen te boerderen met de hoogste badge niveaus eerst                                                     |
 | 12     | Inwisseldatum oplopend | Probeer de oudste partijen op onze rekening eerst te herbouwen                                                      |
 | 13     | Aflopend               | Probeer de nieuwste games eerst te herbouwen op onze rekening                                                       |
-| 14     | MarketableOplopend     | Probeer spellen te boerderen met niet te verhandelen kaarten als eerste                                             |
-| 15     | MarketableAflopend     | Probeer spellen te boerderen met verkoopbare kaarten die eerst vallen                                               |
+| 14     | MarketableOplopend     | Probeer spellen te bewerken met niet verkoopbare kaarten eerst (waarschuwing: duur om te berekenen)                 |
+| 15     | MarketableAflopend     | Probeer spellen te bewerken met marketable card drops eerst (waarschuwing: duur om te berekenen)                    |
 
 Aangezien deze eigenschap een array is, kunt u verschillende instellingen gebruiken in uw vaste bestelling. U kunt bijvoorbeeld waarden van `15`toevoegen, `11` en `7` om eerst op verhandelbare spellen te sorteren vervolgens door degenen met het hoogste badge en ten slotte alfabetisch. Zoals je kunt raden, is de volgorde van belang, zoals omgekeerd één (`7`, `11` en `15`) bereikt iets heel anders (sorteert spellen alfabetisch eerst. en omdat de spelnamen uniek zijn, zijn de andere twee feitelijk nutteloos. De meerderheid van de mensen zal waarschijnlijk slechts één orde gebruiken, van allemaal, maar in het geval dat je wilt, kun je ook verder sorteren door extra parameters.
 

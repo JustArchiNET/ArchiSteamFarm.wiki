@@ -548,8 +548,8 @@ Tipo `ImmutableList<byte>` con valor predeterminado estando vacío. Esta propied
 | 11    | BadgeLevelsDescending     | Intenta recolectar primero los juegos con el nivel de insignia más alto                                |
 | 12    | RedeemDateTimesAscending  | Intenta recolectar primero los juegos más antiguos en nuestra cuenta                                   |
 | 13    | RedeemDateTimesDescending | Intenta recolectar primero los juegos más nuevos en nuestra cuenta                                     |
-| 14    | MarketableAscending       | Intenta recolectar primero los juegos con cromos no comerciables                                       |
-| 15    | MarketableDescending      | Intenta recolectar primero los juegos con cromos comerciables                                          |
+| 14    | MarketableAscending       | Trata de cultivar juegos con gotas de tarjetas sin marca primero (advertencia: costoso de cálculo)     |
+| 15    | MarketableDescending      | Trata de criar juegos con gotas de tarjetas de mercado primero (advertencia: costoso de calcular)      |
 
 Dado que esta propiedad es una matriz, permite usar diferentes configuraciones en el orden de tu elección. Por ejemplo, puedes incluir valores de `15`, `11` y `7` para ordenar primero los juegos con cromos comerciables, luego por los que tengan el nivel de insignia más bajo, y finalmente en orden alfabético. Como puedes imaginar, el orden sí importa, ya que al revés (`7`, `11` y `15`) se consigue algo completamente diferente (primero ordena los juegos alfabéticamente, y ya que los nombres de los juegos son únicos, los otros dos son efectivamente inútiles). La mayoría de las personas probablemente usará un solo orden de entre todos, pero en caso de que lo desees, también puedes ordenar con parámetros adicionales.
 

@@ -548,8 +548,8 @@ ASF provides a few special variables that you can optionally use in your text. `
 | 11      | BadgeLevelsDescending     | Cố cày trò chơi với cấp độ huy hiệu cao nhất trước                                          |
 | 12      | RedeemDateTimesAscending  | Cố cày trò chơi cũ nhất trên tài khoản của chúng ta trước                                   |
 | 13      | RedeemDateTimesDescending | Cố cày trò chơi mới nhất trên tài khoản của chúng ta trước                                  |
-| 14      | MarketableAscending       | Cố cày trò chơi với với thẻ rớt không thể bán được trước                                    |
-| 15      | MarketableDescending      | Cố cày trò chơi với với thẻ rớt có thể bán được trước                                       |
+| 14      | MarketableAscending       | Try to farm games with unmarketable card drops first (warning: expensive to calculate)      |
+| 15      | MarketableDescending      | Try to farm games with marketable card drops first (warning: expensive to calculate)        |
 
 Since this property is an array, it allows you to use several different settings in your fixed order. For example, you can include values of `15`, `11` and `7` in order to sort by marketable games first, then by those with highest badge level, and finally alphabetically. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). Majority of people will probably use just one order out of all of them, but in case you want to, you can also sort further by extra parameters.
 

@@ -532,24 +532,24 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableList<byte>` type with default value of being empty. 이 속성값은 해당 봇 계정에서 ASF가 사용할 **선호하는** 농사 순서를 정의합니다. 현재 가능한 농사 순서는 다음과 같습니다.
 
-| 값  | 이름                                       | 설명                               |
-| -- | ---------------------------------------- | -------------------------------- |
-| 0  | 순서 없음(Unordered)                         | 정렬하지 않음, CPU 성능 약간 개선            |
-| 1  | App ID 오름차순(AppIDsAscending)             | `appID`가 작은 게임부터 먼저 농사 시도        |
-| 2  | App ID 내림차순(AppIDsDescending)            | `appID`가 큰 게임부터 먼저 농사 시도         |
-| 3  | 카드 드롭 오름차순(CardDropsAscending)           | 얻을 수 있는 카드의 수가 적은 게임부터 먼저 농사 시도  |
-| 4  | 카드 드롭 내림차순(CardDropsDescending)          | 얻을 수 있는 카드의 수가 많은 게임부터 먼저 농사 시도  |
-| 5  | 시간 오름차순(HoursAscending)                  | 플레이 시간이 적은 게임부터 먼저 농사 시도         |
-| 6  | 시간 내림차순(HoursDescending)                 | 플레이 시간이 많은 게임부터 먼저 농사 시도         |
-| 7  | 이름 오름차순(NamesAscending)                  | A부터 시작하는 알파벳 순으로 농사 시도           |
-| 8  | 이름 내림차순(NamesDescending)                 | Z부터 시작하는 알파벳 역순으로 농사 시도          |
-| 9  | 무작위(Random)                              | 완전히 무작위 순서로 농사 시도(프로그램 실행시마다 변경) |
-| 10 | 배지 레벨 오름차순(BadgeLevelsAscending)         | 배지 레벨이 낮은 게임부터 먼저 농사 시도          |
-| 11 | 배지 레벨 내림차순(BadgeLevelsDescending)        | 배지 레벨이 높은 게임부터 먼저 농사 시도          |
-| 12 | 등록 날짜 시간 오름차순(RedeemDateTimesAscending)  | 계정 등록이 오래된 게임부터 먼저 농사 시도         |
-| 13 | 등록 날짜 시간 내림차순(RedeemDateTimesDescending) | 계정 등록이 최근인 게임부터 먼저 농사 시도         |
-| 14 | 장터화 오름차순(MarketableAscending)            | 카드 판매불가인 게임부터 먼저 농사 시도           |
-| 15 | 장터화 내림차순(MarketableDescending)           | 카드 판매가능인 게임부터 먼저 농사 시도           |
+| 값  | 이름                                       | 설명                                                                                     |
+| -- | ---------------------------------------- | -------------------------------------------------------------------------------------- |
+| 0  | 순서 없음(Unordered)                         | 정렬하지 않음, CPU 성능 약간 개선                                                                  |
+| 1  | App ID 오름차순(AppIDsAscending)             | `appID`가 작은 게임부터 먼저 농사 시도                                                              |
+| 2  | App ID 내림차순(AppIDsDescending)            | `appID`가 큰 게임부터 먼저 농사 시도                                                               |
+| 3  | 카드 드롭 오름차순(CardDropsAscending)           | 얻을 수 있는 카드의 수가 적은 게임부터 먼저 농사 시도                                                        |
+| 4  | 카드 드롭 내림차순(CardDropsDescending)          | 얻을 수 있는 카드의 수가 많은 게임부터 먼저 농사 시도                                                        |
+| 5  | 시간 오름차순(HoursAscending)                  | 플레이 시간이 적은 게임부터 먼저 농사 시도                                                               |
+| 6  | 시간 내림차순(HoursDescending)                 | 플레이 시간이 많은 게임부터 먼저 농사 시도                                                               |
+| 7  | 이름 오름차순(NamesAscending)                  | A부터 시작하는 알파벳 순으로 농사 시도                                                                 |
+| 8  | 이름 내림차순(NamesDescending)                 | Z부터 시작하는 알파벳 역순으로 농사 시도                                                                |
+| 9  | 무작위(Random)                              | 완전히 무작위 순서로 농사 시도(프로그램 실행시마다 변경)                                                       |
+| 10 | 배지 레벨 오름차순(BadgeLevelsAscending)         | 배지 레벨이 낮은 게임부터 먼저 농사 시도                                                                |
+| 11 | 배지 레벨 내림차순(BadgeLevelsDescending)        | 배지 레벨이 높은 게임부터 먼저 농사 시도                                                                |
+| 12 | 등록 날짜 시간 오름차순(RedeemDateTimesAscending)  | 계정 등록이 오래된 게임부터 먼저 농사 시도                                                               |
+| 13 | 등록 날짜 시간 내림차순(RedeemDateTimesDescending) | 계정 등록이 최근인 게임부터 먼저 농사 시도                                                               |
+| 14 | 장터화 오름차순(MarketableAscending)            | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
+| 15 | 장터화 내림차순(MarketableDescending)           | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
 
 이 속성값은 배열이므로 고정된 순서를 여러 다른 설정을 사용할 수 있게 해 줍니다. 예를 들어 카드 판매가능한 게임을 먼저, 배지 레벨이 높은 게임을 그 다음에, 마지막으로 알파벳순으로 정렬하려고 `15`, `11`, 그리고 `7` 값을 포함할 수 있습니다. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). 대부분의 사람들은 한 가지 순서만 사용하지만, 만약 원한다면 추가 매개 변수로 더 깊이있게 정렬할 수 있습니다.
 

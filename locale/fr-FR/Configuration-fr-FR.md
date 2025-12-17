@@ -533,24 +533,24 @@ ASF fournit quelques variables spéciales que vous pouvez éventuellement utilis
 
 `Immutable Liste<byte>` type avec la valeur par défaut d'être vide. Cette propriété définit l'ordre de farming **préféré** utilisé par ASF pour un compte de bot donné. Il y a actuellement des commandes d'agriculture disponibles :
 
-| Valeur  | Nom                       | Description                                                                                                |
-| ------- | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 0       | Unordered                 | Pas de tri, améliorant légèrement les performances du CPU                                                  |
-| 1       | AppIDsAscending           | Essaye de farmer d'abord les jeux ayant les `appIDs` les plus bas.                                         |
-| 2       | AppIDsDescending          | Essaye de farmer d’abord les jeux ayant les `appIDs` les plus élevés.                                      |
-| 3       | CardDropsAscending        | Essayez de cultiver des jeux avec le plus faible nombre de cartes restantes en premier                     |
-| 4       | CardDropsDescending       | Essayez de cultiver des parties avec le plus grand nombre de cartes restantes en premier                   |
-| 5       | HoursAscending            | Essayez de jouer à la ferme avec le moins d'heures jouées en premier                                       |
-| 6       | HoursDescending           | Essayez de jouer à la ferme avec le plus grand nombre d'heures jouées en premier                           |
-| 7       | NamesAscending            | Essayez de cultiver des jeux par ordre alphabétique, à partir de A                                         |
-| 8       | NamesDescending           | Essayer de cultiver des jeux en ordre alphabétique inverse, à partir de Z                                  |
-| 9       | Random                    | Essaie de cultiver des jeux dans un ordre totalement aléatoire (différent à chaque exécution du programme) |
-| 10      | BadgeLevelsAscending      | Essayez d'abord de faire des jeux de ferme avec les niveaux de badge les plus bas                          |
-| 11      | BadgeLevelsDescending     | Essayez d'abord de faire des jeux de ferme avec les plus hauts niveaux de badge                            |
-| 12      | RedeemDateTimesAscending  | Essayez d'abord de cultiver les jeux les plus anciens sur notre compte                                     |
-| 13      | RedeemDateTimesDescending | Essayer de commencer par les nouveaux jeux sur notre compte                                                |
-| 14      | MarketableAscending       | Essayez d'abord de cultiver des jeux avec des gouttes de cartes inéchangeables                             |
-| 15      | MarketableDescending      | Essayez d'abord de cultiver des jeux avec des gouttes de cartes négociables                                |
+| Valeur  | Nom                       | Description                                                                                                           |
+| ------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0       | Unordered                 | Pas de tri, améliorant légèrement les performances du CPU                                                             |
+| 1       | AppIDsAscending           | Essaye de farmer d'abord les jeux ayant les `appIDs` les plus bas.                                                    |
+| 2       | AppIDsDescending          | Essaye de farmer d’abord les jeux ayant les `appIDs` les plus élevés.                                                 |
+| 3       | CardDropsAscending        | Essayez de cultiver des jeux avec le plus faible nombre de cartes restantes en premier                                |
+| 4       | CardDropsDescending       | Essayez de cultiver des parties avec le plus grand nombre de cartes restantes en premier                              |
+| 5       | HoursAscending            | Essayez de jouer à la ferme avec le moins d'heures jouées en premier                                                  |
+| 6       | HoursDescending           | Essayez de jouer à la ferme avec le plus grand nombre d'heures jouées en premier                                      |
+| 7       | NamesAscending            | Essayez de cultiver des jeux par ordre alphabétique, à partir de A                                                    |
+| 8       | NamesDescending           | Essayer de cultiver des jeux en ordre alphabétique inverse, à partir de Z                                             |
+| 9       | Random                    | Essaie de cultiver des jeux dans un ordre totalement aléatoire (différent à chaque exécution du programme)            |
+| 10      | BadgeLevelsAscending      | Essayez d'abord de faire des jeux de ferme avec les niveaux de badge les plus bas                                     |
+| 11      | BadgeLevelsDescending     | Essayez d'abord de faire des jeux de ferme avec les plus hauts niveaux de badge                                       |
+| 12      | RedeemDateTimesAscending  | Essayez d'abord de cultiver les jeux les plus anciens sur notre compte                                                |
+| 13      | RedeemDateTimesDescending | Essayer de commencer par les nouveaux jeux sur notre compte                                                           |
+| 14      | MarketableAscending       | Essayez de faire des jeux avec des gouttes de cartes inéchangeables en premier (avertissement: coûteux à calculer)    |
+| 15      | MarketableDescending      | Essayez de faire des jeux avec des gouttes de cartes commercialisables en premier (avertissement: coûteux à calculer) |
 
 Puisque cette propriété est un tableau, elle vous permet d'utiliser plusieurs paramètres différents dans votre ordre fixe. Par exemple, vous pouvez inclure des valeurs de `15`, `11` et `7` pour trier par jeux commercialisables en premier lieu, puis par ceux avec le niveau de badge le plus élevé, et enfin par ordre alphabétique. Comme vous pouvez le deviner, l'ordre est vraiment important, comme inversé (`7`, `11` et `15`) obtient quelque chose de complètement différent (trie les jeux par ordre alphabétique d'abord, et en raison du fait que les noms de jeu sont uniques, les deux autres sont en fait inutiles). La majorité des gens n'utiliseront probablement qu'un seul ordre de tous, mais dans le cas où vous le souhaitez, vous pouvez également trier plus loin par des paramètres supplémentaires.
 

@@ -25,11 +25,11 @@ Kısacası Steam kartları, belirli bir oyuna sahip olduğunuzda almaya hak kaza
 
 Temel noktalar burada bir kez daha belirtilmiştir, çünkü insanlar genel olarak onlarla aynı fikirde olmak istemezler ve bunların sanki yokmuş gibi davranmayı tercih ederler:
 
-- **Herhangi bir kart düşüşüne hak kazanabilmek için Steam hesabınızda oyuna sahip olmanız gerekir. Family sharing is not ownership and doesn't count.**
+- **Herhangi bir kart düşüşüne hak kazanabilmek için Steam hesabınızda oyuna sahip olmanız gerekir. Aile içi paylaşım mülkiyet anlamına gelmez ve sayılmaz.**
 - **Oyununuz şu şekilde işaretlenemiyor: [özel](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966)ASF, çiftçilik sırasında bu tür oyunları otomatik olarak atlayacaktır.**
 - **Oyuna sonsuz bir çiftçilik yapamazsınız, her oyunda sabit sayıda kart düşüşü vardır. Bütün kartları düşürdüğünüzde (tam setin yaklaşık yarısı), oyuna artık çiftçilik yapamazsınız. Aldığınız kartlara ne olduğunu satıp satmadığınız, takas edip etmediğiniz, üretip üretmediğiniz veya unuttuğunuz önemli değil, kart düşüşleriniz bittiğinde çiftçilik biter.**
 - **F2P oyunlarından hiç para harcamadan kart düşüremezsiniz. Bu, Team Fortress 2 veya Dota 2 gibi kalıcı olarak F2P oyunları anlamına gelir. F2P oyunlarına sahip olmak size kart düşürme hakkı vermez.**
-- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games and their method of activation.**
+- **Sahip olduğunuz oyunlar ve etkinleştirme yöntemleri ne olursa olsun, [sınırlı hesaplara](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A) kart düşüremezsiniz.**
 - **Bir promosyon sırasında ücretsiz olarak edindiğiniz ücretli oyunlar, mağaza sayfasında ne görüntülendiğine bakılmaksızın kart düşmeleri için uygun değildir.**
 
 Gördüğünüz gibi, satın aldığınız bir oyunu veya para yatırdığınız F2P oyununu oynadığınız için Steam kartları size verilir. Böyle bir oyunu yeterince uzun süre oynarsanız, o oyun için tüm kartlar sonunda envanterinize düşecek ve bir rozeti tamamlamanızı (setin kalan yarısını aldıktan sonra), satmanızı veya başka ne isterseniz yapmanızı mümkün kılacaktır.
@@ -214,7 +214,7 @@ Keep in mind that cards drop rate when playing multiple games is close to zero a
 
 ### Bunu kullandığım için VAC ban yiyebilir miyim?
 
-No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF, şu anda VAC'den arınmış olmayı garanti edebilen sayılı tarım programlarından biridir.
 
 ---
 
@@ -410,7 +410,7 @@ Elbette, aynı ağ arayüzünde birden fazla ASF örneği için hala geçerli ku
 
 Durum, verilen kullanma girişiminin nasıl sonuçlandığını gösterir. Mümkün olan pek çok farklı durum vardır; en yaygın olanları şunlardır:
 
-| Status                  | Açıklama                                                                                                                                                                                                                          |
+| Durum                   | Açıklama                                                                                                                                                                                                                          |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Detay Yok               | Başarıyı gösteren "Tamam" durumu \- anahtar başarıyla kullanıldı.                                                                                                                                                                |
 | Zaman aşımı             | Steam ağı belirtilen sürede yanıt vermedi, anahtarın kullanılıp kullanılmadığını bilmiyoruz (büyük olasılıkla öyleydi, ancak tekrar deneyebilirsiniz).                                                                            |
@@ -614,7 +614,7 @@ Son olarak, her Steam isteğinde olduğu gibi \- ASF yalnızca **denemek** Sağl
 
 ---
 
-### I can't input login details that ASF is asking for
+### ASF'nin istediği giriş bilgilerini giremiyorum
 ### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
 ### `System.IO.IOException: Giriş/çıkış hatası`
 ### `RequestInput() input is invalid!`

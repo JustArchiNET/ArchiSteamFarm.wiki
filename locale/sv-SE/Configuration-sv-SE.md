@@ -532,24 +532,24 @@ ASF innehåller några speciella variabler som du kan använda i din text. `{0}`
 
 `Omutabellista<byte>` typ med standardvärdet för att vara tomt. Denna egenskap definierar den **föredragna** jordbruksorder som används av ASF för givet bot konto. För närvarande finns det följande jordbruksorder tillgängliga:
 
-| Värde | Namn                     | Beskrivning                                                                            |
-| ----- | ------------------------ | -------------------------------------------------------------------------------------- |
-| 0     | Oordnad                  | Ingen sortering, något bättre CPU-prestanda                                            |
-| 1     | AppIDsStigande           | Försök att odla spel med lägsta `appID` först                                          |
-| 2     | Fallande apparFallande   | Försök att odla spel med högsta `appID` först                                          |
-| 3     | KortdropparStigande      | Försök att bondgård spel med lägsta antalet kort droppar kvar först                    |
-| 4     | KortdropparFallande      | Försök att bondgård spel med högsta antalet kort droppar kvar först                    |
-| 5     | TimmarStigande           | Försök att gård spel med lägsta antal spelade timmar först                             |
-| 6     | TimmarFallande           | Försök att gård spel med högsta antalet spelade timmar först                           |
-| 7     | Namnstigande             | Försök att gård spel i alfabetisk ordning, med start från A                            |
-| 8     | NamnFallande             | Försök att gård spel i omvänd alfabetisk ordning, med start från Z                     |
-| 9     | Slumpmässig              | Försök att gård spel i helt slumpmässig ordning (olika på varje körning av programmet) |
-| 10    | Nivåer stigande          | Försök att gård spel med lägsta märkesnivåer först                                     |
-| 11    | BadgeLevelsFallande      | Försök att gård spel med högsta märkesnivå först                                       |
-| 12    | Lös inDateTimesStigande  | Försök att gård äldsta spel på vårt konto först                                        |
-| 13    | Lös in DateTimesFallande | Försök att odla nyaste spel på vårt konto först                                        |
-| 14    | Stigande                 | Försök att gården spel med oåterkalleliga kort droppar först                           |
-| 15    | MarketableFallande       | Försök att gården spel med säljbara kort droppar först                                 |
+| Värde | Namn                     | Beskrivning                                                                              |
+| ----- | ------------------------ | ---------------------------------------------------------------------------------------- |
+| 0     | Oordnad                  | Ingen sortering, något bättre CPU-prestanda                                              |
+| 1     | AppIDsStigande           | Försök att odla spel med lägsta `appID` först                                            |
+| 2     | Fallande apparFallande   | Försök att odla spel med högsta `appID` först                                            |
+| 3     | KortdropparStigande      | Försök att bondgård spel med lägsta antalet kort droppar kvar först                      |
+| 4     | KortdropparFallande      | Försök att bondgård spel med högsta antalet kort droppar kvar först                      |
+| 5     | TimmarStigande           | Försök att gård spel med lägsta antal spelade timmar först                               |
+| 6     | TimmarFallande           | Försök att gård spel med högsta antalet spelade timmar först                             |
+| 7     | Namnstigande             | Försök att gård spel i alfabetisk ordning, med start från A                              |
+| 8     | NamnFallande             | Försök att gård spel i omvänd alfabetisk ordning, med start från Z                       |
+| 9     | Slumpmässig              | Försök att gård spel i helt slumpmässig ordning (olika på varje körning av programmet)   |
+| 10    | Nivåer stigande          | Försök att gård spel med lägsta märkesnivåer först                                       |
+| 11    | BadgeLevelsFallande      | Försök att gård spel med högsta märkesnivå först                                         |
+| 12    | Lös inDateTimesStigande  | Försök att gård äldsta spel på vårt konto först                                          |
+| 13    | Lös in DateTimesFallande | Försök att odla nyaste spel på vårt konto först                                          |
+| 14    | Stigande                 | Försök att gården spel med oåterkalleliga kort droppar först (varning: dyrt att beräkna) |
+| 15    | MarketableFallande       | Försök att gården spel med säljbara kort droppar först (varning: dyrt att beräkna)       |
 
 Eftersom denna egenskap är en array, kan du använda flera olika inställningar i din fasta ordning. Till exempel kan du inkludera värden av `15`, `11` och `7` för att sortera efter säljbara spel först, sedan av dem med högsta märkesnivå, och slutligen alfabetiskt. Som ni kan gissa spelar ordern faktiskt roll, som omvänd en (`7`, `11` och `15`) uppnår något helt annat (sorterar spel alfabetiskt först, och på grund av att spelnamn är unika, de andra två är effektivt värdelösa). Majoriteten av människor kommer förmodligen att använda bara en order av dem alla, men om du vill, kan du också sortera vidare efter extra parametrar.
 

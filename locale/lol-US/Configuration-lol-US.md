@@ -532,24 +532,24 @@ ASF PROVIDEZ FEW SPESHUL VARIABLEZ DAT U CAN OPSHUNALLY USE IN UR TEXT. `{0}` WI
 
 `ImmutableList<byte>` TYPE WIF DEFAULT VALUE OV BEAN EMPTY. DIS PROPERTY DEFINEZ TEH **PREFERRD** FARMIN ORDR USD BY ASF 4 GIVEN BOT AKOWNT. CURRENTLY THAR R FOLLOWIN FARMIN ORDERS AVAILABLE:
 
-| VALUE | NAYM                      | DESCRIPSHUN                                                                    |
-| ----- | ------------------------- | ------------------------------------------------------------------------------ |
-| 0     | Unordered                 | NO SORTIN, SLIGHTLY IMPROOVIN CPU PERFORMANCE                                  |
-| 1     | AppIDsAscending           | TRY 2 FARM GAMEZ WIF LOWEST `appIDs` FURST                                     |
-| 2     | AppIDsDescending          | TRY 2 FARM GAMEZ WIF HIGHEST `appIDs` FURST                                    |
-| 3     | CardDropsAscending        | TRY 2 FARM GAMEZ WIF LOWEST NUMBR OV CARD DROPS REMAININ FURST                 |
-| 4     | CardDropsDescending       | TRY 2 FARM GAMEZ WIF HIGHEST NUMBR OV CARD DROPS REMAININ FURST                |
-| 5     | HoursAscending            | TRY 2 FARM GAMEZ WIF LOWEST NUMBR OV HOURS PLAYD FURST                         |
-| 6     | HoursDescending           | TRY 2 FARM GAMEZ WIF HIGHEST NUMBR OV HOURS PLAYD FURST                        |
-| 7     | NamesAscending            | TRY 2 FARM GAMEZ IN ALFABETICAL ORDR, STARTIN FRUM A                           |
-| 8     | NamesDescending           | TRY 2 FARM GAMEZ IN REVERSE ALFABETICAL ORDR, STARTIN FRUM Z                   |
-| 9     | Random                    | TRY 2 FARM GAMEZ IN TOTALLY RANDOM ORDR (DIFFERENT ON EACH RUN OV TEH PROGRAM) |
-| 10    | BadgeLevelsAscending      | TRY 2 FARM GAMEZ WIF LOWEST BADGE LEVELS FURST                                 |
-| 11    | BadgeLevelsDescending     | TRY 2 FARM GAMEZ WIF HIGHEST BADGE LEVELS FURST                                |
-| 12    | RedeemDateTimesAscending  | TRY 2 FARM OLDEST GAMEZ ON R AKOWNT FURST                                      |
-| 13    | RedeemDateTimesDescending | TRY 2 FARM NEWEST GAMEZ ON R AKOWNT FURST                                      |
-| 14    | MarketableAscending       | TRY 2 FARM GAMEZ WIF UNMARKETABLE CARD DROPS FURST                             |
-| 15    | MarketableDescending      | TRY 2 FARM GAMEZ WIF MARKETABLE CARD DROPS FURST                               |
+| VALUE | NAYM                      | DESCRIPSHUN                                                                            |
+| ----- | ------------------------- | -------------------------------------------------------------------------------------- |
+| 0     | Unordered                 | NO SORTIN, SLIGHTLY IMPROOVIN CPU PERFORMANCE                                          |
+| 1     | AppIDsAscending           | TRY 2 FARM GAMEZ WIF LOWEST `appIDs` FURST                                             |
+| 2     | AppIDsDescending          | TRY 2 FARM GAMEZ WIF HIGHEST `appIDs` FURST                                            |
+| 3     | CardDropsAscending        | TRY 2 FARM GAMEZ WIF LOWEST NUMBR OV CARD DROPS REMAININ FURST                         |
+| 4     | CardDropsDescending       | TRY 2 FARM GAMEZ WIF HIGHEST NUMBR OV CARD DROPS REMAININ FURST                        |
+| 5     | HoursAscending            | TRY 2 FARM GAMEZ WIF LOWEST NUMBR OV HOURS PLAYD FURST                                 |
+| 6     | HoursDescending           | TRY 2 FARM GAMEZ WIF HIGHEST NUMBR OV HOURS PLAYD FURST                                |
+| 7     | NamesAscending            | TRY 2 FARM GAMEZ IN ALFABETICAL ORDR, STARTIN FRUM A                                   |
+| 8     | NamesDescending           | TRY 2 FARM GAMEZ IN REVERSE ALFABETICAL ORDR, STARTIN FRUM Z                           |
+| 9     | Random                    | TRY 2 FARM GAMEZ IN TOTALLY RANDOM ORDR (DIFFERENT ON EACH RUN OV TEH PROGRAM)         |
+| 10    | BadgeLevelsAscending      | TRY 2 FARM GAMEZ WIF LOWEST BADGE LEVELS FURST                                         |
+| 11    | BadgeLevelsDescending     | TRY 2 FARM GAMEZ WIF HIGHEST BADGE LEVELS FURST                                        |
+| 12    | RedeemDateTimesAscending  | TRY 2 FARM OLDEST GAMEZ ON R AKOWNT FURST                                              |
+| 13    | RedeemDateTimesDescending | TRY 2 FARM NEWEST GAMEZ ON R AKOWNT FURST                                              |
+| 14    | MarketableAscending       | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
+| 15    | MarketableDescending      | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
 
 SINCE DIS PROPERTY IZ AN ARRAY, IT ALLOWS U 2 USE SEVERAL DIFFERENT SETTINGS IN UR FIXD ORDR. 4 EXAMPLE, U CAN INCLUDE VALUEZ OV `15`, `11` AN `7` IN ORDR 2 SORT BY MARKETABLE GAMEZ FURST, DEN BY DOSE WIF HIGHEST BADGE LEVEL, AN FINALLY ALFABETICALLY. AS U CAN GUES, TEH ORDR AKSHULLY MATTERS, AS REVERSE WAN (`7`, `11` AN `15`) ACHIEVEZ SOMETHIN ENTIRELY DIFFERENT (SORTS GAMEZ ALFABETICALLY FURST, AN DUE 2 GAME NAMEZ BEAN UNIQUE, TEH OTHR 2 R EFFECTIVELY USELES). MAJORITY OV PEEPS WILL PROBABLY USE JUS WAN ORDR OUT OV ALL OV THEM, BUT IN CASE U WANTS 2, U CAN ALSO SORT FURTHR BY EXTRA PARAMETERS.
 

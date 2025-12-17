@@ -532,24 +532,24 @@ ASF 提供了一些您可以在文本中使用的特殊变量。 `{0}` 会被 AS
 
 这是一个默认值为空的 `ImmutableList<byte>` 类型属性。 该属性定义了 ASF 为此机器人帐户设定的**首选**挂卡顺序。 目前支持以下挂卡顺序：
 
-| 值  | 名称                        | 描述                      |
-| -- | ------------------------- | ----------------------- |
-| 0  | Unordered                 | 不排序，略微提升 CPU 性能         |
-| 1  | AppIDsAscending           | 尝试先挂 `appID` 最低的游戏      |
-| 2  | AppIDsDescending          | 尝试先挂 `appID` 最高的游戏      |
-| 3  | CardDropsAscending        | 尝试先挂剩余掉落卡牌最少的游戏         |
-| 4  | CardDropsDescending       | 尝试先挂剩余掉落卡牌最多的游戏         |
-| 5  | HoursAscending            | 尝试先挂游戏时间最短的游戏           |
-| 6  | HoursDescending           | 尝试先挂游戏时间最长的游戏           |
-| 7  | NamesAscending            | 尝试以字母顺序挂游戏，从 A 开始       |
-| 8  | NamesDescending           | 尝试以字母逆序挂游戏，从 Z 开始       |
-| 9  | Random                    | 尝试以完全随机顺序挂游戏（每次运行程序都不同） |
-| 10 | BadgeLevelsAscending      | 尝试先挂徽章等级最低的游戏           |
-| 11 | BadgeLevelsDescending     | 尝试先挂徽章等级最高的游戏           |
-| 12 | RedeemDateTimesAscending  | 尝试先挂帐户内最早的游戏            |
-| 13 | RedeemDateTimesDescending | 尝试先挂帐户内最新的游戏            |
-| 14 | MarketableAscending       | 尝试先挂掉落卡牌无法出售的游戏         |
-| 15 | MarketableDescending      | 尝试先挂掉落卡牌可以出售的游戏         |
+| 值  | 名称                        | 描述                        |
+| -- | ------------------------- | ------------------------- |
+| 0  | Unordered                 | 不排序，略微提升 CPU 性能           |
+| 1  | AppIDsAscending           | 尝试先挂 `appID` 最低的游戏        |
+| 2  | AppIDsDescending          | 尝试先挂 `appID` 最高的游戏        |
+| 3  | CardDropsAscending        | 尝试先挂剩余掉落卡牌最少的游戏           |
+| 4  | CardDropsDescending       | 尝试先挂剩余掉落卡牌最多的游戏           |
+| 5  | HoursAscending            | 尝试先挂游戏时间最短的游戏             |
+| 6  | HoursDescending           | 尝试先挂游戏时间最长的游戏             |
+| 7  | NamesAscending            | 尝试以字母顺序挂游戏，从 A 开始         |
+| 8  | NamesDescending           | 尝试以字母逆序挂游戏，从 Z 开始         |
+| 9  | Random                    | 尝试以完全随机顺序挂游戏（每次运行程序都不同）   |
+| 10 | BadgeLevelsAscending      | 尝试先挂徽章等级最低的游戏             |
+| 11 | BadgeLevelsDescending     | 尝试先挂徽章等级最高的游戏             |
+| 12 | RedeemDateTimesAscending  | 尝试先挂帐户内最早的游戏              |
+| 13 | RedeemDateTimesDescending | 尝试先挂帐户内最新的游戏              |
+| 14 | MarketableAscending       | 尝试先挂掉落卡牌无法出售的游戏（警告：计算成本高） |
+| 15 | MarketableDescending      | 尝试先挂掉落卡牌可以出售的游戏（警告：计算成本高） |
 
 由于此属性是一个数组，因此您可以按不同优先级使用多种排序方式。 例如，您可以按顺序选择方式 `15`、`11` 和 `7`，首先按照卡牌能否出售排序，然后按照徽章等级排序，最后按照字母顺序排序。 您可能已经猜到，选项的顺序很重要，如果您反转该属性的选项（`7`、`11` 和 `15`），则结果会完全不同（先按字母顺序排序，由于游戏名称非常独特，此时其他两个选项几乎不会起作用）。 大多数用户可能只需要从中选择一种排序方式，但如果您想进一步调整挂卡顺序，也可以添加多种排序方式。
 

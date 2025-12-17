@@ -579,24 +579,24 @@ Varsayılan değeri `false` olan `bool` türü. Bu özellik botun etkin olup olm
 
 Varsayılan değeri boş olan `ImmutableList<byte>` türü. Bu özellik, ASF tarafından belirli bir bot hesabı için kullanılan **tercih edilen** kart düşürme sırasını tanımlar. Şu anda aşağıdaki kart düşürme sıralamaları mevcuttur:
 
-| Değer | Ad                          | Açıklama                                                                                     |
-| ----- | --------------------------- | -------------------------------------------------------------------------------------------- |
-| 0     | Sırasız                     | Sıralama yok, işlemci performansını bir miktar artırır                                       |
-| 1     | AppID Artan                 | Önce en düşük `appID`'ye sahip oyunları düşürmeyi dener                                      |
-| 2     | AppID Azalan                | Önce en yüksek `appID`'ye sahip oyunları düşürmeyi dener                                     |
-| 3     | Kalan Kart Artan            | Önce en az sayıda kartı kalmış oyunları düşürmeyi dener                                      |
-| 4     | Kalan Kart Azalan           | Önce en çok sayıda kartı kalmış oyunları düşürmeyi dener                                     |
-| 5     | Oynama Süresi Artan         | Önce en az oynanmış oyunları düşürmeyi dener                                                 |
-| 6     | Oynama Süresi Azalan        | Önce en çok oynanmış oyunları düşürmeyi dener                                                |
-| 7     | Ada Göre Artan              | Oyunları A'dan başlayarak alfabetik sırayla düşürmeyi dener                                  |
-| 8     | Ada Göre Azalan             | Oyunları Z'den başlayarak ters alfabetik sırayla düşürmeyi dener                             |
-| 9     | Rastgele                    | Oyunları tamamen rastgele bir sırada (programın her çalıştırılışında farklı) düşürmeyi dener |
-| 10    | Rozet Seviyesi Artan        | Önce en düşük rozet seviyesine sahip oyunları düşürmeyi dener                                |
-| 11    | Rozet Seviyesi Azalan       | Önce en yüksek rozet seviyesine sahip oyunları düşürmeyi dener                               |
-| 12    | Etkinleştirme Tarihi Artan  | Önce hesaptaki en eski oyunları düşürmeyi dener                                              |
-| 13    | Etkinleştirme Tarihi Azalan | Önce hesaptaki en yeni oyunları düşürmeyi dener                                              |
-| 14    | Pazarlanabilirlik Artan     | Önce pazarlanamayan kart düşüren oyunları düşürmeyi dener                                    |
-| 15    | Pazarlanabilirlik Azalan    | Önce pazarlanabilir kart düşüren oyunları düşürmeyi dener                                    |
+| Değer | Ad                          | Açıklama                                                                                                                      |
+| ----- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Sırasız                     | Sıralama yok, işlemci performansını bir miktar artırır                                                                        |
+| 1     | AppID Artan                 | Önce en düşük `appID`'ye sahip oyunları düşürmeyi dener                                                                       |
+| 2     | AppID Azalan                | Önce en yüksek `appID`'ye sahip oyunları düşürmeyi dener                                                                      |
+| 3     | Kalan Kart Artan            | Önce en az sayıda kartı kalmış oyunları düşürmeyi dener                                                                       |
+| 4     | Kalan Kart Azalan           | Önce en çok sayıda kartı kalmış oyunları düşürmeyi dener                                                                      |
+| 5     | Oynama Süresi Artan         | Önce en az oynanmış oyunları düşürmeyi dener                                                                                  |
+| 6     | Oynama Süresi Azalan        | Önce en çok oynanmış oyunları düşürmeyi dener                                                                                 |
+| 7     | Ada Göre Artan              | Oyunları A'dan başlayarak alfabetik sırayla düşürmeyi dener                                                                   |
+| 8     | Ada Göre Azalan             | Oyunları Z'den başlayarak ters alfabetik sırayla düşürmeyi dener                                                              |
+| 9     | Rastgele                    | Oyunları tamamen rastgele bir sırada (programın her çalıştırılışında farklı) düşürmeyi dener                                  |
+| 10    | Rozet Seviyesi Artan        | Önce en düşük rozet seviyesine sahip oyunları düşürmeyi dener                                                                 |
+| 11    | Rozet Seviyesi Azalan       | Önce en yüksek rozet seviyesine sahip oyunları düşürmeyi dener                                                                |
+| 12    | Etkinleştirme Tarihi Artan  | Önce hesaptaki en eski oyunları düşürmeyi dener                                                                               |
+| 13    | Etkinleştirme Tarihi Azalan | Önce hesaptaki en yeni oyunları düşürmeyi dener                                                                               |
+| 14    | Pazarlanabilirlik Artan     | Öncelikle satılamayan kart düşüşlerine sahip oyunları oynayarak farm yapmayı deneyin (uyarı: hesaplaması pahalıdır)           |
+| 15    | Pazarlanabilirlik Azalan    | Öncelikle pazarlanabilir kart düşürme oranlarına sahip oyunları oynayarak farm yapmayı deneyin (uyarı: hesaplaması pahalıdır) |
 
 
 Bu özellik bir dizi olduğundan, sabit bir sırada birkaç farklı ayar kullanmanıza olanak tanır. Örneğin, önce pazarlanabilir oyunlara, sonra en yüksek rozet seviyesine sahip olanlara ve son olarak da alfabetik sıraya göre sıralamak için `15`, `11` ve `7` değerlerini ekleyebilirsiniz. Tahmin edebileceğiniz gibi, sıra gerçekten önemlidir, çünkü ters sıra (`7`, `11` ve `15`) tamamen farklı bir sonuç elde eder (önce oyunları alfabetik olarak sıralar ve oyun adları benzersiz olduğu için diğer iki sıralama etkisiz kalır). Çoğu insan muhtemelen hepsi arasından yalnızca bir sıralama türü kullanacaktır, ancak isterseniz ek parametrelerle daha fazla sıralama yapabilirsiniz.
@@ -670,15 +670,15 @@ Varsayılan değeri boş olan `ImmutableHashSet<uint>` türü. Eğer ASF'nin dü
 
 ### `GamingDeviceType`
 
-Varsayılan değeri `1` olan `ushort` türü. This property can enable some additional online features on the Steam platform, and is defined as below:
+Varsayılan değeri `1` olan `ushort` türü. Bu özellik, Steam platformunda bazı ek çevrimiçi özellikleri etkinleştirebilir ve aşağıdaki gibi tanımlanmıştır:
 
-| Değer | Ad         | Açıklama                     |
-| ----- | ---------- | ---------------------------- |
-| 1     | StandardPC | No special mode, default     |
-| 544   | SteamDeck  | Present itself as Steam Deck |
+| Değer | Ad         | Açıklama                              |
+| ----- | ---------- | ------------------------------------- |
+| 1     | StandardPC | Özel mod yok, varsayılan              |
+| 544   | SteamDeck  | Kendisini Steam Deck olarak tanıtıyor |
 
 
-The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+Bu özelliğin dayandığı temel `EGamingDeviceType` türü daha fazla kullanılabilir değer içermektedir; ancak bildiğimiz kadarıyla bugün itibariyle bunların hiçbir etkisi yoktur, bu nedenle görünürlük açısından silinmişlerdir.
 
 Bu özelliği nasıl ayarlayacağınızdan emin değilseniz, varsayılan değeri `1` olarak bırakabilirsiniz.
 
@@ -735,11 +735,11 @@ Varsayılan ASF ayarı, botun en yaygın kullanımına dayanır ve yalnızca tak
 
 ### `MachineName`
 
-Varsayılan değeri `null` olan `string` türü. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
+Varsayılan değeri `null` olan `string` türü. ASF, Steam ağına giriş yaparken bu özelliği kullanacak; bu özellik, Steam'in ASF makinesini ve oturumunu tam olarak nasıl görüntüleyeceğine ilişkin özelleştirme için kullanılabilir, örneğin şu anda oturum açmış olan cihazları görüntülerken **[burada](https://store.steampowered.com/account/authorizeddevices)**.
 
-ASF, metninizde isteğe bağlı olarak kullanabileceğiniz birkaç özel değişken sunar. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+ASF, metninizde isteğe bağlı olarak kullanabileceğiniz birkaç özel değişken sunar. `{0}`, işletim sisteminiz tarafından sağlanan makine adıyla, `{1}`, ASF'nin genel tanımlayıcısıyla ve `{2}` ise ASF'nin sürümüyle değiştirilecektir.
 
-Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today. Keep in mind that this is only a suggestion that Steam network may, or may not, respect in full.
+Ne yaptığınızı bilmiyorsanız, varsayılan değer olan `null` değerini kullanmalısınız. Bu durumda, ASF, bugün itibariyle `{0} ({1}/{2})` olan uygun değere dahili olarak karar verecektir. Unutmayın ki bu sadece bir öneridir ve Steam ağı bunu tamamen dikkate alabilir veya almayabilir.
 
 
 
@@ -788,18 +788,18 @@ Ne yaptığınızı bilmiyorsanız, varsayılan değeri olan `5` ile bırakmalı
 
 Varsayılan değeri `0` olan `ushort flags` türü. Bu özellik, **[`OnlineStatus`](#onlinestatus)** için ek bir çevrimiçi varlık özelliği olarak çalışır ve Steam ağına duyurulan ek çevrimiçi varlık özelliklerini belirtir. `Offline` dışındaki **[`OnlineStatus`](#onlinestatus)** gerektirir ve aşağıda tanımlanmıştır:
 
-| Değer | İsim               | Açıklama                                      |
-| ----- | ------------------ | --------------------------------------------- |
-| 0     | Hiçbiri            | Özel çevrimiçi varlık bayrağı yok, varsayılan |
-| 2     | InJoinableGame     | Client is in joinable game                    |
-| 8     | RemotePlayTogether | Client is using remote play together session  |
-| 256   | ClientTypeWeb      | Client is using web interface                 |
-| 512   | ClientTypeMobile   | İstemci mobil uygulamayı kullanıyor           |
-| 1024  | ClientTypeTenfoot  | Client is using big picture                   |
-| 2048  | ClientTypeVR       | İstemci VR başlığını kullanıyor               |
+| Değer | İsim               | Açıklama                                             |
+| ----- | ------------------ | ---------------------------------------------------- |
+| 0     | Hiçbiri            | Özel çevrimiçi varlık bayrağı yok, varsayılan        |
+| 2     | InJoinableGame     | Client is in joinable game                           |
+| 8     | RemotePlayTogether | İstemci uzaktan birlikte oynama oturumunu kullanıyor |
+| 256   | ClientTypeWeb      | İstemci web arayüzünü kullanıyor                     |
+| 512   | ClientTypeMobile   | İstemci mobil uygulamayı kullanıyor                  |
+| 1024  | ClientTypeTenfoot  | Client is using big picture                          |
+| 2048  | ClientTypeVR       | İstemci VR başlığını kullanıyor                      |
 
 
-Please notice that this property is `flags` field, therefore it's possible to choose any combination of available values. Check out **[json mapping](#json-mapping)** if you'd like to learn more. Not enabling any of flags results in `None` option.
+Lütfen bu özelliğin `flags` alanı olduğunu ve bu nedenle mevcut değerlerin herhangi bir kombinasyonunun seçilebileceğini unutmayın. Daha fazla bilgi edinmek isterseniz **[json eşlemesi](#json-mapping)** konusuna göz atın. Bayrakların hiçbirini etkinleştirmemek `None` seçeneğiyle sonuçlanır.
 
 Bu özelliğin temel aldığı `EPersonaStateFlag` türü, daha fazla kullanılabilir bayrak içerir, ancak bildiğimiz kadarıyla bunların hiçbir etkisi yoktur, bu nedenle görünürlük için kesilmişlerdir.
 

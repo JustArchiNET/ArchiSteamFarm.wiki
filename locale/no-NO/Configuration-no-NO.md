@@ -548,8 +548,8 @@ ASF tilbyr noen spesielle variabler som du eventuelt kan bruke i teksten din. `{
 | 11    | BadgeNivåSynkende               | Prøv å gårde spill med høyeste distinksjonsnivåer først                                            |
 | 12    | Gjenta datotids-scending        | Prøv å gårde eldste spill på kontoen vår først                                                     |
 | 13    | Gjenopprett dateTimesDescending | Prøv å gårde nyeste spill på kontoen vår først                                                     |
-| 14    | MarketableAscending             | Prøv å gårde spill med upåvirkelige kortslipp først                                                |
-| 15    | MarketableDescending            | Prøv å gårde spill med salgbare kortslipp først                                                    |
+| 14    | MarketableAscending             | Forsøk å gårde spill med betalbare kort dråper først (advarsel: dyrt å kalkulere)                  |
+| 15    | MarketableDescending            | Prøv å gårde spill med salgbare kortslipp først (advarsel: kostbare å kalkulere)                   |
 
 Siden denne egenskapen er en matrise, lar den deg bruke flere forskjellige innstillinger i den faste rekkefølgen. Du kan for eksempel inkludere verdier for `15`, `11` og `7` for å sortere etter omsettelige spill først, så etter de med høyest distinksjonsnivå, og til slutt alfabetisk. Som du kan gjete, så er bestillingen faktisk tellere, slik den er reversert (`7`, `11` og `15`) oppnår noe helt annerledes (sorter alfabetisk først spill og på grunn av at spillnavnene er unike, er de to faktisk brukelig). Majoriteten av folk vil antakelig bruke kun én rekkefølge ut av dem, I tilfelle du vil, kan du også sortere lenger etter ekstra parametere.
 

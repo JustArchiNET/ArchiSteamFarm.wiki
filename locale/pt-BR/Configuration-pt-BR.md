@@ -548,8 +548,8 @@ Tipo `ImmutableList<byte>` com o valor padrão vazio. Essa propriedade define a 
 | 11    | BadgeLevelsDescending     | Tenta coletar dos jogos com o nível de insígnia mais alto primeiro                                       |
 | 12    | RedeemDateTimesAscending  | Tenta coletar dos jogos mais antigos em sua conta primeiro                                               |
 | 13    | RedeemDateTimesDescending | Tenta coletar dos jogos mais novos em sua conta primeiro                                                 |
-| 14    | MarketableAscending       | Tenta coletar dos jogos com cartas não comercializáveis primeiro                                         |
-| 15    | MarketableDescending      | Tenta coletar dos jogos com cartas comercializáveis primeiro                                             |
+| 14    | MarketableAscending       | Tenta coletar dos jogos com cartas não comercializáveis primeiro (aviso: caro para calcular)             |
+| 15    | MarketableDescending      | Tenta coletar dos jogos com cartas comercializáveis primeiro (aviso: caro para calcular)                 |
 
 Como essa essa propriedade é uma matriz, ela permite que você use várias configurações diferentes em sua ordem fixa. Por exemplo, você pode incluir os valores `15`, `11` e `7` a fim de classificar primeiro por jogos comercializáveis, em seguida, por aqueles com a insígnia de nível mais alto e, finalmente, em ordem alfabética. Como você pode imaginar, a ordem realmente importa, já que a reversa (`7`, `11` e `15`) faz algo completamente diferente (classifica jogos em ordem alfabética primeiro, e devido aos nomes dos jogos serem únicos, as outras duas são efetivamente inúteis). A maioria das pessoas provavelmente usará apenas uma dessas ordens, mas caso você queira, você pode também classificar por parâmetros extras.
 

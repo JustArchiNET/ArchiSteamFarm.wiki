@@ -532,24 +532,24 @@ Typ `string` s výchozí hodnotou `null`. Podobně jako `CustomGamePlayedWhileFa
 
 `ImmutableList<byte>` type with default value of be empty. Tato vlastnost definuje **preferovanou** objednávku aplikovanou ASF pro daný účet bota. V současné době jsou k dispozici následující zemědělské objednávky:
 
-| Hodnota | Jméno                         | L 343, 22.12.2009, s. 1).                                                         |
-| ------- | ----------------------------- | --------------------------------------------------------------------------------- |
-| 0       | Neobjednané                   | Žádné třídění, mírně zlepšující výkon CPU                                         |
-| 1       | AppIDsvzestupně               | Zkuste nejdříve farmit hry s nejnižšími `aplikacemi`                              |
-| 2       | AppIDssestupně                | Zkuste nejdříve farmit hry s nejvyššími `aplikacemi`                              |
-| 3       | CardDropsAscending            | Zkuste farmit hry s nejnižším počtem karet, které zbývají první                   |
-| 4       | CardDropsDescending           | Zkuste farmit hry s nejvyšším počtem karet, které zbývají jako první              |
-| 5       | HodinaVzestupně               | Zkuste farmové hry s nejnižším počtem hodin jako první                            |
-| 6       | Hodiny sestupně               | Zkuste farmit hry s nejvyšším počtem hodin jako první                             |
-| 7       | Názvy vzestupně               | Zkus farmit hry v abecedním pořadí od A                                           |
-| 8       | Jména sestupně                | Zkuste farmit hry v obráceném abecedním pořadí, počínaje Z                        |
-| 9       | Náhodný                       | Snažte se farmovat hry v naprosto náhodném pořadí (různé na každém běhu programu) |
-| 10      | BadgeLevelsAscending          | Zkuste nejdříve farmit hry s nejnižší úrovní odznaku                              |
-| 11      | BadgeLevelsDescending         | Pokuste se nejdříve farmovat hry s nejvyšší úrovní odznaku                        |
-| 12      | Uplatnit datumTimesAscending  | Zkuste nejdříve farmit nejstarší hry na našem účtu                                |
-| 13      | Uplatnit datumTimesDescending | Zkuste nejdříve farmit nejnovější hry na našem účtu                               |
-| 14      | MarketableAscending           | Zkuste nejdříve farmit hry s neprodejnými kartami                                 |
-| 15      | MarketableSestupně            | Zkuste nejdříve farmit hry s tržními kartami                                      |
+| Hodnota | Jméno                         | L 343, 22.12.2009, s. 1).                                                          |
+| ------- | ----------------------------- | ---------------------------------------------------------------------------------- |
+| 0       | Neobjednané                   | Žádné třídění, mírně zlepšující výkon CPU                                          |
+| 1       | AppIDsvzestupně               | Zkuste nejdříve farmit hry s nejnižšími `aplikacemi`                               |
+| 2       | AppIDssestupně                | Zkuste nejdříve farmit hry s nejvyššími `aplikacemi`                               |
+| 3       | CardDropsAscending            | Zkuste farmit hry s nejnižším počtem karet, které zbývají první                    |
+| 4       | CardDropsDescending           | Zkuste farmit hry s nejvyšším počtem karet, které zbývají jako první               |
+| 5       | HodinaVzestupně               | Zkuste farmové hry s nejnižším počtem hodin jako první                             |
+| 6       | Hodiny sestupně               | Zkuste farmit hry s nejvyšším počtem hodin jako první                              |
+| 7       | Názvy vzestupně               | Zkus farmit hry v abecedním pořadí od A                                            |
+| 8       | Jména sestupně                | Zkuste farmit hry v obráceném abecedním pořadí, počínaje Z                         |
+| 9       | Náhodný                       | Snažte se farmovat hry v naprosto náhodném pořadí (různé na každém běhu programu)  |
+| 10      | BadgeLevelsAscending          | Zkuste nejdříve farmit hry s nejnižší úrovní odznaku                               |
+| 11      | BadgeLevelsDescending         | Pokuste se nejdříve farmovat hry s nejvyšší úrovní odznaku                         |
+| 12      | Uplatnit datumTimesAscending  | Zkuste nejdříve farmit nejstarší hry na našem účtu                                 |
+| 13      | Uplatnit datumTimesDescending | Zkuste nejdříve farmit nejnovější hry na našem účtu                                |
+| 14      | MarketableAscending           | Pokuste se nejdříve farmit hry s neprodejnými kartami (varování: drahé na výpočet) |
+| 15      | MarketableSestupně            | Pokuste se nejdříve farmit hry s tržními karet (varování: drahé na výpočet)        |
 
 Vzhledem k tomu, že tato vlastnost je pole, umožňuje použít v pevném pořadí několik různých nastavení. Například můžete zahrnout hodnoty `15`, `11` a `7` nejprve seřadit podle obchodovatelných her, pak těmi s nejvyšší úrovní odznaku a nakonec abecedně. Jak se dá odhadnout, pořadí ve skutečnosti záleží na obráceném pořadí (`7`, `11` a `15`) dosáhne něčeho úplně jiného (seřadí hry nejprve abecedně, a protože jména her jsou jedinečná, ostatní dva jsou fakticky zbytečné). Většina lidí pravděpodobně využije jen jeden pořádek ze všech z nich, ale v případě, že chcete, můžete také seřadit podle dalších parametrů.
 

@@ -532,24 +532,24 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableList<byte>` type with default value of being empty. This property defines the **preferred** farming order used by ASF for given bot account. Currently there are following farming orders available:
 
-| Reikšmė | Pavadinimas               | Description                                                                      |
-| ------- | ------------------------- | -------------------------------------------------------------------------------- |
-| 0       | Unordered                 | No sorting, slightly improving CPU performance                                   |
-| 1       | AppIDsAscending           | Try to farm games with lowest `appIDs` first                                     |
-| 2       | AppIDsDescending          | Try to farm games with highest `appIDs` first                                    |
-| 3       | CardDropsAscending        | Try to farm games with lowest number of card drops remaining first               |
-| 4       | CardDropsDescending       | Try to farm games with highest number of card drops remaining first              |
-| 5       | HoursAscending            | Try to farm games with lowest number of hours played first                       |
-| 6       | HoursDescending           | Try to farm games with highest number of hours played first                      |
-| 7       | NamesAscending            | Try to farm games in alphabetical order, starting from A                         |
-| 8       | NamesDescending           | Try to farm games in reverse alphabetical order, starting from Z                 |
-| 9       | Random                    | Try to farm games in totally random order (different on each run of the program) |
-| 10      | BadgeLevelsAscending      | Try to farm games with lowest badge levels first                                 |
-| 11      | BadgeLevelsDescending     | Try to farm games with highest badge levels first                                |
-| 12      | RedeemDateTimesAscending  | Try to farm oldest games on our account first                                    |
-| 13      | RedeemDateTimesDescending | Try to farm newest games on our account first                                    |
-| 14      | MarketableAscending       | Try to farm games with unmarketable card drops first                             |
-| 15      | MarketableDescending      | Try to farm games with marketable card drops first                               |
+| Reikšmė | Pavadinimas               | Description                                                                            |
+| ------- | ------------------------- | -------------------------------------------------------------------------------------- |
+| 0       | Unordered                 | No sorting, slightly improving CPU performance                                         |
+| 1       | AppIDsAscending           | Try to farm games with lowest `appIDs` first                                           |
+| 2       | AppIDsDescending          | Try to farm games with highest `appIDs` first                                          |
+| 3       | CardDropsAscending        | Try to farm games with lowest number of card drops remaining first                     |
+| 4       | CardDropsDescending       | Try to farm games with highest number of card drops remaining first                    |
+| 5       | HoursAscending            | Try to farm games with lowest number of hours played first                             |
+| 6       | HoursDescending           | Try to farm games with highest number of hours played first                            |
+| 7       | NamesAscending            | Try to farm games in alphabetical order, starting from A                               |
+| 8       | NamesDescending           | Try to farm games in reverse alphabetical order, starting from Z                       |
+| 9       | Random                    | Try to farm games in totally random order (different on each run of the program)       |
+| 10      | BadgeLevelsAscending      | Try to farm games with lowest badge levels first                                       |
+| 11      | BadgeLevelsDescending     | Try to farm games with highest badge levels first                                      |
+| 12      | RedeemDateTimesAscending  | Try to farm oldest games on our account first                                          |
+| 13      | RedeemDateTimesDescending | Try to farm newest games on our account first                                          |
+| 14      | MarketableAscending       | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
+| 15      | MarketableDescending      | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
 
 Since this property is an array, it allows you to use several different settings in your fixed order. For example, you can include values of `15`, `11` and `7` in order to sort by marketable games first, then by those with highest badge level, and finally alphabetically. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). Majority of people will probably use just one order out of all of them, but in case you want to, you can also sort further by extra parameters.
 

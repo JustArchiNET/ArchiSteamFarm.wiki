@@ -30,13 +30,13 @@ Eğer sadece ASF'yi çalıştırmak isteyen ve .NET'in teknik detaylarıyla uğr
 
 ASF şu anda aşağıdaki işletim sistemine özgü türlerde mevcuttur:
 
-- `linux-arm` works on 32-bit ARM-based (ARMv7+) GNU/Linux OSes with glibc 2.35/musl 1.2.3 and newer. Bu tür, Raspberry Pi 2 (ve daha yenisi) gibi platformları kapsar. Raspberry Pi 0 ve 1'de bulunan ARMv6 gibi daha eski ARM mimarileriyle **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
-- `linux-arm64` works on 64-bit ARM-based (ARMv8+) GNU/Linux OSes with glibc 2.27/musl 1.2.3 and newer. Bu tür, Raspberry Pi 3 (ve daha yenisi) gibi platformları kapsar. Gerekli 64-bit kütüphanelerine sahip olmayan 32-bit işletim sistemleriyle (örneğin 32-bit Raspberry Pi OS) **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
-- `linux-x64` works on 64-bit GNU/Linux OSes with glibc 2.27/musl 1.2.3 and newer.
+- `linux-arm`, glibc 2.35/musl 1.2.3 ve daha yeni sürümlerine sahip 32 bit ARM tabanlı (ARMv7+) GNU/Linux işletim sistemlerinde çalışır. Bu tür, Raspberry Pi 2 (ve daha yenisi) gibi platformları kapsar. Raspberry Pi 0 ve 1'de bulunan ARMv6 gibi daha eski ARM mimarileriyle **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
+- `linux-arm64`, glibc 2.27/musl 1.2.3 ve daha yeni sürümlerine sahip 64 bit ARM tabanlı (ARMv8+) GNU/Linux işletim sistemlerinde çalışır. Bu tür, Raspberry Pi 3 (ve daha yenisi) gibi platformları kapsar. Gerekli 64-bit kütüphanelerine sahip olmayan 32-bit işletim sistemleriyle (örneğin 32-bit Raspberry Pi OS) **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
+- `linux-x64`, glibc 2.27/musl 1.2.3 ve daha yeni sürümlerine sahip 64 bit GNU/Linux işletim sistemlerinde çalışır.
 - `osx-arm64`, 13 ve daha yeni sürümlerdeki 64-bit ARM tabanlı (Apple Silicon) macOS işletim sistemlerinde çalışır.
 - `osx-x64`, 15 ve daha yeni sürümlerdeki 64-bit macOS işletim sistemlerinde çalışır.
-- `win-arm64`, 10, 11 ve daha yeni sürümlerdeki 64-bit ARM tabanlı (ARMv8+) Windows işletim sistemlerinde çalışır.
-- `win-x64`, 10, 11, Server 2012+ ve daha yeni sürümlerdeki 64-bit Windows işletim sistemlerinde çalışır.
+- `win-arm64` works on **up-to-date** 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
+- `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2016+ and newer.
 
 Elbette, işletim sistemi-mimari kombinasyonunuz için işletim sistemine özgü bir paket mevcut olmasa bile, her zaman uygun .NET çalışma zamanını kendiniz yükleyebilir ve genel ASF türünü çalıştırabilirsiniz. Zaten genel türün var olmasının ana nedeni de budur. Genel ASF sürümü platformdan bağımsızdır ve çalışan bir .NET çalışma zamanına sahip herhangi bir platformda çalışır. Şunu belirtmek önemlidir: ASF, belirli bir işletim sistemi veya mimari değil, bir .NET çalışma zamanı gerektirir. Örneğin, 32-bit Windows kullanıyorsanız, özel bir `win-x86` ASF sürümü olmamasına rağmen, .NET SDK'nın `win-x86` sürümünü yükleyebilir ve genel ASF türünü sorunsuzca çalıştırabilirsiniz. Mevcut olan ve birileri tarafından kullanılan her işletim sistemi-mimari kombinasyonunu hedeflememiz mümkün değil, bu yüzden bir yerde bir sınır çizmek zorundayız. En az 2004'ten beri modası geçmiş bir mimari olan x86, bu sınıra iyi bir örnektir.
 
@@ -50,6 +50,6 @@ Eğer işletim sistemine özgü bir paket kullanıyorsanız, çalışma zamanı 
 
 Ancak, **genel** ASF paketini çalıştırmaya çalışıyorsanız, .NET çalışma zamanınızın ASF'nin gerektirdiği platformu desteklediğinden emin olmalısınız.
 
-ASF as a program is targeting **.NET 10.0** (`net10.0`) right now, but it may target newer platform in the future. `net10.0` is supported since 10.0.100 SDK (10.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Eğer çalışma zamanınız, derleme sırasında belirtilen minimum desteklenen sürümden daha eskiyse, genel ASF türü başlamayı reddedebilir.
+ASF programı şu anda **.NET 10.0** (`net10.0`) platformunu hedefliyor, ancak gelecekte daha yeni platformları da hedefleyebilir. `net10.0`, 10.0.100 SDK (10.0.0 runtime) sürümünden itibaren desteklenmektedir. Ancak ASF, **derleme sırasında en güncel runtime**’ı tercih edebilir. Bu nedenle, sisteminizde **[en güncel SDK](https://dotnet.microsoft.com/download)**’nın (ya da en azından runtime’ın) kurulu olduğundan emin olmalısınız. Eğer çalışma zamanınız, derleme sırasında belirtilen minimum desteklenen sürümden daha eskiyse, genel ASF türü başlamayı reddedebilir.
 
 Şüpheye düşerseniz, GitHub'daki ASF sürümlerini derlemek ve dağıtmak için **[sürekli entegrasyon (CI) sistemimizin](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** ne kullandığını kontrol edin. Her derlemenin .NET doğrulama adımının bir parçası olarak `dotnet --info` çıktısını bulabilirsiniz.

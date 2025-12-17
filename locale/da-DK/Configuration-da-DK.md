@@ -548,8 +548,8 @@ ASF giver et par specielle variabler, som du eventuelt kan bruge i din tekst. `{
 | 11    | BadgeLevelsDescending     | Prøv at drive spil med højeste badge niveauer først                                       |
 | 12    | RedeemDateTimesAscending  | Prøv at opdrætte ældste spil på vores konto først                                         |
 | 13    | RedeemDateTimesDescending | Prøv at opdrætte nyeste spil på vores konto først                                         |
-| 14    | MarketableAscending       | Prøv at drive spil med uomsættelige kort dråber først                                     |
-| 15    | MarketableDescending      | Prøv at drive spil med salgbare kort dråber først                                         |
+| 14    | MarketableAscending       | Prøv at drive spil med uomsættelige kort dråber først (advarsel: dyre at beregne)         |
+| 15    | MarketableDescending      | Prøv at drive spil med salgbare kort dråber først (advarsel: dyre at beregne)             |
 
 Da denne egenskab er et array, det giver dig mulighed for at bruge flere forskellige indstillinger i din faste ordre. For eksempel kan du inkludere værdier af `15`, `11` og `7` for først at sortere efter salgbare spil derefter af dem med højeste badge niveau, og endelig alfabetisk. Som du kan gætte, betyder ordren faktisk noget, som omvendt en (`7`, `11` og `15`) opnår noget helt andet (sorterer spil alfabetisk først, og på grund af spilnavne er unikke, de to andre er effektivt ubrugelig). Flertallet af mennesker vil sandsynligvis kun bruge én orden ud af dem alle, men hvis du vil, kan du også sortere yderligere efter ekstra parametre.
 

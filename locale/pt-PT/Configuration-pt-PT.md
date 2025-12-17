@@ -548,8 +548,8 @@ Tipo `bool` com valor padrão de `false`. Esta propriedade define se o bot está
 | 11    | Descendente                | Tenta coletar dos jogos com o nível de insígnia mais alto primeiro                                    |
 | 12    | Ascendente                 | Tenta coletar dos jogos mais antigos em sua conta primeiro                                            |
 | 13    | RedeemDateTimesDescendente | Tenta coletar dos jogos mais novos em sua conta primeiro                                              |
-| 14    | Ascendente                 | Tenta coletar dos jogos com cartas não comercializáveis primeiro                                      |
-| 15    | Descendente                | Tenta coletar dos jogos com cartas comercializáveis primeiro                                          |
+| 14    | Ascendente                 | Tenta coletar dos jogos com cartas não comercializáveis primeiro (aviso: caro para calcular)          |
+| 15    | Descendente                | Tenta coletar dos jogos com cartas comercializáveis primeiro (aviso: caro para calcular)              |
 
 Como essa propriedade é um array, ela permite que você use várias configurações diferentes em sua ordem fixa. Por exemplo, você pode incluir os valores de `15`, `11` e `7` para classificar primeiro por jogos comercializáveis então por aqueles com o maior nível de insígnia e, finalmente, em ordem alfabética. Como você pode imaginar, a ordem realmente importa, já que a ordem reversa (`7`, , `11` e `15`) alcança algo completamente diferente (classifique os jogos em ordem alfabética primeiro, e devido ao fato de os nomes dos jogos serem únicos, as outras duas são efetivamente inútil). A maioria das pessoas provavelmente usará apenas uma ordem de todos eles, mas caso você queira, você também pode classificar mais por parâmetros extras.
 

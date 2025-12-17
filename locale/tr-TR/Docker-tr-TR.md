@@ -100,7 +100,7 @@ ASF'nin çalıştığı kullanıcıyı iki şekilde değiştirebilirsiniz. The f
 ```shell
 docker run -it -e ASF_UID=1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 
-# Alternatively, if you understand the limitations below
+# Alternatif olarak, aşağıdaki sınırlamaları anlıyorsanız
 docker run -it -u 1001 -v /home/archi/ASF/config:/app/config --name asf --pull always justarchi/archisteamfarm
 ```
 
@@ -109,7 +109,7 @@ The difference between `ASF_UID` and `--user` flag is subtle, but important. `AS
 If you've decided to use `--user` flag, you need to change ownership of all ASF files from default `1000` to your new custom user. Bunu aşağıdaki komutu çalıştırarak yapabilirsiniz:
 
 ```shell
-# Execute only if you're not using ASF_UID
+# Yalnızca ASF_UID kullanmıyorsanız çalıştırın
 docker exec -u root asf_container_name chown -hR 1001 /app /asf
 ```
 
@@ -158,7 +158,7 @@ docker run -it -e "ASF_CRYPTKEY=Parolam" -e "ASF_ARGS=--no-config-migrate" --nam
 
 Bu, `--cryptkey` argümanınızı ve diğer argümanları Docker konteyneri içinde çalışan ASF sürecine düzgün bir şekilde geçirecektir. Elbette, eğer ileri düzey bir kullanıcıysanız, `ENTRYPOINT`'i değiştirebilir veya `CMD` ekleyebilir ve kendi özel argümanlarınızı kendiniz geçirebilirsiniz.
 
-Unless you want to provide custom encryption key or other advanced options, usually you don't need to include any special environment variables, as our docker containers are already configured to run with a sane expected default option of `--no-restart`, so that flag does not need to be specified explicitly in `ASF_ARGS`.
+Özel şifreleme anahtarı veya diğer gelişmiş seçenekler sağlamak istemediğiniz sürece, genellikle özel ortam değişkenleri eklemenize gerek yoktur, çünkü Docker konteynerlerimiz zaten `--no-restart` gibi mantıklı bir varsayılan seçenekle çalışacak şekilde yapılandırılmıştır, bu nedenle bu bayrağın `ASF_ARGS` içinde açıkça belirtilmesine gerek yoktur.
 
 ---
 
@@ -214,7 +214,7 @@ Bu, `/home/archi/ASF/config` içindeki tüm ASF yapılandırma dosyalarıyla tek
 }
 ```
 
-You can achieve the same effect of `docker run` command above by using the following `docker compose` config:
+Yukarıdaki `docker run` komutunun elde ettiği aynı etkiyi aşağıdaki `docker compose` yapılandırmasını kullanarak da elde edebilirsiniz:
 
 ```yaml
 version: "3.8"
