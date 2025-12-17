@@ -42,7 +42,7 @@ Private info (selected data required for providing the functionality) includes:
 - Your `MatchEverything` setting (for display purposes and matching)
 - Your `MaxTradeHoldDuration` setting (so other people know whether you're willing to accept their trades)
 
-Since the moment you stop using (announcing on) our listing, your data becomes unavailable to general public within a maximum of 15 minutes, and is being kept on our server for a maximum of two weeks - everything is automatically deleted after that period. No action is required from you for that to happen.
+Since the moment you stop using (announcing on) our listing, your data becomes unavailable to general public within a maximum of 15 minutes, and is otherwise being kept on our server for a maximum of two weeks - everything is automatically deleted after that period. No action is required from you for that to happen.
 
 ---
 
