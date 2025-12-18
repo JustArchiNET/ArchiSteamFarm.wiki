@@ -42,7 +42,7 @@ Privat info (valgte data kreves for å sørge for funksjonalitet) inkluderer:
 - Din `MatchEverything` innstilling (for vis formål og partnerskap)
 - Din `MaxTradeHoldDuration` innstilling (så andre vet om du er villig til å akseptere handlingene sine)
 
-Dataene lagres i maksimalt to uker etter at du har sluttet med (kunngjøring) oppføringen vår og automatisk slettet etter den perioden.
+Siden du slutter å bruke (kunngjøring) oppføringen vår blir dataene dine utilgjengelige for publikum innen maksimalt 15 minutter, og beholdes på serveren vår i maksimalt to uker – alt blir automatisk slettet etter den perioden. Det kreves ingen handling av deg for at det skal skje.
 
 ---
 
@@ -78,7 +78,7 @@ ASF er og står igjen, fri og åpen kildekode slik det ble etablert i oppstarten
 
 Vårt mål er ikke å dra nytte av det, men sjelden, dekk **månedlige kostnader** som er utelukkende knyttet til dette alternativet - derfor tilbyr vi det i utgangspunktet for intet, men vi må ta betalt litt for det, siden vi ikke kan betale hundrevis av dollar fra våre egne lommer hver måned, bare for å gjøre den tilgjengelig for deg. Vi har ikke egentlig vært i stand til å diskutere prisen heller, den er Valve som tvinger disse kostnadene på oss, og alternativet er ikke tilgjengelig for en slik funksjon i det hele tatt. Hvilket selvfølgelig gjelder hvis du avgjør av en eller annen grunn, at du ikke kan rettferdiggjøre ved hjelp av vår plugin på disse vilkårene.
 
-I alle tilfeller forstår vi at `MatchActively` ikke er for alle, og vi håper at dere også forstår hvorfor vi ikke kan tilby den gratis. Hvis ingen var interessert i å bidra til å dekke kostnadene ved denne funksjonen, ville det rett og slett ikke eksistere med Vi bør som sagt måtte kutte de månedlige utgiftene som ingen er villige til å holde.
+I alle tilfeller forstår vi at `MatchActively` ikke er for alle, og vi håper at dere også forstår hvorfor vi ikke kan tilby den gratis. Hvis ingen var interessert i å bidra til å dekke kostnadene ved denne funksjonen, ville det rett og slett ikke eksistere med Vi bør som sagt måtte kutte de månedlige utgiftene som ingen er villige til å holde. Takk, vi er i en bedre stilling enn det, og du kan avgjøre deg selv om du er villig til å bruke `MatchActively` på disse vilkårene, eller ikke.
 
 ---
 

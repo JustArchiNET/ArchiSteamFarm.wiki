@@ -23,7 +23,7 @@ Możesz sprawdzić, czy Twoje konto bota używa ASF 2FA już wykonując poleceni
 Istnieje wiele sposobów, aby ASF 2FA działał w sposób operacyjny, tutaj zamieszczamy nasze zalecenia w oparciu o obecną sytuację:
 
 - Jeśli używasz już nieoficjalnej aplikacji innych firm, która pozwala na łatwe wypakowywanie szczegółów 2FA, po prostu **[importuj](#import)** do ASF.
-- Jeśli używasz oficjalnej aplikacji i nie masz nic przeciwko resetowaniu danych uwierzytelniania 2FA, najlepszym sposobem jest wyłączenie 2FA, następnie **[utwórz](#creation)** nowe poświadczenia 2FA używając **[wspólnego uwierzytelniającego](#joint-authenticator)**, które pozwolą Ci na korzystanie z oficjalnej aplikacji i ASF 2FA. Ta metoda nie wymaga zakorzenionej lub zaawansowanej wiedzy, ledwo postępuje zgodnie z instrukcjami napisanymi tutaj i jest prawdopodobnie lepsza w tym scenariuszu.
+- Jeśli używasz oficjalnej aplikacji i nie masz nic przeciwko resetowaniu danych uwierzytelniania 2FA, najlepszym sposobem jest wyłączenie 2FA, następnie **[utwórz](#creation)** nowe poświadczenia 2FA używając **[wspólnego uwierzytelniającego](#joint-authenticator)**, które pozwolą Ci na korzystanie z oficjalnej aplikacji i ASF 2FA. Ta metoda **nie wymaga roota**, więzień ani żadnej zaawansowanej wiedzy, ledwo postępuje zgodnie z instrukcjami tutaj napisanymi i jest prawdopodobnie lepsza dla tego scenariusza.
 - Jeśli używasz oficjalnej aplikacji i nie chcesz odtworzyć Twoich danych uwierzytelniania 2FA, twoje opcje są bardzo ograniczone, zwykle będziesz potrzebował roota i dodatkowych plików do **[importuj](#import)** tych szczegółów, a nawet w tym przypadku może być to niemożliwe.
 - Jeśli jeszcze nie używasz 2FA i nie dbaj, zalecamy użycie ASF 2FA z **[samodzielnym uwierzytelnianiem](#standalone-authenticator)** lub **[wspólnym uwierzytelniaczem](#joint-authenticator)** z oficjalną aplikacją (tak samo jak powyżej).
 
@@ -61,7 +61,7 @@ Jeśli chcesz użyć ASF jako głównego (lub nawet tylko) uwierzytelniacza, ter
 
 Jeśli chcesz mieć ten sam uwierzytelniacz zarówno w ASF, jak i w oficjalnej aplikacji Steam mobilnej, teraz musisz zrobić następne, bardziej skomplikowane kroki:
 
-5. Ignoruj SMS lub kod e-mail, który otrzymałeś w poprzednim kroku.
+5. **Ignoruj** SMS lub kod e-mail, które otrzymałeś w poprzednim kroku.
 6. Zainstaluj aplikację mobilną Steam, jeśli nie jest jeszcze zainstalowana i otwórz ją. Przejdź do zakładki Steam Guard i dodaj nowego uwierzytelniacza, postępując zgodnie z instrukcjami aplikacji.
 7. Po dodaniu i zadziałaniu uwierzytelniającego w aplikacji mobilnej, wróć do ASF. Teraz, zamiast finalizować, musimy tylko poinformować ASF, że aplikacja mobilna już aktywowała nasze wcześniej wygenerowane szczegóły:
  - Poczekaj, aż następny kod 2FA zostanie wyświetlony w aplikacji Steam mobilnej, i użyj polecenia `2fafinalized [Bot] <2FACodeFromApp>` zastępującego `[Bot]` nazwą bota i `<2FACodeFromApp>` kodem, który obecnie widzisz w aplikacji mobilnej Steam - ten sam kod, którego używałbyś do logowania do Steam (**NIE** ten który już użyłeś do aktywacji). Jeśli kod wygenerowany przez ASF i podany kod są takie same, ASF zakłada, że uwierzytelniacz został dodany poprawnie i kontynuuj importowanie nowo utworzonego uwierzytelniacza.

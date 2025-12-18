@@ -23,7 +23,7 @@ Puedes verificar si tu cuenta bot ya está usando ASF 2FA ejecutando **[comandos
 Hay varias maneras de hacer ASF 2FA sea operativo, aquí incluimos nuestras recomendaciones dependiendo de tu situación:
 
 - Si ya estás usando una aplicación de terceros no oficial que te permita extraer los detalles 2FA fácilmente, simplemente **[importa](#importar)** esos detalles a ASF.
-- Si estás usando la aplicación oficial y no te importa restablecer tus credenciales 2FA, la mejor manera es desactivar 2FA, luego **[crear](#creación)** nuevas credenciales 2FA usando **[autenticador conjunto](#autenticador-conjunto)**, lo que te permitirá usar la aplicación oficial y ASF 2FA. Este método no requiere rooteo o conocimientos avanzados, será suficiente con seguir las instrucciones descritas aquí, y es razonablemente superior para este escenario.
+- Si estás usando la aplicación oficial y no te importa restablecer tus credenciales 2FA, la mejor manera es desactivar 2FA, luego **[crear](#creación)** nuevas credenciales 2FA usando **[autenticador conjunto](#autenticador-conjunto)**, lo que te permitirá usar la aplicación oficial y ASF 2FA. Este método **no requiere root**, jailbreaking ni ningún conocimiento avanzado, solamente seguir las instrucciones descritas aquí, y es razonablemente superior para este escenario.
 - Si estás usando la aplicación oficial y no quieres restablecer tus credenciales 2FA, tus opciones son muy limitadas, normalmente necesitarías hacer root y pasos adicionales para **[importar](#importar)** esos detalles, e incluso con eso podría ser imposible.
 - Si aún no estás usando 2FA y no te importa, recomendamos usar ASF 2FA con un **[autenticador independiente](#autenticador-independiente)** o **[autenticador conjunto](#autenticador-conjunto)** con la aplicación oficial (igual que arriba).
 
@@ -61,7 +61,7 @@ Si quieres usar ASF como tu principal (o incluso único) autenticador, ahora nec
 
 Si quieres tener el mismo autenticador tanto en ASF como en la aplicación oficial de Steam, ahora necesitas hacer los siguientes pasos, un poco más complicados:
 
-5. Ignora el código por SMS o correo electrónico que recibiste en el paso anterior.
+5. **Ignora** el código por SMS o correo electrónico que recibiste en el paso anterior.
 6. Instala la aplicación de Steam si aún no lo has hecho, y ábrela. Dirígete a la pestaña de Steam Guard y añade un nuevo autenticador siguiente las instrucciones de la aplicación.
 7. Después de añadir tu autenticador en la aplicación y que esté funcionando, regresa a ASF. Ahora, en lugar de finalizar, solo necesitamos informar a ASF que la aplicación móvil ya ha activado nuestros detalles generados previamente:
  - Espera hasta que se muestre el siguiente código 2FA en la aplicación de Steam, y usa el comando `2fafinalized [Bot] <2FACodeFromApp>` reemplazando `[Bot]` con el nombre de tu bot y `<2FACodeFromApp>` con el código que veas actualmente en la aplicación de Steam - el mismo que usarías para iniciar sesión en Steam (**NO** el que ya usaste para la activación). Si el código generado por ASF y el código que proporcionaste son iguales, ASF asumirá que un autenticador fue añadido correctamente y procederá a importar tu autenticador recién creado.

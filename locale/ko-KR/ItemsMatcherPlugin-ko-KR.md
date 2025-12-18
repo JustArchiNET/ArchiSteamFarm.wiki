@@ -42,7 +42,7 @@ Private info (selected data required for providing the functionality) includes:
 - Your `MatchEverything` setting (for display purposes and matching)
 - Your `MaxTradeHoldDuration` setting (so other people know whether you're willing to accept their trades)
 
-Your data is stored for a maximum of two weeks since you stop using (announcing on) our listing, and automatically deleted after that period.
+Since the moment you stop using (announcing on) our listing, your data becomes unavailable to general public within a maximum of 15 minutes, and is otherwise kept on our server for a maximum of two weeks - everything is automatically deleted after that period. No action is required from you for that to happen.
 
 ---
 
@@ -78,7 +78,7 @@ For a very long time, until October 2022, `MatchActively` feature was part of AS
 
 Our goal isn't to profit from it, but rather, cover the **monthly costs** that are exclusively linked with offering this option - that's why we offer it basically for nothing, but we do have to charge a little for it as we can't pay hundreds of dollars from our own pockets each month, just to make it available for you. We're not really in a position to discuss the price either, it's Valve that forced those costs upon us, and the alternative is to not have such feature available at all, which of course applies if you decide, for whatever reason, that you can't justify using our plugin on those terms.
 
-In any case, we understand that `MatchActively` is not for everybody, and we hope that you also understand why we can't offer it for free. If nobody was interested in helping to cover the costs of this feature, it'd simply not exist to begin with, as we'd be forced to cut on monthly expenses that nobody is willing to maintain.
+In any case, we understand that `MatchActively` is not for everybody, and we hope that you also understand why we can't offer it for free. If nobody was interested in helping to cover the costs of this feature, it'd simply not exist to begin with, as we'd be forced to cut on monthly expenses that nobody is willing to maintain. Thankfully, we're in better position than that, and you can decide yourself if you're willing to use `MatchActively` on those terms, or not.
 
 ---
 

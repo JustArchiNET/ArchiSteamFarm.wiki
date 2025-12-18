@@ -42,7 +42,7 @@ Soukromé informace (vybrané údaje potřebné pro zajištění funkce) zahrnuj
 - Nastavení `MatchEverything` (pro zobrazení a porovnání)
 - Vaše nastavení `MaxTradeHoldDuration` (takže ostatní lidé vědí, zda jste ochotni přijmout jejich obchody)
 
-Vaše data jsou uložena po dobu nejvýše dvou týdnů, protože přestáváte používat (oznamujte) náš seznam a po tomto období automaticky smazáte.
+Vzhledem k tomu, že jakmile přestanete používat (oznamujte) náš seznam, vaše data budou do 15 minut nedostupná široké veřejnosti, a jinak je uchovávána na našem serveru maximálně dva týdny - vše je automaticky smazáno po tomto období. Není od vás vyžadována žádná akce, aby se tak stalo.
 
 ---
 
@@ -78,7 +78,7 @@ Po velmi dlouhou dobu, do října 2022, `MatchActively` byla funkce součástí 
 
 Naším cílem není z něj profitovat, ale spíše pokrýt **měsíční náklady** , které jsou výlučně spojeny s nabídkou této možnosti - to je důvod, proč ji v zásadě nabízíme za nic, ale musíme za to trochu účtovat, protože nemůžeme platit stovky dolarů z našich kapes každý měsíc, jen aby vám to bylo k dispozici. Nejsme opravdu v pozici, abychom diskutovali také o ceně, je to Valv, který nás tyto náklady přinutil, a alternativou není tato funkce vůbec k dispozici, který se samozřejmě použije, pokud se rozhodnete, z nějakého důvodu, že nemůžete odůvodnit použití našeho pluginu za těchto podmínek.
 
-V každém případě chápeme, že `MatchActively` není pro všechny, a doufáme, že také pochopíte, proč ho nemůžeme zdarma nabídnout. Pokud by nikdo neměl zájem na tom, aby pomohl pokrýt náklady na tuto funkci, jednoduše by neexistoval, Byli bychom nuceni snižovat měsíční výdaje, které nikdo nechce udržovat.
+V každém případě chápeme, že `MatchActively` není pro všechny, a doufáme, že také pochopíte, proč ho nemůžeme zdarma nabídnout. Pokud by nikdo neměl zájem na tom, aby pomohl pokrýt náklady na tuto funkci, jednoduše by neexistoval, Byli bychom nuceni snižovat měsíční výdaje, které nikdo nechce udržovat. Naštěstí jsme v lepší pozici a můžete se sami rozhodnout, zda jste ochotni použít `MatchActively` za těchto podmínek, nebo ne.
 
 ---
 

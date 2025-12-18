@@ -35,8 +35,8 @@ Actualmente ASF está disponible en las siguientes variantes de sistema operativ
 - `linux-x64` funciona con sistemas operativos GNU/Linux de 64 bits con glibc 2.27/musl 1.2.3 en adelante.
 - `osx-arm64` funciona en sistemas operativos macOS de 64 bits basados en ARM (Apple silicon) en versión 13 y más recientes.
 - `osx-x64` funciona en sistemas operativos macOS de 64 bits en versión 15 en adelante.
-- `win-arm64` funciona en **actualizado** sistemas operativos de Windows de 64 bits (ARMv8+) en versión 10, 11 y posterior.
-- `win-x64` funciona en **actualizado** sistemas operativos Windows de 64 bits en la versión 10, 11, Server 2016 y más reciente.
+- `win-arm64` funciona  en sistemas operativos Windows **actualizados** de 64 bits basados en ARM (ARMv8+), en versión 10, 11 y más recientes.
+- `win-x64` funciona en sistemas operativos Windows **actualizados** de 64 bits, en versión 10, 11, Server 2016+ y más recientes.
 
 Por supuesto, incluso si no tienes un paquete de sistema operativo específico disponible para tu combinación de sistema operativo y arquitectura, siempre puedes instalar el .NET runtime adecuado y ejecutar la variante genérica de ASF, que también es la razón principal por la que existe en primer lugar. La compilación genérica de ASF no depende de la plataforma y se ejecutará en cualquier plataforma que tenga .NET runtime funcional. Es importante notar esto - ASF requiere .NET runtime, no un sistema operativo o arquitectura específicos. Por ejemplo, si estás ejecutando Windows de 32 bits a pesar de no haber una versión `win-x86` de ASF, simplemente puedes instalar .NET SDK en la versión `win-x86` y ejecutar ASF genérico sin problemas. Simplemente no podemos abordar cada combinación de sistema operativo y arquitectura que exista y sea usada por alguien, por lo que tenemos que trazar la línea en algún punto. x86 es un buen ejemplo de esa línea, ya que es una arquitectura obsoleta al menos desde 2004.
 

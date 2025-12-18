@@ -42,7 +42,7 @@ Privat information (valda data som krävs för att tillhandahålla funktionalite
 - Din `MatchEverything` inställning (för visningsändamål och matchning)
 - Din `MaxTradeHoldVaraktighet` inställning (så att andra människor vet om du är villig att acceptera deras affärer)
 
-Dina uppgifter lagras i högst två veckor sedan du slutar använda (tillkännage på) vår listning, och raderas automatiskt efter den perioden.
+Sedan det ögonblick du slutar använda (tillkännage på) vår listning, din data blir otillgänglig för allmänheten inom högst 15 minuter, och hålls annars på vår server i max två veckor - allt raderas automatiskt efter den perioden. Inga åtgärder krävs från er för att det ska ske.
 
 ---
 
@@ -78,7 +78,7 @@ Under en mycket lång tid, fram till oktober 2022, `MatchActively` funktionen va
 
 Vårt mål är inte att dra nytta av det, utan snarare täcka **månadskostnader** som uteslutande är kopplade till att erbjuda detta alternativ - det är därför vi erbjuder det i princip för ingenting, men vi måste ta ut lite för det eftersom vi inte kan betala hundratals dollar från våra egna fickor varje månad, bara för att göra det tillgängligt för dig. Vi är inte riktigt i stånd att diskutera priset heller, det är Valve som tvingade dessa kostnader på oss, och alternativet är att inte ha en sådan funktion tillgänglig alls, vilket naturligtvis gäller om du bestämmer, av någon anledning, att du inte kan motivera att använda vår plugin på dessa villkor.
 
-I vilket fall som helst förstår vi att `MatchActively` inte är för alla, och vi hoppas att du också förstår varför vi inte kan erbjuda det gratis. Om ingen var intresserad av att hjälpa till att täcka kostnaderna för denna funktion, skulle det helt enkelt inte existera till att börja med, som vi skulle tvingas att skära på månatliga utgifter som ingen är villig att behålla.
+I vilket fall som helst förstår vi att `MatchActively` inte är för alla, och vi hoppas att du också förstår varför vi inte kan erbjuda det gratis. Om ingen var intresserad av att hjälpa till att täcka kostnaderna för denna funktion, skulle det helt enkelt inte existera till att börja med, som vi skulle tvingas att skära på månatliga utgifter som ingen är villig att behålla. Tack och lov, vi är i bättre läge än så, och du kan bestämma dig själv om du är villig att använda `MatchActively` på dessa villkor, eller inte.
 
 ---
 

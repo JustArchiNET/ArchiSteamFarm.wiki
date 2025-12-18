@@ -23,7 +23,7 @@ Du kan kontrollere om din bot konto er ved å bruke ASF 2FA allerede ved å kjø
 Her inkluderer vi våre anbefalinger basert på din nåværende situasjon:
 
 - Hvis du allerede bruker en uoffisiell tredjeparts app som lar deg hente ut 2FA detaljer med enkelt, bare **[importere](#import)** de til ASF.
-- Hvis du bruker den offisielle appen og du ikke mener å nullstille dine 2FA legitimasjoner, er den beste måten å deaktivere 2FA, deretter **[opprett](#creation)** nye 2FA legitimasjon ved å bruke **[felles autentisering](#joint-authenticator)**som lar deg benytte offisiell app og ASF 2FA. Denne metoden krever ikke rot eller avansert kunnskap, knapt følgende instruksjoner skrevet her, og er svært bedre for dette scenariet.
+- Hvis du bruker den offisielle appen og du ikke mener å nullstille dine 2FA legitimasjoner, er den beste måten å deaktivere 2FA, deretter **[opprett](#creation)** nye 2FA legitimasjon ved å bruke **[felles autentisering](#joint-authenticator)**som lar deg benytte offisiell app og ASF 2FA. Denne metoden **krever ikke rot**, jailbreaking or any avansert kunnskap, knapt følgende instruksjoner skrevet her, og er svært bedre for dette scenariet.
 - Hvis du bruker den offisielle appen og ikke ønsker å gjenskape 2FA-opplysningene dine, er valgene dine svært begrensede, vil vanligvis trenge rot og ekstra fiddling rundt **[importere](#import)** disse detaljene, – og med det kan det ikke være mulig.
 - Hvis du ikke bruker 2FA ennå og ikke bryst, vi anbefaler deg å bruke ASF 2FA med **[standalone authenticator](#standalone-authenticator)** eller **[joint authenticator](#joint-authenticator)** med offisiell app (samme som ovenfor).
 
@@ -61,7 +61,7 @@ Hvis du ønsker å bruke ASF som din hovednøkkel (eller eneste) autentisering, 
 
 Dersom du ønsker å ha den samme autentiseringsenheten i både ASF og den offisielle Steam mobile appen, nå trenger du å gjøre de neste vanskeligste trinnene:
 
-5. Ignorer SMS eller e-post koden du har mottatt i forrige trinn.
+5. **Ignore** the SMS or e-mail code that you've received in the previous step.
 6. Installer Steam mobilappen hvis den ikke er installert ennå, og åpne den. Naviger til Steamvern-fanen og legg til en ny autentiserer ved å følge appens instruksjoner.
 7. Etter at autentiseringen i den mobile appen er lagt til og fungerer, gå tilbake til ASF. I stedet for å fullføre, trenger vi bare å informere ASF om at mobilappen allerede aktiverte våre tidligere genererte detaljer:
  - Vent til neste 2FA-kode vises i Steam mobilappen og bruk kommandoen `2fafinalisert [Bot] <2FACodeFromApp>` erstatte `[Bot]` med din bots navn og `<2FACodeFromApp>` med koden du ser i Steam mobil-appen - det samme du vil bruke til å logge inn på Steam (**IKKE** den du allerede har brukt til aktivering). Hvis koden som er generert av ASF og koden du oppgitt, er like, ASF vil anta at en autentifikator ble lagt til riktig og fortsette med import av din nyopprettede autentiserer.

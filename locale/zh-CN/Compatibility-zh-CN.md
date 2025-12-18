@@ -30,13 +30,13 @@ Generic 包是一个与平台无关的版本，所以它不包含特定于计算
 
 ASF 目前提供以下几种 OS-specific 包：
 
-- `linux-arm`，支持 32 位基于 ARM（ARMv7+）并包含 glibc 2.35 / musl 1.2.3 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 2（或者更新）这类平台，**不**支持更早的 ARM 架构，例如 Raspberry Pi 0 & 1 使用的 ARMv6，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
-- `linux-arm64`，支持 64 位基于 ARM（ARMv8+）并包含 glibc 2.27 / musl 1.2.3 或更新版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 3（或者更新）这类平台，**不**支持 32 位操作系统（例如 32 位 Raspberry Pi OS），因为它们缺少所需的 64 位库，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
-- `linux-x64` 支持 64 位并包含 glibc 2.27 / musl 1.2.4 或更新版本的 GNU/Linux 操作系统。
-- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 13 或更新版本的操作系统。
-- `osx-x64` 支持 64 位 macOS 15 或更新版本的操作系统。
-- `双臂64` 适合 **最新** 64位ARM基础(ARMv8+)版本10、11及更高版本的Windows。
-- `win-x64` 适用于 **最新的** 64 位 Windows OSes 版本10, 11, Server 2016+ 及更高版本。
+- `linux-arm`，支持 32 位基于 ARM（ARMv7+）并包含 glibc 2.35 / musl 1.2.3 或更高版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 2（或者更新）这类平台，**不**支持更早的 ARM 架构，例如 Raspberry Pi 0 & 1 使用的 ARMv6，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
+- `linux-arm64`，支持 64 位基于 ARM（ARMv8+）并包含 glibc 2.27 / musl 1.2.3 或更高版本的 GNU/Linux 操作系统。 此包涵盖了 Raspberry Pi 3（或者更新）这类平台，**不**支持 32 位操作系统（例如 32 位 Raspberry Pi OS），因为它们缺少所需的 64 位库，也不支持未实现所需 GNU/Linux 环境的操作系统（例如 Android）。
+- `linux-x64` 支持 64 位并包含 glibc 2.27 / musl 1.2.4 或更高版本的 GNU/Linux 操作系统。
+- `osx-arm64` 支持 64 位 ARM 架构（Apple silicon）的 macOS 13 或更高版本的操作系统。
+- `osx-x64` 支持 64 位 macOS 15 或更高版本的操作系统。
+- `win-arm64`，支持 64 位 ARM 架构（ARMv8+）的 Windows 10、11 或者更高版本操作系统的**最新版本**。
+- `win-x64`，支持 64 位 Windows 10、11、Server 2016+ 或者更高版本操作系统的**最新版本**。
 
 当然，即使没有适合您操作系统及架构的 OS-specific 包，您也可以手动安装适当的 .NET 运行时环境并运行 Generic ASF 包，这也是这个包存在的主要原因。 Generic ASF 包与平台无关，可在任何具有可用 .NET 运行时环境的平台上运行。 需要注意——ASF 需要的是 .NET 运行时环境，而不是特定的操作系统或架构。 例如，如果您使用的是 32 位 Windows，但 ASF 没有 `win-x86` 版本，您仍然可以安装 `win-x86` 版本的 .NET SDK，然后运行 Generic 版本的 ASF。 我们无法为所有操作系统和架构组合都生成一份可执行文件，所以我们为此画下一道分隔线。 x86 就是这条线之一，因为这种架构自 2004 年开始就过时了。
 

@@ -42,7 +42,7 @@ Private Informationen (ausgewählte Daten für die Bereitstellung der Funktional
 - Ihre Einstellung `MatchEverything` (zum Anzeigen und Abgleichen)
 - Ihre Einstellung `MaxTradeHoldDuration` (sodass andere Leute wissen, ob Sie bereit sind, deren Handel anzunehmen)
 
-Ihre Daten werden für maximal zwei Wochen nach Ihrer letzten Auflistung (Nutzung/Bekanntgabe) gespeichert und nach Ablauf dieses Zeitraums automatisch gelöscht.
+Ihre Daten werden in maximal 15 Minuten nicht mehr zur Verfügung gestellt, sobald Sie unsere Liste nicht mehr verwenden (bekannt geben) und wird ansonsten maximal zwei Wochen auf unserem Server aufbewahrt - alles wird nach diesem Zeitraum automatisch gelöscht. Dafür ist keine Aktion von Ihnen erforderlich.
 
 ---
 
@@ -78,7 +78,7 @@ Bis Oktober 2022 war die Funktion `MatchActively` sehr lange Zeit Teil des ASF-K
 
 Unser Ziel ist es nicht, davon zu profitieren, sondern vielmehr die Deckung der **monatlichen Kosten**, die ausschließlich mit dem Angebot dieser Option verbunden sind – deshalb bieten wir sie grundsätzlich ohne Kosten an. Aber wir müssen ein wenig dafür berechnen, da wir nicht jeden Monat hunderte Dollar aus unserer eigenen Tasche bezahlen können, nur um es Ihnen zur Verfügung zu stellen. Wir sind auch nicht in der Lage, über den Preis zu verhandeln. Valve hat uns diese Kosten aufgezwungen, und die Alternative ist, diese Funktion überhaupt nicht verfügbar zu haben. Dies gilt natürlich, wenn Sie aus einem beliebigen Grund beschließen, dass Sie die Verwendung unserer Erweiterung zu diesen Bedingungen nicht rechtfertigen können.
 
-Es ist uns bewusst, dass die `MatchActively` nicht für alle gilt, dennoch sind wir zuversichtlich, dass Sie nachvollziehen können, weshalb wir es nicht kostenlos anbieten können. Wenn niemand daran interessiert war, die Kosten für dieses Feature zu decken, dann würde es zunächst einfach nicht existieren. da wir gezwungen sein würden, monatliche Ausgaben zu senken, die niemand zu unterhalten bereit ist.
+Es ist uns bewusst, dass die `MatchActively` nicht für alle gilt, dennoch sind wir zuversichtlich, dass Sie nachvollziehen können, weshalb wir es nicht kostenlos anbieten können. Wenn niemand daran interessiert war, die Kosten für dieses Feature zu decken, dann würde es zunächst einfach nicht existieren. da wir gezwungen sein würden, monatliche Ausgaben zu senken, die niemand zu unterhalten bereit ist. Glücklicherweise sind wir in der besseren Position, und Sie können selbst entscheiden, ob Sie `MatchActively` zu diesen Bedingungen verwenden wollen oder nicht.
 
 ---
 

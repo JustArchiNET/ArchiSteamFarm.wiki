@@ -23,7 +23,7 @@ ASF 2FAは、トークンの生成や承認の承認など、ASFプロセスに2
 ASF2FAを動作させる方法はたくさんあります。ここでは、現在の状況に基づいて推奨されています。
 
 - If you're already using unofficial third-party app that allows you to extract 2FA details with ease, just **[import](#import)** those to ASF.
-- 公式アプリを使用していて、2FA資格情報をリセットする必要がない場合は、2FAを無効にすることが最善の方法です。 そして **[](#creation)** 新しい2FA認証情報を **[ジョイント認証器](#joint-authenticator)**を使用して作成します。 公式アプリとASF2FAを使用することができます。 この方法は、ルートや高度な知識を必要とせず、ここで書かれた指示に従うだけでなく、このシナリオでは間違いなく優れています。
+- 公式アプリを使用していて、2FA資格情報をリセットする必要がない場合は、2FAを無効にすることが最善の方法です。 そして **[](#creation)** 新しい2FA認証情報を **[ジョイント認証器](#joint-authenticator)**を使用して作成します。 公式アプリとASF2FAを使用することができます。 この方法 **はルート**、刑務所侵入、または任意の高度な知識を必要としません。ここで書かれた指示に従うだけで、このシナリオでは間違いなく優れています。
 - 公式アプリを使用していて、2FA認証情報を再作成したくない場合は、オプションは非常に限られています。 通常は、それらの詳細を **[インポート](#import)** にルートと余分なフィドリングが必要です。 それでも不可能かもしれません。
 - まだ2FAを使用しておらず、気にしないでください。 **[スタンドアロン認証システム](#standalone-authenticator)** または **[ジョイント認証システム](#joint-authenticator)** を公式アプリで使用することをお勧めします(上記と同じ)。
 
@@ -61,7 +61,7 @@ ASFをメイン認証子として使用したい場合は、最終確定手順�
 
 ASFと公式のSteamモバイルアプリの両方で同じ認証システムを使用したい場合 次にもっとトリッキーなステップが必要です
 
-5. 前のステップで受信したSMSまたは電子メールコードを無視します。
+5. **Ignore** the SMS or e-mail code that you've received in the previous step.
 6. Steamモバイルアプリがまだインストールされていない場合はインストールして開きます。 Steam ガードタブに移動し、アプリの指示に従って新しい認証システムを追加します。
 7. モバイルアプリで認証器が追加されたら、ASFに戻ります。 これで、確定する代わりに、モバイルアプリが既に以前に生成された詳細を有効にしていることをASFに通知するだけです。
  - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app - the same one you'd use for logging in to Steam (**NOT** the one you've already used for activation). ASFによって生成されたコードと提供されたコードが等しい場合。 ASFは、認証器が正しく追加されたと仮定し、新しく作成した認証器のインポートを続行します。

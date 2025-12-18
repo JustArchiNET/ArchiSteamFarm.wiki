@@ -42,7 +42,7 @@ Informações privadas (dados selecionados necessários para fornecer as funcion
 - Suca configuração `MatchEverything` (para fins de exibição e correspondência)
 - Sua configuração `MaxTradeHoldDuration` (para que outras pessoas saibam se você está disposto a aceitar as trocas)
 
-Seus dados serão armazenados por, no máximo, duas semanas se você parar de usar (anunciar na) nossa listagem, e serão excluídos automaticamente após esse período.
+Desde o momento em que você parar de usar (anunciando no) nosso anúncio, seus dados ficam indisponíveis para o público em geral dentro de um máximo de 15 minutos. e é guardado em nosso servidor por um máximo de duas semanas - tudo é automaticamente eliminado após esse período. Nenhuma ação sua é necessária para que isso aconteça.
 
 ---
 
@@ -78,7 +78,7 @@ Por um longo período, até outubro de 2022, a funcionalidade `MatchActively` fa
 
 Nosso objetivo não é lucrar com isso, mas sim cobrir os **custos mensais** exclusivamente relacionados à oferta dessa opção. Por isso, oferecemos essa funcionalidade praticamente de graça, mas precisamos cobrar um pequeno valor, pois não podemos arcar com centenas de dólares do nosso próprio bolso todo mês apenas para disponibilizá-la para você. Nós realmente não estamos em posição de discutir o preço, pois foi a Valve que nos impôs esses custos. A alternativa seria não ter essa funcionalidade disponível, o que, claro, se aplica caso você decida, por qualquer motivo, que não pode justificar o uso do nosso plugin nesses termos.
 
-De qualquer forma, entendemos que `MatchActively` não é para todos e esperamos que você também compreenda por que não podemos oferecê-lo gratuitamente. Se ninguém estivesse interessado em ajudar a cobrir os custos dessa característica, não existiria para começar, Como seríamos forçados a cortar nas despesas mensais que ninguém está disposto a manter.
+De qualquer forma, entendemos que `MatchActively` não é para todos e esperamos que você também compreenda por que não podemos oferecê-lo gratuitamente. Se ninguém estivesse interessado em ajudar a cobrir os custos dessa característica, não existiria para começar, Como seríamos forçados a cortar nas despesas mensais que ninguém está disposto a manter. Felizmente, estamos em melhor posição do que isso, e você pode decidir se está disposto a usar `Matchativamente` nesses termos, ou não.
 
 ---
 

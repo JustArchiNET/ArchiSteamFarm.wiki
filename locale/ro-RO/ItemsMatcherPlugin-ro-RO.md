@@ -42,7 +42,7 @@ Informațiile private (sunt necesare pentru furnizarea funcționalității) incl
 - Setarea `Potrivire` (pentru scopuri de afișare și potrivire)
 - Setarea `MaxTradeHoldDuration` a dvs. (astfel încât alte persoane să știe dacă sunt dispuse să își accepte tranzacțiile)
 
-Datele dvs. sunt stocate pentru maximum două săptămâni de când încetați să utilizați lista noastră (anunțând situația) și șterse automat după această perioadă.
+Din momentul în care încetezi să mai folosești lista noastră (anunț), datele tale devin indisponibile publicului larg în maximum 15 minute, și altfel este păstrat pe serverul nostru timp de maximum două săptămâni - totul este șters automat după acea perioadă. Pentru ca acest lucru să se întâmple nu este necesară nicio acţiune.
 
 ---
 
@@ -78,7 +78,7 @@ Pentru o perioadă foarte lungă de timp, până în octombrie 2022, caracterist
 
 Scopul nostru nu este să profităm de ea, ci mai degrabă, acoperiți **costurile lunare** care sunt legate exclusiv de oferirea acestei opțiuni - de aceea le oferim de fapt pentru nimic, dar trebuie să taxăm puțin pentru asta deoarece nu putem plăti sute de dolari din buzunarele noastre lunare, doar pentru a o face disponibilă. Nici nu suntem în poziţia de a discuta despre preţ, este Valve care ne-a forţat aceste costuri, iar alternativa este de a nu avea o astfel de caracteristică disponibilă; care este desigur aplicabil în cazul în care decideți, indiferent de motiv, că nu puteți justifica utilizarea plugin-ului nostru în acești termeni.
 
-În orice caz, înțelegem că `Potrivire` nu este pentru toată lumea, şi sperăm că veţi înţelege de asemenea de ce nu o putem oferi gratis. Dacă nimeni nu ar fi interesat să contribuie la acoperirea costurilor acestei funcţii, pur şi simplu nu ar exista pentru început, cum am fi forţat să reducem cheltuielile lunare pe care nimeni nu este dispus să le întreţină.
+În orice caz, înțelegem că `Potrivire` nu este pentru toată lumea, şi sperăm că veţi înţelege de asemenea de ce nu o putem oferi gratis. Dacă nimeni nu ar fi interesat să contribuie la acoperirea costurilor acestei funcţii, pur şi simplu nu ar exista pentru început, cum am fi forţat să reducem cheltuielile lunare pe care nimeni nu este dispus să le întreţină. Din fericire, suntem într-o poziţie mai bună decât aceasta şi vă puteţi hotărî dacă doriţi să utilizaţi `MatchActively` în termenii respectivi sau nu.
 
 ---
 

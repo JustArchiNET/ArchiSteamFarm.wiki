@@ -42,7 +42,7 @@ ASF STM名單暫時只接受ASF Bot。 目前無法在我們的名單中顯示�
 - 您的&#8203;`MatchEverything`&#8203;設定（用於顯示及比對）
 - 您的&#8203;`MaxTradeHoldDuration`&#8203;設定（使其他人知道您是否願意接受他們的交易）
 
-從您停止使用（停止顯示於）我們的名單那刻開始，您的資料最多儲存兩周，且在該段時間後自動刪除。
+Since the moment you stop using (announcing on) our listing, your data becomes unavailable to general public within a maximum of 15 minutes, and is otherwise kept on our server for a maximum of two weeks - everything is automatically deleted after that period. No action is required from you for that to happen.
 
 ---
 
@@ -78,7 +78,7 @@ ASF是也仍是免費且開源的，如同在2015年10月專案建立時所確�
 
 我們的目標並不是從中獲利，而是支付本功能相關的&#8203;**月費**&#8203;⸺這就是為什麼我們基本上算是無償提供它，但仍需為此收取一點費用的原因。我們無法每個月都自掏腰包支付數百美元，而卻只是為了讓您可以使用它。 我們並不是真的在當商品討論售價，而是因為Valve把這些成本強加於我們之上，而我們的另一種選擇，是根本完全不提供這項功能。如果您出於任何原因，無法認為我們外掛程式的使用條款是合理的，您也可以選擇完全不使用本功能。
 
-不論如何，我們了解不是每個人都支持&#8203;`MatchActively`&#8203;，但我們希望您仍能理解為什麼我們無法免費提供它。 若沒有人願意分擔這項功能的費用，它一開始就無法存在，因為我們將被迫裁撤這部分沒人願意承擔的每月開支。
+不論如何，我們了解不是每個人都支持&#8203;`MatchActively`&#8203;，但我們希望您仍能理解為什麼我們無法免費提供它。 若沒有人願意分擔這項功能的費用，它一開始就無法存在，因為我們將被迫裁撤這部分沒人願意承擔的每月開支。 Thankfully, we're in better position than that, and you can decide yourself if you're willing to use `MatchActively` on those terms, or not.
 
 ---
 

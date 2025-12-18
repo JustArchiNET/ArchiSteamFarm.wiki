@@ -23,7 +23,7 @@ Voit tarkistaa, käyttääkö bottitiliäsi jo ASF 2FA suorittamalla `2fa` **[ko
 On olemassa monia tapoja tehdä ASF 2FA:sta toimintakykyinen, tässä me sisällytämme suosituksemme teidän nykytilanteenne perusteella:
 
 - Jos käytät jo epävirallista kolmannen osapuolen sovellusta, jonka avulla voit poimia 2FA-yksityiskohdat helposti, vain **[tuonti](#import)** ASF:lle.
-- Jos käytät virallista sovellusta etkä välitä 2FA tunnuksiesi palauttamisesta, paras tapa on poistaa 2FA käytöstä, sitten **[luo](#creation)** uusia 2FA tunnuksia käyttämällä **[yhteinen todennus](#joint-authenticator)**, jonka avulla voit käyttää virallista sovellusta ja ASF 2FA. Tämä menetelmä ei vaadi juuri- tai edistyksellistä tietoa, tuskin noudattaa kirjoitettuja ohjeita, ja on luultavasti parempi tässä skenaariossa.
+- Jos käytät virallista sovellusta etkä välitä 2FA tunnuksiesi palauttamisesta, paras tapa on poistaa 2FA käytöstä, sitten **[luo](#creation)** uusia 2FA tunnuksia käyttämällä **[yhteinen todennus](#joint-authenticator)**, jonka avulla voit käyttää virallista sovellusta ja ASF 2FA. Tämä menetelmä **ei vaadi root**, Jailbreaking tai mitään edistynyttä tietoa, tuskin seuraavat ohjeita kirjoitettu, ja on luultavasti parempi tässä skenaariossa.
 - Jos käytät virallista sovellusta etkä halua luoda uudelleen 2FA tunnuksiasi, asetuksesi ovat hyvin rajalliset, tyypillisesti tarvitset root ja ylimääräistä fiddling ympäri **[tuonti](#import)** nuo tiedot, ja jopa että se voisi olla mahdotonta.
 - Jos et käytä 2FA vielä ja älä välitä, Suosittelemme käyttämään ASF 2FA:a yhdessä **[itsenäisen varmentajan](#standalone-authenticator)** tai **[yhteisvarmentajan](#joint-authenticator)** kanssa (sama kuin edellä).
 
@@ -61,7 +61,7 @@ Jos haluat käyttää ASF tärkein (tai jopa vain) todentaja, nyt sinun täytyy 
 
 Jos haluat olla sama todentaja sekä ASF että virallinen Steam-mobiilisovellus, nyt sinun täytyy tehdä seuraavaa, hankalampia vaiheita:
 
-5. Älä huomioi edellisessä vaiheessa saamaasi tekstiviesti- tai sähköpostikoodia.
+5. **Älä huomioi** tekstiviesti- tai sähköpostikoodia, jonka olet saanut edellisessä vaiheessa.
 6. Asenna Steam-mobiilisovellus, jos sitä ei ole vielä asennettu, ja avaa se. Mene Steam Guard -välilehteen ja lisää uusi todentaja noudattamalla sovelluksen ohjeita.
 7. Kun todentaja mobiilisovelluksessa on lisätty ja toimi, palaa ASF. Nyt viimeistelyn sijaan meidän tarvitsee vain ilmoittaa ASF:lle, että mobiilisovellus on jo aktivoinut aiemmin luodut yksityiskohdat:
  - Odota, kunnes seuraava 2FA-koodi on esitetty Steam-mobiilisovelluksessa, ja käytä komentoa `2fafinalized [Bot] <2FACodeFromApp>` korvaten `[Bot]` bottisi nimellä ja `<2FACodeFromApp>` tällä hetkellä Steam-mobiilisovelluksessa olevalla koodilla - sama koodi, jota käytät Steamiin kirjautumiseen (**EI** jota olet jo käyttänyt aktivointiin). Jos ASF:n luoma koodi ja antamasi koodi ovat samanarvoiset, ASF olettaa, että todennus on lisätty oikein ja jatkaa tuonti äskettäin luotu todentaja.

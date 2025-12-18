@@ -42,7 +42,7 @@ Yksityinen tieto (toiminnon tarjoamiseen tarvittavat valitut tiedot) sisältää
 - `MatchEverything` -asetus (näytön ja vastaavuuden osalta)
 - Sinun `MaxTradeHoldDuration` asetus (joten muut ihmiset tietävät, haluatko hyväksyä heidän kaupankäyntinsä)
 
-Tietosi tallennetaan enintään kaksi viikkoa, koska lopetat (ilmoittaminen) listauksemme käytön, ja ne poistetaan automaattisesti kyseisen ajanjakson jälkeen.
+Siitä hetkestä lähtien, kun lopetat listautumisen (ilmoittamisen) käytön, tietosi eivät enää ole suuren yleisön saatavilla enintään 15 minuutin kuluessa, ja muuten pidetään palvelimellamme enintään kaksi viikkoa - kaikki poistetaan automaattisesti tämän ajanjakson jälkeen. Sinulta ei vaadita toimia, jotta se tapahtuisi.
 
 ---
 
@@ -78,7 +78,7 @@ Jo hyvin pitkään, lokakuuhun 2022 asti, `MatchActively` -ominaisuus oli osa AS
 
 Tavoitteemme ei ole hyötyä siitä, vaan pikemminkin kattaa **kuukausittaiset kustannukset** , jotka liittyvät yksinomaan tämän vaihtoehdon tarjoamiseen - siksi tarjoamme sitä pohjimmiltaan tyhjäksi, mutta meidän täytyy veloittaa hieman siitä, koska emme voi maksaa satoja dollareita omista taskuistamme joka kuukausi, vain jotta se on käytettävissä. Emme oikeastaan pysty keskustelemaan hinnasta, se on venttiili, joka pakotti nämä kustannukset meillekin, ja vaihtoehtona on, ettei tällaista ominaisuutta ole saatavilla, mikä tietenkin pätee jos päätät, mistä tahansa syystä, että et voi perustella meidän plugin näillä ehdoilla.
 
-Joka tapauksessa ymmärrämme, että `MatchActively` ei ole kaikille, ja toivomme, että ymmärrät myös, miksi emme voi tarjota sitä ilmaiseksi. Jos kukaan ei olisi kiinnostunut auttamaan tämän ominaisuuden kustannusten kattamisessa, se ei yksinkertaisesti olisi olemassa, kuten meidän olisi pakko leikata kuukausittaisia menoja, joita kukaan ei ole valmis ylläpitämään.
+Joka tapauksessa ymmärrämme, että `MatchActively` ei ole kaikille, ja toivomme, että ymmärrät myös, miksi emme voi tarjota sitä ilmaiseksi. Jos kukaan ei olisi kiinnostunut auttamaan tämän ominaisuuden kustannusten kattamisessa, se ei yksinkertaisesti olisi olemassa, kuten meidän olisi pakko leikata kuukausittaisia menoja, joita kukaan ei ole valmis ylläpitämään. Onneksi olemme paremmassa asemassa kuin se, ja voit päättää itse, haluatko käyttää `MatchActively` noilla ehdoilla vai ei.
 
 ---
 

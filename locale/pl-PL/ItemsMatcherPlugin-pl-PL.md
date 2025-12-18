@@ -42,7 +42,7 @@ Prywatne informacje (wybrane dane wymagane do zapewnienia funkcjonalności) obej
 - Twoje ustawienie `MatchEverything` (dla celów wyświetlania i dopasowania)
 - Twoje ustawienie `MaxTradeHoldDuration` (aby inni ludzie wiedzieli, czy chcesz zaakceptować swoje transakcje)
 
-Twoje dane są przechowywane maksymalnie przez dwa tygodnie, odkąd przestałeś używać (ogłaszać) naszej listy i automatycznie usuwane po tym okresie.
+Od chwili, gdy przestaniesz używać (ogłaszać) naszej listy, Twoje dane stają się niedostępne dla ogółu społeczeństwa w ciągu maksymalnie 15 minut, i jest w przeciwnym razie trzymany na naszym serwerze maksymalnie przez dwa tygodnie - wszystko jest automatycznie usuwane po tym okresie. Żadna akcja nie jest wymagana, aby tak się stało.
 
 ---
 
@@ -78,7 +78,7 @@ Przez bardzo długi czas, do października 2022 r., funkcja `MatchActive` była 
 
 Naszym celem nie jest czerpanie z niego zysków, ale raczej, pokrycie kosztów **miesięcznych** , które są związane wyłącznie z oferowaniem tej opcji - dlatego zasadniczo nie oferujemy jej za nic, ale musimy za to nieco obciążyć, ponieważ każdego miesiąca nie możemy płacić setek dolarów z naszych kieszeni, po prostu aby udostępnić to Tobie. Naprawdę nie możemy również omówić ceny, to Głowica, która wymusiła na nas te koszty, a alternatywą jest brak takiej funkcji, które oczywiście ma zastosowanie, jeśli z jakiegokolwiek powodu nie możesz uzasadnić użycia naszej wtyczki na tych warunkach.
 
-W każdym razie rozumiemy, że `Dopasowanie` nie jest dla wszystkich, i mamy nadzieję, że rozumiesz również, dlaczego nie możemy zaoferować go za darmo. Jeżeli nikt nie był zainteresowany pomocą w pokryciu kosztów tej funkcji, to po prostu nie istniałaby, aby zacząć od tej funkcji. jako byliśmy zmuszeni do cięcia miesięcznych wydatków, których nikt nie chce utrzymać.
+W każdym razie rozumiemy, że `Dopasowanie` nie jest dla wszystkich, i mamy nadzieję, że rozumiesz również, dlaczego nie możemy zaoferować go za darmo. Jeżeli nikt nie był zainteresowany pomocą w pokryciu kosztów tej funkcji, to po prostu nie istniałaby, aby zacząć od tej funkcji. jako byliśmy zmuszeni do cięcia miesięcznych wydatków, których nikt nie chce utrzymać. Na szczęście jesteśmy w lepszej pozycji niż ta i możesz samodzielnie zdecydować, czy chcesz użyć `MatchActive` na tych terminach lub nie.
 
 ---
 

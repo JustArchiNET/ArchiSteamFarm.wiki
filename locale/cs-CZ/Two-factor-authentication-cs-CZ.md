@@ -23,7 +23,7 @@ Můžete ověřit, zda váš bot účet používá ASF 2FA tím, že provedete `
 Existuje mnoho způsobů, jak udělat ASF 2FA operativní, zde přidáme naše doporučení na základě vaší aktuální situace:
 
 - Pokud již používáte neoficiální aplikaci třetích stran, která vám umožňuje snadno extrahovat 2FA detaily, stačí **[importovat](#import)** do ASF.
-- Pokud používáte oficiální aplikaci a nevadí vám resetovat vaše 2FA přihlašovací údaje, je nejlepší způsob, jak 2FA zakázat, pak **[vytvořit](#creation)** nové 2FA přihlašovací údaje pomocí **[společného autentizátoru](#joint-authenticator)**které vám umožní používat oficiální aplikaci a ASF 2FA. Tato metoda nevyžaduje root ani pokročilé znalosti, sotva podle instrukcí napsaných zde a je pravděpodobně lepší pro tento scénář.
+- Pokud používáte oficiální aplikaci a nevadí vám resetovat vaše 2FA přihlašovací údaje, je nejlepší způsob, jak 2FA zakázat, pak **[vytvořit](#creation)** nové 2FA přihlašovací údaje pomocí **[společného autentizátoru](#joint-authenticator)**které vám umožní používat oficiální aplikaci a ASF 2FA. Tato metoda **nevyžaduje root**, vězení ani žádné pokročilé znalosti, sotva podle instrukcí napsaných zde a je pravděpodobně lepší pro tento scénář.
 - Pokud používáte oficiální aplikaci a nechcete znovu vytvořit své 2FA přihlašovací údaje, vaše možnosti jsou velmi omezené, Obvykle budete potřebovat root a další fiddling na **[import](#import)** tyto detaily, a dokonce i s tím by to mohlo být nemožné.
 - Pokud ještě nepoužíváte 2FA a nezajímáte se doporučujeme použít ASF 2FA s **[standalone authenticator](#standalone-authenticator)** nebo **[spoluautentizátor](#joint-authenticator)** s oficiální aplikací (stejnou jako výše).
 
@@ -61,7 +61,7 @@ Pokud chcete použít ASF jako hlavní (nebo i pouze) autentizátor, nyní musí
 
 Pokud chcete mít stejný autentifikátor jak v ASF, tak v oficiální mobilní aplikaci Steam, teď budeš muset udělat další, složitější kroky:
 
-5. Ignorovat SMS nebo e-mailový kód, který jste obdrželi v předchozím kroku.
+5. **Ignorovat** SMS nebo e-mail kód, který jste obdrželi v předchozím kroku.
 6. Nainstalujte si mobilní aplikaci Steam, pokud ještě není nainstalována, a otevřete ji. Přejděte na kartu Steam Guard a přidejte nový autentifikátor podle instrukcí aplikace.
 7. Po přidání a funkčnosti autentizátoru v mobilní aplikaci se vraťte do aplikace ASF. Namísto finalizace stačí pouze informovat ASF, že mobilní aplikace již aktivovala naše dříve vytvořené detaily:
  - Počkejte, dokud nebude v mobilní aplikaci Steam zobrazen další 2FA kód, a použijte příkaz `2fafinalized [Bot] <2FACodeFromApp>` nahrazující `[Bot]` jménem vašeho bota a `<2FACodeFromApp>` kódem, který právě vidíte v mobilní aplikaci Steam - stejný, jaký byste mohli použít pro přihlášení do Steamu (**NE** ten, který jste již použili pro aktivaci). Pokud je kód vygenerovaný ASF a kód, který jste zadali, stejný, ASF předpokládá, že autentizátor byl správně přidán a pokračuje v importu nově vytvořeného autentifikátoru.

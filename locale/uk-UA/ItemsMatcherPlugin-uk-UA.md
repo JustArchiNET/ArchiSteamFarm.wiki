@@ -42,7 +42,7 @@ For consumers of the listing, we have a very simple **[`/Api/Listing/Bots`](http
 - Ваше значення `відповідне значення` (для цілей і співпадіння)
 - Ваша `MaxTradeHolduration` настройка (щоб інші люди знали, чи готові ви прийняти їх угоди)
 
-Ваші дані зберігаються максимум на два тижні, оскільки ви припиняєте користуватися (анонс) нашим списком та автоматично вилучаєтеся після цього періоду.
+З моменту, коли ви припиняєте використовувати (анонсування) наш список, ваші дані стають недоступними для широкого загалу протягом максимум 15 хвилин, і інакше зберігається на нашому сервері максимум протягом двох тижнів - все буде автоматично видалено після цього періоду. Для цього не потрібно жодних дій.
 
 ---
 
@@ -84,7 +84,7 @@ For a very long time, until October 2022, `MatchActively` feature was part of AS
 
 Our goal isn't to profit from it, but rather, cover the **monthly costs** that are exclusively linked with offering this option - that's why we offer it basically for nothing, but we do have to charge a little for it as we can't pay hundreds of dollars from our own pockets each month, just to make it available for you. Ми не в змозі також обговорювати ціну, це Valve що змусило нас ці витрати, і альтернатива - не мати таких можливостей взагалі, який у будь-якому випадку застосовується якщо ви вирішите, з будь-якої причини, що не можете виправдати використання нашого плагіну на цих умовах.
 
-In any case, we understand that `MatchActively` is not for everybody, and we hope that you also understand why we can't offer it for free. Якщо б ніхто не був зацікавлений в тому, щоб покрити витрати на цю функцію, не існували б, оскільки ми б змушені скорочуватися за щомісячні витрати, які ніхто не бажає підтримувати.
+In any case, we understand that `MatchActively` is not for everybody, and we hope that you also understand why we can't offer it for free. Якщо б ніхто не був зацікавлений в тому, щоб покрити витрати на цю функцію, не існували б, оскільки ми б змушені скорочуватися за щомісячні витрати, які ніхто не бажає підтримувати. На щастя, ми в кращій позиції, і ви можете вирішити себе, якщо хочете використати `MatchActively` на цих умовах, чи ні.
 
 
 

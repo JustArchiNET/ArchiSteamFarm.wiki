@@ -42,7 +42,7 @@ Privat info (udvalgte data, der kræves for at levere funktionen) omfatter:
 - Din `MatchEverything` indstilling (til visningsformål og matching)
 - Din `MaxTradeHoldVarighed` indstilling (så andre mennesker ved, om du er villig til at acceptere deres handler)
 
-Dine data gemmes i højst to uger, siden du stopper med at bruge (annonceret) vores liste og slettes automatisk efter denne periode.
+Siden det øjeblik du holder op med at bruge (annonceret) vores opslag, bliver dine data ikke tilgængelige for offentligheden inden for højst 15 minutter, og opbevares ellers på vores server i højst to uger - alt slettes automatisk efter denne periode. Der kræves ingen handling fra jer, for at det kan ske.
 
 ---
 
@@ -78,7 +78,7 @@ I meget lang tid, indtil oktober 2022, `MatchActively` funktionen var en del af 
 
 Vores mål er ikke at drage fordel af det, men snarere, dække de **månedlige omkostninger** , der udelukkende er knyttet til at tilbyde denne mulighed - det er derfor, vi tilbyder det dybest set for ingenting, men vi er nødt til at opkræve lidt for det, da vi ikke kan betale hundredvis af dollars fra vores egne lommer hver måned, bare for at gøre det tilgængeligt for dig. Vi er ikke rigtig i stand til at diskutere prisen enten, det er ventil, der tvang disse omkostninger for os, og alternativet er ikke at have en sådan funktion til rådighed overhovedet. hvilket naturligvis gælder, hvis du af en eller anden grund beslutter, at du ikke kan retfærdiggøre at bruge vores plugin på disse vilkår.
 
-Under alle omstændigheder forstår vi, at `MatchActively` ikke er for alle, og vi håber, at du også forstår, hvorfor vi ikke kan tilbyde det gratis. Hvis ingen var interesseret i at bidrage til at dække omkostningerne ved denne egenskab, ville det simpelthen ikke eksistere til at begynde med, som vi ville blive tvunget til at skære ned på månedlige udgifter, som ingen er villige til at vedligeholde.
+Under alle omstændigheder forstår vi, at `MatchActively` ikke er for alle, og vi håber, at du også forstår, hvorfor vi ikke kan tilbyde det gratis. Hvis ingen var interesseret i at bidrage til at dække omkostningerne ved denne egenskab, ville det simpelthen ikke eksistere til at begynde med, som vi ville blive tvunget til at skære ned på månedlige udgifter, som ingen er villige til at vedligeholde. Heldigvis, vi er i bedre position end det, og du kan beslutte dig selv, om du er villig til at bruge `MatchActively` på disse vilkår, eller ej.
 
 ---
 

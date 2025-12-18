@@ -42,7 +42,7 @@ Privéinformatie (geselecteerde gegevens benodigd voor het verstrekken van de fu
 - Uw `MatchEverything` instelling (voor weergavedoeleinden en matching)
 - Uw `MaxTradeHoldDuration` instelling (zodat anderen weten of u bereid bent hun transacties te accepteren)
 
-Je gegevens worden maximaal twee weken opgeslagen sinds je stopt met het gebruiken (aankondigen aan) van onze lijst, en je hebt deze na die periode automatisch verwijderd.
+Sinds het moment dat je geen gebruik meer maakt (aankondiging) van onze lijst, worden jouw gegevens binnen maximaal 15 minuten niet meer beschikbaar voor algemeen publiek. en wordt anders maximaal twee weken op onze server gehouden - na die periode wordt alles automatisch verwijderd. Om dat te laten gebeuren is van u geen actie nodig.
 
 ---
 
@@ -78,7 +78,7 @@ Lange tijd, tot oktober 2022, `MatchActively` functie was onderdeel van de ASF k
 
 Ons doel is niet om hiervan te profiteren, maar eerder dek de **maandelijkse kosten** die exclusief gekoppeld zijn aan het aanbieden van deze optie - daarom bieden we deze in principe voor niets aan. maar we moeten er een beetje voor betalen, omdat we niet elke maand honderden dollars uit onze eigen zakken kunnen betalen gewoon om het voor jou beschikbaar te maken. We zijn echt niet in staat om over de prijs te discussiëren, de Radiatorkraan heeft ons deze kosten opgedrongen. en het alternatief is om dergelijke functies helemaal niet beschikbaar te hebben welke natuurlijk van toepassing is als je besluit, om welke reden dan ook, dat je onze plugin niet kunt rechtvaardigen op die voorwaarden.
 
-In elk geval begrijpen we dat `MatchActively` niet voor iedereen is. en we hopen dat je ook begrijpt waarom we het niet gratis kunnen aanbieden. Als niemand wilde helpen om de kosten van deze functie te dekken, zou het gewoon niet bestaan om te beginnen. zoals we gedwongen zouden zijn om te bezuinigen op maandelijkse uitgaven die niemand wil dragen.
+In elk geval begrijpen we dat `MatchActively` niet voor iedereen is. en we hopen dat je ook begrijpt waarom we het niet gratis kunnen aanbieden. Als niemand wilde helpen om de kosten van deze functie te dekken, zou het gewoon niet bestaan om te beginnen. zoals we gedwongen zouden zijn om te bezuinigen op maandelijkse uitgaven die niemand wil dragen. Gelukkig bevinden we ons in een betere positie dan dat, en je kunt zelf beslissen of je bereid bent om `MatchActively` op die voorwaarden te gebruiken of niet.
 
 ---
 

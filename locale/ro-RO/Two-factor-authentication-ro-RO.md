@@ -23,7 +23,7 @@ Poți verifica dacă contul botului tău folosește deja ASF 2FA executând `2fa
 Există o mulțime de modalități de a face ASF 2FA funcțional, aici includem recomandările noastre bazate pe situația dvs. actuală:
 
 - Dacă utilizați deja o aplicație terță neoficială care vă permite să extrageți detalii 2FA cu ușurință, doar **[importă](#import)** pe cele la ASF.
-- Dacă folosești aplicația oficială și nu te deranjează să resetezi credențialele 2FA, cea mai bună metodă este să dezactivezi 2FA, apoi **[crează](#creation)** noi acreditări 2FA folosind **[autentificator comun](#joint-authenticator)**, care vă va permite să utilizați aplicația oficială și ASF 2FA. Această metodă nu necesită cunoştinţe profunde sau avansate, abia dacă urmează instrucţiunile scrise aici, şi este indiscutabil superioară pentru acest scenariu.
+- Dacă folosești aplicația oficială și nu te deranjează să resetezi credențialele 2FA, cea mai bună metodă este să dezactivezi 2FA, apoi **[crează](#creation)** noi acreditări 2FA folosind **[autentificator comun](#joint-authenticator)**, care vă va permite să utilizați aplicația oficială și ASF 2FA. Această metodă **nu necesită rădăcină**, jafuri sau cunoştinţe avansate, abia urmând instrucţiunile scrise aici, şi este indiscutabil superioară pentru acest scenariu.
 - Dacă folosești aplicația oficială și nu vrei să recreezi credențialele 2FA, opțiunile tale sunt foarte limitate, de obicei vei avea nevoie de rădăcină și de alte detalii în jurul lui **[import](#import)** , şi chiar cu asta ar putea fi imposibil.
 - Dacă nu folosești încă 2FA și nu îți pasă, îți recomandăm să folosești ASF 2FA cu **[autentificator autonom](#standalone-authenticator)** sau **[autentificator comun](#joint-authenticator)** cu aplicație oficială (identică cu cea de mai sus).
 
@@ -61,7 +61,7 @@ Dacă doriți să utilizați ASF ca autentificator principal (sau chiar singur),
 
 Dacă doriți să aveți același autentificator atât în aplicația mobilă oficială ASF cât și în aplicația mobilă Steam, acum trebuie să faci pașii următori, mai complicați:
 
-5. Ignorați codul SMS sau e-mail pe care l-ați primit în pasul anterior.
+5. **Ignorați** codul SMS sau e-mail pe care l-ați primit în pasul anterior.
 6. Instalați aplicația pentru mobil Steam dacă nu este încă instalată și deschideți-o. Navigați spre Steam Guard și adăugați un nou autentificator urmărind instrucțiunile aplicației.
 7. După ce autentificatorul din aplicația mobilă este adăugat și funcționează, reveniți la ASF. Acum, în loc să finalizăm, trebuie doar să informăm ASF că aplicația mobilă a activat deja detaliile noastre generate anterior:
  - Așteptați până când următorul cod 2FA este afișat în aplicația mobilă Steam, și folosește comanda `2fafinalized [Bot] <2FACodeFromApp>` înlocuind `[Bot]` cu numele botului tău și `<2FACodeFromApp>` cu codul pe care îl vezi în prezent în aplicația mobilă Steam - aceeași pe care ai folosit-o pentru conectarea la Steam (**NU** cea pe care ai folosit-o deja pentru activare). Dacă codul generat de ASF și codul pe care l-ați furnizat sunt egale, ASF va presupune că un autentificator a fost adăugat corect și va continua să importe autentificatorul nou creat.

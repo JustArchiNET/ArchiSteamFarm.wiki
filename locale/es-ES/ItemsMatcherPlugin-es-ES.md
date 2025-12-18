@@ -42,7 +42,7 @@ La información privada (datos seleccionados necesarios para proporcionar la fun
 - Tu configuración de `MatchEverything` (para fines de visualización y emparejamiento)
 - Tu configuración de `MaxTradeHoldDuration` (para que otros sepan si estás dispuesto a aceptar sus intercambios)
 
-Tus datos se almacenan durante un máximo de dos semanas desde que dejas de usar (anunciarte) nuestro listado, y se borra automáticamente después de ese tiempo.
+Desde el momento en que dejas de usar (anunciarte) en nuestro listado, tus datos dejarán de estar disponibles para el público en general en un máximo de 15 minutos, y se conserva en nuestro servidor por un máximo de dos semanas - todo es eliminado automáticamente después de ese período. No requieres realizar ninguna acción para eso.
 
 ---
 
@@ -78,7 +78,7 @@ Durante mucho tiempo, hasta octubre de 2022, la función `MatchActively` era par
 
 Nuestro objetivo no es beneficiarnos de ello, sino cubrir los **costos mensuales** vinculados exclusivamente con ofrecer esta opción - por eso la ofrecemos por básicamente nada, pero tenemos que cobrar un poco ya que no podemos pagar cientos de dólares de nuestros propios bolsillos cada mes, solo para que la tengas disponible. Tampoco estamos en posición de discutir el precio, fue Valve quien nos forzó a cubrir esos costos, y la alternativa es no tener dicha característica disponible, lo que aplica si decides, por cualquier razón, que no puedes justificar usar nuestro plugin en esos términos.
 
-En cualquier caso, entendemos que `MatchActively` no es para todos, y esperamos que también entiendas por qué no podemos ofrecerla gratuitamente. Si a nadie le interesara ayudar a cubrir los costos de esta funcionalidad, simplemente no existiría, ya que nos veríamos forzados a recortar gastos mensuales que nadie está dispuesto a cubrir.
+En cualquier caso, entendemos que `MatchActively` no es para todos, y esperamos que también entiendas por qué no podemos ofrecerla gratuitamente. Si a nadie le interesara ayudar a cubrir los costos de esta funcionalidad, simplemente no existiría, ya que nos veríamos forzados a recortar gastos mensuales que nadie está dispuesto a cubrir. Afortunadamente, nos encontramos en mejor posición que eso, y puedes decidir si estás dispuesto a usar o no `MatchActively` en esos términos.
 
 ---
 
