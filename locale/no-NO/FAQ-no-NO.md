@@ -214,7 +214,7 @@ Husk at oppgavelappene mister raten når flere partier spilles nær null likevel
 
 ### Kan jeg få forbud mot VAC til å bruke denne?
 
-Nei, det er ikke mulig fordi ASF (unlike some other tools, Som Idle Master eller SAM) forstyrrer ikke på noen måte med dampklient eller prosesser som denne. Det er fysisk umulig å få VAC forbud for å bruke ASF, selv når man leker på sikrede servere mens ASF kjører - dette er fordi **ASF ikke engang krever at Steam-klient installeres i hele** for å kunne fungere som de skal. ASF er ett av de bare få oppdrettsprogrammene som i dag kan garantere at VAC-gratis.
+Nei, det er ikke mulig fordi ASF (forskjellig fra noen andre verktøy, for eksempel Idle Master, SGI eller SAM) påvirker ikke på noen måte med både damplissør og prosessene. Det er fysisk umulig å få VAC forbud for å bruke ASF, selv når man leker på sikrede servere mens ASF kjører - dette er fordi **ASF ikke engang krever at Steam-klient installeres i hele** for å kunne fungere som de skal. ASF er ett av de bare få oppdrettsprogrammene som i dag kan garantere at VAC-gratis.
 
 ---
 
@@ -234,7 +234,7 @@ Hvis du spør om ASF er sikker som programvare, noe som betyr at det ikke vil fo
 
 Vår kode er åpen kildekode, og distribuerte binarer utarbeides alltid fra **[offentlig tilgjengelige kilder](https://en.wikipedia.org/wiki/Open-source_software)** av **[automatiserte og klarerte kontinuerlige integrasjonssystemer](https://en.wikipedia.org/wiki/Build_automation)**, og ikke engang utviklere selv. Hver versjon er reproduserbar av vårt build-skript og vil resultere i nøyaktig samme kode som **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binær). Hvis du av hvilken som helst grunn ikke stoler på bygningene våre, kan du alltid kompilere og bruke ASF fra kilden, inkludert alle biblioteker som ASF er i bruk (som SteamKit2), som er åpen kildekode også.
 
-Det er imidlertid hele tiden tillit til utvikler(ne) av søknaden din, så du bør avgjøre deg selv om du anser å være sikker eller ikke, og potensielt støtte beslutningen med tekniske argumenter beskrevet ovenfor. Ikke blindt tro på noe bare fordi jeg sa det - sjekk deg selv siden det er eneste måten å gjøre deg sikker på.
+Det er imidlertid hele tiden tillit til utvikler(ne) av søknaden din, så du bør avgjøre deg selv om du anser å være sikker eller ikke, og potensielt støtte beslutningen med tekniske argumenter beskrevet ovenfor. Ikke blindt tro på noe bare fordi vi sa det - kontroller deg selv ettersom det er eneste måten å gjøre deg sikker på.
 
 ---
 
@@ -253,7 +253,7 @@ Vi endrer ikke eller automatiserer markedsprosessen for abonnementsplassering, h
 
 > Ventiler kan avbryte kontoen eller alle bestemte abonnement(er) når som helst i tilfelle (a) ventiler slutter å gi slike abonnementer til samme sted generelt, eller (b) du bryter alle vilkår for denne avtalen (inkludert eventuelle abonnementsvilkår eller regler for bruk).
 
-Som for hver Steam-programvare, ASF er ikke godkjent av Radiatortermostat og jeg kan ikke garantere at du ikke blir suspendert hvis Radiatortermostat plutselig bestemmer at de utestenger kontoer som bruker ASF nå. Det er svært usannsynlig å tenke på at ASF brukes på mer enn noen få millioner av Steam-kontoer. men likevel en mulighet, uavhengig av faktisk sannsynlighet.
+Som for hver Steam-programvare, ASF er ikke godkjent av Radiatortermostat og jeg kan ikke garantere at du ikke blir suspendert hvis Radiatortermostat plutselig bestemmer at de utestenger kontoer som bruker ASF nå. Det er svært usannsynlig å tenke på at ASF brukes på mer enn noen få millioner av Steam-kontoer. siden den første utgivelsen som skjedde for over 10 år siden - men likevel en mulighet, uansett hvilken sannsynlighet som faktisk var.
 
 Spesielt fordi:
 > Når det gjelder alle abonnementer, innhold og tjenester som ikke er bestilt av Radiatortermostat, Radiatortermostaten viser ikke noe tilsvarende tredjeparts innhold som er tilgjengelig på Steam eller gjennom andre kilder. Ventiler påtar seg ikke ansvar eller ansvar for slikt tredjepartsinnhold. En programvare for anvendelse fra tredjeparter kan imidlertid brukes av bedrifter til forretningsformål. du kan kun få slik programvare via Steam til privat privat bruk.
@@ -292,7 +292,9 @@ Tredje tilfelle involverte bruker med 120+ bots som er forbudt for brudd på **[
 
 > Hei XXX, Takk for at du kontaktet Steam støtte Dette og andre regnskap er benyttet for flom nettinfrastrukturen vår, noe som bryter med Steam på nett. Kontoen er permanent blokkert, og Steam-støtte kan ikke gi ytterligere støtte på dette problemet.
 
-Dette tilfellet er litt enklere å analysere på grunn av ekstra detaljer fra brukeren. Det tilsynelatende var at brukeren brukte **en svært utdatert ASF-versjon** som inkluderte en feil som forårsaket ASF for å sende overdrevent antall forespørsler til Steam-tjenere. Feilen fantes ikke ved første gang, men ble aktivert på grunn av Steam-brytningsendring som ble løst i fremtidig versjon. **ASF støttes kun i [nyeste stabile versjon](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) utgitt på GitHub**. Programvare er skrevet av mennesker, og mennesker har en tendens til å gjøre feil. Hvis feilen har et globalt omfang, blir den raskt patchet opp og gitt ut til alle brukerne som en bugfix. Radiatortermostaten vil på grunn av feil, ikke med over en million AF-brukere plutselig forby over en million av Aforbundet av opplagte årsaker. Hvis du med vilje fraskriver deg fra å bruke oppdaterte ASF, deretter er du i et svært lite mindretall av brukere som er **eksponert for hendelser som denne** på grunn av **uten støtte**, siden det ikke ser på noen over din utdaterte versjon av ASF, ingen som fikser det og ingen påser at du ikke kommer til å fengsle utestengt ved bare å åpne det. **Vennligst bruk oppdatert programvare**, ikke bare ASF, men alle andre applikasjoner også.
+Dette tilfellet er litt enklere å analysere på grunn av ekstra detaljer fra brukeren. Det tilsynelatende var at brukeren brukte **en svært utdatert ASF-versjon** som inkluderte en feil som forårsaket ASF for å sende overdrevent antall forespørsler til Steam-tjenere. Feilen fantes ikke ved første gang, men ble aktivert på grunn av Steam-brytningsendring som ble løst i fremtidig versjon. **ASF støttes kun i [nyeste stabile versjon](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) utgitt på GitHub**.
+
+Du kan ikke anta at noe utdatert ASF-versjon vil fungere som den har til enhver tid, spesielt fordi Steam stadig endrer seg, uansett om du liker det eller ikke. Hvis det skjer globalt, blir det raskt patchet og gitt ut til alle brukere som en bugfix. Venve forbyr ikke over en million av AF-brukere på grunn av vår eller deres feil, av åpenbare grunner. Hvis du med vilje fraskriver deg fra å bruke oppdaterte ASF, deretter er du i et svært lite mindretall av brukere som er **eksponert for hendelser som denne** på grunn av **uten støtte**, siden det ikke ser på noen over din utdaterte versjon av ASF, ingen som fikser det og ingen påser at du ikke kommer til å fengsle utestengt ved bare å åpne det. **Vennligst bruk oppdatert programvare**, ikke bare ASF, men alle andre applikasjoner også.
 
 Siste tilfelle skjedde rundt juni 2021, ifølge brukeren:
 
@@ -304,7 +306,7 @@ Det er vanskelig å si om økning i samtidige kontoer er den direkte årsaken ti
 
 All of the incidents above have one thing in common - ASF is just a tool and it's **your** decision how you're going to make use of it. Du blir ikke utestengt for å bruke ASF direkte, men for **hvordan** du bruker det. Det kan være ett redskap for hjelpere, bare én enkelt konto, eller et massivt oppdrettsnettverk laget av tusenvis av boter. Jeg tilbyr uansett ikke råd og du bør avgjøre om du skal bruke ASF i det første stedet. Jeg gjemmer ikke noe informasjon som kan hjelpe deg, f.eks. det faktum at ASF fikk noen personer forbudt (og i hvilken kontekst), siden jeg ikke har noen grunn til å - Det er ditt valg hva du vil gjøre med den informasjonen.
 
-Hvis du spør meg - bruk noe til felles, unngå å eie flere bots enn anbefalingen, ikke send hundrevis av fag samtidig. Alltid bruk oppdatert ASF versjon og du _skal_ være fin. Hver enkelt hendelse av denne naturen for **eller en eller annen grunn tilsier alltid** til mennesker som har sett bort fra vår anbefaling og bestemt at de vet bedre enn oss hvor mange botter de kan kjøre. Enten det bare er en tilfeldighet eller en faktisk faktor, er det opp til deg å bestemme. Jeg tilbyr ingen juridisk rådgivning, og bare tanker som du kan ha om nyttig, eller ser bort fra dem helt og opererer bare på fakta som er koblet ovenfor.
+Hvis du spør meg - bruk noe til felles, unngå å eie flere bots enn anbefalingen, ikke send hundrevis av fag samtidig. Alltid bruk oppdatert ASF versjon og du _skal_ være fin. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendations, best practices and suggestions, believing that they know better than us e.g. how many bots they can run. Enten det bare er en tilfeldighet eller en faktisk faktor, er det opp til deg å bestemme. Vi tilbyr ikke noe juridisk råd, og bare en tanker om at du kan være nyttig, eller ser bort fra dem helt og opererer bare på fakta som er koblet ovenfor.
 
 ---
 

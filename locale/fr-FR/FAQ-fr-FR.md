@@ -214,7 +214,7 @@ Gardez à l'esprit que la vitesse d'apparition des cartes lorsque vous jouez à 
 
 ### Puis-je obtenir une interdiction VAC en utilsant ASF ?
 
-Non, ce n'est pas possible parce qu'ASF (contrairement à d'autres outils) comme Idle Master ou SAM) n'interfère en aucune manière avec le client Steam ni avec ses processus. Il est physiquement impossible d’obtenir une interdiction VAC pour utiliser ASF, même lorsque vous jouez sur des serveurs sécurisés lorsque ASF est en cours d’exécution, car **ASF ne nécessite même pas l’installation de Steam Client** pour fonctionner correctement. ASF est l’un des rares programmes d’agriculture qui peut actuellement garantir l’absence de VAC.
+Non, ce n'est pas possible car ASF (contrairement à d'autres outils, tels que Idle Master, SGI ou SAM) n'interfère en aucune manière avec le client Steam ni avec ses processus. Il est physiquement impossible d’obtenir une interdiction VAC pour utiliser ASF, même lorsque vous jouez sur des serveurs sécurisés lorsque ASF est en cours d’exécution, car **ASF ne nécessite même pas l’installation de Steam Client** pour fonctionner correctement. ASF est l’un des rares programmes d’agriculture qui peut actuellement garantir l’absence de VAC.
 
 ---
 
@@ -234,7 +234,7 @@ Si vous vous demandez si ASF est un logiciel sûr, cela signifie qu'il ne causer
 
 Le code est open-source et les fichiers binaires distribués sont toujours compilés à partir de **[sources accessibles au public](https://en.wikipedia.org/wiki/Open-source_software)** par **[systèmes d'intégration continue automatisés et sécurisés](https://en.wikipedia.org/wiki/Build_automation)**, et même par les développeurs eux-mêmes. Chaque génération est reproductible en suivant notre script de génération et donnera exactement le même code **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binaire). Si, pour une raison quelconque, vous ne faites pas confiance à nos versions, vous pouvez toujours compiler et utiliser ASF depuis la source, y compris toutes les bibliothèques utilisées par ASF (telles que SteamKit2), qui sont également à code source ouvert.
 
-En fin de compte, cependant, c'est toujours une question de confiance pour le(s) développeur(s) de votre application, donc vous devriez décider vous-même si vous considérez ASF comme sûr ou non, pouvant soutenir votre décision avec des arguments techniques spécifiés ci-dessus. Ne croyez pas stupidement quelque chose uniquement parce que je l'ai dit - vérifiez-vous, car c'est le seul moyen de vous en assurer.
+En fin de compte, cependant, c'est toujours une question de confiance pour le(s) développeur(s) de votre application, donc vous devriez décider vous-même si vous considérez ASF comme sûr ou non, pouvant soutenir votre décision avec des arguments techniques spécifiés ci-dessus. Ne croyez pas aveuglément quelque chose seulement parce que nous l'avons dit - vérifiez vous-même, car c'est la seule façon de vous assurer.
 
 ---
 
@@ -253,7 +253,7 @@ Nous ne modifions ni n'automatisons pas le processus du marché des abonnements 
 
 > Valve peut annuler votre compte ou tout abonnement particulier à tout moment dans le cas où (a) Valve cesserait de fournir ces abonnements à des abonnés se trouvant dans la même situation, ou (b) vous enfreignez l'une des conditions du présent contrat (y compris les conditions d'abonnement ou les conditions d'utilisation et Règles d'utilisation).
 
-Par conséquent, comme avec tous les logiciels Steam, ASF n’est pas autorisé par Valve et je ne peux pas garantir que vous ne serez pas suspendu si Valve décidait soudainement qu’ils interdisaient désormais les comptes utilisant ASF. Ceci est extrêmement improbable, compte tenu du fait qu'ASF est utilisé sur plus de quelques millions de comptes Steam, mais encore une possibilité, quelle que soit la probabilité réelle.
+Par conséquent, comme avec tous les logiciels Steam, ASF n’est pas autorisé par Valve et je ne peux pas garantir que vous ne serez pas suspendu si Valve décidait soudainement qu’ils interdisaient désormais les comptes utilisant ASF. Ceci est extrêmement improbable, compte tenu du fait qu'ASF est utilisé sur plus de quelques millions de comptes Steam, depuis sa première publication qui s'est produite il y a plus de 10 ans - mais toujours une possibilité, indépendamment de la probabilité réelle.
 
 Spécialement parce que:
 > En ce qui concerne tous les abonnements, contenus et services qui ne sont pas rédigés par Valve, Valve ne surveille pas ce contenu tiers disponible sur Steam ou via d'autres sources. Valve n'assume aucune responsabilité pour ce contenu tiers. Certains logiciels d'application tiers peuvent être utilisés par les entreprises à des fins commerciales - cependant, vous ne pouvez acquérir de tels logiciels que via Steam pour un usage personnel privé.
@@ -292,7 +292,9 @@ Le troisième cas concernait un utilisateur avec plus de 120 robots bannis pour 
 
 > Bonjour XXX, Merci d'avoir contacté le support Steam. Ce compte et d'autres ont été utilisés pour flooder notre infrastructure réseau, ce qui constitue une violation de la conduite à tenir en ligne de Steam. Le compte a été bloqué de manière permanente et le support Steam ne peut pas fournir de support supplémentaire sur ce problème.
 
-Cette affaire est un peu plus facile à analyser en raison des détails supplémentaires fournis par l'utilisateur. Apparemment, l’utilisateur utilisait **une version ASF très obsolète** qui incluait un bug obligeant ASF à envoyer un nombre excessif de demandes aux serveurs Steam. Le bug lui-même n’existait pas au début, mais a été activé en raison de la modification radicale de Steam qui a été corrigée dans une version ultérieure. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**. Les logiciels sont écrits par des humains et les humains ont tendance à faire des erreurs. Si l'erreur a une portée globale, elle est rapidement corrigée et diffusée à tous les utilisateurs sous forme de correctif. Valve ne bannira pas soudainement plus d'un million d'utilisateurs ASF à cause de mon erreur, pour des raisons évidentes. Toutefois, si vous renoncez délibérément à utiliser une version ASF à jour, vous êtes par définition une très petite minorité d'utilisateurs **exposés à des incidents comme ceux-ci** en raison de **pas de prise en charge**, personne ne surveille votre version obsolète d'ASF, personne ne la répare et personne ne s'assure que vous ne serez pas totalement banni du simple fait de le lancer. **Veuillez utiliser un logiciel à jour**, pas seulement ASF, mais également toutes les autres applications.
+Cette affaire est un peu plus facile à analyser en raison des détails supplémentaires fournis par l'utilisateur. Apparemment, l’utilisateur utilisait **une version ASF très obsolète** qui incluait un bug obligeant ASF à envoyer un nombre excessif de demandes aux serveurs Steam. Le bug lui-même n’existait pas au début, mais a été activé en raison de la modification radicale de Steam qui a été corrigée dans une version ultérieure. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**.
+
+Vous ne pouvez pas supposer qu'une version obsolète d'ASF fonctionnera de la même manière que celle utilisée pour toujours, surtout parce que Steam change constamment que vous l'aimiez ou non. Si une telle chose se produit dans le monde entier, elle est rapidement corrigée et distribuée à tous les utilisateurs en tant que correction de bogue. Valve ne bannira pas soudainement plus d'un million d'utilisateurs ASF à cause de notre erreur ou de leur erreur, pour des raisons évidentes. Toutefois, si vous renoncez délibérément à utiliser une version ASF à jour, vous êtes par définition une très petite minorité d'utilisateurs **exposés à des incidents comme ceux-ci** en raison de **pas de prise en charge**, personne ne surveille votre version obsolète d'ASF, personne ne la répare et personne ne s'assure que vous ne serez pas totalement banni du simple fait de le lancer. **Veuillez utiliser un logiciel à jour**, pas seulement ASF, mais également toutes les autres applications.
 
 Le cas le plus récent s'est produit vers juin 2021, selon l'utilisateur :
 
@@ -304,7 +306,7 @@ Il est difficile de dire si l'augmentation des comptes simultanés en ligne est 
 
 Tous les incidents ci-dessus ont une chose en commun: ASF n’est qu’un outil et **votre décision** de décider de l’utilisation qui en est faite. Vous n'êtes pas banni pour utiliser ASF directement, mais pour **comment** vous l'utilisez. Il peut s'agir d'une agriculture d'outil d'aide à un seul compte, ou d'un réseau agricole massif à partir de milliers de bots. Quoi qu'il en soit, je ne propose pas de conseils juridiques, et vous devriez vous décider vous-même de votre utilisation d'ASF. Je ne cache aucune information qui pourrait vous aider, par ex. le fait qu'ASF ait été banni (et dans quel contexte), Comme je n'ai aucune raison de le faire, c'est à vous de choisir ce que vous voulez faire avec cette information.
 
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Chaque incident de cette nature pour **une raison** est arrivé à des gens qui ont ignoré notre recommandation et décidé qu'ils savent mieux que nous combien de robots ils peuvent courir. Que ce soit juste une coïncidence ou un facteur réel, c'est à vous de décider. Je ne vous offre aucun conseil juridique, je ne fais que vous donner mes pensées que vous pouvez trouver utiles, ou les ignorer entièrement et ne traiter que des faits liés ci-dessus.
+If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Chaque incident de cette nature pour **une raison** est arrivé à des personnes qui ont ignoré nos recommandations, les meilleures pratiques et les suggestions, croyant qu'ils savent mieux que nous. . Combien de bots ils peuvent courir. Que ce soit juste une coïncidence ou un facteur réel, c'est à vous de décider. Nous n'offrons pas de conseils juridiques, nous vous donnons seulement nos pensées que vous pouvez trouver utiles, ou les ignorer entièrement et n'opérer que sur les faits liés ci-dessus.
 
 ---
 
@@ -320,35 +322,21 @@ Vous pouvez trouver une explication détaillée dans la section **[communication
 
 ### J'utilise un système d'exploitation non pris en charge tel que Windows 32 bits. Puis-je quand même utiliser la dernière version d'ASF ?
 
-Oui, et cette version n’est en aucun cas prise en charge, mais n’est pas officiellement construite. Consultez la section **
-
- compatibilité </ 0> pour la variante générique. ASF n'a aucune dépendance forte à l'égard du système d'exploitation, et il peut fonctionner n'importe où où vous pouvez faire travailler . ET runtime, qui inclut Windows 32 bits, même s'il n'y a pas de package `win-x86` spécifique à notre système d'exploitation.</p> 
-
-
+Oui, et cette version n’est en aucun cas prise en charge, mais n’est pas officiellement construite. Consultez la section Compatibilité **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** pour la variante générique. ASF n'a aucune dépendance forte à l'égard du système d'exploitation, et il peut fonctionner n'importe où où vous pouvez faire travailler . ET runtime, qui inclut Windows 32 bits, même s'il n'y a pas de package `win-x86` spécifique à notre système d'exploitation.
 
 ---
-
-
 
 ### C'est super ! Puis-je faire un don?
 
-Oui, et nous sommes ravis d'apprendre que vous appréciez notre projet! Vous pouvez trouver différentes possibilités de dons sous chaque **[publication](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** et également **[sur la page principale](https://github.com/JustArchiNET/ArchiSteamFarm)**. Il est agréable de noter qu'en plus des dons d'argent génériques, nous acceptons également les objets Steam, donc rien ne vous empêche de faire un don de skins, de clés ou d'une petite partie des cartes que vous avez cultivées avec ASF si vous le souhaitez. Je vous remercie pour votre générosité!
-
-
+Oui, et nous sommes ravis d'apprendre que vous appréciez notre projet! Vous pouvez trouver diverses possibilités de don sous chaque **[libère](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** et **[sur la page principale](https://github.com/JustArchiNET/ArchiSteamFarm)**. Il est agréable de noter qu'en plus des dons d'argent génériques, nous acceptons également les objets Steam, donc rien ne vous empêche de faire un don de skins, de clés ou d'une petite partie des cartes que vous avez cultivées avec ASF si vous le souhaitez. Je vous remercie pour votre générosité!
 
 ---
-
-
 
 ### J'utilise le code PIN parental de Steam pour protéger mon compte. Dois-je le saisir quelque part?
 
 Oui, vous devez le définir dans la fonctionnalité de configuration du bot `SteamParentalCode`. En effet, ASF accède à de nombreuses parties protégées de votre compte Steam et il est impossible pour ASF de fonctionner sans ce dernier.
 
-
-
 ---
-
-
 
 ### Je ne veux pas qu'ASF  farm des jeux par défaut, mais je veux utiliser des fonctionnalités supplémentaires d'ASF. Est-ce possible?
 
@@ -358,81 +346,49 @@ Si vous voulez désactiver complètement le module de farming des cartes et vous
 
 Avec le module de farming des cartes mis en pause/désactivé, vous pouvez utiliser des fonctionnalités ASF supplémentaires, telles que `GamesPlayedWhileIdle`.
 
-
-
 ---
-
-
 
 ### ASF peut-il se réduire au minimum?
 
 ASF est une application console, il n'y a pas de fenêtre à minimiser, car celle-ci est créée pour vous par votre système d'exploitation. Vous pouvez cependant utiliser n'importe quel outil tiers capable de le faire, comme **[RBTray](https://github.com/benbuck/rbtray)** pour Windows, ou **[écran](https://linux.die.net/man/1/screen)** pour Linux/macOS. Ce ne sont que des exemples, il y a beaucoup d'autres applications avec des fonctionnalités similaires.
 
-
-
 ---
-
-
 
 ### Est-ce que le fait d’utiliser ASF préserve l’éligibilité pour recevoir des boosters?
 
-**Oui**. ASF utilise la même méthode pour se connecter au réseau Steam que le client officiel, par conséquent, il préserve également la possibilité de recevoir des packs de booster pour les comptes qui sont utilisés dans ASF. De plus, préserver cette capacité ne nécessite même pas de se connecter à la communauté Steam, pour que vous puissiez utiliser en toute sécurité `OnlineStatus` dans les paramètres `Offline` si vous le souhaitez.
-
-
+**Yes**. ASF utilise la même méthode pour se connecter au réseau Steam que le client officiel, par conséquent, il préserve également la possibilité de recevoir des packs de booster pour les comptes qui sont utilisés dans ASF. De plus, préserver cette capacité ne nécessite même pas de se connecter à la communauté Steam, pour que vous puissiez utiliser en toute sécurité `OnlineStatus` dans les paramètres `Offline` si vous le souhaitez.
 
 ---
-
-
 
 ### Y a-t-il un moyen de communiquer avec ASF?
 
-Oui, par plusieurs moyens. Consultez la section **[Commandes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** pour plus d'informations.
-
-
+Oui, par plusieurs moyens. Consultez la section **[commandes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** pour plus d'informations.
 
 ---
-
-
 
 ### J'aimerais aider à la traduction d'ASF, que dois-je faire?
 
-Merci de votre intérêt! Vous trouverez des explications détaillées dans la section **[localisation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**.
-
-
+Merci de votre intérêt! Vous trouverez tous les détails dans notre section **[localisation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**.
 
 ---
-
-
 
 ### Un seul compte (principal) a été ajouté à ASF. Puis-je quand même émettre des commandes via le chat Steam?
 
-**Oui**, cela est expliqué dans la section **[Commandes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)**. Vous pouvez le faire via le chat de groupe Steam, bien que l'utilisation de **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** pourrait être plus facile pour vous.
-
-
+**Oui**, c'est expliqué dans la section **[commandes](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)**. Vous pouvez le faire via le chat de groupe Steam, bien que l'utilisation de **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** pourrait être plus facile pour vous.
 
 ---
-
-
 
 ### ASF semble fonctionner, mais je ne reçois aucune carte!
 
-Le taux de farming des cartes diffère d’un jeu à l’autre, comme vous pouvez le lire dans **[performances](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Cela prend un certain temps, généralement **plusieurs heures par jeux**, et vous ne devez pas vous attendre à ce que les cartes tombent quelques minutes après le lancement du programme. Si vous pouvez voir qu’ASF vérifie activement le statut des cartes et change le jeu après que la carte actuelle soit entièrement exploitée, alors tout fonctionne correctement. Il est possible que vous ayez activé une option telle que `DismissInventoryNotifications` de `BotBehaviour` qui rejette automatiquement les notifications d'inventaire. Consultez **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour plus de détails.
-
-
+Le taux de farming des cartes diffère d'un jeu à l'autre, comme vous pouvez le lire en **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Cela prend un certain temps, généralement **plusieurs heures par jeux**, et vous ne devez pas vous attendre à ce que les cartes tombent quelques minutes après le lancement du programme. Si vous pouvez voir qu’ASF vérifie activement le statut des cartes et change le jeu après que la carte actuelle soit entièrement exploitée, alors tout fonctionne correctement. Il est possible que vous ayez activé une option telle que `DismissInventoryNotifications` de `BotBehaviour` qui rejette automatiquement les notifications d'inventaire. Consultez la configuration **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour plus de détails.
 
 ---
-
-
 
 ### Comment arrêter complètement le processus ASF pour mon compte?
 
-Arrêtez simplement le processus ASF, par exemple en cliquant sur [X] sur la fenêtre du programme. Si, au lieu de cela, vous souhaitez arrêter un bot particulier de votre choix mais en garder d'autres en cours d'exécution, consultez `Enabled` dans **[les fichiers de configuration du bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** ou la **[commande](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** `stop`. Si vous voulez plutôt arrêter le processus de farming automatique, tout en gardant ASF en cours d'exécution pour votre compte, alors c'est à `FarmingPausedByDefault` option de `FarmingPreferences` dans **[propriété de configuration de bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** et `pause` **[commande](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** est pour.
-
-
+Arrêtez simplement le processus ASF, par exemple en cliquant sur [X] sur la fenêtre du programme. Si au lieu de cela, vous voulez arrêter un bot particulier de votre choix mais garder les autres en cours d'exécution, alors jetez un coup d'œil à `Activé` **[propriété de configuration du bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, ou `arrêter` **[commande](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Si vous voulez plutôt arrêter le processus de farming automatique, tout en gardant ASF en cours d'exécution pour votre compte, alors c'est à `FarmingPausedByDefault` option de `FarmingPreferences` dans **[propriété de configuration de bot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** et `pause` **[commande](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** est pour.
 
 ---
-
-
 
 ### Combien de bots puis-je utiliser avec ASF?
 
@@ -440,11 +396,7 @@ ASF en tant que programme n'a pas de limite maximale d'instances de bot, pour qu
 
 ASF team suggests **owning** up to **10 Steam accounts in total**, and therefore also running up to **10 bots in total**. Tout ce qui précède n'est pas soutenu et fait à vos propres risques, contre notre suggestion faite ici. Cette recommandation est basée sur des lignes directrices internes de Valve ainsi que sur nos propres suggestions. Que vous alliez ou non respecter cette règle est votre choix, ASF en tant qu'outil ne va pas à l'encontre de votre propre volonté, même si cela entraînera la suspension de vos comptes Steam. Par conséquent, ASF vous affichera un avertissement si vous allez au-delà de ce que nous recommandons, mais vous permettez quand même d'exécuter tout ce que vous voulez à vos propres risques et à notre manque de soutien.
 
-
-
 ---
-
-
 
 ### Puis-je exécuter plus d'instances ASF alors?
 
@@ -454,11 +406,7 @@ Par conséquent, ma **suggestion forte** consiste à toujours exécuter au maxim
 
 Bien sûr, il existe encore des cas d'utilisation valides pour plusieurs instances ASF sur la même interface réseau, comme l'hébergement du service ASF pour vos amis avec chaque ami ayant sa propre instance ASF unique afin de garantir l'isolement entre les bots et même les processus ASF eux-mêmes, cependant, vous ne contournez pas les limitations de Steam de cette façon, c'est un but tout à fait différent.
 
-
-
 ---
-
-
 
 ### Quel est la signification du statut lors de l'utilisation d'une clé?
 
@@ -475,44 +423,27 @@ Le statut indique comment la tentative d'activation a été effectué. Il existe
 | DoesNotOwnRequiredApp   | Vous ne pouvez pas échanger cette clé car il vous manque une autre application, principalement un jeu de base, lorsque vous essayez d'utiliser un package DLC.                                                                            |
 | RateLimited             | Vous avez effectué trop de tentatives et votre compte a été temporairement bloqué. Réessayez dans une heure.                                                                                                                              |
 
-
-
-
 ---
-
-
 
 ### Êtes-vous affilié à un service cards farming/idling service?
 
-**Non** ASF n'est affiliée à aucun service et toutes ces réclamations sont fausses. Votre compte Steam est votre propriété et vous pouvez l'utiliser de la manière que vous souhaitez, mais Valve a clairement indiqué dans **[ToS officiel](https://store.steampowered.com/subscriber_agreement)** que:
-
-
+**No**. ASF n'est affiliée à aucun service et toutes ces réclamations sont fausses. Votre compte Steam est votre propriété et vous pouvez utiliser votre compte comme vous le souhaitez, mais Valve a clairement indiqué dans **[les ToS](https://store.steampowered.com/subscriber_agreement)** que :
 
 > Vous êtes responsable de la confidentialité de votre identifiant et de votre mot de passe, ainsi que de la sécurité de votre système informatique. Valve n'est pas responsable de l'utilisation de votre mot de passe et de votre compte ou de toute la communication et l'activité sur Steam qui résultent de l'utilisation de votre nom d'utilisateur et de votre mot de passe par vous, ou par toute personne à qui vous pourriez avoir volontairement ou par négligence divulgué votre identifiant et/ou votre mot de passe en violation de cette disposition de confidentialité.
 
-ASF est sous licence Apache 2.0, une licence libérale qui permet aux autres développeurs d’intégrer  ASF dans leurs propres projets et services de manière légale. Cependant, ces projets de tiers utilisant ASF ne sont pas garantis pour être sûr, revus, approprié ou licite selon **[Vapeur ToS](https://store.steampowered.com/subscriber_agreement)**. Si vous souhaitez connaître notre opinion, **nous vous encourageons vivement à ne PAS partager les informations de votre compte avec des services tiers**. Si un tel service s'avère être une **arnaque typique**, le problème vous échappera, sans le compte Steam et le plus souvent, ASF n'assumera aucune responsabilité pour les services tiers prétendant être sûr et sécurisé, car l'équipe d'ASF n'a pas autorisé ni examiné aucun de ceux-ci. En d'autres termes, **vous les utilisez à vos risques et périls, contrairement à notre suggestion ci-dessus**.
+ASF est sous licence Apache 2.0, une licence libérale qui permet aux autres développeurs d’intégrer  ASF dans leurs propres projets et services de manière légale. Cependant, ces projets tiers utilisant ASF ne sont pas garantis d'être sécurisés, revus, appropriés ou légaux selon **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Si vous souhaitez connaître notre opinion, **nous vous encourageons vivement à ne PAS partager les informations de votre compte avec des services tiers**. Si un tel service s'avère être une **arnaque typique**, le problème vous échappera, sans le compte Steam et le plus souvent, ASF n'assumera aucune responsabilité pour les services tiers prétendant être sûr et sécurisé, car l'équipe d'ASF n'a pas autorisé ni examiné aucun de ceux-ci. En d'autres termes, **vous les utilisez à vos risques et périls, contrairement à notre suggestion ci-dessus**.
 
 In addition to that, official **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** clearly states that:
-
-
 
 > Vous n'êtes pas autorisé à révéler, partager ou autoriser des tiers à utiliser votre mot de passe ou votre compte, sauf autorisation exceptionnelle de Valve.
 
 C'est votre compte et votre choix. Juste ne dites pas que personne ne vous a prévenu. ASF en tant que programme respecte toutes les règles mentionnées ci-dessus, car vous ne partagez pas les informations de votre compte avec qui que ce soit, et vous utilisez le programme pour votre usage personnel, mais tout autre "service de gestion de cartes" requiert vos identifiants de compte. , donc il viole également la règle ci-dessus (en fait plusieurs d'entre eux). J'aime avec l'évaluation **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** , nous n'offrons aucun conseil juridique, et vous devriez décider vous-même si vous souhaitez utiliser ces services, ou non - selon nous **cela viole directement [Steam ToS](https://store.steampowered.com/subscriber_agreement)** et peut entraîner une suspension si Valve le découvre. Comme indiqué ci-dessus, **nous vous recommandons vivement de NE PAS utiliser ces services**.
 
-
-
 ---
-
-
 
 ## Problèmes
 
-
-
 ---
-
-
 
 ### Un de mes jeux est en cours d'élevage depuis plus de 10 heures maintenant, mais je n'ai toujours pas reçu de cartes!
 
@@ -522,37 +453,25 @@ Il y a deux façons de résoudre le problème. Tout d'abord, vous pouvez mettre 
 
 Afin de supprimer la licence gratuite de votre compte, visitez la page **[de support Steam](https://help.steampowered.com/wizard/HelpWithGame)** et mettez le nom du jeu affecté dans le champ de recherche, le jeu doit être disponible dans la section "produits", cliquez dessus. Alternativement, vous pouvez juste utiliser `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` lien et remplacer `<appID>` avec appID du jeu qui cause des problèmes. Ensuite, cliquez sur "Je veux supprimer définitivement ce jeu de mon compte" puis sélectionnez la licence sans défaut que vous avez trouvée ci-dessus, généralement celui qui a « un forfait promotionnel gratuit limité » dans le nom (ou similaire). Après la suppression de la licence gratuite, ASF devrait être en mesure de déposer des cartes du jeu affecté sans problème, vous devriez redémarrer l'opération de farming après la suppression, juste pour vous assurer que Steam récupère la bonne licence cette fois.
 
-
-
 ---
-
-
 
 ### ASF ne détecte pas le jeu `X` disponible pour le farming, mais je sais qu’il comprend des cartes à échanger Steam!
 
-Il y a deux raisons principales ici. La première et la plus évidente raison est le fait que vous vous référez au **magasin Steam**, dans lequel un jeu donné est annoncé comme un jeu activé pour l'obtention de cartes. Cette hypothèse est **fausse**, car elle indique simplement que le jeu **contient des** des cartes inclus, mais que cette fonction n'est pas nécessairement **activée immédiatement** pour ce jeu.  Vous pouvez en savoir plus à ce sujet dans **[annonce officielle](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
+Il y a deux raisons principales ici. La première et la plus évidente raison est le fait que vous vous référez au **magasin Steam**, dans lequel un jeu donné est annoncé comme un jeu activé pour l'obtention de cartes. Cette hypothèse est **fausse**, car elle indique simplement que le jeu **contient des** des cartes inclus, mais que cette fonction n'est pas nécessairement **activée immédiatement** pour ce jeu.  Vous pouvez en savoir plus à ce sujet dans l'annonce officielle **[](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
 
-En bref, l’icône de l'obtention de cartes dans le magasin Steam ne veut rien dire, vérifiez dans les **[pages de vos badges](https://steamcommunity.com/my/badges)** si un jeu est activé ou non - c'est ce que ASF fait. Si votre jeu n'apparaît pas dans la liste comme un jeu avec des cartes possibles, alors ce jeu est **pas** possible à fermer, quelle que soit la raison.
+En bref, l'icône de dépôt de cartes dans le magasin Steam ne veut rien dire, vérifiez vos pages de badge **[](https://steamcommunity.com/my/badges)** pour obtenir une confirmation si un jeu a des cartes activées ou non - c'est aussi ce qu'ASF fait. Si votre jeu n'apparaît pas dans la liste comme un jeu avec des cartes possibles, alors ce jeu est **pas** possible à fermer, quelle que soit la raison.
 
 La deuxième question est moins évidente, et c'est la situation où vous pouvez voir que votre jeu est en effet disponible avec des cartes sur votre page de badge, mais ce n'est pas tout de suite un élevage par ASF. À moins que vous ne rencontriez un autre bug, tel qu'ASF ne pouvant pas vérifier les pages de badge (décrit ci-dessous), il s'agit simplement d'un effet de cache et du côté ASF, Steam continue de signaler des page de badges obsolètes. Ce problème devrait se résoudre tôt ou tard, lorsque le cache sera invalidé. Il n'y a également aucun moyen de régler ce problème de notre côté.
 
 Bien sûr, tout cela suppose que vous utilisez ASF avec des paramètres non modifiés par défaut, puisque vous pouvez également ajouter ce jeu à la liste noire de farming utiliser la sélection `FarmingPreferences` comme `FarmPriorityQueueOnly` ou `SkipRefundableGames`, et ainsi de suite.
 
-
-
 ---
-
-
 
 ### Pourquoi le temps de jeu des jeux élevés via ASF n'augmente pas?
 
 Oui, mais **pas en temps réel**. Steam enregistre votre temps de lecture à intervalles fixes et planifie sa mise à jour, mais vous n'êtes pas sûr de l'avoir immédiatement mis à jour dès que vous quittez la session, et encore moins pendant une telle heure. Ce n'est pas parce que le temps de jeu n'est pas mis à jour en temps réel qu'il n'est pas enregistré, il est généralement mis à jour toutes les 30 minutes environ.
 
-
-
 ---
-
-
 
 ### Quelle est la différence entre un avertissement et une erreur dans le journal?
 
@@ -564,11 +483,7 @@ Les erreurs, par contre, indiquent une situation qui ne devrait pas se produire.
 
 Dans une phrase TL;DR - signaler les erreurs, ne signalez pas les avertissements. Vous pouvez toujours poser des questions sur les avertissements et recevoir de l'aide dans nos sections d'assistance.
 
-
-
 ---
-
-
 
 ### ASF ne démarre pas, la fenêtre du programme se ferme immédiatement!
 
@@ -576,11 +491,7 @@ Dans des conditions normales, tout plantage ou sortie d'ASF générera un log `.
 
 Cependant, si même .NET runtime n'est pas en mesure de démarrer sur votre machine, alors `log.txt` ne sera pas généré. Si cela vous arrive, vous avez probablement oublié d'installer les prérequis .NET, comme indiqué dans le guide **[de configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. D'autres problèmes courants incluent la tentative de lancer une mauvaise variante ASF pour votre OS, ou d'une autre façon les dépendances natives .NET runtime manquantes. Si la fenêtre de la console se ferme trop tôt pour que vous puissiez lire le message, ouvrez une console indépendante et lancez le fichier binaire ASF à partir de cet emplacement. Par exemple sous Windows, ouvrez le répertoire ASF, maintenez `Shift`, Faites un clic droit dans le dossier et choisissez "*ouvrir la fenêtre de commande ici*" (ou *powershell*), puis tapez dans la console `. ArchiSteamFarm.exe` et confirmez avec entrée. De cette façon, vous obtiendrez un message précis indiquant pourquoi ASF ne démarre pas correctement.
 
-
-
 ---
-
-
 
 ### ASF lance ma session client Steam pendant que je joue! / *Ce compte est connecté sur un autre PC*
 
@@ -594,11 +505,7 @@ Les deux causes du côté d’ASF sont en réalité très difficiles à contourn
 
 La seule solution appropriée à ce problème consiste à suspendre manuellement votre bot avec `pause` avant de commencer à jouer et à le reprendre avec `resume` une fois que vous avez terminé. Sinon, vous pouvez simplement ignorer le problème et agir comme si vous jouiez avec un client Steam hors ligne.
 
-
-
 ---
-
-
 
 ### `Déconnecté de Steam!` - Je ne parviens pas à établir la connexion avec les serveurs Steam.
 
@@ -610,39 +517,27 @@ Il est également possible que votre machine ne puisse pas établir de connexion
 
 Dans une situation très improbable d'avoir des serveurs incorrects en cache, par exemple en raison du déplacement du dossier ASF `config` d'une machine vers une autre machine située dans un pays totalement différent, suppression de `ASF. b` afin d'actualiser les serveurs Steam au prochain lancement peut aider. Très souvent, ce n'est pas nécessaire et ne doit pas être fait, car cette liste est automatiquement actualisée au premier lancement, ainsi que lorsque la connexion est établie - nous la mentionnons simplement comme un moyen de purger tout ce qui concerne la liste des serveurs Steam mis en cache par ASF.
 
-
-
 ---
-
-
 
 ### `Impossible de se connecter à Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
 
 Comme indiqué ci-dessus, mais cette fois le serveur avec lequel vous vous êtes connecté est explicitement indisponible. Habituellement se produit pendant la fenêtre de maintenance de Steam, il n'y a rien que vous pouvez faire à ce sujet, ASF réessaiera automatiquement avec un autre serveur jusqu'à ce que l'on accepte sa demande. Elle ne devrait pas durer plus d'une heure maximum.
 
-
-
 ---
-
-
 
 ### `Impossible d'obtenir des informations sur les badges, j'essaierai plus tard!`
 
-Généralement, cela signifie que vous utilisez le code PIN parent Steam pour accéder à votre compte, mais vous avez oublié de le mettre dans la configuration ASF. Vous devez mettre un code PIN valide dans la propriété de configuration de bot `SteamParentalCode` Dans le cas contraire, ASF ne pourra pas accéder à la plupart du contenu web, donc ne pourra pas fonctionner correctement. Rendez-vous sur **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour en savoir plus sur le `SteamParentalCode`.
+Généralement, cela signifie que vous utilisez le code PIN parent Steam pour accéder à votre compte, mais vous avez oublié de le mettre dans la configuration ASF. Vous devez mettre un code PIN valide dans la propriété de configuration de bot `SteamParentalCode` Dans le cas contraire, ASF ne pourra pas accéder à la plupart du contenu web, donc ne pourra pas fonctionner correctement. Rendez-vous vers la configuration **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour en savoir plus sur `SteamParentalCode`.
 
 D'autres raisons incluent le problème temporaire de Steam, un problème de réseau ou autres. Si le problème ne se résout pas après plusieurs heures et que vous êtes certain d'avoir configuré ASF correctement, n'hésitez pas à nous le faire savoir.
 
-
-
 ---
-
-
 
 ### ASF échoue avec la requête `échouée après 5 essais` erreurs!
 
-Généralement, cela signifie que vous utilisez le code PIN parent Steam pour accéder à votre compte, mais vous avez oublié de le mettre dans la configuration ASF. Vous devez mettre un code PIN valide dans la propriété de configuration de bot `SteamParentalCode` Dans le cas contraire, ASF ne pourra pas accéder à la plupart du contenu web, donc ne pourra pas fonctionner correctement. Rendez-vous sur **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour en savoir plus sur le `SteamParentalCode`.
+Généralement, cela signifie que vous utilisez le code PIN parent Steam pour accéder à votre compte, mais vous avez oublié de le mettre dans la configuration ASF. Vous devez mettre un code PIN valide dans la propriété de configuration de bot `SteamParentalCode` Dans le cas contraire, ASF ne pourra pas accéder à la plupart du contenu web, donc ne pourra pas fonctionner correctement. Rendez-vous vers la configuration **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour en savoir plus sur `SteamParentalCode`.
 
-Si le code PIN du parent n'est pas la raison, alors c'est une erreur la plus fréquente, et vous devriez vous y habituer, cela signifie simplement qu'ASF a envoyé une demande à Steam Network et n'a pas obtenu de réponse valide, 5 fois de suite. Cela signifie généralement que Steam est en panne, ou en maintenance. ASF en est conscient et vous ne devez pas vous en inquiéter, à moins que cela ne se produise plusieurs heures à la fois et que les autres utilisateurs ne rencontrent pas de tels problèmes. 
+Si le code PIN du parent n'est pas la raison, alors c'est une erreur la plus fréquente, et vous devriez vous y habituer, cela signifie simplement qu'ASF a envoyé une demande à Steam Network et n'a pas obtenu de réponse valide, 5 fois de suite. Cela signifie généralement que Steam est en panne, ou en maintenance. ASF en est conscient et vous ne devez pas vous en inquiéter, à moins que cela ne se produise plusieurs heures à la fois et que les autres utilisateurs ne rencontrent pas de tels problèmes.
 
 Comment vérifier si Steam est en panne? **[Steam Status](https://steamstat.us)** is an excellent source of checking if Steam **should be** up, if you notice errors, especially related to Community or Web API, then Steam is having difficulties. Vous voudrez peut-être laisser ASF seul et le laisser faire son travail après un court laps de temps d’arrêt, ou quittez et attendez vous-même.
 
@@ -654,43 +549,32 @@ Il n'y a pas de "règle d'or" qui fonctionne pour tout le monde, parce que les b
 
 Si rien n'aide et que vous n'avez aucune idée de ce qui est cassé, vous pouvez toujours activer le mode `Debug` et voir dans le journal ASF pourquoi exactement les requêtes échouent. Par exemple :
 
-
-
 ```text
 InternalRequest() HEAD https://steamcommunity.com/my/edit/settings
 InternalRequest() <- HEAD https://steamcommunity.com/my/edit/settings
 ```
 
-
 Voir ce code `interdit`? Cela signifie que vous avez été temporairement banni pour un nombre excessif de requêtes, parce que vous n'avez pas encore modifié `WebLimiterDelay` correctement (en supposant que vous obtenez le même code d'erreur pour toutes les autres requêtes). Il peut y avoir d'autres raisons listées là-bas, telles que `InternalServerError`, `ServiceUnavailable` et des timeouts qui indiquent la maintenance/les problèmes de Steam . Vous pouvez toujours essayer de visiter vous-même le lien mentionné par ASF et vérifier si cela fonctionne. Sinon, vous saurez pourquoi ASF ne peut pas y accéder. Si c'est le cas, et que la même erreur ne disparaît pas après un jour ou deux, il peut être utile d'enquêter et de signaler.
 
 Avant de le faire, vous devez **vous assurer que l’erreur vaut la peine d’être signalée**. Si cela est mentionné dans cette FAQ, comme un problème lié au trading, alors c'est fini. S'il s'agit d'un problème temporaire qui s'est produit une ou deux fois, en particulier lorsque votre réseau était instable ou que Steam était en panne, le problème est résolu. Toutefois, si vous pouviez reproduire votre problème plusieurs fois de suite, pendant 2 jours, redémarrez ASF et votre machine au cours du processus et assurez-vous qu'il n'y a aucune entrée de FAQ dans cette section pour aider à le résoudre. Demander à propos de ce problème.
 
-
-
 ---
-
-
 
 ### ASF semble se figer et n'imprime rien sur la console tant que je n'ai pas appuyé sur une touche!
 
-Vous utilisez probablement Windows et le mode QuickEdit de votre console est activé. Reportez-vous à **[cette](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** question sur StackOverflow pour obtenir des explications techniques. Vous devez désactiver le mode QuickEdit en cliquant avec le bouton droit de la souris sur la fenêtre de la console ASF, en ouvrant les propriétés et en décochant la case appropriée.
-
-
+Vous utilisez probablement Windows et le mode QuickEdit de votre console est activé. Reportez-vous à **[cette question](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** sur StackOverflow pour une explication technique. Vous devez désactiver le mode QuickEdit en cliquant avec le bouton droit de la souris sur la fenêtre de la console ASF, en ouvrant les propriétés et en décochant la case appropriée.
 
 ---
-
-
 
 ### ASF ne peut accepter ou envoyer de trades!
 
 Ce qui est évident en premier - les nouveaux comptes commencent de manière limitée. Tant que vous n'avez pas déverrouillé le compte en chargeant son portefeuille ou en dépensant $5 dans le magasin, ASF ne peut accepter ni envoyer de transactions via ce compte. Dans ce cas, ASF indiquera que l'inventaire semble vide, car chaque carte qu'il contient est non échangeable.
 
-Ensuite, si vous n'utilisez pas **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, il est possible qu'ASF ait effectivement accepté / envoyé un échange, mais vous devez le confirmer via votre adresse électronique. De même, si vous utilisez 2FA classique, vous devez confirmer le commerce via votre authentificateur. Les confirmations sont **obligatoires** maintenant. Si vous ne souhaitez pas les accepter par vous-même, envisagez d'importer votre authentificateur dans ASF 2FA.
+Ensuite, si vous n'utilisez pas **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, il est possible qu'ASF accepte ou envoie des échanges, mais vous devez le confirmer par e-mail. De même, si vous utilisez 2FA classique, vous devez confirmer le commerce via votre authentificateur. Les confirmations sont **obligatoires** maintenant. Si vous ne souhaitez pas les accepter par vous-même, envisagez d'importer votre authentificateur dans ASF 2FA.
 
 Notez également que vous ne pouvez échanger qu'avec vos amis et les personnes ayant un lien commercial connu. Si vous essayez d'initier un échange *Bot -> Master* comme `butin`, alors vous devez avoir soit votre bot sur votre liste d'amis, soit votre `SteamTradeToken` déclaré dans la configuration du Bot. Assurez-vous que le jeton est valide - sinon, vous ne serez pas en mesure d'envoyer une transaction.
 
-Enfin, rappelez-vous que les verrous commerciaux des nouveaux appareils sont verrouillés pendant 7 jours. Si vous venez d'ajouter votre compte à ASF, attendez au moins 7 jours. Tout devrait fonctionner après cette période. Cette limitation inclut ** les deux **accepter **et** envoyer les échanges. Cela ne déclenche pas toujours, et il y a des gens qui peuvent envoyer et accepter des transactions instantanément. La majorité des personnes sont toutefois affectées et le verrouillage ** se produira **, même si vous pouvez envoyer et accepter des transactions via votre client Steam sur le même ordinateur. Attendez patiemment, vous ne pouvez rien faire pour accélérer les choses. De même, vous pouvez obtenir des verrous similaires pour supprimer/modifier divers paramètres liés à la sécurité Steam, tels que 2FA, SteamGuard, mot de passe, e-mail et autres. En général, vérifiez si vous pouvez envoyer une transaction depuis ce compte vous-même, si oui, il est très probable que c'est un verrou classique de 7 jours à partir du nouvel appareil.
+Enfin, rappelez-vous que les verrous commerciaux des nouveaux appareils sont verrouillés pendant 7 jours. Si vous venez d'ajouter votre compte à ASF, attendez au moins 7 jours. Tout devrait fonctionner après cette période. That limitation includes **both** accepting **and** sending trades. Cela ne déclenche pas toujours, et il y a des gens qui peuvent envoyer et accepter des transactions instantanément. La majorité des personnes sont toutefois affectées et le verrouillage ** se produira **, même si vous pouvez envoyer et accepter des transactions via votre client Steam sur le même ordinateur. Attendez patiemment, vous ne pouvez rien faire pour accélérer les choses. De même, vous pouvez obtenir des verrous similaires pour supprimer/modifier divers paramètres liés à la sécurité Steam, tels que 2FA, SteamGuard, mot de passe, e-mail et autres. En général, vérifiez si vous pouvez envoyer une transaction depuis ce compte vous-même, si oui, il est très probable que c'est un verrou classique de 7 jours à partir du nouvel appareil.
 
 Enfin, n'oubliez pas qu'un compte ne peut avoir que 5 transactions en attente sur un autre. ASF ne pourra donc pas envoyer de transactions si vous en avez déjà 5 (ou plus) en attente. C’est rarement un problème, mais il convient également de le mentionner, en particulier si vous définissez ASF pour l’envoi automatique d’opérations, alors que vous n’utilisez pas ASF 2FA et que vous avez oublié de les confirmer.
 
@@ -698,11 +582,7 @@ Si rien ne vous aide, vous pouvez toujours activer le mode `Débogage` et vérif
 
 Dans tous les cas, ASF peut uniquement **essayer** d'envoyer une demande appropriée à Steam afin d'accepter / d'envoyer une transaction. Que Steam accepte ou non cette requête est hors de portée d'ASF, et ASF ne la fera pas fonctionner comme par magie. Il n'y a pas de bogue lié à cette fonctionnalité, et il n'y a rien à améliorer, car la logique se passe en dehors d'ASF. Par conséquent, ne demandez pas de matériel de réparation qui ne soit pas cassé, et ne demandez pas non plus pourquoi ASF ne peut accepter ou envoyer de transactions - ** je ne sais pas et ASF ne le sait pas non plus **. Soit faites-le traiter, soit faites-vous réparer, si vous savez mieux.
 
-
-
 ---
-
-
 
 ### Pourquoi dois-je mettre le code 2FA / Steam Guard à chaque connexion? / *Removed expired login key*
 
@@ -712,11 +592,7 @@ You could remove `BotName.db` and `BotName.bin` (if available) of affected accou
 
 Comme note latérale, vous pouvez également désactiver les clés de connexion avec la propriété de configuration `UseLoginKeys` définie à `false`, mais cela ne résoudra pas le problème, seulement sauter l'échec de la clé de connexion initiale. ASF est déjà conscient du problème expliqué ici et fera de son mieux pour ne pas utiliser de clés de connexion si elle peut se garantir tous les identifiants de connexion, donc il n’est pas nécessaire de modifier manuellement `UseLoginKeys` si vous pouvez fournir toutes les informations de connexion avec ASF 2FA.
 
-
-
 ---
-
-
 
 ### Je reçois une erreur: *Impossible de se connecter à Steam: `InvalidPassword` ou `RateLimitExceeded`*
 
@@ -739,32 +615,18 @@ N'oubliez pas qu'ASF dispose de son propre système intégré pour réagir en co
 
 Enfin, comme pour toute demande Steam - ASF ne peut que **essayer** de se connecter, en utilisant les informations d'identification fournies. Que cette demande aboutisse ou non est hors du champ d'application et de la logique d'ASF - il n'y a pas de bogue, et rien ne peut être corrigé ni amélioré à cet égard.
 
-
-
 ---
 
-
-
 ### Je ne peux pas saisir les informations de connexion que ASF demande
-
-
 ### `System.InvalidOperationException: Impossible de lire les clés quand l'application n'a pas de console ou quand l'entrée de la console a été redirigée`
-
-
 ### `System.IO.IOException: Erreur d'entrée/sortie`
-
-
 ### `L'entrée RequestInput() est invalide !`
 
 Si cette erreur s'est produite pendant l'entrée ASF (par ex. vous pouvez voir `GetUserInput()` dans la stacktrace) alors elle est causée par votre environnement qui interdit à ASF de lire l'entrée standard de votre console. Cela peut se produire pour de nombreuses raisons, mais la plus courante est que vous exécutiez ASF dans le mauvais environnement (e.g. en `systčme`, `nohup` ou `&` arrière-plan au lieu d'e. . `écran` sur Linux). Si ASF ne peut pas accéder à son entrée standard, vous verrez alors cette erreur enregistrée et l'incapacité d'ASF à utiliser vos informations pendant l'exécution.
 
 Normalement, vous devriez corriger le problème ci-dessus, c'est-à-dire autoriser ASF à accéder à l'entrée standard afin que vous puissiez fournir les détails. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. Cela dira à ASF de ne jamais demander la saisie de l’utilisateur en aucune circonstance, vous permettant d’exécuter ASF en toute sécurité dans des environnements sans entrée. Vous pouvez répondre aux demandes d'entrées sélectionnées par d'autres moyens dans ce mode, par exemple dans ASF-ui.
 
-
-
 ---
-
-
 
 ### `System.Net.Http.WinHttpException: A security error occurred`
 
@@ -776,36 +638,24 @@ La solution évidente consiste à régler correctement la date sur votre machine
 
 Si vous vous êtes assuré que la date sur votre machine est appropriée et que l'erreur ne veut pas disparaître, Les certificats SSL dont votre système de confiance pourrait être obsolète ou non valide. Dans ce cas, vous devez vous assurer que votre ordinateur peut établir des connexions sécurisées, par exemple en vérifiant si vous pouvez accéder à `https://github.com` avec le navigateur de votre choix ou à un outil CLI tel que `curl`. Si vous confirmez que cela fonctionne correctement, n'hésitez pas à nous demander de l'aide.
 
-
-
 ---
-
-
 
 ### `System.Threading.Tasks.TaskCanceledException: A task was canceled`
 
 Cet avertissement signifie que Steam n'a pas répondu à la demande ASF dans le temps imparti. Généralement, cela est causé par le hoquet de réseau Steam et n'affecte en rien ASF. Dans d'autres cas, c'est la même chose que la requête échoue après 5 tentatives. Signaler ce problème n'a aucun sens la plupart du temps, car nous ne pouvons pas forcer Steam à répondre à nos demandes.
 
-
-
 ---
-
-
 
 ### `Le type initialiseur pour 'System.Security.Cryptography.CngKeyLite' a lancé une exception`
 
 Ce problème est presque exclusivement causé par le service Windows désactivé/arrêté `CNG Key Isolation` service Windows, qui fournit des fonctionnalités de cryptographie de base pour ASF, sans lesquelles le programme ne peut pas être exécuté. You can fix this issue by launching `services.msc` and ensuring that `CNG Key Isolation` Windows service doesn't have disabled startup and is currently running.
 
-
-
 ---
-
-
 
 ### ASF est détecté comme un malware par mon antivirus! Que se passe-t-il ?
 
 ** Assurez-vous d'avoir téléchargé ASF à partir d'une source approuvée**. La seule source officielle et fiable est **[ASF publie](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page sur GitHub (et c'est également la source des mises à jour automatiques ASF). **toute autre source n'est pas approuvée par définition et peut contenir des logiciels malveillants ajoutés par d'autres personnes** - vous ne devriez pas faire confiance à un autre emplacement de téléchargement, assurez-vous que votre ASF vient toujours de nous.
 
-Si vous confirmez qu'ASF est téléchargé à partir d'une source approuvée, il s'agit très probablement d'un faux positif. Cela **s'est produit dans le passé**, **se produit actuellement** et **se produira dans le futur**. Si vous êtes préoccupé par la sécurité lors de l'utilisation d'ASF, je vous suggère d'analyser ce dernier avec différents outils de détection, par exemple via **[VirusTotal](https://www.virustotal.com)** (ou tout autre service Web de votre choix).
+Si vous confirmez qu'ASF est téléchargé à partir d'une source approuvée, il s'agit très probablement d'un faux positif. Ce **s'est produit dans le passé**, **se passe maintenant**, et **se produira dans le futur**. Si vous êtes préoccupé par la sécurité lors de l'utilisation d'ASF, je vous suggère d'analyser ce dernier avec différents outils de détection, par exemple via **[VirusTotal](https://www.virustotal.com)** (ou tout autre service Web de votre choix).
 
 Si le AV que vous utilisez détecte faussement ASF en tant que programme malveillant, alors ** il est judicieux de renvoyer cet exemple de fichier aux développeurs de votre système audiovisuel afin qu'ils puissent l'analyser et améliorer leur moteur de détection **, aussi clairement que cela ne fonctionne pas aussi bien que vous le pensez. Il n’ya pas de problème dans le code ASF, et il n’y a rien non plus à résoudre pour nous, puisque nous ne distribuons pas de logiciels malveillants au départ, il n’a donc aucun sens de nous signaler ces faux positifs. Nous vous recommandons vivement d’envoyer un échantillon ASF pour une analyse plus approfondie, comme indiqué ci-dessus, mais si vous ne voulez pas vous en soucier, vous pouvez toujours ajouter ASF à une sorte d’exception AV, désactivez votre AV ou utilisez-en simplement un autre. Malheureusement, nous sommes habitués à ce que les antivirus soient stupides, car certains détectent de temps à autre ASF comme un virus, qui dure généralement très peu de temps et qui est rapidement corrigé par les développeurs, mais comme nous l’avons souligné plus haut - ** il est arrivé **, ** arrive ** et ** se produira ** tout le temps. ASF n'inclut pas de code malveillant, vous pouvez le réviser et même le compiler vous-même à la source. Nous ne sommes pas des hackers pour obscurcir le code ASF afin de cacher les heuristiques AV et les faux positifs, alors n'attendez pas de nous pour réparer ce qui n'est pas cassé - il n'y a pas de "virus" à réparer.

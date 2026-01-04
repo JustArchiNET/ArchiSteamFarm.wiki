@@ -214,7 +214,7 @@ Muista, että kortit pudota hintaa, kun pelaa useita pelejä on lähellä nolla 
 
 ### Voinko saada VAC kiellon tämän käyttämisestä?
 
-Ei, se ei ole mahdollista, koska ASF (toisin kuin jotkut muut työkalut, kuten Idle Master tai SAM) ei häiritse millään tavalla höyryasiakkaan tai sen prosesseja. On fyysisesti mahdotonta saada VAC kielto käyttää ASF, jopa pelaamisen aikana suojatuilla palvelimilla, kun ASF on käynnissä - tämä johtuu siitä, että **ASF ei edes vaadi Steam-asiakkaan asentamista kaikkiin** toimiakseen oikein. ASF on yksi harvoista viljelyohjelmista, jotka voivat tällä hetkellä taata VAC-vapauden.
+Ei, se ei ole mahdollista, koska ASF (toisin kuin jotkut muut työkalut, kuten Idle Master, SGI tai SAM ei millään tavalla puutu höyryasiakkaaseen eikä sen prosesseihin. On fyysisesti mahdotonta saada VAC kielto käyttää ASF, jopa pelaamisen aikana suojatuilla palvelimilla, kun ASF on käynnissä - tämä johtuu siitä, että **ASF ei edes vaadi Steam-asiakkaan asentamista kaikkiin** toimiakseen oikein. ASF on yksi harvoista viljelyohjelmista, jotka voivat tällä hetkellä taata VAC-vapauden.
 
 ---
 
@@ -234,7 +234,7 @@ Jos kysyt, onko ASF turvallinen ohjelmistona, mikä tarkoittaa, että se ei aihe
 
 Koodimme on avoin lähdekoodi, ja hajautetut binaarit on aina koottu **[julkisesti saatavilla olevista lähteistä](https://en.wikipedia.org/wiki/Open-source_software)** **[automatisoiduista ja luotetuista jatkuvan integraation järjestelmistä](https://en.wikipedia.org/wiki/Build_automation)**, eikä edes kehittäjät itse. Jokainen rakennus on toistettavissa seuraamalla meidän build skriptiä ja johtaa täsmälleen samaan, **[deterministinen](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binääri) koodi. Jos et jostain syystä luota meidän rakennuksiin, voit aina koota ja käyttää ASF lähteestä, sisältäen kaikki kirjastot, joita ASF käyttää (kuten SteamKit2), jotka ovat myös avoimia.
 
-Loppujen lopuksi se on kuitenkin aina luottamuksellinen asia sovelluksesi kehittäjille/kehittäjille, joten sinun pitäisi itse päättää, pitäisikö ASF turvallista vai ei, mahdollisesti tukemalla päätöstäsi edellä mainituilla teknisillä perusteilla. Älä sokeasti usko jotain vain koska sanoin niin - tarkista itse, koska se on ainoa tapa tehdä varma.
+Loppujen lopuksi se on kuitenkin aina luottamuksellinen asia sovelluksesi kehittäjille/kehittäjille, joten sinun pitäisi itse päättää, pitäisikö ASF turvallista vai ei, mahdollisesti tukemalla päätöstäsi edellä mainituilla teknisillä perusteilla. Älä sokeasti usko jotain vain koska me sanoimme niin - tarkista itse, koska se on ainoa tapa tehdä varma.
 
 ---
 
@@ -253,7 +253,7 @@ Emme muokkaa tai automatisoi tilausmarkkinaprosessia, jos tilauksen markkinapaik
 
 > Venttiili voi peruuttaa tilisi tai minkä tahansa tietyn tilauksen milloin tahansa siinä tapauksessa, että (a) Venttiili lakkaa tarjoamasta tällaisia tilauksia samalla tavalla sijaitseville Tilaajille yleensä, tai (b) rikkot tämän sopimuksen ehtoja (mukaan lukien kaikki tilausehdot tai Käyttösäännöt).
 
-Näin ollen, kuten jokainen Steam-ohjelmisto, ASF ei ole Valenttiili valtuuttama enkä voi taata, että et joudu keskeyttämään, jos Venttiili yhtäkkiä päättää kieltävänsä tilit ASF:llä nyt. Tämä on erittäin epätodennäköistä, kun otetaan huomioon, että ASF:ää käytetään yli muutamassa miljoonassa Steam-tilissä. mutta silti mahdollisuus, riippumatta todellisesta todennäköisyydestä.
+Näin ollen, kuten jokainen Steam-ohjelmisto, ASF ei ole Valenttiili valtuuttama enkä voi taata, että et joudu keskeyttämään, jos Venttiili yhtäkkiä päättää kieltävänsä tilit ASF:llä nyt. Tämä on erittäin epätodennäköistä, kun otetaan huomioon, että ASF:ää käytetään yli muutamassa miljoonassa Steam-tilissä. koska sen ensimmäinen julkaisu, joka tapahtui yli 10 vuotta sitten - mutta silti mahdollisuus, riippumatta todellisesta todennäköisyydestä.
 
 Erityisesti seuraavista syistä:
 > Kaikista tilauksista, sisällöstä ja palveluista, jotka eivät ole Valven valtuuttamia, Venttiili ei näytä tällaista kolmannen osapuolen sisältöä saatavilla Steamissä tai muiden lähteiden kautta. Venttiili ei vastaa tai vastaa tällaisesta kolmannen osapuolen sisällöstä. Jotkin kolmannen osapuolen sovellusohjelmistot ovat yritysten käytettävissä liiketoimintatarkoituksiin - kuitenkin, voit hankkia tällaisia ohjelmistoja vain Steamin kautta henkilökohtaiseen käyttöön.
@@ -292,7 +292,9 @@ Kolmas tapaus koski käyttäjää, jolla oli 120 + botin porttikieltoa **[Steam-
 
 > Hei XXX, Kiitos ottaa yhteyttä Steam-tukeen. Tätä ja muita tilejä käytettiin verkon infrastruktuurin tulvimiseen, mikä on Steamin verkkokäyttäytymisen vastaista. Tili on pysyvästi estetty ja Steam-tuki ei voi antaa lisätukea tässä asiassa.
 
-Tämä tapaus on hieman helpompi analysoida, koska käyttäjän antamat tarkemmat tiedot. Ilmeisesti käyttäjä käytti **hyvin vanhentunutta ASF-versiota** , joka sisälsi vian, joka aiheutti ASF:n lähettämään liikaa pyyntöjä Steam-palvelimille. Itse bugia ei ollut olemassa ensin, mutta se oli aktivoitu Steam-murtomuutoksen vuoksi, joka korjattiin tulevassa versiossa. **ASF on tuettu vain [viimeisin vakaa versio](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) julkaistiin GitHub**. Ohjelmisto on kirjoittanut ihmiset, ja ihmiset yleensä tehdä virheitä. Jos virhe on maailmanlaajuinen soveltamisala, se on nopeasti korjataan ylös ja julkaistaan kaikille käyttäjille kuin bugfix. Venttiili ei yhtäkkiä estä yli miljoona ASF:n käyttäjää virheeni vuoksi, ilmeisistä syistä. Jos kuitenkin tarkoituksellisesti luovut ajantasaisen ASF:n käytöstä, sitten määritelmän mukaan olet hyvin pieni vähemmistö käyttäjistä, jotka ovat **alttiina tällaisille** tapahtumille johtuen **ei tukea**, koska kukaan ei tarkkaile vanhentuneen ASF:n versiota, kukaan ei korjaa sitä eikä kukaan varmista, että et saa suoraa kieltoa käynnistämällä sen. **Ole hyvä ja käytä ajan tasalla olevaa**, paitsi ASF , myös kaikki muut sovellukset .
+Tämä tapaus on hieman helpompi analysoida, koska käyttäjän antamat tarkemmat tiedot. Ilmeisesti käyttäjä käytti **hyvin vanhentunutta ASF-versiota** , joka sisälsi vian, joka aiheutti ASF:n lähettämään liikaa pyyntöjä Steam-palvelimille. Itse bugia ei ollut olemassa ensin, mutta se oli aktivoitu Steam-murtomuutoksen vuoksi, joka korjattiin tulevassa versiossa. **ASF on tuettu vain [viimeisin vakaa versio](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) julkaistiin GitHub**.
+
+Et voi olettaa, että jokin vanhentunut ASF versio toimii samalla tavalla kuin se käytetään ikuisesti, varsinkin koska Steam muuttuu jatkuvasti riippumatta pidät siitä tai et. Jos tällaista tapahtuu maailmanlaajuisesti, se on nopeasti korjataan ylös ja vapautetaan kaikille käyttäjille kuin bugfix. Venttiili ei yhtäkkiä estä yli miljoona ASF-käyttäjää meidän tai heidän virheensä vuoksi, ilmeisistä syistä. Jos kuitenkin tarkoituksellisesti luovut ajantasaisen ASF:n käytöstä, sitten määritelmän mukaan olet hyvin pieni vähemmistö käyttäjistä, jotka ovat **alttiina tällaisille** tapahtumille johtuen **ei tukea**, koska kukaan ei tarkkaile vanhentuneen ASF:n versiota, kukaan ei korjaa sitä eikä kukaan varmista, että et saa suoraa kieltoa käynnistämällä sen. **Ole hyvä ja käytä ajan tasalla olevaa**, paitsi ASF , myös kaikki muut sovellukset .
 
 Viimeisin tapaus tapahtui noin kesäkuussa 2021 käyttäjän mukaan:
 
@@ -304,7 +306,7 @@ On vaikea sanoa, oliko samanaikaisten tilien kasvu verkossa ollut suora syy kiel
 
 Kaikilla edellä mainituilla tapahtumilla on yksi yhteinen asia - ASF on vain työkalu ja se on **sinun** päätös miten aiot hyödyntää sitä. Et saa porttikieltoa ASF:n suoraan, mutta **kuinka** käytät sitä. Se voi olla apuväline maanviljely vain yhden tilin, tai massiivinen viljelyverkosto on tehty tuhansista botteja. Joka tapauksessa en tarjoa oikeudellista neuvontaa, ja sinun pitäisi päättää itse ASF käyttö ensin. En piilota mitään tietoa, joka voisi auttaa sinua, esim. se, että ASF sai joitakin ihmisiä kiellettyä (ja missä yhteydessä), koska minulla ei ole mitään syytä - se on sinun valintasi, mitä haluat tehdä kyseisen tiedon.
 
-Jos kysyt minulta - käytä tervettä järkeä, vältä enemmän botteja kuin meidän suositus, älä lähetä satoja kauppoja samaan aikaan, käytä aina ajan tasalla olevaa ASF versiota ja _pitäisi_ olla hieno. Jokainen tällainen tapaus **jostain syystä** aina sattui ihmisille, jotka ovat laiminlyöneet suosituksemme ja päättäneet, että he tietävät meitä paremmin, kuinka monta bottia he voivat juosta. Olipa kyseessä vain sattuma tai jokin todellinen tekijä, se on sinun päätettävissäsi. En tarjoa mitään oikeudellista neuvontaa, vain antaa sinulle ajatuksiani, että voit löytää hyödyllisiä, tai jättää ne kokonaan huomiotta ja toimia vain edellä mainittuihin seikkoihin liittyen.
+Jos kysyt minulta - käytä tervettä järkeä, vältä enemmän botteja kuin meidän suositus, älä lähetä satoja kauppoja samaan aikaan, käytä aina ajan tasalla olevaa ASF versiota ja _pitäisi_ olla hieno. Jokainen yksittäinen tapaus tällaista **jostain syystä** aina tapahtunut ihmisille, jotka ovat laiminlyöneet meidän suosituksia, parhaat käytännöt ja ehdotukset uskovat, että he tietävät meitä paremmin. . kuinka monta bottia he voivat juosta. Olipa kyseessä vain sattuma tai jokin todellinen tekijä, se on sinun päätettävissäsi. Emme tarjoa mitään oikeudellista neuvontaa, vain antaa sinulle ajatuksia, jotka voit löytää hyödyllisiä, tai jättää ne kokonaan huomiotta ja toimia vain edellä mainittuihin seikkoihin liittyen.
 
 ---
 
@@ -354,7 +356,7 @@ ASF on konsolisovellus, ei ole pienennettävää ikkunaa, koska käyttöjärjest
 
 ### Säilyttääkö ASF:n käyttö kelpoisuuden saada tehostepakkauksia?
 
-**Kyllä.** ASF käyttää samaa menetelmää kirjautuakseen Steam-verkkoon kuin virallinen asiakas, Näin ollen se säilyttää myös kyvyn saada tehostepakkauksia tileille, joita käytetään ASF:ssä. Lisäksi tämän kyvyn säilyttäminen ei vaadi edes kirjautumista Steam-yhteisöön, joten voit turvallisesti käyttää `OnlineStatus` `Offline` -asetusta jos haluat.
+**Kyllä**. ASF käyttää samaa menetelmää kirjautuakseen Steam-verkkoon kuin virallinen asiakas, Näin ollen se säilyttää myös kyvyn saada tehostepakkauksia tileille, joita käytetään ASF:ssä. Lisäksi tämän kyvyn säilyttäminen ei vaadi edes kirjautumista Steam-yhteisöön, joten voit turvallisesti käyttää `OnlineStatus` `Offline` -asetusta jos haluat.
 
 ---
 

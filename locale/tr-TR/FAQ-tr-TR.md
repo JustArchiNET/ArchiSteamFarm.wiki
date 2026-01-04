@@ -214,7 +214,7 @@ Keep in mind that cards drop rate when playing multiple games is close to zero a
 
 ### Bunu kullandığım için VAC ban yiyebilir miyim?
 
-No, it's not possible because ASF (unlike some other tools, such as Idle Master or SAM) does not interfere in any way with steam client nor its processes. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF, şu anda VAC'den arınmış olmayı garanti edebilen sayılı tarım programlarından biridir.
+No, it's not possible because ASF (unlike some other tools, such as Idle Master, SGI or SAM) does not interfere in any way with steam client nor its processes. ASF çalışırken güvenli sunucularda oynarken bile ASF kullanımı nedeniyle VAC yasağı almak fiziksel olarak imkansızdır; bunun nedeni **ASF, Steam İstemcisinin kurulmasını bile gerektirmez** düzgün çalışması için. ASF, şu anda VAC'den arınmış olmayı garanti edebilen sayılı tarım programlarından biridir.
 
 ---
 
@@ -234,7 +234,7 @@ ASF'nin bir yazılım olarak güvenli olup olmadığını sorarsanız, yani bilg
 
 Kodumuz açık kaynaktır ve dağıtılmış ikili dosyalar her zaman şuradan derlenir: [**halka açık kaynaklar**](https://en.wikipedia.org/wiki/Open-source\_software) ile [**otomatik ve güvenilir sürekli entegrasyon sistemleri**](https://en.wikipedia.org/wiki/Build\_automation)ve geliştiricilerin kendileri bile değil. Her yapı, derleme komut dosyamız izlenerek tekrarlanabilir ve tamamen aynı sonuçla sonuçlanır, [**deterministik**](https://en.wikipedia.org/wiki/Deterministic\_system) IL (ikili) kod. Herhangi bir nedenle yapılarımıza güvenmiyorsanız, ASF'nin kullandığı tüm kitaplıklar (SteamKit2 gibi) dahil olmak üzere, ASF'yi her zaman kaynaktan derleyebilir ve kullanabilirsiniz; bunlar da açık kaynaklıdır.
 
-Ancak sonuçta bu her zaman uygulamanızın geliştiricisi/geliştiricileri için bir güven meselesidir, bu nedenle ASF'nin güvenli olup olmadığına kendiniz karar vermelisiniz; kararınızı yukarıda belirtilen teknik argümanlarla destekleyebilirsiniz. Bir şeye sırf ben öyle dedim diye körü körüne inanmayın; kendinizi kontrol edin, çünkü emin olmanın tek yolu budur.
+Ancak sonuçta bu her zaman uygulamanızın geliştiricisi/geliştiricileri için bir güven meselesidir, bu nedenle ASF'nin güvenli olup olmadığına kendiniz karar vermelisiniz; kararınızı yukarıda belirtilen teknik argümanlarla destekleyebilirsiniz. Do not blindly believe something only because we said so - check yourself, as that's the only way to make sure.
 
 ---
 
@@ -253,7 +253,7 @@ Abonelik pazaryerinden Steam topluluk pazarını veya buhar mağazasını anlıy
 
 > Valve, (a) Valve'in bu tür Abonelikleri genel olarak benzer konumdaki Abonelere sağlamayı bırakması veya (b) bu ​​Sözleşmenin herhangi bir şartını (herhangi bir Abonelik Koşulları veya Kullanım Kuralları).
 
-Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, but still a possibility, regardless of actual probability.
+Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, since its first release that happened over 10 years ago - but still a possibility, regardless of actual probability.
 
 Özellikle Çünkü:
 > Valve tarafından yazılmayan tüm Abonelikler, İçerikler ve Hizmetler ile ilgili olarak Valve, Steam'de veya diğer kaynaklarda mevcut olan bu tür üçüncü taraf içeriklerini taramaz. Valve bu tür üçüncü taraf içeriklerine ilişkin hiçbir sorumluluk veya yükümlülük kabul etmez. Bazı üçüncü taraf uygulama yazılımları işletmeler tarafından ticari amaçlarla kullanılabilir; ancak bu tür yazılımları yalnızca özel kişisel kullanım için Steam aracılığıyla edinebilirsiniz.
@@ -292,7 +292,9 @@ Bu vakanın analiz edilmesi bir kez daha çok zor çünkü Steam desteğinden ge
 
 > Merhaba XXX, Steam Destek ile iletişime geçtiğiniz için teşekkür ederiz. Bu ve diğer hesaplar, Steam'in çevrimiçi davranışını ihlal eden ağ altyapımızı sular altında bırakmak için kullanıldı. Hesap kalıcı olarak engellendi ve Steam Destek bu konuda ek destek sağlayamıyor.
 
-Kullanıcı tarafından sağlanan ekstra ayrıntılar nedeniyle bu durumun analiz edilmesi biraz daha kolaydır. Görünüşe göre kullanıcı kullanıyordu **çok eski bir ASF sürümü** Bu, ASF'nin Steam sunucularına aşırı sayıda istek göndermesine neden olan bir hatayı içeriyordu. Hatanın kendisi ilk başta mevcut değildi ancak gelecek sürümde düzeltilen Steam'deki değişiklik nedeniyle etkinleştirildi. **ASF yalnızca şu durumlarda desteklenir: [en son kararlı sürüm](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) GitHub'da yayınlandı**. Yazılım insanlar tarafından yazılır ve insanlar hata yapma eğilimindedir. Hatanın küresel bir kapsamı varsa, hızla düzeltiliyor ve hata düzeltmesi olarak tüm kullanıcılara yayınlanıyor. Valve, bariz sebeplerden ötürü benim hatam yüzünden bir milyondan fazla ASF kullanıcısını aniden yasaklamayacaktır. Ancak, güncel ASF'yi kullanmaktan kasıtlı olarak vazgeçerseniz, o zaman tanım gereği, çok küçük bir kullanıcı azınlığı içindesiniz demektir. **bu gibi olaylara maruz** dolayı **destek yok**, ASF'nin eski sürümünü denetleyen, düzelten kimse olmadığı ve onu başlatarak doğrudan yasaklanmayacağınızı garanti eden kimse olmadığı için. **Lütfen güncel yazılımı kullanın**, yalnızca ASF'yi değil, diğer tüm uygulamaları da destekler.
+Kullanıcı tarafından sağlanan ekstra ayrıntılar nedeniyle bu durumun analiz edilmesi biraz daha kolaydır. Görünüşe göre kullanıcı kullanıyordu **çok eski bir ASF sürümü** Bu, ASF'nin Steam sunucularına aşırı sayıda istek göndermesine neden olan bir hatayı içeriyordu. Hatanın kendisi ilk başta mevcut değildi ancak gelecek sürümde düzeltilen Steam'deki değişiklik nedeniyle etkinleştirildi. **ASF yalnızca şu durumlarda desteklenir: [en son kararlı sürüm](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) GitHub'da yayınlandı**.
+
+You can't assume that some outdated ASF version will work the same as it used to work forever, especially because Steam is constantly changing regardless whether you like it or not. If such thing happens globally, it's quickly being patched up and released to all users as a bugfix. Valve won't suddenly ban over a million of ASF users due to our or their mistake, for obvious reasons. Ancak, güncel ASF'yi kullanmaktan kasıtlı olarak vazgeçerseniz, o zaman tanım gereği, çok küçük bir kullanıcı azınlığı içindesiniz demektir. **bu gibi olaylara maruz** dolayı **destek yok**, ASF'nin eski sürümünü denetleyen, düzelten kimse olmadığı ve onu başlatarak doğrudan yasaklanmayacağınızı garanti eden kimse olmadığı için. **Lütfen güncel yazılımı kullanın**, yalnızca ASF'yi değil, diğer tüm uygulamaları da destekler.
 
 Kullanıcıya göre en son vaka Haziran 2021 civarında meydana geldi:
 
@@ -304,13 +306,13 @@ Kullanıcıya göre en son vaka Haziran 2021 civarında meydana geldi:
 
 Yukarıdaki olayların hepsinin ortak bir yanı var: ASF yalnızca bir araçtır ve **senin** onu nasıl kullanacağınıza karar verin. ASF'yi doğrudan kullandığınız için yasaklanmazsınız, ancak **Nasıl** onu kullanıyorsun. Bu, yalnızca tek bir hesabın çiftçiliğine yardımcı bir araç olabileceği gibi binlerce bottan oluşan devasa bir çiftçilik ağı da olabilir. Her durumda, hukuki tavsiye vermiyorum ve ilk etapta ASF kullanımınıza kendiniz karar vermelisiniz. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
 
-Bana sorarsanız \- biraz sağduyunuzu kullanın, tavsiye ettiğimizden daha fazla bota sahip olmaktan kaçının, aynı anda yüzlerce işlem göndermeyin, her zaman güncel ASF sürümünü kullanın ve siz de *meli* iyi ol. Bu nitelikteki her bir olay **bir sebep** Bu her zaman önerimizi dikkate almayan ve kaç tane bot çalıştırabileceklerini bizden daha iyi bildiklerine karar veren insanların başına gelmiştir. Bunun sadece bir tesadüf mü yoksa gerçek bir faktör mü olduğuna karar vermek size kalmış. Herhangi bir hukuki tavsiye sunmuyorum, yalnızca faydalı bulabileceğiniz düşüncelerimi veriyorum veya bunları tamamen göz ardı edip yalnızca yukarıda bağlantılı gerçeklere dayanarak hareket ediyorum.
+Bana sorarsanız \- biraz sağduyunuzu kullanın, tavsiye ettiğimizden daha fazla bota sahip olmaktan kaçının, aynı anda yüzlerce işlem göndermeyin, her zaman güncel ASF sürümünü kullanın ve siz de *meli* iyi ol. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendations, best practices and suggestions, believing that they know better than us e.g. how many bots they can run. Bunun sadece bir tesadüf mü yoksa gerçek bir faktör mü olduğuna karar vermek size kalmış. We're not offering any legal advice, only giving you our thoughts that you can find useful, or disregard them entirely and operate only on facts linked above.
 
 ---
 
 ### ASF hangi gizlilik bilgilerini ifşa ediyor?
 
-Detaylı açıklamayı şurada bulabilirsiniz [**uzaktan iletişim**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication) bölüm. Gizliliğinize önem veriyorsanız bunu gözden geçirmelisiniz; ASF'de kullanılan hesapların neden Steam grubumuza katıldığını merak ediyorsanız. ASF hiçbir hassas bilgiyi toplamaz ve bunları üçüncü taraflarla paylaşmaz.
+You can find detailed explanation in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. Gizliliğinize önem veriyorsanız bunu gözden geçirmelisiniz; ASF'de kullanılan hesapların neden Steam grubumuza katıldığını merak ediyorsanız. ASF hiçbir hassas bilgiyi toplamaz ve bunları üçüncü taraflarla paylaşmaz.
 
 ---
 
@@ -320,13 +322,13 @@ Detaylı açıklamayı şurada bulabilirsiniz [**uzaktan iletişim**](https://gi
 
 ### 32 bit Windows gibi desteklenmeyen bir işletim sistemi kullanıyorum, yine de ASF'nin en son sürümünü kullanabilir miyim?
 
-Evet ve bu sürüm hiçbir şekilde desteklenmiyor değil, yalnızca resmi olarak oluşturulmadı. Çıkış yapmak [**uyumluluk**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility) genel varyant bölümü. ASF'nin işletim sistemine güçlü bir bağımlılığı yoktur ve 32 bit Windows içeren, çalışan bir .NET çalışma zamanı alabileceğiniz her yerde çalışabilir. `win-x86` Bizden işletim sistemine özel paket.
+Evet ve bu sürüm hiçbir şekilde desteklenmiyor değil, yalnızca resmi olarak oluşturulmadı. Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF'nin işletim sistemine güçlü bir bağımlılığı yoktur ve 32 bit Windows içeren, çalışan bir .NET çalışma zamanı alabileceğiniz her yerde çalışabilir. `win-x86` Bizden işletim sistemine özel paket.
 
 ---
 
 ### ASF harika\! Bağış yapabilir miyim?
 
-Evet, projemizden memnun kaldığınızı duyduğumuza çok sevindik\! Her başlığın altında çeşitli bağış olanakları bulabilirsiniz. [**serbest bırakmak**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) ve ayrıca [**ana sayfada**](https://github.com/JustArchiNET/ArchiSteamFarm). Genel para bağışlarına ek olarak Steam öğelerini de kabul ettiğimizi belirtmek güzel, yani eğer isterseniz ASF ile yetiştirdiğiniz kaplamaları, anahtarları veya kartların küçük bir kısmını bağışlamaktan hiçbir şey sizi alıkoyamaz. Cömertliğiniz için şimdiden teşekkür ederiz\! Thank you in advance for your generosity!
+Evet, projemizden memnun kaldığınızı duyduğumuza çok sevindik\! You can find various donation possibilities under every **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and also **[on the main page](https://github.com/JustArchiNET/ArchiSteamFarm)**. Genel para bağışlarına ek olarak Steam öğelerini de kabul ettiğimizi belirtmek güzel, yani eğer isterseniz ASF ile yetiştirdiğiniz kaplamaları, anahtarları veya kartların küçük bir kısmını bağışlamaktan hiçbir şey sizi alıkoyamaz. Cömertliğiniz için şimdiden teşekkür ederiz\! Thank you in advance for your generosity!
 
 ---
 
@@ -348,25 +350,25 @@ Kart yetiştirme modülü duraklatıldığında/devre dışı bırakıldığınd
 
 ### ASF tepsiye küçültülebilir mi?
 
-ASF bir konsol uygulamasıdır, simge durumuna küçültülecek bir pencere yoktur çünkü pencere sizin için işletim sisteminiz tarafından yaratılmıştır. Bununla birlikte, bunu yapabilen herhangi bir üçüncü taraf aracını kullanabilirsiniz; [**RBTray**](https://github.com/benbuck/rbtray) Windows için veya [**ekran**](https://linux.die.net/man/1/screen) Linux/macOS için. Bunlar sadece örnektir, benzer işlevlere sahip başka birçok uygulama vardır.
+ASF bir konsol uygulamasıdır, simge durumuna küçültülecek bir pencere yoktur çünkü pencere sizin için işletim sisteminiz tarafından yaratılmıştır. You can however use any third-party tool capable of doing so, such as **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[screen](https://linux.die.net/man/1/screen)** for Linux/macOS. Bunlar sadece örnektir, benzer işlevlere sahip başka birçok uygulama vardır.
 
 ---
 
 ### ASF'nin kullanılması destek paketleri almaya uygunluğu korur mu?
 
-**Hayır**. ASF'nin herhangi bir hizmetle bağlantısı yoktur ve bu tür iddiaların tümü yanlıştır. Steam hesabınız sizin mülkünüzdür ve hesabınızı dilediğiniz şekilde kullanabilirsiniz ancak Valve, [**resmi Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement) O:
+**Yes**. ASF'nin herhangi bir hizmetle bağlantısı yoktur ve bu tür iddiaların tümü yanlıştır. Steam hesabınız sizin mülkünüzdür ve hesabınızı dilediğiniz şekilde kullanabilirsiniz ancak Valve, [**resmi Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement) O:
 
 ---
 
 ### ASF ile iletişim kurmanın bir yolu var mı?
 
-Evet, birkaç farklı yolla. Çıkış yapmak [**komutlar**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands) Daha fazla bilgi için bölüm.
+Evet, birkaç farklı yolla. Check out **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** section for more info.
 
 ---
 
 ### ASF çevirisine yardımcı olmak istiyorum, ne yapmam gerekiyor?
 
-İlginiz için teşekkürler\! Tüm detayları haberimizde bulabilirsiniz [**yerelleştirme**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization) bölüm.
+İlginiz için teşekkürler\! You can find all details in our **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** section.
 
 ---
 
@@ -378,13 +380,13 @@ Evet, birkaç farklı yolla. Çıkış yapmak [**komutlar**](https://github.com/
 
 ### ASF çalışıyor gibi görünüyor ancak herhangi bir kart düşüşü almıyorum\!
 
-Kart çiftçiliği oranı oyundan oyuna farklılık gösterir, bunu şurada okuyabilirsiniz: [**verim**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance). Genellikle biraz zaman alır **oyun başına birkaç saat**ve programı başlattıktan sonraki birkaç dakika içinde kartların düşmesini beklememelisiniz. ASF'nin kartların durumunu aktif olarak kontrol ettiğini ve mevcut oyun tamamen çiftçilik yapıldıktan sonra oyunu değiştirdiğini görebiliyorsanız, her şey yolunda gidiyor demektir. Gibi bir seçeneği etkinleştirmiş olmanız mümkündür. `Envanter Bildirimlerini Kapat` ile ilgili `Bot Davranışı` Envanter bildirimlerini otomatik olarak reddeder. Çıkış yapmak [**yapılandırma**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration) detaylar için.
+Cards farming rate differs from game to game, as you can read in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. Genellikle biraz zaman alır **oyun başına birkaç saat**ve programı başlattıktan sonraki birkaç dakika içinde kartların düşmesini beklememelisiniz. ASF'nin kartların durumunu aktif olarak kontrol ettiğini ve mevcut oyun tamamen çiftçilik yapıldıktan sonra oyunu değiştirdiğini görebiliyorsanız, her şey yolunda gidiyor demektir. Gibi bir seçeneği etkinleştirmiş olmanız mümkündür. `Envanter Bildirimlerini Kapat` ile ilgili `Bot Davranışı` Envanter bildirimlerini otomatik olarak reddeder. Check out **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for details.
 
 ---
 
 ### Hesabım için ASF işlemini nasıl tamamen durdurabilirim?
 
-Örneğin Windows'ta \[X\] öğesine tıklayarak ASF işlemini kapatmanız yeterlidir. Bunun yerine seçtiğiniz belirli bir botu durdurup diğerlerini çalışır durumda tutmak istiyorsanız şuraya bir göz atın: `Etkinleştirilmiş` [**bot yapılandırma özelliği**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration\#bot-config), veya `durmak` [**emretmek**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands). If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
+Örneğin Windows'ta \[X\] öğesine tıklayarak ASF işlemini kapatmanız yeterlidir. If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
 
 ---
 
@@ -425,17 +427,17 @@ Durum, verilen kullanma girişiminin nasıl sonuçlandığını gösterir. Mümk
 
 ### Herhangi bir kart yetiştirme/boşta kalma hizmetine bağlı mısınız?
 
-**Evet**. ASF is not affiliated with any service and all such claims are false. Your Steam account is your property and you can use your account in whatever way you wish, but Valve clearly stated in **[official ToS](https://store.steampowered.com/subscriber_agreement)** that:
+**No**. ASF is not affiliated with any service and all such claims are false. Your Steam account is your property and you can use your account in whatever way you wish, but Valve clearly stated in **[official ToS](https://store.steampowered.com/subscriber_agreement)** that:
 
 > Kullanıcı adınızın ve şifrenizin gizliliğinden ve bilgisayar sisteminizin güvenliğinden siz sorumlusunuz. Valve, şifrenizin ve Hesabınızın kullanımından veya oturum açma adınızın ve şifrenizin sizin tarafınızdan veya kasten veya ihmal sonucu bilgilerinizi ifşa ettiğiniz herhangi bir kişi tarafından kullanılmasından kaynaklanan Steam'deki tüm iletişim ve faaliyetlerden sorumlu değildir. Bu gizlilik hükmünü ihlal eden kullanıcı adı ve/veya şifre.
 
-ASF, diğer geliştiricilerin ASF'yi kendi projeleri ve hizmetleriyle yasal olarak daha fazla entegre etmelerine olanak tanıyan liberal Apache 2.0 Lisansı ile lisanslanmıştır. Ancak ASF'yi kullanan bu tür üçüncü taraf projelerin güvenli, incelenmiş, uygun veya yasal olduğu garanti edilmez. [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement). Fikrimizi öğrenmek istiyorsanız **HİÇBİR hesap ayrıntınızı üçüncü taraf hizmetlerle paylaşmamanızı önemle tavsiye ederiz.**. Eğer böyle bir hizmet ortaya çıkarsa **tipik dolandırıcılık**büyük olasılıkla Steam hesabınız olmadan sorunla baş başa kalacaksınız ve ASF ekibi bunların hiçbirinin incelenmesine izin vermediği için ASF güvenli olduğunu iddia eden üçüncü taraf hizmetler için herhangi bir sorumluluk kabul etmeyecektir. Başka bir deyişle, **yukarıda yaptığımız öneriye aykırı olarak, riski size ait olmak üzere bunları kullanıyorsunuz**.
+ASF, diğer geliştiricilerin ASF'yi kendi projeleri ve hizmetleriyle yasal olarak daha fazla entegre etmelerine olanak tanıyan liberal Apache 2.0 Lisansı ile lisanslanmıştır. However, such third-party projects utilizing ASF are not guaranteed to be secure, reviewed, appropriate or legal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Fikrimizi öğrenmek istiyorsanız **HİÇBİR hesap ayrıntınızı üçüncü taraf hizmetlerle paylaşmamanızı önemle tavsiye ederiz.**. Eğer böyle bir hizmet ortaya çıkarsa **tipik dolandırıcılık**büyük olasılıkla Steam hesabınız olmadan sorunla baş başa kalacaksınız ve ASF ekibi bunların hiçbirinin incelenmesine izin vermediği için ASF güvenli olduğunu iddia eden üçüncü taraf hizmetler için herhangi bir sorumluluk kabul etmeyecektir. Başka bir deyişle, **yukarıda yaptığımız öneriye aykırı olarak, riski size ait olmak üzere bunları kullanıyorsunuz**.
 
-Bunun yanı sıra resmi [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement) açıkça şunu belirtmektedir:
+In addition to that, official **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** clearly states that:
 
 > Valve tarafından özel olarak izin verilmediği sürece şifrenizi veya Hesabınızı ifşa edemez, paylaşamaz veya başkalarının kullanmasına izin veremezsiniz.
 
-Bu sizin hesabınız ve sizin seçiminiz. Just don't say that nobody warned you. Kimsenin seni uyarmadığını söyleme. Bir program olarak ASF, hesap ayrıntılarınızı kimseyle paylaşmadığınız ve programı kendi kişisel kullanımınız için kullandığınız için yukarıda belirtilen tüm kuralları karşılar, ancak diğer herhangi bir "kart yetiştirme hizmeti" sizden hesap kimlik bilgilerinizi gerektirir. , dolayısıyla yukarıdaki kuralı da ihlal ediyor (aslında bunlardan birkaçı). ile beğen [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement) değerlendirme, herhangi bir hukuki tavsiye sunmuyoruz ve bize göre bu hizmetleri kullanmak isteyip istemediğinize kendiniz karar vermelisiniz. **doğrudan ihlal ediyor [Steam Hizmet Şartları](https://store.steampowered.com/subscriber\_agreement)** ve Valve bunu öğrenirse uzaklaştırmayla sonuçlanabilir. Yukarıda işaret edildiği gibi, **bu tür hizmetlerin hiçbirini KULLANMAMANIZI şiddetle tavsiye ederiz**.
+Bu sizin hesabınız ve sizin seçiminiz. Just don't say that nobody warned you. Kimsenin seni uyarmadığını söyleme. Bir program olarak ASF, hesap ayrıntılarınızı kimseyle paylaşmadığınız ve programı kendi kişisel kullanımınız için kullandığınız için yukarıda belirtilen tüm kuralları karşılar, ancak diğer herhangi bir "kart yetiştirme hizmeti" sizden hesap kimlik bilgilerinizi gerektirir. , dolayısıyla yukarıdaki kuralı da ihlal ediyor (aslında bunlardan birkaçı). Like with **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** evaluation, we're not offering any legal advice, and you should decide yourself if you want to use those services, or not - according to us **it directly violates [Steam ToS](https://store.steampowered.com/subscriber_agreement)** and may result in suspension if Valve finds out. Yukarıda işaret edildiği gibi, **bu tür hizmetlerin hiçbirini KULLANMAMANIZI şiddetle tavsiye ederiz**.
 
 ---
 
@@ -447,17 +449,17 @@ Bu sizin hesabınız ve sizin seçiminiz. Just don't say that nobody warned you.
 
 Bunun nedeni, aynı oyun için iki lisansınız olduğunda meydana gelen ve birinde kart düşüşü sınırlı olan Steam'in bilinen sorunuyla ilgili olabilir. Bu genellikle Steam'deki toplu bir hediye sırasında oyunu ücretsiz olarak etkinleştirdiğinizde ve ardından aynı oyun için bir anahtarı etkinleştirdiğinizde (ancak sınırlama olmaksızın), ör. ücretli bir paketten. Böyle bir durum meydana gelirse, Steam rozet sayfasında oyunda hala düşecek kartların olduğunu ancak oyunu ne kadar oynarsanız oynayın, hesabınızdaki ücretsiz lisans nedeniyle kartların asla düşmeyeceğini bildirir. Bu bir ASF sorunu değil, Steam sorunu olduğundan, bunu ASF açısından bir şekilde atlatamayız ve bunu sizin kendiniz çözmeniz gerekir.
 
-Sorunu çözmenin iki yolu var. Öncelikle bu oyunu ASF'de kara listeye alabilirsiniz. `fbadd` [**emretmek**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands) veya ile `Kara liste` [**konfigürasyon özelliği**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration). Bu, ASF'nin bu oyundan kart toplamaya çalışmasını engelleyecektir ancak etkilenen oyundan kart düşürmenizi engelleyen temel sorunu çözmeyecektir. İkinci olarak, hesabınızdan ücretsiz lisansı kaldırmak için Steam destek self-servis aracını kullanabilirsiniz; geriye yalnızca kart düşüşlerini içeren tam lisans kalır. Bunun için öncelikle adresinizi ziyaret edin. [**lisanslar ve ürün anahtarı etkinleştirmeleri**](https://store.steampowered.com/account/licenses) sayfasına gidin ve etkilenen oyunun hem ücretsiz hem de ücretli lisansını bulun. Genellikle oldukça kolaydır \- her ikisi de benzer ada sahiptir, ancak ücretsiz olanın lisans adında "sınırlı ücretsiz promosyon paketi" veya başka bir "promosyon" ve ayrıca "satın alma yöntemi" alanında "ücretsiz" bulunur. Bazen, örneğin ücretsiz paketin bir pakette olması ve farklı bir ada sahip olması durumunda bu daha zor olabilir. Sometimes it might be more tricky, for example if free package was in some bundle and has a different name. Bunun gibi iki lisans bulduysanız, o zaman bu gerçekten burada açıklanan sorundur ve oyunu kaybetmeden ücretsiz lisansı güvenli bir şekilde kaldırabilirsiniz.
+Sorunu çözmenin iki yolu var. Firstly, you can blacklist this game in ASF, either with `fbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. Bu, ASF'nin bu oyundan kart toplamaya çalışmasını engelleyecektir ancak etkilenen oyundan kart düşürmenizi engelleyen temel sorunu çözmeyecektir. İkinci olarak, hesabınızdan ücretsiz lisansı kaldırmak için Steam destek self-servis aracını kullanabilirsiniz; geriye yalnızca kart düşüşlerini içeren tam lisans kalır. In order to do so, firstly visit your **[licenses and product key activations](https://store.steampowered.com/account/licenses)** page and locate both free and paid license for the affected game. Genellikle oldukça kolaydır \- her ikisi de benzer ada sahiptir, ancak ücretsiz olanın lisans adında "sınırlı ücretsiz promosyon paketi" veya başka bir "promosyon" ve ayrıca "satın alma yöntemi" alanında "ücretsiz" bulunur. Bazen, örneğin ücretsiz paketin bir pakette olması ve farklı bir ada sahip olması durumunda bu daha zor olabilir. Sometimes it might be more tricky, for example if free package was in some bundle and has a different name. Bunun gibi iki lisans bulduysanız, o zaman bu gerçekten burada açıklanan sorundur ve oyunu kaybetmeden ücretsiz lisansı güvenli bir şekilde kaldırabilirsiniz.
 
-Ücretsiz lisansı hesabınızdan kaldırmak için şu adresi ziyaret edin: [**Steam destek sayfası**](https://help.steampowered.com/wizard/HelpWithGame) ve etkilenen oyunun adını arama alanına yazın, oyun "ürünler" bölümünde mevcut olmalıdır, üzerine tıklayın. Alternatif olarak, yalnızca kullanabilirsiniz `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` bağla ve değiştir `<uygulama kimliği>` Sorunlara neden olan oyunun appID'si ile. Daha sonra, "Bu oyunu hesabımdan kalıcı olarak kaldırmak istiyorum" seçeneğine tıklayın ve ardından yukarıda bulduğunuz hatalı ücretsiz lisansı seçin; genellikle adında "sınırlı ücretsiz promosyon paketi" (veya benzeri) bulunan lisansı seçin. Ücretsiz lisansın kaldırılmasının ardından ASF, etkilenen oyundan kartları sorunsuz bir şekilde çıkarabilmelidir; Steam'in bu sefer doğru lisansı aldığından emin olmak için kaldırma işleminden sonra çiftçilik işlemini yeniden başlatmalısınız.
+In order to remove the free license from your account, visit **[Steam support page](https://help.steampowered.com/wizard/HelpWithGame)** and put the affected game name into the search field, the game should be available in "products" section, click on it. Alternatif olarak, yalnızca kullanabilirsiniz `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` bağla ve değiştir `<uygulama kimliği>` Sorunlara neden olan oyunun appID'si ile. Daha sonra, "Bu oyunu hesabımdan kalıcı olarak kaldırmak istiyorum" seçeneğine tıklayın ve ardından yukarıda bulduğunuz hatalı ücretsiz lisansı seçin; genellikle adında "sınırlı ücretsiz promosyon paketi" (veya benzeri) bulunan lisansı seçin. Ücretsiz lisansın kaldırılmasının ardından ASF, etkilenen oyundan kartları sorunsuz bir şekilde çıkarabilmelidir; Steam'in bu sefer doğru lisansı aldığından emin olmak için kaldırma işleminden sonra çiftçilik işlemini yeniden başlatmalısınız.
 
 ---
 
 ### ASF oyunu algılamıyor `X` çiftçilik için uygun, ancak bunun Steam takas kartlarını da içerdiğini biliyorum\!
 
-Burada iki ana sebep var. İlk ve en bariz sebep, bahsettiğiniz gerçektir. **Steam mağazası** Verilen oyunun, kart düşmelerinin etkin olduğu oyun olarak duyurulduğu yer. Bu **yanlış** varsayım, çünkü basitçe oyunun **sahip olmak** kart düşmeleri dahildir, ancak bu işlevin o oyun için olması şart değildir **etkinleştirilmiş** derhal. Bununla ilgili daha fazlasını şurada okuyabilirsiniz [**resmi duyuru**](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845).
+Burada iki ana sebep var. İlk ve en bariz sebep, bahsettiğiniz gerçektir. **Steam mağazası** Verilen oyunun, kart düşmelerinin etkin olduğu oyun olarak duyurulduğu yer. This is **wrong** assumption, as it simply states that the game **has** card drops included, but not necessarily this function for that game is **enabled** right away. You can read more about this in **[official announcement](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
 
-Kısacası Steam mağazasındaki kart düşürme simgesinin hiçbir anlamı yok, kontrol edin [**rozet sayfaları**](https://steamcommunity.com/my/badges) bir oyunda kart düşürmenin etkin olup olmadığının onaylanması için \- ASF'nin yaptığı da budur. Eğer oyununuz listede kartların düşmesi muhtemel bir oyun olarak görünmüyorsa bu oyun **Olumsuz** nedeni ne olursa olsun çiftçilik yapmak mümkündür.
+In short, card drops icon in Steam store doesn't mean anything, check your **[badge pages](https://steamcommunity.com/my/badges)** for confirmation whether a game has card drops enabled or not - this is also what ASF is doing. Eğer oyununuz listede kartların düşmesi muhtemel bir oyun olarak görünmüyorsa bu oyun **Olumsuz** nedeni ne olursa olsun çiftçilik yapmak mümkündür.
 
 İkinci sorun ise daha az belirgindir ve rozet sayfanızda oyununuzun gerçekten de kart düşüşleriyle mevcut olduğunu ancak ASF tarafından hemen çiftçilik yapılmadığını görebildiğiniz durumdur. ASF'nin rozet sayfalarını kontrol edememesi (aşağıda açıklanmıştır) gibi başka bir hatayla karşılaşmadığınız sürece, bu sadece bir önbellek etkisidir ve ASF tarafında Steam hala güncel olmayan rozet sayfasını rapor etmektedir. Bu sorun, önbellek geçersiz kılındığında er ya da geç kendi kendine çözülecektir. Bunu bizim açımızdan düzeltmenin de bir yolu yok.
 
@@ -467,7 +469,7 @@ Elbette tüm bunlar, ASF'yi varsayılan, dokunulmamış ayarlarla çalıştırd�
 
 ### ASF aracılığıyla çiftçilik yapılan oyunların oyun süresi neden artmıyor?
 
-Öyle ama **gerçek zamanlı değil**. Steam, oyun sürenizi sabit aralıklarla kaydeder ve bunun için güncelleme planlar, ancak bırakın oturumu kapattığınız anda, hemen güncelleneceğinin garantisi yoktur. Oynatma süresinin gerçek zamanlı olarak güncellenmemesi, kaydedilmediği anlamına gelmez; genellikle yaklaşık her 30 dakikada bir güncellenir.
+It does, but **not in real-time**. Steam, oyun sürenizi sabit aralıklarla kaydeder ve bunun için güncelleme planlar, ancak bırakın oturumu kapattığınız anda, hemen güncelleneceğinin garantisi yoktur. Oynatma süresinin gerçek zamanlı olarak güncellenmemesi, kaydedilmediği anlamına gelmez; genellikle yaklaşık her 30 dakikada bir güncellenir.
 
 ---
 
@@ -475,7 +477,7 @@ Elbette tüm bunlar, ASF'yi varsayılan, dokunulmamış ayarlarla çalıştırd�
 
 ASF, günlüğüne çeşitli kayıt düzeylerine ilişkin bir sürü bilgi yazar. Amacımız açıklamak **açık olarak** ASF'nin ne yaptığı, Steam'in çözmesi gereken sorunlar veya üstesinden gelmesi gereken diğer sorunlar da dahil. Çoğu zaman her şey alakalı değildir, bu nedenle ASF'de sorunlar açısından kullanılan iki ana seviyemiz vardır: bir uyarı seviyesi ve hata seviyesi.
 
-Genel ASF kuralı, uyarıların **Olumsuz** hatalar, bu nedenle **Olumsuz** rapor edilmelidir. Bir uyarı, potansiyel olarak istenmeyen bir şeyin meydana geldiğinin göstergesidir. İster Steam'in tepki vermemesi, ister API atma hataları ya da ağ bağlantınızın kesilmesi olsun, bu bir uyarıdır ve bunun olmasını beklediğimiz anlamına gelir, bu nedenle ASF gelişimini bununla meşgul etmeyin. Elbette bunlar hakkında soru sormakta veya desteğimizi kullanarak yardım almakta özgürsünüz, ancak bunların rapor edilmeye değer ASF hataları olduğunu düşünmemelisiniz (aksini onaylamadığımız sürece).
+General ASF rule is that warnings are **not** errors, therefore they should **not** be reported. Bir uyarı, potansiyel olarak istenmeyen bir şeyin meydana geldiğinin göstergesidir. İster Steam'in tepki vermemesi, ister API atma hataları ya da ağ bağlantınızın kesilmesi olsun, bu bir uyarıdır ve bunun olmasını beklediğimiz anlamına gelir, bu nedenle ASF gelişimini bununla meşgul etmeyin. Elbette bunlar hakkında soru sormakta veya desteğimizi kullanarak yardım almakta özgürsünüz, ancak bunların rapor edilmeye değer ASF hataları olduğunu düşünmemelisiniz (aksini onaylamadığımız sürece).
 
 Öte yandan hatalar, olmaması gereken bir duruma işaret eder; bu nedenle, bunlara neden olanın siz olmadığınızdan emin olduğunuz sürece rapor edilmeye değerdirler. Olmasını beklediğimiz yaygın bir durumsa bu durum bir uyarıya dönüştürülür. Aksi takdirde, muhtemelen sizin kendi teknik sorununuzun bir sonucu olmadığı varsayılarak, sessizce göz ardı edilmemesi gereken düzeltilmesi gereken bir hatadır. Örneğin, geçersiz içerik koymak `ASF.json` ASF onu ayrıştıramayacağından dosya bir hata verecektir, ancak onu oraya koyan sizsiniz, bu nedenle bu hatayı bize bildirmemelisiniz (ASF'nin yanlış olduğunu ve yapınızın aslında kesinlikle doğru olduğunu onaylamadığınız sürece) doğru).
 
@@ -487,7 +489,7 @@ Tek bir TL;DR cümlesiyle \- hataları bildirin, uyarıları bildirmeyin. Yine d
 
 Normal şartlarda herhangi bir ASF çökmesi veya çıkışı, `log.txt` programın dizininde görüntüleyebilirsiniz; bu, bunun nedenini bulmak için kullanılabilir. Buna ek olarak, son birkaç günlük dosyası da şu adreste arşivlenir: `kütükler` dizin, ana dizin olduğundan `log.txt` her ASF çalıştırmasında dosyanın üzerine yazılır.
 
-Ancak, .NET çalışma zamanı bile makinenizde önyükleme yapamıyorsa, o zaman `log.txt` oluşturulmayacaktır. Eğer bu başınıza gelirse, büyük ihtimalle yukarıda belirtildiği gibi .NET önkoşullarını yüklemeyi unutmuşsunuzdur. [**kurulum**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up\#os-specific-setup) rehber. Diğer yaygın sorunlar arasında işletim sisteminiz için yanlış ASF varyantını başlatmaya çalışmak veya başka bir şekilde yerel .NET çalışma zamanı bağımlılıklarının eksik olması yer alır. Konsol penceresi mesajı okuyamayacağınız kadar erken kapanırsa bağımsız konsolu açın ve ASF ikili programını buradan başlatın. Örneğin Windows'ta ASF dizinini açın, basılı tutun `Vardiya`, klasörün içine sağ tıklayın ve "*komut penceresini burada aç*" (veya *güç kalkanı*), ardından konsola yazın `.\ArchiSteamFarm.exe` ve enter ile onaylayın. Bu şekilde ASF'nin neden düzgün şekilde başlamadığına dair kesin mesaj alırsınız.
+Ancak, .NET çalışma zamanı bile makinenizde önyükleme yapamıyorsa, o zaman `log.txt` oluşturulmayacaktır. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. Diğer yaygın sorunlar arasında işletim sisteminiz için yanlış ASF varyantını başlatmaya çalışmak veya başka bir şekilde yerel .NET çalışma zamanı bağımlılıklarının eksik olması yer alır. Konsol penceresi mesajı okuyamayacağınız kadar erken kapanırsa bağımsız konsolu açın ve ASF ikili programını buradan başlatın. Örneğin Windows'ta ASF dizinini açın, basılı tutun `Vardiya`, klasörün içine sağ tıklayın ve "*komut penceresini burada aç*" (veya *güç kalkanı*), ardından konsola yazın `.\ArchiSteamFarm.exe` ve enter ile onaylayın. Bu şekilde ASF'nin neden düzgün şekilde başlamadığına dair kesin mesaj alırsınız.
 
 ---
 

@@ -214,7 +214,7 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### Чи можу я отримати VAC бан за використання цього?
 
-Ні, це не можливо, тому що ASF (не так як інші інструменти, таких як Idle Master чи AM) не заважають жодним чином паровим клієнтом і процесам. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF це одна з кількох програм для фермерства, які наразі можуть гарантувати звільнення VAC.
+Ні, це не можливо, тому що ASF (на відміну від інших інструментів, таких як Idle Master, SGI і SAM) не заважають жодним чином паровим клієнтом і процесам. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF це одна з кількох програм для фермерства, які наразі можуть гарантувати звільнення VAC.
 
 ---
 
@@ -234,7 +234,7 @@ ASF не вимагає запуски Steam клієнт або навіть н
 
 Our code is open-source, and distributed binaries are always compiled from **[publicly available sources](https://en.wikipedia.org/wiki/Open-source_software)** by **[automated and trusted continuous integration systems](https://en.wikipedia.org/wiki/Build_automation)**, and not even developers themselves. Each build is reproducible by following our build script and will result in exactly the same, **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binary) code. Якщо ви з якихось причин не довіряєте нашим збіркам, ви завжди можете скомпілювати та використовувати ASF з джерела, включаючи усі бібліотеки, які використовує ASF (наприклад, SteamKit2).
 
-В кінці, однак, завжди є питання довіри до розробників(розробників) вашої програми, щоб вам довелося вирішити себе якщо ви вважаєте ASF безпечним чи ні, потенційно підтримуєте ваше рішення з технічними аргументами, вказаними вище. Не сліпо повірте щось лише тому, що я сказав так - перевірте себе, як це єдиний спосіб упевнитися.
+В кінці, однак, завжди є питання довіри до розробників(розробників) вашої програми, щоб вам довелося вирішити себе якщо ви вважаєте ASF безпечним чи ні, потенційно підтримуєте ваше рішення з технічними аргументами, вказаними вище. Не й сліпо повірити в щось лише тому, що ми це сказали - перевірте себе, як це єдиний спосіб упевнитися.
 
 ---
 
@@ -253,7 +253,7 @@ In order to answer that question, we should take a closer look at **[Steam ToS](
 
 > Valve можуть скасувати ваш обліковий запис або будь-які вказані підписки в будь-який час в разі перебування в процесі (a) Valve припиняють, надаючи такі підписки на аналогічні підписки, здійснені в цілому, або (b) ви порушуєте умови даної Угоди (включаючи будь-які умови підписки та правила використання).
 
-Тому, як і з кожним програмним забезпеченням Steam, ASF не авторизований Valve і я не можу гарантувати, що ви не будете призупинені, якщо Valve раптом вирішує, що вони забанюють облікові записи через ASF зараз. Це вкрай малоймовірно враховуючи той факт, що ASF використовується на декількох мільйонах облікових записів Steam, але все ще є можливістю, незважаючи на фактичну ймовірність.
+Тому, як і з кожним програмним забезпеченням Steam, ASF не авторизований Valve і я не можу гарантувати, що ви не будете призупинені, якщо Valve раптом вирішує, що вони забанюють облікові записи через ASF зараз. Це вкрай малоймовірно враховуючи той факт, що ASF використовується на декількох мільйонах облікових записів Steam, з того часу як перший випуск трапився більш ніж 10 років тому - але все одно можливість не зважаючи на фактичну ймовірність.
 
 Особливо, тому що:
 > Що стосується усіх підписок, вмісту та послуг, які не є автором Valve, Valve не має такого стороннього вмісту з Steam або з іншими джерелами. Valve не несе ніякої відповідальності за такі сторонні контенти. Деякі сторонні прикладні програми можуть бути використані підприємствами для бізнес-цілей - однак, для особистого використання ви можете отримати таке програмне забезпечення лише через Steam.
@@ -292,7 +292,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 > Привіт XXX, Дякуєм за підтримку Steam. Ця та інші облікові записи використовувалися для затоплення нашої мережевої інфраструктури, що є порушенням онлайн-поведінки Steam. Обліковий запис назавжди заблокований, а підтримка Steam не має додаткової підтримки для цієї проблеми.
 
-Цей випадок простіше аналізувати, через додаткові подробиці, що надаються користувачем. Apparently the user was using **a very outdated ASF version** that included a bug causing ASF to send excessive number of requests to Steam servers. Сама помилка не існувала на перший раз, але була активована через зміну розриву, яка була виправлена в наступній версії. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**. Програмне забезпечення написане людьми, а люди схильні робити помилки. Якщо помилка має глобальну сферу, вона швидко вдосконалюється і відпускається всім користувачам як помилка . Valve не раптово заблокували понад мільйон користувачів ASF через мою помилку, з очевидних причин. However, if you intentionally resign from using up-to-date ASF, then by definition you're in a very small minority of users that are **exposed to incidents like these** due to **no support**, as there is nobody watching over your outdated version of ASF, nobody fixing it and nobody ensuring that you won't get outright banned by just launching it. **Будь ласка, використовуйте найсвіжіше програмне забезпечення**, не тільки ASF, але й усі інші програми.
+Цей випадок простіше аналізувати, через додаткові подробиці, що надаються користувачем. Apparently the user was using **a very outdated ASF version** that included a bug causing ASF to send excessive number of requests to Steam servers. Сама помилка не існувала на перший раз, але була активована через зміну розриву, яка була виправлена в наступній версії. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**.
+
+Ви не можете припускати, що деякі застарілі версії ASF працюватимуть так само, як і назавжди особливо тому, що Steam постійно змінюється, незважаючи на те Вам подобається це чи ні. Якщо такі дії відбувається глобально, то програма швидко вдосконалюється і випускається всім користувачам, як помилка. Valve не раптово заблокували більше мільйона користувачів ASF через нашу помилку з очевидних причин. However, if you intentionally resign from using up-to-date ASF, then by definition you're in a very small minority of users that are **exposed to incidents like these** due to **no support**, as there is nobody watching over your outdated version of ASF, nobody fixing it and nobody ensuring that you won't get outright banned by just launching it. **Будь ласка, використовуйте найсвіжіше програмне забезпечення**, не тільки ASF, але й усі інші програми.
 
 Останнім випадком було виявлено близько 2021 року, згідно з користувачем:
 
@@ -304,7 +306,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 All of the incidents above have one thing in common - ASF is just a tool and it's **your** decision how you're going to make use of it. You do not get banned for using ASF directly, but for **how** you're using it. Це може бути допоміжний інструмент, який фармить лише один обліковий запис, або масивна сільськогосподарська мережа, зроблена з тисяч ботів. Я не пропоную юридичної поради, і вам слід вирішити себе про використання ASF у першу чергу. Я не приховую жодної інформації, яка б допомогла вам, наприклад, той факт, що ASF заблокував людей (а у якому контексті) так як я ні в чому - це ваш вибір що ви хочете зробити з цією інформацією.
 
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendation and decided that they know better than us how many bots they can run. Чи це просто збіг обставин чи якийсь фактичний фактор, це ви повинні вирішити. Я не пропоную жодної юридичної поради, лиш даючи вам мої думки є корисними, або повністю знехтуйте ними й працюватимуть лише на фактах, пов’язаних вище.
+If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendations, best practices and suggestions, believing that they know better than us e.g. how many bots they can run. Чи це просто збіг обставин чи якийсь фактичний фактор, це ви повинні вирішити. Ми не пропонуємо жодних юридичних порад, даючи лише вам наші думки є корисними, або повністю знехтуйте ними й працюватимуть лише на фактах, пов’язаних вище.
 
 ---
 

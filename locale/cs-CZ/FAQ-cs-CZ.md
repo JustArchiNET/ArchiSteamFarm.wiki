@@ -214,7 +214,7 @@ Nezapomeňte, že pokles rychlosti karet při přehrávání více her je i tak 
 
 ### Mohu pro toto použití získat zákaz VAC?
 
-Ne, není to možné, protože ASF (na rozdíl od některých jiných nástrojů), např. Idle Master nebo SAM) nijak nezasahuje do parního klienta ani do jeho procesů. Je fyzicky nemožné získat VAC zákaz používání ASF, i během přehrávání na zabezpečených serverech během běhu ASF - je to proto, že **ASF nevyžaduje instalaci Steam Clienta na všech** , aby fungoval správně. ASF je jedním z mála zemědělských programů, které v současné době mohou zaručit, že se jedná o VAC.
+Ne, není to možné, protože ASF (na rozdíl od některých jiných nástrojů, jako například Idle Master, SGI nebo SAM) nijak nezasahuje do parního klienta ani do jeho procesů. Je fyzicky nemožné získat VAC zákaz používání ASF, i během přehrávání na zabezpečených serverech během běhu ASF - je to proto, že **ASF nevyžaduje instalaci Steam Clienta na všech** , aby fungoval správně. ASF je jedním z mála zemědělských programů, které v současné době mohou zaručit, že se jedná o VAC.
 
 ---
 
@@ -234,7 +234,7 @@ Pokud se ptáte, zda je ASF bezpečný jako software, což znamená, že váš p
 
 Náš kód je open-source, a distribuované binární soubory jsou vždy kompilovány z **[veřejně dostupných zdrojů](https://en.wikipedia.org/wiki/Open-source_software)** **[automatizovanými a důvěryhodnými kontinuálními integračními systémy](https://en.wikipedia.org/wiki/Build_automation)**, a ne ani samotní vývojáři. Každé sestavení je reprodukovatelné sledováním našeho sestavovacího skriptu a výsledkem bude přesně totéž, **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binární) kód. Pokud z jakéhokoli důvodu nedůvěřujete našim budovám, můžete vždy kompilovat a používat ASF ze zdroje, včetně všech knihoven, které ASF používá (např. SteamKit2), které jsou také open-source
 
-Nakonec je to však vždy otázka důvěry pro vývojáře vaší aplikace, takže byste se měli sami rozhodnout, zda považujete program ASF za bezpečný či nikoli, případně podpoříte své rozhodnutí výše uvedenými technickými argumenty. Slepě nevěřte něčemu jen proto, že jsem to řekl - zkontrolujte sám, protože to je jediný způsob, jak se ujistit.
+Nakonec je to však vždy otázka důvěry pro vývojáře vaší aplikace, takže byste se měli sami rozhodnout, zda považujete program ASF za bezpečný či nikoli, případně podpoříte své rozhodnutí výše uvedenými technickými argumenty. Neuvěřujte něco jen proto, že jsme to řekli - zkontroluj se, protože je to jediný způsob, jak si to zajistit.
 
 ---
 
@@ -253,7 +253,7 @@ Neupravujeme ani neautomatizujeme předplatné tržiště, pokud prostřednictv�
 
 > ventil může kdykoli zrušit svůj účet nebo jakékoli konkrétní předplatné, pokud a) ventil přestane poskytovat podobné předplatitele obecně, nebo b) porušujete podmínky této dohody (včetně podmínek pro předplatné nebo pravidel použití).
 
-Proto jako u každého Steam softwaru, ASF není společností Valve autorizován a nemohu zaručit, že nebudete pozastaveni, pokud Valve náhle rozhodne, že zakazují účty pomocí ASF. To je velmi nepravděpodobné vzhledem ke skutečnosti, že ASF se používá na více než několika milionech Steam účtů, ale stále existuje možnost, bez ohledu na skutečnou pravděpodobnost.
+Proto jako u každého Steam softwaru, ASF není společností Valve autorizován a nemohu zaručit, že nebudete pozastaveni, pokud Valve náhle rozhodne, že zakazují účty pomocí ASF. To je velmi nepravděpodobné vzhledem ke skutečnosti, že ASF se používá na více než několika milionech Steam účtů, od svého prvního vydání, které se stalo před více než 10 lety - ale stále existuje možnost, bez ohledu na skutečnou pravděpodobnost.
 
 Zejména protože:
 > Pokud jde o všechny předplatné, obsah a služby, které Valva neautorizuje, Ventil nezobrazuje obsah třetích stran dostupný na Steamu ani z jiných zdrojů. Ventil nepřevezme odpovědnost za tento obsah třetí strany. Některé aplikační software třetích stran může být používán podniky pro obchodní účely - nicméně Tento software můžete získat pouze přes Steam pro soukromé účely.
@@ -292,7 +292,9 @@ Třetí případ uživatele s 120+ boty je zakázán kvůli porušení **[Steam 
 
 > Dobrý den, XXX, Děkujeme, že jste kontaktovali podporu Steamu. Toto a další účty byly použity k zaplavení naší síťové infrastruktury, což je porušení internetového chování Steamu. Účet byl trvale zablokován a podpora Steam nemůže v této záležitosti poskytnout další podporu.
 
-Tento případ je o něco snazší analyzovat kvůli dalším podrobnostem poskytnutým uživatelem. Zdá se, že uživatel používal **velmi zastaralou ASF verzi** , která obsahovala chybu způsobující odesílání nadměrného počtu požadavků na Steam servery. Samotná chyba nejprve neexistovala, ale byla aktivována kvůli rozbité změně Steamu, která byla opravena v budoucí verzi. **ASF je podporován pouze v [nejnovější stabilní verzi](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) na GitHub**. Software je napsán lidmi a lidé obvykle dělají chyby. Pokud má chyba globální rozsah, je rychle upraven a uvolněn pro všechny uživatele jako oprava chyby. V důsledku mé chyby nebude Valve náhle zabanovat více než milion uživatelů ASF, a to ze zřejmých důvodů. Pokud se však úmyslně vzdáte používání aktuálního ASF, pak podle definice jste ve velmi malé menšině uživatelů, kteří jsou **vystaveni incidentům, jako je tato** , protože **není podporována**protože nikdo nesleduje vaši zastaralou verzi aplikace ASF, Nikdo to neopraví a nikdo nezajistí, že nebudete mít přímý zákaz tím, že ho spustíte. **Prosím použijte aktuální software**, nejen ASF, ale i všechny ostatní aplikace.
+Tento případ je o něco snazší analyzovat kvůli dalším podrobnostem poskytnutým uživatelem. Zdá se, že uživatel používal **velmi zastaralou ASF verzi** , která obsahovala chybu způsobující odesílání nadměrného počtu požadavků na Steam servery. Samotná chyba nejprve neexistovala, ale byla aktivována kvůli rozbité změně Steamu, která byla opravena v budoucí verzi. **ASF je podporován pouze v [nejnovější stabilní verzi](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) na GitHub**.
+
+Nemůžete předpokládat, že některá zastaralá verze ASF bude fungovat stejně, jako kdysi fungovala navždy, zejména proto, že se Steam neustále mění bez ohledu na to, zda se vám to líbí, nebo ne. Pokud se něco stane globálně, je rychle upraveno a uvolněno pro všechny uživatele jako oprava chyby. Z našich nebo jejich omylů nebude Valve náhle zabanovat více než milion uživatelů ASF, a to ze zřejmých důvodů. Pokud se však úmyslně vzdáte používání aktuálního ASF, pak podle definice jste ve velmi malé menšině uživatelů, kteří jsou **vystaveni incidentům, jako je tato** , protože **není podporována**protože nikdo nesleduje vaši zastaralou verzi aplikace ASF, Nikdo to neopraví a nikdo nezajistí, že nebudete mít přímý zákaz tím, že ho spustíte. **Prosím použijte aktuální software**, nejen ASF, ale i všechny ostatní aplikace.
 
 Nejnovější případ se podle uživatele stal přibližně v červnu 2021
 
@@ -304,7 +306,7 @@ Je těžké říci, zda zvýšení souběžných účtů online bylo přímým d
 
 Všechny výše uvedené incidenty mají jednu společnou věc - ASF je jen nástroj a je to **vaše** rozhodnutí, jak ho využijete. Nemáte zakázáno používat ASF přímo, ale pro **jak** jej používáte. Může se jednat o pomocný nástroj pro zemědělství pouze jednoho účtu, nebo o rozsáhlou zemědělskou síť z tisíců botů. V každém případě nenabízím právní poradenství a měli byste se nejprve rozhodnout o využití ASF. Neskrývám žádné informace, které by vám mohly pomoct, např. skutečnost, že ASF dostal zákaz některých lidí (a v jakém kontextu), protože nemám žádný důvod - je to vaše volba, co chcete s těmito informacemi dělat.
 
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Každý incident tohoto druhu pro **důvod** se vždy stal lidem, kteří naše doporučení ignorovali a rozhodli, že vědí lépe než my, kolik robotů může běžet. Zda je to jen náhoda, nebo nějaký skutečný faktor, je na vás, abyste rozhodli. Nenabízím žádné právní poradenství, pouze vám dávám své myšlenky, které můžete považovat za užitečné, nebo je neberou v úvahu zcela a působí pouze na základě výše uvedených skutečností.
+If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Každý jednotlivý incident tohoto druhu pro **důvod** se vždy stal lidem, kteří naše doporučení ignorovali, osvědčené postupy a návrhy, které jsou přesvědčeny, že vědí lépe než my. . kolik robotů může běžet. Zda je to jen náhoda, nebo nějaký skutečný faktor, je na vás, abyste rozhodli. Nenabízíme žádné právní rady, pouze vám poskytujeme naše myšlenky, které můžete považovat za užitečné, nebo je neberou v úvahu zcela a působí pouze na základě výše uvedených skutečností.
 
 ---
 
