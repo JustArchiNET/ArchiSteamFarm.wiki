@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Samme som env
 
 `--system-required` - Hvis du erklærer denne switch, vil ASF forsøge at signalere operativsystemet om, at processen kræver, at systemet er i gang i hele sin levetid. Dette kan bevises især nyttigt, når landbrug på din pc eller laptop i løbet af natten, som ASF vil være i stand til at holde dit system vågen, mens det kører. Denne funktion er i øjeblikket understøttet på Linux og Windows.
 
-På Linux du har brug for korrekt at arbejde **[dbus](https://en.wikipedia.org/wiki/D-Bus)** med login-dæmon, der understøtter `Inhibit()` -funktionen - både `systemd` samt `elogind` bekræftes for at understøtte dette.
+På Linux skal du bruge **[dbus](https://en.wikipedia.org/wiki/D-Bus)** med login-dæmon, der understøtter **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** funktion. To mest populære dæmoner, `systemd` samt `elogind`bekræftes at støtte det. Størstedelen af skrivebordsmiljøer (såsom Gnome eller KDE) bør arbejde ud af boksen, da de allerede er afhængige af denne funktionalitet til deres egne behov.
 
 Ingen særlige krav til Windows, det bør arbejde ud af boksen.

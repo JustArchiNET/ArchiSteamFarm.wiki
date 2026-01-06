@@ -135,6 +135,6 @@ l’allegato A...
 
 `--system-required` - dichiarare questo interruttore farà sì che ASF provi a segnalare al sistema operativo che il processo richiede che il sistema sia attivo e funzionante per tutta la sua durata. Questo può essere dimostrato particolarmente utile quando l'agricoltura sul vostro PC o computer portatile durante la notte, come ASF sarà in grado di mantenere il sistema attivo mentre è in esecuzione. Questa funzione è attualmente supportata su Linux e Windows.
 
-Su Linux, avrai bisogno di funzionare correttamente **[dbus](https://en.wikipedia.org/wiki/D-Bus)** con il demone di accesso che supporta la funzione `Inhibit()` - sia `systemd` che `elogind` sono confermate per supportarlo.
+Su Linux, avrai bisogno di utilizzare correttamente la funzione **[dbus](https://en.wikipedia.org/wiki/D-Bus)** con il demone di accesso che supporta la funzione **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)**. Due demoni più popolari, `systemd` e `elogind`sono confermati per supportarlo. La maggior parte degli ambienti desktop (come Gnome o KDE) dovrebbe funzionare fuori dalla casella, in quanto già dipendono da questa funzionalità per le loro proprie esigenze.
 
 Nessun requisito speciale su Windows, dovrebbe lavorare fuori dalla scatola.

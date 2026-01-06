@@ -136,6 +136,6 @@ kB xt (genererte)
 
 `- system-nødvendig` - ved å erklære denne bryteren vil ASF prøve å signalisere systemet som prosessen krever at systemet er oppe og i drift over hele levetiden. Dette kan bevises spesielt nyttig når du dyrker på PCen eller bæreren om natten. siden ASF vil være i stand til å holde systemet våken mens det kjører. Denne funksjonen støttes for øyeblikket i Linux og Windows.
 
-On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports `Inhibit()` function - both `systemd` as well as `elogind` are confirmed to support that.
+På Linux trenger du å arbeide ordentlig med **[dbus](https://en.wikipedia.org/wiki/D-Bus)** med innlogging daemon som støtter **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** funksjonen. To mest populære demonstrasjoner, `systemd` samt `elogind`, er bekreftet å støtte det. Majoritet av skrivebordsmiljøer (for eksempel Gnome og KDE) burde fungere ut av boksen. De er allerede avhengige av denne funksjonaliteten for sitt eget behov.
 
 Ingen spesielle krav på Windows, så skal det gå ut av boksen.

@@ -137,6 +137,6 @@ DohaDoha:page_up: log. xt (gegenereerd)
 
 `--systeem-vereiste` - het opgeven van deze schakelaar zal ASF proberen het OS te ondertekenen dat het systeem gedurende zijn hele levensduur open en actief moet zijn. Dit kan vooral handig blijken als je 's nachts op je pc of laptop kweekt omdat ASF je systeem wakker kan houden terwijl het draait. Deze functie is momenteel ondersteund voor Linux en Windows.
 
-In Linux, je moet goed werken **[dbus](https://en.wikipedia.org/wiki/D-Bus)** met inlog daemon die `Inhibit()` functie ondersteunt - zowel `systemd` als `elogind` zijn bevestigd om dat te ondersteunen.
+Op Linux moet je goed werken **[dbus](https://en.wikipedia.org/wiki/D-Bus)** met login daemon die **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** functie ondersteunt. Twee populairste daemons, `systemd` en `elogind`, zijn bevestigd om dat te ondersteunen. De meerderheid van de bureaublad (zoals Gnome of KDE) moet uit de kast komen, omdat ze voor hun eigen behoeften al van deze functionaliteit afhankelijk zijn.
 
 Geen speciale vereisten voor Windows, het zou buiten het kader moeten werken.

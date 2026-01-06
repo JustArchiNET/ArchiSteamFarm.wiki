@@ -214,7 +214,7 @@ ASF 不基于 Steam 客户端，而是使用自己的 Steam 客户端实现。 �
 
 ### 我会因使用 ASF 受到 VAC 封禁吗？
 
-不可能，因为ASF (不同于一些其他工具，例如Idle Master) SGI 或 SAM 不以任何方式干涉蒸汽客户端或其流程。 使用 ASF 不可能受到 VAC 封禁，即使您在运行 ASF 的同时进入安全服务器游玩也不会——因为 **ASF 甚至不需要您安装 Steam 客户端**也可以正常工作。 ASF 是目前少有的能够保证 VAC 安全的挂卡程序之一。
+不，这是不可能的，因为 ASF（与其他工具例如 Idle Master、SGI 和 SAM 不同）不会以任何手段干预 Steam 客户端及其进程。 使用 ASF 不可能受到 VAC 封禁，即使您在运行 ASF 的同时进入安全服务器游玩也不会——因为 **ASF 甚至不需要您安装 Steam 客户端**也可以正常工作。 ASF 是目前少有的能够保证 VAC 安全的挂卡程序之一。
 
 ---
 
@@ -234,7 +234,7 @@ ASF 根本不需要您运行，甚至都不需要安装 Steam 客户端。 根�
 
 我们的代码是开源的，并且分发的二进制文件总是由&#8203;**[来源公开](https://en.wikipedia.org/wiki/Open-source_software)**&#8203;的&#8203;**[自动化并且可信的 CI 系统](https://en.wikipedia.org/wiki/Build_automation)**&#8203;而不是开发者编译。 每个构建都可以由我们的构建脚本重现，并产生完全相同、**[确定](https://en.wikipedia.org/wiki/Deterministic_system)**&#8203;的 IL（二进制）代码。 如果您出于任何原因不信任我们的构建，您随时可以从源代码以及 ASF 使用的所有依赖库（例如 SteamKit2）编译 ASF，这些库也同样是开源的。
 
-但最终，是否信任应用程序的开发者始终是一个问题，因此您应该自己决定是否视 ASF 为安全，并可能需要通过上述的技术论证支持您的决定。 不要盲目相信东西仅仅是因为我们这样说了—— 检查你自己，因为这是确定的唯一途径。
+但最终，是否信任应用程序的开发者始终是一个问题，因此您应该自己决定是否视 ASF 为安全，并可能需要通过上述的技术论证支持您的决定。 不要盲目信任我们说的话——相信自己，因为这是唯一的办法。
 
 ---
 
@@ -253,7 +253,7 @@ ASF 真正需要关注的重点是：
 
 > Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).（参考译文：Valve 随时可以在以下情况停止您的帐户或者中止订阅：(a) Valve 不再向此类订阅者提供订阅服务，或 (b) 您违反了本协议中的条款，包括任何订阅条款和使用规则。）
 
-因此，与每款 Steam 软件一样，ASF 未经 Valve 授权，如果 Valve 突然决定封禁使用 ASF 的用户，我无法保证您不会被中止服务。 考虑到ASF被用于几百多万Steam账户，这种情况极不可能发生。 自从10年前首次释放以来，仍然有可能发生这种情况，无论实际可能性如何。
+因此，与每款 Steam 软件一样，ASF 未经 Valve 授权，如果 Valve 突然决定封禁使用 ASF 的用户，我无法保证您不会被中止服务。 考虑到目前已有上百万个 Steam 帐户正在使用 ASF，自发布以来已经持续了超过十年，这是极不可能的，但无论其概率多低，都仍有此可能。
 
 特别是因为：
 > In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources.（参考译文：对于不是由 Valve 创作的订阅、内容和服务，Valve 不会在 Steam 或其他来源上屏蔽此类第三方内容。） Valve assumes no responsibility or liability for such third party content.（参考译文：Valve 对此类第三方内容不承担任何责任。） Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.（参考译文：某些第三方应用软件能够被企业用于商业目的——但是，您通过 Steam 购买的此类软件仅供私人个人使用。）
@@ -296,7 +296,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 这起事件比较容易分析，因为这名用户提供了额外的细节。 显然这名用户在使用一个**过期已久的 ASF 版本**，其中有一个向 Steam 服务器发送过多请求的漏洞。 这个漏洞并非一开始就存在，但是 Steam 之后的一些变化导致了这个漏洞，此时 ASF 的新版本早已修复这个问题。 **只有在 GitHub 上发布的&#8203;[最新稳定版本](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) ASF 才受我们支持**。
 
-你不能假定一些过时的 ASF 版本将与它永远工作相同， 特别是因为无论您是否喜欢Steam，Steam都在不断变化。 如果这种事情发生在全球，它会很快被修补并发布给所有用户。 阀门不会由于我们或他们的错误而突然封禁100万个ASF用户，原因很明显。 但如果您故意放弃使用最新版本的 ASF，则您就将自己归类于极少数用户，因为**没有技术支持**，您将会**暴露于类似的问题下**，因为没有人会关注您的过期版本 ASF，没有人会为它修复漏洞，没有人可以保证您在启动程序时不会被封禁。 **请使用最新版本的软件**，不仅是 ASF，也包括其他所有应用程序。
+您不能假定过时版本的 ASF 能永远完美运行下去，关键在于，Steam 的行为无论如何都会随时发生变化。 如果所有人都受到影响，问题就会被快速修复并作为补丁发布给所有用户。 显然，Valve 不会因为我们或他们自己犯的错误而突然封禁上百万 ASF 用户。 但如果您故意放弃使用最新版本的 ASF，则您就将自己归类于极少数用户，因为**没有技术支持**，您将会**暴露于类似的问题下**，因为没有人会关注您的过期版本 ASF，没有人会为它修复漏洞，没有人可以保证您在启动程序时不会被封禁。 **请使用最新版本的软件**，不仅是 ASF，也包括其他所有应用程序。
 
 最近一起事件发生在 2021 年 6 月左右，据此用户称：
 
@@ -308,13 +308,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 以上所有事件都有一个共同点——ASF 只是一个工具，如何利用它完全取决于**您自己**。 您不会直接因为使用 ASF 被封禁，但您的**使用方式**可能会导致封禁。 ASF 可以是一个单帐户的挂卡助手，也可以用于管理含有成千上万机器人的挂卡网络。 在任何情况下，我都不提供法律咨询，您应该一开始就决定好自己如何使用 ASF。 我没有隐瞒任何对您有帮助的信息，例如 ASF 导致用户被封禁的事件（以及具体细节），因为我没有理由隐瞒这些——您可以自由选择您想用这些信息做什么。
 
-如果您问我有什么建议——那么请您了解一些常识、避免持有超过我们推荐数量的机器人、不要同时发送上百个交易、始终使用最新版 ASF，这样您就_应该_不会有任何问题。 **的每一次这种性质的事件都有一些原因** 经常发生在无视我们的建议的人身上。 最佳做法和建议，相信它们比我们更了解这些做法和建议。 。他们可以运行多少个机器人。 不管这是因为巧合还是有实际的原因，这都由您自己决定。 我们不提供任何法律建议，只是向你们提供你们能够找到有用的想法。 或完全无视它们，并且只是在上述相关事实的基础上运作。
+如果您问我有什么建议——那么请您了解一些常识、避免持有超过我们推荐数量的机器人、不要同时发送上百个交易、始终使用最新版 ASF，这样您就_应该_不会有任何问题。 出于**某种原因**，每起类似事件的当事人都选择无视我们的建议和最佳实践，并相信自己比我们更清楚他们能运行多少个机器人。 不管这是因为巧合还是有实际的原因，这都由您自己决定。 我们不会提供任何法律建议，仅仅是将我们的想法告诉您，您可能在其中找到有用的内容，或者完全无视，只根据上文所述的事实操作。
 
 ---
 
 ### ASF 会收集哪些隐私信息？
 
-您可以在 **[远程通信](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 部分找到详细解释。 如果您关心您的隐私，例如，您想知道为何使用 ASF 的帐户需要加入我们的 Steam 群组，就需要审查我们的隐私策略。 ASF 不会收集任何敏感信息，也不会将统计信息分享给第三方。
+您可以在[**远程通信**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-CN)章节详细了解。 如果您关心您的隐私，例如，您想知道为何使用 ASF 的帐户需要加入我们的 Steam 群组，就需要审查我们的隐私策略。 ASF 不会收集任何敏感信息，也不会将统计信息分享给第三方。
 
 ---
 
@@ -324,13 +324,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 ### 我正在用不受支持的操作系统，例如 32 位 Windows，我仍然可以使用最新版的 ASF 吗？
 
-是的，这个版本并非不受支持，只不过我们没有提供官方包。 Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF 没有任何对于操作系统的强制依赖，您可以在任何含有 .NET 运行时环境的地方运行 ASF，其中就包括 32 位 Windows，即使我们没有提供针对 `win-x86` 平台的包。
+是的，这个版本并非不受支持，只不过我们没有提供官方包。 您可以在[**兼容性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-CN)章节了解 Generic 包。 ASF 没有任何对于操作系统的强制依赖，您可以在任何含有 .NET 运行时环境的地方运行 ASF，其中就包括 32 位 Windows，即使我们没有提供针对 `win-x86` 平台的包。
 
 ---
 
 ### ASF 很赞！ 我可以捐助吗？
 
-是的，我们很高兴听到您喜欢我们的项目！ 您可以在每个 **[发布](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 和 **[](https://github.com/JustArchiNET/ArchiSteamFarm)** 的主页找到各种捐赠可能性。 值得注意的是，除了常规的现金捐赠，我们也接受 Steam 物品，只要您愿意，您可以向我们捐赠游戏皮肤、钥匙或者您的一部分挂卡所得。 提前感谢您的慷慨！
+是的，我们很高兴听到您喜欢我们的项目！ 您可以在[**项目主页**](https://github.com/JustArchiNET/ArchiSteamFarm)和每个[**版本发布页**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)下方找到各种捐赠渠道。 值得注意的是，除了常规的现金捐赠，我们也接受 Steam 物品，只要您愿意，您可以向我们捐赠游戏皮肤、钥匙或者您的一部分挂卡所得。 提前感谢您的慷慨！
 
 ---
 
@@ -352,43 +352,43 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 
 ### ASF 能最小化到托盘吗？
 
-ASF 是一个控制台应用程序，没有可以最小化的图形窗口，因为控制台窗口是由您的操作系统创建的。 然而，您可以使用任何能够做到这一点的第三方工具，例如 **[RBTray](https://github.com/benbuck/rbtray)** 用于Windows。 或 **[](https://linux.die.net/man/1/screen)** Linux/macOS。 这些只是例子，还有许多具有类似功能的应用程序。
+ASF 是一个控制台应用程序，没有可以最小化的图形窗口，因为控制台窗口是由您的操作系统创建的。 但您可以使用任何第三方工具做到这一点，例如 Windows 的 **[RBTray](https://github.com/benbuck/rbtray)** 或者 Linux/macOS 的 **[screen](https://linux.die.net/man/1/screen)**。 这些只是例子，还有许多具有类似功能的应用程序。
 
 ---
 
 ### 使用 ASF 能否保持获得补充包的资格？
 
-**是** ASF 使用与官方 Steam 客户端相同的方式登录到 Steam 网络，因此它也有能力使 ASF 使用的帐户保持获得补充包的资格。 另外，保持这种资格甚至不需要登录到 Steam 社区，所以如果您愿意，您可以安全地设置 `OnlineStatus` 为 `Offline`。
+**是的**。 ASF 使用与官方 Steam 客户端相同的方式登录到 Steam 网络，因此它也有能力使 ASF 使用的帐户保持获得补充包的资格。 另外，保持这种资格甚至不需要登录到 Steam 社区，所以如果您愿意，您可以安全地设置 `OnlineStatus` 为 `Offline`。
 
 ---
 
 ### 有办法在外部与 ASF 通信吗？
 
-是的，有几种方式可以做到。 Check out **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** section for more info.
+是的，有几种方式可以做到。 请阅读[**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)章节了解详情。
 
 ---
 
 ### 我想要帮助翻译 ASF，需要做什么？
 
-感谢您愿意提供帮助！ 您可以在我们的 **[本地化](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** 部分找到所有详细信息。
+感谢您愿意提供帮助！ 您可以在[**本地化**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-zh-CN)章节了解详情。
 
 ---
 
 ### 我在 ASF 中只设置了一个帐户，还能够通过 Steam 聊天发送命令吗？
 
-**是**, 它在 **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** 部分中解释。 您可以通过 Steam 群聊进行此操作，尽管您可以使用 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** 对您来说可能更加容易。
+**是的**，[**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN#备注)章节有具体解释。 您可以使用 Steam 群组聊天，但 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-CN#asf-ui)** 可能是个更简单的方法。
 
 ---
 
 ### ASF 已运行，但我没获得任何卡牌掉落！
 
-卡片耕作率不同于游戏，您可以在 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** 中读取。 这需要花费一定时间，通常**每款游戏几小时**，您不应该期望运行程序几分钟就可以获得卡牌。 如果您看见 ASF 主动检查卡牌状态，并在一款游戏挂卡完成后切换到另一款游戏，则说明一切正常。 也有可能您为 `BotBehaviour` 属性设置了 `DismissInventoryNotifications` 选项，使您无法收到获得新物品的通知。 查看 **[配置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 了解详情。
+不同游戏的卡牌掉落速率有所区别，您可以阅读[**性能**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-CN)详细了解。 这需要花费一定时间，通常**每款游戏几小时**，您不应该期望运行程序几分钟就可以获得卡牌。 如果您看见 ASF 主动检查卡牌状态，并在一款游戏挂卡完成后切换到另一款游戏，则说明一切正常。 也有可能您为 `BotBehaviour` 属性设置了 `DismissInventoryNotifications` 选项，使您无法收到获得新物品的通知。 查看[**配置**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)了解详情。
 
 ---
 
 ### 如何让 ASF 完全断开我的帐户？
 
-在 Windows 上，您可以直接点击 [X] 关闭 ASF 进程。 If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 如果您只想停止自动挂卡，但是保持帐户运行，可以使用 `FarmingPreferences` [**机器人配置属性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)中的 `FarmingPausedByDefault` 选项和 `pause` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。
+在 Windows 上，您可以直接点击 [X] 关闭 ASF 进程。 如果您只想停止一个机器人，但是保持其他机器人运行，可以了解 `Enabled` **[机器人配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)**，或者 `stop` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。 如果您只想停止自动挂卡，但是保持帐户运行，可以使用 `FarmingPreferences` [**机器人配置属性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#机器人配置)中的 `FarmingPausedByDefault` 选项和 `pause` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**。
 
 ---
 
@@ -429,17 +429,17 @@ ASF 团队建议最多**拥有总共 10 个 Steam 帐户**，这也意味着最�
 
 ### 你与任何挂卡服务有关联吗？
 
-**不能**。 ASF 不属于任何服务，一切类似的声明都是虚假的。 您的 Steam 账户是您的属性，您可以随意使用您的账户。 但阀门在 **[Official ToS](https://store.steampowered.com/subscriber_agreement)** 中明确指出：
+**不**。 ASF 不属于任何服务，一切类似的声明都是虚假的。 您的 Steam 帐户是您的财产，您可以通过任何方式使用您的帐户，但 Valve 在[**官方订户协议**](https://store.steampowered.com/subscriber_agreement)中明确指出：
 
 > You are responsible for the confidentiality of your login and password and for the security of your computer system.（参考译文：您有责任保护您的用户名和密码以及保证计算机系统的安全性。） Valve is not responsible for the use of your password and Account or for all of the communication and activity on Steam that results from use of your login name and password by you, or by any person to whom you may have intentionally or by negligence disclosed your login and/or password in violation of this confidentiality provision.（参考译文：Valve 不负责您的密码和帐户的使用，也不对因您、您可能有意或因疏忽而泄露您的用户名和/或密码而导致的 Steam 上的任何通信和活动违反本保密条款负责。）
 
-ASF 基于宽松的 Apache 2.0 许可证授权，允许其他开发者合法地将 ASF 与自己的项目或服务进一步集成。 然而，按照 **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** 的规定，这种使用ASF的第三方项目不能保证是安全、审查、适当或合法的。 如果您想了解我们的意见，**我们强烈建议您不要与第三方服务分享任何帐户详细信息**。 如果这样的服务是**典型的骗局**，您的 Steam 帐户很可能会被盗，而 ASF 不会对任何第三方服务的安全声明负责，因为 ASF 团队从未授权或审查这些服务。 换句话说，**如果您选择忽略我们的建议，就需要在使用这些服务时自行承担风险**。
+ASF 基于宽松的 Apache 2.0 许可证授权，允许其他开发者合法地将 ASF 与自己的项目或服务进一步集成。 但是，此类使用 ASF 的第三方项目无法保证是安全的、经过审查的、适当的或者遵守 [**Steam 订户协议**](https://store.steampowered.com/subscriber_agreement)的。 如果您想了解我们的意见，**我们强烈建议您不要与第三方服务分享任何帐户详细信息**。 如果这样的服务是**典型的骗局**，您的 Steam 帐户很可能会被盗，而 ASF 不会对任何第三方服务的安全声明负责，因为 ASF 团队从未授权或审查这些服务。 换句话说，**如果您选择忽略我们的建议，就需要在使用这些服务时自行承担风险**。
 
-除此之外，官方 **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** 明确指出：
+此外，官方 [**Steam 订户协议**](https://store.steampowered.com/subscriber_agreement)明确指出：
 
 > You may not reveal, share or otherwise allow others to use your password or Account except as otherwise specifically authorized by Valve.（参考译文：除非 Valve 特别授权，否则您不得透露、分享或以其他方式允许他人使用您的密码或帐户。）
 
-这是您的帐户与您的选择。 但不要说没人警告过您。 ASF 是一个遵守上述所有规则的程序，因为您没有与任何人分享您的帐户详细信息，您以个人用途使用此程序，但任何其他的“挂卡服务”都需要您提供帐户凭据，所以它们违反了上述规则（实际上是其中数条规则）。 喜欢 **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** 评价 我们不提供任何法律咨询，您应该自行决定是否要使用这些服务。 或者不是，我们 **它直接违反了 [Steam ToS](https://store.steampowered.com/subscriber_agreement)** 如果发现阀门，可能导致停顿。 如上文所述，**我们强烈建议不使用任何此类服务**。
+这是您的帐户与您的选择。 但不要说没人警告过您。 ASF 是一个遵守上述所有规则的程序，因为您没有与任何人分享您的帐户详细信息，您以个人用途使用此程序，但任何其他的“挂卡服务”都需要您提供帐户凭据，所以它们违反了上述规则（实际上是其中数条规则）。 就像之前的 [**Steam 订户协议**](https://store.steampowered.com/subscriber_agreement)分析一样，我们不提供任何法律建议，您应该自己决定是否使用这些服务——我们的说法是，这种行为**直接违反** [**Steam 订户协议**](https://store.steampowered.com/subscriber_agreement)，如果 Valve 发现，您的 Steam 帐户就可能被停用。 如上文所述，**我们强烈建议不使用任何此类服务**。
 
 ---
 
@@ -451,17 +451,17 @@ ASF 基于宽松的 Apache 2.0 许可证授权，允许其他开发者合法地�
 
 此问题的原因可能是 Steam 的一个已知问题，即您拥有同一款游戏的两份许可，其中一份许可含有卡牌掉落限制。 通常这是因为您在 Steam 上领取了限时免费的游戏，同时又为同一款游戏激活了没有限制的序列号（例如来自付费捆绑包）。 如果出现这种情况，Steam 会在徽章页面上显示此游戏仍然有卡牌未掉落，但由于您的帐户拥有免费版本许可，无论您玩多久，都不会有卡牌掉落。 因为这不是 ASF 而是 Steam 的问题，我们无法在 ASF 一方绕过此问题，您必须自己解决。
 
-有两种方式解决此问题。 首先，你可以在ASF中将这个游戏列入黑名单 要么使用 `fbadd` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 要么使用 `黑名单` **[配置属性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 这将阻止 ASF 为此游戏挂卡，但这种方法治标不治本，并未能真正解决阻止您从此游戏中获得卡牌的根本问题。 第二种，您可以使用 Steam 客服的自助服务工具移除帐户内的免费许可，仅保留能够掉落卡牌的完整版许可。 为了这样做， 首先访问您的 **[许可证和产品密钥激活](https://store.steampowered.com/account/licenses)** 页面并为受影响的游戏找到免费和付费的许可证。 通常这非常简单——两者的名字相似，但免费版本的名字会包含“Limited Free Promotional Package”（限时免费促销包）或者类似“Promo”的单词，并且“获取方式”一列应显示为“免费赠送”。 但有时也会比较麻烦，例如免费许可也许在捆绑包中或者名称不同。 如果您找到了如上所述的两份许可——那么问题的根源就确实在此，您可以安全地移除免费许可，并且仍然保留游戏。
+有两种方式解决此问题。 第一种，您可以在 ASF 内使用 `fbadd` [**命令**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)或者 `Blacklist` [**配置属性**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)将此游戏加入黑名单。 这将阻止 ASF 为此游戏挂卡，但这种方法治标不治本，并未能真正解决阻止您从此游戏中获得卡牌的根本问题。 第二种，您可以使用 Steam 客服的自助服务工具移除帐户内的免费许可，仅保留能够掉落卡牌的完整版许可。 要做到这一点，首先您需要访问[**查看许可和产品序列号激活**](https://store.steampowered.com/account/licenses)页面，然后分别找到受影响游戏的免费与付费许可。 通常这非常简单——两者的名字相似，但免费版本的名字会包含“Limited Free Promotional Package”（限时免费促销包）或者类似“Promo”的单词，并且“获取方式”一列应显示为“免费赠送”。 但有时也会比较麻烦，例如免费许可也许在捆绑包中或者名称不同。 如果您找到了如上所述的两份许可——那么问题的根源就确实在此，您可以安全地移除免费许可，并且仍然保留游戏。
 
-为了从您的帐户中移除免费许可证， 访问 **[Steam 支持页面](https://help.steampowered.com/wizard/HelpWithGame)** 并将受影响的游戏名称放置到搜索栏 游戏应该在“产品”部分中可用，点击它。 或者，您也可以访问 `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` 链接，但要把其中的 `<appID>` 替换为受影响游戏的实际 AppID。 然后，点击“我想从帐户中移除这款游戏”，再选择您之前找到的免费版本许可，即通常在名字中包含“Limited Free Promotional Package”（或类似内容）的那一个。 在移除免费许可之后，ASF 应该已经能够从受影响的游戏中正常获得卡牌，您需要在移除许可之后重新启动挂卡操作，确保 Steam 这次提供了正确的许可。
+要从帐户内移除免费许可证，您需要访问 **[Steam 客服页面](https://help.steampowered.com/wizard/HelpWithGame)**，并在搜索框内输入受影响的游戏，这款游戏应该会出现在“产品”一栏中，点击此游戏。 或者，您也可以访问 `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` 链接，但要把其中的 `<appID>` 替换为受影响游戏的实际 AppID。 然后，点击“我想从帐户中移除这款游戏”，再选择您之前找到的免费版本许可，即通常在名字中包含“Limited Free Promotional Package”（或类似内容）的那一个。 在移除免费许可之后，ASF 应该已经能够从受影响的游戏中正常获得卡牌，您需要在移除许可之后重新启动挂卡操作，确保 Steam 这次提供了正确的许可。
 
 ---
 
 ### ASF 无法检测到 `X` 游戏可以挂卡，但我知道这款游戏包含 Steam 卡牌！
 
-这里有两个主要原因。 第一个也是最明显的原因是，您指的是这款游戏的 **Steam 商店页面**说明该游戏包含集换式卡牌。 这是**错误的**假设，因为它只是说明该游戏**支持**集换式卡牌，但不一定表示现在已经**启用**卡牌功能。 You can read more about this in **[official announcement](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
+这里有两个主要原因。 第一个也是最明显的原因是，您指的是这款游戏的 **Steam 商店页面**说明该游戏包含集换式卡牌。 这是**错误的**假设，因为它只是说明该游戏**支持**集换式卡牌，但不一定表示现在已经**启用**卡牌功能。 您可以阅读这篇[**官方新闻**](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)了解更多。
 
-简而言之，Steam商店中的卡片掉落图标并不意味着任何东西。 请检查您的 **[徽章页面](https://steamcommunity.com/my/badges)** 以确认游戏是否启用了卡片滴——这也是ASF 正在做的。 如果您的游戏没有出现在可掉落卡牌列表中，那么无论因为什么原因，这款游戏都**无法**挂卡。
+简而言之，Steam 商店页面的集换式卡牌图标并不能代表什么，请检查您的[**徽章页面**](https://steamcommunity.com/my/badges)，确认该游戏是否启用了卡牌掉落——这也是 ASF 采用的方式。 如果您的游戏没有出现在可掉落卡牌列表中，那么无论因为什么原因，这款游戏都**无法**挂卡。
 
 第二个原因不是很明显，有时您的徽章页面确实说明该游戏可以掉落卡牌，但是 ASF 没有马上为它挂卡。 除非您遇到了其他漏洞，例如 ASF 无法检查徽章页面（如下所述），否则这只是一种缓存效果，即 ASF 访问的 Steam 徽章页面是过时的版本。 等缓存过期后，此问题很快就会自行解决。 我们也没有办法解决这个问题。
 
@@ -491,7 +491,7 @@ ASF 的一般规则是，警告**不是**错误，因此您**不**需要报告�
 
 在正常条件下，任何 ASF 的崩溃或退出都会在程序目录内生成一份 `log.txt` 供您查看，这可能会对排查错误有帮助。 此外，一些较早的日志会被归档在 `logs` 文件夹下，因为每次运行时，ASF 都会生成新的 `log.txt` 覆盖原来的日志文件。
 
-然而，如果连 .NET 运行时环境都无法在您的机器上启动，就无法生成 `log.txt`。 如果发生在您身上，你很可能会忘记安装 .NET 前提条件，如 **[设置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** 指南。 其他的常见问题包括您启动了错误的操作系统版本，或者您缺少了本机 .NET 运行时环境依赖项。 如果控制台窗口关闭得太快，您就无法看到错误消息，您可以打开一个独立的控制台窗口，然后从中启动 ASF 二进制文件。 例如，在 Windows 上，打开 ASF 文件夹，按住 `Shift` 键，右键单击文件夹空白处，选择“*在此处打开命令窗口*”（或 *Powershell*），然后在控制台中输入 `.\ArchiSteamFarm.exe`，按回车键确认。 这样，您就可以获得 ASF 无法正常启动的原因说明。
+然而，如果连 .NET 运行时环境都无法在您的机器上启动，就无法生成 `log.txt`。 如果发生这种情况，很可能您忘了安装我们在[**安装指南**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-zh-CN#安装操作系统包)中提到的 .NET 依赖项。 其他的常见问题包括您启动了错误的操作系统版本，或者您缺少了本机 .NET 运行时环境依赖项。 如果控制台窗口关闭得太快，您就无法看到错误消息，您可以打开一个独立的控制台窗口，然后从中启动 ASF 二进制文件。 例如，在 Windows 上，打开 ASF 文件夹，按住 `Shift` 键，右键单击文件夹空白处，选择“*在此处打开命令窗口*”（或 *Powershell*），然后在控制台中输入 `.\ArchiSteamFarm.exe`，按回车键确认。 这样，您就可以获得 ASF 无法正常启动的原因说明。
 
 ---
 
@@ -529,7 +529,7 @@ ASF 将尽最大努力建立连接，不仅包括拉取最新的服务器列表�
 
 ### `无法获取徽章信息，将稍后再试 ！`
 
-通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。 您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。 头部到 **[配置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 以了解更多关于 `SteamParentalCode` 的信息。
+通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。 您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。 您可以阅读[**配置**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)进一步了解 `SteamParentalCode`。
 
 其他原因包括暂时的 Steam 问题、网络问题等。 如果几个小时后，问题仍然没有恢复，并且您确认您的 ASF 配置是正确的，请向我们反馈。
 
@@ -537,17 +537,17 @@ ASF 将尽最大努力建立连接，不仅包括拉取最新的服务器列表�
 
 ### ASF 发生 `Request failed after 5 tries`（该请求在 5 次尝试后失败）错误！
 
-通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。 您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。 头部到 **[配置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 以了解更多关于 `SteamParentalCode` 的信息。
+通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。 您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。 您可以阅读[**配置**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)进一步了解 `SteamParentalCode`。
 
 如果不是因为家庭监护 PIN，那么这是一个最常见的错误，您应该习惯这一点，它只是意味着 ASF 向 Steam 网络连续发送了 5 次请求，但没有得到有效的响应。 通常情况下，这意味着 Steam 宕机了、出现问题或者正在维护——ASF 能够发现这样的问题，您不应该为此担心，除非这种情况连续发生了几个小时，并且其他用户没有发生同样的问题。
 
 如何检查 Steam 是否宕机？ **[Steam Status](https://steamstat.us)** 是一个检查 Steam 服务器是否**应该**正常的网站，如果您发现了错误，特别是社区或 Web API 的错误，则表明 Steam 遇到了问题。 您可以把 ASF 丢在一边让它稍后自行恢复，或者退出程序自己掌握等待的时间。
 
-但情况并非总是如此，因为在某些情况下，Steam 状态可能无法检测到Steam 问题。 例如，Valve在2016年6月7日破坏了HTTPS对Steam社区的支持 - 访问 **[SteamCommunity](https://steamcommunity.com)** 通过 HTTPS 丢失了一个错误。 因此，也不要盲目地相信 Steam Status，您最好自己检查是否一切正常。
+然而，情况并非总是如此，因为在某些情况下 Steam Status 无法检测到 Steam 的问题，例如，2016 年 6 月 7 日，Valve 破坏了 HTTPS 支持，导致通过 HTTPS 访问 [**Steam 社区**](https://steamcommunity.com)会发生错误。 因此，也不要盲目地相信 Steam Status，您最好自己检查是否一切正常。
 
 此外，Steam 还包括各种访问频率限制措施，如果您一次发送了大量请求，Steam 就会临时封禁您的 IP。 ASF 了解这种情况，已经在配置文件内为您提供了各种不同的限速属性。 默认设置已经过优化，能够管理**合理**数量的机器人，如果您的机器人数量过大导致 Steam 对您说不，您就需要调整这些属性避免发生这种事，或者忽略此事，继续面对错误。 我想没人会选择第二个选项，所以请阅读相关主题，并特别注意 `WebLimiterDelay` 属性，这是适用于所有 Web 请求的一个通用限制。
 
-没有适合任何人的“金科玉律”，因为封禁受到多种第三方因素的影响，这也是为何您需要自己实验，找到适合您的值。 您也可以忽略这一点，使用类似 `10000` 等一定能正常工作的值，但请不要抱怨 ASF 无论做什么操作都要花 10 秒时间，仅仅解析徽章页面就要花费 5 分钟。 In addition to that, it's entirely possible that no limiter will do anything because you have so huge amount of bots that you're hitting **[hard limit](#how-many-bots-can-i-run-with-asf)** that was mentioned above. 没错，您完全有可能登录 Steam 网络（客户端）没有任何问题，但是 Steam Web（网站）会在您一次建立 100 个会话之后开始拒绝您的连接。 ASF 需要 Steam 网络和 Steam Web 共同运行，其中每一个出现问题都会导致您遇到问题。
+没有适合任何人的“金科玉律”，因为封禁受到多种第三方因素的影响，这也是为何您需要自己实验，找到适合您的值。 您也可以忽略这一点，使用类似 `10000` 等一定能正常工作的值，但请不要抱怨 ASF 无论做什么操作都要花 10 秒时间，仅仅解析徽章页面就要花费 5 分钟。 除此之外，以上限制可能没有发挥作用，因为如果您的机器人数量很多，还有可能触及上文所述的[**硬性限制**](#asf-可以运行多少个机器人)。 没错，您完全有可能登录 Steam 网络（客户端）没有任何问题，但是 Steam Web（网站）会在您一次建立 100 个会话之后开始拒绝您的连接。 ASF 需要 Steam 网络和 Steam Web 共同运行，其中任何一个出现问题都会导致您遇到问题。
 
 如果以上解释都不能解决问题，并且您仍然不知道哪里发生了故障，可以随时启用 `Debug` 模式，自己检查 ASF 的日志了解请求失败的具体原因。 例如：
 
@@ -564,7 +564,7 @@ InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 
 ### ASF 看起来卡住了，我如果不按下一个键，控制台就没有任何输出！
 
-很可能您正在使用 Windows，并且您的控制台启用了快速编辑模式。 请参阅 **[这个](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** 关于StackOverflow 的问题以获取技术解释。 您应该右键单击 ASF 控制台窗口，打开属性，然后取消勾选快速编辑模式的复选框。
+很可能您正在使用 Windows，并且您的控制台启用了快速编辑模式。 请参考 StackOverflow 上的[**这个**](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)问题获得技术上的解释。 您应该右键单击 ASF 控制台窗口，打开属性，然后取消勾选快速编辑模式的复选框。
 
 ---
 
@@ -572,11 +572,11 @@ InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 
 首先是最明显的事实——新帐户受到交易限制。 ASF 无法使用新帐户接受或者发送交易，直到您在商店中充值或者花费 5 美元来解锁此帐户的限制。 在这种情况下，ASF 会认为库存是空的，因为其中每一张卡牌都不可交易。
 
-下一步，如果您不使用 **[ASF 2F](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, 这可能是ASF事实上接受/发送的交易，但您需要通过您的电子邮件确认它。 同样地，如果您使用经典 2FA，就需要在手机验证器中确认交易。 目前，交易确认是一项**强制**措施，所以如果您不想手动接受它们，就需要将您的验证器导入为 ASF 2FA。
+接下来，如果您没有使用 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)** ，可能 ASF 实际上已经接受/发送了交易报价，但是您还需要通过电子邮件确认交易。 同样地，如果您使用经典 2FA，就需要在手机验证器中确认交易。 目前，交易确认是一项**强制**措施，所以如果您不想手动接受它们，就需要将您的验证器导入为 ASF 2FA。
 
 还需注意，您只能与好友或者公开交易链接的人交易。 如果您尝试使用 `loot` 等命令发起*机器人发给 Master 用户*的交易，就需要保证机器人在您的好友列表中，或者在机器人的配置中设定您的 `SteamTradeToken`。 请保证此令牌是有效的，否则您将无法发送交易。
 
-然后，请记住，新设备有 7 天的交易锁定，所以如果您刚刚将您的帐户添加到 ASF，就需要等待 7 天，之后一切都可以正常工作。 That limitation includes **both** accepting **and** sending trades. 该限制并非一定会触发，有的人立刻就可以发送和接受交易。 但大多数人**会**受影响，遇到交易锁定，即使您可以通过同一台机器上的 Steam 客户端发送和接受交易。 耐心等待，您无法加速这个过程。 同样，如果您删除或更改各种 Steam 安全相关的设置，例如两步验证、Steam 令牌、密码、电子邮件地址等，很可能会遇到类似的交易锁定。 通常，您需要检查能否手动使用此帐户发送交易，如果可以，这很可能就是经典的 7 天新设备交易锁定。
+然后，请记住，新设备有 7 天的交易锁定，所以如果您刚刚将您的帐户添加到 ASF，就需要等待 7 天，之后一切都可以正常工作。 这项限制**同时**适用于接受**和**发送交易。 该限制并非一定会触发，有的人立刻就可以发送和接受交易。 但大多数人**会**受影响，遇到交易锁定，即使您可以通过同一台机器上的 Steam 客户端发送和接受交易。 耐心等待，您无法加速这个过程。 同样，如果您删除或更改各种 Steam 安全相关的设置，例如两步验证、Steam 令牌、密码、电子邮件地址等，很可能会遇到类似的交易锁定。 通常，您需要检查能否手动使用此帐户发送交易，如果可以，这很可能就是经典的 7 天新设备交易锁定。
 
 最后，请记住，一个帐户最多只能向另一个帐户发送 5 个处理中的交易，所以如果您有来自某个机器人的 5 个（或更多）处理中的交易报价，ASF 就无法再发送新的交易。 这个问题很罕见，但仍然值得一提，特别是如果您在没有使用 ASF 2FA 的情况下设置自动发送交易报价，您可能会忘记确认之前的交易。
 
@@ -590,7 +590,7 @@ InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 
 ASF 使用登录密钥使凭据长期有效（如果 `UseLoginKeys` 为启用状态），这与 Steam 本身使用的机制相同——您只需要输入一次两步验证/Steam 令牌代码。 然而，由于 Steam 网络本身的问题，有可能登录密钥没有被保存，不仅 ASF 有这样的问题， Steam 官方客户端也有（即使勾选了“记住我的密码”，每次登录仍要输入用户名和密码）。
 
-您可以删除受影响机器人的 `BotName.db` 和 `BotName.bin` 文件（如果存在的话），然后尝试再次将 ASF 链接到您的帐户，但该方法通常不会有任何作用。 一些用户报告说， **[取消了所有设备的授权。](https://store.steampowered.com/twofactor/manage)** Steam方应该帮助。更改密码也会这样做。 However, those are only workarounds that are not even guaranteed to work, the real ASF-based solution is to import your authenticator as **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** - this way ASF can generate tokens automatically when they're needed, and you don't have to input them manually. 通常，一段时间后，该问题就会自动消失，所以您也可以耐心等待。 当然，您也可以向 Valve 询问解决方案，因为我无法强制要求 Steam 网络认可我们的登录密钥。
+您可以删除受影响机器人的 `BotName.db` 和 `BotName.bin` 文件（如果存在的话），然后尝试再次将 ASF 链接到您的帐户，但该方法通常不会有任何作用。 一些用户报告说在 Steam 网站上[**取消对其他所有设备的授权**](https://store.steampowered.com/twofactor/manage)或者修改密码会有帮助。 但这些仅仅是一些小窍门，不一定总是有效，ASF 的真正解决方案是将您的验证器导入为 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)**——当需要时，ASF 可以自动生成令牌代码，而不需要您手动输入。 通常，一段时间后，该问题就会自动消失，所以您也可以耐心等待。 当然，您也可以向 Valve 询问解决方案，因为我无法强制要求 Steam 网络认可我们的登录密钥。
 
 作为一个旁注，您也可以将 `UseLoginKeys` 配置属性设置为 `false`，来禁用登录密钥功能，但这无法解决问题，仅仅能跳过登录密钥的报错。 ASF 已经了解此问题，如果它可以自己获取所有需要的登录凭据，就会尽量避免使用登录密钥，如果您可以提供所有登录细节，并且使用 ASF 2FA，就不需要手动调整 `UseLoginKeys` 属性。
 
@@ -609,7 +609,7 @@ ASF 使用登录密钥使凭据长期有效（如果 `UseLoginKeys` 为启用状
 
 如果符合防暴力破解或者频率限制的情况，问题会在一段时间后自行消失，所以您只需要等待，并且在此期间不要尝试登录。 如果您经常遇到该问题，也许增大 `LoginLimiterDelay` 配置属性的值是更明智的选择。 多次重新启动程序与发送更多有意或无意的登录请求显然对解决问题没有任何帮助，因此请尽量避免这样做。
 
-如果符合登录密钥过期的情况——ASF 将删除旧密钥，并在下次登录时请求新的（如果您的帐户受 2FA 保护，就需要您提供 2FA 令牌。 如果您的帐户使用了 ASF 2FA，就可以自动生成并使用令牌）。 This can naturally happen over time, but if you get this issue on each login, it's possible that Steam for some reason decided to ignore our login key save requests, as mentioned in the issue **[above](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**. 您当然可以完全禁用 `UseLoginKeys`，但这并没有解决问题，只会避免每次都提示移除过期的登录密钥。 按上文所述，真正的解决方案是使用 ASF 2FA。
+如果符合登录密钥过期的情况——ASF 将删除旧密钥，并在下次登录时请求新的（如果您的帐户受 2FA 保护，就需要您提供 2FA 令牌。 如果您的帐户使用了 ASF 2FA，就可以自动生成并使用令牌）。 随着时间的流逝，发生这种情况很正常，但如果您每次登录都遇到该问题，则可能 Steam 出于某种原因决定忽略我们保存的登录密钥，如[**此问题**](#为什我每次登录都需要输入两步验证steam-令牌--removed-expired-login-key已删除过期的登录密钥)所述。 您当然可以完全禁用 `UseLoginKeys`，但这并没有解决问题，只会避免每次都提示移除过期的登录密钥。 按上文所述，真正的解决方案是使用 ASF 2FA。
 
 最后，如果您使用了错误的用户名 + 密码组合，显然您需要纠正此问题，或者禁用受影响的机器人。 ASF 无法自行猜测 `InvalidPassword` 是否意味着凭据无效或任何上述原因，因此它只能继续尝试，直到成功。
 
@@ -634,7 +634,7 @@ ASF 使用登录密钥使凭据长期有效（如果 `UseLoginKeys` 为启用状
 
 当 ASF 无法与给定服务器建立安全连接时，就会发生此错误，这通常都是因为 SSL 证书不受信任造成的。
 
-在绝大多数情况下，该错误的原因是您的**设备日期/时间错误**。 每个 SSL 证书都有颁发时间和过期时间。 If your date is invalid and out of those two bounds then the certificate can't be trusted due to a potential **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** attack and ASF refuses to make a connection.
+在绝大多数情况下，该错误的原因是您的**设备日期/时间错误**。 每个 SSL 证书都有颁发时间和过期时间。 如果您的日期无效，并且超出这个范围，则该证书就会因为潜在的 **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)**（中间人）攻击风险而不受信任，而 ASF 就会拒绝建立连接。
 
 显而易见的解决方案是为您的机器设置正确的日期。 强烈建议您启用自动日期同步功能，例如 Windows 内置的日期同步，或者 Linux 上的 `ntpd`。
 
@@ -658,6 +658,6 @@ ASF 使用登录密钥使凭据长期有效（如果 `UseLoginKeys` 为启用状
 
 **确保您在可信来源下载 ASF**。 唯一官方的可信来源是 GitHub 上的 **[ASF 发布页面](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**（这也是 ASF 的自动更新来源）——**任何其他来源都是不可信的，并且可能会被其他人添加恶意软件**——您不应该信任任何其他的下载来源，确保您的 ASF 来自于我们。
 
-如果您确信您的 ASF 来自于可信来源，那么很可能这是一条误报。 **发生在过去**A, **现在**, **将来**。 如果您担心使用 ASF 的安全性，那么我建议您使用多个不同的反病毒软件扫描 ASF，以获得实际的检测率，例如，您可以通过 **[VirusTotal](https://www.virustotal.com)**（或任何类似的在线服务）来检测。
+如果您确信您的 ASF 来自于可信来源，那么很可能这是一条误报。 在**过去**、**现在**和**未来**，一直都会发生这样的事。 如果您担心使用 ASF 的安全性，那么我建议您使用多个不同的反病毒软件扫描 ASF，以获得实际的检测率，例如，您可以通过 **[VirusTotal](https://www.virustotal.com)**（或任何类似的在线服务）来检测。
 
 如果您使用的反病毒软件错将 ASF 识别为恶意软件，那么**您应该将此文件样本发送给您使用的反病毒软件的开发者，使他们进行分析并改进扫描引擎**，因为显然他们的引擎并不完美。 ASF 的代码没有问题，也没有什么需要我们修复，因为我们不是在分发恶意软件，向我们反馈这些误报是没有意义的。 我们强烈建议您如上文所述，发送 ASF 样本进行进一步分析，但如果您不想费力这样做，也可以随时将 ASF 加入反病毒软件的例外列表中，或者禁用反病毒软件，或者换用另一款。 遗憾的是，我们已经习惯了反病毒软件的愚蠢，因为每隔一段时间，就会有一些反病毒软件将 ASF 检测为病毒，虽然持续时间都很短，并被其开发者快速修复，但正如我上文指出的——在**过去**、**现在**和**未来**，一直都会发生这样的事。 ASF 不包含任何恶意代码，您可以审查 ASF 的代码，甚至自己从源代码编译。 我们不是黑客，不会混淆 ASF 代码将自己隐藏在反病毒软件的扫描和误报中，所以不要期望我们修复不存在的问题——我们没有什么“病毒”可以修复。

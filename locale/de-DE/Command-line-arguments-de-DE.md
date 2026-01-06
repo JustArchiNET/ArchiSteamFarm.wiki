@@ -135,6 +135,6 @@ ASF_PATH=/opt/Zielverzeichnis dotnet /opt/ASF/ArchiSteamFarm.dll #Identisch mit 
 
 `--system-required` – Die Verwendung dieser Option veranlasst ASF, dem Betriebssystem zu signalisieren, dass das System für die gesamte Lebensdauer des Prozesses betriebsbereit sein muss. Dies kann besonders nützlich sein, wenn Sie ASF über Nacht auf Ihrem PC oder Laptop verwenden, da ASF das System davon abhält, in den Ruhemodus zu gelangen. Diese Funktion wird derzeit unter Linux und Windows unterstützt.
 
-Unter Linux, Sie müssen korrekt mit **[dbus](https://en.wikipedia.org/wiki/D-Bus)** mit Login-Daemon arbeiten, der `Inhibit()` Funktion unterstützt - sowohl `systemd` als auch `elogind` werden bestätigt, um dies zu unterstützen.
+Unter Linux müssen Sie korrekt **[dbus](https://en.wikipedia.org/wiki/D-Bus)** mit Login-Daemon arbeiten, der **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** unterstützt. Zwei beliebteste Daemons, `systemd` und `elogind`werden bestätigt, um dies zu unterstützen. Die Mehrzahl der Desktop-Umgebungen (wie Gnome oder KDE) sollte aus der Box heraus funktionieren da sie bereits auf diese Funktionalität für ihre eigenen Bedürfnisse angewiesen sind.
 
 Keine speziellen Anforderungen für Windows, es sollte aus dem Feld funktionieren.

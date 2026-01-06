@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Sama kuin env
 
 `--system-vaadittu` - tämän kytkimen ilmoittaminen aiheuttaa sen, että ASF yrittää viestittää käyttöjärjestelmän että prosessi vaatii järjestelmän olevan toiminnassa koko elinkaarensa ajan. Tämä voi osoittautua erityisen hyödylliseksi, kun maanviljely tietokoneen tai kannettavan tietokoneen yöllä, koska ASF pystyy pitämään järjestelmän hereillä kun se on käynnissä. Tämä ominaisuus on tällä hetkellä tuettu Linuxissa ja Windowsissa.
 
-Linuxissa Tarvitset kunnolla toimivat **[dbus](https://en.wikipedia.org/wiki/D-Bus)** ja kirjautuminen tukee `Inhibit()` -funktio - molemmat `systemd` sekä `elogind` vahvistuvat tukemaan sitä.
+Linuxissa sinun on toimittava kunnolla **[dbus](https://en.wikipedia.org/wiki/D-Bus)** ja kirjautumisprosessi tukee **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** -toimintoa. Kaksi suosituinta esikuvaa, `systeemi` sekä `elogind`, vahvistetaan tukemaan sitä. Suurimman osan työpöytäympäristöistä (kuten Gnome tai KDE) pitäisi toimia laatikossa, koska ne ovat jo riippuvaisia tästä toiminnallisuudesta omia tarpeitaan.
 
 Ikkunoita koskevia erityisvaatimuksia ei ole, sen pitäisi toimia laatikossa.
