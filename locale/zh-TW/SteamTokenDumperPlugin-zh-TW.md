@@ -115,4 +115,4 @@ STD外掛程式提供額外的ASF指令⸺&#8203;`std [Bots]`&#8203;⸺使您能
 
 提交常式負責提交已被解析物品的組合包權杖、應用程式權杖及Depot金鑰（透過上述的解析常式）。 在這裡，您的黑名單會立即生效，因為即使外掛程式已解析了資訊，但若您將其加入黑名單，提交常式實際上就不會把它提交給SteamDB，無論是否已被解析。 請注意，在此處我們不再與樹有任何關連，提交常式不會知道應用程式的資訊是來自這個或那個組合包，所以它只會跳過特定的、已加入黑名單中的物品，而不會考慮它們的相關性。
 
-對於大部分的開發人員及發行商來說，啟用&#8203;`SkipAutoGrantPackages`&#8203;應已足夠滿足需要。若有額外需要，可以使用&#8203;`SecretPackageIDs`&#8203;，它能有效地從起始分支切斷，並且只要沒有其他組合包鏈結至相同的應用程式，能保證裡面包含的應用程式及Depot都不會被提交。 若您需要雙重保險，您還可以使用&#8203;`SecretAppIDs`&#8203;，即使有其他未加入黑名單的組合包鏈結至應用程式，它也會被跳過解析。 一般情形不需要使用&#8203;`SecretDepotIDs`&#8203;，除非您有特殊需要（例如提交組合包及應用程式資訊時跳過特定的Depot），或您想要多加一層以獲得三重保險。
+For majority of the developers and publishers, it should be enough to keep `SkipAutoGrantPackages` enabled, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. 若您需要雙重保險，您還可以使用&#8203;`SecretAppIDs`&#8203;，即使有其他未加入黑名單的組合包鏈結至應用程式，它也會被跳過解析。 一般情形不需要使用&#8203;`SecretDepotIDs`&#8203;，除非您有特殊需要（例如提交組合包及應用程式資訊時跳過特定的Depot），或您想要多加一層以獲得三重保險。
