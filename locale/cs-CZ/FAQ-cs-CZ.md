@@ -491,6 +491,8 @@ Za normálních podmínek každá chyba nebo ukončení ASF vygeneruje protokol 
 
 Pokud však ani běh .NET není schopen zavést systém na vašem počítači, `log.txt` nebude vygenerován. Pokud se tak stane, pak jste pravděpodobně zapomněli nainstalovat .NET předpoklady, jak je uvedeno v **[nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** průvodce. K dalším běžným problémům patří pokusit se spustit špatnou variantu ASF pro váš OS, nebo jiným způsobem chybí nativní závislosti .NET na běhu. Pokud se okno konzole zavře příliš brzy, abyste mohli přečíst zprávu, pak otevřete nezávislou konzoli a spusťte binární soubor ASF. Například v systému Windows, otevřete adresář ASF, podržte `Shift`, klikněte pravým tlačítkem myši uvnitř složky a zvolte "*otevřít příkaz zde*" (nebo *powershell*), poté zadejte do konzole `. ArchiSteamFarm.exe` a potvrďte s enter. Tímto způsobem získáte přesnou zprávu, proč aplikace ASF nezačíná správně.
 
+Pokud neexistuje žádný výstup a jste v systému Windows, obvyklým důvodem pro to, aby nebyly nainstalovány všechny dostupné aktualizace systému Windows - ujistěte se, že používáte aktuální OS, protože nepodporujeme používání ASF na Windows bez splnění této podmínky ani tak dále.
+
 ---
 
 ### ASF si při hraní vybírá relaci mého klienta Steam! / *Tento účet je přihlášen na jiném PC*

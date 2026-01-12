@@ -491,6 +491,8 @@ Under normale forhold vil ethvert ASF-krasj eller -avkjørsel skape en `log. xt`
 
 Hvis allikevel ikke kjøretiden for .NET er i stand til å starte på maskinen din, vil ikke `log.txt` bli generert. Hvis det skjer deg så har du sannsynligvis glemt å installere .NET forutsetningene som er beskrevet i **[og på](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guiden. Andre vanlige problemer inkluderer forsøk på å starte feil ASF-variant for OS, eller på annen måte manglende naturlig .NET kjøretidsavhengighet. Hvis konsollvinduet lukker for raskt for å lese meldingen, åpne den uavhengige konsollen og start ASF-binærfilen derfra. For eksempel på Windows, åpne ASF-katalog, hold `Shift`, høyre-klikk inne i mappen og velg "*åpne kommandolinduet her*" (eller *powershell*), deretter skriv inn konsollen `. ArchiSteamFarm.exe` og bekreft med enter. På denne måten får du presise meldinger om at ASF ikke starter ordentlig.
 
+Hvis det ikke er noe utdata, og du er i Windows, den vanlige årsaken til at det ikke har alle tilgjengelige Windows oppdateringer installert - forsikre deg om at du bruker det oppdaterte OS, siden vi ikke støtter ASF på Windows uten å møte denne betingelsen noen av måtene.
+
 ---
 
 ### ASF sparker min Steam-klient-økt mens jeg spiller! / *Denne kontoen er logget på en annen PC*

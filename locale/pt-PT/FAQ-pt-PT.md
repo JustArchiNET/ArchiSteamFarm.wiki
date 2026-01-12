@@ -491,6 +491,8 @@ Em condições normais, qualquer falha ou fechamento do ASF gerará um log `. xt
 
 No entanto, se nem mesmo o tempo de execução .NET não for capaz de ligar no seu computador, então o `log.txt` não será gerado. Se isso acontecer com você, provavelmente você esqueceu de instalar os pré-requisitos .NET, como consta no guia **[configurando](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**. Outros problemas comuns incluem tentar rodar a variante errada do ASF para seu SO, ou de outra forma a falta de dependências nativas do .NET em tempo de execução. Se a janela de console fechar cedo demais para você ler a mensagem, então abra um console independente e rode o executável do ASF por lá. Por exemplo, no Windows, abra a pasta ASF, segure `Shift`, clique com o botão direito dentro da pasta e escolha "*abra a janela de comando aqui*" (ou *powershell*), em seguida, digite o console `. ArchiSteamFarm.exe` e confirme com enter. Desta forma você obterá a mensagem precisa porque o ASF não está iniciando corretamente.
 
+Se não houver saída, e você estiver no Windows, a razão habitual para isso é não ter todas as atualizações disponíveis do Windows instaladas - certifique-se de estar usando o sistema operacional atualizado, já que não suportamos rodar o ASF no Windows sem atender essa condição de qualquer maneira.
+
 ---
 
 ### O ASF está expulsando minha sessão no cliente Steam enquanto eu jogo! / *Esta conta está logada em outro PC*

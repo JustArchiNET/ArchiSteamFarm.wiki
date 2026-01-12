@@ -491,6 +491,8 @@ General ASF rule is that warnings are **not** errors, therefore they should **no
 
 Однак, якщо навіть .NET runtime не здатний виконати завантаження на вашому пристрої, то `log.txt` не буде згенеровано. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. До інших поширених проблем відносяться спроби запустити невірний варіант ASF для вашої ОС, або з іншого боку, відсутні вбудовані залежності від середовища виконання .NET. Якщо консольне вікно зачиняється занадто швидко для того, щоб прочитати повідомлення, тоді відкрийте незалежну консоль та запустіть ASF виконуваний файл ASF. For example on Windows, open ASF directory, hold `Shift`, right click inside the folder and choose "*open command window here*" (or *powershell*), then type into the console `.\ArchiSteamFarm.exe` and confirm with enter. Таким чином, ви отримаєте точне повідомлення, чому ASF працює не належним чином.
 
+Якщо немає виводу, і ви на Windows, звичайна причина цього полягає в тому, що немає всіх встановлених оновлень Windows - переконайтеся, що ви використовуєте найсвіжішу версію ОС, оскільки ми не підтримуємо запуск ASF на Windows без задоволення цієї умови.
+
 ---
 
 ### ASF б'є мій сеанс клієнта Steam, коли я граю! / *Ця обліковка ввійшла на іншому комп'ютері*

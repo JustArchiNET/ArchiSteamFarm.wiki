@@ -491,6 +491,8 @@ Unter normalen Bedingungen erzeugt jeder ASF-Absturz oder -Beendigung eine `log.
 
 Wenn jedoch selbst die .NET Runtime nicht in der Lage ist, auf Ihrem Gerät zu booten, dann wird `log.txt` nicht erstellt. Wenn das mit Ihnen geschieht, dann haben Sie höchstwahrscheinlich vergessen, .NET Voraussetzungen zu installieren, wie in **[angegeben,](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** Anleitung einzurichten. Andere häufige Probleme können der Versuch sein, eine falsche ASF-Variante für Ihr Betriebssystem zu starten, oder auf andere Weise fehlende native .NET Laufzeitabhängigkeiten. Wenn sich das Konsolenfenster zu früh schließt, als dass du die Nachricht lesen könntest, dann öffne die unabhängige Konsole und starte von dort aus die ASF-Binärdatei. Öffnen Sie beispielsweise unter Windows das ASF-Verzeichnis, halten Sie `Shift` gedrückt, klicken Sie mit der rechten Maustaste in den Ordner und wählen Sie *„Befehlsfenster hier öffnen“* (oder *Powershell*), geben Sie dann in die Konsole `.\ArchiSteamFarm.exe` ein und bestätigen Sie mit Enter. Auf diese Weise erhältst du eine genaue Meldung, warum ASF nicht richtig startet.
 
+Wenn es keine Ausgabe gibt und Sie unter Windows sind, der übliche Grund dafür ist, dass nicht alle verfügbaren Windows-Updates installiert sind - stellen Sie sicher, dass Sie das aktuelle Betriebssystem verwenden, da wir die Ausführung von ASF unter Windows nicht unterstützen, ohne diese Bedingung zu erfüllen.
+
 ---
 
 ### ASF wirft mich aus meiner Steam-Client-Sitzung während ich spiele! / *Dieser Account wird an einem anderen PC verwendet*

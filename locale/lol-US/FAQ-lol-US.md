@@ -491,6 +491,8 @@ IN NORMAL CONDISHUNS, ANY ASF CRASH OR EXIT WILL GENERATE `log.txt` IN DA PROGRA
 
 HOWEVR, IF EVEN .NET RUNTIME ISNT ABLE 2 BOOT ON UR MACHINE, DEN `log.txt` WILL NOT BE GENERATD. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. OTHR COMMON PROBLEMS INCLUDE TRYIN 2 LAUNCH WRONG ASF VARIANT 4 UR OS, OR IN OTHR WAI MISIN NATIV .NET RUNTIME DEPENDENCIEZ. IF TEH CONSOLE WINDOW CLOSEZ 2 SOON 4 U 2 READ TEH MESAGE, DEN OPEN INDEPENDENT CONSOLE AN LAUNCH ASF BINARY FRUM THAR. 4 EXAMPLE ON WINDOWS, OPEN ASF DIRECTORY, HOLD `Shift`, RITE CLICK INSIDE TEH FOLDR AN CHOOSE "*open command window here*" (OR *powershell*), DEN TYPE INTO TEH CONSOLE `.\ArchiSteamFarm.exe` AN CONFIRM WIF ENTR. DIS WAI ULL GIT PRECIZE MESAGE Y ASF IZ NOT STARTIN PROPERLY.
 
+If there's no output, and you're on Windows, the usual cause for that is not having all available Windows updates installed - ensure you're using up-to-date OS, as we don't support running ASF on Windows without meeting that condition either way.
+
 ---
 
 ### ASF IZ KICKIN MAH STEAM CLIENT SESHUN WHILE IM PLAYIN! / *This account is logged on another PC*

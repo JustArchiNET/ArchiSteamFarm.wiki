@@ -647,6 +647,8 @@ Erorile indică, pe de altă parte, o situație care nu ar trebui să aibă loc,
 
 Cu toate acestea, dacă nici măcar .NET nu poate porni pe calculator, atunci `log.txt` nu va fi generat. Dacă vi se întâmplă acest lucru, cel mai probabil ați uitat să instalați .NET premise așa cum se menționează în **[configurarea](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** ghid. Alte probleme comune includ încercarea de a lansa o variantă ASF greșită pentru SO sau în alt mod lipsa dependențelor native .NET runtime. Dacă fereastra de consolă se închide prea curând pentru a citi mesajul, atunci deschideți o consolă independentă și lansați ASF de acolo. De exemplu pe Windows, deschide directorul ASF, țineți apăsat `Shift`, click dreapta în interiorul dosarului și alege "*deschide fereastra de comandă*" (sau *powershell*), apoi tastați în consola `. ArchiSteamFarm.exe` și confirmă cu enter. În acest fel veți primi un mesaj precis de ce ASF nu pornește în mod corespunzător.
 
+Dacă nu există ieșire și ești pe Windows, cauza obișnuită pentru asta nu este să ai toate actualizările Windows instalate - asigură-te că folosești sistemul de operare actualizat, pentru că nu acceptăm rularea ASF pe Windows fără a îndeplini această condiție.
+
 
 
 ---

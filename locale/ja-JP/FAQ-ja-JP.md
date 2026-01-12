@@ -491,6 +491,8 @@ In normal conditions, any ASF crash or exit will generate a `log.txt` in the pro
 
 ただし、.NET ランタイムでもマシンで起動できない場合は、 `log.txt` は生成されません。 それが起こった場合、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** ガイドに記載されているように、.NET の前提条件をインストールするのを忘れてしまう可能性があります。 その他の一般的な問題としては、お使いのOSで間違ったASFバリアントを起動しようとしたり、ネイティブの.NETランタイム依存性を欠落させたりするなどがあります。 メッセージを読むためにコンソールウィンドウがあまりにも早く閉じた場合は、独立したコンソールを開き、そこからASFバイナリを起動します。 For example on Windows, open ASF directory, hold `Shift`, right click inside the folder and choose "*open command window here*" (or *powershell*), then type into the console `.\ArchiSteamFarm.exe` and confirm with enter. この方法で、ASFが適切に開始されていない理由を正確にメッセージが表示されます。
 
+出力がなく、Windows にいる場合。 通常の原因は、利用可能なすべてのWindowsアップデートがインストールされていないことです - 最新のOSを使用していることを確認してください Windows上でASFを実行することはどちらの方法でもサポートしていないため。
+
 ---
 
 ### ASFは私がプレイしている間、私のSteamクライアントセッションをキックしています！ / *This account is logged on another PC*

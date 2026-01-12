@@ -489,6 +489,8 @@ General ASF rule is that warnings are **not** errors, therefore they should **no
 
 但是，如果連.NET執行環境都無法在您的設備上啟動時，就無法生成&#8203;`log.txt`&#8203;。 If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. 其他常見問題，包含您嘗試啟動與作業系統不合的ASF版本，或缺少原生的.NET執行環境相依套件。 如果控制台視窗關閉過快，使您無法看到訊息，您可以開啟一個獨立的控制台，然後從中啟動ASF二進制檔案。 舉例來說在Windows上，開啟ASF資料夾，按住&#8203;`Shift`&#8203;，右鍵點擊資料夾空白處，選擇「&#8203;*在此處開啟命令視窗*&#8203;」（或&#8203;*Powershell*&#8203;），在控制台中輸入&#8203;`.\ArchiSteamFarm.exe`&#8203;，然後按下Enter確認。 這樣，您就能獲得ASF無法正常啟動的原因。
 
+If there's no output, and you're on Windows, the usual cause for that is not having all available Windows updates installed - ensure you're using up-to-date OS, as we don't support running ASF on Windows without meeting that condition either way.
+
 ---
 
 ### 在我遊玩的時候，ASF 會將我的 Steam 用戶端踢下線！ ／&#8203;*此帳號已於另一台電腦中登入*&#8203;

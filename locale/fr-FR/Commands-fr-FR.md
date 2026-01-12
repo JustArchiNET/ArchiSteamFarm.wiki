@@ -47,8 +47,6 @@ La manière la plus avancée et la plus souple d’exécution de commandes, idé
 
 Ajoute les appIDs `donnés` aux applications sur la liste noire à partir du trading automatique dans **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)</strong>.</td> </tr> 
 
-Supprime les appIDs `donnés` des applications sur la liste noire du trading automatique dans **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)</strong>.</td> </tr> 
-
 </tbody> </table> 
 
 

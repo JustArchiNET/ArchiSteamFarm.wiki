@@ -491,6 +491,8 @@ Normal şartlarda herhangi bir ASF çökmesi veya çıkışı, `log.txt` program
 
 Ancak, .NET çalışma zamanı bile makinenizde önyükleme yapamıyorsa, o zaman `log.txt` oluşturulmayacaktır. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. Diğer yaygın sorunlar arasında işletim sisteminiz için yanlış ASF varyantını başlatmaya çalışmak veya başka bir şekilde yerel .NET çalışma zamanı bağımlılıklarının eksik olması yer alır. Konsol penceresi mesajı okuyamayacağınız kadar erken kapanırsa bağımsız konsolu açın ve ASF ikili programını buradan başlatın. Örneğin Windows'ta ASF dizinini açın, basılı tutun `Vardiya`, klasörün içine sağ tıklayın ve "*komut penceresini burada aç*" (veya *güç kalkanı*), ardından konsola yazın `.\ArchiSteamFarm.exe` ve enter ile onaylayın. Bu şekilde ASF'nin neden düzgün şekilde başlamadığına dair kesin mesaj alırsınız.
 
+If there's no output, and you're on Windows, the usual cause for that is not having all available Windows updates installed - ensure you're using up-to-date OS, as we don't support running ASF on Windows without meeting that condition either way.
+
 ---
 
 ### ASF, ben oynarken Steam İstemcisi oturumumu başlatıyor\! / *Bu hesap başka bir bilgisayarda oturum açmış*
