@@ -1113,7 +1113,7 @@ There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`)
 
 By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
 
-Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add underlying values of all the flags you want to enable together.
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like further explained in example above.
 
 Example: `"SteamProtocols": 7`
 
