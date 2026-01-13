@@ -1102,7 +1102,7 @@ Value | Name
 
 There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-Enabled flags | Final calculated value
+Enabled flags | Final value
 --- | ---
 `None` | 0
 `A` | 1
