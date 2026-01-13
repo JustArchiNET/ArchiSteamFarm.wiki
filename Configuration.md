@@ -1102,16 +1102,16 @@ Value | Name
 
 There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-Enabled flags | Final value
+Final value | Enabled flags
 --- | ---
-`None` | 0
-`A` | 1
-`B` | 2
-`A` + `B` | 3
-`C` | 4
-`A` + `C` | 5
-`B` + `C` | 6
-`A` + `B` + `C` | 7
+0 | `None`
+1 | `A`
+2 | `B`
+3 | `A` + `B`
+4 | `C`
+5 | `A` + `C`
+6 | `B` + `C`
+7 | `A` + `B` + `C`
 
 By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
 
