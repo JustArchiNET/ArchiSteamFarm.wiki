@@ -1117,7 +1117,7 @@ By definition, in order to make the above possible, each standalone flag must th
 
 Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
 
-Example: `"SteamProtocols": 7`
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 
