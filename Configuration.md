@@ -1112,6 +1112,8 @@ So as you can see, in above example we have 3 available flags to switch on/off (
 - `B + C -> 6`
 - `A + B + C -> 7`
 
+Notice that, by definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
 Example: `"SteamProtocols": 7`
 
 ---
