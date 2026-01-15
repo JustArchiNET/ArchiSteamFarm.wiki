@@ -21,7 +21,7 @@
 * **[📢 פקודות](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ תאימות](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
 * **[🔧 תצורה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 ניהול](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ ביצועים](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 תקשורת מרחוק](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 פלאגינים](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 אבטחה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
 * **[📦 צד שלישי](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
 * **[📵 אימות דו-שלבי](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 

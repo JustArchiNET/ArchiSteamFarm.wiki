@@ -21,7 +21,7 @@
 * **[📢 Εντολές](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ Συμβατότητα](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
 * **[🔧 Παραμετροποίηση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🧩 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Διαχείριση](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Επιδόσεις](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 Απομακρυσμένη επικοινωνία](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Πρόσθετα](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Ασφάλεια](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
 * **[📦 Εφαρμογές τρίτων](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
 * **[📵 Έλεγχος ταυτότητας δύο παραγόντων](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 

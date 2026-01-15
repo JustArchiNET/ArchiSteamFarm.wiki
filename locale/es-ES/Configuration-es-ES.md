@@ -1091,7 +1091,7 @@ Ejemplo para `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "765
 
 `flags` - Los atributos de bandera combinan varias propiedades diferentes en un valor final aplicando operaciones de bits. Esto permite elegir cualquier combinación posible de diferentes valores permitidos al mismo tiempo. El valor final es el resultado de la suma de los valores de todas las opciones habilitadas.
 
-Por ejemplo, dados los siguientes valores:
+Por ejemplo, dada la siguiente definición:
 
 | Valor | Nombre |
 | ----- | ------ |
@@ -1100,19 +1100,24 @@ Por ejemplo, dados los siguientes valores:
 | 2     | B      |
 | 4     | C      |
 
-Usar `B + C` resultaría en el valor `6`, usar `A + C` resultaría en el valor `5`, usar `C` resultaría en el valor `4` y así sucesivamente. Esto permite crear cualquier combinación posible de valores habilitados - si decidieras habilitar todos, usando `None + A + B + C`, obtendrías el valor `7`. También ten en cuenta que la bandera con valor `0` está habilitada por definición en todas las otras combinaciones disponibles, por lo tanto muy a menudo es una bandera que no habilita nada específico (tal como `None`).
+Hay exactamente 3 banderas importantes, disponibles para activar/desactivar (`A`, `B`, `C`), y por lo tanto `8` posibles combinaciones válidas en total:
 
-Como puedes ver, en el ejemplo anterior tenemos 3 banderas disponibles para activar/desactivar (`A`, `B`, `C`), y `8` valores posibles en total:
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Valor final | Banderas activadas |
+| ----------- | ------------------ |
+| 0           | `None`             |
+| 1           | `A`                |
+| 2           | `B`                |
+| 3           | `A` + `B`          |
+| 4           | `C`                |
+| 5           | `A` + `C`          |
+| 6           | `B` + `C`          |
+| 7           | `A` + `B` + `C`    |
 
-Ejemplo: `"SteamProtocols": 7`
+Por definición, para hacer posible lo anterior, cada bandera independiente debe ser potencia de dos. Por eso, en el ejemplo anterior una bandera adicional, `D`, necesitaría tener el valor de `8` o mayor.
+
+Generalmente, las herramientas gráficas harán el cálculo por ti. Si estás editando configuraciones manualmente, siempre puedes usar una calculadora y añadir los valores subyacentes de todas las banderas que quieras activar - como en el ejemplo anterior.
+
+Ejemplo: `"SteamProtocols": 7` (lo que activa las banderas con valor de `1`, `2` y `4`, como se explicó anteriormente)
 
 ---
 

@@ -1091,7 +1091,7 @@ Esimerkki `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "765611
 
 `liput` - Lippujen attribuutti yhdistää useita eri ominaisuuksia yhdeksi lopulliseksi arvoksi käyttämällä bitwise toimintoja. Näin voit valita minkä tahansa mahdollisen yhdistelmän eri sallittuja arvoja samanaikaisesti. Lopullinen arvo on laskettu kaikkien käytössä olevien vaihtoehtojen arvojen summana.
 
-Esimerkiksi seuraavat arvot:
+Esimerkiksi seuraava määritelmä:
 
 | Arvo | Nimi  |
 | ---- | ----- |
@@ -1100,19 +1100,24 @@ Esimerkiksi seuraavat arvot:
 | 2    | B     |
 | 4    | C     |
 
-Käyttämällä `B + C` tuloksena arvo `6`, `A + C` käyttö johtaisi `5`-arvon saavuttamiseen, `C` :n käyttö johtaisi `4` :n arvoon ja niin edelleen. Näin voit luoda minkä tahansa mahdollisen yhdistelmän sallittuja arvoja - jos päätät ottaa ne käyttöön, tehdä `Ei mitään + A + B + C`, saisit arvo `7`. Huomaa myös, että lipun arvo `0` on määritelmän mukaan käytössä kaikissa muissa käytettävissä olevissa yhdistelmissä, Siksi se on hyvin usein lippu, joka ei ota käyttöön mitään erikseen (kuten `Ei`).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
-- `Ei Mitään -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Lopullinen arvo | Käytössä olevat liput |
+| --------------- | --------------------- |
+| 0               | `Tyhjä`               |
+| 1               | `A`                   |
+| 2               | `B`                   |
+| 3               | `A` + `B`             |
+| 4               | `C`                   |
+| 5               | `A` + `C`             |
+| 6               | `B` + `C`             |
+| 7               | `A` + `B` + `C`       |
 
-Esimerkki: `"SteamProtocols": 7`
+Jotta edellä mainittu olisi mahdollista, jokaisen itsenäisen lipun on sen vuoksi oltava kahden toimivalta. Tämän vuoksi esimerkiksi `D`-merkinnän lisäarvon olisi oltava `8` tai suurempi.
+
+Yleensä graafiset työkalut tekevät laskelman puolestasi. Jos muokkaat asetuksia manuaalisesti, voit aina käyttää laskinta ja yksinkertaisesti lisätä yhteen alla olevat arvot kaikista lipuista, jotka haluat ottaa käyttöön - kuten yllä olevassa esimerkissä.
+
+Esimerkki: `"SteamProtocols": 7` (joka mahdollistaa liput arvon `1`, `2` ja `4`, kuten edellä on selitetty)
 
 ---
 

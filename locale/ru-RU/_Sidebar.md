@@ -21,7 +21,7 @@
 * **[📢 Команды](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ru-RU)**
 * **[🛠️ Совместимость](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ru-RU)**
 * **[🔧 Конфигурация](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ru-RU)**
-* **[🧩 Плагин ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ru-RU)**
+* **[🎴 Плагин ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ru-RU)**
 * **[📋 Управление](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ru-RU)**
 * **[⏱️ Производительность](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ru-RU)**
 * **[📡 Удаленная связь](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ru-RU)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ Плагин мониторинга](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-ru-RU)**
 * **[🔌 Плагины](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ru-RU)**
 * **[🔐 Безопасность](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ru-RU)**
-* **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-ru-RU)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-ru-RU)**
 * **[📦 Сторонние разработки](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-ru-RU)**
 * **[📵 Двухфакторная аутентификация](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ru-RU)**
 

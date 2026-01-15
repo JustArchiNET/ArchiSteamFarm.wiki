@@ -21,7 +21,7 @@
 * **[📢 コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ 互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
 * **[🔧 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🧩 Items Matcher プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[🎴 Items Matcher プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 マネジメント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ 性能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 遠隔コミュニケーション](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ モニタリング・プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[🧩 Steam Token出力プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
+* **[⬆️ Steam Token出力プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
 * **[📦 サードパーティー](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
 * **[📵 2ファクタ認証](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 

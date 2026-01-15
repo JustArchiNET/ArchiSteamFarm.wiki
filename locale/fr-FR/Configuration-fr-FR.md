@@ -1092,7 +1092,7 @@ Exemple pour `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "765
 
 `flags` - L'attribut Flags combine plusieurs propriétés différentes en une valeur finale en appliquant des opérations au niveau du bit. Cela vous permet de choisir toute combinaison possible de différentes valeurs autorisées en même temps. La valeur finale est construite comme la somme des valeurs de toutes les options activées.
 
-Par exemple, à partir des valeurs suivantes:
+Par exemple, la définition suivante est donnée :
 
 | Valeur  | Nom  |
 | ------- | ---- |
@@ -1101,19 +1101,24 @@ Par exemple, à partir des valeurs suivantes:
 | 2       | B    |
 | 4       | C    |
 
-Utiliser `B + C` résulterait en une valeur de `6`, utiliser `A + C` résulterait en une valeur de `5`, Utiliser `C` donnerait une valeur de `4` et ainsi de suite. Cela vous permet de créer toute combinaison possible de valeurs activées - si vous avez décidé de les activer tous rendant `None + A + B + C`, vous obtiendrez une valeur de `7`. Notez également que le drapeau avec la valeur `0` est activé par définition dans toutes les autres combinaisons disponibles. Il s'agit donc très souvent d'un drapeau qui n'active rien de particulier (tel que `None`).
+Il y a exactement 3 options significatives, disponibles pour allumer/éteindre (`A`, `B`, `C`), et donc `8` combinaisons valides globales :
 
-Donc, comme vous pouvez le voir, dans l'exemple ci-dessus, nous avons 3 options disponibles pour allumer/éteindre (`A`, `B`, `C`), et `8` valeurs possibles dans l'ensemble:
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Valeur finale | Drapeaux activés |
+| ------------- | ---------------- |
+| 0             | `None`           |
+| 1             | `A`              |
+| 2             | `B`              |
+| 3             | `A` + `B`        |
+| 4             | `C`              |
+| 5             | `A` + `C`        |
+| 6             | `B` + `C`        |
+| 7             | `A` + `B` + `C`  |
 
-Exemple: `"SteamProtocols": 7`
+Par définition, pour permettre ce qui précède, chaque drapeau autonome doit donc être la puissance de deux. C'est pourquoi un indicateur supplémentaire dans l'exemple ci-dessus, `D`devrait porter une valeur de `8` ou plus.
+
+Habituellement, les outils graphiques font le calcul pour vous. Si vous modifiez les configurations manuellement, vous pouvez toujours utiliser la calculatrice et simplement ajouter des valeurs sous-jacentes de tous les drapeaux que vous voulez activer - comme dans l'exemple ci-dessus.
+
+Exemple: `"SteamProtocols": 7` (qui active les drapeaux avec une valeur de `1`, `2` et `4`, comme expliqué ci-dessus)
 
 ---
 

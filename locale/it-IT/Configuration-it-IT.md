@@ -1163,7 +1163,7 @@ Esempio per `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7656
 
 `flags` - L'attributo Flags combina diverse proprietà in un unico valore finale applicando operazioni bitwise. Questo consente di scegliere qualsiasi possibile combinazione di diversi valori consentiti allo stesso tempo. Il valore finale è costruito come una somma di valori di tutte le opzioni abilitate.
 
-Per esempio, dati i seguenti valori:
+Per esempio, data la seguente definizione:
 
 | Valore | Nome         |
 | ------ | ------------ |
@@ -1173,20 +1173,25 @@ Per esempio, dati i seguenti valori:
 | 4      | C            |
 
 
-Usando `B + C` si otterrebbe un valore di `6`, utilizzando `A + C` risulterebbe in valore `5`, l'utilizzo di `C` comporterebbe un valore di `4` e così via. Questo ti permette di creare qualsiasi possibile combinazione di valori abilitati - se hai deciso di abilitarli tutti, rendendo `Nessuno + A + B + C`, otterrai il valore di `7`. Nota anche che il flag con valore `0` è abilitato per definizione in tutte le altre combinazioni disponibili, quindi molto spesso è una bandiera che non abilita nulla in modo specifico (come `None`).
+Ci sono esattamente 3 bandiere significative disponibili per attivare/disattivare (`A`, `B`, `C`), e quindi `8` possibili combinazioni valide complessivamente:
 
-Quindi, come puoi vedere, nell'esempio precedente abbiamo 3 bandiere disponibili per attivare/disattivare (`A`, `B`, `C`), e `8` possibili valori complessivi:
+| Valore finale | Opzioni abilitate |
+| ------------- | ----------------- |
+| 0             | `Nessuna data`    |
+| 1             | `A`               |
+| 2             | `B`               |
+| 3             | `A` + `B`         |
+| 4             | `C`               |
+| 5             | `A` + `C`         |
+| 6             | `B` + `C`         |
+| 7             | `A` + `B` + `C`   |
 
-- `Nessuno -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
 
-Esempio: `"SteamProtocols": 7`
+Per definizione, al fine di rendere possibile quanto sopra, ogni bandiera autonoma deve quindi essere la potenza di due. Questo è il motivo per cui un flag aggiuntivo nell'esempio sopra, `D`, avrebbe bisogno di portare il valore `8` o superiore.
+
+Di solito, gli strumenti grafici faranno il calcolo per voi. Se stai modificando le configurazioni manualmente, è sempre possibile utilizzare la calcolatrice e semplicemente aggiungere insieme i valori sottostanti di tutti i flag che si desidera abilitare - come nell'esempio sopra.
+
+Esempio: `"SteamProtocols": 7` (che abilita i flag con valore `1`, `2` e `4`, come spiegato sopra)
 
 
 

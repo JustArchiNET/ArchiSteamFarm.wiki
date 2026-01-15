@@ -1091,7 +1091,7 @@ Příklad pro `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76
 
 `flags` - Atribut vlajky kombinuje několik různých vlastností do jedné konečné hodnoty použitím operací bitwise. To vám umožní vybrat jakoukoliv možnou kombinaci různých povolených hodnot zároveň. Konečná hodnota je sestavena jako součet hodnot všech povolených možností.
 
-Uvádí se například následující hodnoty:
+Například v této definici:
 
 | Hodnota | Jméno |
 | ------- | ----- |
@@ -1100,19 +1100,24 @@ Uvádí se například následující hodnoty:
 | 2       | B     |
 | 4       | C     |
 
-Použití `B + C` by vedlo k hodnotě `6`, používání `A + C` by vedlo k hodnotě `5`použití `C` by vedlo k hodnotě `4` a tak dále. To vám umožní vytvořit jakoukoliv možnou kombinaci povolených hodnot - pokud jste se rozhodli povolit všechny tyto hodnoty, `Nic + A + B + C`, získáte hodnotu `7`. Všimněte si také, že vlajka s hodnotou `0` je povolena definicí ve všech ostatních dostupných kombinacích, Proto se velmi často jedná o vlajku, která neumožňuje nic specificky (například `Žádný`).
+Jsou zde přesně 3 smysluplné, dostupné vlajky pro zapnutí/vypnutí (`A`, `B`, `C`), a proto `8` možné platné kombinace celkově:
 
-Jak vidíte, ve výše uvedeném příkladu máme 3 dostupné vlajky pro zapnutí/vypnutí (`A`, `B`, `C`) a `8` možné hodnoty celkově:
-- `Žádný -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B –> 3`
-- `C -> 4`
-- `A + C –> 5`
-- `B + C –> 6`
-- `A + B + C –> 7`
+| Konečná hodnota | Povolené vlajky |
+| --------------- | --------------- |
+| 0               | `Žádný`         |
+| 1               | `A`             |
+| 2               | `B`             |
+| 3               | `A` + `B`       |
+| 4               | `C`             |
+| 5               | `A` + `C`       |
+| 6               | `B` + `C`       |
+| 7               | `A` + `B` + `C` |
 
-Příklad: `"SteamProtocols": 7`
+Aby bylo možné dosáhnout výše uvedeného stavu, musí být každá samostatná vlajka z definice silou dvou znaků. To je důvod, proč by dodatečná vlajka ve výše uvedeném příkladu `D`musela nést hodnotu `8` nebo vyšší.
+
+Obvykle pro vás provedou grafické nástroje. Pokud ručně upravujete konfigurace, vždy můžete použít kalkulačku a jednoduše sčítat základní hodnoty všech příznaků, které chcete povolit - jako například výše.
+
+Příklad: `"SteamProtocols": 7` (umožňuje vlajky s hodnotou `1` `2` a `4`, jak je vysvětleno výše)
 
 ---
 

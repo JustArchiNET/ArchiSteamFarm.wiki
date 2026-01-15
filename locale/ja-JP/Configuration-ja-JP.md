@@ -1419,7 +1419,7 @@ Examples: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountNam
 
 `flags` - Flags 属性はビット演算を適用することにより、複数の異なるプロパティを 1 つの最終値に結合します。 これにより、さまざまな異なる許可された値の任意の組み合わせを同時に選択することができます。 最終的な値は、有効化されたすべてのオプションの値の合計として構成されます。
 
-例えば、以下の値を指定します。
+例えば、次の定義を指定します。
 
 | 値 | 名前 |
 | - | -- |
@@ -1429,20 +1429,25 @@ Examples: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountNam
 | 4 | C  |
 
 
-Using `B + C` would result in value of `6`, using `A + C` would result in value of `5`, using `C` would result in value of `4` and so on. これにより、有効な値の任意の組み合わせを作成することができます - すべて有効にすることを決定した場合 `None + A + B + C`を作ると、 `7` の値が得られます。 Also notice that flag with value of `0` is enabled by definition in all other available combinations, therefore very often it's a flag that doesn't enable anything specifically (such as `None`).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
+| 最終値 | 有効なフラグ         |
+| --- | -------------- |
+| 0   | `無し`           |
+| 1   | `A`            |
+| 2   | `B`            |
+| 3   | `` + `B`       |
+| 4   | `C`            |
+| 5   | `` + `C`       |
+| 6   | `B` + `C`      |
+| 7   | `` + `B` + `C` |
 
-- `なし -> 0 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
 
-例: `"SteamProtocols": 7`
+定義によれば、上記のことを可能にするためには、各スタンドアロンフラグが2の力でなければなりません。 このため、上記の例では、 `D`の追加フラグは、 `8` 以上の値を格納する必要があります。
+
+通常、グラフィカルツールが計算を行います。 手動で設定を編集している場合 上記の例のように、いつでもcalculatorを使用して、有効にしたいすべてのフラグの基礎となる値を単純に加えることができます。
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 
 

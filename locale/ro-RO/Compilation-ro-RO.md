@@ -54,7 +54,7 @@ dotnet publică ArchiSteamFarm -c "Release" și "out/generic" # Sau în concorda
 
 Acum ar trebui să poți găsi fișierele ASF-ui în dosarul `out/generic/www`. ASF va putea servi aceste fișiere în browser-ul tău.
 
-Alternativ, poți pur și simplu construi ASF-ui, fie manual, fie cu ajutorul repo-ului nostru, apoi copiază manual rezultatul construcției la `${OUT}/www` , unde `${OUT}` este dosarul de ieșire al ASF specificat cu parametrul `și`. Exact asta face ASF ca parte a procesului de construcție. copia `ASF-ui/dist` (dacă există) la `${OUT}/www`, nimic fanc.
+Alternativ, poți pur și simplu construi ASF-ui, fie manual, fie cu ajutorul repo-ului nostru, apoi copiază manual rezultatul construcției la `${OUT}/www` , unde `${OUT}` este dosarul de ieșire al ASF specificat cu parametrul `și`. Exact asta face ASF ca parte a procesului de construcție. copia `ASF-ui/dist` (dacă există) la `${OUT}/www`, Nu este nimic special şi se poate face după construire, după cum puteţi vedea, dacă este necesar.
 
 ---
 
@@ -62,7 +62,7 @@ Alternativ, poți pur și simplu construi ASF-ui, fie manual, fie cu ajutorul re
 
 Dacă doriţi să editaţi codul ASF, puteţi folosi orice . IDE compatibile cu ET în acest scop, deşi acest lucru este chiar opţional, pentru că poți să editezi cu un notepad și să compilezi comanda `dotnet` descrisă mai sus.
 
-Dacă nu aveţi o alegere mai bună, vă putem recomanda **[ultimul Visual Studio Code](https://code.visualstudio.com/download)**, care este suficientă pentru nevoi și mai avansate. Bineînțeles că poți folosi orice vrei, pentru referință, folosim **[JetBrains Rider](https://www.jetbrains.com/rider)** pentru dezvoltarea ASF, deși nu este o soluție gratuită.
+Dacă nu ai o alegere mai bună, putem recomanda **[JetBrains Rider](https://www.jetbrains.com/rider)** şi **[Visual Studio Code](https://code.visualstudio.com/download)**, Primul este IDDE-ul preferat de echipa ASF care foloseşte personal şi al doilea este alternativa viabilă. Ambele programe sunt multi-platformă și sunt disponibile pe Linux, macOS și Windows.
 
 ---
 

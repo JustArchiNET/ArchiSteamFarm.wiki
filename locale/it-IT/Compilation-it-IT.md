@@ -54,7 +54,7 @@ dotnet pubblica ArchiSteamFarm -c "Release" -o "out/generic" # O di conseguenza 
 
 Ora dovresti essere in grado di trovare i file ASF-ui nella tua cartella `out/generic/www`. ASF sarà in grado di servire questi file al tuo browser.
 
-In alternativa, puoi semplicemente costruire ASF-ui, manualmente o con l'aiuto del nostro repo, quindi copia manualmente l'output di generazione nella cartella `${OUT}/www` , dove `${OUT}` è la cartella di uscita di ASF che hai specificato con il parametro `-o`. Questo è esattamente ciò che ASF sta facendo come parte del processo di costruzione, copia `ASF-ui/dist` (se esiste) su `${OUT}/www`, niente di fantastico.
+In alternativa, puoi semplicemente costruire ASF-ui, manualmente o con l'aiuto del nostro repo, quindi copia manualmente l'output di generazione nella cartella `${OUT}/www` , dove `${OUT}` è la cartella di uscita di ASF che hai specificato con il parametro `-o`. Questo è esattamente ciò che ASF sta facendo come parte del processo di costruzione, copia `ASF-ui/dist` (se esiste) su `${OUT}/www`, niente di speciale, e può anche essere fatto dopo la costruzione come si può vedere, se necessario.
 
 ---
 
@@ -62,7 +62,7 @@ In alternativa, puoi semplicemente costruire ASF-ui, manualmente o con l'aiuto d
 
 Se si desidera modificare il codice ASF, è possibile utilizzare qualsiasi . IDE compatibile con ET a tale scopo, anche se è opzionale, dal momento che puoi anche modificare con un blocco note e compilare con il comando `dotnet` descritto sopra.
 
-Se non hai una scelta migliore, possiamo consigliare **[ultimo Visual Studio Code](https://code.visualstudio.com/download)**, che è sufficiente per esigenze ancora più avanzate. Naturalmente puoi usare quello che vuoi, per riferimento utilizziamo **[JetBrains Rider](https://www.jetbrains.com/rider)** per lo sviluppo di ASF, anche se non è una soluzione gratuita.
+Se non hai una scelta migliore, possiamo raccomandare **[JetBrains Rider](https://www.jetbrains.com/rider)** e **[Visual Studio Code](https://code.visualstudio.com/download)**, con il primo è l'IDE preferito che il team di ASF sta utilizzando personalmente, e il secondo è una valida alternativa. Entrambi i programmi sono multipiattaforma e disponibili su Linux, macOS e Windows.
 
 ---
 

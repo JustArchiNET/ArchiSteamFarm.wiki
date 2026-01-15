@@ -48,7 +48,7 @@ Além do script `cc.sh`, também anexamos as instruções de compilação simpli
 
 Agora você deve encontrar os arquivos da ASF-ui na pasta `out/generic/www`. O ASF será capaz de enviar esses arquivos para o seu navegador.
 
-Como alternativa, você pode simplesmente compilar o ASF-ui, seja manualmente ou com a ajuda do nosso repositório, então copiar o resultado da compilação para a pasta `${OUT}/www` manualmente, onde `${OUT}` é a pasta de saída do ASF que você especificou com o parâmetro `-o`. É exatamente isso que o ASF faz como parte do processo de compilação, ela copia o `ASF-ui/dist` (se existir) para `${OUT}/www`, nada demais.
+Como alternativa, você pode simplesmente compilar o ASF-ui, seja manualmente ou com a ajuda do nosso repositório, então copiar o resultado da compilação para a pasta `${OUT}/www` manualmente, onde `${OUT}` é a pasta de saída do ASF que você especificou com o parâmetro `-o`. É exatamente isso que o ASF faz como parte do processo de compilação. ela copia `ASF-ui/dist` (se existir) para `${OUT}/www`, nada especial e também pode ser feito pós-compilação como você pode ver, se necessário.
 
 ---
 
@@ -56,7 +56,7 @@ Como alternativa, você pode simplesmente compilar o ASF-ui, seja manualmente ou
 
 Se você quiser editar o código do ASF, você pode usar qualquer IDE compatível com o .NET, embora até mesmo isso seja opcional, uma vez que você pode editar em um bloco de notas e compilar com o comando `dotnet` descrito acima.
 
-Caso você não tenha uma opção melhor, podemos recomendar o **[Visual Studio Code mais recente](https://code.visualstudio.com/download)**, que é suficiente até mesmo para necessidades mais avançadas. Claro, você pode usar o que quiser. Para referência, nós usamos o **[JetBrains Rider](https://www.jetbrains.com/rider)** para o desenvolvimento do ASF, embora não seja uma solução gratuita.
+Se você não tem uma escolha melhor, podemos recomendar **[JetBrains Rider](https://www.jetbrains.com/rider)** e **[Visual Studio Code](https://code.visualstudio.com/download)**sendo o IDE preferido que a equipe do ASF está usando pessoalmente, e o segundo sendo uma alternativa viável. Ambos os programas são multiplataforma e estão disponíveis no Linux, macOS e Windows.
 
 ---
 

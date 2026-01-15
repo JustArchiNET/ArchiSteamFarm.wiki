@@ -54,7 +54,7 @@ dotnet publiceren ArchiSteamFarm -c "Release" -o "out/generic" # Of daarnaar wat
 
 Je moet nu de ASF-ui bestanden kunnen vinden in je `out/generic/www` map. ASF kan deze bestanden gebruiken voor je browser.
 
-Als alternatief kun je gewoon ASF-ui bouwen, zij het handmatig of met behulp van onze repo, en kopieer de build uitvoer naar `${OUT}/www` map handmatig, waar `${OUT}` de uitvoer map van ASF is die je hebt opgegeven met `-o` parameter. Dit is precies wat ASF doet als onderdeel van het bouwproces, het kopieert `ASF-ui/dist` (indien bestaat) over naar `${OUT}/www`, niets bijzonders.
+Als alternatief kun je gewoon ASF-ui bouwen, zij het handmatig of met behulp van onze repo, en kopieer de build uitvoer naar `${OUT}/www` map handmatig, waar `${OUT}` de uitvoer map van ASF is die je hebt opgegeven met `-o` parameter. Dit is precies wat ASF doet als onderdeel van het bouwproces, het kopieert `ASF-ui/dist` (indien aanwezig) over naar `${OUT}/www`, niets bijzonders en kan ook worden gedaan na de bouw zoals u kunt zien, als dat nodig is.
 
 ---
 
@@ -62,7 +62,7 @@ Als alternatief kun je gewoon ASF-ui bouwen, zij het handmatig of met behulp van
 
 Als je de ASF-code wilt bewerken, kun je die gebruiken. ET compatibele IDE voor dat doel, hoewel zelfs dat optioneel, omdat je net zo goed kunt bewerken met een kladblok en compileren met `dotnet` commando hierboven beschreven.
 
-Als je geen betere keuze hebt, kunnen we aanbevelen **[nieuwste Visual Studio Code](https://code.visualstudio.com/download)**, die voldoende is voor nog meer gevorderde behoeften. Natuurlijk kun je gebruiken wat je wilt, voor referentie gebruiken we **[JetBrains Rider](https://www.jetbrains.com/rider)** voor ASF ontwikkeling, hoewel het geen vrije oplossing is.
+Als je geen betere keuze hebt, we kunnen **[JetBrains Rider](https://www.jetbrains.com/rider)** en **[Visual Studio](https://code.visualstudio.com/download)**aanbevelen, de eerste is de beste IDE die het ASF-team persoonlijk gebruikt, en de tweede is een levensvatbaar alternatief. Beide programma's zijn cross-platform en beschikbaar op Linux, macOS en Windows.
 
 ---
 

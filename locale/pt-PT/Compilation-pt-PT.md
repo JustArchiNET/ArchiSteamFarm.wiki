@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Ou de acordo com o
 
 Agora você deve ser capaz de encontrar os arquivos da ASF-ui na pasta `out/generic/www`. O ASF será capaz de servir esses arquivos para o seu navegador.
 
-Como alternativa, você pode simplesmente construir o ASF-ui, seja manualmente ou com a ajuda do nosso repositório, então copie a saída de compilação para a pasta `${OUT}/www` manualmente, onde `${OUT}` é a pasta de saída do ASF que você especificou com o parâmetro `-o`. É exatamente isso que o ASF faz como parte do processo de compilação. ela copia `ASF-ui/dist` (se existir) para `${OUT}/www`, nada chique.
+Como alternativa, você pode simplesmente construir o ASF-ui, seja manualmente ou com a ajuda do nosso repositório, então copie a saída de compilação para a pasta `${OUT}/www` manualmente, onde `${OUT}` é a pasta de saída do ASF que você especificou com o parâmetro `-o`. É exatamente isso que o ASF faz como parte do processo de compilação. ela copia `ASF-ui/dist` (se existir) para `${OUT}/www`, nada especial e também pode ser feito pós-compilação como você pode ver, se necessário.
 
 ---
 
@@ -62,7 +62,7 @@ Como alternativa, você pode simplesmente construir o ASF-ui, seja manualmente o
 
 Se você gostaria de editar o código ASF, você pode usar qualquer um. ET IDE compatível para esse fim, embora até mesmo isso seja opcional, já que você também pode editar com um bloco de notas e compilar com o comando `dotnet` descrito acima.
 
-Se você não tem uma opção melhor, podemos recomendar **[mais recente Visual Studio Code](https://code.visualstudio.com/download)**, que é suficiente para as necessidades ainda mais avançadas. É claro que você pode usar o que quiser, para referência nós usamos **[JetBrains Rider](https://www.jetbrains.com/rider)** para desenvolvimento do ASF, embora não seja uma solução gratuita.
+Se você não tem uma escolha melhor, podemos recomendar **[JetBrains Rider](https://www.jetbrains.com/rider)** e **[Visual Studio Code](https://code.visualstudio.com/download)**sendo o IDE preferido que a equipe do ASF está usando pessoalmente, e o segundo sendo uma alternativa viável. Ambos os programas são multiplataforma e estão disponíveis no Linux, macOS e Windows.
 
 ---
 

@@ -1091,7 +1091,7 @@ Eksempel for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "765
 
 `flag` - Flags attribut kombinerer flere forskellige egenskaber i en endelig værdi ved at anvende bitklog operationer. Dette giver dig mulighed for at vælge enhver mulig kombination af forskellige tilladte værdier på samme tid. Den endelige værdi er beregnet som en sum af værdier for alle aktiverede indstillinger.
 
-For eksempel angivet følgende værdier:
+For eksempel angivet følgende definition:
 
 | Værdi | Navn |
 | ----- | ---- |
@@ -1100,19 +1100,24 @@ For eksempel angivet følgende værdier:
 | 2     | B    |
 | 4     | C    |
 
-Brug af `B + C` ville resultere i værdien af `6`, brug af `A + C` vil resultere i værdien af `5`, brug af `C` vil resultere i værdi af `4` osv. Dette giver dig mulighed for at oprette enhver mulig kombination af aktiverede værdier - hvis du besluttede at aktivere dem alle, gør `Ingen + A + B + C`, du ville få værdi af `7`. Bemærk også, at flag med værdi af `0` er aktiveret pr. definition i alle andre tilgængelige kombinationer, Derfor er det meget ofte et flag, der ikke aktiverer noget specifikt (såsom `Ingen`).
+Der er præcis 3 meningsfulde, tilgængelige flag til at tænde/slukke (`A`, `B`, `C`), og derfor `8` mulige gyldige kombinationer samlet:
 
-Så som du kan se, har vi i ovenstående eksempel 3 tilgængelige flag til at tænde/slukke (`A`, `B`, `C`) og `8` mulige værdier generelt:
-- `Ingen -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Endelig værdi | Aktiverede flag |
+| ------------- | --------------- |
+| 0             | `None`          |
+| 1             | `A`             |
+| 2             | `B`             |
+| 3             | `A` + `B`       |
+| 4             | `C`             |
+| 5             | `A` + `C`       |
+| 6             | `B` + `C`       |
+| 7             | `A` + `B` + `C` |
 
-Eksempel: `"SteamProtocols": 7`
+For at gøre ovennævnte muligt skal hvert enkelt enkeltstående flag derfor pr. definition være to beføjelser. Dette er grunden til, at yderligere flag i ovenstående eksempel, `D`, ville være nødt til at bære værdien af `8` eller større.
+
+Normalt vil grafiske værktøjer gøre beregningen for dig. Hvis du redigerer konfigurationer manuelt, du kan altid bruge lommeregner og blot tilføje de underliggende værdier af alle de flag, du ønsker at aktivere - som i eksempel ovenfor.
+
+Eksempel: `"SteamProtocols": 7` (som muliggør flag med en værdi af `1` `2` og `4`som forklaret ovenfor)
 
 ---
 

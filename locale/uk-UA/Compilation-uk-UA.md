@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Or accordingly to 
 
 You should now be able to find the ASF-ui files in your `out/generic/www` folder. ASF зможе обслуговувати ці файли у вашому браузері.
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing fancy.
+Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
 
 ---
 
@@ -62,7 +62,7 @@ Alternatively, you can simply build ASF-ui, whether manually or with the help of
 
 Якщо ви хочете редагувати код ASF, ви можете користуватися будь-ким. Для цієї мети ET сумісний IDE, хоча і це не обов'язково, оскільки ви можете також редагувати записником і компілювати з командою `dotnet` описаною вище.
 
-If you don't have a better pick, we can recommend **[latest Visual Studio Code](https://code.visualstudio.com/download)**, which is sufficient for even more advanced needs. Of course you can use whatever you want to, for reference we use **[JetBrains Rider](https://www.jetbrains.com/rider)** for ASF development, although it's not a free solution.
+If you don't have a better pick, we can recommend **[JetBrains Rider](https://www.jetbrains.com/rider)** and **[Visual Studio Code](https://code.visualstudio.com/download)**, with first one being the preferred IDE that ASF team is personally using, and second one being viable alternative. Обидві програми є крос-платформеними та доступними на Linux, macOS та Windows.
 
 ---
 

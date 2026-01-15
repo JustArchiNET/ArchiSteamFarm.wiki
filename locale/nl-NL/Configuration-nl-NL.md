@@ -1091,7 +1091,7 @@ Voorbeeld voor `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7
 
 `vlaggen` - Markeringen attribuut combineert verschillende eigenschappen tot één eindwaarde door het toepassen van bitwise operaties. Dit stelt u in staat om elke mogelijke combinatie van verschillende toegestane waarden op hetzelfde moment te kiezen. De uiteindelijke waarde wordt opgebouwd als een optelsom van waarden van alle mogelijke opties.
 
-Bijvoorbeeld, de volgende waarden:
+Bijvoorbeeld, de volgende definitie:
 
 | Waarde | Naam |
 | ------ | ---- |
@@ -1100,19 +1100,24 @@ Bijvoorbeeld, de volgende waarden:
 | 2      | B    |
 | 4      | C    |
 
-Het gebruik van `B + C` zou resulteren in de waarde van `6`, het gebruik van `A + C` zou resulteren in waarde van `5`, het gebruik van `C` zou resulteren in de waarde van `4` en dergelijke. Dit stelt je in staat om een mogelijke combinatie van ingeschakelde waarden te maken - als je hebt besloten om ze allemaal in te schakelen `Geen + B + B + C`, je krijgt de waarde van `7`. Merk ook op dat vlag met waarde van `0` is ingeschakeld door definitie in alle andere beschikbare combinaties, Daarom is het vaak een vlag die niets specifiek inschakelt (zoals `Geen`).
+Er zijn precies 3 zinvolle, beschikbare vlaggen om aan te zetten/uit (`A`, `B`, `C`), en daarom `8` mogelijke in totaal geldige combinaties:
 
-Zo ziet je dat we bijvoorbeeld 3 vlaggen hebben om aan te zetten/uit te zetten (`A`, `B`, `C`), en `8` mogelijke waarden in het algemeen:
-- `Geen -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Definitieve waarde | Vlaggen ingeschakeld |
+| ------------------ | -------------------- |
+| 0                  | `Geen`               |
+| 1                  | `A`                  |
+| 2                  | `B`                  |
+| 3                  | `A` + `B`            |
+| 4                  | `C`                  |
+| 5                  | `A` + `C`            |
+| 6                  | `B` + `C`            |
+| 7                  | `A` + `B` + `C`      |
 
-Voorbeeld: `"SteamProtocols": 7`
+Om het bovenstaande mogelijk te maken moet per definitie elke zelfstandige vlag dus de macht van twee zijn. Dit is waarom extra vlag in bovenstaande voorbeeld, `D`, zou moeten dragen waarde van `8` of hoger.
+
+Normaal gesproken zullen grafische tools de berekening voor je maken. Als je de configuratie handmatig bewerkt, je kunt altijd de rekenmachine gebruiken en de onderliggende waarden van alle vlaggen die je wilt inschakelen samenvoegen - zoals in het voorbeeld hierboven.
+
+Voorbeeld: `"SteamProtocols": 7` (welke vlaggen met waarde van `1`toestaat, `2` en `4`, zoals hierboven uitgelegd)
 
 ---
 

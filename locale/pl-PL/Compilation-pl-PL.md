@@ -54,7 +54,7 @@ dotnet publikuje ArchiSteamFarm -c "Release" -o "out/generic" # Lub odpowiednio 
 
 Powinieneś teraz znaleźć pliki ASF-ui w folderze `out/generic/www`. ASF będzie mógł obsługiwać te pliki do Twojej przeglądarki.
 
-Alternatywnie, można po prostu zbudować ASF ui, ręcznie lub z pomocą naszego repozytorium, następnie skopiuj wyjście kompilacji do folderu `${OUT}/www` ręcznie, gdzie `${OUT}` to folder wyjściowy ASF, który określiłeś z parametrem `-o`. Właśnie to robi ASF w ramach procesu budowy, kopiuje `ASF-ui/dist` (jeśli istnieje) do `${OUT}/www`, nic fancy.
+Alternatywnie, można po prostu zbudować ASF ui, ręcznie lub z pomocą naszego repozytorium, następnie skopiuj wyjście kompilacji do folderu `${OUT}/www` ręcznie, gdzie `${OUT}` to folder wyjściowy ASF, który określiłeś z parametrem `-o`. Właśnie to robi ASF w ramach procesu budowy, kopiuje `ASF-ui/dist` (jeżeli istnieje) do `${OUT}/www`, w razie potrzeby nic innego, jak można zrobić po budowie.
 
 ---
 
@@ -62,7 +62,7 @@ Alternatywnie, można po prostu zbudować ASF ui, ręcznie lub z pomocą naszego
 
 Jeśli chcesz edytować kod ASF, możesz użyć dowolnego. IDE kompatybilne z ETE w tym celu, chociaż jest to opcjonalne, ponieważ możesz również edytować notatnikiem i kompilować z poleceniem `dotnet` opisanym powyżej.
 
-Jeśli nie masz lepszego wyboru, możemy polecić **[najnowszy kod Visual Studio](https://code.visualstudio.com/download)**, co wystarcza na jeszcze bardziej zaawansowane potrzeby. Oczywiście możesz użyć wszystkiego, co chcesz, dla odniesienia używamy **[JetBrains Rider](https://www.jetbrains.com/rider)** do tworzenia ASF, chociaż nie jest to darmowe rozwiązanie.
+Jeśli nie masz lepszego wybierania, możemy polecić **[JetBrains Rider](https://www.jetbrains.com/rider)** i **[Visual Studio Code](https://code.visualstudio.com/download)**, pierwsza z nich jest preferowaną IDE, z której zespół ASF korzysta osobiście i druga jest realną alternatywą. Oba programy są wieloplatformowe i dostępne na Linux, macOS i Windows.
 
 ---
 

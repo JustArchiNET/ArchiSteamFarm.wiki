@@ -1091,7 +1091,7 @@ Beispiel für `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76
 
 `flags` - Das Attribut Flags kombiniert mehrere verschiedene Eigenschaften zu einem Endwert, indem es bitweise Operationen anwendet. Auf diese Weise kannst du jede mögliche Kombination aus verschiedenen zulässigen Werten gleichzeitig wählen. Der Endwert wird als Summe aller Werte der aktivierten Optionen berechnet.
 
-Zum Beispiel, wenn folgende Werte angegeben werden:
+Zum Beispiel mit folgender Definition:
 
 | Wert | Name |
 | ---- | ---- |
@@ -1100,19 +1100,24 @@ Zum Beispiel, wenn folgende Werte angegeben werden:
 | 2    | B    |
 | 4    | C    |
 
-Die Verwendung von `B + C` würde zu einem Wert von `6` führen, die Verwendung von `A + C` würde zu einem Wert von `5` führen, die Verwendung von `C` würde zu einem Wert von `4`führen und so weiter. Dies ermöglicht es dir, jede mögliche Kombination von aktivierten Werten zu erstellen - wenn du dich dazu entschieden hast, alle zu aktivieren, indem du `None + A + B + C` wählst, bekommst du den Wert von `7`. Außerdem ist zu beachten, dass das Flag mit dem Wert `0` per Definition in allen anderen verfügbaren Kombinationen aktiviert ist, daher ist es sehr oft ein Flag, das nichts Bestimmtes aktiviert (wie `None`).
+Es gibt genau 3 aussagekräftige, verfügbare Flaggen zum Ein-/Ausschalten (`A`, `B`, `C`), und daher `8` mögliche gültige Kombinationen insgesamt:
 
-Wie Sie sehen können, haben wir im obigen Beispiel 3 verfügbare Flags zum Ein- und Ausschalten (`A`, `B`, `C`), und `8` mögliche Werte insgesamt:
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Endwert | Aktivierte Flaggen |
+| ------- | ------------------ |
+| 0       | `None`             |
+| 1       | `A`                |
+| 2       | `B`                |
+| 3       | `A` + `B`          |
+| 4       | `C`                |
+| 5       | `A` + `C`          |
+| 6       | `B` + `C`          |
+| 7       | `A` + `B` + `C`    |
 
-Zum Beispiel: `"SteamProtocols": 7`
+Um das oben genannte möglich zu machen, muss daher per definitionem jede eigenständige Flagge die Macht von zwei sein. Dies ist der Grund, warum zusätzliche Flagge in oben, `D`, den Wert `8` oder höher tragen müsste.
+
+Üblicherweise werden grafische Werkzeuge die Berechnung für Sie durchführen. Wenn Sie die Konfigurationen manuell bearbeiten, Sie können immer den Rechner verwenden und einfach die zugrunde liegenden Werte aller Markierungen zusammenfügen, die Sie aktivieren möchten - wie im Beispiel oben.
+
+Beispiel: `"SteamProtocols": 7` ((aktiviert Flags mit dem Wert `1`, `2` und `4`, wie oben erläutert)
 
 ---
 

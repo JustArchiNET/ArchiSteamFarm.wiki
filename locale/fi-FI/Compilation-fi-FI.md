@@ -54,7 +54,7 @@ dotnet julkaisee ArchiSteamFarm -c "Release" -o "out/generic" # Tai vastaavasti 
 
 Sinun pitäisi nyt pystyä löytämään ASF-ui tiedostot `-kansiostasi / yleinen/www` -hakemistosta. ASF pystyy palvelemaan näitä tiedostoja selaimessasi.
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing fancy.
+Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
 
 ---
 
@@ -62,7 +62,7 @@ Alternatively, you can simply build ASF-ui, whether manually or with the help of
 
 Jos haluat muokata ASF koodia, voit käyttää mitä tahansa. Tätä tarkoitusta varten yhteensopiva ET IDE, vaikka se onkin valinnaista, koska voit myös muokata muistilehtiöllä ja kääntää `dotnet` -komennon kanssa.
 
-Jos sinulla ei ole parempaa valintaa, voimme suositella **[uusin Visual Studio koodi](https://code.visualstudio.com/download)**, joka riittää vieläkin kehittyneempiin tarpeisiin. Tietenkin voit käyttää mitä haluat, viitteeksi käytämme **[JetBrains Rider](https://www.jetbrains.com/rider)** ASF kehittämiseen, vaikka se ei ole ilmainen ratkaisu.
+Jos sinulla ei ole parempaa valintaa, voimme suositella **[JetBrains Rider](https://www.jetbrains.com/rider)** ja **[Visual Studio Code](https://code.visualstudio.com/download)**, ensimmäinen on ensisijainen IDE, että ASF joukkue on henkilökohtaisesti käyttää, ja toinen on toteuttamiskelpoinen vaihtoehto. Molemmat ohjelmat ovat poikkialustaisia ja saatavilla Linuxissa, macOS:ssa ja Windowsissa.
 
 ---
 

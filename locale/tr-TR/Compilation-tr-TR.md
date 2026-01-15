@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Veya yukarıda bel
 
 Artık ASF-ui dosyalarını `out/generic/www` klasörünüzde bulabilmelisiniz. ASF bu dosyaları tarayıcınıza sunabilecektir.
 
-Alternatif olarak, ASF-ui'yi manuel olarak veya depomuzun yardımıyla derleyebilir, ardından derleme çıktısını manuel olarak `${OUT}/www` klasörüne kopyalayabilirsiniz. Burada `${OUT}`, `-o` parametresiyle belirttiğiniz ASF çıktı klasörüdür. Bu, tam olarak ASF'nin derleme sürecinin bir parçası olarak yaptığı şeydir: (eğer varsa) `ASF-ui/dist` klasörünü `${OUT}/www` klasörüne kopyalar, özel bir durum yok.
+Alternatif olarak, ASF-ui'yi manuel olarak veya depomuzun yardımıyla derleyebilir, ardından derleme çıktısını manuel olarak `${OUT}/www` klasörüne kopyalayabilirsiniz. Burada `${OUT}`, `-o` parametresiyle belirttiğiniz ASF çıktı klasörüdür. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
 
 ---
 
@@ -62,7 +62,7 @@ Alternatif olarak, ASF-ui'yi manuel olarak veya depomuzun yardımıyla derleyebi
 
 Eğer ASF kodunu düzenlemek isterseniz, bu amaçla herhangi bir .NET uyumlu IDE kullanabilirsiniz. Ancak bu bile isteğe bağlıdır, çünkü bir not defteri ile düzenleme yapıp yukarıda açıklanan `dotnet` komutuyla derleyebilirsiniz.
 
-Eğer daha iyi bir tercihiniz yoksa, en gelişmiş ihtiyaçlar için bile yeterli olan **[en son Visual Studio Code](https://code.visualstudio.com/download)** sürümünü önerebiliriz. Elbette istediğiniz herhangi bir aracı kullanabilirsiniz; referans olarak biz ASF geliştirmesi için, ücretli bir çözüm olmasına rağmen **[JetBrains Rider](https://www.jetbrains.com/rider)** kullanıyoruz.
+If you don't have a better pick, we can recommend **[JetBrains Rider](https://www.jetbrains.com/rider)** and **[Visual Studio Code](https://code.visualstudio.com/download)**, with first one being the preferred IDE that ASF team is personally using, and second one being viable alternative. Both programs are cross-platform and available on Linux, macOS and Windows.
 
 ---
 

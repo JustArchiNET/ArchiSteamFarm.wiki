@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # Eller följaktlige
 
 Du bör nu kunna hitta ASF-ui-filerna i din `out/generic/www` -mapp. ASF kommer att kunna tjäna dessa filer till din webbläsare.
 
-Alternativt kan du helt enkelt bygga ASF-ui, antingen manuellt eller med hjälp av vår repa, kopiera sedan utmatningen över till `${OUT}/www` mappen manuellt, där `${OUT}` är utdatamappen för ASF som du har angett med `-o` parameter. Detta är exakt vad ASF gör som en del av byggprocessen, den kopierar `ASF-ui/dist` (om det finns) över till `${OUT}/www`, inget fancy.
+Alternativt kan du helt enkelt bygga ASF-ui, antingen manuellt eller med hjälp av vår repa, kopiera sedan utmatningen över till `${OUT}/www` mappen manuellt, där `${OUT}` är utdatamappen för ASF som du har angett med `-o` parameter. Detta är exakt vad ASF gör som en del av byggprocessen, den kopierar `ASF-ui/dist` (om det finns) över till `${OUT}/www`, inget speciellt, och kan också göras efter bygget som du kan se, om det behövs.
 
 ---
 
@@ -62,7 +62,7 @@ Alternativt kan du helt enkelt bygga ASF-ui, antingen manuellt eller med hjälp 
 
 Om du vill redigera ASF-koden kan du använda vilken som helst. ET-kompatibel IDE för det ändamålet, även om det är frivilligt, eftersom du lika gärna kan redigera med ett anteckningsblock och kompilera med kommandot `dotnet` som beskrivs ovan.
 
-Om du inte har ett bättre val kan vi rekommendera **[senaste Visual Studio-kod](https://code.visualstudio.com/download)**, vilket är tillräckligt för ännu mer avancerade behov. Naturligtvis kan du använda vad du vill, för referens använder vi **[JetBrains Rider](https://www.jetbrains.com/rider)** för ASF utveckling, även om det inte är en fri lösning.
+Om du inte har ett bättre val, vi kan rekommendera **[JetBrains Rider](https://www.jetbrains.com/rider)** och **[Visual Studio Code](https://code.visualstudio.com/download)**, med första en är den föredragna IDE som ASF laget personligen använder, och andra en är livskraftig alternativ. Båda programmen är plattformsoberoende och tillgängliga på Linux, macOS och Windows.
 
 ---
 

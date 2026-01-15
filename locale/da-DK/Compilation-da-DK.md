@@ -54,7 +54,7 @@ dotnet udgiver ArchiSteamFarm -c "Release" -o "out/generisk" # Eller i overensst
 
 Du bør nu være i stand til at finde ASF-ui filer i din `ud/generisk/www` mappe. ASF vil være i stand til at tjene disse filer til din browser.
 
-Alternativt kan du blot bygge ASF-ui, enten manuelt eller ved hjælp af vores repo, derefter kopiere build output over til `${OUT}/ www` mappe manuelt, Hvor `${OUT}` er outputmappen for ASF, som du har angivet med `-o` parameter. Det er præcis, hvad ASF gør som en del af byggeprocessen kopierer `ASF-ui/dist` (hvis findes) over til `${OUT}/www`, intet fancy.
+Alternativt kan du blot bygge ASF-ui, enten manuelt eller ved hjælp af vores repo, derefter kopiere build output over til `${OUT}/ www` mappe manuelt, Hvor `${OUT}` er outputmappen for ASF, som du har angivet med `-o` parameter. Det er præcis, hvad ASF gør som en del af byggeprocessen kopierer `ASF-ui/dist` (hvis findes) over til `${OUT}/www`intet særligt, og kan også gøres efter bygge som du kan se, om nødvendigt.
 
 ---
 
@@ -62,7 +62,7 @@ Alternativt kan du blot bygge ASF-ui, enten manuelt eller ved hjælp af vores re
 
 Hvis du vil redigere ASF-kode, kan du bruge en hvilken som helst . ET-kompatibel IDE til dette formål, selv om dette er fakultativt da du også kan redigere med en notesblok og kompilere med kommandoen `dotnet` beskrevet ovenfor.
 
-Hvis du ikke har et bedre valg, kan vi anbefale **[seneste Visual Studio Code](https://code.visualstudio.com/download)**, hvilket er tilstrækkeligt til endnu mere avancerede behov. Selvfølgelig kan du bruge hvad du vil, for reference bruger vi **[JetBrains Rider](https://www.jetbrains.com/rider)** til ASF udvikling, selv om det ikke er en fri løsning.
+Hvis du ikke har et bedre valg, Vi kan anbefale **[JetBrains Rider](https://www.jetbrains.com/rider)** og **[Visual Studio Code](https://code.visualstudio.com/download)**, med den første er den foretrukne IDE, at ASF team er personligt bruger, og den anden er levedygtige alternativ. Begge programmer er cross-platform og tilgængelige på Linux, macOS og Windows.
 
 ---
 

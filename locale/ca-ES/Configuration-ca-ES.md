@@ -1091,7 +1091,7 @@ Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7656
 
 `flags` - Flags attribute combines several different properties into one final value by applying bitwise operations. This allows you to choose any possible combination of various different allowed values at the same time. The final value is constructed as a sum of values of all enabled options.
 
-For example, given following values:
+For example, given following definition:
 
 | Value | Name |
 | ----- | ---- |
@@ -1100,19 +1100,24 @@ For example, given following values:
 | 2     | B    |
 | 4     | C    |
 
-Using `B + C` would result in value of `6`, using `A + C` would result in value of `5`, using `C` would result in value of `4` and so on. This allows you to create any possible combination of enabled values - if you decided to enable all of them, making `None + A + B + C`, you'd get value of `7`. Also notice that flag with value of `0` is enabled by definition in all other available combinations, therefore very often it's a flag that doesn't enable anything specifically (such as `None`).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Final value | Enabled flags   |
+| ----------- | --------------- |
+| 0           | `None`          |
+| 1           | `A`             |
+| 2           | `B`             |
+| 3           | `A` + `B`       |
+| 4           | `C`             |
+| 5           | `A` + `C`       |
+| 6           | `B` + `C`       |
+| 7           | `A` + `B` + `C` |
 
-Example: `"SteamProtocols": 7`
+By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 

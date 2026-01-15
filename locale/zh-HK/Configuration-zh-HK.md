@@ -1091,7 +1091,7 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 ` flags `——Flags屬性通過應用按位運算將幾個不同的屬性組合成一個最終值。 這允許您同時選擇各種不同允許值的任何可能組合。 最終值為所有已啟用選項的值的總和。
 
-舉例來說，給出以下的值：
+For example, given following definition:
 
 | 值 | 名稱 |
 | - | -- |
@@ -1100,19 +1100,24 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 | 2 | B  |
 | 4 | C  |
 
-使用` B + C `會得到` 6 `的值，使用` A + C `會得到` 5 `的值， 使用` C `會得到` 4 `的值，依此類推。 這允許您創建任何可能的啟用值組合——如果您決定啟用所有這些值，` None + A + B + C `，您將獲得` 7 `。 另請注意，按定義，值為` 0 `的標誌在所有其他可用組合中都啟用，因此通常它是一個不能啟用任何內容的標誌（例如` None `）。
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-如您所見，在上面的示例中，我們有3個可用的標誌來啓用/停用（` A `，` B `，` C `），以及< code> 8 </code>种整體可能的值：
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Final value | Enabled flags   |
+| ----------- | --------------- |
+| 0           | `無`             |
+| 1           | `A`             |
+| 2           | `B`             |
+| 3           | `A` + `B`       |
+| 4           | `C`             |
+| 5           | `A` + `C`       |
+| 6           | `B` + `C`       |
+| 7           | `A` + `B` + `C` |
 
-Example: `"SteamProtocols": 7`
+By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 

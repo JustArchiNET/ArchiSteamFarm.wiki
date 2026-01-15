@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或依據上文選
 
 您現在應該可以在&#8203;`out/generic/www`&#8203;資料夾中找到ASF-ui檔案了。 ASF能向您的瀏覽器伺服這些檔案。
 
-或者，您也可以直接組建ASF-ui，不論是手動或是透過我們的儲存庫的幫助下，再手動複製組建輸出至&#8203;`${OUT}/www`&#8203;資料夾中，其中&#8203;`${OUT}`&#8203;是您使用&#8203;`-o`&#8203;參數指定的ASF輸出資料夾。 這正是ASF在組建過程中所做的，它將&#8203;`ASF-ui/dist`&#8203;（如果存在）複製到&#8203;`${OUT}/www`&#8203;，沒什麼特別的。
+或者，您也可以直接組建ASF-ui，不論是手動或是透過我們的儲存庫的幫助下，再手動複製組建輸出至&#8203;`${OUT}/www`&#8203;資料夾中，其中&#8203;`${OUT}`&#8203;是您使用&#8203;`-o`&#8203;參數指定的ASF輸出資料夾。 This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
 
 ---
 
@@ -62,7 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或依據上文選
 
 若您想編輯ASF程式碼，您可以使用任何與.NET相容的IDE，但也可以選擇不用，因為您也可以使用記事本來編輯，並使用上述的&#8203;`dotnet`&#8203;命令來編譯。
 
-若您沒有更好的選擇，我們建議使用&#8203;**[最新版本的Visual Studio Code](https://code.visualstudio.com/download)**&#8203;，它有著基本功能，甚至能滿足您較進階的需求。 當然您可以自由選擇您想使用的工具，例如我們使用&#8203;**[JetBrains Rider](https://www.jetbrains.com/rider)**&#8203;來開發ASF，但這並非免費的。
+If you don't have a better pick, we can recommend **[JetBrains Rider](https://www.jetbrains.com/rider)** and **[Visual Studio Code](https://code.visualstudio.com/download)**, with first one being the preferred IDE that ASF team is personally using, and second one being viable alternative. Both programs are cross-platform and available on Linux, macOS and Windows.
 
 ---
 

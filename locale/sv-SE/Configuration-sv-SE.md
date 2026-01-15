@@ -1091,7 +1091,7 @@ Exempel på `oföränderlig ordbok<ulong, byte>`: `"SteamUserPermissions": { "76
 
 `flaggor` - Flaggor attribut kombinerar flera olika egenskaper till ett slutligt värde genom att tillämpa bitwise operationer. Detta gör att du kan välja en möjlig kombination av olika tillåtna värden samtidigt. Det slutliga värdet är uppbyggt som en summa av värden för alla möjliga alternativ.
 
-Till exempel, angivna följande värden:
+Till exempel, ges följande definition:
 
 | Värde | Namn  |
 | ----- | ----- |
@@ -1100,19 +1100,24 @@ Till exempel, angivna följande värden:
 | 2     | B     |
 | 4     | C     |
 
-Att använda `B + C` skulle resultera i värdet `6`, att använda `A + C` skulle resultera i värdet `5`, att använda `C` skulle resultera i värdet `4` och så vidare. Detta gör att du kan skapa alla möjliga kombinationer av aktiverade värden - om du väljer att aktivera dem alla, gör `Ingen + A + B + C`, du skulle få värdet av `7`. Notera också att flaggan med värdet `0` är aktiverad per definition i alla andra tillgängliga kombinationer, därför väldigt ofta är det en flagga som inte aktiverar något specifikt (t.ex. `Ingen`).
+Det finns exakt 3 meningsfulla flaggor att slå på/av (`A`, `B`, `C`), och därför `8` möjliga giltiga kombinationer totalt:
 
-Så som du kan se, i ovanstående exempel har vi 3 tillgängliga flaggor att slå på/av (`A`, `B`, `C`), och `8` möjliga värden totalt:
-- `Ingen -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Slutligt värde | Aktiverade flaggor |
+| -------------- | ------------------ |
+| 0              | `Ingen`            |
+| 1              | `A`                |
+| 2              | `B`                |
+| 3              | `A` + `B`          |
+| 4              | `C`                |
+| 5              | `A` + `C`          |
+| 6              | `B` + `C`          |
+| 7              | `A` + `B` + `C`    |
 
-Exempel: `"SteamProtocols": 7`
+För att göra ovanstående möjligt måste därför varje enskild flagga per definition vara två. Det är därför ytterligare flagga i ovanstående exempel, `D`, skulle behöva bära värdet av `8` eller större.
+
+Vanligtvis kommer grafiska verktyg att göra beräkningen för dig. Om du redigerar konfigurationer manuellt, du kan alltid använda kalkylatorn och helt enkelt lägga till underliggande värden för alla flaggor du vill aktivera - som i exempel ovan.
+
+Exempel: `"SteamProtocols": 7` (som möjliggör flaggor med värdet `1`, `2` och `4`, som förklaras ovan)
 
 ---
 

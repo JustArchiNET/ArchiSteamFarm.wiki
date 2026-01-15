@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # O de acuerdo a lo 
 
 Ahora deberías ser capaz de encontrar los archivos de ASF-ui en tu carpeta `out/generic/www`. ASF podrá enviar esos archivos a tu navegador.
 
-Alternativamente, puedes compilar solamente ASF-ui, ya sea manualmente o con la ayuda de nuestro repositorio, luego copia manualmente la compilación a la carpeta `${OUT}/www`, donde `${OUT}` es la carpeta de salida de ASF que especificaste con el parámetro `-o`. Esto es exactamente lo que ASF está haciendo como parte del proceso de compilación, copia `ASF-ui/dist` (si existe) a `${OUT}/www`, nada extraño.
+Alternativamente, puedes compilar solamente ASF-ui, ya sea manualmente o con la ayuda de nuestro repositorio, luego copia manualmente la compilación a la carpeta `${OUT}/www`, donde `${OUT}` es la carpeta de salida de ASF que especificaste con el parámetro `-o`. Esto es exactamente lo que hace ASF como parte del proceso de compilación, copia `ASF-ui/dist` (si existe) a `${OUT}/www`, nada especial, y también puede hacerse después de la compilación como puedes ver, en caso de ser necesario.
 
 ---
 
@@ -62,7 +62,7 @@ Alternativamente, puedes compilar solamente ASF-ui, ya sea manualmente o con la 
 
 Si deseas editar el código de ASF, para ello puedes usar cualquier IDE (entorno de desarrollo integrado) compatible con .NET, aunque incluso eso es opcional, ya que también puedes editarlo con un bloc de notas y compilarlo con el comando `dotnet` descrito arriba.
 
-Si no tienes una mejor opción, recomendamos el **[más reciente Visual Studio Code](https://code.visualstudio.com/download)**, el cual es suficiente incluso para las necesidades más avanzadas. Por supuesto, puedes usar cualquiera que prefieras, para referencia nosotros usamos **[JetBrains Rider](https://www.jetbrains.com/rider)** para el desarrollo de ASF, aunque no es una solución gratuita.
+Si no tienes una mejor opción recomendamos **[JetBrains Rider](https://www.jetbrains.com/rider)** y **[Visual Studio Code](https://code.visualstudio.com/download)**, con el primero siendo el IDE preferido que el equipo de ASF usa personalmente, y el segundo siendo una alternativa viable. Ambos programas son multiplataforma y están disponibles en Linux, macOS y Windows.
 
 ---
 

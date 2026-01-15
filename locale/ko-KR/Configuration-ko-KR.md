@@ -1091,7 +1091,7 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 `flags` - 플래그는 여러 다른 속성값을 비트 연산을 통해 하나의 최종값으로 조합합니다. 이렇게 해서 동시에 허용된 여러 다른 값을 가능한 어느 조합이라도 선택할 수 있습니다. 최종값은 모든 활성화된 옵션 값의 합계로 만들어집니다.
 
-예를 들어, 다음과 같은 값이 있습니다.
+For example, given following definition:
 
 | 값 | 이름       |
 | - | -------- |
@@ -1100,19 +1100,24 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 | 2 | B        |
 | 4 | C        |
 
-`B + C`의 값은 `6`이 되고, `A + C`는 `5`, `C` 는 `4`가 됩니다. 이렇게 해서 활성화된 값의 가능한 어느 조합이라도 생성할 수 있습니다. 전부를 활성화하고 싶다면 `None + A + B + C`를 해서 `7`의 값을 얻습니다. `0`값을 갖는 플래그는 다른 모든 가능한 조합에서 활성화되므로, `None` 처럼 특별히 어떤것도 활성화되지 않는 플래그로 사용됩니다.
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-보다시피, 위의 예제에서 켜고 끌 수 있는 3개의 플래그 `A`, `B`, `C`가 있습니다. 가능한 값은 총 `8`개입니다.
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Final value | Enabled flags   |
+| ----------- | --------------- |
+| 0           | `없음(None)`      |
+| 1           | `A`             |
+| 2           | `B`             |
+| 3           | `A` + `B`       |
+| 4           | `C`             |
+| 5           | `A` + `C`       |
+| 6           | `B` + `C`       |
+| 7           | `A` + `B` + `C` |
 
-Example: `"SteamProtocols": 7`
+By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 

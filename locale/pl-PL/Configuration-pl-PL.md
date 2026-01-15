@@ -1091,7 +1091,7 @@ Przykład dla `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "76
 
 `flags` - Atrybut Flagi łączy kilka różnych właściwości w jedną wartość końcową poprzez zastosowanie operacji bitwise Pozwala to wybrać jednocześnie dowolną kombinację różnych dozwolonych wartości. Wartość końcowa jest konstruowana jako suma wartości wszystkich dostępnych opcji.
 
-Na przykład podane są następujące wartości:
+Na przykład podano następującą definicję:
 
 | Wartość | Nazwa |
 | ------- | ----- |
@@ -1100,19 +1100,24 @@ Na przykład podane są następujące wartości:
 | 2       | B     |
 | 4       | C     |
 
-Użycie `B + C` spowodowałoby wartość `6`, użycie `A + C` spowodowałoby wartość `5`, użycie `C` spowodowałoby wartość `4` i tak dalej. Pozwala to na tworzenie każdej możliwej kombinacji włączonych wartości - jeśli zdecydowałeś się je włączyć, tworzenie `None + A + B + C`, otrzymasz wartość `7`. Zauważ, że flaga o wartości `0` jest z definicji włączona we wszystkich innych dostępnych kombinacjach, dlatego bardzo często jest to flaga, która nie włącza niczego konkretnie (np. `None`).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-Więc, jak widzisz, w powyższym przykładzie mamy 3 dostępne flagi do włączenia/wyłączenia (`A`, `B`, `C`) i `8` ogólnie możliwe wartości:
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Wartość końcowa | Włączone flagi  |
+| --------------- | --------------- |
+| 0               | `None`          |
+| 1               | `A`             |
+| 2               | `B`             |
+| 3               | `A` + `B`       |
+| 4               | `C`             |
+| 5               | `A` + `C`       |
+| 6               | `B` + `C`       |
+| 7               | `A` + `B` + `C` |
 
-Przykład: `"SteamProtocols": 7`
+Z definicji, w celu umożliwienia wprowadzenia powyższego, każda samodzielna flaga musi być zatem potęgą dwóch. Dlatego też dodatkowa flaga w powyższym przykładzie, `D`musiałaby mieć wartość `8` lub większą.
+
+Zazwyczaj narzędzia graficzne wykonają dla Ciebie obliczenie. Jeśli edytujesz konfiguracje ręcznie, możesz zawsze użyć kalkulatora i po prostu dodać razem podstawowe wartości wszystkich flag, które chcesz włączyć - jak na przykład powyżej.
+
+Przykład: `"SteamProtocols": 7` (który umożliwia flagi o wartości `1`, `2` i `4`, jak wyjaśniono powyżej)
 
 ---
 

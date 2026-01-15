@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或者根据上文
 
 您现在应该可以在 `out/generic/www` 目录下看到 ASF-ui 的文件了。 ASF 将能够向浏览器展示这些文件。
 
-或者，您可以直接构建 ASF-ui，无论是手动还是通过我们仓库的帮助来实现，然后手动复制构建输出到 `${OUT}/www` 目录，其中 `${OUT}` 是您通过 `-o` 参数指定的 ASF 输出目录。 这正是 ASF 在构建过程中做的事，如果 `ASF-ui/dist` 存在，它就将其复制到 `${OUT}/www`，没有任何花式操作。
+或者，您可以直接构建 ASF-ui，无论是手动还是通过我们仓库的帮助来实现，然后手动复制构建输出到 `${OUT}/www` 目录，其中 `${OUT}` 是您通过 `-o` 参数指定的 ASF 输出目录。 这正是 ASF 在构建过程中做的事，如果 `ASF-ui/dist` 存在，它就将其复制到 `${OUT}/www`，没有任何特殊操作，如果需要，您也可以等 ASF 构建完成再执行。
 
 ---
 
@@ -62,7 +62,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # 或者根据上文
 
 如果您想要编辑 ASF 代码，您可以使用任何兼容 .NET 的 IDE，但这也是可选的，因为您甚至可以用记事本编辑代码并用上述 `dotnet` 命令编译。
 
-如果您没有更好的选择，我们可以推荐[**最新版本的 Visual Studio Code**](https://code.visualstudio.com/download)，它足以满足最基本甚至较高级的需求。 当然您可以使用任何喜欢的开发工具，例如，我们使用 **[JetBrains Rider](https://www.jetbrains.com/rider)** 进行 ASF 的开发，尽管这个解决方案并不是免费的。
+如果您不知道如何选择，我们推荐 **[JetBrains Rider](https://www.jetbrains.com/rider)** 和 **[Visual Studio Code](https://code.visualstudio.com/download)**，前者是 ASF 团队实际偏好使用的 IDE，而后者也是可行的选择。 这两个程序都是跨平台的，可以在 Linux、macOS 和 Windows 上获得。
 
 ---
 

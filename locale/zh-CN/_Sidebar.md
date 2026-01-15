@@ -21,7 +21,7 @@
 * **[📢 命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**
 * **[🛠️ 兼容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-CN)**
 * **[🔧 配置](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)**
-* **[🧩 物品匹配插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-CN)**
+* **[🎴 物品匹配插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-CN)**
 * **[📋 管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-CN)**
 * **[⏱️ 性能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-CN)**
 * **[📡 远程通信](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-CN)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ 监控插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-zh-CN)**
 * **[🔌 插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-zh-CN)**
 * **[🔐 安全性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-zh-CN)**
-* **[🧩 Steam Token 转存插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-zh-CN)**
+* **[⬆️ Steam Token 转存插件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-zh-CN)**
 * **[📦 第三方项目](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-zh-CN)**
 * **[📵 两步验证](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-zh-CN)**
 

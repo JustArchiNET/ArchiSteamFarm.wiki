@@ -1091,7 +1091,7 @@ Eksempel for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "765
 
 `markerer` - Flaggs-attributt kombinerer flere ulike egenskaper til en endelig verdi ved å bruke bitkloke operasjoner. Det gjør at du kan velge en mulig kombinasjon av ulike forskjellige tillatte verdier samtidig. Den endelige verdien bygges som en sum av verdier av alle aktiverte alternativer.
 
-For eksempel angitt følgende verdier:
+For eksempel gitt følgende definisjon:
 
 | Verdi | Navn  |
 | ----- | ----- |
@@ -1100,19 +1100,24 @@ For eksempel angitt følgende verdier:
 | 2     | B     |
 | 4     | K     |
 
-Bruk av `B + C` vil resultere i en verdi på `6`, bruk av `A + C` vil resultere i en verdi på `5`, å bruke `C` vil resultere i verdi for `4` osv. Dette gjør at du kan lage en mulig kombinasjon av aktiverte verdier – hvis du har bestemt deg for å aktivere alle dem, lager `ingen + A + B + C`, du vil få verdien `7`. Legg også merke til at flagg med verdien av `0` er aktivert av definisjon i alle andre tilgjengelige kombinasjoner, derfor svært ofte er det et flagg som ikke aktiverer noe spesifikt (for eksempel `Ingen`).
+Det er nøyaktig 3 meningsfulle, tilgjengelige flagg til å skru på/av (`A`, `B`, `C`), og derfor `8` vil mulige gyldige kombinasjoner samlet sett:
 
-Så som du kan se, i ovennevnte eksempel har vi 3 tilgjengelige flagg til å slå på/av (`A`, `B`, `C`), og `8` mulige verdier samlet sett:
-- `Ingen -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Endelig verdi | Aktiverte flagg |
+| ------------- | --------------- |
+| 0             | `Ingen`         |
+| 1             | `A`             |
+| 2             | `B`             |
+| 3             | `A` + `B`       |
+| 4             | `K`             |
+| 5             | `A` + `C`       |
+| 6             | `B` + `C`       |
+| 7             | `A` + `B` + `C` |
 
-Eksempel: `"SteamProtocols": 7`
+For at ovennevnte skal kunne muliggjøres må et enkelt frittstående flagg derfor være to-makt. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Vanligvis vil grafiske verktøy gjøre beregningen for deg. Hvis du redigerer konfigurasjon manuelt, du kan alltid bruke kalkulator og bare legge sammen underliggende verdier for alle flaggene du ønsker å aktivere - som i eksempel ovenfor.
+
+Eksempel: `"SteamProtocols": 7` (som muliggjør flagg med verdi på `1`, `2` og `4`, som forklart over)
 
 ---
 

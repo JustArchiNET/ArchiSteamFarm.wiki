@@ -1294,7 +1294,7 @@ ASF tarafından kullanılan türler, aşağıda belirtilen yerel C# türleridir:
 
 `flags` - Bayrak özniteliği, bit düzeyinde işlemler uygulayarak birkaç farklı özelliği tek bir nihai değerde birleştirir. Bu, aynı anda izin verilen çeşitli farklı değerlerin olası herhangi bir kombinasyonunu seçmenize olanak tanır. Nihai değer, etkinleştirilmiş tüm seçeneklerin değerlerinin toplamı olarak oluşturulur.
 
-Örneğin, aşağıdaki değerler verildiğinde:
+For example, given following definition:
 
 | Değer | Ad      |
 | ----- | ------- |
@@ -1304,20 +1304,25 @@ ASF tarafından kullanılan türler, aşağıda belirtilen yerel C# türleridir:
 | 4     | C       |
 
 
-`B + C` kullanmak `6` değerini, `A + C` kullanmak `5` değerini, `C` kullanmak `4` değerini verir ve bu şekilde devam eder. Bu, etkinleştirilmiş değerlerin olası herhangi bir kombinasyonunu oluşturmanıza olanak tanır - eğer hepsini etkinleştirmeye karar verirseniz, `None + A + B + C` yaparak `7` değerini elde edersiniz. `0` değerine sahip bayrağın, tanım gereği diğer tüm mevcut kombinasyonlarda etkin olduğunu da unutmayın. Bu nedenle, genellikle özel olarak bir şey etkinleştirmeyen bir bayraktır (`None` gibi).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-Gördüğünüz gibi, yukarıdaki örnekte açıp kapatabileceğimiz 3 adet bayrak (`A`, `B`, `C`) ve toplamda `8` olası değerimiz var:
+| Final value | Enabled flags   |
+| ----------- | --------------- |
+| 0           | `Hiçbiri`       |
+| 1           | `A`             |
+| 2           | `B`             |
+| 3           | `A` + `B`       |
+| 4           | `C`             |
+| 5           | `A` + `C`       |
+| 6           | `B` + `C`       |
+| 7           | `A` + `B` + `C` |
 
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
 
-Örnek: `"SteamProtocols": 7`
+By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 
 

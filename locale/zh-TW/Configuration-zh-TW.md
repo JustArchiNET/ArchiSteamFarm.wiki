@@ -1091,7 +1091,7 @@ ASF使用了原生的C#型別，具體如下：
 
 `flags`&#8203;⸺旗標屬性透過位元運算，將數個不同的屬性組合成一個最終值。 這使您能夠同時選擇各種不同的允許值，來使用任意一種組合。 最終值由所有啟用選項的值加總而得。
 
-舉例來說，給定下列值：
+For example, given following definition:
 
 | 值 | 名稱      |
 | - | ------- |
@@ -1100,19 +1100,24 @@ ASF使用了原生的C#型別，具體如下：
 | 2 | B（選項二）  |
 | 4 | C（選項三）  |
 
-使用&#8203;`B + C`&#8203;會產生&#8203;`6`&#8203;的值，&#8203;`A + C`&#8203;會產生&#8203;`5`&#8203;，而使用&#8203;`C`&#8203;會產生&#8203;`4`&#8203;，依此類推。 這使您能夠使用不同的值，來建立任意組合的啟用選項⸺若您決定啟用所有選項，只需計算&#8203;`None + A + B + C`&#8203;，得到&#8203;`7`&#8203;的值。 還須注意，依據定義值為&#8203;`0`&#8203;的旗標會在所有可用組合中啟用，因此這個旗標通常代表不啟用任何功能（例如&#8203;`None`&#8203;）。
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-如您所見，上述範例中我們有3個可用旗標（&#8203;`A`&#8203;、&#8203;`B`&#8203;、&#8203;`C`&#8203;）來啟用／停用，共有&#8203;`8`&#8203;種可能的組合值：
-- `None -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `A + C -> 5`
-- `A + B + C -> 7`
+| Final value | Enabled flags   |
+| ----------- | --------------- |
+| 0           | `None（無）`       |
+| 1           | `A（選項一）`        |
+| 2           | `B（選項二）`        |
+| 3           | `A` + `B`       |
+| 4           | `C（選項三）`        |
+| 5           | `A` + `C`       |
+| 6           | `B` + `C`       |
+| 7           | `A` + `B` + `C` |
 
-範例：&#8203;`"SteamProtocols": 7`
+By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+
+Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 

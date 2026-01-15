@@ -21,7 +21,7 @@
 * **[📢 دستورات](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
 * **[🛠️ سازگاری](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
 * **[🔧 پیکربندی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🧩 افزونه ی مچ کردن آیتم](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[🎴 افزونه ی مچ کردن آیتم](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 مدیریت](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ سرعت/کارایی](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 ارتباطات از راه دور](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ افزونه ی بازبینی کردن](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 افزونه ها](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 امنیت](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[🧩 افزونه ی SteamTokenDumper](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
+* **[⬆️ افزونه ی SteamTokenDumper](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
 * **[📦 شخص ثالث](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
 * **[📵 تاییدیه ی دو مرحله ای](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 

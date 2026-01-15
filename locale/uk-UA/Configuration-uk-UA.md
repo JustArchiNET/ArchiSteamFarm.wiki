@@ -1091,7 +1091,7 @@ Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7656
 
 `прапори` - Атрибут поєднує декілька різних властивостей в одне остаточне значення шляхом застосування бітрейтів. Тут ви можете вибрати будь-які можливі комбінації різних дозволених значень одночасно. Остаточне значення створюється як сума значень усіх активованих варіантів.
 
-Наприклад, дані наступні значення:
+Наприклад, наведені нижче визначення:
 
 | Цінність | Ім'я      |
 | -------- | --------- |
@@ -1100,19 +1100,24 @@ Example for `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7656
 | 2        | Сі        |
 | 4        | До        |
 
-Using `B + C` would result in value of `6`, using `A + C` would result in value of `5`, using `C` would result in value of `4` and so on. Це дозволяє створити будь-яку можливу комбінацію включених значень - якщо ви вирішили включити всі з них, створюючи `None + A + B + C`, ви отримаєте значення `7`. Also notice that flag with value of `0` is enabled by definition in all other available combinations, therefore very often it's a flag that doesn't enable anything specifically (such as `None`).
+There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
-- `Нічого -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Кінцева вартість | Увімкнути прапори |
+| ---------------- | ----------------- |
+| 0                | `Не обрано`       |
+| 1                | `Ля`              |
+| 2                | `Сі`              |
+| 3                | `A` + `B`         |
+| 4                | `До`              |
+| 5                | `A` + `C`         |
+| 6                | `B` + `C`         |
+| 7                | `` + `B` + `C`    |
 
-Example: `"SteamProtocols": 7`
+За визначенням, щоб зробити вище можливим, кожен автономний прапор повинен бути степенем два. Ось чому додатковий прапорець у наведеному вище прикладі, `D`, повинен був би нести значення `8` або вище.
+
+Зазвичай графічні інструменти будуть робити для вас обчислення. Якщо ви редагуєте налаштування вручну можете використовувати калькулятор і просто додати обидва значення всіх прапорців, які потрібно увімкнути - наприклад, вище.
+
+Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
 
 ---
 

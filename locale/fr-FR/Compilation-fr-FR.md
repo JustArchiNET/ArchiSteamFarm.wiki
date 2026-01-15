@@ -53,7 +53,7 @@ dotnet publier ArchiSteamFarm -c "Release" -o "out/generic" # Ou en conséquence
 
 Vous devriez maintenant pouvoir trouver les fichiers ASF-ui dans votre dossier `out/generic/www`. ASF sera en mesure de servir ces fichiers à votre navigateur.
 
-Alternativement, vous pouvez simplement construire ASF-ui, que ce soit manuellement ou avec l'aide de notre dépôt, puis copiez manuellement la sortie de build dans le dossier `${OUT}/www` où `${OUT}` est le dossier de sortie d'ASF que vous avez spécifié avec le paramètre `-o`. C'est exactement ce qu'ASF fait dans le cadre du processus de construction, il copie `ASF-ui/dist` (si existe) vers `${OUT}/www`, rien de fantaisie.
+Alternativement, vous pouvez simplement construire ASF-ui, que ce soit manuellement ou avec l'aide de notre dépôt, puis copiez manuellement la sortie de build dans le dossier `${OUT}/www` où `${OUT}` est le dossier de sortie d'ASF que vous avez spécifié avec le paramètre `-o`. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
 
 ---
 
@@ -61,7 +61,7 @@ Alternativement, vous pouvez simplement construire ASF-ui, que ce soit manuellem
 
 Si vous souhaitez modifier le code ASF, vous pouvez utiliser n'importe quel . ET compatible IDE à cet effet, même si c'est optionnel, car vous pouvez également éditer avec un bloc-notes et compiler avec la commande `dotnet` décrite ci-dessus.
 
-Si vous n’avez pas de meilleur choix, nous pouvons vous recommander **[la dernière version de Visual Studio Code](https://code.visualstudio.com/download)**, qui suffit même pour des besoins plus avancés. Bien sûr, vous pouvez utiliser ce que vous voulez, pour référence, nous utilisons **[JetBrains Rider](https://www.jetbrains.com/rider)** pour le développement ASF, bien que ce ne soit pas une solution libre.
+Si vous n'avez pas une meilleure pioche, nous pouvons recommander **[JetBrains Rider](https://www.jetbrains.com/rider)** et **[Visual Studio Code](https://code.visualstudio.com/download)**, le premier étant l’IDE préféré que l’équipe ASF utilise personnellement, et le second étant une alternative viable. Les deux programmes sont multi-plates-formes et disponibles sous Linux, macOS et Windows.
 
 ---
 

@@ -1091,7 +1091,7 @@ Exemplu pentru `ImmutableDictionary<ulong, byte>`: `"SteamUserPermissions": { "7
 
 `steaguri` - Atributul Flags combină mai multe proprietăți diferite într-o valoare finală prin aplicarea operațiunilor bitwise Acest lucru vă permite să alegeți în același timp orice combinație posibilă de diferite valori permise. Valoarea finală este construită ca o sumă de valori a tuturor opțiunilor activate.
 
-De exemplu, date următoarele valori:
+De exemplu, următoarea definiţie:
 
 | Valoare | Nume  |
 | ------- | ----- |
@@ -1100,19 +1100,24 @@ De exemplu, date următoarele valori:
 | 2       | p     |
 | 4       | C     |
 
-Folosind `B + C` ar rezulta o valoare de `6`, utilizarea `A + C` ar duce la valoarea `5`, folosind `C` ar rezulta în valoare de `4` şi aşa mai departe. Acest lucru vă permite să creați orice posibilă combinație de valori activate - dacă ați decis să le activați pe toate, făcând `None + A + B + C`, ați primi valoare de `7`. De asemenea, observați că steagul cu valoarea de `0` este activat prin definiție în toate celelalte combinații disponibile, prin urmare foarte des este un steag care nu permite nimic specific (cum ar fi `None`).
+Există exact 3 steaguri disponibile, semnificative pentru pornire/oprire (`A`, `B`, `C`și, prin urmare, `8` combinații posibile valabile în total:
 
-So as you can see, in above example we have 3 available flags to switch on/off (`A`, `B`, `C`), and `8` possible values overall:
-- `Niciunul -> 0`
-- `A -> 1`
-- `B -> 2`
-- `A + B -> 3`
-- `C -> 4`
-- `A + C -> 5`
-- `B + C -> 6`
-- `A + B + C -> 7`
+| Valoare finală | Steaguri activate |
+| -------------- | ----------------- |
+| 0              | `Nimic`           |
+| 1              | `A`               |
+| 2              | `p`               |
+| 3              | `A` + `B`         |
+| 4              | `C`               |
+| 5              | `A` + `C`         |
+| 6              | `B` + `C`         |
+| 7              | `A` + `B` + `C`   |
 
-Exemplu: `"SteamProtocols": 7`
+Prin definiţie, pentru a face posibil cele de mai sus, fiecare steag individual trebuie, prin urmare, să fie puterea a două. Acesta este motivul pentru care un steag suplimentar de mai sus, `D`, ar trebui să poarte valoarea de `8` sau mai mare.
+
+De obicei, uneltele grafice vor face calculul pentru tine. Dacă editați configurări manual, puteţi utiliza întotdeauna calculatorul şi pur şi simplu adăugaţi împreună valorile de bază ale tuturor steagurilor pe care doriţi să le activaţi - ca de exemplu de mai sus.
+
+Exemplu: `"SteamProtocols": 7` (care permite steagurilor cu valoarea `1`, `2` şi `4`, conform explicaţiilor de mai sus)
 
 ---
 

@@ -21,7 +21,7 @@
 * **[📢 COMMANDZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-lol-US)**
 * **[🛠️ COMPATIBILITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-lol-US)**
 * **[🔧 CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**
-* **[🧩 ITEMSMATCHERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-lol-US)**
+* **[🎴 ITEMSMATCHERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-lol-US)**
 * **[📋 MANAGEMENT](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-US)**
 * **[⏱️ PERFORMANCE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-lol-US)**
 * **[📡 REMOTE COMMUNICASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-lol-US)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ MONITORINGPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-lol-US)**
 * **[🔌 PLUGINS](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-lol-US)**
 * **[🔐 SECURITY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-lol-US)**
-* **[🧩 STEAMTOKENDUMPERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-lol-US)**
+* **[⬆️ STEAMTOKENDUMPERPLUGIN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-lol-US)**
 * **[📦 THIRD-PARTY](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-lol-US)**
 * **[📵 2-FACTOR AUTHENTICASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-lol-US)**
 

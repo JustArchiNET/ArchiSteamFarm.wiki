@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # または上記の
 
 これで、 `out/generic/www` フォルダにASF-uiファイルが見つかるはずです。 ASFはそれらのファイルをブラウザに提供することができます。
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. これはまさにASFがビルドプロセスの一環として行っていることです。 `ASF-ui/dist` (存在する場合) を `${OUT}/www`にコピーします。
+Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. これはまさにASFがビルドプロセスの一環として行っていることです。 `ASF-ui/dist` (存在する場合) を `${OUT}/www`にコピーします。 何も特別なものではなく、必要に応じてポストビルドも行えます。
 
 ---
 
@@ -62,7 +62,7 @@ Alternatively, you can simply build ASF-ui, whether manually or with the help of
 
 ASFコードを編集したい場合は、任意のものを使用できます。 その目的のためのET互換のIDEは、それでもオプションですが。 メモ帳を使って編集し、上記で説明した `dotnet` コマンドでコンパイルすることもできます。
 
-より良い選択肢がない場合は、 **[最新の Visual Studio Code](https://code.visualstudio.com/download)**をお勧めします。 より高度なニーズにも十分です もちろん、好きなものを使うことができます 参考には、ASF開発に **[JetBrains Rider](https://www.jetbrains.com/rider)** を使用しますが、無料のソリューションではありません。
+あなたがより良い選択を持っていない場合。 **[JetBrains Rider](https://www.jetbrains.com/rider)** と **[Visual Studio Code](https://code.visualstudio.com/download)**をお勧めします。 1つ目はASFチームが個人的に使用しているIDE、2つ目は実行可能な代替手段です。 両方のプログラムはクロスプラットフォームであり、Linux、macOSおよびWindowsで利用できます。
 
 ---
 

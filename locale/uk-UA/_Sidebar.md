@@ -21,7 +21,7 @@
 * **[📢 Команди](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-uk-UA)**
 * **[🛠️ Сумісність](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-uk-UA)**
 * **[🔧 Конфігурація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-uk-UA)**
-* **[🧩Плагін співставлення предметів](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
 * **[📋 Управління](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
 * **[⏱️ Продуктивність](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
 * **[📡 Дистанційне спілкування](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
@@ -43,7 +43,7 @@
 * **[🕵🏼‍♂️ Плагін моніторингу](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 Плаґіни](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 Безпека](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[🧩 SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
 * **[📦 Сторонні розробки](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
 * **[📵 Двофакторна аутентифікація](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
 
