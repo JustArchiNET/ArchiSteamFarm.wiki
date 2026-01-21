@@ -54,7 +54,7 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # OR ACCORDINGLY 2 W
 
 U SHUD NAO BE ABLE 2 FIND TEH ASF-UI FILEZ IN UR `out/generic/www` FOLDR. ASF WILL BE ABLE 2 SERVE DOSE FILEZ 2 UR BROWSR.
 
-ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R REPO, DEN COPY TEH BUILD OUTPUT OVAR 2 `${OUT}/www` FOLDR MANUALLY, WER `${OUT}` IZ TEH OUTPUT FOLDR OV ASF DAT UVE SPECIFID WIF `-o` PARAMETR. This is exactly what ASF is doing as part of the build process, it copies `ASF-ui/dist` (if exists) over to `${OUT}/www`, nothing special, and can also be done post-build as you can see, if needed.
+ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R REPO, DEN COPY TEH BUILD OUTPUT OVAR 2 `${OUT}/www` FOLDR MANUALLY, WER `${OUT}` IZ TEH OUTPUT FOLDR OV ASF DAT UVE SPECIFID WIF `-o` PARAMETR. DIS AR TEH EGSAKTLY WUT ASF IZ DOIN AS PART OV TEH BUILD PROCES, IT COPIEZ `ASF-ui/dist` (IF EXISTS) OVAR 2 `${OUT}/www`, NOTHIN SPESHUL, AN CAN ALSO BE DUN POST-BUILD AS U CAN C, IF NEEDD.
 
 ---
 
@@ -62,7 +62,7 @@ ALTERNATIVELY, U CAN SIMPLY BUILD ASF-UI, WHETHR MANUALLY OR WIF TEH HALP OV R R
 
 IF UD LIEK 2 EDIT ASF CODE, U CAN USE ANY .NET COMPATIBLE IDE 4 DAT PURPOSE, ALTHOUGH EVEN DAT IZ OPSHUNAL, SINCE U CAN AS WELL EDIT WIF NOTEPAD AN COMPILE WIF `dotnet` COMMAND DESCRIBD ABOOV.
 
-If you don't have a better pick, we can recommend **[JetBrains Rider](https://www.jetbrains.com/rider)** and **[Visual Studio Code](https://code.visualstudio.com/download)**, with first one being the preferred IDE that ASF team is personally using, and second one being viable alternative. Both programs are cross-platform and available on Linux, macOS and Windows.
+IF U DOAN HAS BETTR PICK, WE CAN RECOMMEND **[JetBrains Rider](https://www.jetbrains.com/rider)** AN **[Visual Studio Code](https://code.visualstudio.com/download)**, WIF FURST WAN BEAN TEH PREFERRD IDE DAT ASF TEAM IZ PERSONALLY USIN, AN SECOND WAN BEAN VIABLE ALTERNATIV. BOTH PROGRAMS R CROS-PLATFORM AN AVAILABLE ON LINUX, MACOS AN WINDOWS.
 
 ---
 

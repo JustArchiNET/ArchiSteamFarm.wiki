@@ -133,8 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 ---
 
-`--system-required` - DECLARIN DIS SWITCH WILL CAUSE ASF 2 TRY SIGNALIZIN TEH OS DAT TEH PROCES REQUIREZ SISTEM 2 BE UP AN RUNNIN 4 ITZ ENTIRE LIFETIME. DIS CAN BE PROVEN ESPECIALLY USEFUL WHEN FARMIN ON UR PC OR LAPTOP DURIN NITE, AS ASF WILL BE ABLE 2 KEEP UR SISTEM AWAEK WHILE IZ RUNNIN. This feature is currently supported on Linux and Windows.
+`--system-required` - DECLARIN DIS SWITCH WILL CAUSE ASF 2 TRY SIGNALIZIN TEH OS DAT TEH PROCES REQUIREZ SISTEM 2 BE UP AN RUNNIN 4 ITZ ENTIRE LIFETIME. DIS CAN BE PROVEN ESPECIALLY USEFUL WHEN FARMIN ON UR PC OR LAPTOP DURIN NITE, AS ASF WILL BE ABLE 2 KEEP UR SISTEM AWAEK WHILE IZ RUNNIN. DIS FEACHUR IZ CURRENTLY SUPPORTD ON LINUX AN WINDOWS.
 
-On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** function. Two most popular daemons, `systemd` as well as `elogind`, are confirmed to support that. Majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs.
+ON LINUX, ULL NED PROPERLY WERKIN **[DBUS](https://en.wikipedia.org/wiki/D-Bus)** WIF LOGIN DAEMON DAT SUPPORTS **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** FUNCSHUN. 2 MOST POPULAR DAEMONS, `systemd` AS WELL AS `elogind`, R CONFIRMD 2 SUPPORT DAT. MAJORITY OV DESKTOP ENVIRONMENTS (SUCH AS GNOME OR KDE) SHUD WERK OUT OV TEH BOX, AS THEY ALREADY DEPEND ON DIS FUNCSHUNALITY 4 THEIR OWN NEEDZ.
 
-No special requirements on Windows, it should work out of the box.
+NO SPESHUL REQUIREMENTS ON WINDOWS, IT SHUD WERK OUT OV TEH BOX.
