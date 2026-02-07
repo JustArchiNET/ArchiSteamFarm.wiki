@@ -1,10 +1,10 @@
-# Registro
+# Registo
 
-O ASF permite que você configure seu próprio módulo de registro que será usado durante o tempo de execução. Você pode fazê-lo colocando um arquivo especial chamado `NLog.config` no diretório do aplicativo. Toda a documentação do NLog no **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, mas além disso você encontrará alguns exemplos úteis aqui também.
+O ASF permite que configure o seu próprio módulo de registo que será usado durante o tempo de execução. Pode fazê-lo colocando um ficheiro especial chamado `NLog.config` no diretório da aplicação. Toda a documentação do NLog no **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**, mas além disso encontrará alguns exemplos úteis aqui também.
 
 ---
 
-## Registro padrão
+## Registo padrão
 
 Por padrão, o ASF registra no `ColoredConsole` (saída padrão) e no arquivo ``. O registro `File` inclui o arquivo `log.txt` no diretório do programa, e o diretório `logs` para fins de arquivamento.
 
