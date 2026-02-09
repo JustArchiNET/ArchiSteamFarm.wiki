@@ -232,7 +232,7 @@ ASF包含兩個預設的黑名單：&#8203;`SalesBlacklist`&#8203;硬編碼於AS
 
 **請確保您沒有與其他人共用您的&#8203;`LicenseID`**&#8203;。 因為它是給個人使用的，如果洩漏出去就有可能被撤銷。 如果不幸您意外洩漏了授權碼，您可以在相同地方生成一個新的。
 
-除非您想要啟用ASF的額外功能，否則您沒有必要在此提供授權碼。
+Unless you want to enable extra ASF functionalities, there is no need to obtain/provide the license.
 
 ---
 

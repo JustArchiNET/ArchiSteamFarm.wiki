@@ -232,7 +232,7 @@ Independientemente del método utilizado, si eres mecenas de ASF, puedes obtener
 
 **Asegúrate de no compartir tu `LicenseID` con otras personas**. Dado que se emite a título personal, podría ser revocada si se filtra. Si esto te llegara a ocurrir por accidente, puedes generar uno nuevo desde el mismo lugar.
 
-A menos que desees habilitar las funciones adicionales de ASF, no es necesario que proporciones la licencia.
+A menos que quieras habilitar funcionalidades adicionales de ASF, no hay necesidad de obtener/proporcionar la licencia.
 
 ---
 

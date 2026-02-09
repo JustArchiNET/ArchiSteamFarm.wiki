@@ -232,7 +232,7 @@ Indiferent de metoda folosită, dacă ești sponsor ASF, poți obține licența 
 
 **Asigurați-vă că nu partajați licența `` cu alte persoane**. Din moment ce este emis pe baze personale, ar putea fi revocat în caz de scurgere. Dacă din întâmplare vi s-a întâmplat acest lucru din greșeală, puteți genera unul nou din același loc.
 
-Dacă nu doriți să activați funcționalități ASF suplimentare, nu este nevoie ca dvs. să furnizați licența.
+Dacă nu doriți să activați funcționalități ASF suplimentare, nu este nevoie să obțineți/furnizați licența.
 
 ---
 

@@ -232,7 +232,7 @@ Uanset hvilken metode du bruger, kan du få din licens **[her](https://asf.justa
 
 **Sørg for, at du ikke deler dit `LicenseID` med andre personer**. Da det er udstedt på personligt grundlag, kan det blive tilbagekaldt, hvis det er lækket. Hvis det tilfældigvis skete for dig ved et uheld, kan du generere en ny fra samme sted.
 
-Medmindre du ønsker at aktivere ekstra ASF funktioner, er der ingen grund til at du giver licensen.
+Medmindre du ønsker at aktivere ekstra ASF funktioner, er der ingen grund til at opnå/levere licensen.
 
 ---
 

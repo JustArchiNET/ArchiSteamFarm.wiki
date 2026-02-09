@@ -232,7 +232,7 @@ Unabhängig von der verwendeten Methode, können Sie als ASF Sponsor Ihre Lizenz
 
 **Stellen Sie sicher, dass Sie Ihre `LicenseID` nicht an andere Personen** teilen. Da es auf persönlicher Basis ausgegeben wird, könnte es widerrufen werden, wenn dieses durchgesickert. Wenn Ihnen dies zufällig passiert ist, können Sie eine neue von demselben Ort aus generieren.
 
-Sofern Sie keine zusätzlichen ASF-Funktionen aktivieren möchten, ist es nicht erforderlich, dass Sie die Lizenz eingeben.
+Sofern Sie keine zusätzlichen ASF-Funktionen aktivieren möchten, ist es nicht notwendig, die Lizenz zu erwerben/zur Verfügung zu stellen.
 
 ---
 

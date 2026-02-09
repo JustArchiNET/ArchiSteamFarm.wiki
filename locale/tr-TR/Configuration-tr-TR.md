@@ -232,7 +232,7 @@ Kullanılan yöntemden bağımsız olarak, eğer bir ASF sponsoruysanız lisans�
 
 **`LicenseID`'nizi başkalarıyla paylaşmadığınızdan emin olun**. Kişisel olarak verildiği için, sızdırılması durumunda iptal edilebilir. Eğer bu durum yanlışlıkla başınıza geldiyse, aynı yerden yeni bir tane oluşturabilirsiniz.
 
-Ekstra ASF işlevlerini etkinleştirmek istemiyorsanız, lisans sağlamanıza gerek yoktur.
+Unless you want to enable extra ASF functionalities, there is no need to obtain/provide the license.
 
 ---
 

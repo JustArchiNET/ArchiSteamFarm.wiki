@@ -232,7 +232,7 @@ Quelle que soit la méthode utilisée, si vous êtes sponsor ASF, vous pouvez ob
 
 **Assurez-vous de ne pas partager votre `LicenseID` avec d’autres personnes**. Comme il est émis sur une base personnelle, il peut être révoqué s'il est divulgué. Si, par hasard, cela vous arrive accidentellement, vous pouvez en générer un nouveau à partir du même endroit.
 
-À moins que vous ne vouliez activer des fonctionnalités ASF supplémentaires, vous n'avez pas besoin de fournir la licence.
+À moins que vous ne vouliez activer des fonctionnalités ASF supplémentaires, il n'est pas nécessaire d'obtenir/de fournir la licence.
 
 ---
 

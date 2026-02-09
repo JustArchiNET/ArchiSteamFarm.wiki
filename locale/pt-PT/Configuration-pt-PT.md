@@ -232,7 +232,7 @@ Independentemente do método usado, se você for patrocinador do ASF, você pode
 
 **Ensure that you do not share your `LicenseID` with other people**. Como é emitido com base pessoal, pode ser revogado se for vazado. Se por acaso isto aconteceu com você acidentalmente, você pode gerar um novo no mesmo lugar.
 
-A menos que você deseje habilitar funções extras do ASF, não há necessidade de fornecer a licença.
+A menos que você deseje habilitar funcionalidades extras do ASF, não há necessidade de obter/fornecer a licença.
 
 ---
 

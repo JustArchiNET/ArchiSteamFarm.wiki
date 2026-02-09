@@ -232,7 +232,7 @@ Oavsett vilken metod som används, om du är ASF-sponsor, kan du få din licens 
 
 **Se till att du inte delar ditt `LicenseID` med andra personer**. Eftersom det utfärdas på personlig basis, kan det bli återkallat om det läcker. Om av någon chans detta hände dig av misstag, kan du generera en ny från samma plats.
 
-Om du inte vill aktivera extra ASF-funktioner, det finns inget behov för dig att tillhandahålla licensen.
+Om du inte vill aktivera extra ASF-funktioner, det finns inget behov av att erhålla / tillhandahålla licensen.
 
 ---
 

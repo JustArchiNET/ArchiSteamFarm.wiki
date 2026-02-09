@@ -232,7 +232,7 @@ Käytetystä menetelmästä riippumatta, jos olet ASF sponsori, voit saada lisen
 
 **Varmista, että et jaa `lisenssiä` muiden ihmisten kanssa**. Koska se on annettu henkilökohtaisesti, se voi perua, jos se vuotaa. Jos sattumalta näin sattui sinulle vahingossa, voit luoda uuden saman paikan.
 
-Ellet halua ottaa käyttöön ylimääräisiä ASF toimintoja, sinun ei tarvitse antaa lisenssiä.
+Ellei haluat ottaa käyttöön ylimääräisiä ASF toimintoja, ei ole tarvetta saada / tarjota lisenssiä.
 
 ---
 

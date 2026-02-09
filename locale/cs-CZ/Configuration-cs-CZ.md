@@ -232,7 +232,7 @@ Bez ohledu na použitou metodu, pokud jste sponzor ASF, můžete získat licenci
 
 **Zajistěte, že nesdílíte `LicenseID` s ostatními lidmi**. Vzhledem k tomu, že je vydán na osobním základě, může být odvolán, pokud unikne. Pokud se vám to náhodou stane, můžete vytvořit nový z téhož místa.
 
-Pokud nechcete povolit další funkce ASF, není nutné zadávat licenci.
+Pokud nechcete povolit další funkce ASF, není třeba získat/poskytnout licenci.
 
 ---
 

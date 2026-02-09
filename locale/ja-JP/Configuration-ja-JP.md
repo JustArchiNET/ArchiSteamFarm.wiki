@@ -296,7 +296,7 @@ If you're looking for bot-based blacklist instead, take a look at `fb`, `fbadd` 
 
 **Ensure that you do not share your `LicenseID` with other people**. 個人的に発行されているので、漏洩すると取り消される可能性があります。 偶然にも同じ場所から新しいものを生成することができます。
 
-ASFの追加機能を有効にしない限り、ライセンスを提供する必要はありません。
+ASFの追加機能を有効にしない限り、ライセンスを取得/提供する必要はありません。
 
 
 

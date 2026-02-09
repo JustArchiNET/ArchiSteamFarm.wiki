@@ -232,7 +232,7 @@ Niezależnie od zastosowanej metody, jeśli jesteś ASF sponsorem, możesz uzysk
 
 **Upewnij się, że nie udostępniasz swojego `LicenseID` innym osobom**. Ponieważ jest wydawany na zasadach osobistych, może zostać odwołany w razie jego wycieku. Jeśli z jakiegoś powodu zdarzy się to przypadkowo, możesz wygenerować nowy z tego samego miejsca.
 
-Jeśli nie chcesz włączyć dodatkowych funkcji ASF, nie ma potrzeby zapewniania licencji.
+Jeśli nie chcesz włączyć dodatkowych funkcji ASF, nie ma potrzeby uzyskania/dostarczania licencji.
 
 ---
 

@@ -232,7 +232,7 @@ Ongeacht de gebruikte methode, als je ASF sponsor, kun je een licentie krijgen *
 
 **Zorg ervoor dat je je `LicenseID` niet deelt met andere mensen**. Aangezien het op persoonlijke basis wordt uitgegeven, kan het worden ingetrokken als het wordt uitgelekt. Als u dat per ongeluk hebt meegemaakt, kunt u vanaf dezelfde plaats een nieuwe creëren.
 
-Tenzij je extra ASF-functies wilt inschakelen, is het niet nodig om de licentie te verstrekken.
+Tenzij je extra ASF-functies wilt inschakelen, is het niet nodig om de licentie te verkrijgen/verstrekken.
 
 ---
 

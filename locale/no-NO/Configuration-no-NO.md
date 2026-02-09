@@ -232,7 +232,7 @@ Uansett metode som brukes, hvis du er ASF-sponsor, kan du få din lisens **[her]
 
 **bør du forsikre deg om at du ikke deler din `LicenseID` med andre personer**. Siden det er utstedt på personlig basis, kan det bli trukket tilbake hvis det er lekket ut. Hvis det skjer en sjanse til deg ved et uhell, kan du generere en ny fra samme sted.
 
-Med mindre du ønsker å aktivere ekstra ASF-funksjoner, er det ikke nødvendig for deg å skrive inn lisensen.
+Med mindre du ønsker å aktivere ekstra ASF-funksjoner, er det ikke nødvendig å oppnå/oppgi lisensen.
 
 ---
 
