@@ -16,7 +16,7 @@ Vaikka `Julkistaminen` on oletusarvoisesti käytössä, Huomaa, että et **ole**
 
 ASF lähettää alustavaa dataa kerran sisäänkirjautumisen jälkeen, joka sisältää kaikki kiinteistöt julkinen listaus hyödyntää. Sitten joka 10 minuutti ASF lähettää yhden, hyvin pieni "heartbeat" pyyntö, joka ilmoittaa palvelimellemme, että botti on edelleen käynnissä. Jos jostain syystä sydämen syke ei tullut, esimerkiksi verkottumisongelmien vuoksi, sitten ASF yrittää lähettää sen uudelleen joka minuutti, kunnes palvelin rekisteröi sen. Tällä tavoin palvelimemme tietää tarkasti, mitkä botit ovat edelleen käynnissä ja valmiita hyväksymään kauppatarjouksia. ASF lähettää myös tarvittavan alustavan ilmoituksen, esimerkiksi jos se havaitsee, että varastomme on muuttunut edellisen ilmoituksen jälkeen.
 
-Näytämme kaikki ASF 2FA+STM tilit, jotka olivat aktiivisia **viimeisen 15 minuuttia**. Käyttäjät on lajiteltu niiden suhteellisen hyödyllisyyden mukaan - `MatchEverything` -botit, jotka on esitetty `millä tahansa` bannerilla, jotka hyväksyvät kaikki 1:1 kaupat, sitten ainutlaatuisia pelejä määrä, ja lopulta kohteita lasketaan.
+Näytämme kaikki hyväksyttävät ASF tilit, jotka olivat aktiivisia **viimeisen 15 minuuttia**. Käyttäjät on lajiteltu niiden suhteellisen hyödyllisyyden mukaan - `MatchEverything` -botit, jotka on esitetty `millä tahansa` bannerilla, jotka hyväksyvät kaikki 1:1 kaupat, sitten ainutlaatuisia pelejä määrä, ja lopulta kohteita lasketaan.
 
 ### API
 

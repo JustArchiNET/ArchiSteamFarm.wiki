@@ -16,7 +16,7 @@ Während `PublicListing` standardmäßig aktiviert ist, gilt zu beachten, dass S
 
 ASF übermittelt nach der Anmeldung einmalig Daten, die alle Variablen enthalten, die für die öffentliche Auflistung verwendet werden. Dann sendet ASF alle 10 Minuten eine winzige „Heartbeat“-Anfrage, die unseren Server darüber informiert, dass der Bot noch aktiv ist. Wenn der „Heartbeat“ aus irgendeinem Grund nicht ankam, z. B. aufgrund von Netzwerkproblemen, wird ASF versuchen, ihn jede Minute erneut zu senden bis der Server ihn registriert. Unser Server kann auf diese Weise ermitteln, welche Bots noch in Betrieb und bereit sind, Handelsangebote anzunehmen. ASF wird auch erste Ankündigungen nach Bedarf übermitteln, wenn es beispielsweise feststellt, dass sich unser Inventar seit dem vorhergehenden geändert hat.
 
-Alle ASF 2FA+STM Konten, die **in den vergangenen 15 Minuten** aktiv waren, werden von uns dargestellt. Benutzer werden nach ihrem relativen Nutzen sortiert – `MatchEverything`-Bots mit dem Banner `Any` (alle 1:1 Trades werden akzeptiert), danach zählen die einzigartigen Spiele und schließlich zählt die Anzahl Gegenstände.
+We display all eligible ASF accounts that were active in the **last 15 minutes**. Benutzer werden nach ihrem relativen Nutzen sortiert – `MatchEverything`-Bots mit dem Banner `Any` (alle 1:1 Trades werden akzeptiert), danach zählen die einzigartigen Spiele und schließlich zählt die Anzahl Gegenstände.
 
 ### API
 

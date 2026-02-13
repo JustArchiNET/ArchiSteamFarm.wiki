@@ -16,7 +16,7 @@ Mens `PublicListing` er aktiveret som standard, Bemærk, at du vil **ikke** bliv
 
 ASF sender oprindelige data en gang efter logning ind, der indeholder alle ejendomme offentlig notering gør brug af. Derefter, hver 10 minutter ASF sender en, meget lille "hjerteslag" anmodning, der meddeler vores server, at botten stadig er i gang. Hvis af en eller anden grund hjerteslag ikke ankomme, for eksempel på grund af netværk spørgsmål, så ASF vil prøve at sende det igen hvert minut, indtil serveren registrerer det. På denne måde ved vores server præcist, hvilke bots der stadig kører og klar til at acceptere handel tilbud. ASF vil også sende en indledende meddelelse efter behov, for eksempel hvis den opdager, at vores opgørelse har ændret sig siden den foregående.
 
-Vi viser alle ASF 2FA+STM konti, der var aktive i **sidste 15 minutter**. Brugere er sorteret efter deres relative anvendelighed - `MatchEverything` bots som vises med `Ethvert` banner som accepterer alle 1:1 handler, så unikke spil tæller, og endelig elementer tæller.
+Vi viser alle godkendte ASF-konti, der var aktive i **sidste 15 minutter**. Brugere er sorteret efter deres relative anvendelighed - `MatchEverything` bots som vises med `Ethvert` banner som accepterer alle 1:1 handler, så unikke spil tæller, og endelig elementer tæller.
 
 ### API
 

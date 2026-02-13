@@ -16,7 +16,7 @@ Pentru a fi enumerat, aveți un set de cerințe de îndeplinit. Cel puțin, treb
 
 ASF trimite datele inițiale o dată după autentificare, care conține toate proprietățile listării publice utilizează. Apoi, la fiecare 10 minute ASF trimite unul, o cerere foarte mică de "bătăi ale inimii" care notifică serverului nostru că bot-ul este încă în funcțiune. Dacă dintr-un anumit motiv bătăile inimii nu au ajuns, de exemplu din cauza problemelor de relaţionare, apoi ASF va reîncerca să o trimită în fiecare minut, până când serverul o înregistrează. În acest fel, serverul nostru știe cu precizie ce roboți rulează încă și care sunt gata să accepte ofertele de tranzacționare. ASF va trimite, de asemenea, anunțul inițial la nevoie, de exemplu dacă detectează că inventarul nostru s-a schimbat de la cel anterior.
 
-We display all ASF 2FA+STM accounts that were active in the **last 15 minutes**. Utilizatorii sunt sortați în funcție de utilitatea lor relativă - `Potriviți boții` care sunt afișați cu `Orice` banner care acceptă toate tranzacțiile de 1:1, apoi jocurile unice contează şi, în final, obiectele contează.
+Afișăm toate conturile ASF eligibile care au fost active în **ultimele 15 minute**. Utilizatorii sunt sortați în funcție de utilitatea lor relativă - `Potriviți boții` care sunt afișați cu `Orice` banner care acceptă toate tranzacțiile de 1:1, apoi jocurile unice contează şi, în final, obiectele contează.
 
 ### API
 

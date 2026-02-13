@@ -16,7 +16,7 @@ While `PublicListing` is enabled by default, please note that you will **not** b
 
 ASF sender innledende data én gang etter innlogging, som inneholder alle egenskaper som er den offentlige oppføringen bruker av. Deretter sender ASF en meget liten "heartbeat" forespørsel om å varsle serveren om at boten fortsatt er oppe og kjører. Om hjerteslagene ikke kom noen gang, for eksempel på grunn av nettverksproblemer, Da sender ASF den på nytt hver minutt, til server registrerer den. Denne måten serveren vår vet nøyaktig hvilke boter som fortsatt kjører og er klar for å akseptere handelstilbud. ASF vil også sende innledende kunngjøring ved behov, for eksempel hvis den oppdager at lagerbeholdningen har endret seg siden den forrige.
 
-Vi viser alle ASF 2FA+STM kontoer som er aktive i **siste 15 minutter**. Brukere er sortert etter deres relative nytten - `MatchEverything` bots som blir vist med `Ethvert` banner som godtar alle 1:1 handler, så unike spill teller, og endelig antall gjenstander.
+Vi viser alle kvalifiserte ASF-kontoer som var aktive i **siste 15 minutter**. Brukere er sortert etter deres relative nytten - `MatchEverything` bots som blir vist med `Ethvert` banner som godtar alle 1:1 handler, så unike spill teller, og endelig antall gjenstander.
 
 ### API
 

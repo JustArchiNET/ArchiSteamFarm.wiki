@@ -16,7 +16,7 @@ Gdy `PublicListing` jest domyślnie włączony, należy pamiętać, że **nie** 
 
 ASF wysyła wstępne dane raz po zalogowaniu, które zawierają wszystkie właściwości publiczne aukcje, z których korzysta. Następnie, co 10 minut ASF wysyła jedną, bardzo małą prośbę o "bicie serca", która powiadomi nasz serwer, że bot jest nadal uruchomiony i działa. Jeśli z jakiegoś powodu bicie serca nie dotarło, na przykład z powodu problemów związanych z tworzeniem sieci kontaktów. wtedy ASF będzie ponawiać wysyłanie go co minutę, dopóki serwer nie zarejestruje go. W ten sposób nasz serwer wie dokładnie, które boty są nadal uruchomione i gotowe do akceptowania ofert handlowych. ASF wyśle również wstępne ogłoszenie w miarę potrzeb, na przykład jeśli wykryje, że nasz ekwipunek uległ zmianie od poprzedniego.
 
-Wyświetlamy wszystkie konta ASF 2FA+STM, które były aktywne w **ostatnich 15 minut**. Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
+Wyświetlamy wszystkie kwalifikujące się konta ASF, które były aktywne w **ostatnich 15 minut**. Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
 
 ### API
 

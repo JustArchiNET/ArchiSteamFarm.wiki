@@ -16,7 +16,7 @@ While `PublicListing` is enabled by default, please note that you will **not** b
 
 ASF skickar initiala data en gång efter inloggning, som innehåller alla fastigheter offentliga notering använder sig av. Sedan, varje 10 minuter ASF skickar en, mycket liten "hjärtslag" begäran som meddelar vår server att boten fortfarande är igång. Om av någon anledning hjärtslag inte anländer, till exempel på grund av nätverksproblem, sedan ASF kommer att försöka skicka det igen varje minut, tills servern registrerar det. På så sätt vet vår server exakt vilka robotar som fortfarande körs och är redo att acceptera byteserbjudanden. ASF kommer också att skicka inledande tillkännagivande efter behov, till exempel om det upptäcker att vår inventering har ändrats sedan den föregående.
 
-Vi visar alla ASF 2FA+STM konton som var aktiva i **senaste 15 minuter**. Användare sorteras efter deras relativa användbarhet - `MatchEverything` robotar som visas med `Alla` banner som accepterar alla 1:1 byten, sedan unika spel räknas, och slutligen objekt räknas.
+Vi visar alla berättigade ASF-konton som var aktiva i **senaste 15 minuter**. Användare sorteras efter deras relativa användbarhet - `MatchEverything` robotar som visas med `Alla` banner som accepterar alla 1:1 byten, sedan unika spel räknas, och slutligen objekt räknas.
 
 ### API
 

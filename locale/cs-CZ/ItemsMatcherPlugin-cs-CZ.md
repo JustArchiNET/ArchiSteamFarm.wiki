@@ -16,7 +16,7 @@ Chcete-li být uvedeni, máte sadu požadavků, které je třeba splnit. Minimá
 
 ASF odesílá počáteční data jednou po přihlášení, která obsahuje všechny vlastnosti veřejné listiny. Potom, každých 10 minut ASF pošle jednu, velmi malý požadavek "srdeční", který oznamuje našemu serveru, že bota je stále spuštěn a běží. Pokud z nějakého důvodu nedorazilo srdce, například kvůli síťovým problémům, pak aplikace ASF bude znovu posílat každou minutu, dokud se server nezaregistruje. Tímto způsobem náš server přesně ví, které boty stále běží, a je připraven přijmout obchodní nabídky. ASF také zašle úvodní oznámení podle potřeby, například pokud zjistí, že se náš inventář od předchozího inventáře změnil.
 
-Všechny ASF 2FA+STM účty, které byly aktivní v **posledních 15 minutách**. Uživatelé jsou seřazeni podle jejich relativní užitečnosti - `MatchEverything` botů, které jsou zobrazeny s `Jakýkoliv` bannerem, který přijímá všechny 1:1 obchody, pak jedinečné množství her a konečně počet položek.
+Všechny způsobilé účty ASF, které byly aktivní v **za posledních 15 minut**. Uživatelé jsou seřazeni podle jejich relativní užitečnosti - `MatchEverything` botů, které jsou zobrazeny s `Jakýkoliv` bannerem, který přijímá všechny 1:1 obchody, pak jedinečné množství her a konečně počet položek.
 
 ### API
 

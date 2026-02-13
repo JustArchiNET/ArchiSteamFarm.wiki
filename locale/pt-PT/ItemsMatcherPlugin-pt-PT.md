@@ -16,7 +16,7 @@ Enquanto o `PublicListing` é ativado por padrão, por favor, note que você ir�
 
 O ASF envia os dados iniciais uma vez após o login, que contém todas as propriedades que a listagem pública usa. Em seguida, a cada 10 minutos o ASF envia uma solicitação muito pequena de "pulso" que notifica o nosso servidor de que o bot ainda está sendo executado. Se por alguma razão o pulso não chegou, por exemplo, devido a problemas de rede, então o ASF tentará enviá-lo novamente a cada minuto, até que o servidor o registre. Desta forma, nosso servidor sabe precisamente quais bots ainda estão em execução e prontos para aceitar ofertas de troca. O ASF também enviará um anúncio inicial conforme necessário, por exemplo, se ele detectar que nosso inventário mudou desde o anterior.
 
-Nós exibimos todas as contas ASF com 2FA+STM que estavam ativas em **últimos 15 minutos**. Os usuários são classificados de acordo com sua utilidade relativa - `Combinar tudo` bots que são exibidos com `Qualquer banner` que aceite todas as trocas 1:1, então jogos únicos contam, e finalmente os itens contam.
+We display all eligible ASF accounts that were active in the **last 15 minutes**. Os usuários são classificados de acordo com sua utilidade relativa - `Combinar tudo` bots que são exibidos com `Qualquer banner` que aceite todas as trocas 1:1, então jogos únicos contam, e finalmente os itens contam.
 
 ### API
 

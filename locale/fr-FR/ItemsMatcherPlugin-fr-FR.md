@@ -16,7 +16,7 @@ While `PublicListing` is enabled by default, please note that you will **not** b
 
 ASF envoie les données initiales une fois après la connexion, contenant toutes les propriétés que la liste publique utilise. Ensuite, toutes les 10 minutes, ASF envoie une très petite requête de type "pulsation" qui informe notre serveur que le bot est toujours opérationnel. Si, pour une raison quelconque, la pulsation n’arrivait pas, par exemple à cause de problèmes de réseau, ASF tentera de l’envoyer à chaque minute, jusqu’à ce que le serveur l’enregistre. De cette façon, notre serveur sait précisément quels robots sont toujours en cours d'exécution et prêts à accepter les offres commerciales. ASF enverra également une annonce initiale au besoin, par exemple si elle détecte que notre inventaire a changé depuis la précédente.
 
-Nous affichons tous les comptes ASF 2FA+STM actifs dans la **depuis 15 minutes**. Les utilisateurs sont triés selon leur utilité relative - `MatchEverything` bots qui sont affichés avec `n'importe quelle bannière` qui acceptent toutes les transactions 1:1, puis les jeux uniques comptent, et enfin les objets comptent.
+Nous affichons tous les comptes ASF éligibles qui ont été actifs dans la **pendant 15 minutes**. Les utilisateurs sont triés selon leur utilité relative - `MatchEverything` bots qui sont affichés avec `n'importe quelle bannière` qui acceptent toutes les transactions 1:1, puis les jeux uniques comptent, et enfin les objets comptent.
 
 ### API
 

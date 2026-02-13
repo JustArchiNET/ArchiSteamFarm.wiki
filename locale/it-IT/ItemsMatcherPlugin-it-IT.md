@@ -16,7 +16,7 @@ Mentre `PublicListing` è abilitato per impostazione predefinita, si prega di no
 
 ASF invia i dati iniziali una volta dopo l'accesso, che contiene tutte le proprietà pubbliche inserendo fa uso di. Poi, ogni 10 minuti ASF invia una richiesta molto piccola "battuta cardiaca" che notifica al nostro server che il bot è ancora in funzione. Se per qualche motivo il battito cardiaco non è arrivato, per esempio a causa di problemi di rete, quindi ASF riproverà inviandolo ogni minuto, fino a quando il server non lo registrerà. In questo modo il nostro server sa esattamente quali bot sono ancora in esecuzione e pronti ad accettare offerte commerciali. ASF invierà anche un annuncio iniziale su base necessaria, ad esempio se rileva che il nostro inventario è cambiato rispetto a quello precedente.
 
-We display all ASF 2FA+STM accounts that were active in the **last 15 minutes**. Gli utenti sono ordinati in base alla loro relativa utilità - `MatchEverything` bot che vengono mostrati con `Any` banner che accettano tutte le operazioni 1:1, poi contano giochi unici, e infine gli oggetti contano.
+Mostriamo tutti gli account ASF idonei attivi negli ultimi 15 minuti ****. Gli utenti sono ordinati in base alla loro relativa utilità - `MatchEverything` bot che vengono mostrati con `Any` banner che accettano tutte le operazioni 1:1, poi contano giochi unici, e infine gli oggetti contano.
 
 ### API
 

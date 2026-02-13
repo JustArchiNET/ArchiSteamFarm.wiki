@@ -16,7 +16,7 @@ While `PublicListing` is enabled by default, please note that you will **not** b
 
 ASFはログイン後、公開リストが使用するすべてのプロパティを含む初期データを一度送信します。 次に、ASFは10分ごとに、ボットがまだ起動していることをサーバーに通知する、非常に小さな「ハートビート」リクエストを送信します。 何らかの理由でハートビートが到着しなかった場合、例えばネットワークの問題のために。 ASFは、サーバーがそれを登録するまで、毎分送信を再試行します。 この方法で、サーバーはどのボットがまだ稼働しているかを正確に把握し、トレードオファーを受け入れる準備ができています。 ASFはまた、前回の発表から在庫が変更されたことを検出した場合など、必要に応じて初期発表を送信します。
 
-**直近15分**でアクティブだったすべてのASF2FA+STMアカウントを表示します。 Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
+**過去15分**で有効なすべてのASFアカウントが表示されます。 Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
 
 ### API
 

@@ -16,7 +16,7 @@ While `PublicListing` is enabled by default, please note that you will **not** b
 
 ASF відправляє початкові дані один раз після входу в систему, які містять усі параметри, які публічні списки використовуються. Потім, кожні 10 хвилин ASF відправляє один, дуже маленький запит на "серце", який повідомляє про те, що бот досі працює та працює. А якщо з якоїсь причини серцебиття не вийде, наприклад, через проблеми з мережею потім ASF буде намагатися надсилати його щохвилини до сервера його реєстрації. Таким чином наш сервер точно знає, які боти досі працюють і готові приймати торгову пропозицію. ASF також буде відправляти початкове оголошення на потрібній основі, наприклад якщо він виявить, що наш інвентар змінився з попереднього.
 
-Ми покажемо усі облікові записи ASF 2FA+STM, які були активні в **останні 15 хвилин**. Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
+We display all eligible ASF accounts that were active in the **last 15 minutes**. Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
 
 ### API
 

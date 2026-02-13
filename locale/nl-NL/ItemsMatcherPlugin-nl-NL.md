@@ -16,7 +16,7 @@ Terwijl `Publicatie` standaard is ingeschakeld Houd er rekening mee dat u **niet
 
 ASF verzendt na het inloggen eerste data waarvan alle eigenschappen die openbaar staan gebruikt worden. Vervolgens verstuurt ASF elke 10 minuten een zeer kleine "heartbeat" aanvraag die onze server waarschuwt dat de bot nog steeds actief is. Als om een of andere reden de hartslag niet arriveerde, bijvoorbeeld door netwerkproblemen, dan zal ASF elke minuut opnieuw proberen, totdat de server het registreert. Op deze manier weet onze server precies welke bots nog steeds lopen en bereid zijn om handelsaanbiedingen te accepteren. ASF zal ook een eerste aankondiging sturen op basis die nodig is, bijvoorbeeld als deze detecteert dat onze inventaris is veranderd sinds de vorige.
 
-We tonen alle ASF 2FA+STM-accounts die actief waren in de **laatste 15 minuten**. Gebruikers worden gesorteerd volgens hun relatieve nut - `MatchEverything` bots die worden getoond met `Elke` banner die alle 1:1 trades accepteert, dan unieke spellen tellen, en ten slotte items tellen.
+We tonen alle geschikte ASF-accounts die actief waren in de **de laatste 15 minuten**. Gebruikers worden gesorteerd volgens hun relatieve nut - `MatchEverything` bots die worden getoond met `Elke` banner die alle 1:1 trades accepteert, dan unieke spellen tellen, en ten slotte items tellen.
 
 ### API
 
