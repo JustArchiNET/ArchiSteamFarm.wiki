@@ -16,7 +16,7 @@ Mientras que `PublicListing` está habilitado por defecto, ten en cuenta que **n
 
 ASF envía información inicial después de iniciar sesión, que contiene todas las propiedades de las que hace uso la lista pública. Luego, cada 10 minutos ASF envía una pequeña solicitud "latido" que notifica a nuestro servidor que el bot todavía está funcionando. Si por alguna razón el latido no llega, por ejemplo debido a problemas de red, entonces ASF intentará enviarlo cada minuto, hasta que el servidor lo registre. De esta manera nuestro servidor sabe con precisión qué bots se están ejecutando todavía y están listos para aceptar ofertas de intercambio. ASF también enviará un anuncio inicial según sea necesario, por ejemplo, si detecta que nuestro inventario ha cambiado desde la vez anterior.
 
-Mostramos todas las cuentas elegibles de ASF que estaban activas en la **últimos 15 minutos**. Los usuarios se ordenan de acuerdo a su utilidad relativa - los bots con `MatchEverything` que se muestran con la etiqueta `Any` que aceptan todos los intercambios 1:1, luego por cantidad de juegos únicos, y finalmente por cantidad de artículos.
+Mostramos todas las cuentas de ASF elegibles que estaban activas en los **últimos 15 minutos**. Los usuarios se ordenan de acuerdo a su utilidad relativa - los bots con `MatchEverything` que se muestran con la etiqueta `Any` que aceptan todos los intercambios 1:1, luego por cantidad de juegos únicos, y finalmente por cantidad de artículos.
 
 ### API
 
