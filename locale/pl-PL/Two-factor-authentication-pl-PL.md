@@ -94,14 +94,14 @@ Upewnij się, że Twój uwierzytelniacz działa poprzez sprawdzenie czy powyższ
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. Poniższe instrukcje wymagają od Ciebie dość przyzwoitej wiedzy w świecie modyfikacji Androida, na pewno nie wyjaśnimy każdego kroku tutaj, odwiedź **[XDA](https://xdaforums.com)** i inne zasoby, aby uzyskać dodatkowe informacje/pomoc poniżej.
 
-Zakładając, że masz oficjalne **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** działa i działa (wymaga rootowania urządzenia):
+Załóżmy, że masz oficjalne **[aplikacja Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** działa i działa (poniżej wymaga rootowania urządzenia):
 
 - Zainstaluj **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** i włącz Zygisk w ustawieniach.
 - Zainstaluj **[StrSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (dla Zygisk) i upewnij się, że działa.
-- Zainstaluj **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** Utracony moduł i włącz go w ustawieniach utraconych.
-- Wymuś zabicie aplikacji Steam, a następnie otwórz ją, okno **[z wyodrębnionymi szczegółami](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** powinno wyskakać, kliknij kopiuj.
+- Zainstaluj **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** Utracony moduł i włącz go w ustawieniach utraconych.
+- Wymuś zabicie aplikacji Steam, a następnie otwórz ją, szczegóły ochrony Steam powinny zostać automatycznie skopiowane do schowka.
 
-Teraz, gdy pomyślnie wyodrębniłeś wymagane szczegóły, wyłącz moduł, aby zapobiec wyświetlaniu okna za każdym razem, następnie skopiuj wartość `shared_secret` i `identity_secret` konta, które zamierzasz dodać do ASF 2FA, do nowego pliku tekstowego o poniżej strukturze:
+Teraz, gdy pomyślnie wyodrębniłeś wymagane szczegóły, wyłącz moduł, aby zapobiec automatycznemu kopiowaniu za każdym razem, następnie skopiuj wartość `shared_secret` i `identity_secret` konta, które zamierzasz dodać do ASF 2FA, do nowego pliku tekstowego o poniżej strukturze:
 
 ```json
 {

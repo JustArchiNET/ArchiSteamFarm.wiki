@@ -94,14 +94,14 @@ Assicurati che il tuo autenticatore funzioni controllando se le azioni sopra ind
 
 In generale per importare l'autenticatore dal tuo telefono Android avrai bisogno di accesso **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Le istruzioni qui sotto richiedono da voi una conoscenza abbastanza decente nel mondo di modding Android, non stiamo sicuramente andando a spiegare ogni passo qui, visita **[XDA](https://xdaforums.com)** e altre risorse per ulteriori informazioni/aiuto con sotto.
 
-Supponendo che tu abbia l'app ufficiale **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funzionante e operativa (richiede il root del tuo dispositivo):
+Supponendo che tu abbia l'app ufficiale **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funzionante e operativa (qui sotto richiede il rooting del tuo dispositivo):
 
 - Installa **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** e abilita Zygisk nelle impostazioni.
 - Installa **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (per Zygisk) e assicurati che funzioni.
-- Installa il modulo **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed e attivalo nelle impostazioni LSPosed.
-- Forza l'uccisione di Steam app, quindi aprirla, una finestra **[con dettagli estratti](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** dovrebbe comparire, fare clic su copia.
+- Installa il modulo **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed e attivalo nelle impostazioni LSPosed.
+- Forza l'uccisione di Steam app, quindi aprirlo, i dettagli della guardia di vapore avrebbero dovuto essere automaticamente copiati negli appunti.
 
-Ora che hai estratto con successo i dettagli richiesti, disabilita il modulo per impedire che la finestra venga visualizzata ogni volta, quindi copia il valore di `shared_secret` e `identity_secret` dell'account che intendi aggiungere a ASF 2FA, in un nuovo file di testo con la struttura seguente:
+Ora che hai estratto con successo i dettagli richiesti, disabilita il modulo per impedire la copia automatica ogni volta, quindi copia il valore di `shared_secret` e `identity_secret` dell'account che intendi aggiungere a ASF 2FA, in un nuovo file di testo con la struttura seguente:
 
 ```json
 {

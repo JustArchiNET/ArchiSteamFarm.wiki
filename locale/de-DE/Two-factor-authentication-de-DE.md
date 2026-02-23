@@ -94,14 +94,14 @@ Stellen Sie sicher, dass Ihr Authentifikator funktioniert, indem Sie überprüfe
 
 Im Allgemeinen benötigen Sie für den Import des Authentifikators von Ihrem Android-Handy **[root](https://de.wikipedia.org/wiki/Rooting_(Android_OS))**-Zugriff. Die folgenden Anweisungen erfordern von Ihnen gewisse Kenntnisse aus der „Android Modding-Welt“; wir werden definitiv nicht jeden Schritt hier erklären. Besuchen Sie **[XDA](https://xdaforums.com)** und andere Ressourcen für zusätzliche Informationen/Hilfe zum unten stehenden.
 
-Angenommen, Sie haben offizielle **[Steam App](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funktioniert und betriebsbereit (Rooten Ihres Gerätes):
+Angenommen, Sie haben offizielle **[Steam App](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funktioniert und betriebsbereit (unten muss Ihr Gerät gerootet werden):
 
 - Installieren Sie **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** und aktivieren Sie Zygisk in den Einstellungen.
 - Installieren Sie **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (für Zygisk) und stellen Sie sicher, dass es funktioniert.
-- Installieren Sie das LPosed-Modul **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** und aktivieren Sie es in den LSPosed-Einstellungen.
-- Erzwingen Sie das Beenden der Steam-App, und öffnen Sie diesen (den Extraktor). Ein **[Fenster mit extrahierten Details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** sollte erscheinen. Klicken Sie auf *Copy* (kopieren).
+- Installieren Sie **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed-Modul und aktivieren Sie es in den LSPosed-Einstellungen.
+- Erzwinge die Steam App zu töten, dann öffne sie, die Details des Dampfwachs sollten automatisch in deine Zwischenablage kopiert werden.
 
-Nachdem Sie die benötigten Details erfolgreich extrahiert haben, deaktivieren Sie das Modul, um zu verhindern, dass das Fenster jedes Mal angezeigt wird; kopieren Sie dann den Wert von `shared_secret` und `identity_secret` des Kontos, das Sie zu ASF-2FA hinzufügen möchten, in eine neue Textdatei mit folgender Struktur:
+Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktivieren Sie das Modul, um die automatische Kopie jedes Mal zu verhindern kopiere dann den Wert von `shared_secret` und `identity_secret` des Kontos das du zu ASF 2FA hinzufügen möchtest in eine neue Textdatei mit untenstehender Struktur:
 
 ```json
 {

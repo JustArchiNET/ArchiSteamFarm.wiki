@@ -94,14 +94,14 @@ In general, import process involves dropping `maFile` in appropriate format to A
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
-Якщо ви маєте офіційну **[програму Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** про роботу та функціонування (необхідно рутувати ваш пристрій):
+Якщо ви маєте офіційну **[програму Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** про роботу та функціонування (нижче потребує root-доступу):
 
 - Встановіть **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** і увімкніть Zygisk в налаштуваннях.
 - Встановіть **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (для Zygisk) і переконайтеся, що вона працює.
-- Встановити **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed модуль та ввімкнути його у LSPosed налаштуваннях.
-- Force kill Steam app, then open it, a **[window with extracted details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** should pop up, click copy.
+- Встановити **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed модуль та включити його у LSPosed налаштуваннях.
+- Примусово завершити програму Steam, а потім відкрити її, інформацію про гвардія повинно бути автоматично скопійовано до буфера обміну.
 
-Тепер, коли ви успішно видобули необхідні подробиці, вимкніть модуль, щоб запобігти відображенню вікна кожного разу, а потім скопіюйте значення `shared_secret` та `identity_secret` облікового запису, який ви маєте намір додати до ASF 2FA, в новий текстовий файл з нижньою структурою:
+Тепер, коли ви успішно видобули необхідні подробиці, вимкніть модуль для запобігання автоматичного копіювання щоразу, а потім скопіюйте значення `shared_secret` та `identity_secret` облікового запису, який ви маєте намір додати до ASF 2FA, в новий текстовий файл з нижньою структурою:
 
 ```json
 {

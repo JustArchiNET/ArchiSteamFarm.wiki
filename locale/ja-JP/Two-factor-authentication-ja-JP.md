@@ -94,14 +94,14 @@ ASFは、手順が完了すると認証器を自動的にインポートしま�
 
 一般的に、Android 端末から認証器をインポートするには、 **[ルート](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** アクセスが必要です。 以下の手順は、AndroidのModdingの世界ではかなりまともな知識を必要とします。ここではすべてのステップを説明するつもりはありません。 以下の追加情報/ヘルプについては、 **[XDA](https://xdaforums.com)** およびその他のリソースを参照してください。
 
-公式の **[Steamアプリ](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** の動作と動作を想定している（デバイスを応援する必要があります）
+公式の **[Steamアプリ](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** の動作と動作を想定しています (以下にあなたのデバイスを応援する必要があります):
 
 - **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** をインストールし、設定で Zygisk を有効にします。
 - **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (Zygisk用) をインストールし、動作を確認します。
-- **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosedモジュールをインストールし、LSPosed設定で有効にします。
-- Steamアプリを強制終了し、 **[ウィンドウに抽出された詳細](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** がポップアップし、コピーをクリックします。
+- **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed モジュールをインストールし、LSPosed 設定で有効にします。
+- Steamアプリを強制終了し、それを開き、Steamガードの詳細を自動的にクリップボードにコピーする必要があります。
 
-必要な詳細の抽出に成功したので、毎回ウィンドウが表示されないようにモジュールを無効にしてください。 次に、ASF2FAに追加するアカウントの `shared_secret` と `identity_secret` の値をコピーします 以下の構造を持つ新しいテキストファイルに変換します。
+必要な詳細の抽出に成功したので、毎回自動コピーを防ぐためにモジュールを無効にしてください 次に、ASF2FAに追加するアカウントの `shared_secret` と `identity_secret` の値をコピーします 以下の構造を持つ新しいテキストファイルに変換します。
 
 ```json
 {

@@ -94,14 +94,14 @@ Zorg ervoor dat je authenticator werkt door te controleren of bovenstaande actie
 
 Om de authenticator van uw Android-telefoon te importeren heeft u over het algemeen **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** toegang nodig. De onderstaande instructies vereisen van u behoorlijk behoorlijke kennis in de Android modding wereld, we gaan zeker niet elke stap hier uitleggen, bezoek **[XDA](https://xdaforums.com)** en andere bronnen voor aanvullende informatie/hulp met hieronder.
 
-Ervan uitgaande dat je officiële **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** werkt en operationeel (vereist rooting van je apparaat):
+Ervan uitgaande dat je officiële **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** werkt en operationeel (vereist het rooten van je apparaat):
 
 - Installeer **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** en schakel Zygisk in in de instellingen.
 - Installeer **[Verlies](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (voor Zygisk) en zorg ervoor dat het werkt.
-- Installeer **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module en schakel het in in de LSPosed instellingen.
-- Dwing Steam app geforceerd te sluiten, dan te openen een **[venster met uitgepakte details](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** zal poppen en op kopiëren klikken.
+- Installeer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module en activeer het in LSPosed instellingen.
+- Dwing Steam app geforceerd te sluiten, vervolgens te openen, de stoommachtigheid details zouden automatisch gekopieerd moeten worden naar je klembord.
 
-Nu u de vereiste gegevens hebt uitgepakt, schakel de module uit om te voorkomen dat het venster elke keer wordt weergegeven Kopieer vervolgens de waarde van `shared_secret` en `identity_secret` van het account dat je van plan bent toe te voegen aan ASF 2FA, in een nieuw tekstbestand met de onderstaande structuur:
+Nu je de vereiste gegevens hebt uitgepakt, schakel de module uit om te voorkomen dat de auto-kopie elke keer wordt gekopieerd Kopieer vervolgens de waarde van `shared_secret` en `identity_secret` van het account dat je van plan bent toe te voegen aan ASF 2FA, in een nieuw tekstbestand met de onderstaande structuur:
 
 ```json
 {

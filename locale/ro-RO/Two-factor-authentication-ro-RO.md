@@ -94,14 +94,14 @@ Asigură-te că autentificatorul tău funcționează verificând dacă acțiunil
 
 În general pentru a importa autentificatorul de pe dispozitivul tău Android, vei avea nevoie de accesul **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Instrucțiunile de mai jos necesită cunoștințe destul de decente în lumea care modifică Android, cu siguranță nu vom explica fiecare pas aici, vizitează **[XDA](https://xdaforums.com)** și alte resurse pentru informații suplimentare/ajutor cu cele de mai jos.
 
-Presupunând că aveți o aplicație oficială **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** care funcționează și funcționează (necesită răsucirea dispozitivului dvs.):
+Presupunând că aveți o aplicație oficială **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** care funcționează și funcționează (sub cere să răstoarnă dispozitivul tău):
 
 - Instalați **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** și activați Zygisk în setări.
 - Instalați **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (pentru Zygisk) și asigurați-vă că funcționează.
-- Instalați **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** Modul LSPosed și activați-l în setările LSPosed.
-- Forțează închiderea aplicației Steam, apoi deschideți-o o fereastră **[cu detalii extrase](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** ar trebui să apară, apăsați pe copiere.
+- Instalați **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** modul LSPosed și activați-l în setările LSPosed.
+- Forțează închiderea aplicației Steam, apoi deschideți-o, detaliile de gardă ar fi trebuit copiate automat în clipboard.
 
-Acum că ați extras cu succes detaliile necesare, dezactivați modulul pentru a preveni afișarea ferestrei de fiecare dată, apoi copiază valoarea lui `shared_secret` și `identity_secret` al contului pe care intenționezi să îl adaugi la ASF 2FA, într-un fişier text nou cu structura de mai jos:
+Acum ca ati extras cu succes detaliile necesare, dezactivati modulul pentru a preveni auto-copierea de fiecare data, apoi copiază valoarea lui `shared_secret` și `identity_secret` al contului pe care intenționezi să îl adaugi la ASF 2FA, într-un fişier text nou cu structura de mai jos:
 
 ```json
 {

@@ -94,14 +94,14 @@ Varmista, että todennuslaitteesi toimii tarkistamalla, toimiiko yllä olevat to
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. Alla olevat ohjeet vaativat sinulta melko kunnollista tietoa Android-modausmaailmassa, emme varmasti aio selittää joka askel täällä, vieraile **[XDA](https://xdaforums.com)** ja muut resurssit lisätietoihin/apuun.
 
-Olettaen, että sinulla on virallinen **[Steam-sovellus](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** toimii ja toimii (vaatii laitteesi rooting your device):
+Olettaen, että sinulla on virallinen **[Steam-sovellus](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** toimii ja toimii (alla tarvitaan laitteesi rooting your device):
 
 - Asenna **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** ja ota Zygisk käyttöön asetuksissa.
 - Asenna **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** Zygiskille ja varmista, että se toimii.
-- Asenna **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed moduuli ja ota se käyttöön LSPosed asetuksissa.
-- Takaa Steam-sovellus, avatkaa se, **[ikkuna, jossa on uutetut tiedot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** pop ylös, napsauta kopiota.
+- Asenna **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed moduuli ja ota se käyttöön LSPosed asetuksissa.
+- Takaa Steam-sovellus, avatkaa se, höyryn vartijan tiedot olisi pitänyt kopioida automaattisesti leikepöydälle.
 
-Nyt kun olet onnistuneesti poistanut tarvittavat tiedot, poista moduuli käytöstä estää ikkunan näyttää joka kerta, kopioi sitten tilin `jaetun` ja `identity_secret` arvo, jonka aiot lisätä ASF 2FA:han, uuteen tekstitiedostoon, jonka rakenne on alapuolella:
+Nyt kun olet onnistuneesti poistanut vaaditut tiedot, poista moduuli käytöstä estääksesi automaattisen kopioinnin joka kerta kopioi sitten tilin `jaetun` ja `identity_secret` arvo, jonka aiot lisätä ASF 2FA:han, uuteen tekstitiedostoon, jonka rakenne on alapuolella:
 
 ```json
 {

@@ -94,14 +94,14 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。 下列說明需要您擁有對Android修改的大量知識，我們無法在這邊詳細解釋每個步驟，請造訪&#8203;**[XDA](https://xdaforums.com)**&#8203;或查詢其他網站，以獲得下列說明的額外資訊及幫助。
 
-假設您擁有能夠正常使用的官方&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;（需要您的設備已有Root權限）：
+Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
 
 - 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
 - 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203;（為Zygisk安裝），並確保它能夠運作。
-- 安裝&#8203;**[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)**&#8203;的LSPosed模組，並在LSPosed的設定中啟用它。
-- 強制終止Steam應用程式，然後打開它，&#8203;**[一個含有擷取出的詳細資訊的視窗](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)**&#8203;應該會彈出，點擊複製。
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module and enable it in LSPosed settings.
+- Force kill Steam app, then open it, steam guard details should've been automatically copied to your clipboard.
 
-現在您已成功擷取出所需的詳細資訊了，可以將模組停用以防之後每次執行時都會顯示提示視窗，然後複製您想要使用ASF雙重驗證帳號的&#8203;`shared_secret`&#8203;及&#8203;`identity_secret`&#8203;的值，並貼到一個擁有下列結構的新的文字檔中：
+Now that you've successfully extracted required details, disable the module to prevent the auto-copy each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
 
 ```json
 {

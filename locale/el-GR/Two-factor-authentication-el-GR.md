@@ -94,14 +94,14 @@
 
 Γενικά για την εισαγωγή του επαληθευτή από το Android τηλέφωνό σας θα χρειαστείτε πρόσβαση **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Οι παρακάτω οδηγίες απαιτούν από εσάς αρκετά αξιοπρεπή γνώση στο Android modding κόσμο, σίγουρα δεν πρόκειται να εξηγήσουμε κάθε βήμα εδώ, επισκεφθείτε **[XDA](https://xdaforums.com)** και άλλους πόρους για πρόσθετες πληροφορίες/βοήθεια με παρακάτω.
 
-Υποθέτοντας ότι έχετε επίσημη εφαρμογή **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** που λειτουργεί και λειτουργεί (απαιτεί root της συσκευής σας):
+Υποθέτοντας ότι έχετε επίσημη εφαρμογή **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** που λειτουργεί και λειτουργεί (παρακάτω απαιτεί root της συσκευής σας):
 
 - Εγκαταστήστε το **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** και ενεργοποιήστε το Zygisk στις ρυθμίσεις.
 - Εγκαταστήστε το **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (για Zygisk) και βεβαιωθείτε ότι λειτουργεί.
-- Εγκατάσταση **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module και ενεργοποίηση σε LSPosed ρυθμίσεις.
-- Εξαναγκασμός να σκοτώσει την εφαρμογή Steam, στη συνέχεια, ανοίξτε το, ένα παράθυρο **[με τις εξαγώγιμες λεπτομέρειες](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** θα πρέπει να εμφανιστεί επάνω, κάντε κλικ στο αντίγραφο.
+- Εγκατάσταση **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module και ενεργοποίηση σε ρυθμίσεις LSPosed.
+- Εξαναγκασμός τερματισμού της εφαρμογής Steam και, στη συνέχεια, άνοιγμα, οι λεπτομέρειες προστασίας ατμού θα πρέπει να αντιγραφούν αυτόματα στο πρόχειρο σας.
 
-Τώρα που έχετε εξάγει με επιτυχία τις απαιτούμενες λεπτομέρειες, απενεργοποιήστε το πρόσθετο για να αποτρέψετε την εμφάνιση του παραθύρου κάθε φορά, τότε αντιγράψτε την τιμή `shared_secret` και `identity_secret` του λογαριασμού που σκοπεύετε να προσθέσετε στην ASF 2FA, σε ένα νέο αρχείο κειμένου με την παρακάτω δομή:
+Τώρα που έχετε εξάγει με επιτυχία τις απαιτούμενες λεπτομέρειες, απενεργοποιήστε το πρόσθετο για να αποτρέψετε την αυτόματη αντιγραφή κάθε φορά, τότε αντιγράψτε την τιμή `shared_secret` και `identity_secret` του λογαριασμού που σκοπεύετε να προσθέσετε στην ASF 2FA, σε ένα νέο αρχείο κειμένου με την παρακάτω δομή:
 
 ```json
 ◆

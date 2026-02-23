@@ -94,14 +94,14 @@ Kontroller at autentiseringen fungerer ved å sjekke om ovennevnte handlinger fu
 
 Vanligvis for import av autentiseringsenhet fra Android-telefonen vil du trenge tilgang **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** Instruksjonene nedenfor krever fra deg ganske anstendig kunnskap i Android-modningsverdenen, vi vil definitivt ikke forklare alle trinn her, besøk **[XDA](https://xdaforums.com)** og andre ressurser for ytterligere informasjon/hjelp med nedenfor.
 
-Forutsatt at du har offisiell **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** arbeid og drift (krever rooting av enheten din):
+Forutsatt at du har offisiell **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** arbeid og drift (nedenfor krever rooting av enheten):
 
 - Installer **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** og aktiver Zygisk i innstillingene.
 - Installer **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) og sørg for at det fungerer.
-- Installer **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module og aktiver den i LSPosed Innstillinger.
-- Tving kill Steam app, then åpne den, et **[-vindu med uttrukne detaljer](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** burde dukke opp, klikk kopi.
+- Installer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module og aktiver den i LSPosed Innstillinger.
+- Tving kill Steam app, så åpne den, Steamvaktdetaljer skal automatisk bli kopiert til utklippstavlen.
 
-Nå som du har trukket ut nødvendige detaljer, deaktiver modulen for å hindre at vinduet vises hver gang, så kopier verdien av `shared_secret` og `identity_secret` av kontoen du vil legge til i ASF 2FA, til en ny tekstfil med følgende struktur:
+Nå som du har lykkes med å hente nødvendige detaljer, deaktiver modulen for å forhindre automatisk kopiering hver gang, så kopier verdien av `shared_secret` og `identity_secret` av kontoen du vil legge til i ASF 2FA, til en ny tekstfil med følgende struktur:
 
 ```json
 {

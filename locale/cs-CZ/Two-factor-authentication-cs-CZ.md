@@ -94,14 +94,14 @@ Ujistěte se, že vaše autentifikátor funguje kontrolou, zda výše uvedené a
 
 Obecně pro import autentifikátoru z vašeho Android telefonu budete potřebovat **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Níže uvedené instrukce vyžadují od vás docela slušné znalosti ve světě modding Android, určitě nechceme vysvětlit každý krok zde. navštivte **[XDA](https://xdaforums.com)** a další zdroje pro další informace/pomoc níže.
 
-Předpokládejme, že máte oficiální **[Steam aplikaci](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funkční a funkční (vyžaduje rootnutí vašeho zařízení):
+Předpokládejme, že máte oficiální **[Steam aplikaci](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funkční a funkční (níže vyžaduje rootnutí vašeho zařízení):
 
 - Nainstalujte **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** a povolte Zygisk v nastavení.
 - Nainstalujte **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (pro Zygisk) a ujistěte se, že funguje.
-- Nainstalujte **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed modul a povolte jej v nastavení LSPosed.
-- Vynutit ukončení aplikace Steam a poté ji otevřít, okno **[s extrahovanými podrobnostmi](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/ab5ab71e-d664-4e49-9eb4-9f4d9ba32aa2)** by se mělo rozbalit nahoru, klepněte na tlačítko Kopírovat.
+- Nainstalujte **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed modul a povolte jej v nastavení LSPosed.
+- Vynutit ukončení aplikace Steam a poté ji otevřít, měly by být údaje parního strážce automaticky zkopírovány do vaší schránky.
 
-Nyní, když jste úspěšně extrahovali požadované podrobnosti, zakažte modul tak, aby se zabránilo zobrazení okna, poté zkopírujte hodnotu `shared_secret` a `identity_secret` účtu, který chcete přidat do ASF 2FA, do nového textového souboru s níže uvedenou strukturou:
+Nyní, když jste úspěšně extrahovali požadované podrobnosti, zakažte modul tak, aby se zabránilo automatickému kopírování, poté zkopírujte hodnotu `shared_secret` a `identity_secret` účtu, který chcete přidat do ASF 2FA, do nového textového souboru s níže uvedenou strukturou:
 
 ```json
 {
