@@ -94,14 +94,14 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 
 一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 下面的步骤要求您对 Android 刷机领域有一定程度的了解，我们显然不会详细解释每一步，您可以访问 **[XDA](https://xdaforums.com)** 或其他网站获取更多信息和帮助。
 
-假定您有官方的 **[Steam App](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** 工作和运行 (下面需要您的设备):
+假定您已经安装可以正常使用的官方 [**Steam 应用**](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)（需要设备已获得 root 权限）。
 
 - 安装 **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** 并在设置中启用 Zygisk。
 - 为 Zygisk 安装 **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**，并确保它能正常工作。
-- 安装 **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed 模块并在 LSPosed 设置中启用。
-- 强制杀死Steam应用，然后打开它，Steam警卫的详细信息被自动复制到剪贴板。
+- 安装 **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed 模块，并在 LSPosed 设置中启用。
+- 强行停止 Steam 应用，然后重新打开，Steam 令牌的详细信息会被自动复制到剪贴板。
 
-现在您已经成功地提取了所需的详细信息，请禁用模块来防止每次自动复制 然后复制您打算添加到 ASF 2FA的帐户的 `shared_secret` 和 `identy_secret` 进入一个下面结构的新文本文件：
+现在您已成功提取所需信息，可以禁用模块以免每次都会自动复制，提取您要添加到 ASF 2FA 的帐户信息后，复制该帐户 `shared_secret` 和 `identity_secret` 的值到一个空的文本文件中，其格式为：
 
 ```json
 {
