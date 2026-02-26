@@ -94,14 +94,14 @@ ENSURE DAT UR AUTHENTICATOR WERKZ BY CHECKIN IF ABOOV ACSHUNS WERK - IF THEY DOA
 
 IN GENERAL 4 IMPORTIN AUTHENTICATOR FRUM UR ANDROID FONE U WILL NED **[ROOT](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** ACCES. TEH BELOW INSTRUCSHUNS REQUIRE FRUM U FAIRLY DESENT KNOWLEDGE IN ANDROID MODDIN WURLD, WERE DEFINITELY NOT GOIN 2 EXPLAIN EVRY STEP HER, VISIT **[XDA](https://xdaforums.com)** AN OTHR RESOURCEZ 4 ADDISHUNAL INFORMASHUN/HALP WIF BELOW.
 
-Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
+ASSUMIN U HAS OFFISHUL **[STEAM APP](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** WERKIN AN OPERASHUNAL (BELOW REQUIREZ ROOTIN UR DEVICE):
 
 - INSTALL **[MAGISK](https://topjohnwu.github.io/Magisk/install.html)** AN ENABLE ZYGISK IN DA SETTINGS.
 - INSTALL **[LPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (4 ZYGISK) AN ENSURE IT WERKZ.
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, steam guard details should've been automatically copied to your clipboard.
+- INSTALL **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed MODULE AN ENABLE IT IN LSPosed SETTINGS.
+- FORCE KILL STEAM APP, DEN OPEN IT, STEAM GUARD DETAILS SHUDVE BEEN AUTOMATICALLY COPID 2 UR CLIPBORD.
 
-Now that you've successfully extracted required details, disable the module to prevent the auto-copy each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+NAO DAT UVE SUCCESFULLY EXTRACTD REQUIRD DETAILS, DISABLE TEH MODULE 2 PREVENT TEH AUTO-COPY EACH TIEM, DEN COPY VALUE OV `shared_secret` AN `identity_secret` OV TEH AKOWNT DAT U INTEND 2 ADD 2 ASF 2FA, INTO NEW TEXT FILE WIF BELOW STRUCCHUR:
 
 ```json
 {
