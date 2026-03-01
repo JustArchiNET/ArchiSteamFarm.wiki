@@ -94,7 +94,7 @@ ASF автоматически импортирует ваш аутентифи�
 
 В общем случае для импорта аутентификации с вашего Android-телефона вам понадобится доступ **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** доступа. Приведенные ниже инструкции требуют от вас довольно приличных знаний в мире моддинга Android, мы определенно не собираемся объяснять здесь каждый шаг, посетите **[XDA](https://xdaforums.com)** и другие ресурсы для получения дополнительной информации/помощи.
 
-Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
+Предположим что у вас есть рабочее официальное **[приложение Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** (ниже требуется установка root-прав на ваше устройство):
 
 - Установите **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** и включите Zygisk в настройках.
 - Установите **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (для Zygisk) и убедитесь, что он работает.
