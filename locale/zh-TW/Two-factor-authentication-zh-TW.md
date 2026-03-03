@@ -23,7 +23,7 @@ ASF雙重驗證是一個內建模組，負責為ASF程序提供雙重驗證功�
 有很多方式能讓ASF雙重驗證發揮作用，在這裡，我們依據了您的當前情形來提供一些建議：
 
 - 若您當前使用的是使您能夠輕易地匯出雙重驗證詳細資料的非官方的第三方應用程式，則只需將它們&#8203;**[匯入](#匯入)**&#8203;至ASF中即可。
-- 若您當前使用的是官方應用程式，且您也不在意重置您的雙重驗證憑證，最好的方式就是停用雙重驗證，然後再透過&#8203;**[聯合驗證器](#聯合驗證器)**&#8203;來&#8203;**[建立](#建立)**&#8203;一個新的雙重驗證憑證，這會使您能夠同時使用官方應用程式及ASF雙重驗證。 This method **doesn't require root**, jailbreaking or any advanced knowledge, barely following instructions written here, and is arguably superior for this scenario.
+- 若您當前使用的是官方應用程式，且您也不在意重置您的雙重驗證憑證，最好的方式就是停用雙重驗證，然後再透過&#8203;**[聯合驗證器](#聯合驗證器)**&#8203;來&#8203;**[建立](#建立)**&#8203;一個新的雙重驗證憑證，這會使您能夠同時使用官方應用程式及ASF雙重驗證。 這個方法是最好的方式，&#8203;**不需要Root**&#8203;、越獄或任何進階知識，只需要依此處的指示操作即可。
 - 若您當前使用的是官方應用程式，但您並不想要重置您的雙重驗證憑證，那麼您的選擇並不多。通常，您會需要Root並執行一些額外操作來&#8203;**[匯入](#匯入)**&#8203;資訊，甚至也有可能會完全無法使用。
 - 若您當前尚未使用雙重驗證，且您並不在意使用何種程式管理，我們建議您使用&#8203;**[獨立驗證器](#獨立驗證器)**&#8203;來管理ASF雙重驗證；或是結合官方應用程式來使用&#8203;**[​聯合驗證器](#​聯合驗證器)**&#8203;（與上述建議相同）。
 
@@ -61,7 +61,7 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 若您想要在ASF及官方的Steam行動裝置應用程式中使用相同的驗證器，那麼您現在需要執行下列更複雜的步驟：
 
-5. **Ignore** the SMS or e-mail code that you've received in the previous step.
+5. **忽略**&#8203;您在前一個步驟中所收到的簡訊或電子郵件。
 6. 若您還未安裝Steam行動裝置應用程式，請安裝，然後打開它。 前往Steam Guard頁面，並遵循應用程式的指示，建立一個新的驗證器。
 7. 在您於行動裝置應用程式中建立驗證器，並確認能夠使用後，回到ASF。 現在，我們還沒有完成，需要告知ASF行動裝置應用程式已啟用了我們之前產生的資訊：
  - 等待Steam行動裝置應用程式顯示一個新的雙重驗證代碼，然後使用&#8203;`2fafinalized [Bot] <2FACodeFromApp>`&#8203;指令，並將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱；&#8203;`<2FACodeFromApp>`&#8203;取代成您現在正於Steam行動裝置應用程式中所看到的代碼（與您登入Steam的那個相同，&#8203;**不是**&#8203;您已在啟用時使用過的那個）。 如果ASF生成的代碼與您所提供的代碼相同，ASF會認為驗證器已被成功加入，並繼續匯入您新建立的驗證器。
@@ -94,14 +94,14 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。 下列說明需要您擁有對Android修改的大量知識，我們無法在這邊詳細解釋每個步驟，請造訪&#8203;**[XDA](https://xdaforums.com)**&#8203;或查詢其他網站，以獲得下列說明的額外資訊及幫助。
 
-Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
+假設您擁有能夠正常使用的官方&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;（下列步驟需要您的設備已有Root權限）：
 
 - 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
 - 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203;（為Zygisk安裝），並確保它能夠運作。
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, steam guard details should've been automatically copied to your clipboard.
+- 安裝&#8203;**[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)**&#8203;的LSPosed模組，並在LSPosed的設定中啟用它。
+- 強制終止Steam應用程式，重新開啟，Steam Guard的詳細資料會自動被複製到您的剪貼簿中。
 
-Now that you've successfully extracted required details, disable the module to prevent the auto-copy each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+現在您已成功擷取出所需的詳細資訊了，可以將模組停用以防之後每次執行時都會自動複製，然後複製您想要使用ASF雙重驗證帳號的&#8203;`shared_secret`&#8203;及&#8203;`identity_secret`&#8203;的值，並貼到一個擁有下列結構的新的文字檔中：
 
 ```json
 {

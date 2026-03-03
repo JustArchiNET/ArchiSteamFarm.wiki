@@ -35,8 +35,8 @@ ASF目前擁有以下特定作業系統的變體版本：
 - `linux-x64`&#8203;支援包含glibc 2.27/musl 1.2.3及更新版本的64位元的GNU/Linux作業系統。
 - `osx-arm64`&#8203;支援64位元基於ARM（Apple silicon）的macOS 13及更新版本的作業系統。
 - `osx-x64`&#8203;支援64位元的macOS 15及更新版本的作業系統。
-- `win-arm64` works on **up-to-date** 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
-- `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2016+ and newer.
+- `win-arm64`&#8203;支援64位元基於ARM（ARMv8+）的Windows 10、11及更新版本作業系統的&#8203;**最新版本**&#8203;。
+- `win-x64`&#8203;支援64位元的Windows 10、11、Server 2016+及更新版本作業系統的&#8203;**最新版本**&#8203;。
 
 當然，即使沒有適合您作業系統及架構的特定作業系統套件，您也可以手動安裝適當的.NET Core執行環境並執行Generic ASF套件，這也是這個套件存在的主要原因。 Generic ASF套件與平台無關，可以在任何具有可用.NET Core執行環境的平台上執行。 需要注意：ASF需要的是.NET Core執行環境，而非特定的作業系統或架構。 例如，如果您使用的是32位元Windows，但ASF沒有&#8203;`win-x86`&#8203;版本，您仍然可以安裝&#8203;`win-x86`&#8203;版本的.NET Core SDK，然後執行Generic版本的ASF。 我們無法為所有作業系統及架構組合都產生一份執行檔，所以我們為此畫下一道分隔線。 x86就是這條線的其中之一，因為這種架構從2004年開始就已經過時了。
 

@@ -232,7 +232,7 @@ ASF包含兩個預設的黑名單：&#8203;`SalesBlacklist`&#8203;硬編碼於AS
 
 **請確保您沒有與其他人共用您的&#8203;`LicenseID`**&#8203;。 因為它是給個人使用的，如果洩漏出去就有可能被撤銷。 如果不幸您意外洩漏了授權碼，您可以在相同地方生成一個新的。
 
-Unless you want to enable extra ASF functionalities, there is no need to obtain/provide the license.
+除非您想要啟用ASF的額外功能，否則您沒有必要獲得／提供授權碼。
 
 ---
 
@@ -532,24 +532,24 @@ ASF提供了數種您能在本文中使用的特殊變數。 `{0}`&#8203;會被�
 
 `ImmutableList<byte>`&#8203;型別，預設值為空。 本屬性定義了指定Bot帳號的&#8203;**首選**&#8203;掛卡順序。 目前有以下可供使用的掛卡順序：
 
-| 值  | 名稱                                  | 描述                                                                                     |
-| -- | ----------------------------------- | -------------------------------------------------------------------------------------- |
-| 0  | Unordered（無序）                       | 無序，略微提升CPU效能                                                                           |
-| 1  | AppIDsAscending（AppID升序）            | 嘗試由最小的遊戲&#8203;`appIDs`&#8203;開始掛卡                                                     |
-| 2  | AppIDsDescending（AppID降序）           | 嘗試由最大的遊戲&#8203;`appIDs`&#8203;開始掛卡                                                     |
-| 3  | CardDropsAscending（交換卡片掉落升序）        | 嘗試由最少剩餘卡片的遊戲開始掛卡                                                                       |
-| 4  | CardDropsDescending（交換卡片掉落降序）       | 嘗試由最多剩餘卡片的遊戲開始掛卡                                                                       |
-| 5  | HoursAscending（遊玩時數升序）              | 嘗試由最少遊玩時數的遊戲開始掛卡                                                                       |
-| 6  | HoursDescending（遊玩時數降序）             | 嘗試由最高遊玩時數的遊戲開始掛卡                                                                       |
-| 7  | NamesAscending（遊戲名稱升序）              | 嘗試以字母順序掛卡，從A開始                                                                         |
-| 8  | NamesDescending（遊戲名稱降序）             | 嘗試以逆字母順序掛卡，從Z開始                                                                        |
-| 9  | Random（隨機）                          | 嘗試以完全隨機順序掛卡（每次執行程式都不同）                                                                 |
-| 10 | BadgeLevelsAscending（徽章等級升序）        | 嘗試由最低的遊戲徽章等級開始掛卡                                                                       |
-| 11 | BadgeLevelsDescending（徽章等級降序）       | 嘗試由最高的遊戲徽章等級開始掛卡                                                                       |
-| 12 | RedeemDateTimesAscending（遊戲啟用日期升序）  | 嘗試由帳號內最舊的遊戲開始掛卡                                                                        |
-| 13 | RedeemDateTimesDescending（遊戲啟用日期降序） | 嘗試由帳號內最新的遊戲開始掛卡                                                                        |
-| 14 | MarketableAscending（可交易升序）          | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
-| 15 | MarketableDescending（可交易降序）         | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
+| 值  | 名稱                                  | 描述                                 |
+| -- | ----------------------------------- | ---------------------------------- |
+| 0  | Unordered（無序）                       | 無序，略微提升CPU效能                       |
+| 1  | AppIDsAscending（AppID升序）            | 嘗試由最小的遊戲&#8203;`appIDs`&#8203;開始掛卡 |
+| 2  | AppIDsDescending（AppID降序）           | 嘗試由最大的遊戲&#8203;`appIDs`&#8203;開始掛卡 |
+| 3  | CardDropsAscending（交換卡片掉落升序）        | 嘗試由最少剩餘卡片的遊戲開始掛卡                   |
+| 4  | CardDropsDescending（交換卡片掉落降序）       | 嘗試由最多剩餘卡片的遊戲開始掛卡                   |
+| 5  | HoursAscending（遊玩時數升序）              | 嘗試由最少遊玩時數的遊戲開始掛卡                   |
+| 6  | HoursDescending（遊玩時數降序）             | 嘗試由最高遊玩時數的遊戲開始掛卡                   |
+| 7  | NamesAscending（遊戲名稱升序）              | 嘗試以字母順序掛卡，從A開始                     |
+| 8  | NamesDescending（遊戲名稱降序）             | 嘗試以逆字母順序掛卡，從Z開始                    |
+| 9  | Random（隨機）                          | 嘗試以完全隨機順序掛卡（每次執行程式都不同）             |
+| 10 | BadgeLevelsAscending（徽章等級升序）        | 嘗試由最低的遊戲徽章等級開始掛卡                   |
+| 11 | BadgeLevelsDescending（徽章等級降序）       | 嘗試由最高的遊戲徽章等級開始掛卡                   |
+| 12 | RedeemDateTimesAscending（遊戲啟用日期升序）  | 嘗試由帳號內最舊的遊戲開始掛卡                    |
+| 13 | RedeemDateTimesDescending（遊戲啟用日期降序） | 嘗試由帳號內最新的遊戲開始掛卡                    |
+| 14 | MarketableAscending（可交易升序）          | 嘗試由會掉落無法交易的卡片的遊戲開始掛卡（警告：計算成本高昂）    |
+| 15 | MarketableDescending（可交易降序）         | 嘗試由會掉落可以交易的卡片的遊戲開始掛卡（警告：計算成本高昂）    |
 
 由於本屬性為一個陣列，因此它允許您以多個設定值來設定您的掛卡順序。 舉例來說，您可以依序設定數值&#8203;`15`&#8203;、&#8203;`11`&#8203;及&#8203;`7`&#8203;，來先以掉落可交易卡片的遊戲排序，然後再以最高徽章等級排序，最後才以字母順序排序。 正如您所猜測的，實際上順序非常重要，因為反向的排序（&#8203;`7`&#8203;、&#8203;`11`&#8203;及&#8203;`15`&#8203;）會造成截然不同的結果（首先由字母順序排序，但由於遊戲名稱是唯一的，其他兩個排序實際上是無作用的）。 大多數的人可能只會使用其中一個順序，但如果您想要，您也可以透過額外的參數來進一步排序。
 
@@ -1091,7 +1091,7 @@ ASF使用了原生的C#型別，具體如下：
 
 `flags`&#8203;⸺旗標屬性透過位元運算，將數個不同的屬性組合成一個最終值。 這使您能夠同時選擇各種不同的允許值，來使用任意一種組合。 最終值由所有啟用選項的值加總而得。
 
-For example, given following definition:
+舉例來說，給定下列定義：
 
 | 值 | 名稱      |
 | - | ------- |
@@ -1100,24 +1100,24 @@ For example, given following definition:
 | 2 | B（選項二）  |
 | 4 | C（選項三）  |
 
-There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
+這裡有3種不同含意的可用旗標來開關（&#8203;`A`&#8203;、&#8203;`B`&#8203;、&#8203;`C`&#8203;），因此，一共有&#8203;`8`&#8203;種可能的組合：
 
-| Final value | Enabled flags   |
-| ----------- | --------------- |
-| 0           | `None（無）`       |
-| 1           | `A（選項一）`        |
-| 2           | `B（選項二）`        |
-| 3           | `A` + `B`       |
-| 4           | `C（選項三）`        |
-| 5           | `A` + `C`       |
-| 6           | `B` + `C`       |
-| 7           | `A` + `B` + `C` |
+| 最終數值 | 啟用的旗標           |
+| ---- | --------------- |
+| 0    | `None（無）`       |
+| 1    | `A`             |
+| 2    | `B`             |
+| 3    | `A` + `B`       |
+| 4    | `C`             |
+| 5    | `A` + `C`       |
+| 6    | `B` + `C`       |
+| 7    | `A` + `B` + `C` |
 
-By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+依據定義，為了實現上述組合，每個獨立的旗標需要是2的冪次。 如果將上述範例新增一個新的旗標&#8203;`D`&#8203;，則它的值必須為&#8203;`8`&#8203;或更大。
 
-Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+一般來說，圖形化工具能協助您計算。 若您手動編輯設定檔，則可以使用計算機，只需將所有要啟用的旗標的基本值加總即可⸺如上述範例所示。
 
-Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
+範例：&#8203;`"SteamProtocols": 7`&#8203;（如同上述說明，該數值啟用了值為&#8203;`1`&#8203;、&#8203;`2`&#8203;及&#8203;`4`&#8203;的旗標）
 
 ---
 

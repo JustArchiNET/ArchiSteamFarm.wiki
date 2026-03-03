@@ -38,7 +38,7 @@ ASF由&#8203;**[Archi](https://github.com/JustArchi)**&#8203;在2015年10月建�
 
 但是，上述說明並不代表&#8203;**您違反常識的行為**&#8203;就不會導致ASF出現安全性問題。 舉例來說，您無視我們的安全規章，將ASF的&#8203;**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW)**&#8203;介面公開給整個網際網路，然後驚訝地發現有人進入並劫走了您的所有物品。 人們經常這樣做，他們認為如果沒有網域，或沒有任何連接至他們的IP位址的連線，那麼就一定沒有人能找到他們的ASF實例。 就在您閱讀此文章時，就有&#8203;**成千上萬個**&#8203;甚至更多的全自動機器人在爬取整個網路，包含隨機IP位址、搜尋並發現能利用的漏洞，而ASF作為一個非常受歡迎的程式，同樣也是它們的目標。 已經有足夠多的人因為他們自己的愚蠢而被「駭入」了，所以您應試著從他們的錯誤中吸取教訓，變得更加聰明，而不是和他們一樣。
 
-您PC的安全也是一樣。 是的，您PC上的惡意程式會從每個地方破壞ASF的安全性，因為它可以從ASF設定檔或程序的記憶體中讀取敏感資訊，甚至影響程式，執行它本不會執行的操作。 No, the last crack you've obtained from doubtful source was not a "false positive" as somebody has told you, it's one of the most effective ways to gain control over somebody's PC, people will infect themselves and they'll even follow the instructions how to, fascinating.
+您PC的安全也是一樣。 是的，您PC上的惡意程式會從每個地方破壞ASF的安全性，因為它可以從ASF設定檔或程序的記憶體中讀取敏感資訊，甚至影響程式，執行它本不會執行的操作。 不，您從可疑來源取得的最新破解程式並不像某些人告訴您的那樣是個「誤判」，它是控制其他人PC的最有效方法之一，被入侵的人會感染他們自己，甚至還會依照指示進行操作，真有趣。
 
 那麼，使用ASF是不是就完全安全且無任何風險了呢？ 非也。如果我們這麼說，那就是偽善，因為&#8203;**每個**&#8203;軟體都有其安全導向的問題。 與許多公司正在做的事情相反，我們在我們的&#8203;**[安全建議](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories)**&#8203;中盡可能透明，且我們一旦發現從安全性的角度來看，若ASF可能以任何方式出現不應發生的情形，即使&#8203;*是個假設*&#8203;，我們也會立即公布。 例如，&#8203;**[CVE-2021-32794](https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v)**&#8203;就是這樣，雖然ASF本身並沒有任何安全缺陷，但這是個可能導致使用者造成意外的錯誤。
 

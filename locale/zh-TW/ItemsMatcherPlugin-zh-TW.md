@@ -16,7 +16,7 @@
 
 ASF會在登入後傳送一次初始資料，其中包含公開名單會使用的所有屬性。 然後每隔10分鐘，ASF會傳送一個非常微小的「心跳」請求，來通知我們的伺服器該Bot仍在執行。 如果由於某種原因該心跳未能送達，例如網路問題，那麼ASF將每分鐘重新傳送一次，直到被伺服器記錄下來。 透過這種方式，我們的伺服器可以準確知道哪些Bot仍在執行，並準備好接受交易提案。 ASF還會依據所需來傳送初始發布，例如它偵測到我們的物品庫跟上個紀錄相比發生了改變。
 
-We display all eligible ASF accounts that were active in the **last 15 minutes**. 使用者會依他們的相對有用性排序：首先是顯示帶有&#8203;`Any`&#8203;標題，接受所有1:1交易&#8203;`MatchEverything`&#8203;的Bot，然後依遊戲數量，最後依物品數量排序。
+我們會顯示在&#8203;**過去15分鐘**&#8203;內，所有符合要求的活躍帳號。 使用者會依他們的相對有用性排序：首先是顯示帶有&#8203;`Any`&#8203;標題，接受所有1:1交易&#8203;`MatchEverything`&#8203;的Bot，然後依遊戲數量，最後依物品數量排序。
 
 ### API
 
@@ -42,7 +42,7 @@ ASF STM名單暫時只接受ASF Bot。 目前無法在我們的名單中顯示�
 - 您的&#8203;`MatchEverything`&#8203;設定（用於顯示及比對）
 - 您的&#8203;`MaxTradeHoldDuration`&#8203;設定（使其他人知道您是否願意接受他們的交易）
 
-Since the moment you stop using (announcing on) our listing, your data becomes unavailable to general public within a maximum of 15 minutes, and is otherwise kept on our server for a maximum of two weeks - everything is automatically deleted after that period. No action is required from you for that to happen.
+一旦您停止使用（回報至）我們的清單，您的資料將會在最多15分鐘內不再公開，並以其他方式在我們的伺服器上保留最多兩周⸺所有資料將在這之後被自動刪除。 您毋須進行額外操作。
 
 ---
 
@@ -78,7 +78,7 @@ ASF是也仍是免費且開源的，如同在2015年10月專案建立時所確�
 
 我們的目標並不是從中獲利，而是支付本功能相關的&#8203;**月費**&#8203;⸺這就是為什麼我們基本上算是無償提供它，但仍需為此收取一點費用的原因。我們無法每個月都自掏腰包支付數百美元，而卻只是為了讓您可以使用它。 我們並不是真的在當商品討論售價，而是因為Valve把這些成本強加於我們之上，而我們的另一種選擇，是根本完全不提供這項功能。如果您出於任何原因，無法認為我們外掛程式的使用條款是合理的，您也可以選擇完全不使用本功能。
 
-不論如何，我們了解不是每個人都支持&#8203;`MatchActively`&#8203;，但我們希望您仍能理解為什麼我們無法免費提供它。 若沒有人願意分擔這項功能的費用，它一開始就無法存在，因為我們將被迫裁撤這部分沒人願意承擔的每月開支。 Thankfully, we're in better position than that, and you can decide yourself if you're willing to use `MatchActively` on those terms, or not.
+不論如何，我們了解不是每個人都支持&#8203;`MatchActively`&#8203;，但我們希望您仍能理解為什麼我們無法免費提供它。 若沒有人願意分擔這項功能的費用，它一開始就無法存在，因為我們將被迫裁撤這部分沒人願意承擔的每月開支。 幸運的是，我們目前的情況並沒有這麼糟，您也可以依據意願決定是否使用&#8203;`MatchActively`&#8203;。
 
 ---
 

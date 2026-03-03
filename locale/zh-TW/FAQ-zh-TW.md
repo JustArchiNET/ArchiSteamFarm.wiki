@@ -214,7 +214,7 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。 
 
 ### 我會因為使用這個被 VAC 封鎖嗎？
 
-No, it's not possible because ASF (unlike some other tools, such as Idle Master, SGI or SAM) does not interfere in any way with steam client nor its processes. 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
+不會，這絕無可能，因為ASF（不同於其他工具，例如Idle Master、SGI或SAM）不會以任何方式干擾Steam用戶端或其程序。 使用ASF完全不可能得到VAC封鎖，即使您在執行ASF的時候進入安全伺服器也不會⸺這是因為&#8203;**ASF完全不需要安裝Steam用戶端**&#8203;也能夠正常運作。 ASF是目前少數幾個能讓您保證不被VAC的掛卡程式之一。
 
 ---
 
@@ -234,7 +234,7 @@ No, it's not possible because ASF (unlike some other tools, such as Idle Master,
 
 我們的原始碼是開源的，且轉發的二進制檔案總是會由&#8203;**[開放原始碼](https://zh.wikipedia.org/zh-tw/%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6)**&#8203;的&#8203;**[自動化且可信的持續整合系統](https://zh.wikipedia.org/zh-tw/%E7%B5%84%E5%BB%BA%E8%87%AA%E5%8B%95%E5%8C%96)**&#8203;編譯，而不是由開發人員。 每個組建都可以由我們的組建腳本再現，並會產生完全相同、&#8203;**[確定](https://zh.wikipedia.org/zh-tw/%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%A8%A1%E5%9E%8B)**&#8203;的IL（二進制）程式碼。 若您出於各種原因無法信任我們的組建，您隨時能由原始碼及ASF使用的所有函式庫（例如SteamKit2）來編譯ASF，而這些函式庫也是開源的。
 
-但最終，是否要信任應用程式的開發人員始終是個問題，因此您應該自行決定是否將ASF視為安全的，並透過上述的技術來驗證您的決策。 Do not blindly believe something only because we said so - check yourself, as that's the only way to make sure.
+但最終，是否要信任應用程式的開發人員始終是個問題，因此您應該自行決定是否將ASF視為安全的，並透過上述的技術來驗證您的決策。 不要我們說什麼就信什麼⸺自行去檢驗，因為這是唯一能確定事實的方法。
 
 ---
 
@@ -253,7 +253,7 @@ ASF真正需要考慮的重點如下：
 
 > Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).<br>（參考翻譯：Valve 隨時能夠在下列情形發生時，停用您的帳號或取消特定訂閱：(a) Valve 不再向此類訂閱者提供訂閱服務，或 (b) 您違反了本協議的任一條款（包含任意訂閱條款，及使用規章））
 
-因此，與每款Steam軟體相同，ASF未經Valve授權。如果Valve突然決定要封鎖使用ASF的帳號，我無法像您保證不被終止使用合約。 This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, since its first release that happened over 10 years ago - but still a possibility, regardless of actual probability.
+因此，與每款Steam軟體相同，ASF未經Valve授權。如果Valve突然決定要封鎖使用ASF的帳號，我無法像您保證不被終止使用合約。 考慮到從發布以來持續了超過10年，目前已有超百萬個Steam帳號使用過ASF，這種情形幾乎不會發生，但不論機率有多低，仍不能排除發生的可能性。
 
 特別是因為：
 > In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.<br>（參考翻譯：對於不是由 Valve 創作的訂閱、內容及服務，Valve 不會篩選由 Steam 或其他來源提供的此類第三方內容。Valve 對此類第三方內容不承擔任何責任。某些第三方應用程式可供企業應用於商業行為⸺但是，您透過 Steam 獲得的這類軟體，僅供個人使用。）
@@ -292,7 +292,7 @@ Unless required by applicable law or agreed to in writing, ASF is distributed on
 
 此案例比較容易分析，因為這名使用者提供了額外的細節。 很明顯，該名使用者使用了&#8203;**過時已久的ASF版本**&#8203;，而該版本包含了一個使ASF向Steam伺服器傳送過多請求的錯誤。 這個錯誤最初並未存在，而是因為Steam的重大改動導致了這個問題，而後在稍後的ASF版本中被修正。 **&#8203;ASF只支援在GitHub上發布的&#8203;[最新穩定版本](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;。
 
-You can't assume that some outdated ASF version will work the same as it used to work forever, especially because Steam is constantly changing regardless whether you like it or not. If such thing happens globally, it's quickly being patched up and released to all users as a bugfix. Valve won't suddenly ban over a million of ASF users due to our or their mistake, for obvious reasons. 但如果您故意不使用最新版本的ASF，那您就會成為少數使用者群，您將會因為&#8203;**不受支援**&#8203;，而將自己&#8203;**暴露於類似的情形下**&#8203;，因為沒有人會注意到您過時的ASF版本，沒有人會修正它的錯誤，也沒有人能確保您不會因啟動它而遭受封鎖。 **請使用最新版本的軟體**&#8203;，不只是ASF，這也適用於其他所有應用程式。
+您不能假定過時的ASF版本能永遠不變地運作下去，特別是因為Steam總是在發生變化。 如果錯誤會影響到所有人，那麼它會被盡快修正，並做為版本更新發布給所有使用者。 顯然Valve不會因為我或他們犯的錯，而突然封鎖掉超過百萬名的ASF使用者。 但如果您故意不使用最新版本的ASF，那您就會成為少數使用者的群體，您將會因為&#8203;**不受支援**&#8203;，而將自己&#8203;**暴露於類似的情形下**&#8203;，因為沒有人會注意到您過時的ASF版本，沒有人會修正它的錯誤，也沒有人能確保您不會因啟動它而遭受封鎖。 **請使用最新版本的軟體**&#8203;，不只是ASF，這也適用於其他所有應用程式。
 
 最新的一起案例是發生於2021年6月左右，據此使用者所述：
 
@@ -302,15 +302,15 @@ You can't assume that some outdated ASF version will work the same as it used to
 
 ---
 
-上述所有事件都有一個共通點⸺ASF只是一個工具，如何使用取決於&#8203;**您**&#8203;。 您不會是只因使用ASF而被封鎖，但有可能會因您的&#8203;**使用方式**&#8203;而被封鎖。 ASF可以只做為一個單一帳號的掛卡協助工具，但也能用於管理成千上萬個機器人的掛卡網路。 在任何情形下，我都不會提供法律諮詢，您應該一開始就決定好自己要如何使用ASF。 我並沒有隱瞞任何對您有幫助的資訊，例如因ASF導致使用者被封鎖的事件（以及具體細節）等，因為我沒有理由去隱瞞它⸺您可以自行選擇如何處理這些資訊。
+上述所有事件都有一個共通點⸺ASF只是一個工具，如何使用取決於&#8203;**您**&#8203;。 您不會只因使用ASF而被封鎖，但有可能會因您的&#8203;**使用方式**&#8203;而被封鎖。 ASF可以只做為一個單一帳號的掛卡協助工具，但也能用於管理成千上萬個機器人的掛卡網路。 在任何情形下，我都不會提供法律諮詢，您應該一開始就決定好自己要如何使用ASF。 我並沒有隱瞞任何對您有幫助的資訊，例如因ASF導致使用者被封鎖的事件（以及具體細節）等，因為我沒有理由去隱瞞它⸺您可以自行選擇如何處理這些資訊。
 
-若您詢問我有沒有什麼建議⸺那麼您應該要先了解一些常識，避免持有超過我們建議數量的Bot、不要同時發送上百個交易，並始終使用最新版本的ASF，這樣，您&#8203;_應該_&#8203;就不會遇到任何問題。 Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendations, best practices and suggestions, believing that they know better than us e.g. how many bots they can run. 不論這算巧合還是有實際上的原因，這都是由您來決定的。 We're not offering any legal advice, only giving you our thoughts that you can find useful, or disregard them entirely and operate only on facts linked above.
+若您詢問我有沒有什麼建議⸺那麼您應該要先了解一些常識，避免持有超過我們建議數量的Bot、不要同時發送上百個交易，並始終使用最新版本的ASF，這樣，您&#8203;_應該_&#8203;就不會遇到任何問題。 出於&#8203;**某些原因**&#8203;，這些類似事件總會發生在無視我們建議與勸戒的人身上，例如他們自認為比我們更清楚能夠執行多少個Bot。 不論這算巧合還是有實際上的原因，這都是由您來決定的。 我們不會提供任何法律諮詢，而只會向您提供我們的想法，您可能會覺得有用，或想要完全忽視它們，並只依據上述事實來操作。
 
 ---
 
 ### ASF 會公開哪些隱私訊息？
 
-You can find detailed explanation in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. 若您關心自己的隱私，例如您想知道為什麼使用ASF的帳號需要加入我們的Steam群組，請前去閱讀它。 ASF不會收集任何敏感性資訊，也不會將訊息分享給第三方。
+您可以在&#8203;**[遠端通訊](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-zh-TW)**&#8203;章節中了解更多資訊。 若您關心自己的隱私，例如您想知道為什麼使用ASF的帳號需要加入我們的Steam群組，請前去閱讀它。 ASF不會收集任何敏感性資訊，也不會將訊息分享給第三方。
 
 ---
 
@@ -320,7 +320,7 @@ You can find detailed explanation in **[remote communication](https://github.com
 
 ### 我使用不被支援的作業系統，例如 32 位元 Windows，我還能使用最新版本的 ASF 嗎？
 
-可以，實際上該版本並非不受支援，只是沒有官方的組建版本。 Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF並沒有任何地方高相依於作業系統，您可以在任何有.NET執行環境的設備執行，其中就包含了32位元的Windows，即使我們並不提供針對&#8203;`win-x86`&#8203;的軟體套件。
+可以，實際上該版本並非不受支援，只是沒有官方的組建版本。 前往&#8203;**[相容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-zh-TW)**&#8203;章節來獲得Generic版本。 ASF並沒有任何地方高相依於作業系統，您可以在任何有.NET執行環境的設備執行，其中就包含了32位元的Windows，即使我們並不提供針對&#8203;`win-x86`&#8203;的軟體套件。
 
 ---
 

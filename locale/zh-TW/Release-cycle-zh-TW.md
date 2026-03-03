@@ -1,8 +1,8 @@
 # 發布週期
 
-ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&#8203;。 Each version is always frozen, pointing to a fixed source code it was built from (bundled together with the release). 只要我們的代管服務供應商（GitHub）可以無限期保留它們，我們不打算刪除任何以前發布的版本，因此，您可以安全還原至任一個先前發布的版本，無需自行保留備份。
+ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&#8203;。 每個版本在釋出時即鎖定號碼，對應到一個不可變的原始碼快照，並隨該版本一同封裝發布。 只要我們的代管服務供應商（GitHub）可以無限期保留它們，我們不打算刪除任何以前發布的版本，因此，您可以安全還原至任一個先前發布的版本，無需自行保留備份。
 
-就一般的ASF版本號碼而言，我們會在最後3個有效數字⸺&#8203;`B.C.D`&#8203;上盡量遵照「&#8203;`主版號.次版號.修訂號`&#8203;」的版本格式&#8203;**[語意化版本](https://semver.org/lang/zh-TW/)**&#8203;。 這三個數字與ASF程式碼直接相關。 The most significant `A` number indicates changes with a scope that usually goes beyond ASF codebase itself, very often directly affecting the foundation of the program.
+就一般的ASF版本號碼而言，我們會在最後3個有效數字⸺&#8203;`B.C.D`&#8203;上盡量遵照「&#8203;`主版號.次版號.修訂號`&#8203;」的版本格式&#8203;**[語意化版本](https://semver.org/lang/zh-TW/)**&#8203;。 這三個數字與ASF程式碼直接相關。 最高有效數字&#8203;`A`&#8203;通常代表改動超出ASF代碼庫本身，極可能直接影響程式的基本架構。
 
 作為一個專案，ASF的目標是或多或少&#8203;**在每個月發布一次功能版本**&#8203;，以增加數字&#8203;`C`&#8203;來表示。 為了使這些發布成為可能，我們專門為進階使用者提供了較小型的&#8203;**預覽版本**&#8203;，它們作為較小的改動里程碑，只要在上個預覽版本以來，具有足夠的改動就夠了。 最後，如果一個最新預覽版被確認足夠穩定和成熟，且與之前的穩定版本相比，沒有已知需要更正的嚴重問題，它將被升級成新的穩定版本，並開始下一個版本的每月週期。
 
@@ -10,7 +10,7 @@ ASF使用常見的C#版本號碼，帶有4個數字，格式為&#8203;`A.B.C.D`&
 
 若您不願接受使用不穩定軟體所帶來的風險增加，&#8203;**請不要使用我們的預覽版組建**&#8203;，並始終使用我們的&#8203;**[最新穩定版](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;組建，這才更適合大多數使用者。
 
-On the other hand, if you consider yourself advanced user and want to help testing a new release before it's ready for everyone - you're more than welcome to give it a try and provide feedback, especially in regards to bugs and issues that otherwise do not exist in the current stable release.
+反之，若您認為自己是進階使用者，且想要在新版本發布給大眾前協助測試⸺我們非常歡迎您的測試及提供回饋，特別是在當前穩定版本中不存在的錯誤及問題。
 
 依據週期中的更新數量，通常會有一個&#8203;`C`&#8203;版本的變更（從上個穩定版本），且每個預覽版都會依需要使&#8203;`D`&#8203;增加。 但是，當引入更大範圍的改動，特別是破壞性改動時，發布週期可能會提升至（或轉換到）&#8203;`B`&#8203;甚至是&#8203;`A`&#8203;的更改⸺這種轉換代表當前的發布週期可能比平時更不穩定，應更加仔細地測試。
 
@@ -23,7 +23,7 @@ On the other hand, if you consider yourself advanced user and want to help testi
 | C      | 次版號   | 新的每月週期，通常會引入新的功能、指令、設定屬性，或其他不會破壞現有設定的改動            |
 | D      | 修訂號   | 當前週期內的新預覽版本（由更高位數字表示），修復現有穩定版本的關鍵錯誤，不會引入不必要的程式碼改動  |
 
-請注意，新引入的功能或改動可能會在一段時間後才被記錄（例如在Wiki上），因為文件通常是在該功能的最終程式碼完成後才編寫的（以節省我們每次決定修改該功能時，重寫寫到一半的檔案的時間）。 由於預覽版可能包含尚在編寫中未完成的程式碼，因此文件可能會在開發的下個階段中才編寫。 這件事情也同樣適用於一般的更新日誌，它可能要經過一段時間後才能用於指定的預覽版。 因此，若您決定使用預覽版，請隨時查看ASF內部的&#8203;**[Commit](https://github.com/JustArchiNET/ArchiSteamFarm/commits/main)**&#8203;。 Of course, lack of documentation applies **only** to pre-releases - each stable version must always carry a complete changelog and documentation on the wiki the moment it's being released.
+請注意，新引入的功能或改動可能會在一段時間後才被記錄（例如在Wiki上），因為文件通常是在該功能的最終程式碼完成後才編寫的（以節省我們每次決定修改該功能時，重寫寫到一半的檔案的時間）。 由於預覽版可能包含尚在編寫中未完成的程式碼，因此文件可能會在開發的下個階段中才編寫。 這件事情也同樣適用於一般的更新日誌，它可能要經過一段時間後才能用於指定的預覽版。 因此，若您決定使用預覽版，請隨時查看ASF內部的&#8203;**[Commit](https://github.com/JustArchiNET/ArchiSteamFarm/commits/main)**&#8203;。 當然，&#8203;**只有**&#8203;預覽版才有可能缺少文件⸺每個穩定版都必須在發布時附上完整的更新日誌及Wiki上的文件。
 
 將兩個版本進行比較的詳細更新日誌始終會在GitHub上：透過Commit及程式碼變更。 在發布中，我們傾向於只記錄我們認為上個穩定版與當前版本間的重要改動。 如此簡明的更新日誌不會是完整的，所以若您想查看兩個版本間產生的所有改動（例如升級相依套件），請查看&#8203;**[GitHub紀錄比較](https://github.com/JustArchiNET/ArchiSteamFarm/compare)**&#8203;。
 
