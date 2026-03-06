@@ -237,6 +237,27 @@ Das obige Beispiel generiert `logs/chat/0-0-76561198069026042.txt` Datei beim Ge
 
 Natürlich ist dies nur ein funktionierendes Beispiel mit ein paar schönen Layout-Tricks, die in praktischer Hinsicht gezeigt werden. Sie können diese Idee weiter auf Ihre eigenen Bedürfnisse ausdehnen, z. B. zusätzliche Filterung, benutzerdefinierte Reihenfolge, persönliches Layout, Aufnahme nur empfangener Nachrichten, etc.
 
+### Ein weiteres Beispiel
+
+Dieser verwendet `SteamTarget` um eine Nachricht an die SteamID des Hauptbots zu senden (`76561198006963719`), wenn Bot mit dem Namen `archi` einen Spendenhandel erhält. Benötigt einen anderen Bot in diesem Prozess (da Sie keine Nachrichten an sich selbst senden können).
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## ASF-Ziele

@@ -6,15 +6,15 @@ O ASF possui suporte não interativo (off-line) para trocas Steam. Tanto receber
 
 ## Lógica
 
+Antes de tudo, é possível desativar **todas** as ofertas de troca recebidas, utilizando a opção `DisableIncomingTradesParsing` em `BotBehaviour`. Usando isso, como o nome implica, desativará todas as funcionalidades relacionadas ao processamento de negociações de entrada, o que inclui abaixo da lógica padrão, bem como todos os recursos extras disponíveis que dependem de reagir à oferta de troca recebida. Como as configurações padrão já são não intrusivas, você deve considerar o uso dessa opção apenas caso realmente não tenha qualquer intenção de que o ASF faça algo relacionado às trocas recebidas.
+
+O abaixo explica lógica quando a análise de ofertas de troca de entrada está habilitada, qual é a opção padrão.
+
 O ASF sempre aceitará todas as trocas, independente de quais são os itens, enviadas pelo usuário com acesso `Master` (ou superior) ao bot. Isso permite não apenas pegar facilmente as cartas obtidas pela conta bot como também ajuda a administrar de forma mais fácil os itens que o bot guarda no inventário - incluindo itens de outros jogos (CS:GO por exemplo).
 
 O ASF rejeitará a oferta de troca, independente do conteúdo, de qualquer usuário (não Master) que esteja na lista negra do módulo de trocas. A lista negra é armazenada no banco de dados padrão `BotName.db` e pode ser gerenciada através dos **[comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pt-BR)** `tb`, `tbadd` e `tbrm`. Isso deve funcionar como um alternativa ao bloqueio de usuário padrão do Steam - use com cautela.
 
 O ASF aceitará todos os `loots` enviados entre os bots, a menos que `TradingPreferences` esteja definido como `DontAcceptBotTrades`. Em resumo, a configuração padrão `None` de `TradingPreferences` fará com que o ASF aceite automaticamente trocas do usuário com acesso `Master` ao bot (como explicado anteriormente), assim como todas as trocas de doação de outros bots que façam parte do processo do ASF.
-
-Antes de tudo, é possível desativar **todas** as ofertas de troca recebidas, utilizando a opção `DisableIncomingTradesParsing` em `BotBehaviour`. Ao usar isso, como o nome sugere, toda a funcionalidade relacionada à análise de trocas recebidas será desativada, o que inclui a lógica mencionada acima, bem como todos os recursos extras listados abaixo que dependem da reação à oferta de troca recebida. Como as configurações padrão já são não intrusivas, você deve considerar o uso dessa opção apenas caso realmente não tenha qualquer intenção de que o ASF faça algo relacionado às trocas recebidas.
-
-É possível desativar trocas de doação de outros bots por meio da opção `DontAcceptBotTrades` em `TradingPreferences`.
 
 Quando você ativa a configuração `AcceptDonations` em `TradingPreferences`, o ASF também aceitará qualquer troca de doação - uma troca na qual a conta bot não vá perder nenhum item. Esta propriedade afeta apenas contas não-bot, uma vez que contas de bot são afetadas por `DontAcceptBotTrades`. `AcceptDonations` permite que você aceite doações facilmente de outras pessoas e também de bots que não estejam conectados ao processo do ASF.
 

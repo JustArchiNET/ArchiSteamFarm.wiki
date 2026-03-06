@@ -6,15 +6,15 @@ ASF支援Steam的非互動式（離線）交易。 您可以直接接收（接�
 
 ## 邏輯
 
+首先，可以透過使用&#8203;`BotBehaviour`&#8203;中的&#8203;`DisableIncomingTradesParsing`&#8203;旗標，來停用&#8203;**所有**&#8203;接收到的交易提案。 Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes below default logic, as well as all extra features available which depend on reacting to the incoming trade offer. 因為預設已為非侵入性設定，您應僅在ASF不對接收到的交易提案做出任何反應時，才考慮使用本選項。
+
+The below explains logic when incoming trade offers parsing is enabled, which is the default option.
+
 ASF始終會接受來自具有&#8203;`Master`&#8203;（或更高）存取權限的使用者發送的所有交易提案，無論交易物品為何。 這不只可以輕鬆收集Bot實例掛出的Steam交換卡片，還能簡單管理Bot存放在物品庫中的Steam物品⸺包含來自其他遊戲（例如CS:GO）的物品。
 
 ASF將拒絕來自交易模組黑名單的任何（非Master）使用者的交易提案，無論交易物品為何。 黑名單儲存在&#8203;`BotName.db`&#8203;標準資料庫中，可以透過&#8203;`tb`&#8203;、&#8203;`tbadd`&#8203;及&#8203;`tbrm`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;進行管理。 這應該能夠代替Steam提供的標準使用者封鎖，請謹慎使用。
 
 ASF將接受所有透過Bot發送類似於&#8203;`loot`&#8203;的交易，除非在&#8203;`TradingPreferences`&#8203;中設定了&#8203;`DontAcceptBotTrades`&#8203;。 簡而言之，&#8203;`TradingPreferences`&#8203;中預設的&#8203;`None`&#8203;會使ASF自動接受來自具有&#8203;`Master`&#8203;存取權限Bot的使用者的交易（如上所述），以及ASF同一程序中其他Bot的所有贈禮交易。
-
-首先，可以透過使用&#8203;`BotBehaviour`&#8203;中的&#8203;`DisableIncomingTradesParsing`&#8203;旗標，來停用&#8203;**所有**&#8203;接收到的交易提案。 顧名思義，使用這個選項將停用相關於剖析接收到的交易提案的所有功能，包含上述提到的邏輯，也包含所有需要對收到的交易提案做出反應的其餘功能。 因為預設已為非侵入性設定，您應僅在ASF不對接收到的交易提案做出任何反應時，才考慮使用本選項。
-
-可以停用來自其他Bot的贈禮交易，透過在&#8203;`TradingPreferences`&#8203;中設定&#8203;`DontAcceptBotTrades`&#8203;。
 
 當您在&#8203;`TradingPreferences`&#8203;中設定&#8203;`AcceptDonations`&#8203;後，ASF還將接受任何贈禮交易：Bot帳號不會失去任何物品的交易。 這個屬性只影響非Bot帳號，因為Bot帳號是受&#8203;`DontAcceptBotTrades`&#8203;的影響。 `AcceptDonations`&#8203;使您能夠輕鬆地接受來自其他使用者，及不在同一ASF程序中Bot的贈禮。
 

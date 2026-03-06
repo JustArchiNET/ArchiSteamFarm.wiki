@@ -228,6 +228,27 @@ Yllä oleva esimerkki tuottaa `logs/chat/0-0-76561198069026042.txt` tiedoston pu
 
 Tietenkin tämä on vain toimiva esimerkki, jossa muutamia kivoja layout temppuja näkyi käytännössä. Voit laajentaa tätä ideaa edelleen omiin tarpeisiisi, kuten ylimääräiseen suodatukseen, mukautettuun järjestykseen, henkilökohtaiseen asetteluun, vain vastaanotettujen viestien tallentamiseen ja niin edelleen.
 
+### Toinen esimerkki
+
+Tämä käyttää `SteamTarget` viestin lähettämiseksi pääbotin höyrytunnisteeseen (`76561198006963719`) kun botti on nimeltään `archi` saa lahjoituksen. Vaatii toisen botin prosessissa (koska et voi lähettää viestejä itse).
+
+```xml
+<?xml versio ="1. " encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## ASF:n tavoitteet

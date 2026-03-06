@@ -228,6 +228,27 @@ ASF включает в себя расширенную поддержку жу�
 
 Разумеется это просто рабочий пример чтобы показать несколько способов использования схем. Вы можете расширить эту идею под свои нужды, как например добавить дополнительные фильтры, пользовательский порядок, личную схему, запись только полученных сообщений и т. д.
 
+### Другой пример
+
+Этот пользователь использует `SteamTarget` для отправки сообщения на SteamID главного бота (`76561198006963719`), когда бот с именем `архи` получает сделку пожертвования. Требует другого бота в процессе (так как вы не можете отправлять сообщения самому).
+
+```xml
+<?xml version="1. " encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## Цели журналирования ASF

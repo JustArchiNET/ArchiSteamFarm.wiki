@@ -6,15 +6,15 @@ ASF支援Steam非互動式（離線）交易。 您可以即刻收到（接受/�
 
 ## 邏輯
 
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes below default logic, as well as all extra features available which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+
+The below explains logic when incoming trade offers parsing is enabled, which is the default option.
+
 ASF 將始終接受所有來自對機械人有`Master`（或更高）訪問權限的用户的交易項目。 This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
 
 ASF將拒絕任何來自交易模組黑名單中的用戶（對master無效）的交易報價，無論其內容如何。 Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 這應該可以替代Steam 提供的標準用戶屏蔽模塊，請謹慎使用。
 
 除非在 `TradingPreferences` 中指定 `DontAcceptBotTrades`，否則 ASF 將接受跨機械人發送的所有 `loot`類型交易。 簡而言之，預設 `TradingPreferences`為 `None` 將導致 ASF 自動接受對機械人具有 `Master` 訪問許可權的用戶的交易（如上文所述），以及參與 ASF 流程的其他機械人的所有捐贈交易。
-
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
-
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 
 當您在 `TradingPreferences` 中啟用 `AcceptDonations` 時，ASF將接受任何捐贈交易，在這種交易中，機械人帳戶不會損失任何物品。 此屬性僅影響非機械人帳戶，因為機械人帳戶受 `DontAcceptBotTrades` 的影響。 `AcceptDonations` 可以讓你輕鬆接受來自其他用戶（包括不在同一ASF進程中的機械人）的捐贈。
 

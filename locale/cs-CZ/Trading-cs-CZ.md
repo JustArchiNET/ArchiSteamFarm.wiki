@@ -6,15 +6,15 @@ ASF zahrnuje podporu neinteraktivních (offlinových) obchodů na Steamu. Oba p�
 
 ## Logika
 
+Nejprve je možné zakázat **všechny** příchozí obchodní nabídky pomocí `příznaku DisableIncomingTradesParsing` v `BotBehaviour`. Použitím zakáže všechny funkce související s příchozími obchody, jak je uvedeno v názvu, která obsahuje méně než výchozí logiku a všechny dostupné funkce závisející na reakci na příchozí obchodní nabídku. Vzhledem k tomu, že výchozí nastavení již není rušivé, byste měli zvážit použití této možnosti pouze v případě, že nemáte absolutně žádný úmysl udělat cokoliv v souvislosti s příchozími obchody.
+
+Níže uvedená vysvětluje logiku, když je povolena parsování příchozích obchodních nabídek, což je výchozí možnost.
+
 ASF bude vždy přijímat všechny obchody, bez ohledu na položky, odeslané od uživatele s `Master` (nebo vyšší) přístupem k botu. To umožňuje nejen snadno lootovat parní karty farmované instancí bota, ale také umožňuje snadnou správu Steam předmětů, které bota sklízejí v inventáři - včetně předmětů z jiných her (např. CS:GO).
 
 ASF odmítne obchodní nabídku bez ohledu na obsah od jakéhokoli (jiného než mistrovského) uživatele, který je na černé listině z obchodního modulu. Černá listina je uložena ve standardním `BotName. b` databáze a může být spravována přes `tb`, `tbadd` a `tbrm` **[příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Toto by mělo fungovat jako alternativa standardního uživatelského bloku, který nabízí Steam - používat s opatrností.
 
 ASF bude přijímat všechny obchody podobné `loot`posílané napříč boty, pokud `DontAcceptBotTrades` není specifikováno v `TradingPreferences`. Stručně řečeno, výchozí `TradingPreferences` of `No` způsobí, že ASF automaticky přijímá obchody od uživatele s přístupem `Master` k botu (vysvětlením výše), stejně jako všechny dárcovské obchody od jiných botů, kteří se účastní procesu ASF.
-
-Nejprve je možné zakázat **všechny** příchozí obchodní nabídky pomocí `příznaku DisableIncomingTradesParsing` v `BotBehaviour`. Použitím zakáže všechny funkce související s příchozími obchody, které obsahují nadřazenou logiku, stejně jako všechny další dostupné funkce, které závisejí na reakci na příchozí obchodní nabídku. Vzhledem k tomu, že výchozí nastavení již není rušivé, byste měli zvážit použití této možnosti pouze v případě, že nemáte absolutně žádný úmysl udělat cokoliv v souvislosti s příchozími obchody.
-
-Je možné zakázat dary od ostatních botů, prostřednictvím `DontAcceptBotTrades` ve vašem `Nastavení TradingPreferences`.
 
 Když povolíte `AcceptDonations` ve vašem `TradingPreferences`ASF také přijme jakýkoli obchod s dárci - obchod, ve kterém účet bota neztrácí žádné předměty. Tato vlastnost ovlivňuje pouze účty bez botů, protože účty botů jsou ovlivněny `DontAcceptBotTrades`. `Přijímání darů` umožňuje snadno přijímat dary od jiných lidí a také botů, kteří se neúčastní procesu ASF.
 

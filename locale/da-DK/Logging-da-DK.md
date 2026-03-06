@@ -228,6 +228,27 @@ Eksemplet ovenfor vil generere `logs/chat/0-0-76561198069026042.txt` fil, når d
 
 Selvfølgelig er dette blot et arbejdseksempel med et par pæne layout tricks viste på praktisk måde. Du kan yderligere udvide denne idé til dine egne behov, såsom ekstra filtrering, brugerdefineret ordre, personlige layout, optagelse kun modtagne beskeder og så videre.
 
+### Et andet eksempel
+
+Denne bruger `SteamTarget` for at sende en meddelelse til hovedbottens damp-ID (`76561198006963719`) når bot med navnet `archi` modtager en donation handel. Kræver en anden bot i processen (da du ikke kan sende beskeder til dig selv).
+
+```xml
+<?xml version="1. " encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## ASF mål

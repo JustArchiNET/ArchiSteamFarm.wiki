@@ -228,6 +228,27 @@ Exemplul de mai sus va genera fişierul `logs/chat/0-76561198069026042.txt` atun
 
 Bineînţeles că acesta este doar un exemplu care oferă câteva trucuri practice arătate în mod practic. Puteți extinde această idee la propriile nevoi, cum ar fi filtre suplimentare, ordine personalizată, aspect personal, înregistrare doar a mesajelor primite și așa mai departe.
 
+### Alt exemplu
+
+Acesta folosește `SteamTarget` pentru a trimite un mesaj către steamID-ul botului principal (`76561198006963719`) când botul numit `archi` primește un comerț cu donații. Necesită un alt bot în proces (deoarece nu îți poți trimite mesaje).
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## Obiective ASF

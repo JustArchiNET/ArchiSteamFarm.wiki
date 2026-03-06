@@ -6,15 +6,15 @@ ASF incluye soporte para intercambios no interactivos (offline) de Steam. Tanto 
 
 ## Lógica
 
+Primero que nada, es posible deshabilitar **todas** las ofertas de intercambio entrantes, usando la bandera `DisableIncomingTradesParsing` en la propiedad `BotBehaviour`. Usar esto, como el nombre implica, deshabilitará toda la funcionalidad relacionada con el análisis de los intercambios entrantes, lo que incluye la lógica predeterminada que se menciona a continuación, así como todas las funciones adicionales disponibles indicadas más adelante, las cuales dependen de reaccionar a las ofertas de intercambio entrantes. Debido a que los ajustes por defecto ya son no intrusivos, debes considerar usar esta opción solo si no tienes absolutamente ninguna intención de usar ASF para cosas relacionadas con los intercambios entrantes.
+
+Lo siguiente explica la lógica cuando el análisis de ofertas de intercambio entrantes está habilitado, lo cual es la opción predeterminada.
+
 ASF siempre aceptará todos los intercambios, independientemente de los artículos, enviados por el usuario con acceso `Master` (o superior) al bot. Esto permite no solo recoger (loot) fácilmente los cromos recolectados por el bot, sino también administrar fácilmente los artículos que el bot almacena en el inventario - incluyendo los de otros juegos (como CS:GO).
 
 ASF rechazará las ofertas de intercambio, independientemente del contenido, de cualquier usuario (no master) que esté bloqueado del módulo de intercambios. La lista negra se almacena en la base de datos estándar `BotName.db`, y puede ser administrada a través de los **[comandos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commandses-ES)** `tb`, `tbadd` y `tbrm`. Esto debe servir como una alternativa al bloqueo de usuarios que ofrece Steam - usar con precaución.
 
 ASF aceptará todos los intercambios de `loot` enviados entre bots, a menos que `DontAcceptBotTrades` se especifique en `TradingPreferences`. En resumen, `TradingPreferences` por defecto en `None` hará que ASF acepte automáticamente intercambios del usuario con acceso `Master` al bot (explicado arriba), así como todos los intercambios de donación de otros bots que formen parte del proceso de ASF.
-
-Primero que nada, es posible deshabilitar **todas** las ofertas de intercambio entrantes, usando la bandera `DisableIncomingTradesParsing` en la propiedad `BotBehaviour`. Usar esto, como el nombre implica, deshabilitará toda la funcionalidad relacionada con el análisis de los intercambios entrantes, lo que incluye la lógica mencionada anteriormente, así como todas las funciones adicionales disponibles indicadas más adelante, las cuales dependen de reaccionar a las ofertas de intercambio entrantes. Debido a que los ajustes por defecto ya son no intrusivos, debes considerar usar esta opción solo si no tienes absolutamente ninguna intención de usar ASF para cosas relacionadas con los intercambios entrantes.
-
-Es posible deshabilitar los intercambios de donación de otros bots, a través de `DontAcceptBotTrades` en la propiedad `TradingPreferences`.
 
 Cuando habilitas `AcceptDonations` en `TradingPreferences`, ASF también aceptará cualquier intercambio de donación - un intercambio en el que la cuenta bot no pierde ningún artículo. Esta propiedad solo afecta cuentas no bot, ya que las cuentas bot son afectadas por `DontAcceptBotTrades`. `AcceptDonations` te permite aceptar fácilmente donaciones de otras personas, y también de bots que no formen parte del proceso de ASF.
 

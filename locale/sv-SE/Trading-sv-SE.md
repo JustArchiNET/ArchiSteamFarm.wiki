@@ -6,15 +6,15 @@ ASF inkluderar stöd för Steam icke-interaktiva (offline) affärer. Både ta em
 
 ## Logik
 
+Först och främst är det möjligt att inaktivera **alla** inkommande handelserbjudanden, genom att använda `DisableIncomingTradesParsing` flaggan i `BotBehaviour`. Använda det, som namnet antyder, kommer att inaktivera alla funktioner i samband med inkommande affärer parsing, vilket inkluderar under standard logik, liksom alla extra funktioner som finns tillgängliga som beror på att reagera på inkommande handel erbjudande. Eftersom standardinställningarna redan är icke-störande, du bör överväga att använda det alternativet endast om du har absolut ingen avsikt från ASF att göra något som rör inkommande affärer alls.
+
+Nedanstående förklarar logik när inkommande handel erbjuder parsning är aktiverad, vilket är standardalternativet.
+
 ASF kommer alltid att acceptera alla byten, oavsett föremål, som skickas från användare med `Master` (eller högre) åtkomst till boten. Detta gör det inte bara lätt plundring ångkort som odlas av bot exempel, men också gör det möjligt att enkelt hantera Steam-objekt som bot stashar i inventariet - inklusive de från andra spel (såsom CS:GO).
 
 ASF kommer att avvisa handelserbjudande, oavsett innehåll, från alla (icke-master) användare som är svartlistad från handelsmodulen. Svartlistan lagras i standard `BotName. b` databas och kan hanteras via `tb`, `tbadd` och `tbrm` **[kommandon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Detta bör fungera som ett alternativ till standard användarblock som erbjuds av Steam - använd med försiktighet.
 
 ASF kommer att acceptera alla `loot`-liknande affärer som skickas över botar, om inte `DontAcceptBotTrades` anges i `TradingPreferences`. Kort sagt, standard `TradingPreferences` of `Ingen` kommer att få ASF att automatiskt acceptera byten från användare med `Master` tillgång till bot (förklaras ovan), såväl som alla donationsaffärer från andra bottar som deltar i ASF-processen.
-
-Först och främst är det möjligt att inaktivera **alla** inkommande handelserbjudanden, genom att använda `DisableIncomingTradesParsing` flaggan i `BotBehaviour`. Använda det, som namnet antyder, kommer att inaktivera alla funktioner i samband med inkommande handel parsing, vilket inkluderar ovan logik, samt alla extra funktioner som finns nedan som beror på att reagera på inkommande handel erbjudande. Eftersom standardinställningarna redan är icke-störande, du bör överväga att använda det alternativet endast om du har absolut ingen avsikt från ASF att göra något som rör inkommande affärer alls.
-
-Det är möjligt att inaktivera donationsbyten från andra botar, via `DontAcceptBotTrades` i din `TradingPreferences`.
 
 När du aktiverar `AcceptDonations` i din `TradingPreferences`, ASF kommer också att acceptera någon donation handel - en handel där bot konto inte förlorar några objekt. Denna egenskap påverkar endast icke-bot konton, eftersom bot konton påverkas av `DontAcceptBotTrades`. `AcceptDonations` låter dig enkelt ta emot donationer från andra människor, och även botar som inte deltar i ASF-processen.
 

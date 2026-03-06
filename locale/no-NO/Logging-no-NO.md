@@ -228,6 +228,27 @@ Eksemplet ovenfor vil generere `logs/chat/0-0-76561198069026042.txt` når vi sna
 
 Selvfølgelig er dette bare et arbeidseksempel med noen få fine oppskriftstriks som ble vist praktisk og forståelig. Du kan utvide ideen til dine egne behov, for eksempel ekstra filtrering, egendefinert rekkefølge, personlig oppsett, ta opp kun mottatte meldinger og så videre.
 
+### Et annet eksempel
+
+Denne bruker `SteamTarget` for å sende en melding til hovedbotens steamID (`76561198006963719`) når botten heter `archi` mottar et donasjonshandel. Krever en annen bot i prosessen (siden du ikke kan sende meldinger til deg selv).
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## ASF mål

@@ -228,6 +228,27 @@ ASF includes extended support for chat logging by not only recording all receive
 
 Φυσικά, αυτό είναι απλά ένα παράδειγμα εργασίας με μερικά ωραία κόλπα διάταξη έδειξε με πρακτικό τρόπο. Μπορείτε να επεκτείνετε περαιτέρω αυτή την ιδέα στις δικές σας ανάγκες, όπως επιπλέον φιλτράρισμα, προσαρμοσμένη παραγγελία, προσωπική διάταξη, καταγραφή μόνο ληφθέντων μηνυμάτων και ούτω καθεξής.
 
+### Ένα άλλο παράδειγμα
+
+This one uses `SteamTarget` in order to send a message to the main bot's steamID (`76561198006963719`) when bot named `archi` receives a donation trade . Απαιτεί ένα άλλο bot στη διαδικασία (αφού δεν μπορείτε να στείλετε μηνύματα στον εαυτό σας).
+
+```xml
+<?xml έκδοση="1. " encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## Στόχοι ASF

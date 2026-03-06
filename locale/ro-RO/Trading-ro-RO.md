@@ -6,6 +6,10 @@ ASF include suport pentru tranzacții Steam non-interactive (offline). Atât pri
 
 ## Logica
 
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Folosind asta, după cum implică numele, va dezactiva toate funcționalitățile legate de parcarea de tranzacții primite, care include sub logica implicită, precum și toate caracteristicile suplimentare disponibile care depind de reacția la oferta comercială primită. Deoarece setările implicite sunt deja neinvazive, ar trebui să luați în considerare utilizarea acestei opțiuni numai dacă nu aveți absolut nicio intenție din partea ASF de a face ceva legat de tranzacțiile primite.
+
+Mai jos explică logica atunci când este activată analiza de intrare a ofertei de tranzacționare, care este opțiunea implicită.
+
 ASF va accepta întotdeauna toate tranzacțiile, indiferent de articole, trimise de la utilizatorul cu acces `Master` (sau mai mare) la bot. Acest lucru permite nu numai jefuirea cu ușurință a cartelelor cu aburi cultivate de roboți, dar de asemenea permite administrarea cu ușurință a obiectelor Steam care bot stash-uri în inventar - inclusiv a celor din alte jocuri (cum ar fi CS:GO).
 
 ASF va respinge oferta de tranzacționare, indiferent de conținut, de la orice utilizator (non-master) care este pe lista neagră din modulul de tranzacționare. Lista neagră este stocată în denumirea standard `BotName. b` bază de date, și poate fi gestionată prin `tb`, Comenzi</a></strong> `tbadd` și `tbrm` **
@@ -13,10 +17,6 @@ ASF va respinge oferta de tranzacționare, indiferent de conținut, de la orice 
 . Aceasta ar trebui să funcţioneze ca o alternativă la blocarea standard a utilizatorilor oferită de Steam - utilizaţi cu precauţie.</p> 
 
 ASF va accepta toate tranzacțiile de tip `loot` trimise între boți, cu excepția cazului în care `DontAcceptBotTrades` este specificat în `TradingPreferences`. Pe scurt, valoarea implicită pentru `TradingPreferences` de `None` va determina ASF să accepte automat tranzacții de la utilizator cu acces `Master` la bot (explicat mai sus), precum și toate donațiile de la alți roboți care participă la procesul ASF.
-
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Folosind asta, așa cum implică numele, va dezactiva toate funcționalitățile legate de parcarea de tranzacții primite, care include deasupra logicii, precum și toate caracteristicile suplimentare disponibile mai jos care depind de reacția la oferta comercială de intrare. Deoarece setările implicite sunt deja neinvazive, ar trebui să luați în considerare utilizarea acestei opțiuni numai dacă nu aveți absolut nicio intenție din partea ASF de a face ceva legat de tranzacțiile primite.
-
-Este posibil să dezactivezi tranzacțiile cu donații de la alți boți, prin `DontAcceptBotTrades` în `TradingPreferences`.
 
 Când activezi `AcceptDonations` în `TradingPreferences`, ASF va accepta, de asemenea, orice tranzacție de donație - o tranzacție în care contul de bot nu pierde niciun element. Această proprietate afectează numai conturile non-bot, deoarece conturile de bot sunt afectate de `DontAcceptBotTrades`. `AcceptDonațiile` îți permit să accepți cu ușurință donații de la alte persoane, dar și boți care nu participă la procesul ASF.
 

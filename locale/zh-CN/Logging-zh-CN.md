@@ -228,6 +228,27 @@ ASF 包括了对聊天记录的扩展支持，不仅在 `Trace` 日志级别中�
 
 当然，这只是一个能用的示例，以实践的方式展示了一些不错的布局技巧。 您可以根据自己的需要对其进一步扩展，例如额外过滤器、自定义顺序、自定义布局、仅记录接收的消息等等。
 
+### 另一个示例
+
+这个例子利用 `SteamTarget`，在机器人 `archi` 收到捐赠交易时，向主帐户机器人的 SteamID（`76561198006963719`）发送一条消息。 这个过程需要存在两个机器人（因为您无法向自己发消息）。
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## ASF 目标

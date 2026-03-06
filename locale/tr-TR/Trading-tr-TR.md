@@ -6,15 +6,15 @@ ASF, Steam'in etkileşimli olmayan (çevrimdışı) takaslarına destek sağlar.
 
 ## Mantık
 
+First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes below default logic, as well as all extra features available which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+
+The below explains logic when incoming trade offers parsing is enabled, which is the default option.
+
 ASF, bota `Ana Kullanıcı` (veya daha yüksek) erişimi olan kullanıcıdan, ögelerden bağımsız olarak gönderilen tüm takasları her zaman kabul edecektir. Bu, yalnızca bot istemcisi tarafından farmlanan Steam kartlarının kolayca lootlanmasına izin vermekle kalmaz, aynı zamanda, envanterde saklanan Steam ögelerini -(CS:GO gibi olan) diğer oyunlar da dahil olmak üzere- kolayca yönetebilmeyi sağlar.
 
 ASF, takas modülünden kara listeye alınmış herhangi bir (ana kullanıcı olmayan) kullanıcıdan gelen alım satım teklifini içerikten bağımsız olarak reddedecektir. Kara liste standart olarak `BotName.db` veritabanında depolanır ve `tb`, `tbadd`,`tbrm` **[komutları](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** aracılığıyla yönetilebilir. Bu, Steam'in sunduğu standart kullanıcı engellemesine bir alternatif olarak hizmet etmelidir - dikkatli kullanılmalıdır.
 
 ASF, `TradingPreferences` içinde `DontAcceptBotTrades` belirtilmedikçe, botlar arasında gönderilen tüm `loot` gibi işlemleri kabul eder. Kısaca, `TradingPreferences`'in varsayılan değeri olan `None`, ASF'nin bota `Ana Kullanıcı` erişimi olan (yukarıda açıklanmıştır) kullanıcıdan gelen işlemleri (ASF içerisinde yer alan diğer botlardan yapılan tüm bağış işlemleri gibi) otomatik olarak kabul etmesine neden olur.
-
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes above logic, as well as all extra features available below which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
-
-It's possible to disable donation trades from other bots, through `DontAcceptBotTrades` in your `TradingPreferences`.
 
 `TradingPreferences`'ın `Donations` ayarını etkinleştirdiğinizde, ASF, bot hesaplarından herhangi birinin öge kaybetmediği herhangi bir takası kabul eder. Bot hesapları `DontAcceptBotTrades` tarafından etkilendiğinden, bu özellik yalnızca bot olmayan hesapları etkiler. `AcceptDonations`, diğer insanlardan ve ayrıca ASF içerisinde yer almayan botlardan kolayca bağış kabul etmenizi sağlar.
 

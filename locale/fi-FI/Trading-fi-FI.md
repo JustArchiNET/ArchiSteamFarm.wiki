@@ -6,15 +6,15 @@ ASF sisältää tuen Steam-ei-interaktiivisille (offline) kaupaille. Sekä vasta
 
 ## Logiikka
 
+Ensinnäkin, on mahdollista poistaa **kaikki** tulevat kauppatarjoukset, käyttämällä `DisableIncomingTradesParsing` -lippua `BotBehaviour`. Käyttämällä sitä, kuten nimestä käy ilmi, poistaa käytöstä kaikki saapuviin kauppoihin liittyvät toiminnot, joka sisältää alle oletusarvon logiikka, sekä kaikki ylimääräiset ominaisuudet, jotka riippuvat reagoida saapuvaan kauppatarjoukseen. Koska oletusasetukset ovat jo ei-häiritseviä, sinun tulisi harkita tämän vaihtoehdon käyttöä vain, jos sinulla ei ole mitään aikeita ASF tehdä mitään liittyvät saapuviin kauppoihin lainkaan.
+
+Alla selitetään logiikka, kun saapuvan kaupan tarjoaa jäsennys on käytössä, mikä on oletusvaihtoehto.
+
 ASF hyväksyy aina kaikki kaupat kohteista riippumatta, ja ne lähetetään käyttäjiltä, joilla on `Master` (tai uudempi) pääsy bottiin. Tämä mahdollistaa paitsi helposti ryöstää höyry kortteja viljellyt botin esimerkki, mutta voit myös hallita helposti Steam-kohteita, jotka botti stashes tavaraluettelossa - mukaan lukien muut pelit (kuten CS:GO).
 
 ASF hylkää kauppatarjouksen, riippumatta sisällöstä, mistä tahansa (ei-master) käyttäjästä, joka on mustalla listalla kaupankäynnin moduuli. Mustalista on tallennettu standardiin `BotName. b` tietokanta ja sitä voi hallinnoida `tb`, `tbadd` ja `tbrm` **[komentoja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Tämän pitäisi toimia vaihtoehtona Steamin tarjoamalle tavalliselle käyttäjälohkolle - käytä varoen.
 
 ASF hyväksyy kaikki `loot`-tyyppiset kaupat jotka lähetetään bottien kautta, ellei `DontAcceptBotTrades` ole määritelty `TradingPreferences`. Lyhyesti sanottuna oletus `TradingPreferences` of `Ei mikään` saa ASF automaattisesti hyväksymään kaupat käyttäjiltä, joilla on `Master` pääsy bottiin (selitetty yllä), sekä kaikki luovutuskaupat muista botteista, jotka osallistuvat ASF-prosessiin.
-
-Ensinnäkin, on mahdollista poistaa **kaikki** tulevat kauppatarjoukset, käyttämällä `DisableIncomingTradesParsing` -lippua `BotBehaviour`. Käyttämällä sitä, kuten nimi antaa ymmärtää, poistaa käytöstä kaikki toiminnot, jotka liittyvät saapuviin kauppoihin jäsennelty, joka sisältää edellä logiikka, sekä kaikki saatavilla olevat lisäominaisuudet, jotka riippuvat tulevaan kauppatarjoukseen reagoimisesta. Koska oletusasetukset ovat jo ei-häiritseviä, sinun tulisi harkita tämän vaihtoehdon käyttöä vain, jos sinulla ei ole mitään aikeita ASF tehdä mitään liittyvät saapuviin kauppoihin lainkaan.
-
-On mahdollista poistaa lahjoituskaupat muista botteista, `DontAcceptBotTrades` `TradingPreferences` -kaupasta.
 
 Kun otat käyttöön `AcceptDonations` `TradingPreferences`, ASF hyväksyy myös kaikki luovutuskaupat - kauppa, jossa bot tili ei menetä mitään tuotteita. Tämä ominaisuus vaikuttaa vain muihin kuin bottitileihin, koska botti tileihin vaikuttaa `DontAcceptBotTrades`. `Hyväksymislahjoitukset` sallii sinun helposti hyväksyä lahjoituksia muilta ihmisiltä, ja myös botteja, jotka eivät osallistu ASF-prosessiin.
 

@@ -228,6 +228,27 @@ Výše uvedený příklad vygeneruje soubor `logs/chat/0-0-76561198069026042.txt
 
 Samozřejmě je to jen pracovní příklad s několika pěknými rozvrženými triky ukázané praktickým způsobem. Můžete dále rozšířit tuto myšlenku na své vlastní potřeby, jako je filtrování navíc, vlastní objednávka, osobní rozložení, záznam pouze přijatých zpráv atd.
 
+### Další příklad
+
+Toto používá `SteamTarget` k odeslání zprávy hlavnímu botovi steamID (`76561198006963719`), když bota jménem `archi` obdrží obchod s dárci. Vyžaduje v procesu jiného bota (protože nemůžete posílat zprávy sobě).
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<nlog xmlns="https://nlog-project.org/schemas/NLog.xsd" xsi:schemaLocation="NLog NLog.xsd" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  <targets>
+    <target type="Steam" name="Steam" steamID="76561198006963719" />
+  </targets>
+
+  <rules>
+    <logger name="archi" level="Trace" writeTo="Steam">
+      <filters defaultAction="Ignore">
+        <when condition="starts-with('${message}','ParseTrade() Accepted donation trade: ')" action="Log" />
+      </filters>
+    </logger>
+  </rules>
+</nlog>
+```
+
 ---
 
 ## Cíle ASF

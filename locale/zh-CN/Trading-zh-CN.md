@@ -6,15 +6,15 @@ ASF 支持 Steam 非交互式（离线）的交易。 收取（接受/拒绝）�
 
 ## 逻辑
 
+首先，通过使用 `BotBehaviour` 中的 `DisableIncomingTradesParsing` 选项，您可以禁用**所有**传入的交易报价。 这个选项，顾名思义，会禁用所有与解析收到交易报价相关的功能，包括下面的默认逻辑，也包括所有需要对传入交易报价作出回应的额外功能。 因为默认配置已经是非侵入性的，您应该只在希望 ASF 不对收到的交易报价作出任何动作时，才考虑使用此选项。
+
+传入交易报价解析功能默认启用，下面解释了该功能的逻辑。
+
 ASF 将始终接受来自机器人 `Master`（或更高权限）帐户的交易，无论交易物品是什么。 这样可以很方便地拾取由机器人实例挂到的卡牌，也可以轻松管理机器人库存内存储的物品——包括其他游戏（例如 CS:GO）的物品。
 
 ASF 将会驳回来自于交易模块黑名单中的用户的交易报价，无论交易物品是什么。 黑名单被存放在标准的 `BotName.db` 数据库，可以通过 `tb`、`tbadd` 和 `tbrm` **[命令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-CN)**&#8203;管理。 这应该可以代替 Steam 提供的标准用户屏蔽——谨慎使用。
 
 ASF 将会接受机器人之间发送的 `loot`（拾取）交易，除非 `TradingPreferences` 中设置了 `DontAcceptBotTrades`。 简单来说，将 `TradingPreferences` 设置为 `None` 会使 ASF 自动接受来自机器人 `Master` 用户（上文所述）的交易，和来自同一 ASF 进程的其他机器人的赠送交易。
-
-首先，通过使用 `BotBehaviour` 中的 `DisableIncomingTradesParsing` 选项，您可以禁用**所有**传入的交易报价。 这个选项，顾名思义，会禁用所有与解析收到交易报价相关的功能，包括上文提到的逻辑，也包括下面所有需要对传入交易报价作出回应的额外功能。 因为默认配置已经是非侵入性的，您应该只在希望 ASF 不对收到的交易报价作出任何动作时，才考虑使用此选项。
-
-您也可以禁用来自其他机器人的赠送交易，即在 `TradingPreferences` 中设置 `DontAcceptBotTrades`。
 
 当您在 `TradingPreferences` 中设置 `AcceptDonations` 时，ASF 也会接受一切赠送交易（机器人帐户不损失任何物品的交易）。 这一属性仅仅影响非机器人帐户，因为机器人帐户受 `DontAcceptBotTrades` 属性影响。 `AcceptDonations` 属性允许您轻松接受来自于其他人（以及其他 ASF 进程中的机器人）的赠送。
 

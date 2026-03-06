@@ -6,15 +6,15 @@ ASF include il supporto per le operazioni non interattive (offline) di Steam. Si
 
 ## Logica
 
+Prima di tutto, è possibile disabilitare le offerte di trading **all** in entrata, utilizzando il flag `DisableIncomingTradesParsing` in `BotBehaviour`. Utilizzando quello, come suggerisce il nome, disabiliterà tutte le funzionalità relative all'analisi delle operazioni in entrata, che include di seguito la logica di default, così come tutte le funzioni extra disponibili che dipendono dalla reazione all'offerta di trading in entrata. Poiché le impostazioni predefinite sono già non intrusive, si dovrebbe prendere in considerazione di utilizzare tale opzione solo se non si ha assolutamente alcun intento da ASF per fare qualcosa di correlato al commercio in entrata a tutti.
+
+Il sottostante spiega la logica quando è abilitata l'analisi delle offerte di trading in entrata, che è l'opzione predefinita.
+
 ASF accetterà sempre tutte le operazioni, indipendentemente dagli elementi, inviate dall'utente con accesso `Master` (o superiore) al bot. Questo permette non solo di saccheggiare facilmente schede a vapore coltivate dall'istanza del bot, ma permette anche di gestire facilmente gli oggetti Steam che il bot recita nell'inventario - compresi quelli provenienti da altri giochi (come CS:GO).
 
 ASF rifiuterà l'offerta commerciale, indipendentemente dal contenuto, da qualsiasi utente (non master) che è blacklist dal modulo di trading. Blacklist è memorizzata nello standard `BotName. b` database e può essere gestito tramite `tb`, `tbadd` and `tbrm` **[comandi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Questo dovrebbe funzionare come alternativa al blocco utente standard offerto da Steam - utilizzare con cautela.
 
 ASF accetterà tutti i loot ``-come le operazioni che vengono inviate attraverso i bot, a meno che `DontAcceptBotTrades` non sia specificato in `TradingPreferences`. Insomma, default `TradingPreferences` of `None` farà sì che ASF accetti automaticamente le transazioni dall'utente con accesso `Master` al bot (spiegato sopra), così come tutte le operazioni di donazione da altri bot che partecipano al processo di ASF.
-
-Prima di tutto, è possibile disabilitare le offerte di trading **all** in entrata, utilizzando il flag `DisableIncomingTradesParsing` in `BotBehaviour`. Utilizzando quello, come suggerisce il nome, disabiliterà tutte le funzionalità relative all'analisi delle operazioni in entrata, che include sopra la logica, così come tutte le funzioni extra disponibili di seguito che dipendono dalla reazione all'offerta commerciale in entrata. Poiché le impostazioni predefinite sono già non intrusive, si dovrebbe prendere in considerazione di utilizzare tale opzione solo se non si ha assolutamente alcun intento da ASF per fare qualcosa di correlato al commercio in entrata a tutti.
-
-È possibile disattivare le operazioni di donazione da altri bot, tramite `DontAcceptBotTrades` nella tua `TradingPreferences`.
 
 Quando abiliti `AcceptDonations` nella tua `TradingPreferences`, ASF accetterà anche qualsiasi commercio di donazioni - un commercio in cui conto bot non sta perdendo alcun oggetto. Questa proprietà influisce solo su account non-bot, poiché gli account bot sono influenzati da `DontAcceptBotTrades`. `AcceptDonations` consente di accettare facilmente donazioni da altre persone, e anche bot che non partecipano al processo di ASF.
 
