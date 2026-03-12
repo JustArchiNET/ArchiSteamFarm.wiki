@@ -136,6 +136,8 @@ ASF będzie "dołączyć" dodatkowych argumentów poza zasięgiem do typu mnogie
 
 Jak przeczytałeś powyżej, znak kosmiczny jest używany jako ogranicznik polecenia, dlatego nie może być używany w argumentach. Jednakże, jak stwierdzono powyżej, ASF może łączyć argumenty poza zasięgiem, co oznacza, że możesz użyć znaku spacji w argumentie, który jest zdefiniowany jako ostatni dla danego polecenia. Na przykład `pseudonim bob Great Bob` poprawnie ustaw pseudonim `bob` na "Great Bob". W podobny sposób możesz sprawdzić nazwy zawierające spacje w poleceniu `posiada polecenie`.
 
+Polecenia oczekujące `AppID` lub `SubID` są również wystarczająco inteligentne, aby wyodrębnić te informacje z linków `store.steampowered.com`.
+
 ---
 
 Niektóre polecenia są również dostępne z ich aliasami, głównie aby zaoszczędzić cię przy pisaniu lub koncie dla różnych dialektów:

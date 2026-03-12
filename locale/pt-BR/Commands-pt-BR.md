@@ -136,6 +136,8 @@ O ASF "combina" os argumentos extras como sendo do tipo múltiplo do último arg
 
 Como você leu acima, um caractere de espaço está sendo usado como um delimitador para um comando, portanto não pode ser usado nos argumentos. No entanto, também como mencionado acima, o ASF pode combinar parâmetros redundantes, o que significa que você pode usar um espaço nos últimos parâmetros definidos para esse comando. Por exemplo, `nickname bob Great Bob` irá definir corretamente o apelido do bot `bob` como "Great Bob". De forma semelhante, você pode verificar nomes que contenham espaços no comando `owns`.
 
+Comandos esperando `AppID` ou `SubID` também são inteligentes o suficiente para extrair as informações de `loja.steampowered.com` links.
+
 ---
 
 Alguns comandos também estão disponíveis com seus respectivos atalhos (pseudônimos), principalmente para poupar digitação ou considerar diferentes dialetos:

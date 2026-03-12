@@ -136,6 +136,8 @@ O ASF "juntará" argumentos extras de gama para o tipo plural do último argumen
 
 Como você leu acima, um caractere de espaço está sendo usado como um delimitador para um comando, portanto ele não pode ser usado nos argumentos. No entanto, também como mencionado acima, o ASF pode combinar argumentos fora do alcance, o que significa que você é capaz de usar um caractere de espaço no argumento definido como o último para um comando fornecido. For example, `nickname bob Great Bob` will properly set nickname of `bob` bot to "Great Bob". Da mesma forma, você pode verificar nomes contendo espaços no comando `possui`.
 
+Comandos esperando `AppID` ou `SubID` também são inteligentes o suficiente para extrair as informações de `loja.steampowered.com` links.
+
 ---
 
 Alguns comandos também estão disponíveis com seus pseudônimos, principalmente para economizar na digitação ou para diferentes dialetes:

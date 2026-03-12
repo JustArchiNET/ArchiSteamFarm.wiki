@@ -136,6 +136,8 @@ ASF 會將命令末尾超出規定範圍的多餘參數「聯接」到符合語�
 
 如上所述，空白字元被用作命令的分隔符號，因此它不能在參數中使用。 但是，如上所述，ASF可以聯接超出範圍的參數, 這意味著您實際上能夠在參數中使用空白字元，該字元被定義為給定命令的最後一個字元。 例如，`nickname bob Great Bob` 將正確地將機械人 `bob` 的昵稱設置為「Great Bob」。 與此類似，您可以使用`owns` 命令檢查含有空格的名稱。
 
+Commands expecting `AppID` or `SubID` are also smart enough to extract that information out of `store.steampowered.com` links.
+
 ---
 
 Some commands are also available with their aliases, mostly to save you on typing or account for different dialects:

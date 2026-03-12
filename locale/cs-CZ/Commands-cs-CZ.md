@@ -136,6 +136,8 @@ ASF se „připojí“ k dalším argumentům mimo rozsah pro pluralitní typ po
 
 Jak jsi četl výše, mezerní znak se používá jako oddělovač příkazu, proto jej nelze použít v argumentech. Jak je však uvedeno výše, ASF se může připojit k argumentům mimo rozsah, což znamená, že jste skutečně schopni použít parametr mezerního znaku, který je definován jako poslední pro daný příkaz. Například `přezdívka velkého Bob` správně nastaví přezdívku `bob` na "Velký Bob". Podobně můžete zkontrolovat jména obsahující mezery v `vlastní`.
 
+Příkazy očekávající `AppID` nebo `SubID` jsou také dostatečně chytré pro získání informací z `store.steampowered.com` odkazů.
+
 ---
 
 Některé příkazy jsou také k dispozici s přezdívkami, většinou pro uložení na psaní nebo účet pro různé dialekty:

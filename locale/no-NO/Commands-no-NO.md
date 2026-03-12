@@ -136,6 +136,8 @@ ASF vil "join" ekstra ut-av-av-argumenter til flertallstypen til den siste inter
 
 Som du har lest over, brukes et romtegn som en skilletegn til en kommando, derfor kan den ikke brukes i argumenter. Men som angitt over, kan ASF også delta utenfor rekkevidde-argumenter, som betyr at det faktisk er mulig å bruke et romtegn i argument som er definert som siste en for gitt kommando. For example, `nickname bob Great Bob` will properly set nickname of `bob` bot to "Great Bob". På den lignende måten kan du sjekke navn som inneholder mellomrom i `eier` -kommandoen.
 
+Kommandoer som forventer `AppID` eller `SubID` er også smarte nok for å trekke ut den informasjonen fra `store.steampowered.com` lenker.
+
 ---
 
 Noen kommandoer er også tilgjengelige med sine aliaser, for det meste for å lagre deg ved å skrive eller konto for forskjellige dialekter:

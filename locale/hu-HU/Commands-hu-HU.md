@@ -136,6 +136,8 @@ ASF will "join" extra out-of-range arguments to plural type of the last in-range
 
 As you've read above, a space character is being used as a delimiter for a command, therefore it can't be used in arguments. However, also as stated above, ASF can join out-of-range arguments, which means that you're actually able to use a space character in argument that is defined as a last one for given command. For example, `nickname bob Great Bob` will properly set nickname of `bob` bot to "Great Bob". In the similar way you can check names containing spaces in `owns` command.
 
+Commands expecting `AppID` or `SubID` are also smart enough to extract that information out of `store.steampowered.com` links.
+
 ---
 
 Some commands are also available with their aliases, mostly to save you on typing or account for different dialects:

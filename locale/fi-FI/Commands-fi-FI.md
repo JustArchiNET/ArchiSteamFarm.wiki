@@ -136,6 +136,8 @@ ASF "liity" ylimääräinen out-of-range argumentit monikkomerroksinen tyyppi vi
 
 Kuten olet lukenut edellä, tilaa merkkiä käytetään erottimen komennon, joten sitä ei voi käyttää argumenteissa. Kuten edellä on todettu, ASF voi kuitenkin liittyä kantamattomiin argumentteihin. mikä tarkoittaa, että voit todella käyttää välilyöntiä argumentissa, joka on määritelty viimeiseksi tietylle komennolle. Esimerkiksi, `lempinimi bob Great Bob` oikein asettaa lempinimi `bob` botti "Great Bob". Vastaavasti voit tarkistaa nimet, jotka sisältävät välilyöntejä `omistaa` komennon.
 
+Komennot odottavat `AppID` tai `SubID` ovat myös riittävän älykkäitä poimiakseen nämä tiedot `store.steampowered.com` linkeistä.
+
 ---
 
 Jotkut komennot ovat myös saatavilla heidän peitenimillään, enimmäkseen tallentaa sinut kirjoittamalla tai tilillä eri murteet:

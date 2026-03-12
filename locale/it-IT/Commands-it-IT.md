@@ -136,6 +136,8 @@ ASF "unirà" argomenti extra fuori gamma al tipo plurale dell'ultimo argomento i
 
 Come hai letto sopra, un carattere spazio viene usato come delimitatore per un comando, quindi non può essere usato negli argomenti. Tuttavia, anche come indicato in precedenza, la ASF può unirsi a argomenti fuori banda, il che significa che in realtà sei in grado di usare un carattere spazio nell'argomento che è definito come un ultimo per un determinato comando. Ad esempio, `nickname bob Great Bob` imposterà correttamente il nickname del bot `bob` su "Great Bob". In modo simile puoi controllare i nomi contenenti spazi in `possiede il comando`.
 
+Anche i comandi in attesa di `AppID` o `SubID` sono abbastanza intelligenti da estrarre tali informazioni dai link `store.steampowered.com`.
+
 ---
 
 Alcuni comandi sono disponibili anche con i loro alias, per lo più per salvarti sulla digitazione o account per diversi dialetti:

@@ -136,6 +136,8 @@ ASF vil "join" ekstra out-of-range argumenter til flertal type af det sidste in-
 
 Som du har læst ovenfor, bliver et mellemrumstegn brugt som delimiter for en kommando, derfor kan det ikke bruges i argumenter. Som nævnt ovenfor kan ASF dog tilslutte sig argumenter, der ikke er afrundede hvilket betyder, at du faktisk er i stand til at bruge et mellemrumstegn i argument, der defineres som en sidste for en given kommando. For eksempel, `kaldenavn bob Great Bob` vil korrekt indstille kaldenavnet på `bob` bot til "Great Bob". På samme måde kan du kontrollere navne der indeholder mellemrum i `ejer` -kommandoen.
 
+Kommandoer der forventer `AppID` eller `SubID` er også smarte nok til at udtrække disse oplysninger ud af `store.steampowered.com` links.
+
 ---
 
 Nogle kommandoer er også tilgængelige med deres aliaser, for det meste for at spare dig på at skrive eller konto for forskellige dialekter:

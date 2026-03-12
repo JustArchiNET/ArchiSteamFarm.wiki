@@ -136,6 +136,8 @@ ASF kommer att "förena" extra argument utanför intervallet till pluraltyp av d
 
 Som du har läst ovan används ett mellanslag som avgränsare för ett kommando, därför kan det inte användas i argument. Men, även som anges ovan, ASF kan ansluta out-of-range argument, vilket innebär att du faktiskt kan använda en blanksteg i argument som definieras som en sista för ett givet kommando. Till exempel, `smeknamn bob Great Bob` kommer korrekt att sätta smeknamn på `bob` bot till "Great Bob". På liknande sätt kan du kontrollera namn som innehåller mellanslag i `äger kommandot`.
 
+Kommandon som förväntar sig `AppID` eller `SubID` är också smarta nog att extrahera den informationen ur `store.steampowered.com` länkar.
+
 ---
 
 Vissa kommandon är också tillgängliga med sina alias, mestadels för att spara på att skriva eller konto för olika dialekter:

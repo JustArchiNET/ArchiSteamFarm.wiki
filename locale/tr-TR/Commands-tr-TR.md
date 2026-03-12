@@ -136,6 +136,8 @@ ASF, fazladan girilen argümanları, komutun kabul ettiği son çoğul argümana
 
 Yukarıda okuduğunuz gibi, boşluk karakteri komutlar için bir ayırıcı olarak kullanıldığından, argümanların içinde kullanılamaz. Ancak, yine yukarıda belirtildiği gibi, ASF fazladan argümanları birleştirebildiği için, bir komut için son olarak tanımlanan argümanda boşluk karakteri kullanabilirsiniz. Örneğin, `nickname bob Harika Bob` komutu, `bob` adlı botun takma adını "Harika Bob" olarak doğru bir şekilde ayarlar. Benzer şekilde, `owns` komutunda boşluk içeren isimleri de kontrol edebilirsiniz.
 
+Commands expecting `AppID` or `SubID` are also smart enough to extract that information out of `store.steampowered.com` links.
+
 ---
 
 Bazı komutlar, genellikle yazım kolaylığı sağlamak veya farklı kullanımlara hitap etmek için kısaltmalarıyla (alias) da kullanılabilir:

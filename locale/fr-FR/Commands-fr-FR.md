@@ -75,6 +75,8 @@ ASF "joindra" des arguments supplémentaires hors de la plage au type pluriel du
 
 Comme vous l'avez lu plus haut, un caractère d'espacement est utilisé comme délimiteur pour une commande. Par conséquent, il ne peut pas être utilisé dans les arguments. Toutefois, comme indiqué ci-dessus, ASF peut également joindre des arguments hors de portée, ce qui signifie que vous pouvez réellement utiliser un caractère d'espacement dans un argument défini comme dernier pour une commande donnée. Par exemple, `nickname bob Great Bob` définit correctement le surnom de ` bob` à "Great Bob". De la même manière, vous pouvez vérifier les noms contenant des espaces dans `owns`.
 
+Les commandes attendues à `AppID` ou `SubID` sont également suffisamment intelligentes pour extraire ces informations des liens `store.steampowered.com`.
+
 
 
 ---

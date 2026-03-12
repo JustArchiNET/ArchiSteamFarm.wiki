@@ -136,6 +136,8 @@ ASF "unirá" argumentos adicionales fuera de rango a tipo plural del último arg
 
 Como leíste arriba, se usa un carácter de espacio como delimitador para un comando, por lo tanto no puede ser usado en los argumentos. Sin embargo, como se ha dicho anteriormente, ASF puede unir argumentos fuera de rango, esto significa que realmente puedes usar un carácter de espacio en el último argumento definido para un comando especificado. Por ejemplo, `nickname bob Great Bob` establecerá correctamente el nombre de perfil del bot `bob` a "Great Bob". De la misma manera puedes comprobar nombres que contengan espacios en el comando `owns`.
 
+Los comandos que esperan `AppID` o `SubID` también pueden extraer esa información de enlaces `store.steampowered.com`.
+
 ---
 
 Algunos comandos también están disponibles con sus alias, principalmente para ahorrarte la escritura o para considerar la escritura en diferentes dialectos:

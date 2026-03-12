@@ -136,6 +136,8 @@ ASF wird zusätzliche „Out-of-Range“-Argumente mit dem Plural-Typ des letzte
 
 Wie Sie oben gelesen haben, wird ein Leerzeichen als Trennzeichen für einen Befehl verwendet, daher darf es nicht in Argumenten stehen. Allerdings kann ASF auch, wie oben erwähnt, „Out-of-Range“-Argumente verbinden, was bedeutet, dass Sie tatsächlich ein Leerzeichen in Argumenten verwenden kann, das als letztes für den angegebenen Befehl definiert ist. Zum Beispiel, `nickname bob Great Bob` wird den Benutzernamen des Bots `bob` richtig auf "Great Bob" setzen. Auf die gleiche Weise können Sie Namen, die Leerzeichen enthalten, im Befehl `owns` abgleichen.
 
+Befehle, die `AppID` oder `SubID` erwarten, sind ebenfalls intelligent genug, um diese Informationen aus `store.steampowered.com` Links zu extrahieren.
+
 ---
 
 Einige Befehle sind auch mit ihrem jeweiligen Alias verfügbar, hauptsächlich um sie beim Tippen oder Konto für verschiedene Dialekte zu unterstützen:

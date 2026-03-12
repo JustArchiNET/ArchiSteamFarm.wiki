@@ -136,6 +136,8 @@ ASF se va „asocia” în plus unor argumente extrajudiciare pentru tipul plura
 
 După cum ați citit mai sus, un caracter spațial este folosit ca delimitator pentru o comandă, prin urmare nu poate fi folosit în argumente. Cu toate acestea, după cum s-a menționat mai sus, ASF se poate alătura argumentelor din afara razei de acțiune, ceea ce înseamnă că poți folosi un caracter spațial în argument care este definit ca ultimul pentru o anumită comandă. De exemplu, `nickname bob Great Bob` va seta corect porecla botului `bob` în "Great Bob". În mod similar, puteţi verifica numele care conţin spaţii în comanda `owns`.
 
+Comenzile care aşteaptă `AppID` sau `SubID` sunt, de asemenea, suficient de inteligente pentru a extrage informaţiile din link-urile `store.steampowered.com`.
+
 ---
 
 Unele comenzi sunt de asemenea disponibile cu aliasurile lor, în mare parte pentru a vă salva la tastare sau cont pentru dialecte diferite:

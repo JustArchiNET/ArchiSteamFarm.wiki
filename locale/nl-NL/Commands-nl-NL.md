@@ -136,6 +136,8 @@ ASF zal "voeg toe" extra buiten bereik argumenten aan het meervoudstype van het 
 
 Zoals je hierboven hebt gelezen, wordt een spatie als scheidingsteken gebruikt voor een commando, daarom kan het niet in argumenten worden gebruikt. Maar zoals hierboven gezegd, kan ASF zich aansluiten bij argumenten die buiten het bereik liggen, dit betekent dat je echt in staat bent om een spatie teken te gebruiken in het argument dat is gedefinieerd als laatste voor een opdracht. Bijvoorbeeld, `bijnaam bob Great Bob` zet de bijnaam van `bob` bot naar "Grote Bob". Op dezelfde manier kun je namen controleren die spaties bevatten in `owns` commando.
 
+Opdrachten die `AppID` of `SubID` verwachten zijn ook slim genoeg om die informatie uit te pakken van `store.steampowered.com` links.
+
 ---
 
 Sommige commando's zijn ook beschikbaar met hun aliassen, meestal om je op te slaan op typen of om verschillende dialecten te gebruiken:
