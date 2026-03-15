@@ -30,13 +30,17 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 今日の基準で安全とみなされています **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** パスワードを格納する方法は、 `` `1` の ECryptoMethod </code> として定義されている。 ASF expects the string to be a **[base64-encoded](https://en.wikipedia.org/wiki/Base64)** sequence of characters resulting in AES-encrypted byte array after translation, which then should be decrypted using included **[initialization vector](https://en.wikipedia.org/wiki/Initialization_vector)** and ASF encryption key.
 
-上記の方法は、攻撃者が復号とパスワードの暗号化に使用されているASF暗号化キーを知らない限り、セキュリティを保証します。 ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を介してキーを指定できます。これは最大限のセキュリティのために使用すべきです。 If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning anybody can reverse the ASF encryption and get decrypted password. それはまだいくらかの努力を必要とし、それほど簡単ではないが、可能です。 そのため、ほとんどの場合、秘密に保たれている `AES` 暗号化を `--cryptkey` で行う必要があります。 AES method used in ASF provides security that should be satisfying and it's a balance between simplicity of `PlainText` and complexity of `ProtectedDataForCurrentUser`, but it's highly recommended to use it with custom `--cryptkey`. 適切に使用されている場合は、安全な保管のために適切なセキュリティを保証します。
+上記の方法は、攻撃者が復号とパスワードの暗号化に使用されているASF暗号化キーを知らない限り、セキュリティを保証します。 ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を介してキーを指定できます。これは最大限のセキュリティのために使用すべきです。 If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning anybody can reverse the ASF encryption and get decrypted password. それはまだいくらかの努力を必要とし、それほど簡単ではないが、可能です。 そのため、ほとんどの場合、秘密に保たれている `AES` 暗号化を `--cryptkey` で行う必要があります。 AES method used in ASF provides security that should be satisfying and it's a balance between simplicity of `PlainText` and complexity of `ProtectedDataForCurrentUser`, but it's highly recommended to use it with custom `--cryptkey`.
+
+適切に使用されている場合 (長い、カスタム `--cryptkey`), 安全なストレージのための非常に高いセキュリティを保証します。
 
 ---
 
 ### `ProtectedDataFortCurrentUser`
 
-Currently the most secure way of encrypting the password that ASF offers, and much safer than `AES` method explained above, is defined as `ECryptoMethod` of `2`. The major advantage of this method is at the same time the major disadvantage - instead of using encryption key (like in `AES`), data is encrypted using login credentials of currently logged in user, which means that it's possible to decrypt the data **only** on the machine it was encrypted on, and in addition to that, **only** by the user who issued the encryption. This ensures that even if you send your entire `Bot.json` with encrypted `SteamPassword` using this method to somebody else, he will not be able to decrypt the password without direct access to your PC. This is excellent security measure, but at the same time has a major disadvantage of being least compatible, as the password encrypted using this method will be incompatible with any other user as well as machine - including **your own** if you decide to e.g. reinstall your operating system. それでも、パスワードを格納する最良の方法の1つであり、 `PlainText`のセキュリティを心配している場合は、 毎回パスワードを入れたくないのです だったらこれが最善の策だ 自分のマシン以外のマシンから 設定にアクセスする必要がない限り
+今日の基準で安全とみなされています **[DPAPI](https://en.wikipedia.org/wiki/Data_Protection_API)** パスワードを格納する方法は、 `ECryptoMethod` `2` として定義されています。 The major advantage of this method is at the same time the major disadvantage - instead of using encryption key (like in `AES`), data is encrypted using login credentials of currently logged in user, which means that it's possible to decrypt the data **only** on the machine it was encrypted on, and in addition to that, **only** by the user who issued the encryption.
+
+This ensures that even if you send your entire `Bot.json` with encrypted `SteamPassword` using this method to somebody else, they will not be able to decrypt the password without direct access to your PC. This is excellent security measure, but at the same time has a major disadvantage of being least compatible, as the password encrypted using this method will be incompatible with any other user as well as machine - including **your own** if you decide to e.g. reinstall your operating system. 自分以外のマシンから設定にアクセスする必要がない場合は、これは推奨される方法です。 クロスマシンの互換性も必要としません
 
 **このオプションは、現時点で Windows OS を実行しているマシンでのみ使用できます。**
 
@@ -60,13 +64,13 @@ ASFプロセスの環境変数に権限のないユーザーがアクセスで�
 
 ## 暗号化のおすすめ項目
 
-If compatibility is not an issue for you, and you're fine with the way how `ProtectedDataForCurrentUser` method works, it is the **recommended** option of storing the password in ASF, as it provides the best security. `AES` method is a good choice for people who still want to make use of their configs on any machine they want, while `PlainText` is the most simple way of storing the password, if you don't mind that anybody can look into JSON configuration file for it.
+If compatibility is not an issue for you, and you're fine with the way how `ProtectedDataForCurrentUser` method works, it is the **recommended** option of storing the password in ASF, as it provides the best security and convenience. `AES` method is a good choice for people who still want to make use of their configs on any machine they want, while `PlainText` is the most simple way of storing the password, if you don't mind that anybody can look into JSON configuration file for it.
 
-攻撃者があなたのPCにアクセスできる場合、これらの3つの方法はすべて **安全でない** とみなされることに注意してください。 ASFは暗号化されたパスワードを復号できる必要があり、マシン上で実行されているプログラムがそれを行うことができる場合。 同じマシン上で動作する他のプログラムも同様に動作することができます `ProtectedDataForCurrentUser` is the most secure variant as **even other user using the same PC will not be able to decrypt it**, but it's still possible to decrypt the data if somebody is able to steal your login credentials and machine info in addition to ASF config file.
+攻撃者があなたのPCにアクセスできる場合、すべての暗号化方式は **安全でない** とみなされることに注意してください。 ASFは暗号化されたパスワードを復号できる必要があり、マシン上で実行されているプログラムがそれを行うことができる場合。 同じマシン上で動作する他のプログラムも同様に動作することができます `ProtectedDataForCurrentUser` is the most secure variant as **even other user using the same PC will not be able to decrypt it**, but it's still possible to decrypt the data if somebody is able to steal your login credentials and machine info in addition to ASF config file.
 
 高度な設定では、 `EnvironmentVariable` と `File` を利用できます。 They have limited usability, the `EnvironmentVariable` will be a good idea if you'd prefer to obtain password through some kind of custom solution and store it in memory exclusively, while `File` is good for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**. しかし、どちらも暗号化されていないので、基本的にリスクをASFの設定ファイルから選択したものに移動します。
 
-上記で指定した暗号化方式に加えて、パスワードを完全に指定しないようにすることも可能です。 例えば、 `SteamPassword` のように、空文字列または `null` の値を使用します。 ASFが必要なときにパスワードを要求します。 それをどこにも保存しませんが、現在進行中のプロセスを記憶に留めておきましょう パスワードを扱う最も安全な方法である間(どこにも保存されていません)。 ASF実行ごとに手動でパスワードを入力する必要があるので、最も厄介なことです(必要なとき)。 それがあなたにとって問題ではない場合は、これはセキュリティを考慮した最善の賭けです。
+上記で指定した暗号化方式に加えて、パスワードを完全に指定しないようにすることも可能です。 例えば、 `SteamPassword` のように、空文字列または `null` の値を使用します。 ASFが必要なときにパスワードを要求します。 それをどこにも保存しませんが、現在進行中のプロセスを記憶に留めておきましょう パスワードを扱う最も安全な方法である間(どこにも保存されていません)。 ASF実行ごとに手動でパスワードを入力する必要があるので、最も厄介なことです(必要なとき)。 それがあなたにとって問題でない場合は、存在しない何かを漏らすことはできないので、これはあなたの最善の賭けのセキュリティーワイズです。
 
 ---
 
@@ -104,13 +108,15 @@ ASF currently supports the following hashing methods as a definition of `EHashin
 
 今日の基準で安全とみなされています **[](https://en.wikipedia.org/wiki/Scrypt)** パスワードのハッシュ方法は、 `EHashingMethod` `1` として定義されています。 ASF will use the `SCrypt` implementation using `8` blocks, `8192` iterations, `32` hash length and encryption key as a salt to generate the array of bytes. 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
 
-ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure. 適切に使用されている場合は、安全な保管のために適切なセキュリティを保証します。
+ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure.
+
+適切に使用された場合 (カスタムソルト、長いパスワード)、安全なストレージのための非常に高いセキュリティを保証します。
 
 ---
 
 ### `Pbkdf2`
 
-今日の基準では弱いとされています **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** ハッシュ化の方法は、 `` `2` の EHashingMethod </code> として定義されています。 ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm to generate the array of bytes. 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
+今日の基準では弱いとされています **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** ハッシュ化の方法は、 `` `2` の EHashingMethod </code> として定義されています。 ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm. 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
 
 ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure.
 
@@ -118,4 +124,6 @@ ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/Jus
 
 ## ハッシュの推奨事項
 
-If you'd like to use a hashing method for storing some secrets, such as `IPCPassword`, we recommend to use `SCrypt` with custom salt, as it provides a very decent security against brute-forcing attempts. `Pbkdf2` は互換性の理由からのみ提供されます。 主な理由は、すでにSteamプラットフォーム全体で他のユースケースのために機能している(そして必要な)実装があるからです。 を選択します。 それはまだ安全と考えられていますが、代替品(例えば `SCrypt`)に比べて弱いです。
+If you'd like to use a hashing method for storing some secrets, such as `IPCPassword`, we recommend to use `SCrypt` with custom salt, as it provides a very decent security against brute-forcing attempts.
+
+`Pbkdf2` は互換性の理由からのみ提供されます。 主な理由は、すでにSteamプラットフォーム全体で他のユースケースのために機能している(そして必要な)実装があるからです。 を選択します。 それはまだ安全と考えられていますが、代替品(例えば `SCrypt`)に比べて弱いです。
