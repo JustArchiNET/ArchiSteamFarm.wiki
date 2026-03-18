@@ -326,7 +326,7 @@ Unless required by applicable law or agreed to in writing, ASF is distributed on
 
 ### ASF 太棒了！ 我可以贊助嗎？
 
-可以，我們非常高興能聽到您喜歡我們的專案！ You can find various donation possibilities under every **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and also **[on the main page](https://github.com/JustArchiNET/ArchiSteamFarm)**. 值得一提的是，除了一般的現金贊助，我們也接受Steam物品，只要您願意，也可以向我們贊助外觀造型、產品序號，或您的部分掛卡所得。 在此先感謝您的慷慨贊助！
+可以，我們非常高興能聽到您喜歡我們的專案！ 您可以在&#8203;**[發布頁面](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;及&#8203;**[首頁](https://github.com/JustArchiNET/ArchiSteamFarm)**&#8203;下方找到各種贊助方式。 值得一提的是，除了一般的現金贊助，我們也接受Steam物品，只要您願意，也可以向我們贊助外觀造型、產品序號，或您的部分掛卡所得。 在此先感謝您的慷慨贊助！
 
 ---
 
@@ -348,43 +348,43 @@ Unless required by applicable law or agreed to in writing, ASF is distributed on
 
 ### ASF 能最小化到工作列中嗎？
 
-ASF是個控制台應用程式，沒有可被最小化的圖形化視窗，而控制台視窗是由您的作業系統建立的。 You can however use any third-party tool capable of doing so, such as **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[screen](https://linux.die.net/man/1/screen)** for Linux/macOS. 這只是範例，也有許多相似功能的應用程式。
+ASF是個控制台應用程式，沒有可被最小化的圖形化視窗，而控制台視窗是由您的作業系統建立的。 但您可以使用第三方工具來做到，例如Windows上的&#8203;**[RBTray](https://github.com/benbuck/rbtray)**&#8203;，或是Linux／macOS上的&#8203;**[screen](https://linux.die.net/man/1/screen)**。 這只是範例，也有許多相似功能的應用程式。
 
 ---
 
 ### 使用 ASF 是否能為我保有獲得擴充包的資格？
 
-**Yes**. ASF使用與官方用戶端相同的方法登入至Steam網路，因此它也有能力為使用ASF的帳號保有獲得擴充包的資格。 此外，保有這份資格甚至不需要登入至Steam社群，所以如果您想要，也能將&#8203;`OnlineStatus`&#8203;設定成&#8203;`Offline`&#8203;。
+**是的**&#8203;。 ASF使用與官方用戶端相同的方法登入至Steam網路，因此它也有能力為使用ASF的帳號保有獲得擴充包的資格。 此外，保有這份資格甚至不需要登入至Steam社群，所以如果您想要，也能將&#8203;`OnlineStatus`&#8203;設定成&#8203;`Offline`&#8203;。
 
 ---
 
 ### 有任何方式與 ASF 通訊嗎？
 
-有的，這有幾種不同的方法。 Check out **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** section for more info.
+有的，這有幾種不同的方法。 閱讀&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;章節以了解更多資訊。
 
 ---
 
 ### 我想要幫助 ASF 翻譯，我需要做什麼？
 
-感謝您的協助！ You can find all details in our **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** section.
+感謝您的協助！ 您可以在&#8203;**[在地化翻譯](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-zh-TW)**&#8203;章節中了解更多資訊。
 
 ---
 
 ### 我在 ASF 中只有一個（主要）帳號，我仍然能透過 Steam 聊天來傳送指令嗎？
 
-**Yes**, it's explained in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** section. You can do so through Steam group chat, although using **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** could be easier for you.
+**是的**&#8203;，在&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW#備註)**&#8203;章節中有具體說明。 您可以使用Steam群組聊天，但對您來說，使用&#8203;**[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-zh-TW#asf-ui)**&#8203;可能更為容易。
 
 ---
 
 ### ASF 似乎已在執行，但我沒有獲得任何掉落卡片！
 
-Cards farming rate differs from game to game, as you can read in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. 這需要一定的時間，通常&#8203;**每款遊戲需要數個小時**&#8203;，您不應期望程式才剛執行幾分鐘，就能掉出卡片。 若您發現ASF主動在檢查卡片狀態，並在一款遊戲掛完後切換至另一款，那代表一切正常。 也有可能您將&#8203;`BotBehaviour`&#8203;設定了&#8203;`DismissInventoryNotifications`&#8203;，這會使您收不到物品庫有新物品的通知。 Check out **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for details.
+不同遊戲的掉卡速率並不相同，您可以在&#8203;**[效能](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-zh-TW)**&#8203;中了解到。 這需要一定的時間，通常&#8203;**每款遊戲需要數個小時**&#8203;，您不應期望程式才剛執行幾分鐘，就能掉出卡片。 若您發現ASF主動在檢查卡片狀態，並在一款遊戲掛完後切換至另一款，那代表一切正常。 也有可能您將&#8203;`BotBehaviour`&#8203;設定了&#8203;`DismissInventoryNotifications`&#8203;，這會使您收不到物品庫有新物品的通知。 查看&#8203;**[組態設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW)**&#8203;章節以了解更多。
 
 ---
 
 ### 如何完全終止我的帳號的 ASF 程序？
 
-直接關閉ASF程序即可，例如在Windows上，點擊[X]即可關閉。 If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 如果您只是想要關閉自動掛卡程序，但要讓ASF繼續掛著您的帳號，請使用&#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;中&#8203;`FarmingPreferences`&#8203;的&#8203;`FarmingPausedByDefault`&#8203;選項，或&#8203;`pause`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。
+直接關閉ASF程序即可，例如在Windows上，點擊[X]即可關閉。 若您只是想停止某個Bot，但要讓其他Bot維持執行，可以查看&#8203;`Enabled`&#8203; &#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;，或&#8203;`stop`&#8203; &#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。 如果您只是想要關閉自動掛卡程序，但要讓ASF繼續掛著您的帳號，請使用&#8203;**[Bot設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-TW#bot-設定檔)**&#8203;中&#8203;`FarmingPreferences`&#8203;的&#8203;`FarmingPausedByDefault`&#8203;選項，或&#8203;`pause`&#8203;**[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-zh-TW)**&#8203;。
 
 ---
 
