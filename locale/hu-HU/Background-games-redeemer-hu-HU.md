@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Bármelyik formátumot is használnád az ASF importálni fogja a `keys` fájlodat, vagy a bot indulásakor, vagy a futtatás során. A fájl sikeres feldolgozása után (a hibás sorok kivételével) a detektált játékok hozzá lesznek adva egy háttérbeli várakozó listába, majd a `BotName.keys` fájl törölve lesz a `config` könyvtárból.
+Bármelyik formátumot is használnád az ASF importálni fogja a `keys` fájlodat, vagy a bot indulásakor, vagy a futtatás során. A fájl sikeres feldolgozása után (a hibás sorok kivételével) a detektált játékok hozzá lesznek adva egy háttérbeli várakozó listába, majd a `BotName.keys` fájl törölve lesz a `config` könyvtárból. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### IPC
 

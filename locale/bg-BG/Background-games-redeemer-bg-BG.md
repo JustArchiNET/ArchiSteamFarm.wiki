@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Независимо кой формат сте решили да ползвате, ASF ще внедри вашия `keys` файл или при стартиране на бота, или по време на работа. After successful parse of your file and eventual omit of invalid entries, all properly detected games will be added to the background queue, and the `BotName.keys` file itself will be removed from `config` directory.
+Независимо кой формат сте решили да ползвате, ASF ще внедри вашия `keys` файл или при стартиране на бота, или по време на работа. After successful parse of your file and eventual omit of invalid entries, all properly detected games will be added to the background queue, and the `BotName.keys` file itself will be removed from `config` directory. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### Процеси на вътрешна комуникация
 

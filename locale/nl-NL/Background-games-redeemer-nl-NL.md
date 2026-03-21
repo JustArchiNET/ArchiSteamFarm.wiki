@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Ongeacht welk formaat je kiest om aan te houden, ASF zal je `sleutels` bestand importeren, bij het opstarten van bot of later tijdens de uitvoering. Na het succesvol verwerken van je bestand en eventuele weglating van ongeldige vermeldingen, worden alle correct gedetecteerde spellen toegevoegd aan de achtergrondwachtrij en wordt het `BotNaam.keys` bestand verwijderd uit de `config` map.
+Ongeacht welk formaat je kiest om aan te houden, ASF zal je `sleutels` bestand importeren, bij het opstarten van bot of later tijdens de uitvoering. Na het succesvol verwerken van je bestand en eventuele weglating van ongeldige vermeldingen, worden alle correct gedetecteerde spellen toegevoegd aan de achtergrondwachtrij en wordt het `BotNaam.keys` bestand verwijderd uit de `config` map. Als er ongeldige regels worden gevonden, zullen ze in `BotName.keys.invalid` bestand worden geschreven, in het geval dat u ze wilt corrigeren en opnieuw wilt importeren.
 
 ### IPC
 

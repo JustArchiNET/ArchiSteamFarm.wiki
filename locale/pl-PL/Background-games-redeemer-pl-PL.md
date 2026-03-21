@@ -30,21 +30,31 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Bez względu na to, w jakim formacie zdecydowałeś się trzymać, ASF zaimportuje twoje klucze ` </ 0>, zarówno podczas uruchamiania bota, jak i później w trakcie jego wykonywania. Po pomyślnym przeanalizowaniu pliku i ewentualnym pominięciu nieprawidłowych wpisów, wszystkie poprawnie wykryte gry zostaną dodane do kolejki tła, a sam plik <code> BotName.keys </ 0> zostanie usunięty z <code> config </ 0 > katalog.</p>
+Bez względu na to, w jakim formacie zdecydowałeś się trzymać, ASF zaimportuje twoje klucze ` </ 0>, zarówno podczas uruchamiania bota, jak i później w trakcie jego wykonywania. Po pomyślnym przeanalizowaniu pliku i ewentualnym pominięciu nieprawidłowych wpisów, wszystkie poprawnie wykryte gry zostaną dodane do kolejki tła, a sam plik <code> BotName.keys </ 0> zostanie usunięty z <code> config </ 0 > katalog. Jeśli zostaną znalezione nieprawidłowe wiersze, zostaną one zapisane w <code>BotName.keys.invalid` , na wypadek ich poprawienia i zaimportowania ponownie.
 
-<h3 spaces-before="0">IPC</h3>
+### IPC
 
-<p spaces-before="0">Oprócz użycia wspomnianego wcześniej pliku kluczy, ASF udostępnia również <GamesToRedeemInBackground </ 0> <strong x-id="1"><a href="https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api"> punkt końcowy API ASF </ 1>, który może być wykonywany przez dowolne narzędzie IPC, w tym nasz ASF-ui. Używanie IPC może być znacznie potężniejsze, ponieważ możesz sam dokonać właściwego analizowania, na przykład użyć niestandardowego ogranicznika zamiast być zmuszonym do wstawiania znaków tabulacji, lub nawet wprowadzać całkowicie własną niestandardową strukturę klawiszy.</p>
+Oprócz użycia wspomnianego wcześniej pliku kluczy, ASF udostępnia również <GamesToRedeemInBackground </ 0> **
 
-<hr />
+ punkt końcowy API ASF </ 1>, który może być wykonywany przez dowolne narzędzie IPC, w tym nasz ASF-ui. Używanie IPC może być znacznie potężniejsze, ponieważ możesz sam dokonać właściwego analizowania, na przykład użyć niestandardowego ogranicznika zamiast być zmuszonym do wstawiania znaków tabulacji, lub nawet wprowadzać całkowicie własną niestandardową strukturę klawiszy.</p> 
 
-<h2 spaces-before="0">Kolejka</h2>
 
-<p spaces-before="0">Pomyślnie zaimportowane gry są dodawane do kolejki. ASF automatycznie przechodzi przez kolejkę tła, dopóki bot jest podłączony do sieci Steam, a kolejka nie jest pusta. Klucz, który próbował zostać wykorzystany i nie spowodował ograniczenia <code> RateLimited </ 0>, został usunięty z kolejki, a jego status został poprawnie zapisany w pliku w katalogu <code> config </ 0> - <code> BotName.keys.used </ 0> jeśli klucz został użyty w procesie (np. <code> BrakDetaila </ 0>, <code> Kod BadActivation </ 0>, <code> DuplicateActivationCode </ 0>) lub <0 > BotName.keys.unused </ 0> inaczej. ASF celowo używa podanej nazwy gry, ponieważ nie ma gwarancji, że kluczowa nazwa zostanie zwrócona przez sieć Steam - w ten sposób możesz oznaczyć klucze używając nawet niestandardowych nazw, jeśli są potrzebne / poszukiwane.</p>
+
+---
+
+
+
+## Kolejka
+
+Pomyślnie zaimportowane gry są dodawane do kolejki. ASF automatycznie przechodzi przez kolejkę tła, dopóki bot jest podłączony do sieci Steam, a kolejka nie jest pusta. Klucz, który próbował zostać wykorzystany i nie spowodował ograniczenia ` RateLimited </ 0>, został usunięty z kolejki, a jego status został poprawnie zapisany w pliku w katalogu <code> config </ 0> - <code> BotName.keys.used </ 0> jeśli klucz został użyty w procesie (np. <code> BrakDetaila </ 0>, <code> Kod BadActivation </ 0>, <code> DuplicateActivationCode </ 0>) lub <0 > BotName.keys.unused </ 0> inaczej. ASF celowo używa podanej nazwy gry, ponieważ nie ma gwarancji, że kluczowa nazwa zostanie zwrócona przez sieć Steam - w ten sposób możesz oznaczyć klucze używając nawet niestandardowych nazw, jeśli są potrzebne / poszukiwane.</p>
 
 <p spaces-before="0">Jeśli podczas procesu nasze konto osiągnie status <code> RateLimited </ 0>, kolejka zostanie tymczasowo zawieszona na pełną godzinę, aby czekać na zakończenie czasu odnowienia. Następnie proces trwa tam, gdzie pozostało, aż cała kolejka będzie pusta lub pojawi się inna kolejka <code>RateLimited`.
 
+
+
 ---
+
+
 
 ## Przykład
 

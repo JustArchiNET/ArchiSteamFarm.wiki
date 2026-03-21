@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Regardless which format you've decided to stick with, ASF will import your `keys` file, either on bot startup, or later during execution. Po sėkmingo jūsų failo analizavimo ir neteisingų įrašų ištrynimo, visi sėkmingai atpažinti žaidimai bus pridėti į aktyvatoriaus eilę ir `BotName.keys` failas pats bus ištrintas iš `config` direktorijos.
+Regardless which format you've decided to stick with, ASF will import your `keys` file, either on bot startup, or later during execution. Po sėkmingo jūsų failo analizavimo ir neteisingų įrašų ištrynimo, visi sėkmingai atpažinti žaidimai bus pridėti į aktyvatoriaus eilę ir `BotName.keys` failas pats bus ištrintas iš `config` direktorijos. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### IPC
 

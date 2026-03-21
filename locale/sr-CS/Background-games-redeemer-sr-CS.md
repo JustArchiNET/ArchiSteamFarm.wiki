@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Bez obzira koji format izaberete, ASF će unijeti vaš `keys` fajl, ili tokom pokretanja, ili kasnije dok bude radio. Nakon uspješnog pregledanja vašeg fajla i izostavljanja nepravilnih unosa, sve novopronađene igrice će biti dodate u red za farmanje, i `ImeBota.keys` fajl će biti uklonjen iz `config` direktorijuma.
+Bez obzira koji format izaberete, ASF će unijeti vaš `keys` fajl, ili tokom pokretanja, ili kasnije dok bude radio. Nakon uspješnog pregledanja vašeg fajla i izostavljanja nepravilnih unosa, sve novopronađene igrice će biti dodate u red za farmanje, i `ImeBota.keys` fajl će biti uklonjen iz `config` direktorijuma. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### IPC
 

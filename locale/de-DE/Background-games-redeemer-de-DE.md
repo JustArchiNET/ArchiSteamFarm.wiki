@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Egal für welches Format Sie sich entschieden, ASF importiert Ihre `keys`-Datei entweder beim Start des Bots oder später während der Ausführung. Nach dem erfolgreichen Analysieren Ihrer Datei und dem eventuellen Weglassen ungültiger Einträge werden alle ordnungsgemäß erkannten Spiele der Hintergrundwarteschlange hinzugefügt und die Datei `BotName.keys` selbst wird aus dem Verzeichnis `config` entfernt.
+Egal für welches Format Sie sich entschieden, ASF importiert Ihre `keys`-Datei entweder beim Start des Bots oder später während der Ausführung. Nach dem erfolgreichen Analysieren Ihrer Datei und dem eventuellen Weglassen ungültiger Einträge werden alle ordnungsgemäß erkannten Spiele der Hintergrundwarteschlange hinzugefügt und die Datei `BotName.keys` selbst wird aus dem Verzeichnis `config` entfernt. Wenn ungültige Zeilen gefunden werden, werden sie in `BotName.keys.ungültige` Datei geschrieben, falls Sie sie korrigieren und erneut importieren möchten.
 
 ### IPC
 

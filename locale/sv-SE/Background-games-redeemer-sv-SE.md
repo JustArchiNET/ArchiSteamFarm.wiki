@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Oavsett vilket format du har bestämt dig för att hålla dig med, importerar ASF dina `nycklar` -fil, antingen vid start av bot eller senare under utförande. Efter lyckad analys av din fil och slutligen utelämna ogiltiga poster, alla ordentligt upptäckta spel kommer att läggas till i bakgrundskön, och `BotName. eys` -filen i sig kommer att tas bort från `config` -katalogen.
+Oavsett vilket format du har bestämt dig för att hålla dig med, importerar ASF dina `nycklar` -fil, antingen vid start av bot eller senare under utförande. Efter lyckad analys av din fil och slutligen utelämna ogiltiga poster, alla ordentligt upptäckta spel kommer att läggas till i bakgrundskön, och `BotName. eys` -filen i sig kommer att tas bort från `config` -katalogen. Om ogiltiga rader hittas, kommer de att skrivas in i `BotName.keys.invalid` fil, om du vill korrigera dem och importera igen.
 
 ### IPC
 

@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-사용하기로 한 형식과 상관없이 ASF는 봇 시작시나 이후의 실행동안 `키` 파일을 불러올 것입니다. 파일의 구문분석과 잘못된 항목의 생략이 끝나면 정상적으로 감지된 게임이 백그라운드 대기열에 추가되며, `BotName.keys` 파일은 `config` 디렉토리에서 삭제됩니다.
+사용하기로 한 형식과 상관없이 ASF는 봇 시작시나 이후의 실행동안 `키` 파일을 불러올 것입니다. 파일의 구문분석과 잘못된 항목의 생략이 끝나면 정상적으로 감지된 게임이 백그라운드 대기열에 추가되며, `BotName.keys` 파일은 `config` 디렉토리에서 삭제됩니다. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### IPC
 

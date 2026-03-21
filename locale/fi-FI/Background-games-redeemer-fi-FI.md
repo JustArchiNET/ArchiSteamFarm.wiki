@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Riippumatta siitä, missä muodossa olet päättänyt pitää kiinni, ASF tuo `avaimesi` tiedoston joko botin käynnistyessä tai myöhemmin suorituksen aikana. Onnistuneen jäsentämisen jälkeen tiedosto ja lopulta pois virheellisiä merkintöjä, kaikki asianmukaisesti havaitut pelit lisätään taustajonoon ja `BotName. eys` tiedosto itsessään poistetaan `config` -hakemistosta.
+Riippumatta siitä, missä muodossa olet päättänyt pitää kiinni, ASF tuo `avaimesi` tiedoston joko botin käynnistyessä tai myöhemmin suorituksen aikana. Onnistuneen jäsentämisen jälkeen tiedosto ja lopulta pois virheellisiä merkintöjä, kaikki asianmukaisesti havaitut pelit lisätään taustajonoon ja `BotName. eys` tiedosto itsessään poistetaan `config` -hakemistosta. Jos viallisia rivejä löytyy, ne kirjoitetaan `BotName.keys.invalid` tiedostoon, jos haluat korjata ne ja tuoda uudelleen.
 
 ### IPC
 

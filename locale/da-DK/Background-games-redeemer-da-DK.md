@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Uanset hvilket format du vælger at bruge vil ASF importere din `nøgle` fil, enten ved bot start eller senere ved udførsel. Efter en vellykket analyse af din fil og eventuel fjernelse af ugyldige indtastninger, vil alle opdagede spil blive tilføjet til baggrundskøen og selve `BotName.keys`-filen vil blive fjernet fra `config`-mappen.
+Uanset hvilket format du vælger at bruge vil ASF importere din `nøgle` fil, enten ved bot start eller senere ved udførsel. Efter en vellykket analyse af din fil og eventuel fjernelse af ugyldige indtastninger, vil alle opdagede spil blive tilføjet til baggrundskøen og selve `BotName.keys`-filen vil blive fjernet fra `config`-mappen. Hvis der findes ugyldige linjer, vil de blive skrevet i filen `BotName.keys.invalid` , hvis du vil rette dem og importere igen.
 
 ### IPC
 

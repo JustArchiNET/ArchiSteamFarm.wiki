@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Indipendentemente da quale formato hai deciso di mantenere, ASF importerà il tuo file `chiavi`, all'avvio del bot, o dopo durante l'esecuzione. Dopo aver analizzato con successo il tuo file ed eventualmente omissione di voci non valide, tutti i giochi propriamente rilevati saranno aggiunti alla coda in background, ed il file `BotName.keys` sarà rimosso dalla directory `config`.
+Indipendentemente da quale formato hai deciso di mantenere, ASF importerà il tuo file `chiavi`, all'avvio del bot, o dopo durante l'esecuzione. Dopo aver analizzato con successo il tuo file ed eventualmente omissione di voci non valide, tutti i giochi propriamente rilevati saranno aggiunti alla coda in background, ed il file `BotName.keys` sarà rimosso dalla directory `config`. Se vengono trovate righe non valide, saranno scritte nel file `BotName.keys.invalid` , nel caso in cui si desideri correggerle e importarle di nuovo.
 
 ### IPC
 

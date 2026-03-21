@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Uansett hvilket format du har bestemt deg for, ASF vil importere din `keys` -fil, enten ved bot oppstart, eller senere under utførelse. Etter vellykket foreldreundersøkelse av filen og til slutt av ugyldige oppføringer, alle valgte spill vil bli lagt til i bakgrunnskøen, og `BotName. eys` -filen vil bli fjernet fra `config` mappen.
+Uansett hvilket format du har bestemt deg for, ASF vil importere din `keys` -fil, enten ved bot oppstart, eller senere under utførelse. Etter vellykket foreldreundersøkelse av filen og til slutt av ugyldige oppføringer, alle valgte spill vil bli lagt til i bakgrunnskøen, og `BotName. eys` -filen vil bli fjernet fra `config` mappen. Hvis noen ugyldige linjer blir funnet, vil de bli skrevet til `BotName.keys.invalid` -file, i tilfelle du ønsker å korrigere dem og importere på nytt.
 
 ### IPC
 

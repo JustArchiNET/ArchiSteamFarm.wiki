@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-無論你決定使用哪種格式，ASF 都將在機械人啟動或執行時導入你的 `keys` 檔案。 成功解析檔案並跳過無效序號後，所有正確檢測到的遊戲都將被添加到后台佇列中，`BotName.keys` 檔案將自動從 `config` 目錄中刪除。
+無論你決定使用哪種格式，ASF 都將在機械人啟動或執行時導入你的 `keys` 檔案。 成功解析檔案並跳過無效序號後，所有正確檢測到的遊戲都將被添加到后台佇列中，`BotName.keys` 檔案將自動從 `config` 目錄中刪除。 If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
 
 ### IPC
 

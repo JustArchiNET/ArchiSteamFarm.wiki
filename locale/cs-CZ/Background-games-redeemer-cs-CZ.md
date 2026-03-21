@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Bez ohledu na to, kterého formátu jste se rozhodli držet, ASF importuje váš soubor `klíče`, a to buď při startu bota, nebo později během spuštění. Po úspěšné analýze souboru a případném vynechání neplatných záznamů, všechny správně zjištěné hry budou přidány do fronty na pozadí a `BotName.keys` soubor bude odstraněn z `adresáře s konfigurací`.
+Bez ohledu na to, kterého formátu jste se rozhodli držet, ASF importuje váš soubor `klíče`, a to buď při startu bota, nebo později během spuštění. Po úspěšné analýze souboru a případném vynechání neplatných záznamů, všechny správně zjištěné hry budou přidány do fronty na pozadí a `BotName.keys` soubor bude odstraněn z `adresáře s konfigurací`. Pokud jsou nalezeny nějaké neplatné řádky, budou zapsány do `BotName.keys.neplatné` , pokud byste je chtěli opravit a importovat znovu.
 
 ### IPC
 

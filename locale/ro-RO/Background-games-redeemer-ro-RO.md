@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Indiferent de formatul cu care ați decis să rămâneți, ASF va importa fișierul `keys`, fie la pornirea botului, fie mai târziu în timpul execuției. După analiza cu succes a fişierului şi în cele din urmă omite intrările nevalide, toate jocurile corect detectate vor fi adăugate la coada de fundal şi fișierul `BotName.keys` în sine va fi șters din directorul `config`.
+Indiferent de formatul cu care ați decis să rămâneți, ASF va importa fișierul `keys`, fie la pornirea botului, fie mai târziu în timpul execuției. După analiza cu succes a fişierului şi în cele din urmă omite intrările nevalide, toate jocurile corect detectate vor fi adăugate la coada de fundal şi fișierul `BotName.keys` în sine va fi șters din directorul `config`. Dacă sunt găsite linii invalide, acestea vor fi scrise în fișierul `BotName.keys.invalid` , în cazul în care doriți să le corectați și să importați din nou.
 
 ### IPC
 
