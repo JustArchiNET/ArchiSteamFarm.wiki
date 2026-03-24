@@ -94,7 +94,7 @@ ASF на данный момент поддерживает следующие �
 
 ### Настройка
 
-In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate hashing method that you chose and your original plain-text password. После этого, установите полученный хеш строки в качестве значения для параметра `IPCPassword`, и, наконец, измените значение параметра `IPCPasswordFormat` на соответствующее выбранному вами методу хеширования.
+Для генерации хеша, например для использования в качестве `IPCPassword`, вам нужно выполнить **[команду](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ru-RU)** `hash` с соответствующим типом хеширования и вашим паролем в виде открытого текста. После этого, установите полученный хеш строки в качестве значения для параметра `IPCPassword`, и, наконец, измените значение параметра `IPCPasswordFormat` на соответствующее выбранному вами методу хеширования.
 
 ---
 
