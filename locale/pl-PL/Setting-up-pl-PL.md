@@ -254,7 +254,7 @@ Z dodatkowymi krokami:
 - **[Konfiguruj ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**w dokładnie taki sam sposób, jak opisano powyżej.
 - Uruchom ASF używając skryptu pomocniczego lub wykonując `dotnet /path/to/ArchiSteamFarm.dll` ręcznie z twojej ulubionej powłoki.
 
-Ogólny wariant ASF nie posiada binarnego specyficznego dla maszyny, po tym jak `General` z powodu - jest to platforma-agnostyczna budowa, która może działać wszędzie.
+Ogólny wariant ASF nie posiada binarnego specyficznego dla maszyny, po tym jak `General` z powodu - jest to platforma-agnostyczna budowa, która może działać wszędzie, więc nie spodziewaj się tam pliku `exe`.
 
 Właśnie dlatego połączyliśmy je ze skryptami pomocniczymi (takimi jak `ArchiSteamFarm.cmd` dla Windows i `ArchiSteamFarm. h` dla Linux/macOS), które znajdują się obok `ArchiSteamFarm.dll`. Możesz ich użyć jeśli nie chcesz ręcznie wykonać polecenia `dotnet`.
 

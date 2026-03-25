@@ -254,7 +254,7 @@ Steamアカウントを使用するためのASFのセットアップに成功し
 - **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**を上記とまったく同じ方法で設定します。
 - ヘルパースクリプトまたは`dotnet /path/to/ArchiSteamFarm.dll`コマンドでASFを起動
 
-ASFの一般的なバリアントには、マシン固有のバイナリがありません 結局のところ、 `generic` と呼ばれています。プラットフォームに依存しないビルドで、あらゆる場所で動作します。
+Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere, so don't expect `exe` file there.
 
 This is why we've bundled it with helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/macOS), which are located next to `ArchiSteamFarm.dll` binary. 手動で `dotnet` コマンドを実行したくない場合に使用できます。
 

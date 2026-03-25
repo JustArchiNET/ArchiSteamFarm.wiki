@@ -254,7 +254,7 @@ Ylimääräiset vaiheet:
 - **[Määritä ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**täsmälleen samalla tavalla kuin edellä on kuvattu.
 - Käynnistä ASF joko käyttämällä apukomentosarjaa tai suorittamalla `dotnet /path/to/ArchiSteamFarm.dll` manuaalisesti suosikkikuoresta.
 
-ASF:n tavanomaisessa versiossa ei ole konekohtaista binääriä, loppujen lopuksi sitä kutsutaan `geneeriseksi` syystä - se on platform-agnostinen rakennus, joka voi toimia kaikkialla.
+ASF:n tavanomaisessa versiossa ei ole konekohtaista binääriä, kun kaikki sitä kutsutaan `geneerinen` syystä - se on platform-agnostinen rakennus, joka voi toimia kaikkialla, joten älä odota `exe` tiedostoa siellä.
 
 Tämän vuoksi olemme liittäneet sen apukomentosarjoihin (kuten `ArchiSteamFarm.cmd` Windowsille ja `ArchiSteamFarmille. h` Linux/macOS), jotka sijaitsevat vieressä `ArchiSteamFarm.dll` binary. Voit käyttää niitä, jos et halua suorittaa `dotnet` -komentoa manuaalisesti.
 

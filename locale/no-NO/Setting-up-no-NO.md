@@ -254,7 +254,7 @@ Med ekstra trinn:
 - **[Konfigurer ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, på nøyaktig samme måte som beskrevet ovenfor.
 - Start ASF ved å bruke en hjelper skript eller utføre `dotnet /path/to/ArchiSteamFarm.dll` manuelt fra ditt favorittskall.
 
-Generisk variant av ASF har ikke maskinspesifikk binær, når alt heter `generic` for en grunn - det er plattform-agnostisk bygg som kan fungere overalt.
+Generisk variant av ASF har ikke maskinspesifikk binær, når alt heter `generic` for en grunn - det er plattform-agnostisk bygg som kan fungere overalt, så ikke forventer `exe` -filen der.
 
 Dette er grunnen til at vi har samlet det med hjelperskript (som `ArchiSteamFarm.cmd` for Windows og `ArchiSteamFarm. h` for Linux/macOS), som er lokalisert ved siden av `ArchiSteamFarm.dll` -binær. Du kan bruke disse hvis du ikke ønsker å kjøre `dotnet` kommando manuelt.
 

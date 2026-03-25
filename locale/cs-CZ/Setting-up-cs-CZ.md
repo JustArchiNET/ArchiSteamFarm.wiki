@@ -254,7 +254,7 @@ S dalšími kroky:
 - **[Konfigurace ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, přesně stejným způsobem, jak je popsáno výše.
 - Spusťte ASF buď pomocí pomocného skriptu nebo proveďte `dotnet /path/to/ArchiSteamFarm.dll` ručně z vaší oblíbené schránky.
 
-Obecná varianta ASF nemá žádný součinitel pro daný stroj, po všech jeho nazývaných `generická` z nějakého důvodu - je to platforma agnostická sestavení, která může fungovat všude.
+Obecná varianta ASF nemá žádný součinitel pro daný stroj, po všem, co se nazývá `generická` z nějakého důvodu - je to platforma-agnostická sestavení, která může fungovat všude, takže tam neočekávejte `exe`.
 
 Proto jsme ho spojili s pomocnými skripty (například `ArchiSteamFarm.cmd` pro Windows a `ArchiSteamFarm. h` pro Linux/macOS), které se nacházejí vedle `ArchiSteamFarm.dll`. Můžete použít ty, pokud nechcete provést `dotnet` manuálně.
 

@@ -254,7 +254,7 @@ WIF EXTRA STEPS:
 - **[CONFIGURE ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-lol-US)**, IN EGSAKTLY TEH SAME WAI AS DESCRIBD ABOOV.
 - LAUNCH ASF BY EITHR USIN HELPR SCRIPT OR EXECUTIN `dotnet /path/to/ArchiSteamFarm.dll` MANUALLY FRUM UR FAVOURITE SHELL.
 
-GENERIC VARIANT OV ASF DOEZ NOT HAS MACHINE-SPECIFIC BINARY, AFTR ALL IZ CALLD `generic` 4 REASON - IZ PLATFORM-AGNOSTIC BUILD DAT CAN WERK EVRYWHERE.
+Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere, so don't expect `exe` file there.
 
 DIS AR TEH Y WEVE BUNDLD IT WIF HELPR SCRIPTS (SUCH AS `ArchiSteamFarm.cmd` 4 WINDOWS AN `ArchiSteamFarm.sh` 4 LINUX/MACOS), WHICH R LOCATD NEXT 2 `ArchiSteamFarm.dll` BINARY. U CAN USE DOSE IF U DOAN WANTS 2 EXECUTE `dotnet` COMMAND MANUALLY.
 

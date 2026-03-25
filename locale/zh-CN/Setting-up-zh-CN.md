@@ -254,7 +254,7 @@ ASF 非常智能，它应该能注意到您更改了配置，然后自动读取�
 - **[配置 ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)**，其方式与上文所述完全相同。
 - 使用助手脚本或者在 shell 中执行 `dotnet /path/to/ArchiSteamFarm.dll` 启动 ASF。
 
-ASF 的 Generic 包没有包含任何特定系统的可执行文件，这也是它被称为 `generic` 的原因——它是与平台无关的产物，可以在任何地方运行。
+ASF 的 Generic 包没有包含任何特定系统的可执行文件，这也是它被称为 `generic` 的原因——它是与平台无关的产物，可以在任何地方运行，所以这里不存在 `exe` 文件。
 
 这也是我们将助手脚本（用于 Windows 的 `ArchiSteamFarm.cmd` 和用于 Linux/macOS 的 `ArchiSteamFarm.sh`）与 `ArchiSteamFarm.dll` 二进制文件打包到同一个位置的原因。 如果您不想手动执行 `dotnet` 命令，就可以使用这些助手脚本。
 

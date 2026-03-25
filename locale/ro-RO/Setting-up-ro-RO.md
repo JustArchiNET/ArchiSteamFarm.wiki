@@ -254,7 +254,7 @@ Cu pași suplimentari:
 - **[Configurați ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, în exact același mod ca cel descris mai sus.
 - Lansați ASF fie folosind un script ajutător, fie executând `dotnet/path/to/ArchiSteamFarm.dll` manual din coșul dvs. preferat.
 
-Varianta generică a ASF nu are binar specific mașinii, după tot ce se numeşte `generic` pentru un motiv - este o construcţie de platform-agnostic care poate funcţiona peste tot.
+Varianta generică a ASF nu are binar specific mașinii, după tot ce se numeşte `generic` pentru un motiv - este o construcţie de platform-agnostic care poate funcţiona peste tot, așa că nu te aștepta la fișierul `exe` acolo.
 
 Acesta este motivul pentru care l-am împachetat cu scripturi ajutătoare (cum ar fi `ArchiSteamFarm.cmd` pentru Windows și `ArchiSteamFarm. h` pentru Linux/macOS), care sunt situate lângă `ArchiSteamFarm.dll` binar. Le puteți folosi dacă nu doriți să executați comanda `dotnet` manual.
 

@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-无论您选择哪种格式，ASF 都将在机器人启动时或者运行时导入您的 `keys` 文件。 在成功解析并忽略所有无效项后，所有正确识别的游戏将会被添加到后台队列，`BotName.keys` 文件将被自动从 `config` 文件夹移除。 如果发现任何无效的行，它们将被写入 `BotName.keys.invalide` 文件，如果你想要纠正它们并再次导入。
+无论您选择哪种格式，ASF 都将在机器人启动时或者运行时导入您的 `keys` 文件。 在成功解析并忽略所有无效项后，所有正确识别的游戏将会被添加到后台队列，`BotName.keys` 文件将被自动从 `config` 文件夹移除。 如果发现任何无效行，它们将被写入 `BotName.keys.invalid` 文件，您可以修正并重新导入。
 
 ### IPC
 

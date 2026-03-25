@@ -255,7 +255,7 @@ Met extra stappen:
 - **[Configureer ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, op precies dezelfde manier als hierboven beschreven.
 - Start ASF door een helper script te gebruiken of `dotnet /path/to/ArchiSteamFarm.dll` handmatig uit te voeren vanuit je favoriete shell.
 
-Algemene variant van ASF heeft geen binaire machines, tenslotte heet het `generieke` voor een reden - het is platform-agnostische build die overal kan werken.
+Algemene variant van ASF heeft geen binaire machines, want het heet `generieke` voor een reden - het is platform-agnostisch bouwwerk dat overal kan werken, verwacht dus geen `exe` bestand daar.
 
 Dit is waarom we het hebben gebundeld met helperscripts (zoals `ArchiSteamFarm.cmd` voor Windows en `ArchiSteamFarm. h` voor Linux/macOS), welke zich naast `ArchiSteamFarm.dll` binary bevinden. Je kan deze gebruiken als je geen `dotnet` commando handmatig wilt uitvoeren.
 

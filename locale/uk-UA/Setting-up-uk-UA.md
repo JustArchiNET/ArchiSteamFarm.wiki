@@ -255,7 +255,7 @@ However, keep in mind that generic setup comes with a twist - **you** are in cha
 - **[Налаштувати ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**, точно так само, як описано вище.
 - Запустити ASF або за використавши допоміжний скрипт, або виконавши команду `dotnet /path/to/ArchiSteamFarm.dll` вручну з вашої улюбленої консолі.
 
-Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere.
+Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere, so don't expect `exe` file there.
 
 Ось чому ми об'єднали його за допомогою допоміжних скриптів (наприклад, `ArchiSteamFarm.cmd` для Windows та `ArchiSteamFarm. h` для Linux/macOS), які розташовані поруч з двійковим файлом `ArchiSteamFarm.dll`. Ви можете використовувати їх, якщо ви не хочете виконувати команду `dotnet` вручну.
 
