@@ -228,9 +228,9 @@ TEH EXAMPLE ABOOV WILL GENERATE `logs/chat/0-0-76561198069026042.txt` FILE WHEN 
 
 OV COURSE DIS AR TEH JUS WERKIN EXAMPLE WIF FEW NICE LAYOUT TRICKZ SHOWD IN PRACTICAL MANNR. U CAN FURTHR EXPAND DIS IDEA 2 UR OWN NEEDZ, SUCH AS EXTRA FILTERIN, CUSTOM ORDR, PERSONAL LAYOUT, RECORDIN ONLY RECEIVD MESAGEZ AN SO ON.
 
-### Another example
+### ANOTHR EXAMPLE
 
-This one uses `SteamTarget` in order to send a message to the main bot's steamID (`76561198006963719`) when bot named `archi` receives a donation trade. Requires another bot in the process (since you can't send messages to yourself).
+DIS WAN USEZ `SteamTarget` IN ORDR 2 SEND MESAGE 2 TEH MAIN BOTS STEAMID (`76561198006963719`) WHEN BOT NAMD `archi` RECEIVEZ DONASHUN TRADE. REQUIREZ ANOTHR BOT IN DA PROCES (SINCE U CANT SEND MESAGEZ 2 YOURSELF).
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
