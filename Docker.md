@@ -42,7 +42,7 @@ Generic build of ASF that points to the fixed ASF version matching the tag. In c
 
 ## Which tag is the best for me?
 
-That depends on what you're looking for. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. However, this is not necessarily how docker should be used - normally you're expect to rebuild your containers and not run them forever, and in this case you should consider `stable` or `released` tag. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
+That depends on what you're looking for. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. However, this is not necessarily how docker should be used - normally you're expected to rebuild your containers and not run them forever, and in this case you should consider `stable` or `released` tag, which follow docker guidelines. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
 
 We generally discourage trying `main` builds, as those are here for us to mark current state of ASF project. Nothing guarantees that such state will work properly, but of course you're more than welcome to give them a try if you're interested in ASF development.
 
