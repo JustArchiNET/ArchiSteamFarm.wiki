@@ -10,34 +10,39 @@ L'esecuzione di ASF nel contenitore Docker di solito comporta **diversi nuovi pr
 
 ## Tag
 
-ASF è disponibile attraverso 4 tipi principali di tag **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF è disponibile attraverso diversi tipi di tag **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `principale`
 
-Questo tag punta sempre all'ASF costruito dall'ultimo commit nella filiale `main` , che funziona come afferrare l'ultimo artefatto direttamente dalla nostra pipeline **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. In genere si dovrebbe evitare questo tag, in quanto è il più alto livello di software bugged dedicato a sviluppatori e utenti avanzati per scopi di sviluppo. L'immagine viene aggiornata con ogni commit nel ramo `main` di GitHub, quindi ci si può aspettare molto spesso aggiornamenti (e roba rotta). E 'qui per noi di segnare lo stato attuale del progetto ASF, che non è necessariamente garantito per essere stabile o testato, proprio come sottolineato nel nostro ciclo di rilascio. Questo tag non deve essere utilizzato in nessun ambiente di produzione.
+Generic build of ASF that is built from the very latest commit in `main` branch, che funziona come afferrare l'ultimo artefatto direttamente dalla nostra pipeline **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. È il più alto livello di software bugged dedicato a sviluppatori e utenti avanzati per scopi di sviluppo. L'immagine viene aggiornata con ogni commit nel ramo `main` di GitHub, quindi ci si può aspettare molto spesso cambiamenti (e roba rotta). È qui per segnare lo stato attuale del progetto ASF, che non è necessariamente garantito per essere stabile o testato, proprio come sottolineato nel nostro ciclo di rilascio. **Questo tag non dovrebbe essere utilizzato in nessun ambiente di produzione**. Utile per verificare se un particolare commit ha risolto il problema che stai incontrando, senza aspettare nemmeno una pre-release con quel commit.
 
 
 ### `rilasciato`
 
-Molto simile a quanto sopra, questo tag punta sempre all'ultima versione **[rilasciata](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, incluse le pre-release. Rispetto al tag `` principale, questa immagine viene aggiornata ogni volta che viene premuto un nuovo tag GitHub. Dedicato agli utenti avanzati/di potenza che amano vivere sul bordo di ciò che può essere considerato stabile e fresco allo stesso tempo. Questo è quello che ti consigliamo se non vuoi usare il tag `più recente`. In pratica, funziona come il tag di rotolamento che indica il più recente rilascio `A.B.C.D` al momento della tiratura. Si prega di notare che l'utilizzo di questo tag è uguale all'utilizzo delle nostre pre-release **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Generic build of ASF that always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Rispetto al tag `` principale, l'immagine qui viene aggiornata ogni volta che viene premuto un nuovo tag GitHub. Dedicato agli utenti avanzati/di potenza che amano vivere sul bordo di ciò che può essere considerato stabile e fresco allo stesso tempo. In pratica, funziona come il tag di rotolamento che indica il più recente rilascio `A.B.C.D` al momento della tiratura. Si prega di notare che l'utilizzo di questo tag è uguale all'utilizzo delle nostre pre-release **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabile`
+
+Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** version ASF. Rispetto al tag `rilasciato` , l'immagine qui viene aggiornata una volta disponibile la nuova versione stabile di ASF. Consigliato per le persone che sono alla ricerca di una variante stabile del tag `rilasciato` menzionato sopra.
 
 ### `più recente`
 
-Questo tag in confronto ad altri, è l'unica che include la funzione di aggiornamenti automatici di ASF e punta all'ultima versione di ASF **[stabile](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. L'obiettivo di questo tag è quello di fornire un sane contenitore Docker predefinito che è in grado di eseguire auto-aggiornamento, OS specifico build di ASF. Per questo motivo, l'immagine non deve essere aggiornata il più spesso possibile, la versione ASF inclusa sarà sempre in grado di aggiornarsi se necessario. Naturalmente, `UpdatePeriod` può essere disattivato in modo sicuro (impostato su `0`), ma in questo caso si dovrebbe probabilmente utilizzare congelato `A. .C.D` invece rilascio. Allo stesso modo, puoi modificare il tag `UpdateChannel` predefinito per rendere invece l'aggiornamento automatico `rilasciato`.
+Compilazione specifica dell'OS-di ASF che punta sempre all'ultima versione di ASF **[stabile](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. Rispetto ad altri, questo è il solo tag **** che include gli aggiornamenti automatici di ASF. L'obiettivo di questo tag è quello di fornire un sane contenitore Docker predefinito che è in grado di eseguire auto-aggiornamento, OS specifico build di ASF. Per questo motivo, l'immagine non deve essere aggiornata il più spesso possibile, la versione ASF inclusa sarà sempre in grado di aggiornarsi se necessario.
+
+Naturalmente, `UpdatePeriod` può essere disattivato in modo sicuro (impostato su `0`), ma in questo caso si dovrebbe probabilmente utilizzare il rilascio `stabile` invece. Allo stesso modo, è possibile modificare il default `UpdateChannel` al fine di tenere traccia delle pre-release se si desidera.
 
 A causa del fatto che l'immagine `ultima` viene fornito con la capacità di aggiornamenti automatici, include il sistema operativo nudo con la versione ASF `linux` specifica per OS, contrariamente a tutti gli altri tag che includono il sistema operativo con. ET runtime e versione `generica` ASF. Questo perché la versione più recente (aggiornata) di ASF potrebbe anche richiedere un runtime più recente di quello con cui l'immagine potrebbe essere costruita, che altrimenti richiederebbe di ricostruire l'immagine da zero, annullando il caso di utilizzo previsto.
 
 ### `A.B.C.D`
 
-Rispetto ai tag di cui sopra, questo tag è completamente congelato, il che significa che l'immagine non verrà aggiornata una volta pubblicata. Questo funziona come le nostre versioni GitHub che non vengono mai toccate dopo il rilascio iniziale, che ti garantisce un ambiente stabile e congelato. In genere dovresti usare questo tag quando vuoi usare una versione specifica di ASF e non vuoi usare alcun tipo di aggiornamenti automatici (e. . quelli offerti in `ultimo tag`.
+Generic build of ASF that points to the fixed ASF version matching the tag. Rispetto ai tag di cui sopra, questo tag è completamente congelato, il che significa che l'immagine qui non verrà aggiornata una volta pubblicata. Questo funziona come le nostre versioni GitHub che non vengono mai toccate dopo il rilascio iniziale, che ti garantisce un ambiente stabile e congelato. In genere si dovrebbe utilizzare questo tag quando si desidera utilizzare qualche rilascio specifico di ASF e aspettarsi un risultato deterministico della build (e. . manipolare le versioni di ASF voi stessi).
 
 ---
 
 ## Quale tag è il migliore per me?
 
-Dipende da quello che stai cercando. Per la maggior parte degli utenti, il tag `più recente` dovrebbe essere il migliore, in quanto offre esattamente ciò che fa il desktop ASF, solo in apposito contenitore Docker come servizio. Le persone che stanno ricostruendo le loro immagini abbastanza spesso e preferirebbero invece il pieno controllo con la versione ASF legata al rilascio dato sono benvenuti usare il tag `rilasciato`. Se invece vuoi usare una versione specifica di ASF congelata che non cambierà mai senza la tua chiara intenzione, `A. Le versioni .C.D` sono disponibili per te come pietre miliari ASF fisse che puoi sempre tornare indietro.
+Dipende da quello che stai cercando. Per la maggior parte degli utenti, il tag `più recente` dovrebbe essere il migliore, in quanto offre esattamente ciò che fa il desktop ASF, solo in apposito contenitore Docker come servizio. Tuttavia, questo non è necessariamente come docker dovrebbe essere utilizzato - normalmente si prevede di ricostruire i contenitori e non eseguirli per sempre, e in questo caso dovresti considerare il tag `stable` o `rilasciato` , che seguono le linee guida del docker. Infine, se invece vuoi eseguire qualche versione fissa di ASF, le versioni naturalmente `A.B.C.D` sono quelle che stai cercando.
 
 Generalmente scoraggiamo le build `main` , poiché sono qui per noi per segnare lo stato attuale del progetto ASF. Nulla garantisce che tale Stato funzioni correttamente, ma naturalmente siete più che benvenuti a dare loro una prova se siete interessati allo sviluppo di ASF.
 

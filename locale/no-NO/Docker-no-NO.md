@@ -10,34 +10,39 @@ Det er viktig å være oppmerksom på at å kjøre ASF i Docker container er ans
 
 ## Tagger
 
-ASF er tilgjengelig med 4 hovedtyper av **[tagger](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF er tilgjengelig på flere typer **[tagger](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `hoveddel`
 
-Denne taggen peker alltid på ASF fra siste commit i `hovedgrenen,` som fungerer som grabbbing av siste forekomst direkte fra **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** rørledning. Vanligvis bør du unngå denne taggen ettersom det er det høyeste nivået av feil programvare som er dedikert til utviklere og avanserte brukere av utviklingsformål. Bildet oppdateres med hver utførelse i `hoved` GitHub grenen, derfor kan du forvente svært ofte oppdateringer (og at ting er ødelagt). Her er det her å markere gjeldende status for ASF-prosjekt. som ikke nødvendigvis garanteres å være stabil eller målt, akkurat som påpekt i frigjøringssyklusen. Denne taggen bør ikke brukes i noen produksjonsmiljø.
+Generisk bygg av ASF som er bygget av siste commit i `hovedgrenen,` som fungerer som grabbbing av siste forekomst direkte fra **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** rørledning. Det er det høyeste nivået av programmer med feilsøking som jobber med utviklere og avanserte brukere for utviklingsformål. Bildet oppdateres med hver utførelse i `hoved` GitHub grenen, derfor kan du forvente at svært ofte endrer seg (og at ting er ødelagt). Det er her å markere gjeldende status for ASF-prosjektet, som ikke nødvendigvis garanteres å være stabil eller målt, akkurat som påpekt i frigjøringssyklusen. **This tag should not be used in any production environment**. Nyttig for verifisering av om det du møter en bestemt oppgave, har utfylt problemet, uten å vente selv på en forhåndslansering med det utførte.
 
 
 ### `frigjort`
 
-Veldig lik det som er nevnt ovenfor, peker denne taggen alltid til den nyeste **[utgitt](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-versjonen, inkludert forhånds-utgivelser. Sammenlignet med `hoved-` -tagg, blir dette bildet oppdatert hver gang en ny GitHub tagg blir trykket. Dedikert til fremskredne/strømbrukere som elsker å leve på kanten av det som kan anses som stabil og fersk samtidig. Dette er hva vi vil anbefale hvis du ikke ønsker å bruke `siste` -tag. I praksis fungerer det som som rullende stikkord som peker til nyeste `A.B.C.D` slippes på tidspunktet for trekking. Vær oppmerksom på at bruk av denne taggen er lik ved hjelp av vår **[forhåndslansering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Generisk bygg av ASF som alltid peker til det nyeste **[utgitt](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF versjon, inkludert forhåndsutgivelser. Sammenlignet med `hoved` -tagg, blir en ny GitHub-tag oppdatert hver gang. Dedikert til fremskredne/strømbrukere som elsker å leve på kanten av det som kan anses som stabil og fersk samtidig. I praksis fungerer det som som rullende stikkord som peker til nyeste `A.B.C.D` slippes på tidspunktet for trekking. Vær oppmerksom på at bruk av denne taggen er lik ved hjelp av vår **[forhåndslansering](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabil`
+
+Generisk bygg av ASF som alltid peker til den nyeste **[stabile](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versjonen. Compared to `released` tag, image here is being updated once new stable version of ASF is made available. Anbefalt for personer som leter etter stabil variant av `utgitt` som er nevnt ovenfor.
 
 ### `siste`
 
-Denne taggen sammenligner med andre, er den eneste som inkluderer ASF auto-oppdatering-funksjonen og peker til den nyeste **[stabil](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versjon. Målet med denne taggen er å gi en sane standard Docker-beholder som er i stand til å kjøre selvoppdatering, OS-spesifikk versjon av ASF. På grunn av det må ikke bildet oppdateres så ofte som mulig. Som inkludert ASF-versjon vil alltid være i stand til å oppdatere seg selv hvis nødvendig. Selvsagt kan `UpdatePeriod` være slått av (satt til `0`), men i dette tilfelle bør du antakelig bruke frosset `A. .C.D` frigjøring i stedet. På samme måte kan du endre standard `UpdateChannel` for å lage automatisk oppdatering `utgitt` tagg.
+OS-spesifikt bygg av ASF som alltid peker til siste **[stabil](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF-versjon. Sammenlignet med andre, er dette **eneste tagg** som inkluderer ASF auto-oppdateringer. Målet med denne taggen er å gi en sane standard Docker-beholder som er i stand til å kjøre selvoppdatering, OS-spesifikk versjon av ASF. På grunn av det må ikke bildet oppdateres så ofte som mulig. Som inkludert ASF-versjon vil alltid være i stand til å oppdatere seg selv hvis nødvendig.
+
+Selvsagt kan `UpdatePeriod` være slått av (satt til `0`), men i dette tilfellet bør du antakelig bruke `stabil` utgivelse i stedet. På samme måte kan du endre standard `UpdateChannel` for å spore forhåndsliseringer i stedet hvis du ønsker det.
 
 På grunn av det faktum at det `nyeste` bildet gir mulighet for auto-oppdateringer, det inkluderer bare OS med OS-spesifikk `linux` ASF-versjon, i motsetning til alle andre tagger som inkluderer OS med . ET kjøretid og `generisk` ASF versjon. Dette fordi nyere (oppdatert) ASF-versjon kanskje også krever nyere kjøretid enn den som bildet muligens kan bygges med, Ellers ville det være nødvendig å bygge om bildet fra bunnen av, og lukke det planlagte brukstilfellet.
 
 ### `A.B.C.D`
 
-Sammenlignet med ovenstående emneord er denne taggen blitt fullstendig frosset, noe som betyr at bildet ikke vil bli oppdatert når det er publisert. Dette fungerer som ligner på våre GitHub-utgivelser som aldri blir berørt etter den første utgivelsen, og som garanterer deg stabilt og frosset miljø. Vanligvis bør du bruke denne taggen når du vil bruke en bestemt ASF-utgivelse, og du vil ikke bruke noen typer auto-oppdateringer (e. . de tilbyr i `siste` tag).
+Generisk bygg av ASF som peker mot den faste ASF-versjonen som samsvarer med taggen. Sammenlignet med ovenstående emneord er denne taggen frosset, noe som betyr at bildet her ikke vil bli oppdatert når det er publisert. Dette fungerer som ligner på våre GitHub-utgivelser som aldri blir berørt etter den første utgivelsen, og som garanterer deg stabilt og frosset miljø. Du bør vanligvis bruke denne taggen når du ønsker å bruke en bestemt ASF-utgivelse og forvente bestemte resultater av byggverket (e. . Tallerken ASF-versjoner selv i stedet).
 
 ---
 
 ## Hvilken tagg er best for meg?
 
-Det kommer an på det du leter etter. For flertallet av brukere, `nyeste` bør være det beste fordi det tilbyr nøyaktig hva desktop ASF gjør, bare i spesiell Docker-beholder som en tjeneste. Personer som gjenoppbygger bildene sine ganske ofte og som i stedet foretrekker full kontroll med ASF-versjon knyttet til en gitt utgivelse, er velkomne til å bruke `utgitt` -taggen. Hvis du i stedet ønsker å bruke en spesifikk frossen ASF-versjon som aldri vil forandre seg uten din klare intensjon, `A. .C.D` utgivelser er tilgjengelig for deg som faste ASF-milepæler du alltid kan gå tilbake til.
+Det kommer an på det du leter etter. For flertallet av brukere, `nyeste` bør være det beste fordi det tilbyr nøyaktig hva desktop ASF gjør, bare i spesiell Docker-beholder som en tjeneste. Dette er imidlertid ikke nødvendigvis hvordan en dokker skal brukes – som regel er du forventet å gjenoppbygge beholderene og ikke kjøre dem til evig tid, og i dette tilfellet bør du vurdere `stabil` eller `utgitt` -tag, som følger retningslinjene for docker Hvis du vil kjøre noen faste ASF-versjoner i stedet, så naturlig `A.B.C.D` utgivelser er det du leter etter.
 
 Vi ønsker generelt å unngå å prøve `hovedbygg` , som det er her for å markere gjeldende tilstand i ASF-prosjektet. Ingenting garanterer for at slik stat vil fungere ordentlig, men du er selvfølgelig mer enn velkommen til å gi dem et forsøk hvis du er interessert i ASF-utvikling.
 

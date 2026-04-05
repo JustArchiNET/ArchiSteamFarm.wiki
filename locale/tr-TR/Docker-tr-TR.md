@@ -10,34 +10,39 @@ ASF'yi bir Docker konteynerinde çalıştırmak genellikle yüzleşmeniz ve kend
 
 ## Etiketler (Tags)
 
-ASF, 4 ana **[etiket](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** türü aracılığıyla kullanılabilir:
+ASF is available through several types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `main`
 
-Bu etiket her zaman `main` branch'indeki en son commit'ten derlenen ASF'yi işaret eder. Bu, en son derleme çıktısını doğrudan **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** (Sürekli Entegrasyon) hattımızdan almakla aynı anlama gelir. Genellikle bu etiketten kaçınmalısınız, çünkü bu, geliştirme amaçları için geliştiricilere ve ileri düzey kullanıcılara adanmış, en yüksek seviyede hatalı olabilecek bir yazılımdır. Bu imaj, `main` GitHub branch'ine yapılan her commit ile güncellenir, bu nedenle çok sık güncelleme (ve bazı şeylerin bozulmasını) bekleyebilirsiniz. Bu etiket, sürüm döngümüzde de belirtildiği gibi, kararlı veya test edilmiş olması garanti edilmeyen ASF projesinin mevcut durumunu işaretlemek için buradadır. Bu etiket hiçbir üretim ortamında kullanılmamalıdır.
+Generic build of ASF that is built from the very latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. It's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often changes (and stuff being broken). It's here to mark current state of the ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. **This tag should not be used in any production environment**. Useful for verification whether particular commit fixed the issue you're encountering, without waiting even for a pre-release with that commit.
 
 
 ### `released`
 
-Yukarıdakine çok benzer şekilde, bu etiket her zaman en son **[yayınlanmış](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF sürümüne işaret eder (ön sürümler dahil). `main` etiketine kıyasla, bu imaj her yeni GitHub etiketi gönderildiğinde güncellenir. Hem kararlı hem de en güncel olmanın sınırlarında yaşamayı seven ileri düzey/güçlü kullanıcılara adanmıştır. `latest` etiketini kullanmak istemiyorsanız tavsiye edeceğimiz etiket budur. Pratikte bu, imajı çektiğiniz anda en son `A.B.C.D` sürümüne işaret eden değişken bir etiket gibi çalışır. Lütfen bu etiketi kullanmanın, bizim **[ön sürümlerimizi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-tr-TR)** kullanmakla eşdeğer olduğunu unutmayın.
+Generic build of ASF that always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. Hem kararlı hem de en güncel olmanın sınırlarında yaşamayı seven ileri düzey/güçlü kullanıcılara adanmıştır. Pratikte bu, imajı çektiğiniz anda en son `A.B.C.D` sürümüne işaret eden değişken bir etiket gibi çalışır. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `kararlı`
+
+Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Compared to `released` tag, image here is being updated once new stable version of ASF is made available. Recommended for people that are looking for stable variant of `released` tag mentioned above.
 
 ### `latest`
 
-Diğerleriyle karşılaştırıldığında bu etiket, ASF'nin otomatik güncelleme özelliğini içeren ve en son **[kararlı (stable)](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF sürümüne işaret eden tek etikettir. Bu etiketin amacı, kendini güncelleyebilen, işletim sistemine özgü bir ASF sürümünü çalıştırabilen, mantıklı bir varsayılan Docker konteyneri sağlamaktır. Bu nedenle, içerdiği ASF sürümü gerektiğinde her zaman kendini güncelleyebileceği için imajın mümkün olduğunca sık güncellenmesi gerekmez. Elbette, `UpdatePeriod` güvenle kapatılabilir (`0` olarak ayarlanabilir), ancak bu durumda muhtemelen bunun yerine dondurulmuş bir `A.B.C.D` sürümü kullanmalısınız. Benzer şekilde, otomatik güncellemeyi `released` etiketine yönlendirmek için varsayılan `UpdateChannel` ayarını değiştirebilirsiniz.
+OS-specific build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. In comparison with others, this is the **only tag** that includes ASF auto-updates. Bu etiketin amacı, kendini güncelleyebilen, işletim sistemine özgü bir ASF sürümünü çalıştırabilen, mantıklı bir varsayılan Docker konteyneri sağlamaktır. Bu nedenle, içerdiği ASF sürümü gerektiğinde her zaman kendini güncelleyebileceği için imajın mümkün olduğunca sık güncellenmesi gerekmez.
+
+Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use `stable` release instead. Likewise, you can modify default `UpdateChannel` in order to track pre-releases instead if you'd like to.
 
 `latest` imajı otomatik güncelleme yeteneğiyle geldiğinden, diğer tüm etiketlerin aksine (ki onlar .NET çalışma zamanı ve `generic` ASF sürümü içerir), bu imaj yalnızca temel bir işletim sistemi ve ona özgü `linux` ASF sürümünü içerir. Bunun nedeni, daha yeni (güncellenmiş) bir ASF sürümünün, imajın oluşturulduğu çalışma zamanından daha yeni bir çalışma zamanı gerektirebilmesidir. Aksi takdirde, imajın sıfırdan yeniden oluşturulması gerekir ki bu da planlanan kullanım amacını boşa çıkarır.
 
 ### `A.B.C.D`
 
-Yukarıdaki etiketlerle karşılaştırıldığında, bu etiket tamamen dondurulmuştur, yani imaj yayınlandıktan sonra bir daha güncellenmez. Bu, ilk yayınlandıktan sonra asla dokunulmayan GitHub sürümlerimize benzer şekilde çalışır ve size kararlı ve değişmez bir ortam garanti eder. Genellikle bu etiketi, belirli bir ASF sürümünü kullanmak istediğinizde ve herhangi bir otomatik güncelleme istemediğinizde (örneğin `latest` etiketinde sunulanlar gibi) kullanmalısınız.
+Generic build of ASF that points to the fixed ASF version matching the tag. In comparison with above tags, this tag is completely frozen, which means that the image here won't be updated once published. Bu, ilk yayınlandıktan sonra asla dokunulmayan GitHub sürümlerimize benzer şekilde çalışır ve size kararlı ve değişmez bir ortam garanti eder. Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. manging ASF versions yourself instead).
 
 ---
 
 ## Hangi etiket benim için en iyisi?
 
-Bu, ne aradığınıza bağlıdır. Kullanıcıların çoğunluğu için `latest` etiketi en iyisi olmalıdır, çünkü masaüstü ASF'nin sunduğu özelliklerin aynısını, yalnızca özel bir Docker konteyneri içinde bir servis olarak sunar. İmajlarını sık sık yeniden oluşturan ve belirli bir sürüme bağlı bir ASF versiyonu ile tam kontrolü tercih eden kişiler `released` etiketini kullanabilirler. Eğer sizin açık bir niyetiniz olmadan asla değişmeyecek, dondurulmuş belirli bir ASF sürümünü kullanmak isterseniz, `A.B.C.D` sürümleri her zaman geri dönebileceğiniz sabit ASF kilometre taşları olarak mevcuttur.
+Bu, ne aradığınıza bağlıdır. Kullanıcıların çoğunluğu için `latest` etiketi en iyisi olmalıdır, çünkü masaüstü ASF'nin sunduğu özelliklerin aynısını, yalnızca özel bir Docker konteyneri içinde bir servis olarak sunar. However, this is not necessarily how docker should be used - normally you're expected to rebuild your containers and not run them forever, and in this case you should consider `stable` or `released` tag, which follow docker guidelines. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
 
 Genel olarak `main` sürümlerini denemenizi önermiyoruz, çünkü bunlar ASF projesinin mevcut durumunu işaretlemek için buradadır. Böyle bir durumun düzgün çalışacağını hiçbir şey garanti etmez, ancak ASF geliştirmesiyle ilgileniyorsanız elbette denemekten çekinmeyin.
 

@@ -10,34 +10,39 @@ Running ASF in Docker container usually involves **several new problems and issu
 
 ## Znaczniki
 
-ASF jest dostępny przez 4 główne typy **[tagi](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF jest dostępny za pomocą kilku typów tagów **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `główny`
 
-This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Zazwyczaj powinieneś unikać tego tagu, ponieważ jest to najwyższy poziom błędnego oprogramowania dedykowanego programistom i zaawansowanym użytkownikom do celów rozwojowych. Obraz jest aktualizowany z każdym zatwierdzeniem w gałęzi `main` GitHub, dlatego można bardzo często oczekiwać aktualizacji (i uszkodzeń). To dla nas znaczy aktualny stan projektu ASF, który niekoniecznie musi być stabilny lub przetestowany, tak jak wskazano w naszym cyklu uwalniania. Ten tag nie powinien być używany w żadnym środowisku produkcyjnym.
+Generic build of ASF that is built from the very latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Jest to najwyższy poziom błędnego oprogramowania dedykowanego programistom i zaawansowanym użytkownikom do celów rozwojowych. Obraz jest aktualizowany z każdym zatwierdzeniem w gałęzi `main` GitHub, w związku z tym można oczekiwać bardzo częstych zmian (załamania rzeczy). Jest tutaj, aby oznaczyć aktualny stan projektu ASF, który niekoniecznie musi być stabilny lub przetestowany, tak jak wskazano w naszym cyklu uwalniania. **Ten tag nie powinien być używany w żadnym środowisku produkcyjnym**. Przydatne do weryfikacji, czy konkretny commit naprawił problem, z którym się spotkasz, nie czekając nawet na wstępne wydanie z tym zatwierdzeniem.
 
 
 ### `wydany`
 
-Bardzo podobna do powyższego, tag ten zawsze wskazuje na najnowszą wersję **[wydaną](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, w tym przed wydaniem. W porównaniu z tagiem `main` ten obraz jest aktualizowany za każdym razem, gdy nowy tag GitHub jest naciśnięty. Dedykowany dla zaawansowanych/zasilanych, którzy uwielbiają żyć na krawędzi tego, co można uznać za stabilne i świeże w tym samym czasie. To jest to, co polecamy jeśli nie chcesz używać tagu `najnowszego`. W praktyce działa to samo co znacznik kroczący wskazujący na najnowsze wydanie `A.B.C.D` w momencie ciągnięcia. Pamiętaj, że użycie tego tagu jest takie samo jak używanie naszego **[przed wydaniem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Ogólna konstrukcja ASF, która zawsze wskazuje na najnowszą wersję **[wydaną](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, w tym przed wydaniem. W porównaniu z tagiem `main` obraz jest aktualizowany za każdym razem, gdy nowy tag GitHub jest wciśnięty. Dedykowany dla zaawansowanych/zasilanych, którzy uwielbiają żyć na krawędzi tego, co można uznać za stabilne i świeże w tym samym czasie. W praktyce działa to samo co znacznik kroczący wskazujący na najnowsze wydanie `A.B.C.D` w momencie ciągnięcia. Pamiętaj, że użycie tego tagu jest takie samo jak używanie naszego **[przed wydaniem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabilna`
+
+Ogólna konstrukcja ASF, która zawsze wskazuje na najnowszą wersję **[stabilną](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. W porównaniu z tagiem `wydanym` obraz jest aktualizowany po udostępnieniu nowej stabilnej wersji ASF. Zalecane dla osób, które szukają stabilnego wariantu `wydanego wyżej`.
 
 ### `najnowsza`
 
-Ten tag w porównaniu z innymi, jest jedynym, który zawiera funkcję automatycznego aktualizowania ASF i wskazuje na najnowszą wersję **[stabilną](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. Celem tego tagu jest zapewnienie domyślnego kontenerowego węzła, który jest zdolny do samodzielnej aktualizacji, specyficznej dla OS-a budowy ASF. Z tego względu obraz nie musi być aktualizowany tak często, jak to możliwe, wersja ASF będzie zawsze w stanie dokonać aktualizacji, jeśli zajdzie taka potrzeba. Oczywiście `UpdatePeriod` można bezpiecznie wyłączyć (ustaw `0`), ale w takim przypadku należy prawdopodobnie użyć zamrożonego `A. Zamiast tego wydaj .C.D`. Podobnie możesz modyfikować domyślny `Aktualizacja Kanału` , aby zamiast tego automatyczne aktualizowanie `wydało`.
+Konstrukcja ASF, która zawsze wskazuje na najnowszą wersję **[stabilną](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. In comparison with others, this is the **only tag** that includes ASF auto-updates. Celem tego tagu jest zapewnienie domyślnego kontenerowego węzła, który jest zdolny do samodzielnej aktualizacji, specyficznej dla OS-a budowy ASF. Z tego względu obraz nie musi być aktualizowany tak często, jak to możliwe, wersja ASF będzie zawsze w stanie dokonać aktualizacji, jeśli zajdzie taka potrzeba.
+
+Oczywiście `UpdatePeriod` można bezpiecznie wyłączyć (ustaw `0`), ale w tym przypadku prawdopodobnie powinieneś użyć wersji `stabilnej`. Podobnie możesz modyfikować domyślne `Aktualizacja Kanału` w celu śledzenia prewydania jeśli chcesz.
 
 Ze względu na fakt, że obraz `najnowszy` ma możliwość automatycznej aktualizacji, zawiera niepoprawny system operacyjny w wersji `linux` ASF, w przeciwieństwie do wszystkich innych tagów, które zawierają system operacyjny z . ET runtime and `general` ASF. Dzieje się tak, ponieważ nowsza (zaktualizowana) wersja ASF może również wymagać nowszej wersji niż ta, z którą obraz mógłby być zbudowany, które w przeciwnym razie wymagałyby odtworzenia obrazu od zera, co zniwelowałoby planowane zastosowanie.
 
 ### `A.B.C.D`
 
-W porównaniu z powyższymi tagami, ten tag jest całkowicie zamrożony, co oznacza, że obraz nie zostanie zaktualizowany po opublikowaniu. Działa to podobnie do naszych wydań GitHub, które nigdy nie są dotykane po wydaniu początkowym, co gwarantuje ci stabilne i mrożone środowisko. Zazwyczaj powinieneś użyć tego tagu, gdy chcesz użyć konkretnej wersji ASF i nie chcesz używać żadnego rodzaju auto-aktualizacji (e. . oferowane w tagu `najnowszego`).
+Ogólna kompilacja ASF, która wskazuje na stałą wersję ASF pasującą do tagu. W porównaniu z powyższymi tagami, ten tag jest całkowicie zamrożony, co oznacza, że obraz tutaj nie zostanie zaktualizowany po opublikowaniu. Działa to podobnie do naszych wydań GitHub, które nigdy nie są dotykane po wydaniu początkowym, co gwarantuje ci stabilne i mrożone środowisko. Zazwyczaj powinieneś użyć tego tagu, gdy chcesz użyć specyficznej wersji ASF i oczekiwać deterministycznych rezultatów budowy (np. . mangowanie samych wersji ASF).
 
 ---
 
 ## Który tag jest dla mnie najlepszy?
 
-To zależy od tego, czego szukasz. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. Osoby, które dość często odbudowują swoje obrazy i zamiast tego wolałyby pełną kontrolę z wersją ASF powiązaną z daną wersją, są mile widziane w tagu `wydanym`. Jeśli zamiast tego chcesz użyć konkretnej zamrożonej wersji ASF, która nigdy nie zmieni się bez Twojego wyraźnego zamiaru, `A. .C.D` wersje są dostępne dla Ciebie jako stałe kamienie milowe ASF, do których zawsze możesz wrócić.
+To zależy od tego, czego szukasz. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. Jednakże niekoniecznie jest to sposób, w jaki należy używać dockera - zwykle oczekuje się, że przebudujesz kontenery i nie uruchamiaj ich na zawsze, i w tym przypadku powinieneś uznać znacznik `stabilny` lub `wydany` za zgodny z wytycznymi dockera. Wreszcie, jeśli chcesz zamiast tego uruchomić pewną stałą wersję ASF, to naturalnie `A.B.C.D` są tym, czego szukasz.
 
 Zwykle zniechęcamy do próby `main` , ponieważ są one dla nas tutaj, aby oznaczyć aktualny stan projektu ASF. Nic nie gwarantuje, że takie państwo będzie działało właściwie, ale oczywiście jesteś bardzo mile widziany, aby spróbować jeśli jesteś zainteresowany rozwojem ASF.
 

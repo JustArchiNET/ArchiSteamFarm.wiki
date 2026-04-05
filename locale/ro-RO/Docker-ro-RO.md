@@ -10,34 +10,39 @@ Rularea ASF în containerul Docker implică de obicei **mai multe probleme noi �
 
 ## Etichete
 
-ASF este disponibil prin 4 tipuri principale de **[tag-uri](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF este disponibil prin mai multe tipuri de **[tag-uri](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `principal`
 
-Această etichetă indică întotdeauna ASF construit din cel mai recent comitere în filiala `principală` , care funcționează la fel ca și captarea ultimului artefact direct din conducta **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. De obicei ar trebui să evitați această etichetă, deoarece este cel mai înalt nivel de software bugged dedicat dezvoltatorilor și utilizatorilor avansați în scopuri de dezvoltare. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). Este aici pentru noi să marcăm starea actuală a proiectului ASF, care nu este neapărat garantată a fi stabilă sau testată, aşa cum s-a subliniat în ciclul nostru de eliberare. Această etichetă nu trebuie utilizată în niciun mediu de producție.
+Construirea generică de ASF care este construită din cea mai recentă comitere în `main` ramură, care funcționează la fel ca și captarea ultimului artefact direct din conducta **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. Este cel mai înalt nivel de software bugged dedicat dezvoltatorilor si utilizatorilor avansati in scopuri de dezvoltare. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often changes (and stuff being broken). Este aici pentru a marca starea actuală a proiectului ASF, care nu este neapărat garantată a fi stabilă sau testată, aşa cum s-a subliniat în ciclul nostru de eliberare. **Această etichetă nu trebuie folosită în niciun mediu de producție**. Util pentru a verifica dacă anumite comiteri au rezolvat problema cu care te loghezi, fără a aștepta nici măcar o pre-lansare cu acel comitet.
 
 
 ### `lansat`
 
-Foarte asemănător cu cele de mai sus, această etichetă indică întotdeauna la cea mai recentă versiune **[lansat](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, inclusiv pre-releases. Comparativ cu eticheta `principală` , această imagine este actualizată de fiecare dată când un nou tag GitHub este apăsat. Dedicat utilizatorilor avansați/de putere cărora le place să trăiască la marginea a ceea ce poate fi considerat stabil și proaspăt în același timp. Asta este ceea ce am recomanda dacă nu vrei să folosești eticheta `ultimul`. În practică, funcționează la fel ca eticheta rulantă care indică cea mai recentă versiune `A.B.C.D` la momentul tragerii. Vă rugăm să reţineţi că utilizarea acestei etichete este egală cu folosirea **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Construirea generică de ASF care indică întotdeauna cea mai recentă versiune **[lansat](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, inclusiv pre-releases. Comparativ cu eticheta `principală` , imaginea de aici este actualizată de fiecare dată când un nou tag GitHub este apăsat. Dedicat utilizatorilor avansați/de putere cărora le place să trăiască la marginea a ceea ce poate fi considerat stabil și proaspăt în același timp. În practică, funcționează la fel ca eticheta rulantă care indică cea mai recentă versiune `A.B.C.D` la momentul tragerii. Vă rugăm să reţineţi că utilizarea acestei etichete este egală cu folosirea **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabil`
+
+Construirea generică de ASF care indică întotdeauna cea mai recentă versiune **[stabil](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. Comparativ cu eticheta `lansat` , imaginea este actualizată de îndată ce o nouă versiune stabilă de ASF este pusă la dispoziție. Recomandat pentru persoanele care caută o variantă stabilă a etichetei `lansat` menționată mai sus.
 
 ### `ultima`
 
-Această etichetă în comparație cu alții, este singurul care include funcția ASF de actualizare automată și indică cea mai recentă **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** versiune ASF. Obiectivul acestei etichete este de a furniza un container standard pentru Docker care este capabil să ruleze auto-actualizare, un build ASF specific OS. Din această cauză, imaginea nu trebuie actualizată cât mai des posibil, versiunea ASF inclusă va putea întotdeauna să se actualizeze, dacă este necesar. Desigur, `UpdatePeriod` poate fi oprit în siguranță (setat la `0`), dar în acest caz ar trebui să utilizaţi probabil `A congelat. Versiunea .C.D` în schimb. Similar, puteţi modifica implicit `UpdateChannel` pentru a face în schimb auto-actualizarea `a etichetei`.
+Construirea ASF specifică OS, care indică întotdeauna cea mai recentă versiune **[stabil](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. In comparison with others, this is the **only tag** that includes ASF auto-updates. Obiectivul acestei etichete este de a furniza un container standard pentru Docker care este capabil să ruleze auto-actualizare, un build ASF specific OS. Din această cauză, imaginea nu trebuie actualizată cât mai des posibil, versiunea ASF inclusă va putea întotdeauna să se actualizeze, dacă este necesar.
+
+Desigur, `UpdatePeriod` poate fi oprit în siguranță (setat la `0`), dar în acest caz ar trebui probabil să utilizați o versiune `stabilă`. La fel, puteți modifica `UpdateChannel` implicit pentru a urmări pre-lansările dacă doriți.
 
 Datorită faptului că imaginea `ultimul` vine cu capacitatea de actualizări automate, include bare OS cu `linux` versiunea ASF, contrar tuturor celorlalte tag-uri care includ OS cu . ET rulează și `versiunea generic` ASF. Acest lucru se datorează faptului că o versiune mai nouă (actualizată) ASF ar putea avea nevoie de o execuție mai nouă decât cea cu care ar putea fi construită imaginea, care, în caz contrar, ar necesita reconstruirea unei imagini de la zero, anulând dosarul de utilizare planificat.
 
 ### `A.B.C.D`
 
-În comparație cu etichetele de mai sus, această etichetă este complet înghețată, ceea ce înseamnă că imaginea nu va fi actualizată odată publicată. Asta funcționează similar cu versiunile noastre GitHub care nu sunt niciodată atinse după versiunea inițială, care vă garantează stabilitatea și mediul înghețat. De obicei ar trebui să utilizați această etichetă atunci când doriți să utilizați o versiune specifică de ASF și nu doriți să utilizați niciun fel de actualizări automate (e. . cele oferite în `cel mai recent` tag.
+Construirea generică de ASF care arată către versiunea fixă ASF care corespunde etichetei. În comparație cu etichetele de mai sus, această etichetă este complet înghețată, ceea ce înseamnă că imaginea de aici nu va fi actualizată odată publicată. Asta funcționează similar cu versiunile noastre GitHub care nu sunt niciodată atinse după versiunea inițială, care vă garantează stabilitatea și mediul înghețat. De obicei ar trebui să utilizați acest tag atunci când doriți să utilizați o versiune ASF specifică și să așteptați la rezultatul deterministic al construcției (e. . în schimb încurcarea versiunilor ASF).
 
 ---
 
 ## Care etichetă este cea mai bună pentru mine?
 
-Asta depinde de ceea ce cauţi. Pentru majoritatea utilizatorilor, tag-ul `cel mai recent` ar trebui să fie cel mai bun pentru că oferă exact ce face desktop ASF, doar într-un container special pentru Docker ca serviciu. Oamenii care își reconstruiesc imaginile destul de des și ar prefera controlul deplin cu versiunea ASF legată de o anumită versiune sunt invitați să folosească eticheta `lansat`. Dacă dorești în schimb să folosești o versiune specifică de ASF înghețată care nu se va schimba niciodată fără intenția ta clară, `A. Versiunile .C.D` sunt disponibile pentru tine ca repere fixe ASF la care te poți întoarce întotdeauna.
+Asta depinde de ceea ce cauţi. Pentru majoritatea utilizatorilor, tag-ul `cel mai recent` ar trebui să fie cel mai bun pentru că oferă exact ce face desktop ASF, doar într-un container special pentru Docker ca serviciu. Totuşi, acesta nu este neapărat modul în care să fie folosit dockerul - în mod normal te aştepţi să reconstruieşti containerele şi nu să le rulezi pentru totdeauna, și în acest caz ar trebui să luați în considerare eticheta `stable` sau `lansat` , care urmează ghidul docker. În cele din urmă, dacă vrei să rulezi niște versiuni ASF fixe, atunci în mod natural `A.B.C.D` versiunile sunt ceea ce cauți.
 
 În general, descurajăm încercarea `principal` construieşte, deoarece acestea sunt aici pentru noi pentru a marca stadiul actual al proiectului ASF. Nimic nu garantează că un astfel de stat va funcţiona în mod corespunzător, dar bineînțeles că ești mai mult decât binevenit să le dai o încercare dacă ești interesat de dezvoltarea ASF.
 

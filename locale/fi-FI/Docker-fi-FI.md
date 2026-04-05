@@ -10,34 +10,39 @@ ASF:n käyttö Docker-kontissa sisältää yleensä **useita uusia ongelmia ja o
 
 ## Tunnisteet
 
-ASF on saatavilla 4 päätyypin **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** kautta:
+ASF on saatavilla useiden **[-tagien](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** kautta:
 
 
 ### `pääasiallinen`
 
-Tämä tagi viittaa aina ASF:ään, joka on rakennettu viimeisimmistä `päähaarasta` joka toimii samoin kuin tartu viimeisin artifakti suoraan meidän **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** putkisto. Tyypillisesti sinun pitäisi välttää tätä, koska se on korkein vikoja ohjelmisto omistettu kehittäjille ja edistyneille käyttäjille kehitystarkoituksiin. Kuvaa päivitetään jokaisen toimituksen yhteydessä `:n päähaarassa` GitHub siksi voit odottaa hyvin usein päivityksiä (ja tavaraa on rikki). Se on täällä meidän merkitä nykytilaa ASF projekti, jonka ei välttämättä ole taattu olevan vakaa tai testattu, aivan kuten meidän vapauttamissyklissämme. Tätä tunnusta ei saa käyttää missään tuotantoympäristössä.
+Yleinen rakenne ASF joka on rakennettu viimeisimmästä sitoumus `päähaara` joka toimii samoin kuin tartu viimeisin artifakti suoraan meidän **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** putkisto. Se on korkein taso bugged ohjelmisto omistettu kehittäjille ja edistyneille käyttäjille kehitystarkoituksiin. Kuvaa päivitetään jokaisen toimituksen yhteydessä `:n päähaarassa` GitHub siksi voit odottaa hyvin usein muutoksia (ja tavaraa on rikki). Se on täällä merkitä nykytilaa ASF projektin, jonka ei välttämättä ole taattu olevan vakaa tai testattu, aivan kuten meidän vapauttamissyklissämme. **Tätä tunnistetta ei saa käyttää missään tuotantoympäristössä**. Hyödyllinen tarkistaa, onko tietty toimitus korjata ongelman kohtaat, odottamatta edes pre-release kanssa commit.
 
 
 ### `julkaistu`
 
-Hyvin samanlainen kuin edellä, tämä tagi viittaa aina viimeisimpään **[julkaistuun](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF -versioon, sisältäen esijulkaisut. Verrattuna `pää-` -tagiin, tätä kuvaa päivitetään joka kerta, kun uusi GitHub -tagi painetaan. Omistettu edistyneille / virrankäyttäjille, jotka rakastavat elää reunalla mitä voidaan pitää vakaana ja tuoreena samaan aikaan. Tätä suosittelemme, jos et halua käyttää `viimeisintä` -tagia. Käytännössä se toimii samalla tavalla kuin vierintämerkki, joka osoittaa viimeisimmän `A.B.C.D` -julkaisun vetämishetkellä. Huomioithan, että tämän tagin käyttö on yhtä suuri kuin **[esijulkaisut](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Tavallinen ASF:n rakenne, joka osoittaa aina viimeisimmän **[julkaistun](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-version, mukaan lukien esijulkaisut. Verrattuna `pää-` -tagiin, kuvaa päivitetään tässä joka kerta, kun uusi GitHub -tagi painetaan. Omistettu edistyneille / virrankäyttäjille, jotka rakastavat elää reunalla mitä voidaan pitää vakaana ja tuoreena samaan aikaan. Käytännössä se toimii samalla tavalla kuin vierintämerkki, joka osoittaa viimeisimmän `A.B.C.D` -julkaisun vetämishetkellä. Huomioithan, että tämän tagin käyttö on yhtä suuri kuin **[esijulkaisut](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `vakaa`
+
+Tavallinen ASF:n rakenne, joka osoittaa aina uusimman **[vakaan](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF-version. Verrattuna `julkaistuun` -tagiin, kuvaa päivitetään tässä heti, kun uusi vakaa versio ASF:stä on saatavilla. Suositellaan ihmisille, jotka etsivät vakaata versiota `julkaistiin` tagi edellä.
 
 ### `viimeisin`
 
-Tämä tunniste verrattuna muihin, on ainoa, joka sisältää ASF automaattiset päivitykset ominaisuus ja osoittaa uusimman **[vakaa](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versio. Tämän tunnisteen tavoitteena on tarjota sane oletus Docker säiliö, joka pystyy juoksemaan itsepäivittyvä, OS-erityinen rakentaa ASF. Tämän vuoksi kuvaa ei tarvitse päivittää niin usein kuin mahdollista, kuten myös ASF versio pystyy aina päivittämään itsensä tarvittaessa. Tietenkin `UpdatePeriod` voidaan turvallisesti kytkeä pois päältä (asetettu `0`), mutta tässä tapauksessa sinun pitäisi luultavasti käyttää jäädytetty `A. .C.D` julkaisu sen sijaan. Samoin voit muokata oletusta `UpdateChannel` tehdäksesi `julkaistun` tagin automaattisen päivityksen.
+OS-specific build of ASF that always osoittaa uusin **[vakaa](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versio. Verrattuna muihin tämä on **vain tagi** , joka sisältää ASF auto-päivitykset. Tämän tunnisteen tavoitteena on tarjota sane oletus Docker säiliö, joka pystyy juoksemaan itsepäivittyvä, OS-erityinen rakentaa ASF. Tämän vuoksi kuvaa ei tarvitse päivittää niin usein kuin mahdollista, kuten myös ASF versio pystyy aina päivittämään itsensä tarvittaessa.
+
+Tietenkin `UpdatePeriod` voidaan turvallisesti kytkeä pois päältä (asetettu `0`), mutta tässä tapauksessa sinun pitäisi luultavasti käyttää `vakaa` julkaisu sijaan. Samoin voit muokata oletusta `UpdateChannel` seurataksesi ennakkoilmoituksia sen sijaan, jos haluat.
 
 Johtuen siitä, että `uusin` kuva tulee kyky automaattiset päivitykset, se sisältää paljaat OS OS-spesifinen `linux` ASF versio, toisin kuin kaikki muut tunnisteet, jotka sisältävät OS kanssa . ET runtime ja `geneerinen` ASF versio. Tämä johtuu siitä, että uudempi (päivitetty) ASF versio saattaa myös vaatia uudemman ajon kuin yksi kuva voitaisiin mahdollisesti rakentaa, joka muuten edellyttäisi kuvan uudelleenrakentamista tyhjästä, mitätöi suunnitellun käyttö-tapauksen.
 
 ### `A.B.C.D`
 
-Edellä mainittuihin tageihin verrattuna tämä tagi on täysin jäädytetty, mikä tarkoittaa, että kuvaa ei päivitetä julkaisemisen jälkeen. Tämä toimii kuten meidän GitHub julkaisuja, joita ei koskaan koskettanut jälkeen ensimmäinen julkaisu, joka takaa sinulle vakaa ja jäädytetty ympäristö. Tyypillisesti sinun pitäisi käyttää tätä tagia, kun haluat käyttää joitakin erityisiä ASF julkaisu ja et halua käyttää mitään automaattisia päivityksiä (e. . `viimeisimmässä` -tunnisteessa tarjotut
+Yleinen rakenne ASF, joka osoittaa kiinteän ASF versio vastaa tagia. Edellä mainittuihin tageihin verrattuna tämä tagi on täysin jäädytetty, mikä tarkoittaa, että kuvaa ei päivitetä, kun se on julkaistu. Tämä toimii kuten meidän GitHub julkaisuja, joita ei koskaan koskettanut jälkeen ensimmäinen julkaisu, joka takaa sinulle vakaa ja jäädytetty ympäristö. Tyypillisesti sinun pitäisi käyttää tätä tagia, kun haluat käyttää joitakin erityisiä ASF julkaisu ja odottaa deterministinen tulos rakennuksen (e. . manging ASF versiot itse sijaan).
 
 ---
 
 ## Mikä tag on paras minulle?
 
-Se riippuu siitä, mitä etsit. Suurimmalle osalle käyttäjistä `uusinta` -tunnusta pitäisi olla paras, koska se tarjoaa tarkalleen mitä työpöydän ASF tekee, aivan erityinen Docker kontti palveluna . Ihmiset, jotka rakentavat kuvansa uudelleen melko usein ja haluaisivat sen sijaan täydellistä ohjausta annettuun versioon sidoksissa olevalla ASF-versiolla, ovat tervetulleita käyttämään `julkaistua` -tunnusta. Jos sen sijaan haluat käyttää joitakin jäädytetty ASF versio, joka ei koskaan muutu ilman selkeää aikomusta, `A. .C.D` tiedotteet ovat saatavilla sinulle kiinteinä ASF virstanpylväinä, joihin voit aina palata takaisin.
+Se riippuu siitä, mitä etsit. Suurimmalle osalle käyttäjistä `uusinta` -tunnusta pitäisi olla paras, koska se tarjoaa tarkalleen mitä työpöydän ASF tekee, aivan erityinen Docker kontti palveluna . Kuitenkin, tämä ei välttämättä ole miten telakka pitäisi käyttää - normaalisti sinun odotetaan rakentaa kontit eikä ajaa niitä ikuisesti, ja tässä tapauksessa kannattaa harkita `vakaa` tai `julkaistu` merkki, joka seuraa Docker ohjeita. Lopuksi, jos haluat käyttää kiinteää ASF versiota, niin luonnollisesti `A.B.C.D` julkaisut ovat mitä etsit.
 
 Olemme yleensä lannistaa kokeilemaan `main` rakentaa, koska ne ovat täällä meille merkitä nykytilaa ASF projekti. Mikään ei takaa, että tällainen valtio toimii asianmukaisesti, mutta tietysti olet enemmän kuin tervetullut antamaan heille kokeilla, jos olet kiinnostunut ASF:n kehittämisestä.
 

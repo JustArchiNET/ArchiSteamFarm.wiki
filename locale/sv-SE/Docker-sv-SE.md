@@ -10,34 +10,39 @@ Att köra ASF i Docker behållare innebär vanligtvis **flera nya problem och pr
 
 ## Taggar
 
-ASF är tillgänglig via 4 huvudtyper av **[taggar](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF är tillgänglig genom flera typer av **[taggar](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `huvud`
 
-Denna tagg pekar alltid på ASF byggd av senaste commit i `main` branch, som fungerar på samma sätt som att ta tag i senaste artefakt direkt från vår **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Vanligtvis bör du undvika denna tagg, eftersom det är den högsta nivån av buggad programvara tillägnad utvecklare och avancerade användare för utvecklingsändamål. Bilden uppdateras med varje commit i `main` GitHub branch, därför kan du förvänta dig mycket ofta uppdateringar (och saker som bryts). Det är här för oss att markera nuvarande tillstånd för ASF-projekt, som inte nödvändigtvis är garanterad att vara stabil eller testad, precis som påpekas i vår release cykel. Denna tagg bör inte användas i någon produktionsmiljö.
+Generisk byggnation av ASF som är byggd från den allra senaste åtagandet i `main` branch, som fungerar på samma sätt som att ta tag i senaste artefakt direkt från vår **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Det är den högsta nivån av buggad programvara tillägnad utvecklare och avancerade användare för utvecklingsändamål. Bilden uppdateras med varje commit i `main` GitHub branch, därför kan du förvänta dig mycket ofta förändringar (och saker som bryts). Det är här för att markera nuvarande tillstånd för ASF-projektet, som inte nödvändigtvis är garanterad att vara stabil eller testad, precis som påpekas i vår release cykel. **Denna tagg bör inte användas i någon produktionsmiljö**. Användbart för verifiering om särskilda begå rättat problem du stöter på, utan att vänta ens på en förhandsutgåva med detta åtagande.
 
 
 ### `släppt`
 
-Mycket likt ovan, pekar denna tagg alltid på den senaste **[släppt](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-versionen, inklusive förhandsutgåvor. Jämfört med `huvudtaggen` uppdateras denna bild varje gång en ny GitHub-tagg trycks in. Dedikerad till avancerade / power-användare som älskar att leva på kanten av vad som kan anses vara stabil och fräsch på samma gång. Detta är vad vi rekommenderar om du inte vill använda `senaste` -tagg. I praktiken fungerar det samma som rullande tagg som pekar på den senaste `A.B.C.D` releasen vid tidpunkten för dragning. Observera att det är lika med att använda vår **[förutgåvor](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Generisk version av ASF som alltid pekar på den senaste **[släppt](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-versionen, inklusive förhandsutgåvor. Jämfört med `huvudtaggen` uppdateras bilden här varje gång en ny GitHub-tagg trycks. Dedikerad till avancerade / power-användare som älskar att leva på kanten av vad som kan anses vara stabil och fräsch på samma gång. I praktiken fungerar det samma som rullande tagg som pekar på den senaste `A.B.C.D` releasen vid tidpunkten för dragning. Observera att det är lika med att använda vår **[förutgåvor](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabil`
+
+Generisk version av ASF som alltid pekar på den senaste **[stabila](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF-versionen. Jämfört med `släppt` tagg uppdateras bilden här när ny stabil version av ASF är tillgänglig. Rekommenderas för personer som letar efter en stabil variant av `släppt` -tagg som nämns ovan.
 
 ### `senaste`
 
-Denna tagg i jämförelse med andra, är den enda som innehåller ASF auto-updates funktionen och pekar på den senaste **[stabila](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF-versionen. Syftet med denna tagg är att ge en sane standard Docker behållare som kan köra självuppdatering, OS-specifik bygga av ASF. På grund av det behöver bilden inte uppdateras så ofta som möjligt, som ingår ASF-version kommer alltid att kunna uppdatera sig själv om det behövs. Självklart kan `Uppdateringsperiod` stängas av på ett säkert sätt (sätt till `0`), men i detta fall bör du förmodligen använda fryst `A. .C.D` utgåva istället. På samma sätt kan du ändra standard `UpdateChannel` för att göra automatisk uppdatering `släppt` -tagg istället.
+OS-specifik version av ASF som alltid pekar på den senaste **[stabila](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF-versionen. I jämförelse med andra, detta är **bara taggen** som innehåller ASF auto-uppdateringar. Syftet med denna tagg är att ge en sane standard Docker behållare som kan köra självuppdatering, OS-specifik bygga av ASF. På grund av det behöver bilden inte uppdateras så ofta som möjligt, som ingår ASF-version kommer alltid att kunna uppdatera sig själv om det behövs.
+
+Självklart kan `Uppdateringsperiod` stängas av på ett säkert sätt (sätt till `0`), men i detta fall bör du antagligen använda `stabila` utgåva istället. På samma sätt kan du ändra standard `UpdateChannel` för att spåra förhandsutgåvor istället om du vill.
 
 På grund av det faktum att `senaste` bilden kommer med möjlighet till auto-uppdateringar, den innehåller naken OS med OS-specifik `linux` ASF-version, i motsats till alla andra taggar som inkluderar OS med . ET runtime och `generisk` ASF-version. Detta beror på att nyare (uppdaterad) ASF-version också kan kräva nyare körtid än den som bilden möjligen kunde byggas med, som annars skulle kräva bild att byggas om från grunden, nullifying den planerade användningsfall.
 
 ### `A.B.C.D`
 
-I jämförelse med ovanstående taggar är denna tagg helt frusen, vilket innebär att bilden inte kommer att uppdateras en gång publicerat. Detta fungerar liknande till våra GitHub releaser som aldrig berörs efter den första utgåvan, vilket garanterar dig stabil och frusen miljö. Vanligtvis bör du använda denna tagg när du vill använda någon specifik ASF-utgåva och du inte vill använda någon form av auto-uppdateringar (e. . de som erbjuds i `senaste` tagg.
+Generisk version av ASF som pekar på den fasta ASF-versionen som matchar taggen. I jämförelse med ovanstående taggar är denna tagg helt frusen, vilket innebär att bilden här inte kommer att uppdateras en gång publicerat. Detta fungerar liknande till våra GitHub releaser som aldrig berörs efter den första utgåvan, vilket garanterar dig stabil och frusen miljö. Vanligtvis bör du använda denna tagg när du vill använda någon specifik ASF-utgåva och förvänta dig deterministiska resultat av bygget (e. . manging ASF versioner själv istället).
 
 ---
 
 ## Vilken tagg är bäst för mig?
 
-Det beror på vad du letar efter. För de flesta användare bör `senaste` taggen vara den bästa eftersom den erbjuder exakt vad skrivbordet ASF gör, bara i speciella Docker behållare som en tjänst. Personer som bygger om sina bilder ganska ofta och istället föredrar full kontroll med ASF-version knuten till given release är välkomna att använda `släppt` -tagg. Om du istället vill använda någon specifik fryst ASF-version som aldrig kommer att ändras utan din tydliga avsikt, `A. .C.D` utgåvor är tillgängliga för dig som fasta ASF-milstolpar som du alltid kan falla tillbaka på.
+Det beror på vad du letar efter. För de flesta användare bör `senaste` taggen vara den bästa eftersom den erbjuder exakt vad skrivbordet ASF gör, bara i speciella Docker behållare som en tjänst. Detta är dock inte nödvändigtvis hur hamnarbetare ska användas - normalt förväntas du bygga om dina containrar och inte köra dem för alltid, och i detta fall bör du överväga `stable` eller `släppt` -tagg, som följer riktlinjer för dockning. Slutligen, om du vill köra några fasta ASF version istället, då naturligtvis `A.B.C.D` releaser är vad du letar efter.
 
 Vi avråder generellt från att försöka `main` bygger, eftersom de är här för oss att markera nuvarande tillstånd för ASF-projekt. Ingenting garanterar att en sådan stat kommer att fungera korrekt, men naturligtvis är du mer än välkommen att prova dem om du är intresserad av ASF-utveckling.
 

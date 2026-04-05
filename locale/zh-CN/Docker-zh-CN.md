@@ -10,34 +10,39 @@ ASF 可以作为 [**Docker 容器**](https://www.docker.com/what-container)运�
 
 ## 分支
 
-ASF 有 4 种主要的&#8203;**[分支](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**。
+ASF 有几种类型的[**分支**](https://hub.docker.com/r/justarchi/archisteamfarm/tags)。
 
 
 ### `main`
 
-这个分支始终指向 GitHub 中 `main` 分支最新提交构建的 ASF，其工作方式等同于直接从 **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** Pipeline 拉取最新 Artifact。 一般而言，您应该避免使用该分支，因为它是用于开发目的，为开发人员和高级用户准备的，有最高的漏洞风险。 该映像会在每次提交到 GitHub `main` 分支后更新，因此您会发现它的更新十分频繁（并且经常出错）。 该分支记录了 ASF 项目的当前状态，但该状态不一定稳定或者经过测试，就像我们在发布周期中描述的那样。 这个分支不应该在任何的生产环境中使用。
+GitHub 中 `main` 分支最新提交构建的 ASF Generic 构建，其工作方式等同于直接从 **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** Pipeline 拉取最新 Artifact。 它用于开发目的，是为开发人员和高级用户准备的，有最高的漏洞风险。 该映像会在每次提交到 GitHub `main` 分支后更新，因此您会发现它的变更十分频繁（并且经常出错）。 该分支记录了 ASF 项目的当前状态，但该状态不一定稳定或者经过测试，就像我们在发布周期中描述的那样。 **这个分支不应该在任何的生产环境中使用**。 该分支可以用于验证特定提交是否修复了您遇到的问题，而不必等待包含该提交的预览版发布。
 
 
 ### `released`
 
-与上述分支类似，这个分支始终指向最新&#8203;**[发布](https://github.com/JustArchiNET/ArchiSteamFarm/releases)**&#8203;的 ASF 版本，包括预览版本。 与 `main` 分支不同，该映像会在推送新的 GitHub 版本标签时更新。 一些高级用户喜欢立刻尝试最新的功能，选择处于稳定边缘的版本，这一分支就是为他们准备的。 如果您不想使用 `latest` 分支的话，我们推荐您使用这个分支。 实际上，此版本等价于拉取时指向最新发布的 `A.B.C.D` 滚动标签的版本。 请注意，使用此分支等同于使用我们的&#8203;**[预览版](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-CN)**。
+始终指向最新[**发布**](https://github.com/JustArchiNET/ArchiSteamFarm/releases)的 ASF Generic 构建，包括预览版本。 与 `main` 分支不同，该映像会在推送新的 GitHub 版本标签时更新。 一些高级用户喜欢立刻尝试最新的功能，选择处于稳定边缘的版本，这一分支就是为他们准备的。 实际上，此版本等价于拉取时指向最新发布的 `A.B.C.D` 滚动标签的版本。 请注意，使用此分支等同于使用我们的[**预览版**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-zh-CN)。
 
+### `stable`
+
+始终指向最新发布的[**稳定版**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) ASF Generic 构建。 与 `released` 分支不同，该映像会在 ASF 发布新稳定版时更新。 如果您需要上文 `released` 的稳定版本，则推荐使用这个分支。
 
 ### `latest`
 
-与其他分支相比，仅有此分支包括 ASF 的自动更新功能，通常会指向最新的&#8203;**[稳定](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;版本。 此分支的目标是提供一个默认的 Docker 容器，支持 ASF 操作系统包的自动更新功能。 因此，此映像不需要频繁更新，因为其中的 ASF 会在需要时自动更新。 当然，`UpdatePeriod` 可以被安全禁用（设置为 `0`），但在这种情况下，您可能更应该选择冻结版本的 `A.B.C.D` 分支。 同样，您可以修改默认的 `UpdateChannel`，使其像 `released` 分支一样更新。
+始终指向最新发布的[**稳定版**](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) ASF 操作系统构建。 与其他分支相比，这是**唯一**支持 ASF 自动更新的分支。 此分支的目标是提供一个默认的 Docker 容器，支持 ASF 操作系统包的自动更新功能。 因此，此映像不需要频繁更新，因为其中的 ASF 会在需要时自动更新。
+
+当然，`UpdatePeriod` 可以被安全禁用（设置为 `0`），但在这种情况下，您可能更应该选择 `stable` 分支。 同样，如果愿意，您还可以修改默认的 `UpdateChannel` 来跟进预览版。
 
 由于 `latest` 映像具有自动更新的能力，它包含了基本的操作系统和 `linux` 版本的 ASF，而其他所有分支包含的是操作系统、.NET 运行时环境以及 `Generic` 版本的 ASF。 这是因为新版本的 ASF 可能需要比映像内置版本更新的运行时环境，使映像必须彻底重新构建，这与此分支的预期使用场景不符。
 
 ### `A.B.C.D`
 
-与上面的分支相比，这个分支是完全冻结的，这意味着映像一旦发布就不会再更新。 这类似于我们的 GitHub 发布版本，一经发布就不会更改，这保证了环境的长期稳定。 通常，如果您希望使用特定的 ASF 版本，并且不希望启用任何自动更新功能（例如 `latest` 所提供的），就应该使用这种分支。
+指向固定 ASF 标签的 Generic 构建。 与上面的分支相比，这个分支是完全冻结的，这意味着映像一旦发布就不会再更新。 这类似于我们的 GitHub 发布版本，一经发布就不会更改，这保证了环境的长期稳定。 通常，如果您希望使用特定的 ASF 版本，并且希望构建拥有确定性的行为（例如，自行管理 ASF 版本），就应该使用这种分支。
 
 ---
 
 ## 哪个分支最适合我？
 
-这取决于您的目标。 对于大多数用户来说，`latest` 分支是最好的，因为它的行为与在桌面上运行 ASF 是相同的，区别仅仅在于它以服务形式运行在 Docker 容器内。 经常重建映像以及更喜欢自己控制 ASF 版本的用户可能会更喜欢 `released` 分支。 如果您希望使用某个特定版本的 ASF，可以选择 `A.B.C.D` 分支，如果没有您主动操作，这个分支就不会有任何变化，您可以将其视为一个固定的里程碑，随时可以返回到与之前完全相同的状态。
+这取决于您的目标。 对于大多数用户来说，`latest` 分支是最好的，因为它的行为与在桌面上运行 ASF 是相同的，区别仅仅在于它以服务形式运行在 Docker 容器内。 然而，Docker 并非一定要这样用——通常，您会重建容器，而不是让它永远运行，这样的话，您其实可以考虑使用更符合 Docker 规范的 `stable` 或 `released` 分支。 最后，如果您想要运行固定的 ASF 版本，那么使用 `A.B.C.D` 版本就是更合理的选择。
 
 我们通常不建议使用 `main` 构建，这个构建仅仅是用来标记 ASF 项目当前状态的。 我们无法保证这种状态能够正常工作，但如果您对 ASF 的开发感兴趣，可以尝试一下。
 

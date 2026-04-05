@@ -10,34 +10,39 @@ Running ASF in Docker container usually involves **several new problems and issu
 
 ## Мітки
 
-ASF is available through 4 main types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF доступно через декілька типів **[тегів](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `основний`
 
-This tag always points to the ASF built from latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Як правило, вам слід уникати цього тегу, оскільки це найвищий рівень помилкового програмного забезпечення, присвяченого розробникам та досвідченим користувачам для цілей розробки. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often updates (and stuff being broken). Нам потрібно позначити поточний стан проекту ASF для нас, які не обов'язково гарантуються стабільним або тестовим, так само, як зазначають у нашому циклі випуску. Цей тег не повинен використовуватися у будь-якому робочому середовищі.
+Generic build of ASF that is built from the very latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Це найвищий рівень помилкового програмного забезпечення, присвяченого розробникам і досвідченим користувачам для цілей розробки. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often changes (and stuff being broken). Помітити поточний стан проекту ASF, які не обов'язково гарантуються стабільним або тестовим, так само, як зазначають у нашому циклі випуску. **Цей тег не повинен використовуватися у жодному виробничому середовищі**. Корисно для перевірки, чи конкретний коміт виправив вашу проблему, не чекаючи навіть попереднього випуску з цим комітом.
 
 
 ### `відпущено`
 
-Very similar to the above, this tag always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, this image is being updated each time a new GitHub tag is pushed. Присвячується просуванням / силовим користувачам, які люблять жити на краю того, що можна одночасно вважати стабільним та свіжим. Це те, що ми рекомендуємо якщо ви не хотіли б використовувати `найновіший`. На практиці це працює так само, як рухомий тег, який вказує на останній випуск `<unk> .C.D` під час потягування. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Звичайна збірка ASF яка завжди вказує на останню версію **[випускає](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** версію ASF, включаючи попередні релізи. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. Присвячується просуванням / силовим користувачам, які люблять жити на краю того, що можна одночасно вважати стабільним та свіжим. На практиці це працює так само, як рухомий тег, який вказує на останній випуск `<unk> .C.D` під час потягування. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `стабільна`
+
+Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Compared to `released` tag, image here is being updated once new stable version of ASF is made available. Рекомендується для людей, які шукають стабільний варіант `випущений` тег, згаданий вище.
 
 ### `останній`
 
-This tag in comparison with others, is the only one that includes ASF auto-updates feature and points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Мета цього тегу - надати добре типовий контейнер Docker, здатний запускати самооновлення, сумісну для ОС. Через це зображення не необхідно оновлювати, як можна часто, коли включена версія ASF завжди може оновлюватись при потребі. Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. Likewise, you can modify default `UpdateChannel` in order to make auto-updating `released` tag instead.
+OS-specific build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. In comparison with others, this is the **only tag** that includes ASF auto-updates. Мета цього тегу - надати добре типовий контейнер Docker, здатний запускати самооновлення, сумісну для ОС. Через це зображення не необхідно оновлювати, як можна часто, коли включена версія ASF завжди може оновлюватись при потребі.
+
+Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use `stable` release instead. Так само ви можете змінити типовий `UpdateChannel` для того, щоб замість цього слідкувати за попередніми релізами.
 
 Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. Це тому, що для нових (оновлень) версій ASF також знадобиться новіше середовище виконання, ніж зображення може бути створене разом що в іншому випадку потребує відновлення зображення з нуля, піднесення запланованого використання.
 
 ### `С.Р.`
 
-В порівнянні з вище тегами, цей тег повністю заморожений, це означає, що зображення не буде оновлюватися після публікації. Це працює подібно до наших релізів GitHub, які ніколи не торкалися після початкового випуску, що гарантує вам стабільне і заморожене середовище. Typically you should use this tag when you want to use some specific ASF release and you don't want to use any kind of auto-updates (e.g. those offered in `latest` tag).
+Звичайна збірка ASF що вказує на фіксовану версію ASF, яка відповідає тегу. У порівнянні з вище тегами цей тег повністю заморожений, це означає, що зображення не буде оновлено після публікації. Це працює подібно до наших релізів GitHub, які ніколи не торкалися після початкового випуску, що гарантує вам стабільне і заморожене середовище. Зазвичай ви повинні використовувати цей тег, коли ви хочете користуватися якимсь конкретний випуск ASF, і ви очікуєте детермінований результат збірки (e. . замість нього зміщує версії ASF).
 
 ---
 
 ## Яка для мене мітка?
 
-Це залежить від того, що ви шукаєте. Для більшості користувачів, `останній` тег повинен бути найкращим у тому що він пропонує саме те, що робить настільний ASF, тільки в спеціальному контейнері Docker як сервіс. People that are rebuilding their images quite often and would instead prefer full control with ASF version tied to given release are welcome to use `released` tag. Якщо замість цього ви хочете використовувати якусь конкретну версію ASF, яка ніколи не буде змінюватися без вашого чіткого наміру, `А. .C.D` релізи доступні для вас як фіксовані етапи ASF, до яких ви можете повернутися.
+Це залежить від того, що ви шукаєте. Для більшості користувачів, `останній` тег повинен бути найкращим у тому що він пропонує саме те, що робить настільний ASF, тільки в спеціальному контейнері Docker як сервіс. Однак, це не зовсім те, як докер потрібно використовувати - зазвичай ви очікуєте відновлення контейнерів і не запускати їх назавжди, і у цьому випадку ви повинні подумати про `стабільне` або `випущений` , який слідує рекомендаціям для докерівних принципів. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
 
 Ми зазвичай не заставляємо пробувати `основні` збірки, тому що ми тут позначимо поточний стан проекту ASF. Ніщо не гарантує, що така держава буде працювати належним чином, але, звичайно, ви більш ніж бажані дати їм спробувати вашу зацікавлену розробку ASF.
 

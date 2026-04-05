@@ -10,34 +10,39 @@ Executar o ASF em um contêiner Docker geralmente envolve **vários novos proble
 
 ## Etiquetas
 
-O ASF está disponível através dos 4 tipos principais de **Marcadores[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+O ASF está disponível através de vários tipos de marcadores **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `principal`
 
-Este marcador sempre aponta para o ASF compilado a partir do último commit no branch `principal` , que funciona o mesmo que pegar o artefato mais recente diretamente da nossa **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. Normalmente você deve evitar essa tag, já que ela é o nível mais alto de software com erros, dedicado para desenvolvedores e usuários avançados para fins de desenvolvimento. A imagem está sendo atualizada a cada commit no branch `principal` GitHub, portanto, você pode esperar atualizações muitas vezes (e coisas sendo quebradas). Estamos aqui para marcar o estado atual do projeto ASF. que não está necessariamente garantido que seja estável ou testado, tal como foi referido no nosso ciclo de lançamento. Esse marcador não deve ser usado em nenhum ambiente de produção.
+Compilação genérica do ASF que é compilada a partir do último commit no ramo `principal` , que funciona o mesmo que pegar o artefato mais recente diretamente da nossa **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. É o mais alto nível de software com erros, dedicado aos desenvolvedores e usuários avançados para fins de desenvolvimento. A imagem está sendo atualizada a cada commit no branch `principal` GitHub, Portanto, você pode esperar muitas vezes mudanças (e coisas quebradas). Ele está aqui para marcar o estado atual do projeto ASF. que não está necessariamente garantido que seja estável ou testado, tal como foi referido no nosso ciclo de lançamento. **Esta tag não deve ser usada em qualquer ambiente de produção**. Útil para verificar se determinado commit corrigiu o problema que você está encontrando, sem esperar mesmo por um pré-lançamento com esse commit.
 
 
 ### `liberado`
 
-Muito semelhante ao acima, esse marcador sempre aponta para o **[lançado a versão](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** do ASF, incluindo pré-lançamentos. Compared to `main` tag, this image is being updated each time a new GitHub tag is pushed. Dedicado a usuários avançados que adoram viver no limite do que pode ser considerado estável e novo ao mesmo tempo. This is what we'd recommend if you don't want to use `latest` tag. Na prática, ele funciona o mesmo que a tag rolante apontando para o lançamento `A.B.C.D` mais recente no momento da movimentação. Note que usar esta tag é igual ao usar a nossa **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Compilação genérica do ASF que sempre aponta para a versão **[lançada pelo](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** do ASF, incluindo pré-lançamentos. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. Dedicado a usuários avançados que adoram viver no limite do que pode ser considerado estável e novo ao mesmo tempo. Na prática, ele funciona o mesmo que a tag rolante apontando para o lançamento `A.B.C.D` mais recente no momento da movimentação. Note que usar esta tag é igual ao usar a nossa **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `estável`
+
+A compilação genérica do ASF que sempre aponta para a última versão **[estável](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** do ASF. Comparado ao marcador `lançado` , a imagem aqui será atualizada uma vez que uma nova versão estável do ASF seja disponibilizada. Recomendado para pessoas que estão procurando por uma variante estável de `liberado uma tag` mencionada acima.
 
 ### `último`
 
-Esta tag em comparação com outros, é o único que inclui o recurso de atualizações automáticas do ASF e aponta para a versão mais recente do **[estável](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** do ASF. O objetivo desse marcador é fornecer um contêiner Docker padrão que seja capaz de executar a compilação do ASF com auto atualização, específica para o SO. Por esse motivo, a imagem não precisa ser atualizada o mais frequentemente possível. como inclusa a versão do ASF sempre será capaz de se atualizar se necessário. Claro, `UpdatePeriod` pode ser desativado com segurança (definido como `0`), mas neste caso deveríamos, provavelmente, usar o congelamento `A. Em vez disso, a liberação .C.D` Da mesma forma, você pode modificar o padrão `UpdateChannel` a fim de fazer a atualização automática `ser lançada`.
+Versão específica para SO do ASF que sempre aponta para a última versão do ASF **[estável](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. Em comparação com outros, este é o **único marcador** que inclui as atualizações automáticas do ASF. O objetivo desse marcador é fornecer um contêiner Docker padrão que seja capaz de executar a compilação do ASF com auto atualização, específica para o SO. Por esse motivo, a imagem não precisa ser atualizada o mais frequentemente possível. como inclusa a versão do ASF sempre será capaz de se atualizar se necessário.
+
+Claro, `UpdatePeriod` pode ser desativado com segurança (definido como `0`), mas, neste caso, você deve provavelmente usar a liberação `estável` em vez disso. Da mesma forma, você pode modificar o padrão `UpdateChannel` a fim de rastrear pré-lançamentos, em vez disso, se você quiser.
 
 Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. Isso ocorre porque a versão mais recente do ASF (atualizada) também pode exigir tempo de execução mais recente do que aquele com que a imagem possivelmente poderia ser construída. que exigiria que a imagem fosse reconstruída do zero, anulando o caso de uso planejado.
 
 ### `A.B.C.D`
 
-Em comparação com os marcadores acima, esse marcador é completamente congelado, o que significa que a imagem não será atualizada uma vez que seja publicada. Funciona de forma semelhante às nossas versões do GitHub que nunca foram tocadas após o lançamento inicial, o que garante um ambiente estável e congelado. Normalmente você deverá usar esse marcador quando você quiser usar uma versão específica do ASF e você não quer usar qualquer tipo de atualização automática. . aqueles oferecidos em `último` tag).
+A compilação genérica do ASF que aponta para a versão corrigida do ASF que corresponde ao marcador. Em comparação com os marcadores acima, esse marcador é completamente congelado, o que significa que a imagem aqui não será atualizada uma vez que for publicada. Funciona de forma semelhante às nossas versões do GitHub que nunca foram tocadas após o lançamento inicial, o que garante um ambiente estável e congelado. Normalmente você deve usar esse marcador quando você quer usar uma versão específica do ASF e esperar o resultado determinístico da compilação (e. . mandando as versões do ASF você mesmo).
 
 ---
 
 ## Qual é o melhor marcador para mim?
 
-Isso depende do que você procura. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. Pessoas que reconstruem suas imagens com frequência e prefeririam controle total com a versão do ASF vinculada a determinada versão são bem vindas a usar o marcador `liberado`. Se, em vez disso, você quiser usar uma versão congelada específica do ASF que nunca mudará sem a sua intenção clara, `A. Os lançamentos C.D` estão disponíveis para você como marcos fixos do ASF para os quais você sempre pode voltar.
+Isso depende do que você procura. For majority of users, `latest` tag should be the best one as it offers exactly what desktop ASF does, just in special Docker container as a service. No entanto, não é necessariamente assim que o docker deve ser usado - normalmente você deve reconstruir seus contêineres e não executá-los para sempre, e neste caso você deve considerar `estável` ou `liberado` , que segue as diretrizes docker. Por fim, se você deseja executar uma versão fixa do ASF naturalmente `A.B.C.D` lançamentos são o que você está procurando.
 
 Nós geralmente desencorajamos o uso de compilações `principais` , já que elas estão aqui para marcarmos o estado atual do projeto ASF. Nada garante que esse Estado funcione devidamente, mas claro que você é bem-vindo para fazer um teste se estiver interessado no desenvolvimento do ASF.
 

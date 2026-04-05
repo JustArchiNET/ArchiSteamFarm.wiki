@@ -10,34 +10,39 @@ Het uitvoeren van ASF in de Docker container gaat meestal over **verschillende n
 
 ## Labels
 
-ASF is beschikbaar via 4 soorten **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF is beschikbaar via verschillende soorten **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `hoofd`
 
-Deze tag verwijst altijd naar de ASF gemaakt van de laatste commit in `main` branch, die hetzelfde werkt als het laatste artefact rechtstreeks uit onze **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pijplijn. Meestal moet je deze tag vermijden, omdat het het hoogste niveau is van bugged software voor ontwikkelaars en geavanceerde gebruikers voor ontwikkelingsdoeleinden. De afbeelding wordt bijgewerkt met elke commit in de `main` GitHub branch Daarom kunt u verwachten dat updates (en spullen worden verbroken). Het is hier voor ons om de huidige status van het ASF-project te markeren die niet noodzakelijkerwijs stabiel of getest hoeft te worden, zoals in onze vrijheidscyclus is aangegeven. Dit label mag niet in een productieomgeving worden gebruikt.
+Generieke build van ASF die is gemaakt van de allernieuwste commit in `main` branch, die hetzelfde werkt als het laatste artefact rechtstreeks uit onze **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pijplijn. Het is het hoogste niveau van bugsoftware voor ontwikkelaars en geavanceerde gebruikers voor ontwikkelingsdoeleinden. De afbeelding wordt bijgewerkt met elke commit in de `main` GitHub branch U kunt daarom verwachten dat er heel vaak veranderingen (en dingen worden gebroken). Het is hier om de huidige status van het ASF-project te markeren die niet noodzakelijkerwijs stabiel of getest hoeft te worden, zoals in onze vrijheidscyclus is aangegeven. **Deze tag moet niet worden gebruikt in een productie omgeving**. Handig voor verificatie of specifieke commit het probleem dat je tegenkomt heeft opgelost, zonder zelfs maar te wachten op een pre-release met die commit.
 
 
 ### `vrijgegeven`
 
-Vergelijkbaar met de bovenstaande tag verwijst altijd naar de nieuwste **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF-versie, inclusief pre-releases. Vergeleken met `hoofd` tag, wordt deze afbeelding bijgewerkt telkens wanneer een nieuwe GitHub tag wordt pusht. Toegewijd aan geavanceerde/krachtige gebruikers die graag aan de rand wonen wat tegelijkertijd als stabiel en vers kan worden beschouwd. Dit is wat we zouden aanbevelen als je geen gebruik wilt maken van `nieuwste` tag. In de praktijk werkt het hetzelfde als rollend label wijst naar de meest recente versie van `A.B.C.D` op het moment van pullen. Houd er rekening mee dat het gebruik van deze tag gelijk is aan het gebruik van onze **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Generieke build van ASF dat altijd verwijst naar de nieuwste **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF versie, inclusief pre-releases. Vergeleken met `hoofd` tag, wordt hier de afbeelding bijgewerkt wanneer een nieuwe GitHub tag wordt gebruikt. Toegewijd aan geavanceerde/krachtige gebruikers die graag aan de rand wonen wat tegelijkertijd als stabiel en vers kan worden beschouwd. In de praktijk werkt het hetzelfde als rollend label wijst naar de meest recente versie van `A.B.C.D` op het moment van pullen. Houd er rekening mee dat het gebruik van deze tag gelijk is aan het gebruik van onze **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabiel`
+
+Generieke build van ASF dat altijd naar de laatste **[stabiele](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versie verwijst. Vergeleken met `released` tag, wordt hier de afbeelding bijgewerkt zodra er een nieuwe stabiele versie van ASF beschikbaar is. Aanbevolen voor mensen die op zoek zijn naar stabiele variant van `released` tag hierboven.
 
 ### `nieuwste`
 
-This tag in comparison with others, is the only one that includes ASF auto-updates feature and points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Het doel van deze tag is om een sane standaard Docker container te bieden die in staat is zelf-update uit te voeren, OS-specifieke build van ASF. Daarom hoeft de afbeelding niet zo vaak mogelijk te worden bijgewerkt. zoals inbegrepen de ASF-versie altijd in staat zal zijn zichzelf aan te passen indien nodig. Natuurlijk kan `UpdatePeriode` veilig worden uitgeschakeld (ingesteld op `0`maar in dit geval moet u waarschijnlijk gebruik maken van bevroren `A. .C.D` release in plaats daarvan. Op dezelfde manier kunt u de standaard `UpdateChannel` aanpassen om in plaats daarvan auto-update `uitgegeven` tag te maken.
+OS-specifieke build van ASF die altijd wijst naar de nieuwste **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF versie. In vergelijking met anderen is dit de enige **tag** die de automatische updates van ASF bevat. Het doel van deze tag is om een sane standaard Docker container te bieden die in staat is zelf-update uit te voeren, OS-specifieke build van ASF. Daarom hoeft de afbeelding niet zo vaak mogelijk te worden bijgewerkt. zoals inbegrepen de ASF-versie altijd in staat zal zijn zichzelf aan te passen indien nodig.
+
+Natuurlijk kan `UpdatePeriode` veilig worden uitgeschakeld (ingesteld op `0`maar in dit geval moet u waarschijnlijk `stable` release gebruiken. Op dezelfde manier kunt u de standaard `UpdateChannel` wijzigen om in plaats daarvan de pre-releases te volgen als u dat wilt.
 
 Vanwege het feit dat de laatste afbeelding `` beschikt over de mogelijkheid om automatisch te updaten, het bevat lege OS met OS-specifieke `linux` ASF versie, in tegenstelling tot alle andere tags die OS bevatten met . ET runtime en `algemene` ASF versie. Dit komt omdat nieuwere (bijgewerkte) ASF-versie mogelijk ook nieuwere runtime nodig heeft dan de versie waarmee de afbeelding mogelijk gemaakt kan worden. waarvoor anders een afbeelding opnieuw gebouwd zou moeten worden, waardoor de geplande gebruiksaanwijzing ongedaan gemaakt zou moeten worden.
 
 ### `B.C.D`
 
-Vergelijkt met bovenstaande tags is deze tag volledig bevroren, wat betekent dat de afbeelding niet zal worden bijgewerkt zodra deze gepubliceerd is. Dit werkt vergelijkbaar met onze GitHub releases die nooit worden aangeraakt na de eerste release, wat zorgt voor een stabiele en bevroren omgeving. Meestal moet je deze tag gebruiken als je een specifieke ASF-versie wilt gebruiken en je geen automatische updates wilt gebruiken (bv. . degenen die aangeboden worden in de nieuwste `` tag).
+Generieke Bouw van ASF die naar de vaste ASF versie verwijst die overeenkomt met de tag. Vergelijkt met bovenstaande tags is deze tag volledig bevroren, wat betekent dat de afbeelding hier niet zal worden bijgewerkt zodra deze gepubliceerd is. Dit werkt vergelijkbaar met onze GitHub releases die nooit worden aangeraakt na de eerste release, wat zorgt voor een stabiele en bevroren omgeving. Meestal moet je deze tag gebruiken wanneer je een aantal specifieke ASF-versie wilt gebruiken en deterministische resultaten van de build verwacht (bijv. . In plaats daarvan de ASF-versies zelf wijzigen).
 
 ---
 
 ## Welke tag is het beste voor mij?
 
-Dat hangt af van wat je zoekt. Voor de meerderheid van gebruikers zou `de nieuwste` tag de beste moeten zijn, omdat het precies aanbiedt wat desktops ASF doet, alleen in speciale Docker container als service. Mensen die hun beelden heel vaak opnieuw opbouwen en in plaats daarvan de voorkeur geven aan volledige controle met ASF-versie gekoppeld aan de opgegeven release zijn welkom om `released` tag te gebruiken. Als je in plaats daarvan een bepaalde bevroren ASF versie wilt gebruiken die nooit zal veranderen zonder duidelijke intentie, `A. .C.D` releases zijn beschikbaar voor je omdat je vaste ASF mijlpalen hebt waarop je altijd terug kunt vallen.
+Dat hangt af van wat je zoekt. Voor de meerderheid van gebruikers zou `de nieuwste` tag de beste moeten zijn, omdat het precies aanbiedt wat desktops ASF doet, alleen in speciale Docker container als service. Dit is echter niet noodzakelijkerwijs hoe docker moet worden gebruikt - normaal gesproken verwacht u dat u uw containers herbouwt en niet voorgoed uitvoert, en in dit geval moet u `stable` of `released` tag overwegen, welke docker richtlijnen volgt. Tot slot, als je in plaats daarvan wat vaste ASF-versie wilt gebruiken, dan zijn natuurlijk `A.B.C.D` releases wat je zoekt.
 
 Over het algemeen ontmoedigen we het proberen van `belangrijkste` versies, omdat die er zijn voor ons om de huidige status van ASF project te markeren. Niets garandeert dat een dergelijke staat naar behoren zal functioneren. maar natuurlijk ben je meer dan welkom om ze te proberen als je geïnteresseerd bent in ASF-ontwikkeling.
 

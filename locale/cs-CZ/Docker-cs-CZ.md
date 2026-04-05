@@ -10,34 +10,39 @@ Spuštění ASF v kontejneru Docker obvykle zahrnuje **několik nových problém
 
 ## Tagy
 
-ASF je k dispozici prostřednictvím 4 hlavních typů **[tagů](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF je k dispozici prostřednictvím několika typů **[tagů](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `hlavní`
 
-Tato značka vždy odkazuje na ASF vytvořenou z nejnovějšího commitu ve větě `hlavní` , která funguje stejně jako uchopení nejnovějšího artefaktu přímo z našeho ropovodu **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. Obvykle byste se měli této značce vyhnout, protože se jedná o nejvyšší úroveň chybového softwaru věnovaného vývojářům a pokročilým uživatelům pro účely vývoje. Obrázek je aktualizován s každým commitem v `hlavní` pobočce GitHub, Proto můžete očekávat velmi často aktualizace (a věci jsou rozbité). Je tu pro nás, abychom označili současný stav projektu ASF, která nemusí být nutně stabilní nebo testovaná, jak je uvedeno v našem vývojovém cyklu. Tato značka by neměla být použita v žádném produkčním prostředí.
+Všeobecné sestavení ASF, které je postaveno z nejnovějšího commitu v `hlavní` větvi, která funguje stejně jako uchopení nejnovějšího artefaktu přímo z našeho ropovodu **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. Je to nejvyšší úroveň chybového softwaru věnovaného vývojářům a pokročilým uživatelům pro účely vývoje. Obrázek je aktualizován s každým commitem v `hlavní` pobočce GitHub, takže můžete očekávat velmi často změny (a věci jsou rozbité). Je zde k označení aktuálního stavu projektu ASF, která nemusí být nutně stabilní nebo testovaná, jak je uvedeno v našem vývojovém cyklu. **Tato značka by neměla být použita v žádném produkčním prostředí**. Užitečné pro ověření, zda konkrétní commit opravil problém, se kterým se setkáváte, aniž byste čekali i na předběžné vydání s tímto závazkem.
 
 
 ### `uvolněno`
 
-Velmi podobné výše uvedenému, tento tag vždy ukazuje na nejnovější **[uvolněný](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF verzi, včetně předběžných verzí. Ve srovnání s `hlavním` se tento obrázek aktualizuje pokaždé, když je nahrán nový GitHub. Specializováno pro pokročilé/výkonné uživatele, kteří milují žít na okraji toho, co lze považovat za stabilní a čerstvé současně. This is what we'd recommend if you don't want to use `latest` tag. V praxi to funguje stejně jako valivá značka ukazující na poslední vydání `A.B.C.D` v době natažení. Vezměte prosím na vědomí, že používání tohoto tagu je rovno používání našeho **[předrelease](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Obecná verze ASF, která vždy ukazuje na nejnovější verzi **[](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF, včetně předverzí. Ve srovnání s `hlavním` se obrázek zde aktualizuje pokaždé, když je nahrán nový GitHub. Specializováno pro pokročilé/výkonné uživatele, kteří milují žít na okraji toho, co lze považovat za stabilní a čerstvé současně. V praxi to funguje stejně jako valivá značka ukazující na poslední vydání `A.B.C.D` v době natažení. Vezměte prosím na vědomí, že používání tohoto tagu je rovno používání našeho **[předrelease](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
+### `stabilní verze`
+
+Obecné sestavení ASF, které vždy ukazuje na nejnovější **[stabilní](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF verzi. Ve srovnání s `uvolněným` tagem se obrázek zde aktualizuje, jakmile bude k dispozici nová stabilní verze ASF. Doporučeno pro lidi, kteří hledají stabilní variantu `uvolněné` značky uvedené výše.
 
 ### `poslední`
 
-Tato značka ve srovnání s ostatními, je jediný, který obsahuje funkci ASF automatické aktualizace a ukazuje na nejnovější verzi **[stabilní](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. Cílem tohoto tagu je poskytnout zdravý výchozí kontejner Dockeru, který je schopen spustit samoaktualizaci, verzi ASF specifickou pro operační systém. Z tohoto důvodu nemusí být obrázek aktualizován co nejčastěji, verze ASF bude vždy schopna se v případě potřeby aktualizovat. Samozřejmě `UpdatePeriod` lze bezpečně vypnout (nastaveno na `0`), ale v tomto případě byste pravděpodobně měli použít zmrazený `A. místo toho uvolněte .C.D`. Stejně tak můžete změnit výchozí `UpdateChannel` tak, aby automaticky aktualizoval `značku`.
+OS-specifická verze ASF, která vždy ukazuje na nejnovější verzi **[stabilní](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**. Ve srovnání s ostatními je to **pouze značka** , která zahrnuje ASF automatické aktualizace. Cílem tohoto tagu je poskytnout zdravý výchozí kontejner Dockeru, který je schopen spustit samoaktualizaci, verzi ASF specifickou pro operační systém. Z tohoto důvodu nemusí být obrázek aktualizován co nejčastěji, verze ASF bude vždy schopna se v případě potřeby aktualizovat.
+
+Samozřejmě `UpdatePeriod` lze bezpečně vypnout (nastaveno na `0`), ale v tomto případě byste pravděpodobně měli místo toho použít `stabilní verzi`. Obdobně můžete změnit výchozí `UpdateChannel` , abyste místo toho mohli sledovat předvydání.
 
 Kvůli skutečnosti, že `poslední` obrázek je schopen automatické aktualizace, obsahuje bare OS s verzí `linux` ASF, na rozdíl od všech ostatních štítků, které obsahují OS s . ET runtime a `generická verze` ASF. Je to proto, že novější (aktualizovaná) verze ASF může také vyžadovat novější běh, než s jakou by mohl být obrázek vytvořen, které by jinak vyžadovaly přestavbu obrazu od nuly, čímž by se zrušil plánovaný případ použití.
 
 ### `A.C.C.D.`
 
-Ve srovnání s výše uvedenými štítky je tento štítek zcela zmražený, což znamená, že obrázek nebude po zveřejnění aktualizován. To funguje podobně jako naše GitHub verze, které se nikdy nedotknou po prvotním vydání, což vám zaručuje stabilní a zmrazené prostředí. Typicky byste měli používat tento štítek, když chcete použít konkrétní verzi ASF a nechcete používat žádné automatické aktualizace (např. . ti, kteří jsou nabízeni ve značce `poslední`.
+Obecné sestavení ASF, které ukazuje na fixní verzi ASF odpovídající značce. Ve srovnání s výše uvedenými štítky je tento štítek zcela zmražený, což znamená, že obrázek zde nebude po zveřejnění aktualizován. To funguje podobně jako naše GitHub verze, které se nikdy nedotknou po prvotním vydání, což vám zaručuje stabilní a zmrazené prostředí. Obvykle byste měli používat tento štítek, když chcete použít konkrétní verzi ASF a očekávat deterministický výsledek sestavení (např. . Namísto toho párování ASF verzí samých).
 
 ---
 
 ## Která značka je pro mě nejlepší?
 
-To závisí na tom, co hledáte. Pro většinu uživatelů by štítek `nejnovější` měl být ten nejlepší, protože nabízí přesně to, co dělá desktop ASF, pouze ve speciálním kontejneru Docker jako služba. Lidé, kteří rekonstruují své obrázky poměrně často a namísto toho by dávali přednost plné kontrole s ASF verzí vázanou na danou verzi, můžete použít `uvolněný` štítek. Pokud namísto toho chcete použít nějakou konkrétní zmrazenou verzi ASF, která se nikdy nezmění bez vašeho jasného záměru, `A. .C.D` jsou pro vás k dispozici jako fixní ASF milníky, ke kterým se můžete vždy vrátit.
+To závisí na tom, co hledáte. Pro většinu uživatelů by štítek `nejnovější` měl být ten nejlepší, protože nabízí přesně to, co dělá desktop ASF, pouze ve speciálním kontejneru Docker jako služba. To však nemusí být nutně způsob, jak by měl být používán docker - normálně se očekává, že budete znovu stavět vaše kontejnery a nespustit je navždy, a v tomto případě byste měli zvážit `stabilní` nebo `uvolněné` , které se řídí pokyny dokování. Pokud chcete místo toho spustit nějakou fixní verzi ASF, pak přirozeně `A.B.C.D` jsou to, co hledáte.
 
 Obecně odrazujeme od pokusů o `hlavní` sestavení, protože ty jsou zde, abychom označili aktuální stav ASF projektu. Nic nezaručuje, že takový stát bude fungovat správně, ale samozřejmě jste více než vítáni, abyste je vyzkoumali, jestli máte zájem o vývoj ASF.
 

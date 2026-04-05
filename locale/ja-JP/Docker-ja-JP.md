@@ -10,34 +10,39 @@ DockerコンテナでASFを実行するには、通常、 **いくつかの新�
 
 ## タグ
 
-ASFは、主に4種類の **[タグ](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** を介して利用できます。
+ASFは、いくつかのタイプの **[タグ](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** で利用できます:
 
 
 ### `メイン`
 
-このタグは、 `メイン` ブランチで最新のコミットから構築された ASF を常に指しています。 ` ` CI **[](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** パイプラインから直接最新のアーティファクトを取得するのと同じです。 通常、このタグは、開発目的で開発者や上級ユーザー専用の最高レベルのバグ修正ソフトウェアなので、避けるべきです。 イメージは `メイン` GitHub ブランチ内の各コミットで更新されています。 したがって、アップデート(および壊れているもの)が非常に頻繁に期待できます。 ASFプロジェクトの現在の状態をマークするためにここにあります。 リリースサイクルで指摘されたように、必ずしも安定しているわけではありません。 このタグは本番環境では使用しないでください。
+`メイン` ブランチ内の最新のコミットからビルドされた ASF の一般的なビルド。 ` ` CI **[](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** パイプラインから直接最新のアーティファクトを取得するのと同じです。 これは、開発目的で開発者や上級ユーザー専用の最高レベルのバグのソフトウェアです。 イメージは `メイン` GitHub ブランチ内の各コミットで更新されています。 したがって、あなたは非常に頻繁に変化を期待することができます (そして、物事が壊れている)。 ASFプロジェクトの現在の状態をマークするためにここにあります。 リリースサイクルで指摘されたように、必ずしも安定しているわけではありません。 **このタグは、本番環境** では使用しないでください。 特定のコミットが発生した問題を修正しているかどうかを検証するのに役立ちます。そのコミットのプレリリースを待たずに。
 
 
 ### `リリース`
 
-上記と非常によく似ていますが、このタグはプレリリースを含む最新の **[](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF バージョンを常に指しています。 `メイン` タグと比較して、新しい GitHub タグがプッシュされるたびにこの画像が更新されています。 安定していると同時に新鮮であると考えることができるものの端に住むことを愛する高度な/パワーユーザーに専念。 `最新の` タグを使用したくない場合は、こちらをお勧めします。 実際には、プル時に最新の `A.B.C.D` リリースを指すローリングタグと同じように動作します。 このタグを使用することは、 **[プリリリース](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** を使用することと等しいことに注意してください。
+プレリリースを含む最新の **[](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASFバージョンを常に指すASFの一般的なビルド。 `メインの` タグと比較すると、新しいGitHubタグがプッシュされるたびに画像が更新されています。 安定していると同時に新鮮であると考えることができるものの端に住むことを愛する高度な/パワーユーザーに専念。 実際には、プル時に最新の `A.B.C.D` リリースを指すローリングタグと同じように動作します。 このタグを使用することは、 **[プリリリース](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)** を使用することと等しいことに注意してください。
 
+### `安定版`
+
+常に最新の **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASFバージョンを指すASFの一般的なビルド。 `がリリースした` タグと比較して、新しい安定版の ASF が利用可能になると、ここでの画像が更新されています。 安定した `を探している人には、上記の` タグをリリースしました。
 
 ### `最新`
 
-このタグは他と比較しています。 は、ASFの自動更新機能を含む唯一のものです。最新の **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASFバージョンを指します。 このタグの目的は、ASFのOS固有のビルドで自己更新を実行できる正常なデフォルトのDockerコンテナを提供することです。 そのため、画像をできるだけ頻繁に更新する必要はありません。 ASFバージョンは、必要に応じて常にアップデートすることができます。 Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use frozen `A.B.C.D` release instead. 同様に、デフォルトの `UpdateChannel` を変更して、代わりに `リリースされた` タグを自動更新することもできます。
+常に最新の **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASFバージョンを指すOS固有のビルド。 他の人と比較して、これはASFの自動更新を含む **のみのタグ** です。 このタグの目的は、ASFのOS固有のビルドで自己更新を実行できる正常なデフォルトのDockerコンテナを提供することです。 そのため、画像をできるだけ頻繁に更新する必要はありません。 ASFバージョンは、必要に応じて常にアップデートすることができます。
+
+Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use `stable` release instead. 同様に、プリリリースを追跡するために、デフォルトの `UpdateChannel` を変更することができます。
 
 Due to the fact that the `latest` image comes with capability of auto-updates, it includes bare OS with OS-specific `linux` ASF version, contrary to all other tags that include OS with .NET runtime and `generic` ASF version. これは、新しい(更新された)ASFバージョンでは、イメージがビルドされる可能性のあるものよりも新しいランタイムが必要になる可能性があるためです。 それ以外の場合は、計画されたユースケースを無効にするために、ゼロから再構築する必要があります。
 
 ### `A.B.C.D`
 
-上記のタグと比較して、このタグは完全に凍結されているため、公開されると画像は更新されません。 これは最初のリリース後には触れられないGitHubリリースと同様に動作し、安定した環境と凍結した環境を保証します。 Typically you should use this tag when you want to use some specific ASF release and you don't want to use any kind of auto-updates (e.g. those offered in `latest` tag).
+タグに一致する固定ASFバージョンを指し示すASFの一般的なビルド。 上記のタグと比較して、このタグは完全に凍結されているため、公開されると画像は更新されません。 これは最初のリリース後には触れられないGitHubリリースと同様に動作し、安定した環境と凍結した環境を保証します。 通常、特定の ASF リリースを使用し、ビルドの決定論的な結果を期待する場合は、このタグを使用する必要があります。 を選択します。
 
 ---
 
 ## どのタグが私に最適ですか?
 
-それはあなたが探しているものによって異なります。 大多数のユーザーにとって、 `最新の` タグは、ASF のデスクトップを正確に提供する最高のタグでなければなりません サービスとして特別なDockerコンテナで。 かなり頻繁に画像を再構築しており、与えられたリリースに関連付けられた ASF バージョンで完全なコントロールを好む人は、 `リリース` タグを使用してください。 If you instead want to use some specific frozen ASF version that will never change without your clear intention, `A.B.C.D` releases are available for you as fixed ASF milestones you can always fall back to.
+それはあなたが探しているものによって異なります。 大多数のユーザーにとって、 `最新の` タグは、ASF のデスクトップを正確に提供する最高のタグでなければなりません サービスとして特別なDockerコンテナで。 しかし、これは必ずしもdockerがどのように使用されるべきかではありません - 通常はコンテナを再構築し、それらを永久に実行しないことが期待されます。 そしてこの場合、 `stable` または `は docker のガイドラインに従ってリリースされた` タグを考慮する必要があります。 最後に、固定ASFバージョンを代わりに実行したい場合は、当然 `A.B.C.D` リリースが求められています。
 
 `メイン` ビルドを試すことは、通常、これらのビルドはASFプロジェクトの現在の状態をマークするためにここにあります。 そのような状態が正常に動作することを保証するものはありません もちろんASF開発に興味があるなら、ぜひお試しください。
 
