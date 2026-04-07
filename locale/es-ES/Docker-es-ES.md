@@ -10,39 +10,39 @@ Ejecutar ASF en un contenedor Docker normalmente involucra **varios nuevos probl
 
 ## Etiquetas
 
-ASF está disponible a través de varios tipos de etiquetas **[](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF está disponible en varios tipos de  **[etiquetas](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `main`
 
-Versión genérica de ASF que se construye a partir del último commit en la rama `principal` , que funciona igual que agarrar el último artefacto directamente de nuestro pipeline **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. Es el más alto nivel de software de error dedicado a desarrolladores y usuarios avanzados para fines de desarrollo. La imagen se actualiza con cada commit en la rama `principal` GitHub, por lo tanto puede esperar cambios muy a menudo (y cosas que se rompen). Está aquí para marcar el estado actual del proyecto ASF, que no está necesariamente garantizado ser estable o probado, como se indica en nuestro ciclo de publicación. **Esta etiqueta no debe utilizarse en ningún entorno de producción**. Útil para verificar si un commit en particular corrigió el problema que encuentras, sin esperar ni siquiera una pre-liberación con ese commit.
+Compilácion genérica de ASF, compilada a partir del commit más reciente en la rama `main`, que funciona igual que tomar el último artefacto directamente de nuestro flujo de **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)**. Es el nivel más alto de software con errores, dedicado a desarrolladores y usuarios avanzados para fines de desarrollo. La imagen se actualiza con cada commit en la rama `main` de GitHub, por lo tanto puedes esperar cambios muy frecuentes (y errores). Esta etiqueta está para marcar el estado actual del proyecto ASF, que no necesariamente se garantiza que sea estable o probado, tal como se indica en nuestro ciclo de lanzamiento. **Esta etiqueta no debe utilizarse en ningún entorno de producción**. Es útil para verificar si un commit en particular corrigió un error detectado, sin esperar a un prelanzamiento con ese commit.
 
 
 ### `released`
 
-Construcción genérica de ASF que siempre apunta a la última versión **[lanzada](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** de ASF, incluyendo pre-lanzamientos. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. Dedicado a usuarios avanzados que les encanta vivir al límite de lo que se puede considerar estable y fresco al mismo tiempo. En la práctica funciona igual que usar la etiqueta apuntando a la versión `A.B.C.D` más reciente al momento de la solicitud. Ten en cuenta que usar esta etiqueta es igual a usar nuestra **[pre-lanzamientos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Compilación genérica de ASF que siempre apunta a la última versión **[publicada](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** de ASF, incluyendo los prelanzamientos. Comparado con la etiqueta `main`, esta imagen se actualiza cada vez que se hace push a una nueva etiqueta de GitHub. Dedicado a usuarios avanzados que les encanta vivir al límite de lo que se puede considerar estable y fresco al mismo tiempo. En la práctica funciona igual que usar la etiqueta apuntando a la versión `A.B.C.D` más reciente al momento de la solicitud. Ten en cuenta que usar esta etiqueta equivale a usar nuestros **[prelanzamientos](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
-### `estable`
+### `stable`
 
-Versión Genérica de ASF que siempre apunta a la última **[estable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** versión de ASF. En comparación con la etiqueta `lanzada` , la imagen aquí se actualiza una vez que se dispone de una nueva versión estable de ASF. Recomendado para personas que buscan una variante estable de la etiqueta `liberada` mencionada anteriormente.
+Compilación genérica de ASF que siempre apunta a la última versión **[estable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** de ASF. Comparada con la etiqueta `released`, esta imagen se actualiza cuando una nueva versión estable de ASF está disponible. Recomendado para personas que buscan una variante estable de la etiqueta `released` mencionada anteriormente.
 
 ### `latest`
 
-Construcción específica del SO de ASF que siempre apunta a la última versión **[estable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF. In comparison with others, this is the **only tag** that includes ASF auto-updates. El objetivo de esta etiqueta es proporcionar un contenedor Docker por defecto que sea capaz de ejecutar una compilación autoactualizable de ASF para sistema operativo específico. Debido a eso, la imagen no tiene que actualizarse con tanta frecuencia, ya que la versión incluida de ASF siempre será capaz de actualizarse si es necesario.
+Compilación de sistema operativo específico de ASF que siempre apunta a la última versión **[estable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** de ASF. En comparación con otras, esta es la **única etiqueta** que incluye actualizaciones automáticas para ASF. El objetivo de esta etiqueta es proporcionar un contenedor Docker por defecto que sea capaz de ejecutar una compilación autoactualizable de ASF para sistema operativo específico. Debido a eso, la imagen no tiene que actualizarse con tanta frecuencia, ya que la versión incluida de ASF siempre será capaz de actualizarse si es necesario.
 
-Por supuesto, `UpdatePeriod` se puede desactivar de forma segura (establecer a `0`), pero en este caso probablemente deberías usar la versión `estable`. Del mismo modo, puedes modificar el valor predeterminado `UpdateChannel` para hacer un seguimiento de las pre-versiones si lo deseas.
+Por supuesto, `UpdatePeriod` puede desactivarse de forma segura (establecido a `0`), pero en este caso probablemente debas usar una versión `stable`. Del mismo modo, puedes modificar valor predeterminado de `UpdateChannel` para hacer un seguimiento de los prelanzamientos si lo deseas.
 
 Debido a que la imagen `latest` tiene la capacidad de actualizarse automáticamente, incluye un sistema operativo básico con la versión de sistema operativo específico `linux` de ASF , contrario a todas las demás etiquetas que incluyen sistema operativo con .NET runtime y la versión `generic` de ASF. Esto se debe a que la versión más reciente (actualizada) de ASF también podría requerir un runtime más reciente que el que posiblemente esté integrado en la imagen, que de otro modo requeriría que la imagen sea recompilada desde cero, anulando el caso de uso previsto.
 
 ### `A.B.C.D`
 
-Versión genérica de ASF que apunta a la versión fija de ASF que coincide con la etiqueta. En comparación con las etiquetas anteriores, esta etiqueta está completamente congelada, lo que significa que la imagen aquí no se actualizará una vez publicada. Esto funciona similar a nuestras publicaciones de GitHub que nunca se tocan después de la publicación inicial, lo que te garantiza un entorno estable y congelado. Normalmente debes usar esta etiqueta cuando quieras usar alguna versión específica de ASF y esperar resultados deterministas de la compilación (e. . gestionando las versiones de ASF en su lugar).
+Compilación genérica de ASF que apunta a la versión fija de ASF que coincide con la etiqueta. En comparación con las etiquetas anteriores, esta etiqueta está completamente congelada, lo que significa que la imagen no se actualizará una vez publicada. Esto funciona similar a nuestras publicaciones de GitHub que nunca se tocan después de la publicación inicial, lo que te garantiza un entorno estable y congelado. Normalmente debes usar esta etiqueta cuando quieras usar alguna versión específica de ASF y esperar resultados deterministas de la compilación (e. . administrar las versiones de ASF tú en su lugar).
 
 ---
 
 ## ¿Qué etiqueta es mejor para mí?
 
-Eso depende de lo que busques. Para la mayoría de los usuarios, la etiqueta `latest` debería ser la mejor ya que ofrece exactamente lo que hace ASF de escritorio, solo que en un contenedor Docker especial como servicio. Sin embargo, esto no es necesariamente como docker debe ser usado - normalmente se espera que reconstruya sus contenedores y no los ejecute para siempre, y en este caso deberías considerar `estable` o `liberada etiqueta` , que sigue las pautas de docker. Por último, si quieres ejecutar alguna versión fija de ASF en su lugar, naturalmente las versiones `A.B.C.D` son lo que estás buscando.
+Eso depende de lo que busques. Para la mayoría de los usuarios, la etiqueta `latest` debería ser la mejor ya que ofrece exactamente lo que hace ASF de escritorio, solo que en un contenedor Docker especial como servicio. Sin embargo, docker no debe ser usado necesariamente así - normalmente se espera que reconstruyas tus contenedores y no que los ejecutes por siempre, y en este caso deberías considerar la etiqueta `stable` o `released`, que sigue las pautas de docker. Por último, si quieres ejecutar alguna versión fija de ASF, naturalmente las versiones `A.B.C.D` son lo que buscas.
 
 Generalmente no recomendamos probar las compilaciones `main`, ya que estas son para marcar el estado actual del proyecto de ASF. Nada garantiza que dicho estado funcione correctamente, pero eres más que bienvenido a probarlas si estás interesado en el desarrollo de ASF.
 

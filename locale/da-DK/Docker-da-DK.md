@@ -36,7 +36,7 @@ På grund af det faktum, at `seneste` billede kommer med mulighed for auto-opdat
 
 ### `A.B.C.D`
 
-Generisk opbygning af ASF, der peger på den faste ASF-version, der matcher tagget. I forhold til ovenstående tags, dette tag er helt frosset, hvilket betyder, at billedet her ikke vil blive opdateret når offentliggjort. Dette virker i lighed med vores GitHub udgivelser, der aldrig berøres efter den oprindelige udgivelse, hvilket garanterer dig stabile og frosne omgivelser. Typisk skal du bruge dette mærke når du vil bruge en bestemt ASF release og forventer deterministisk resultat af byggeriet (f. eks. . manging ASF versioner dig selv i stedet).
+Generisk opbygning af ASF, der peger på den faste ASF-version, der matcher tagget. I forhold til ovenstående tags, dette tag er helt frosset, hvilket betyder, at billedet her ikke vil blive opdateret når offentliggjort. Dette virker i lighed med vores GitHub udgivelser, der aldrig berøres efter den oprindelige udgivelse, hvilket garanterer dig stabile og frosne omgivelser. Typisk skal du bruge dette mærke når du vil bruge en bestemt ASF release og forventer deterministisk resultat af byggeriet (f. eks. . administrere ASF versioner selv i stedet).
 
 ---
 

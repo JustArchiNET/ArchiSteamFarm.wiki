@@ -36,7 +36,7 @@ Datorită faptului că imaginea `ultimul` vine cu capacitatea de actualizări au
 
 ### `A.B.C.D`
 
-Construirea generică de ASF care arată către versiunea fixă ASF care corespunde etichetei. În comparație cu etichetele de mai sus, această etichetă este complet înghețată, ceea ce înseamnă că imaginea de aici nu va fi actualizată odată publicată. Asta funcționează similar cu versiunile noastre GitHub care nu sunt niciodată atinse după versiunea inițială, care vă garantează stabilitatea și mediul înghețat. De obicei ar trebui să utilizați acest tag atunci când doriți să utilizați o versiune ASF specifică și să așteptați la rezultatul deterministic al construcției (e. . în schimb încurcarea versiunilor ASF).
+Construirea generică de ASF care arată către versiunea fixă ASF care corespunde etichetei. În comparație cu etichetele de mai sus, această etichetă este complet înghețată, ceea ce înseamnă că imaginea de aici nu va fi actualizată odată publicată. Asta funcționează similar cu versiunile noastre GitHub care nu sunt niciodată atinse după versiunea inițială, care vă garantează stabilitatea și mediul înghețat. De obicei ar trebui să utilizați acest tag atunci când doriți să utilizați o versiune ASF specifică și să așteptați la rezultatul deterministic al construcției (e. . gestionând versiuni ASF în schimb).
 
 ---
 

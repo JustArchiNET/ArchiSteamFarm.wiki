@@ -36,7 +36,7 @@ A causa del fatto che l'immagine `ultima` viene fornito con la capacità di aggi
 
 ### `A.B.C.D`
 
-Generic build of ASF that points to the fixed ASF version matching the tag. Rispetto ai tag di cui sopra, questo tag è completamente congelato, il che significa che l'immagine qui non verrà aggiornata una volta pubblicata. Questo funziona come le nostre versioni GitHub che non vengono mai toccate dopo il rilascio iniziale, che ti garantisce un ambiente stabile e congelato. In genere si dovrebbe utilizzare questo tag quando si desidera utilizzare qualche rilascio specifico di ASF e aspettarsi un risultato deterministico della build (e. . manipolare le versioni di ASF voi stessi).
+Generic build of ASF that points to the fixed ASF version matching the tag. Rispetto ai tag di cui sopra, questo tag è completamente congelato, il che significa che l'immagine qui non verrà aggiornata una volta pubblicata. Questo funziona come le nostre versioni GitHub che non vengono mai toccate dopo il rilascio iniziale, che ti garantisce un ambiente stabile e congelato. In genere si dovrebbe utilizzare questo tag quando si desidera utilizzare qualche rilascio specifico di ASF e aspettarsi un risultato deterministico della build (e. . gestire le versioni di ASF da sole).
 
 ---
 

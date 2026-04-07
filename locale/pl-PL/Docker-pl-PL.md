@@ -36,7 +36,7 @@ Ze względu na fakt, że obraz `najnowszy` ma możliwość automatycznej aktuali
 
 ### `A.B.C.D`
 
-Ogólna kompilacja ASF, która wskazuje na stałą wersję ASF pasującą do tagu. W porównaniu z powyższymi tagami, ten tag jest całkowicie zamrożony, co oznacza, że obraz tutaj nie zostanie zaktualizowany po opublikowaniu. Działa to podobnie do naszych wydań GitHub, które nigdy nie są dotykane po wydaniu początkowym, co gwarantuje ci stabilne i mrożone środowisko. Zazwyczaj powinieneś użyć tego tagu, gdy chcesz użyć specyficznej wersji ASF i oczekiwać deterministycznych rezultatów budowy (np. . mangowanie samych wersji ASF).
+Ogólna kompilacja ASF, która wskazuje na stałą wersję ASF pasującą do tagu. W porównaniu z powyższymi tagami, ten tag jest całkowicie zamrożony, co oznacza, że obraz tutaj nie zostanie zaktualizowany po opublikowaniu. Działa to podobnie do naszych wydań GitHub, które nigdy nie są dotykane po wydaniu początkowym, co gwarantuje ci stabilne i mrożone środowisko. Zazwyczaj powinieneś użyć tego tagu, gdy chcesz użyć specyficznej wersji ASF i oczekiwać deterministycznych rezultatów budowy (np. . zarządzanie wersjami ASF samodzielnie).
 
 ---
 

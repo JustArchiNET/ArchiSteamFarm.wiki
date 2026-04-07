@@ -36,7 +36,7 @@ På grund av det faktum att `senaste` bilden kommer med möjlighet till auto-upp
 
 ### `A.B.C.D`
 
-Generisk version av ASF som pekar på den fasta ASF-versionen som matchar taggen. I jämförelse med ovanstående taggar är denna tagg helt frusen, vilket innebär att bilden här inte kommer att uppdateras en gång publicerat. Detta fungerar liknande till våra GitHub releaser som aldrig berörs efter den första utgåvan, vilket garanterar dig stabil och frusen miljö. Vanligtvis bör du använda denna tagg när du vill använda någon specifik ASF-utgåva och förvänta dig deterministiska resultat av bygget (e. . manging ASF versioner själv istället).
+Generisk version av ASF som pekar på den fasta ASF-versionen som matchar taggen. I jämförelse med ovanstående taggar är denna tagg helt frusen, vilket innebär att bilden här inte kommer att uppdateras en gång publicerat. Detta fungerar liknande till våra GitHub releaser som aldrig berörs efter den första utgåvan, vilket garanterar dig stabil och frusen miljö. Vanligtvis bör du använda denna tagg när du vill använda någon specifik ASF-utgåva och förvänta dig deterministiska resultat av bygget (e. . hantera ASF versioner själv istället).
 
 ---
 

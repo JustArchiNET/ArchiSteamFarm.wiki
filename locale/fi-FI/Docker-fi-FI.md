@@ -36,7 +36,7 @@ Johtuen siitä, että `uusin` kuva tulee kyky automaattiset päivitykset, se sis
 
 ### `A.B.C.D`
 
-Yleinen rakenne ASF, joka osoittaa kiinteän ASF versio vastaa tagia. Edellä mainittuihin tageihin verrattuna tämä tagi on täysin jäädytetty, mikä tarkoittaa, että kuvaa ei päivitetä, kun se on julkaistu. Tämä toimii kuten meidän GitHub julkaisuja, joita ei koskaan koskettanut jälkeen ensimmäinen julkaisu, joka takaa sinulle vakaa ja jäädytetty ympäristö. Tyypillisesti sinun pitäisi käyttää tätä tagia, kun haluat käyttää joitakin erityisiä ASF julkaisu ja odottaa deterministinen tulos rakennuksen (e. . manging ASF versiot itse sijaan).
+Yleinen rakenne ASF, joka osoittaa kiinteän ASF versio vastaa tagia. Edellä mainittuihin tageihin verrattuna tämä tagi on täysin jäädytetty, mikä tarkoittaa, että kuvaa ei päivitetä, kun se on julkaistu. Tämä toimii kuten meidän GitHub julkaisuja, joita ei koskaan koskettanut jälkeen ensimmäinen julkaisu, joka takaa sinulle vakaa ja jäädytetty ympäristö. Tyypillisesti sinun pitäisi käyttää tätä tagia, kun haluat käyttää joitakin erityisiä ASF julkaisu ja odottaa deterministinen tulos rakennuksen (e. . hallinta ASF versiot itse sijaan).
 
 ---
 

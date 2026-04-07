@@ -36,7 +36,7 @@ På grunn av det faktum at det `nyeste` bildet gir mulighet for auto-oppdatering
 
 ### `A.B.C.D`
 
-Generisk bygg av ASF som peker mot den faste ASF-versjonen som samsvarer med taggen. Sammenlignet med ovenstående emneord er denne taggen frosset, noe som betyr at bildet her ikke vil bli oppdatert når det er publisert. Dette fungerer som ligner på våre GitHub-utgivelser som aldri blir berørt etter den første utgivelsen, og som garanterer deg stabilt og frosset miljø. Du bør vanligvis bruke denne taggen når du ønsker å bruke en bestemt ASF-utgivelse og forvente bestemte resultater av byggverket (e. . Tallerken ASF-versjoner selv i stedet).
+Generisk bygg av ASF som peker mot den faste ASF-versjonen som samsvarer med taggen. Sammenlignet med ovenstående emneord er denne taggen frosset, noe som betyr at bildet her ikke vil bli oppdatert når det er publisert. Dette fungerer som ligner på våre GitHub-utgivelser som aldri blir berørt etter den første utgivelsen, og som garanterer deg stabilt og frosset miljø. Du bør vanligvis bruke denne taggen når du ønsker å bruke en bestemt ASF-utgivelse og forvente bestemte resultater av byggverket (e. . administrere ASF-versjoner selv i stedet).
 
 ---
 

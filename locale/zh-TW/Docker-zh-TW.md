@@ -36,7 +36,7 @@ Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this cas
 
 ### `A.B.C.D`
 
-Generic build of ASF that points to the fixed ASF version matching the tag. In comparison with above tags, this tag is completely frozen, which means that the image here won't be updated once published. 這個運作方式與我們GitHub發布版本相似，在最初的版本發布後就不會變動，這將保證您的環境穩定。 Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. manging ASF versions yourself instead).
+Generic build of ASF that points to the fixed ASF version matching the tag. In comparison with above tags, this tag is completely frozen, which means that the image here won't be updated once published. 這個運作方式與我們GitHub發布版本相似，在最初的版本發布後就不會變動，這將保證您的環境穩定。 Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. managing ASF versions yourself instead).
 
 ---
 

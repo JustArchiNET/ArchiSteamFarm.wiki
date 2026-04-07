@@ -36,7 +36,7 @@ Kvůli skutečnosti, že `poslední` obrázek je schopen automatické aktualizac
 
 ### `A.C.C.D.`
 
-Obecné sestavení ASF, které ukazuje na fixní verzi ASF odpovídající značce. Ve srovnání s výše uvedenými štítky je tento štítek zcela zmražený, což znamená, že obrázek zde nebude po zveřejnění aktualizován. To funguje podobně jako naše GitHub verze, které se nikdy nedotknou po prvotním vydání, což vám zaručuje stabilní a zmrazené prostředí. Obvykle byste měli používat tento štítek, když chcete použít konkrétní verzi ASF a očekávat deterministický výsledek sestavení (např. . Namísto toho párování ASF verzí samých).
+Obecné sestavení ASF, které ukazuje na fixní verzi ASF odpovídající značce. Ve srovnání s výše uvedenými štítky je tento štítek zcela zmražený, což znamená, že obrázek zde nebude po zveřejnění aktualizován. To funguje podobně jako naše GitHub verze, které se nikdy nedotknou po prvotním vydání, což vám zaručuje stabilní a zmrazené prostředí. Obvykle byste měli používat tento štítek, když chcete použít konkrétní verzi ASF a očekávat deterministický výsledek sestavení (např. . namísto toho spravujte aplikaci ASF verze.
 
 ---
 

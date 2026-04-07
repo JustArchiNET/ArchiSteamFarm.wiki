@@ -36,7 +36,7 @@ Vanwege het feit dat de laatste afbeelding `` beschikt over de mogelijkheid om a
 
 ### `B.C.D`
 
-Generieke Bouw van ASF die naar de vaste ASF versie verwijst die overeenkomt met de tag. Vergelijkt met bovenstaande tags is deze tag volledig bevroren, wat betekent dat de afbeelding hier niet zal worden bijgewerkt zodra deze gepubliceerd is. Dit werkt vergelijkbaar met onze GitHub releases die nooit worden aangeraakt na de eerste release, wat zorgt voor een stabiele en bevroren omgeving. Meestal moet je deze tag gebruiken wanneer je een aantal specifieke ASF-versie wilt gebruiken en deterministische resultaten van de build verwacht (bijv. . In plaats daarvan de ASF-versies zelf wijzigen).
+Generieke Bouw van ASF die naar de vaste ASF versie verwijst die overeenkomt met de tag. Vergelijkt met bovenstaande tags is deze tag volledig bevroren, wat betekent dat de afbeelding hier niet zal worden bijgewerkt zodra deze gepubliceerd is. Dit werkt vergelijkbaar met onze GitHub releases die nooit worden aangeraakt na de eerste release, wat zorgt voor een stabiele en bevroren omgeving. Meestal moet je deze tag gebruiken wanneer je een aantal specifieke ASF-versie wilt gebruiken en deterministische resultaten van de build verwacht (bijv. . liever zelf beheren van ASF-versies).
 
 ---
 

@@ -36,7 +36,7 @@ En raison du fait que l'image `la plus récente` est fournie avec la capacité d
 
 ### `A.B.C.D`
 
-Version générique d'ASF qui pointe vers la version ASF corrigée correspondant au tag. En comparaison avec les tags ci-dessus, cette balise est complètement gelée, ce qui signifie que l'image ici ne sera pas mise à jour une fois publiée. Cela fonctionne comme nos versions GitHub qui ne sont jamais touchées après la version initiale, ce qui vous garantit un environnement stable et gelé. Généralement, vous devriez utiliser ce tag lorsque vous voulez utiliser une version ASF spécifique et vous attendre à un résultat déterministe de la version (e. . gérer vous-même les versions d'ASF à la place).
+Version générique d'ASF qui pointe vers la version ASF corrigée correspondant au tag. En comparaison avec les tags ci-dessus, cette balise est complètement gelée, ce qui signifie que l'image ici ne sera pas mise à jour une fois publiée. Cela fonctionne comme nos versions GitHub qui ne sont jamais touchées après la version initiale, ce qui vous garantit un environnement stable et gelé. Généralement, vous devriez utiliser ce tag lorsque vous voulez utiliser une version ASF spécifique et vous attendre à un résultat déterministe de la version (e. . gérant vous-même les versions d'ASF à la place).
 
 ---
 

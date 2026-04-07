@@ -10,39 +10,39 @@ RUNNIN ASF IN DOCKR CONTAINR USUALLY INVOLVEZ **SEVERAL NEW PROBLEMS AN ISSUEZ**
 
 ## TAGS
 
-ASF is available through several types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF IZ AVAILABLE THRU SEVERAL TYPEZ OV **[TAGS](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
 
 
 ### `main`
 
-Generic build of ASF that is built from the very latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. It's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often changes (and stuff being broken). It's here to mark current state of the ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. **This tag should not be used in any production environment**. Useful for verification whether particular commit fixed the issue you're encountering, without waiting even for a pre-release with that commit.
+GENERIC BUILD OV ASF DAT IZ BUILT FRUM TEH VRY LATEST COMMIT IN `main` BRANCH, WHICH WERKZ TEH SAME AS GRABBIN LATEST ARTIFACT DIRECTLY FRUM R **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** PIPELINE. IZ TEH HIGHEST LEVEL OV BUGGD SOFTWARE DEDICATD 2 DEVELOPERS AN ADVANCD USERS 4 DEVELOPMENT PURPOSEZ. TEH IMAGE IZ BEAN UPDATD WIF EACH COMMIT IN DA `main` GITHUB BRANCH, THEREFORE U CAN EXPECT VRY OFTEN CHANGEZ (AN STUFF BEAN BROKD). IZ HER 2 MARK CURRENT STATE OV TEH ASF PROJECT, WHICH IZ NOT NECESARILY GUARANTED 2 BE STABLE OR TESTD, JUS LIEK POINTD OUT IN R RELEASE CYCLE. **DIS TAG SHUD NOT BE USD IN ANY PRODUCSHUN ENVIRONMENT**. USEFUL 4 VERIFICASHUN WHETHR PARTICULAR COMMIT FIXD TEH ISSUE URE ENCOUNTERIN, WITHOUT WAITIN EVEN 4 PRE-RELEASE WID DAT COMMIT.
 
 
 ### `released`
 
-Generic build of ASF that always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. DEDICATD 2 ADVANCD/POWR USERS DAT LUV 2 LIV ON TEH EDGE OV WUT CAN BE CONSIDERD STABLE AN FRESH AT TEH SAME TIEM. IN PRACTICE, IT WERKZ TEH SAME AS ROLLIN TAG POINTIN 2 TEH MOST RESENT `A.B.C.D` RELEASE AT TEH TIEM OV PULLIN. Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+GENERIC BUILD OV ASF DAT ALWAYS POINTS 2 TEH LATEST **[RELEASD](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF VERSHUN, INCLUDIN PRE-RELEASEZ. COMPARD 2 `main` TAG, IMAGE HER IZ BEAN UPDATD EACH TIEM NEW GITHUB TAG IZ PUSHD. DEDICATD 2 ADVANCD/POWR USERS DAT LUV 2 LIV ON TEH EDGE OV WUT CAN BE CONSIDERD STABLE AN FRESH AT TEH SAME TIEM. IN PRACTICE, IT WERKZ TEH SAME AS ROLLIN TAG POINTIN 2 TEH MOST RESENT `A.B.C.D` RELEASE AT TEH TIEM OV PULLIN. PLZ NOWT DAT USIN DIS TAG IZ EQUAL 2 USIN R **[PRE-RELEASEZ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
-### `sTABLE`
+### `stable`
 
-Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Compared to `released` tag, image here is being updated once new stable version of ASF is made available. Recommended for people that are looking for stable variant of `released` tag mentioned above.
+GENERIC BUILD OV ASF DAT ALWAYS POINTS 2 TEH LATEST **[STABLE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF VERSHUN. COMPARD 2 `released` TAG, IMAGE HER IZ BEAN UPDATD ONCE NEW STABLE VERSHUN OV ASF IZ MADE AVAILABLE. RECOMMENDD 4 PEEPS DAT R LOOKIN 4 STABLE VARIANT OV  `released` TAG MENSHUND ABOOV.
 
 ### `latest`
 
-OS-specific build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. In comparison with others, this is the **only tag** that includes ASF auto-updates. TEH OBJECTIV OV DIS TAG IZ 2 PROVIDE SANE DEFAULT DOCKR CONTAINR DAT IZ CAPABLE OV RUNNIN SELF-UPDATIN, OS-SPECIFIC BUILD OV ASF. CUZ OV DAT, TEH IMAGE DOESNT HAS 2 BE UPDATD AS OFTEN AS POSIBLE, AS INCLUDD ASF VERSHUN WILL ALWAYS BE CAPABLE OV UPDATIN ITSELF IF NEEDD.
+OS-SPECIFIC BUILD OV ASF DAT ALWAYS POINTS 2 TEH LATEST **[STABLE](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF VERSHUN. IN COMPARISON WIF OTHERS, DIS AR TEH TEH **ONLY TAG** DAT INCLUDEZ ASF AUTO-UPDATEZ. TEH OBJECTIV OV DIS TAG IZ 2 PROVIDE SANE DEFAULT DOCKR CONTAINR DAT IZ CAPABLE OV RUNNIN SELF-UPDATIN, OS-SPECIFIC BUILD OV ASF. CUZ OV DAT, TEH IMAGE DOESNT HAS 2 BE UPDATD AS OFTEN AS POSIBLE, AS INCLUDD ASF VERSHUN WILL ALWAYS BE CAPABLE OV UPDATIN ITSELF IF NEEDD.
 
-Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use `stable` release instead. Likewise, you can modify default `UpdateChannel` in order to track pre-releases instead if you'd like to.
+OV COURSE, `UpdatePeriod` CAN BE SAFELY TURND OFF (SET 2 `0`), BUT IN DIS CASE U SHUD PROBABLY USE `stable` RELEASE INSTEAD. LIKEWIZE, U CAN MODIFY DEFAULT `UpdateChannel` IN ORDR 2 TRACK PRE-RELEASEZ INSTEAD IF UD LIEK 2.
 
 DUE 2 TEH FACT DAT TEH `latest` IMAGE COMEZ WIF CAPABILITY OV AUTO-UPDATEZ, IT INCLUDEZ BARE OS WIF OS-SPECIFIC `linux` ASF VERSHUN, CONTRARY 2 ALL OTHR TAGS DAT INCLUDE OS WIF .NET RUNTIME AN `generic` ASF VERSHUN. DIS AR TEH CUZ NEWR (UPDATD) ASF VERSHUN MITE ALSO REQUIRE NEWR RUNTIME THAN TEH WAN TEH IMAGE CUD POSIBLY BE BUILT WIF, WHICH WUD OTHERWIZE REQUIRE IMAGE 2 BE RE-BUILT FRUM SCRATCH, NULLIFYIN TEH PLANND USE-CASE.
 
 ### `A.B.C.D`
 
-Generic build of ASF that points to the fixed ASF version matching the tag. In comparison with above tags, this tag is completely frozen, which means that the image here won't be updated once published. DIS WERKZ SIMILAR 2 R GITHUB RELEASEZ DAT R NEVR TOUCHD AFTR TEH INITIAL RELEASE, WHICH GUARANTEEZ U STABLE AN FROZEN ENVIRONMENT. Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. manging ASF versions yourself instead).
+GENERIC BUILD OV ASF DAT POINTS 2 TEH FIXD ASF VERSHUN MATCHIN TEH TAG. IN COMPARISON WIF ABOOV TAGS, DIS TAG IZ COMPLETELY FROZEN, WHICH MEANZ DAT TEH IMAGE HER WONT BE UPDATD ONCE PUBLISHD. DIS WERKZ SIMILAR 2 R GITHUB RELEASEZ DAT R NEVR TOUCHD AFTR TEH INITIAL RELEASE, WHICH GUARANTEEZ U STABLE AN FROZEN ENVIRONMENT. Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. managing ASF versions yourself instead).
 
 ---
 
 ## WHICH TAG IZ TEH BEST 4 ME?
 
-DAT DEPENDZ ON WUT URE LOOKIN 4. 4 MAJORITY OV USERS, `latest` TAG SHUD BE TEH BEST WAN AS IT OFFERS EGSAKTLY WUT DESKTOP ASF DOEZ, JUS IN SPESHUL DOCKR CONTAINR AS SERVICE. However, this is not necessarily how docker should be used - normally you're expected to rebuild your containers and not run them forever, and in this case you should consider `stable` or `released` tag, which follow docker guidelines. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
+DAT DEPENDZ ON WUT URE LOOKIN 4. 4 MAJORITY OV USERS, `latest` TAG SHUD BE TEH BEST WAN AS IT OFFERS EGSAKTLY WUT DESKTOP ASF DOEZ, JUS IN SPESHUL DOCKR CONTAINR AS SERVICE. HOWEVR, DIS AR TEH NOT NECESARILY HOW DOCKR SHUD BE USD - NORMALLY URE EXPECTD 2 REBUILD UR CONTAINERS AN NOT RUN THEM FOREVR, AN IN DIS CASE U SHUD CONSIDR `stable` OR `released` TAG, WHICH FOLLOW DOCKR GUIDELINEZ. LASTLY, IF U WANTS 2 RUN SUM FIXD ASF VERSHUN INSTEAD, DEN NATURALLY `A.B.C.D` RELEASEZ R WUT URE LOOKIN 4.
 
 WE GENERALLY DISCOURAGE TRYIN `main` BUILDZ, AS DOSE R HER 4 US 2 MARK CURRENT STATE OV ASF PROJECT. NOTHIN GUARANTEEZ DAT SUCH STATE WILL WERK PROPERLY, BUT OV COURSE URE MOAR THAN WELCOM 2 GIV THEM TRY IF URE INTERESTD IN ASF DEVELOPMENT.
 

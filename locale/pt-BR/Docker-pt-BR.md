@@ -36,7 +36,7 @@ Devido ao fato de que a imagem `latest` vem com a capacidade de atualização au
 
 ### `A.B.C.D`
 
-A compilação genérica do ASF que aponta para a versão corrigida do ASF que corresponde ao marcador. Em comparação com os marcadores acima, esse marcador é completamente congelado, o que significa que a imagem aqui não será atualizada uma vez que for publicada. Ele funciona de forma semelhante as nossas versões do GitHub que nunca mais foram tocadas após o lançamento, o que te garante um ambiente estável e congelado. Normalmente você deve usar esse marcador quando você quer usar uma versão específica do ASF e esperar o resultado determinístico da compilação (e. . mandando as versões do ASF você mesmo).
+A compilação genérica do ASF que aponta para a versão corrigida do ASF que corresponde ao marcador. Em comparação com os marcadores acima, esse marcador é completamente congelado, o que significa que a imagem aqui não será atualizada uma vez que for publicada. Ele funciona de forma semelhante as nossas versões do GitHub que nunca mais foram tocadas após o lançamento, o que te garante um ambiente estável e congelado. Normalmente você deve usar esse marcador quando você quer usar uma versão específica do ASF e esperar o resultado determinístico da compilação (e. . gerenciar as versões do ASF você mesmo, em vez disso).
 
 ---
 
