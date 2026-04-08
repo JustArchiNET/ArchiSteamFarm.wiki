@@ -36,7 +36,7 @@ Debido a que la imagen `latest` tiene la capacidad de actualizarse automáticame
 
 ### `A.B.C.D`
 
-Compilación genérica de ASF que apunta a la versión fija de ASF que coincide con la etiqueta. En comparación con las etiquetas anteriores, esta etiqueta está completamente congelada, lo que significa que la imagen no se actualizará una vez publicada. Esto funciona similar a nuestras publicaciones de GitHub que nunca se tocan después de la publicación inicial, lo que te garantiza un entorno estable y congelado. Normalmente debes usar esta etiqueta cuando quieras usar alguna versión específica de ASF y esperar resultados deterministas de la compilación (e. . administrar las versiones de ASF tú en su lugar).
+Compilación genérica de ASF que apunta a la versión fija de ASF que coincide con la etiqueta. En comparación con las etiquetas anteriores, esta etiqueta está completamente congelada, lo que significa que la imagen no se actualizará una vez publicada. Esto funciona similar a nuestras publicaciones de GitHub que nunca se tocan después de la publicación inicial, lo que te garantiza un entorno estable y congelado. Normalmente deberías usar esta etiqueta cuando quieras usar alguna versión específica de ASF y esperes un resultado determinista de la compilación (por ejemplo, gestionar tú mismo las versiones de ASF).
 
 ---
 
