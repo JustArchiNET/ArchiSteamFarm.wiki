@@ -136,7 +136,7 @@ ASF會將超出指令範圍的多餘引數「連接」至符合語法的最後�
 
 如上所述，空白字元被用於指令引數的定界符，所以引數內部無法再使用空白字元。 但同樣如上所述，ASF可以連接超出範圍的引數。這代表您可以在指令的最後一個引數中，使用空白字元。 舉例來說，&#8203;`nickname bob Great Bob`&#8203;指令能夠將Bot &#8203;`bob`&#8203;的暱稱正確設定成「Great Bob」。 同理，您也可以使用&#8203;`owns`&#8203;指令來檢查帶有空格的名稱。
 
-Commands expecting `AppID` or `SubID` are also smart enough to extract that information out of `store.steampowered.com` links.
+此外，需要&#8203;`AppID`&#8203;或&#8203;`SubID`&#8203;的指令足夠智慧，能夠從&#8203;`store.steampowered.com`&#8203;的連結中擷取相關資訊。
 
 ---
 

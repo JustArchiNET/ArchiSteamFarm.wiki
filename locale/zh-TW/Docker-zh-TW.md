@@ -10,7 +10,7 @@ ASF可用於&#8203;**[Docker容器](https://www.docker.com/what-container)**&#82
 
 ## 標籤
 
-ASF is available through several types of **[tags](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**:
+ASF擁有數種不同的&#8203;**[標籤](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**&#8203;：
 
 
 ### `main`

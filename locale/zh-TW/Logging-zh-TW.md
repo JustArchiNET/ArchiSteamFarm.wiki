@@ -228,9 +228,9 @@ ASF包含對聊天紀錄的延伸支援，不只在&#8203;`Trace`&#8203;記錄�
 
 當然，這只是一個可以使用的範例，以實際方式展示了一些不錯的布局技巧。 您可以將這個方法進一步延伸至您自己的需要，例如額外篩選器、自訂順序、個人布局、只記錄收到的訊息等。
 
-### Another example
+### 另一個範例
 
-This one uses `SteamTarget` in order to send a message to the main bot's steamID (`76561198006963719`) when bot named `archi` receives a donation trade. Requires another bot in the process (since you can't send messages to yourself).
+本例使用了&#8203;`SteamTarget`&#8203;，使得名為&#8203;`archi`&#8203;的Bot在收到捐贈交易時，向主Bot的steamID（&#8203;`76561198006963719`&#8203;）傳送一則訊息。 在此過程，需要另一個Bot（因為您無法向自己傳送訊息）。
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
