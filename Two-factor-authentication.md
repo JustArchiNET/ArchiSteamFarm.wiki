@@ -94,7 +94,7 @@ Ensure that your authenticator works by checking if above actions work - if they
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
-**As of today, there is no known, confirmed method that continues to work. We keep below instructions purely for adventurers that want to give them a try anyway.**
+**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
 
 <details>
   <summary>Archival instructions</summary>
