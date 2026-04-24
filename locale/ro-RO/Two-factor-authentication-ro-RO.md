@@ -94,12 +94,17 @@ Asigură-te că autentificatorul tău funcționează verificând dacă acțiunil
 
 În general pentru a importa autentificatorul de pe dispozitivul tău Android, vei avea nevoie de accesul **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Instrucțiunile de mai jos necesită cunoștințe destul de decente în lumea care modifică Android, cu siguranță nu vom explica fiecare pas aici, vizitează **[XDA](https://xdaforums.com)** și alte resurse pentru informații suplimentare/ajutor cu cele de mai jos.
 
+**Începând de astăzi, nu se cunoaşte şi nu se confirmă nici o metodă de extracţie care să funcţioneze în continuare. Puteți încerca oricum să urmați pașii de mai jos, de exemplu cu versiunea învechită a aplicației, dar nu garantăm că va funcționa corect. Luați în considerare utilizarea metodei de autentificare în comun.**
+
+<details>
+  <summary>Instrucțiuni de arhivare</summary>
+
 Presupunând că aveți o aplicație oficială **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** care funcționează și funcționează (sub cere să răstoarnă dispozitivul tău):
 
 - Instalați **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** și activați Zygisk în setări.
 - Instalați **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (pentru Zygisk) și asigurați-vă că funcționează.
-- Instalați **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** modul LSPosed și activați-l în setările LSPosed.
-- Forțează închiderea aplicației Steam, apoi deschideți-o, detaliile de gardă ar fi trebuit copiate automat în clipboard.
+- Instalați **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** sau **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** Modul LSPosed și activați-l în setările SPOS.
+- Forțați închiderea aplicației Steam, apoi deschideți-o, detaliile dispozitivului de siguranță ar trebui să fie acum disponibile pentru a copia în clipboard.
 
 Acum ca ati extras cu succes detaliile necesare, dezactivati modulul pentru a preveni auto-copierea de fiecare data, apoi copiază valoarea lui `shared_secret` și `identity_secret` al contului pe care intenționezi să îl adaugi la ASF 2FA, într-un fişier text nou cu structura de mai jos:
 
@@ -113,6 +118,8 @@ Acum ca ati extras cu succes detaliile necesare, dezactivati modulul pentru a pr
 Înlocuiește valoarea `STRING` cu o cheie privată adecvată din detaliile extrase. Odată ce faci asta, redenumește fișierul la `BotName. aFile`, unde `BotName` este numele botului tău la care adaugi ASF 2FA și pune-l în directorul ASF `config` dacă nu ai fost încă.
 
 Lansează ASF, care ar trebui să observe fișierul tău și să îl importe. Presupunând că ați importat fișierul corect cu secrete valide, totul ar trebui să funcționeze corect, pe care îl puteți verifica folosind comenzile `2fa`. Dacă ați făcut o greșeală, puteți întotdeauna să eliminați `Bot.db` și să începeți din nou dacă este necesar.
+
+</details>
 
 ### SteamDesktopAutentificator
 

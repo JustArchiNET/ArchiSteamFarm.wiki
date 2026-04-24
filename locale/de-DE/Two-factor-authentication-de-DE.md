@@ -94,12 +94,17 @@ Stellen Sie sicher, dass Ihr Authentifikator funktioniert, indem Sie überprüfe
 
 Im Allgemeinen benötigen Sie für den Import des Authentifikators von Ihrem Android-Handy **[root](https://de.wikipedia.org/wiki/Rooting_(Android_OS))**-Zugriff. Die folgenden Anweisungen erfordern von Ihnen gewisse Kenntnisse aus der „Android Modding-Welt“; wir werden definitiv nicht jeden Schritt hier erklären. Besuchen Sie **[XDA](https://xdaforums.com)** und andere Ressourcen für zusätzliche Informationen/Hilfe zum unten stehenden.
 
+**Ab heute gibt es keine bekannte, bestätigte Extraktionsmethode, die weiterhin funktioniert. Sie können versuchen, den folgenden Schritten zu folgen, z.B. mit veralteter App-Version, aber wir garantieren nicht, dass sie ordnungsgemäß funktioniert. Erwägen Sie stattdessen die Methode des Joint-Authenticators.**
+
+<details>
+  <summary>Archivanweisungen</summary>
+
 Angenommen, Sie haben offizielle **[Steam App](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funktioniert und betriebsbereit (unten muss Ihr Gerät gerootet werden):
 
 - Installieren Sie **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** und aktivieren Sie Zygisk in den Einstellungen.
 - Installieren Sie **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (für Zygisk) und stellen Sie sicher, dass es funktioniert.
-- Installieren Sie **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed-Modul und aktivieren Sie es in den LSPosed-Einstellungen.
-- Erzwinge die Steam App zu töten, dann öffne sie, die Details des Dampfwachs sollten automatisch in deine Zwischenablage kopiert werden.
+- Installieren Sie **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** oder **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed Modul und aktivieren Sie es in den LSPosed-Einstellungen.
+- Erzwinge die Steam-App zu beenden und dann zu öffnen, sollten die Details des Dampfwachs nun für das Kopieren in die Zwischenablage verfügbar sein.
 
 Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktivieren Sie das Modul, um die automatische Kopie jedes Mal zu verhindern kopiere dann den Wert von `shared_secret` und `identity_secret` des Kontos das du zu ASF 2FA hinzufügen möchtest in eine neue Textdatei mit untenstehender Struktur:
 
@@ -113,6 +118,8 @@ Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktiviere
 Ersetzen Sie jeden `STRING` Wert durch einen passenden privaten Schlüssel aus den extrahierten Details. Benennen Sie die Datei in `BotName.maFile` um, wobei `BotName` der Name Ihres Bots ist, zu dem Sie ASF-2FA hinzufügen und legen Sie es in ASF’s Verzeichnis `config` ab, wenn Sie es bislang nicht getan haben.
 
 Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
+
+</details>
 
 ### SteamDesktopAuthenticator (SDA)
 

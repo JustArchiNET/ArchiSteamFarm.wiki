@@ -94,12 +94,17 @@ Varmista, että todennuslaitteesi toimii tarkistamalla, toimiiko yllä olevat to
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. Alla olevat ohjeet vaativat sinulta melko kunnollista tietoa Android-modausmaailmassa, emme varmasti aio selittää joka askel täällä, vieraile **[XDA](https://xdaforums.com)** ja muut resurssit lisätietoihin/apuun.
 
+**Tästä päivästä lähtien ei ole tiedossa, vahvistettu louhintamenetelmä, joka toimii edelleen. Voit kuitenkin yrittää seurata alla olevia vaiheita esim. vanhentuneella sovellusversiolla, mutta emme takaa, että se toimii oikein. Harkitse sen sijaan nivelentodentajan menetelmää.**
+
+<details>
+  <summary>Arkistoinnin ohjeet</summary>
+
 Olettaen, että sinulla on virallinen **[Steam-sovellus](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** toimii ja toimii (alla tarvitaan laitteesi rooting your device):
 
 - Asenna **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** ja ota Zygisk käyttöön asetuksissa.
 - Asenna **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** Zygiskille ja varmista, että se toimii.
-- Asenna **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed moduuli ja ota se käyttöön LSPosed asetuksissa.
-- Takaa Steam-sovellus, avatkaa se, höyryn vartijan tiedot olisi pitänyt kopioida automaattisesti leikepöydälle.
+- Asenna **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** tai **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed moduuli ja ota se käyttöön LSPosed asetuksissa.
+- Pakota Steam sovellus, sitten avata se, höyry vartija yksityiskohdat pitäisi nyt olla saatavilla kopioida leikepöydälle.
 
 Nyt kun olet onnistuneesti poistanut vaaditut tiedot, poista moduuli käytöstä estääksesi automaattisen kopioinnin joka kerta kopioi sitten tilin `jaetun` ja `identity_secret` arvo, jonka aiot lisätä ASF 2FA:han, uuteen tekstitiedostoon, jonka rakenne on alapuolella:
 
@@ -113,6 +118,8 @@ Nyt kun olet onnistuneesti poistanut vaaditut tiedot, poista moduuli käytöstä
 Korvaa jokainen `STRING` arvo sopivalla yksityisellä avaimella poimituista yksityiskohdista. Kun teet sen, nimeä tiedosto uudelleen nimellä `BotName. aFile`, jossa `BotName` on nimi bot olet lisäämällä ASF 2FA, ja laita se ASF:n `config` -hakemistoon, jos et ole vielä.
 
 Käynnistä ASF, jonka pitäisi huomata tiedosto ja tuoda se. Oletetaan, että olet tuonut oikean tiedoston voimassa olevine salaisuuksineen, kaiken pitäisi toimia kunnolla, minkä voit tarkistaa käyttämällä `2fa` komentoja. Jos olet tehnyt virheen, voit aina poistaa `Bot.db` ja aloittaa alusta tarvittaessa.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

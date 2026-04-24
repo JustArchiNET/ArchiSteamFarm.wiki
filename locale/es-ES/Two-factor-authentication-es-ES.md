@@ -94,12 +94,17 @@ Asegúrate de que tu autenticador funciona comprobando si las acciones anteriore
 
 Normalmente, para importar el autenticador de tu teléfono Android necesitarás acceso **[root](https://es.wikipedia.org/wiki/Root_(Android))**. Las instrucciones siguientes requieren que tengas un conocimiento decente en el mundo del "modding" de Android, definitivamente no vamos a explicar todos los pasos, visita **[XDA](https://xdaforums.com)** y otras fuentes para información adicional o ayuda con lo siguiente.
 
+**A día de hoy, no hay ningún método de extracción conocido y confirmado que siga funcionando. De todos modos puedes intentar seguir los pasos a continuación, por ejemplo, con una versión obsoleta de la aplicación, pero no garantizamos que funcione correctamente. En su lugar, considera usar el método de autenticador conjunto.**
+
+<details>
+  <summary>Instrucciones de archivo</summary>
+
 Asumiendo que tienes la  **[aplicación de Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** oficial funcionando y operativa (lo siguiente requiere rootear tu dispositivo):
 
 - Instala **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** y habilita Zygisk en los ajustes.
 - Instala **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (para Zygisk) y comprueba que funciona.
-- Instala el módulo de LSPosed **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** y habilítalo en la configuración de SLPosed.
-- Fuerza el cierre de la aplicación de Steam, luego ábrela, los detalles de Steam Guard deberían haber sido copiados automáticamente al portapapeles.
+- Instala el módulo LSPosed **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** o **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** y habilítalo en opciones LSPosed.
+- Fuerza el cierre de la aplicación de Steam, luego ábrela, los detalles de Steam guard deberían estar disponibles para copiar.
 
 Ahora que has extraído exitosamente los detalles necesarios, deshabilita el módulo para prevenir la copia automática cada vez, luego copia el valor de `shared_secret` e `identity_secret` de la cuenta que quieres añadir a ASF 2FA, en un nuevo archivo de texto con la siguiente estructura:
 
@@ -113,6 +118,8 @@ Ahora que has extraído exitosamente los detalles necesarios, deshabilita el mó
 Reemplaza cada valor `STRING` con la clave privada de los detalles extraídos. Ahora, renombra el archivo a `BotName.maFile`, donde `BotName` es el nombre del bot que estás añadiendo a ASF 2FA, y colócalo en el directorio `config` de ASF si aún no lo has hecho.
 
 Ejecuta ASF, que debería detectar tu archivo e importarlo. Asumiendo que has importado el archivo correcto con los detalles confidenciales válidos, todo debería funcionar correctamente, lo que puedes verificar usando los comandos `2fa`. Si cometiste algún error, puedes eliminar `Bot.db` y empezar de cero si es necesario.
+
+</details>
 
 ### SteamDesktopAuthenticator
 
@@ -169,7 +176,7 @@ Simplemente cierra ASF y elimina el archivo `BotName.db` del bot con ASF 2FA que
 
 ### Estoy usando el autenticador conjunto, ¿puedo mover mi aplicación a otro teléfono?
 
-**NO**. Lo que Steam indica como "mover" o "transferir" el autenticador, realmente equivale a invalidar el anterior y asignar uno nuevo, en un solo paso. Esto te permite omitir, por ejemplo, algunos tiempos de espera excesivos al hacer esos dos pasos independientemente, sin embargo, en lo que se refiere a ASF, esto realmente invalida las credenciales previamente generadas en ASF, volviendo no operativo todo el módulo ASF 2FA.
+**No**. Lo que Steam indica como "mover" o "transferir" el autenticador, realmente equivale a invalidar el anterior y asignar uno nuevo, en un solo paso. Esto te permite omitir, por ejemplo, algunos tiempos de espera excesivos al hacer esos dos pasos independientemente, sin embargo, en lo que se refiere a ASF, esto realmente invalida las credenciales previamente generadas en ASF, volviendo no operativo todo el módulo ASF 2FA.
 
 La forma recomendada es eliminar tu autenticador en el teléfono anterior y utilizar el método de autenticador conjunto otra vez en el teléfono nuevo. Si ya has movido tu autenticador, entonces las credenciales ASF 2FA anteriores ya están invalidadas, lo único que faltaría ahora es eliminar tu autenticador "movido", y vincular uno nuevo usando otra vez el método de autenticador conjunto.
 

@@ -94,12 +94,17 @@ Ujistěte se, že vaše autentifikátor funguje kontrolou, zda výše uvedené a
 
 Obecně pro import autentifikátoru z vašeho Android telefonu budete potřebovat **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Níže uvedené instrukce vyžadují od vás docela slušné znalosti ve světě modding Android, určitě nechceme vysvětlit každý krok zde. navštivte **[XDA](https://xdaforums.com)** a další zdroje pro další informace/pomoc níže.
 
+**K dnešnímu dni neexistuje žádná známá metoda těžby, která by nadále fungovala. Můžete se přesto pokusit sledovat níže uvedené kroky, např. se zastaralou verzí aplikace, ale nezaručujeme, že bude fungovat správně. Zvažte použití metody spoluautentizátoru.**
+
+<details>
+  <summary>Pokyny k archivaci</summary>
+
 Předpokládejme, že máte oficiální **[Steam aplikaci](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funkční a funkční (níže vyžaduje rootnutí vašeho zařízení):
 
 - Nainstalujte **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** a povolte Zygisk v nastavení.
 - Nainstalujte **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (pro Zygisk) a ujistěte se, že funguje.
-- Nainstalujte **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed modul a povolte jej v nastavení LSPosed.
-- Vynutit ukončení aplikace Steam a poté ji otevřít, měly by být údaje parního strážce automaticky zkopírovány do vaší schránky.
+- Nainstalujte **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** nebo **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed modul a povolte jej v nastavení LSPosed.
+- Vynutit ukončení Steam aplikace a poté ji otevřít, Steam ochranný systém by nyní měl být k dispozici detaily pro kopírování do schránky.
 
 Nyní, když jste úspěšně extrahovali požadované podrobnosti, zakažte modul tak, aby se zabránilo automatickému kopírování, poté zkopírujte hodnotu `shared_secret` a `identity_secret` účtu, který chcete přidat do ASF 2FA, do nového textového souboru s níže uvedenou strukturou:
 
@@ -113,6 +118,8 @@ Nyní, když jste úspěšně extrahovali požadované podrobnosti, zakažte mod
 Nahradit každou hodnotu `STRING` vhodným soukromým klíčem z extrahovaných podrobností. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Spusťte ASF, která by měla zaznamenat váš soubor a importovat jej. Předpokládejme, že jste importovali správný soubor s platnými tajnými klíči, vše by mělo fungovat správně, což můžete ověřit pomocí příkazů `2fa`. Pokud jste udělali chybu, můžete vždy odstranit `Bot.db` a v případě potřeby začít znovu.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

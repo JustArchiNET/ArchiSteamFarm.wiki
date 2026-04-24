@@ -94,12 +94,17 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。 下列說明需要您擁有對Android修改的大量知識，我們無法在這邊詳細解釋每個步驟，請造訪&#8203;**[XDA](https://xdaforums.com)**&#8203;或查詢其他網站，以獲得下列說明的額外資訊及幫助。
 
+**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
+
+<details>
+  <summary>Archival instructions</summary>
+
 假設您擁有能夠正常使用的官方&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;（下列步驟需要您的設備已有Root權限）：
 
 - 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
 - 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203;（為Zygisk安裝），並確保它能夠運作。
-- 安裝&#8203;**[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)**&#8203;的LSPosed模組，並在LSPosed的設定中啟用它。
-- 強制終止Steam應用程式，重新開啟，Steam Guard的詳細資料會自動被複製到您的剪貼簿中。
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Force kill Steam app, then open it, steam guard details should now be available for copying to clipboard.
 
 現在您已成功擷取出所需的詳細資訊了，可以將模組停用以防之後每次執行時都會自動複製，然後複製您想要使用ASF雙重驗證帳號的&#8203;`shared_secret`&#8203;及&#8203;`identity_secret`&#8203;的值，並貼到一個擁有下列結構的新的文字檔中：
 
@@ -113,6 +118,8 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 將&#8203;`STRING`&#8203;值取代成擷取出的詳細資料中的對應私鑰。 完成後，將檔案重新命名成&#8203;`BotName.maFile`&#8203;，且&#8203;`BotName`&#8203;是您要使用ASF雙重驗證的Bot的名稱，然後將這份檔案放進ASF的&#8203;`config`&#8203;資料夾中（若您還未放入）。
 
 啟動ASF，它會發現您的檔案並匯入。 假設您已匯入具有有效密鑰的正確檔案，應該一切都運作正常，您可以使用&#8203;`2fa`&#8203;指令來驗證。 若您做錯了，隨時可以刪除&#8203;`Bot.db`&#8203;來重新開始。
+
+</details>
 
 ### SteamDesktopAuthenticator
 

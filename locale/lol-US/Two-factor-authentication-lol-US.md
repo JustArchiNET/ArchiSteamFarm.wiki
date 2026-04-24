@@ -94,12 +94,17 @@ ENSURE DAT UR AUTHENTICATOR WERKZ BY CHECKIN IF ABOOV ACSHUNS WERK - IF THEY DOA
 
 IN GENERAL 4 IMPORTIN AUTHENTICATOR FRUM UR ANDROID FONE U WILL NED **[ROOT](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** ACCES. TEH BELOW INSTRUCSHUNS REQUIRE FRUM U FAIRLY DESENT KNOWLEDGE IN ANDROID MODDIN WURLD, WERE DEFINITELY NOT GOIN 2 EXPLAIN EVRY STEP HER, VISIT **[XDA](https://xdaforums.com)** AN OTHR RESOURCEZ 4 ADDISHUNAL INFORMASHUN/HALP WIF BELOW.
 
+**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
+
+<details>
+  <summary>Archival instructions</summary>
+
 ASSUMIN U HAS OFFISHUL **[STEAM APP](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** WERKIN AN OPERASHUNAL (BELOW REQUIREZ ROOTIN UR DEVICE):
 
 - INSTALL **[MAGISK](https://topjohnwu.github.io/Magisk/install.html)** AN ENABLE ZYGISK IN DA SETTINGS.
 - INSTALL **[LPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (4 ZYGISK) AN ENSURE IT WERKZ.
-- INSTALL **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed MODULE AN ENABLE IT IN LSPosed SETTINGS.
-- FORCE KILL STEAM APP, DEN OPEN IT, STEAM GUARD DETAILS SHUDVE BEEN AUTOMATICALLY COPID 2 UR CLIPBORD.
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Force kill Steam app, then open it, steam guard details should now be available for copying to clipboard.
 
 NAO DAT UVE SUCCESFULLY EXTRACTD REQUIRD DETAILS, DISABLE TEH MODULE 2 PREVENT TEH AUTO-COPY EACH TIEM, DEN COPY VALUE OV `shared_secret` AN `identity_secret` OV TEH AKOWNT DAT U INTEND 2 ADD 2 ASF 2FA, INTO NEW TEXT FILE WIF BELOW STRUCCHUR:
 
@@ -113,6 +118,8 @@ NAO DAT UVE SUCCESFULLY EXTRACTD REQUIRD DETAILS, DISABLE TEH MODULE 2 PREVENT T
 REPLACE EACH `STRIN` VALUE WIF APPROPRIATE PRIVATE KEY FRUM EXTRACTD DETAILS. ONCE U DO DAT, RENAME TEH FILE 2 `BotName.maFile` WER `BotName` IZ TEH NAYM OV UR BOT URE ADDIN ASF 2FA 2, AN PUT IT IN ASFS `config` DIRECTORY IF U HAVENT YET.
 
 LAUNCH ASF, WHICH SHUD NOTICE UR FILE AN IMPORT IT. ASSUMIN DAT UVE IMPORTD TEH CORRECT FILE WIF VALID SECRETS, EVRYTHIN SHUD WERK PROPERLY, WHICH U CAN VERIFY BY USIN `2fa` COMMANDZ. IF U MADE MISTAEK, U CAN ALWAYS REMOOV `Bot.db` AN START OVAR IF NEEDD.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

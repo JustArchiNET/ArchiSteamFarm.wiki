@@ -94,12 +94,17 @@ Zorg ervoor dat je authenticator werkt door te controleren of bovenstaande actie
 
 Om de authenticator van uw Android-telefoon te importeren heeft u over het algemeen **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** toegang nodig. De onderstaande instructies vereisen van u behoorlijk behoorlijke kennis in de Android modding wereld, we gaan zeker niet elke stap hier uitleggen, bezoek **[XDA](https://xdaforums.com)** en andere bronnen voor aanvullende informatie/hulp met hieronder.
 
+**Op dit moment is er geen bekende methode voor bevestigde extractie die nog steeds werkt. Je kunt toch proberen onderstaande stappen te volgen, bijvoorbeeld met verouderde app versie, maar we garanderen niet dat het goed werkt. Overweeg om in plaats daarvan de joint-authenticator methode te gebruiken.**
+
+<details>
+  <summary>Archivering instructies</summary>
+
 Ervan uitgaande dat je officiële **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** werkt en operationeel (vereist het rooten van je apparaat):
 
 - Installeer **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** en schakel Zygisk in in de instellingen.
 - Installeer **[Verlies](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (voor Zygisk) en zorg ervoor dat het werkt.
-- Installeer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module en activeer het in LSPosed instellingen.
-- Dwing Steam app geforceerd te sluiten, vervolgens te openen, de stoommachtigheid details zouden automatisch gekopieerd moeten worden naar je klembord.
+- Installeer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** of **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module en schakel het in in de verliesde instellingen.
+- Dwing Steam app geforceerd te openen, vervolgens de steam guard details moeten nu beschikbaar zijn om naar het klembord te kopiëren.
 
 Nu je de vereiste gegevens hebt uitgepakt, schakel de module uit om te voorkomen dat de auto-kopie elke keer wordt gekopieerd Kopieer vervolgens de waarde van `shared_secret` en `identity_secret` van het account dat je van plan bent toe te voegen aan ASF 2FA, in een nieuw tekstbestand met de onderstaande structuur:
 
@@ -113,6 +118,8 @@ Nu je de vereiste gegevens hebt uitgepakt, schakel de module uit om te voorkomen
 Vervang elke EEN `STRING` waarde door de juiste private key uit uitgepakte details. Zodra je dat doet, hernoem je het bestand naar `BotName. aFile`, waar `BotName` de naam is van je bot waaraan je ASF 2FA toevoegt en stop het in de ASF's `config` map als je nog niet hebt
 
 Start ASF, dat je bestand opmerkt en importeert. Ervan uitgaande dat u het juiste bestand met geldige geheimen hebt geïmporteerd, zou alles goed moeten werken, wat u kunt verifiëren met `2fa` commando's. Als je een fout hebt gemaakt, kun je altijd `Bot.db` verwijderen en zo nodig opnieuw beginnen.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

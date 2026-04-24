@@ -94,12 +94,17 @@ Ensure that your authenticator works by checking if above actions work - if they
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
+**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
+
+<details>
+  <summary>Archival instructions</summary>
+
 Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
 
 - Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
 - Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, steam guard details should've been automatically copied to your clipboard.
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Force kill Steam app, then open it, steam guard details should now be available for copying to clipboard.
 
 Now that you've successfully extracted required details, disable the module to prevent the auto-copy each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
 
@@ -113,6 +118,8 @@ Now that you've successfully extracted required details, disable the module to p
 Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. Bir hata yaptıysanız, her zaman `Bot.db` 'yi kaldırabilir ve gerekirse baştan başlayabilirsiniz.
+
+</details>
 
 ### SteamDesktopAuthenticator
 
@@ -165,11 +172,11 @@ ASF'yi durdurun ve kaldırmak istediğiniz ASF 2AD ile bağlantılı botun `BotN
 
 ### I linked authenticator in third-party app, then imported to ASF. Can I now link it again on my phone?
 
-**Hayır**. Doing so will invalidate the previously imported credentials and your ASF 2FA will stop functioning (by generating codes no longer being accepted by Steam). Firstly decide where you want to have your original or third-party authenticator located, then import it as ASF 2FA.
+**No**. Doing so will invalidate the previously imported credentials and your ASF 2FA will stop functioning (by generating codes no longer being accepted by Steam). Firstly decide where you want to have your original or third-party authenticator located, then import it as ASF 2FA.
 
 ### I'm using joint authenticator, can I move my app to another phone?
 
-**No**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating the old one and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
+**Hayır**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating the old one and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
 
 The recommended way is to remove your authenticator entirely on the old phone and use the joint authenticator method again on the new phone. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
 

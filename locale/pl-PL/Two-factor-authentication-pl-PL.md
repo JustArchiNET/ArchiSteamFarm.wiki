@@ -94,12 +94,17 @@ Upewnij się, że Twój uwierzytelniacz działa poprzez sprawdzenie czy powyższ
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. Poniższe instrukcje wymagają od Ciebie dość przyzwoitej wiedzy w świecie modyfikacji Androida, na pewno nie wyjaśnimy każdego kroku tutaj, odwiedź **[XDA](https://xdaforums.com)** i inne zasoby, aby uzyskać dodatkowe informacje/pomoc poniżej.
 
+**Jak dotąd nie wiadomo, potwierdzona metoda ekstrakcji, która nadal funkcjonuje. Możesz spróbować wykonać poniższe kroki, np. z przestarzałą wersją aplikacji, ale nie gwarantujemy, że będzie ona działać poprawnie. Zamiast tego rozważ użycie metody współuwierzytelniania.**
+
+<details>
+  <summary>Instrukcje archiwizacji</summary>
+
 Załóżmy, że masz oficjalne **[aplikacja Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** działa i działa (poniżej wymaga rootowania urządzenia):
 
 - Zainstaluj **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** i włącz Zygisk w ustawieniach.
 - Zainstaluj **[StrSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (dla Zygisk) i upewnij się, że działa.
-- Zainstaluj **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** Utracony moduł i włącz go w ustawieniach utraconych.
-- Wymuś zabicie aplikacji Steam, a następnie otwórz ją, szczegóły ochrony Steam powinny zostać automatycznie skopiowane do schowka.
+- Zainstaluj **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** lub **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** Utracony moduł i włącz go w utraconych ustawieniach.
+- Wymuś zabicie aplikacji Steam, a następnie otwórz ją, szczegóły ochrony Steam powinny być teraz dostępne do kopiowania do schowka.
 
 Teraz, gdy pomyślnie wyodrębniłeś wymagane szczegóły, wyłącz moduł, aby zapobiec automatycznemu kopiowaniu za każdym razem, następnie skopiuj wartość `shared_secret` i `identity_secret` konta, które zamierzasz dodać do ASF 2FA, do nowego pliku tekstowego o poniżej strukturze:
 
@@ -113,6 +118,8 @@ Teraz, gdy pomyślnie wyodrębniłeś wymagane szczegóły, wyłącz moduł, aby
 Zastąp każdą wartość `STRING` odpowiednim kluczem prywatnym z wyodrębnionych szczegółów. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Uruchom ASF, które powinny zauważyć Twój plik i zaimportować go. Zakładając, że zaimportowałeś poprawny plik z prawidłowymi sekretami, wszystko powinno działać prawidłowo, co można zweryfikować za pomocą poleceń `2fa`. Jeśli popełniłeś błąd, zawsze możesz usunąć `Bot.db` i zacząć w razie potrzeby.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

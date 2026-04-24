@@ -94,12 +94,17 @@ Assurez-vous que votre authentificateur fonctionne en vérifiant si les actions 
 
 En général pour importer l'authentificateur depuis votre téléphone Android, vous aurez besoin d'un accès **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))**. Les instructions ci-dessous requièrent de votre part des connaissances relativement décentes dans le monde du modding Android, nous ne allons certainement pas expliquer chaque étape ici, visitez **[XDA](https://xdaforums.com)** et d'autres ressources pour plus d'informations ou d'aide ci-dessous.
 
+**À partir d’aujourd’hui, il n’existe aucune méthode d’extraction reconnue et confirmée qui continue de fonctionner. Vous pouvez quand même essayer de suivre les étapes ci-dessous, par exemple avec une version obsolète de l'application, mais nous ne garantissons pas que cela fonctionnera correctement. Envisagez d'utiliser la méthode joint-authenticator à la place.**
+
+<details>
+  <summary>Instructions d'archivage</summary>
+
 En supposant que vous ayez fonctionné et opérationnel sur l'application Steam **[officielle](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** (nécessite le rootage de votre appareil) :
 
 - Installez **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** et activez Zygisk dans les paramètres.
 - Installez **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (pour Zygisk) et assurez-vous que cela fonctionne.
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module and enable it in LSPosed settings.
-- Forcer la fermeture de l'application Steam, puis l'ouvrir, les détails du garde de vapeur devraient être automatiquement copiés dans votre presse-papiers.
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Forcer la fermeture de l'application Steam, puis l'ouvrir, les détails du garde de vapeur devraient maintenant être disponibles pour la copie dans le presse-papiers.
 
 Maintenant que vous avez extrait avec succès les détails requis, désactivez le module pour éviter la copie automatique à chaque fois, puis copiez la valeur de `shared_secret` et `identity_secret` du compte que vous comptez ajouter à ASF 2FA, dans un nouveau fichier texte avec la structure ci-dessous :
 
@@ -113,6 +118,8 @@ Maintenant que vous avez extrait avec succès les détails requis, désactivez l
 Remplacez chaque valeur `STRING` par une clé privée appropriée à partir des détails extraits. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Lancez ASF, qui devrait remarquer votre fichier et l'importer. En supposant que vous avez importé le fichier correct avec des secrets valides, tout devrait fonctionner correctement, que vous pouvez vérifier en utilisant les commandes `2fa`. Si vous avez fait une erreur, vous pouvez toujours supprimer `Bot.db` et recommencer si nécessaire.
+
+</details>
 
 ### SteamDesktopAuthenticator
 
@@ -165,11 +172,11 @@ Arrêtez simplement ASF et supprimez le fichier BotName.db</ 0>  du bot associé
 
 <h3 spaces-before="0">J'ai lié l'authentificateur dans une application tierce, puis importé dans ASF. Puis-je maintenant le relier à nouveau sur mon téléphone?</h3>
 
-<p spaces-before="0"><strong x-id="1">Non</strong> Cela invalidera les identifiants précédemment importés et votre 2FA ASF cessera de fonctionner (en générant des codes qui ne sont plus acceptés par Steam). Déterminez d'abord où vous voulez que votre authentificateur original ou tiers soit localisé, puis importez-le en tant qu'ASF 2FA.</p>
+<p spaces-before="0"><strong x-id="1">No</strong>. Cela invalidera les identifiants précédemment importés et votre 2FA ASF cessera de fonctionner (en générant des codes qui ne sont plus acceptés par Steam). Déterminez d'abord où vous voulez que votre authentificateur original ou tiers soit localisé, puis importez-le en tant qu'ASF 2FA.</p>
 
 <h3 spaces-before="0">J'utilise l'authentificateur conjoint, puis-je déplacer mon application sur un autre téléphone ?</h3>
 
-<p spaces-before="0"><strong x-id="1">No</strong>. Ce que la vapeur indique comme authentificateur « déplacement » ou « transfert », équivaut en fait à invalider l'ancien et à en assigner un nouveau, en une étape. Cela vous permet de sauter par ex. un temps de recharge excessif par rapport à la réalisation de ces deux étapes indépendamment, cependant, en ce qui concerne ASF, ceci invalide en fait les identifiants que vous avez précédemment générés dans ASF, rendant l'ensemble du module ASF 2FA non opérationnel.</p>
+<p spaces-before="0"><strong x-id="1">Non</strong> Ce que la vapeur indique comme authentificateur « déplacement » ou « transfert », équivaut en fait à invalider l'ancien et à en assigner un nouveau, en une étape. Cela vous permet de sauter par ex. un temps de recharge excessif par rapport à la réalisation de ces deux étapes indépendamment, cependant, en ce qui concerne ASF, ceci invalide en fait les identifiants que vous avez précédemment générés dans ASF, rendant l'ensemble du module ASF 2FA non opérationnel.</p>
 
 <p spaces-before="0">La façon recommandée est de retirer entièrement votre authentificateur sur l'ancien téléphone et d'utiliser à nouveau la méthode d'authentificateur commun sur le nouveau téléphone. Si vous avez déjà déplacé votre authentificateur, les anciens identifiants ASF 2FA sont déjà invalidés, la seule chose qui reste maintenant est de supprimer votre authentificateur « déplacé » et de relier un nouveau authentificateur en utilisant la méthode d'authentification commune.</p>
 

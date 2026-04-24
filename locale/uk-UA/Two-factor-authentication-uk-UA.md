@@ -94,12 +94,17 @@ In general, import process involves dropping `maFile` in appropriate format to A
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
+**На сьогоднішній день ніхто не знає, метод підтвердження видобутку, який продовжує працювати. Ви можете спробувати виконати нижче кроки, наприклад за допомогою застарілої версії, але ми не гарантуємо, що вона працює належним чином. Можливо, замість цього використовуйте метод примусового з'єднання.**
+
+<details>
+  <summary>Архівувати інструкції</summary>
+
 Якщо ви маєте офіційну **[програму Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** про роботу та функціонування (нижче потребує root-доступу):
 
 - Встановіть **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** і увімкніть Zygisk в налаштуваннях.
 - Встановіть **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (для Zygisk) і переконайтеся, що вона працює.
-- Встановити **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed модуль та включити його у LSPosed налаштуваннях.
-- Примусово завершити програму Steam, а потім відкрити її, інформацію про гвардія повинно бути автоматично скопійовано до буфера обміну.
+- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Примусово вбивати додаток Steam, а потім відкривати інформацію про гвардія нині має бути доступна для копіювання до буфера обміну.
 
 Тепер, коли ви успішно видобули необхідні подробиці, вимкніть модуль для запобігання автоматичного копіювання щоразу, а потім скопіюйте значення `shared_secret` та `identity_secret` облікового запису, який ви маєте намір додати до ASF 2FA, в новий текстовий файл з нижньою структурою:
 
@@ -113,6 +118,8 @@ In general for importing authenticator from your Android phone you will need **[
 Замінити кожне значення `STRING` відповідним закритим ключем особливих деталей. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Запустіть ASF, який повинен помітити ваш файл і імпортувати його. Припускаючи, що ви імпортували правильний файл з дійсними секретами, все повинно працювати належним чином, за допомогою команд `2fa`. Якщо ви помилилися, ви завжди можете видалити `Bot.db` і почати заново, якщо потрібно.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

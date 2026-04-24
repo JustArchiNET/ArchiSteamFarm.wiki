@@ -94,12 +94,17 @@ ASFは、手順が完了すると認証器を自動的にインポートしま�
 
 一般的に、Android 端末から認証器をインポートするには、 **[ルート](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** アクセスが必要です。 以下の手順は、AndroidのModdingの世界ではかなりまともな知識を必要とします。ここではすべてのステップを説明するつもりはありません。 以下の追加情報/ヘルプについては、 **[XDA](https://xdaforums.com)** およびその他のリソースを参照してください。
 
+**今日までに、機能し続ける確認された抽出方法は不明です。 いずれにせよ、以下の手順に従うことができます。例えば、古いバージョンのアプリでは、正常に動作することは保証されません。 代わりにjoint-authenticatorメソッドを使用することを検討してください。**
+
+<details>
+  <summary>アーカイブの説明</summary>
+
 公式の **[Steamアプリ](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** の動作と動作を想定しています (以下にあなたのデバイスを応援する必要があります):
 
 - **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** をインストールし、設定で Zygisk を有効にします。
 - **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (Zygisk用) をインストールし、動作を確認します。
-- **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed モジュールをインストールし、LSPosed 設定で有効にします。
-- Steamアプリを強制終了し、それを開き、Steamガードの詳細を自動的にクリップボードにコピーする必要があります。
+- **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** または **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
+- Steamアプリを強制終了し、それを開き、Steamガードの詳細をクリップボードにコピーするために利用できるようになりました。
 
 必要な詳細の抽出に成功したので、毎回自動コピーを防ぐためにモジュールを無効にしてください 次に、ASF2FAに追加するアカウントの `shared_secret` と `identity_secret` の値をコピーします 以下の構造を持つ新しいテキストファイルに変換します。
 
@@ -113,6 +118,8 @@ ASFは、手順が完了すると認証器を自動的にインポートしま�
 抽出された詳細から適切な秘密鍵に各 `STRING` 値を置き換えます。 Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 ASFを起動し、ファイルに気づき、インポートします。 有効なシークレットを持つ正しいファイルをインポートしたと仮定すると、すべてが正常に動作し、 `2fa` コマンドを使用して確認できます。 間違いを犯した場合は、 `Bot.db` をいつでも削除して、必要に応じてやり直すことができます。
+
+</details>
 
 ### SteamDesktopAuthenticator
 

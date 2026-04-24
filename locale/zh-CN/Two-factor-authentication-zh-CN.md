@@ -94,12 +94,17 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 
 一般情况下，从 Android 手机导入验证器需要您拥有 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 权限。 下面的步骤要求您对 Android 刷机领域有一定程度的了解，我们显然不会详细解释每一步，您可以访问 **[XDA](https://xdaforums.com)** 或其他网站获取更多信息和帮助。
 
+**到目前为止，还没有已知的、经确认的采掘方法继续有效。 您可以尝试跟随下面的步骤，例如使用过时的应用程序版本，但我们不保证它会正常工作。 考虑使用 joint-author 方法代替。**
+
+<details>
+  <summary>归档说明</summary>
+
 假定您已经安装可以正常使用的官方 [**Steam 应用**](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)（需要设备已获得 root 权限）。
 
 - 安装 **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** 并在设置中启用 Zygisk。
 - 为 Zygisk 安装 **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**，并确保它能正常工作。
-- 安装 **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed 模块，并在 LSPosed 设置中启用。
-- 强行停止 Steam 应用，然后重新打开，Steam 令牌的详细信息会被自动复制到剪贴板。
+- 安装 **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** 或 **[SteamGuardExtrator](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed 模块并在 LSPosed 设置中启用它。
+- 强制杀死Steam应用，然后打开它，现在应该可以将蒸汽警卫详细信息复制到剪贴板。
 
 现在您已成功提取所需信息，可以禁用模块以免每次都会自动复制，提取您要添加到 ASF 2FA 的帐户信息后，复制该帐户 `shared_secret` 和 `identity_secret` 的值到一个空的文本文件中，其格式为：
 
@@ -113,6 +118,8 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 用提取出来的对应私钥值替换其中的 `STRING`。 完成这一步之后，将此文件重命名为 `BotName.maFile`，其中 `BotName` 是您需要导入 ASF 2FA 的机器人名称，然后，将它放到 ASF 的`config` 文件夹内。
 
 运行 ASF，它会发现您的文件并将其导入。 假如您导入了含有有效密钥的正确文件，一切都应该正常工作，您可以使用 `2fa` 命令来验证。 如果您不小心做错了，也可以随时删除 `Bot.db` 文件以重新开始这个过程。
+
+</details>
 
 ### SteamDesktopAuthenticator
 
@@ -169,7 +176,7 @@ ASF 官方提供了 `MobileAuthenticator` [**插件**](https://github.com/JustAr
 
 ### 我正在使用联合身份验证器，能否将我的应用程序移动到另一部手机？
 
-**不能**。 Steam 所表述的“移动”或“迁移”验证器，实际上等价于一键使旧的验证器失效，同时创建一个新的。 相比于单独进行两个步骤，您能够在这种情况下跳过一些过长的冷却时间，但对 ASF 来说，这会使您之前在 ASF 中生成的凭据失效，进而导致整个 ASF 2FA 模块失效。
+**不**。 Steam 所表述的“移动”或“迁移”验证器，实际上等价于一键使旧的验证器失效，同时创建一个新的。 相比于单独进行两个步骤，您能够在这种情况下跳过一些过长的冷却时间，但对 ASF 来说，这会使您之前在 ASF 中生成的凭据失效，进而导致整个 ASF 2FA 模块失效。
 
 推荐的方式是在旧手机上完全移除您的身份验证器，并在新手机上重新创建联合身份验证器。 如果您已经移动了您的身份验证器，那么旧的 ASF 2FA 凭据已经失效，您能做的只有删除您“移动”后的身份验证器，并再次使用联合身份验证器方法链接一个新的验证器。
 

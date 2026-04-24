@@ -94,12 +94,17 @@ Ensure that your authenticator works by checking if above actions work - if they
 
 In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
+**A partir de hoje, não há um método de extracção conhecido e confirmado que continua a funcionar. Você pode tentar seguir os passos abaixo de qualquer maneira, por exemplo, com a versão desatualizada do aplicativo, mas não garantimos que ele funcionará corretamente. Considere usar o método joint-authenticator em vez disso.**
+
+<details>
+  <summary>Instruções de arquivo</summary>
+
 Supondo que você tenha o aplicativo **[Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** funcionando e funcionando (abaixo requer o rooteamento do seu dispositivo):
 
 - Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
 - Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Instalar **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed módulo e habilitá-lo nas configurações de LSPoseed.
-- Força a matar o aplicativo Steam e, em seguida, abra-o, os detalhes do Steam devem ter sido copiados automaticamente para a área de transferência.
+- Instalar **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** ou **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** Módulo LSPosed e ativá-lo nas configurações de LSPosed
+- Forçar a morte do aplicativo Steam, em seguida, abra-o, os detalhes do Steam devem estar disponíveis para copiar para a área de transferência.
 
 Agora que você extraiu com sucesso os detalhes necessários, desative o módulo para evitar a cópia automática a cada vez então copie o valor da conta `shared_secret` e `identity_secret` da conta que você pretende adicionar ao ASF 2FA, em um novo arquivo de texto com a estrutura abaixo:
 
@@ -113,6 +118,8 @@ Agora que você extraiu com sucesso os detalhes necessários, desative o módulo
 Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
 
 Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+
+</details>
 
 ### SteamDesktopAuthenticator
 

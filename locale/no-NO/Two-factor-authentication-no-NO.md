@@ -94,12 +94,17 @@ Kontroller at autentiseringen fungerer ved å sjekke om ovennevnte handlinger fu
 
 Vanligvis for import av autentiseringsenhet fra Android-telefonen vil du trenge tilgang **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** Instruksjonene nedenfor krever fra deg ganske anstendig kunnskap i Android-modningsverdenen, vi vil definitivt ikke forklare alle trinn her, besøk **[XDA](https://xdaforums.com)** og andre ressurser for ytterligere informasjon/hjelp med nedenfor.
 
+**Det er per i dag ikke kjent noen bekreftede utvinningsmetoder som pågår. Du kan prøve å følge nedenfor trinnene uansett, for eksempel med utdatert app-versjon, men vi garanterer ikke at dette fungerer ordentlig. Vurder bruk av felles autentiseringsmetode i stedet.**
+
+<details>
+  <summary>Instruksjon i arkivet</summary>
+
 Forutsatt at du har offisiell **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** arbeid og drift (nedenfor krever rooting av enheten):
 
 - Installer **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** og aktiver Zygisk i innstillingene.
 - Installer **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) og sørg for at det fungerer.
-- Installer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** LSPosed module og aktiver den i LSPosed Innstillinger.
-- Tving kill Steam app, så åpne den, Steamvaktdetaljer skal automatisk bli kopiert til utklippstavlen.
+- Installer **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** eller **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPandt modul og aktiver den i LSPed-innstillinger.
+- Tving kill Steam app, så åpne den, dampvaktdetaljer kan nå være tilgjengelig for kopiering til utklippstavlen.
 
 Nå som du har lykkes med å hente nødvendige detaljer, deaktiver modulen for å forhindre automatisk kopiering hver gang, så kopier verdien av `shared_secret` og `identity_secret` av kontoen du vil legge til i ASF 2FA, til en ny tekstfil med følgende struktur:
 
@@ -113,6 +118,8 @@ Nå som du har lykkes med å hente nødvendige detaljer, deaktiver modulen for �
 Erstatt hver `STRING` verdi med passende privat nøkkel fra utpakkede detaljer. Når du har gjort det, får du endre navn på filen `BotName. aFil`, hvor `BotName` er navnet på boten du legger til ASF 2FA til, og legg den til i mappen ASF for `config` hvis du ikke har enda.
 
 Start ASF, som skal merke filen og importere den. Forutsatt at du har importert riktig fil med gyldige hemmeligheter, bør alt fungere ordentlig, som du kan bekrefte ved å bruke `2fa` kommandoer. Hvis du gjorde en feil, kan du alltid fjerne `Bot.db` og begynne på nytt om nødvendig.
+
+</details>
 
 ### SteamDesktopAutentisering
 
