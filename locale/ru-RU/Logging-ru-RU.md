@@ -19,29 +19,29 @@ ASF позволяет вам настроить свой собственный
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
     <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
-    <!-- Ниже приведена информация, которая становится активной при запуске IPC-интерфейса ASF -->
+    <!-- Below becomes active when ASF's IPC interface is started -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
   </targets>
 
   <rules>
-    <!-- Следующие записи определяют ведение журнала ASP.NET (IPC), мы объявляем их, чтобы наш последний отлавливатель Debug не включал журналы ASP.NET по умолчанию-->
-    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="ColoredConsole" />
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
 
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
 
-    <!-- Следующие записи определяют ведение журнала ASP.NET (IPC), мы объявляем их, чтобы наш последний отлавливатель Debug не включал журналы ASP.NET по умолчанию -->
-    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="File" />
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="File" />
 
     <logger name="*" minlevel="Debug" writeTo="File" />
 
-    <!-- Ниже приведена информация, которая становится активной при включении IPC-интерфейса ASF -->
-    <!-- Следующие записи определяют ведение журнала ASP.NET (IPC), мы объявляем их, чтобы наш последний отлавливатель Debug не включал журналы ASP.NET по умолчанию -->
-    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
+    <!-- Below becomes active when ASF's IPC interface is enabled -->
+    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="History" />
+    <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="History" />
 
     <logger name="*" minlevel="Debug" writeTo="History" />
