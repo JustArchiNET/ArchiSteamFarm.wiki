@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 `--system-required` - declaring this switch will cause ASF to try signalizing the OS that the process requires system to be up and running for its entire lifetime. This can be proven especially useful when farming on your PC or laptop during night, as ASF will be able to keep your system awake while it's running. This feature is currently supported on Linux and Windows.
 
-On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** function. Two most popular daemons, `systemd` as well as `elogind`, are confirmed to support that. Majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs.
+On Linux, you'll need properly working **[dbus](https://en.wikipedia.org/wiki/D-Bus)** with login daemon that supports **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** function. Two most popular daemons, `systemd` as well as `elogind`, are confirmed to support that. Majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs. You can use `systemd-inhibit --list` command for confirmation whether ASF is properly holding the inhibit lock after starting.
 
 No special requirements on Windows, it should work out of the box.
