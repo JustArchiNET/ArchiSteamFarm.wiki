@@ -238,6 +238,7 @@ server {
 	server_name asf.mydomain.com;
 	ssl_certificate /path/to/your/fullchain.pem;
 	ssl_certificate_key /path/to/your/privkey.pem;
+	ssl_trusted_certificate /path/to/your/chain.pem;
 
 	location ~* /Api/NLog {
 		proxy_pass http://asf-server;
