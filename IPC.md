@@ -254,7 +254,6 @@ server {
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 		proxy_set_header X-Forwarded-Host $http_host;
 		proxy_set_header X-Forwarded-Proto $scheme;
-		proxy_set_header X-Forwarded-Server $host;
 
 		# We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
 		proxy_http_version 1.1;
@@ -274,7 +273,6 @@ server {
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 		proxy_set_header X-Forwarded-Host $http_host;
 		proxy_set_header X-Forwarded-Proto $scheme;
-		proxy_set_header X-Forwarded-Server $host;
 	}
 }
 ```
