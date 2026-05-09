@@ -282,11 +282,11 @@ Example Apache configuration can be found below. Please refer to **[apache docum
 ```apache
 <IfModule mod_ssl.c>
 	<VirtualHost *:443>
-		ServerName asf.mydomain.com
-
 		SSLEngine On
 		SSLCertificateFile /path/to/your/fullchain.pem
 		SSLCertificateKeyFile /path/to/your/privkey.pem
+
+		ServerName asf.mydomain.com
 
 		# TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
 		# You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
