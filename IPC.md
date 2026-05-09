@@ -223,6 +223,11 @@ Yes, we recommend to use a reverse proxy for that. This way you can access your 
 Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
 upstream asf-server {
 	# You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
 	server 127.0.0.1:1242;
@@ -250,7 +255,7 @@ server {
 
 		# We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
 		proxy_http_version 1.1;
-		proxy_set_header Connection "Upgrade";
+		proxy_set_header Connection $connection_upgrade;
 		proxy_set_header Upgrade $http_upgrade;
 	}
 
