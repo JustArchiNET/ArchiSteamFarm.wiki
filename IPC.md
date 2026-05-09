@@ -223,6 +223,11 @@ Yes, we recommend to use a reverse proxy for that. This way you can access your 
 Example Nginx configuration can be found below. We've included full `server` block, although you're interested mainly in `location` ones. Please refer to **[nginx documentation](https://nginx.org/en/docs)** if you need further explanation.
 
 ```nginx
+upstream asf-server {
+	# You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+	server 127.0.0.1:1242;
+}
+
 server {
 	listen *:443 ssl;
 	server_name asf.mydomain.com;
@@ -230,18 +235,16 @@ server {
 	ssl_certificate_key /path/to/your/privkey.pem;
 
 	location ~* /Api/NLog {
-		proxy_pass http://127.0.0.1:1242;
-
-		# Only if you need to override default host
-#		proxy_set_header Host 127.0.0.1;
+		proxy_pass asf-server;
 
 		# X-headers should always be specified when proxying requests to ASF
 		# They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
 		# Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
 		# Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
 		# If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+		proxy_set_header Host $host;
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-		proxy_set_header X-Forwarded-Host $host:$server_port;
+		proxy_set_header X-Forwarded-Host $http_host;
 		proxy_set_header X-Forwarded-Proto $scheme;
 		proxy_set_header X-Forwarded-Server $host;
 
@@ -252,16 +255,14 @@ server {
 	}
 
 	location / {
-		proxy_pass http://127.0.0.1:1242;
-
-		# Only if you need to override default host
-#		proxy_set_header Host 127.0.0.1;
+		proxy_pass asf-server;
 
 		# X-headers should always be specified when proxying requests to ASF
 		# They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
 		# Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
 		# Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
 		# If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+		proxy_set_header Host $host;
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 		proxy_set_header X-Forwarded-Host $host:$server_port;
 		proxy_set_header X-Forwarded-Proto $scheme;
@@ -282,9 +283,11 @@ Example Apache configuration can be found below. Please refer to **[apache docum
 		SSLCertificateKeyFile /path/to/your/privkey.pem
 
 		# TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
+		# You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
 		ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
 		ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
+		# You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
 		ProxyPass "/" "http://127.0.0.1:1242/"
 	</VirtualHost>
 </IfModule>
