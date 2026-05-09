@@ -153,7 +153,7 @@ If you do not require access from all sources, but for example your LAN only, th
 
 ### Using unix socket instead of TCP
 
-Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements. ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation.
+Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements.
 
 ```json
 {
@@ -166,6 +166,8 @@ Unix sockets are supported on non-windows platforms. The below will work out of 
 	}
 }
 ```
+
+ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation. If by any chance this is unwanted, we recommend to modify permission of the socket's folder, e.g. by using `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
 ---
 
