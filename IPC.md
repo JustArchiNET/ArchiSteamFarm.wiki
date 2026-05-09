@@ -151,6 +151,24 @@ If you do not require access from all sources, but for example your LAN only, th
 
 ---
 
+### Using unix socket instead of http
+
+The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements. ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation.
+
+```json
+{
+	"Kestrel": {
+		"Endpoints": {
+			"Unix": {
+				"Url": "http://unix:/run/asf-asf/asf.sock"
+			}
+		}
+	}
+}
+```
+
+---
+
 # Authentication
 
 ASF IPC interface by default does not require any sort of authentication, as `IPCPassword` is set to `null`. However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. If you omit authentication or input wrong password, you'll get `401 - Unauthorized` error. After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
