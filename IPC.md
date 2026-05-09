@@ -240,7 +240,7 @@ server {
 	ssl_certificate_key /path/to/your/privkey.pem;
 
 	location ~* /Api/NLog {
-		proxy_pass asf-server;
+		proxy_pass http://asf-server;
 
 		# X-headers should always be specified when proxying requests to ASF
 		# They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
@@ -260,7 +260,7 @@ server {
 	}
 
 	location / {
-		proxy_pass asf-server;
+		proxy_pass http://asf-server;
 
 		# X-headers should always be specified when proxying requests to ASF
 		# They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
