@@ -83,7 +83,10 @@ The configuration file is based on following JSON structure:
 					"Path": "/path/to/certificate.pfx",
 					"Password": "passwordToPfxFileAbove"
 				}
-			}
+			},
+			"example-unix-socket": {
+				"Url": "http://unix:/run/asf-asf/asf.sock"
+			},
 		},
 		"KnownNetworks": [
 			"10.0.0.0/8",
@@ -95,7 +98,7 @@ The configuration file is based on following JSON structure:
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included 4 example ones above so you can edit them easier.
+`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. By default, ASF listens on IPv4 and IPv6 http addresses, but we've added https examples for you to use, if needed. You should declare only those endpoints that you need, we've included several example ones above so you can edit them easier.
 
 `Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. Doing so will enable access to ASF's IPC interface from other machines, which may pose a security risk. We strongly recommend to use `IPCPassword` (and preferably your own firewall too) **at a minimum** in this case.
 
