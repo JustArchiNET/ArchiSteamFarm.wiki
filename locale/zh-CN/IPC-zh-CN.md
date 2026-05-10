@@ -83,7 +83,10 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
                     "Path": "/path/to/certificate.pfx",
                     "Password": "passwordToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            },
         },
         "KnownNetworks": [
             "10.0.0.0/8",
@@ -95,7 +98,7 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
 }
 ```
 
-`Endpoints`——这是端点的集合，每个端点都有自己的唯一名称（例如 `example-http4`） 和 `Url` 属性指定监听地址，其格式为 `Protocol://Host:Port`。 默认情况下，ASF 会监听 IPv4 和 IPv6 的 HTTP 地址，但如果您需要，也可以参考我们的示例设置 HTTPS。 您应该只声​​明您需要的端点，我们在上面包含了 4 个示例端点，以便您可以更轻松地编辑它们。
+`Endpoints`——这是端点的集合，每个端点都有自己的唯一名称（例如 `example-http4`） 和 `Url` 属性指定监听地址，其格式为 `Protocol://Host:Port`。 默认情况下，ASF 会监听 IPv4 和 IPv6 的 HTTP 地址，但如果您需要，也可以参考我们的示例设置 HTTPS。 您应该只声​​明您需要的端点，我们在上面包含了几个示例端点，以便您可以更轻松地编辑它们。
 
 `Host` 接受 `localhost`、监听接口的固定 IP 地址（IPv4/IPv6）或者表示将 ASF HTTP 服务端绑定到所有可用的网络接口 `*` 值。 使用其他值，例如 `mydomain.com` 或 `192.168.0.*`，效果与 `*` 相同，此处没有实现 IP 过滤，因此如果您设置的 `Host` 值允许远程访问，就必须万分小心。 这样做将会允许其他机器访问 ASF 的 IPC 接口，这可能会带来安全风险。 在这种情况下，我们强烈建议您**至少**设置 `IPCPassword`（并且启用防火墙）。
 
@@ -145,6 +148,26 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
 ```
 
 如果您不需要允许所有来源的访问，例如仅允许局域网，那么更好的办法是检查部署 ASF 的设备本地 IP 地址，例如使用 `192.168.0.10` 而非示例中的 `*`。 遗憾的是，只有您的局域网地址始终相同时才能这样配置，否则，使用 `*`，然后额外配置只允许本地子网访问 ASF 端口的防火墙，可能更适合您。
+
+---
+
+### 使用 Unix 套接字而不是 TCP
+
+非 Windows 平台支持 Unix 套接字。 如果您正在以 `asf` 用户使用我们的 **[Systemd 服务](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-CN#linux-的-systemd-服务)**，则以下配置应该直接可用。 否则，您需要根据自身需求调整。
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+在创建 Unix 套接字时，ASF 有自己的逻辑，自动执行 `chmod` 设置套接字的权限为 `0666`。 如果您不希望这样做，我们建议您修改套接字底层目录的权限，例如，通过 [**Systemd 覆盖**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-CN#覆盖服务单元的部分配置)，在 `[Service]` 下设置 `RuntimeDirectoryMode=0700`。
 
 ---
 
@@ -199,52 +222,59 @@ ASF 默认只会监听 `localhost` 地址，这意味着从本机以外的设备
 
 **是的**，我们的 IPC 与这种部署方式完全兼容，所以如果您愿意，您也可以在自己的工具前面部署反向代理以增强一层安全性与兼容性。 一般来说，ASF 的 Kestrel HTTP 服务端非常安全，即使直接暴露于互联网也没有什么风险，但将其部署在 Apache 或 Nginx 反向代理后面会提供一些其他方式无法实现的功能，例如添加 **[Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication)** 支持以保护 ASF 接口。
 
-下面是一份 Nginx 示例配置文件。 我们在其中包含了完整的 `server` 块，但您可能更关注其中的 `location`。 如果您需要进一步的说明，请参考 **[Nginx 文档](https://nginx.org/en/docs)**。
+下面是一份 Nginx 示例配置文件。 我们提供了最小规模的完整配置。 如果您需要进一步的说明，请参考 **[Nginx 文档](https://nginx.org/en/docs)**。
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # 如果您启用，也可以使用 Unix 套接字，例如 unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
 server {
     listen *:443 ssl;
-    server_name asf.mydomain.com;
+
     ssl_certificate /path/to/your/fullchain.pem;
     ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
+    server_name asf.mydomain.com;
 
     location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
-
-        # 只需在您要覆盖默认 Host 时启用
-#       proxy_set_header Host 127.0.0.1;
+        proxy_pass http://asf-server;
 
         # 代理 ASF 请求时，应该始终指定 X- 前缀的 HTTP 头
         # 这对正确鉴别源 IP 至关重要，使 ASF 能够封禁真正的攻击者而非您的 Nginx 服务器
         # 指定这些头后，ASF 能正确解析发送请求用户的 IP 地址 - 使 Nginx 真正成为反向代理
         # 如果不这样设置，ASF 会认为您的 Nginx 是客户端 - 此时 Nginx 只是一个普通的代理程序
         # 如果您无法在同一台机器上同时运行 Nginx 与 ASF，您很可能还应该额外设置正确的 KnownNetworks
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
 
         # 我们添加了这 3 个额外的选项用于 WebSockets 代理，详见 https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
+        proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
     }
 
     location / {
-        proxy_pass http://127.0.0.1:1242;
-
-        # 只需在您要覆盖默认 Host 时启用
-#       proxy_set_header Host 127.0.0.1;
+        proxy_pass http://asf-server;
 
         # 代理 ASF 请求时，应该始终指定 X- 前缀的 HTTP 头
         # 这对正确鉴别源 IP 至关重要，使 ASF 能够封禁真正的攻击者而非您的 Nginx 服务器
         # 指定这些头后，ASF 能正确解析发送请求用户的 IP 地址 - 使 Nginx 真正成为反向代理
         # 如果不这样设置，ASF 会认为您的 Nginx 是客户端 - 此时 Nginx 只是一个普通的代理程序
         # 如果您无法在同一台机器上同时运行 Nginx 与 ASF，您很可能还应该额外设置正确的 KnownNetworks
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
@@ -254,16 +284,18 @@ server {
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
-
         SSLEngine On
         SSLCertificateFile /path/to/your/fullchain.pem
         SSLCertificateKeyFile /path/to/your/privkey.pem
 
+        ServerName asf.mydomain.com
+
         # TODO: Apache 不支持大小写不敏感的匹配，因此我们在此写入了两种最常见的情况
+        # 如果您启用，也可以使用 Unix 套接字，例如 unix:/run/asf-asf/asf.sock|ws://localhost/
         ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
+        # 如果您启用，也可以使用 Unix 套接字，例如 unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>

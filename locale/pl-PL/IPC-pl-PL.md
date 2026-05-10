@@ -71,7 +71,7 @@ Plik konfiguracyjny opiera się na następującej strukturze JSON:
                 "Url": "http://[::1]:1242"
             },
             "przykład-https4": {
-                "Url": "https://127. .0.1:1242”,
+                "Url": "https://127. .0. :1242",
                 "Certyfikat": {
                     "Ścieżka": "/path/to/certyfikat. fx",
                     "Hasło": "passwordToPfxFileAbove"
@@ -83,11 +83,14 @@ Plik konfiguracyjny opiera się na następującej strukturze JSON:
                     "Ścieżka": "/path/to/certyfikat. fx",
                     "Hasło": "passwordToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf. ock"
+            },
         },
         "KnownNetworks": [
             "10. .0.0/8",
-            "172.16.0. /12",
+            "172. 6.0.0/12”,
             "192.168.0. /16"
         ],
         "ŚcieżkaBa": "/"
@@ -95,7 +98,7 @@ Plik konfiguracyjny opiera się na następującej strukturze JSON:
 }
 ```
 
-`Punkty końcowe` - Jest to zbiór punktów końcowych, każdy punkt końcowy ma własną unikalną nazwę (taką jak `example-http4`) i `URL` właściwości, która określa `Protocol://Host:Port` adres nasłuchiwania. Domyślnie ASF nasłuchuje adresów IPv4 i IPv6 http, ale w razie potrzeby dodaliśmy przykłady https do użycia. Powinieneś zadeklarować tylko te punkty końcowe, których potrzebujesz, zawarliśmy 4 przykładowe punkty powyżej, aby łatwiej je edytować.
+`Punkty końcowe` - Jest to zbiór punktów końcowych, każdy punkt końcowy ma własną unikalną nazwę (taką jak `example-http4`) i `URL` właściwości, która określa `Protocol://Host:Port` adres nasłuchiwania. Domyślnie ASF nasłuchuje adresów IPv4 i IPv6 http, ale w razie potrzeby dodaliśmy przykłady https do użycia. Powinieneś zadeklarować tylko te punkty końcowe, których potrzebujesz, uwzględniliśmy kilka przykładowych punktów powyżej, aby łatwiej je edytować.
 
 `Host` akceptuje `localhost`, stały adres IP interfejsu, na którym powinien go słuchać (IPv4/IPv6), lub `*` wartość, która łączy serwer http ASF ze wszystkimi dostępnymi interfejsami. Używanie innych wartości, takich jak `mydomain.com` lub `192.168.0.` działa tak samo jak `*`, nie ma zaimplementowanego filtrowania IP, dlatego bądź niezwykle ostrożny, gdy używasz wartości `Host` , które pozwalają na zdalny dostęp. Umożliwi to dostęp do interfejsu IPC ASF z innych maszyn, co może stanowić zagrożenie dla bezpieczeństwa. Zdecydowanie zalecamy użycie słowa `IPCPassword` (i najlepiej twojego własnego zapory) **co najmniej** w tym przypadku.
 
@@ -145,6 +148,26 @@ The following config will allow remote access from all sources, therefore you sh
 ```
 
 Jeśli nie potrzebujesz dostępu ze wszystkich źródeł, ale na przykład tylko z sieci LAN, wtedy znacznie lepiej jest sprawdzić lokalny adres IP maszyny hostującej ASF, na przykład `192. 68.0.10` i użyj go zamiast `*` w przykładowej konfiguracji powyżej. Niestety jest to możliwe tylko wtedy, gdy Twój adres LAN jest zawsze taki sam, ponieważ w przeciwnym razie prawdopodobnie będziesz miał więcej zadowalających wyników z `*` i swoją własną zaporą na tej podstawie, pozwalając tylko lokalnym podsieciom na dostęp do portu ASF.
+
+---
+
+### Używanie unikalnego gniazda zamiast TCP
+
+Gniazda Unix są obsługiwane na platformach innych niż okienka. Poniżej zadziała jeśli używasz naszej usługi **[systemowej](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `asf` użytkownika. W przeciwnym razie należy dostosować się do swoich wymagań.
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+ASF posiada własną logikę, która automatycznie `chmod` gniazdo unix do `0666` po utworzeniu. Jeśli jakakolwiek szansa to nie jest pożądane, zalecamy zmodyfikowanie uprawnień do folderu bazowego gniazda, np. używając `RuntimeDirectoryMode=0700` w **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** w `[Service]`.
 
 ---
 
@@ -199,52 +222,59 @@ Tak, zalecamy użycie w tym celu odwrotnego proxy. W ten sposób możesz uzyska�
 
 **Tak**, nasz IPC jest w pełni kompatybilny z taką konfiguracją, więc możesz przechowywać go również przed własnymi narzędziami do zapewnienia dodatkowego bezpieczeństwa i kompatybilności, jeśli chcesz. Serwer HTTP Kestrel Kestrel jest na ogół bardzo bezpieczny i nie ma żadnego ryzyka podczas bezpośredniego połączenia z Internetem, ale umieszczenie go za odwróconym proxy takim jak Apache lub Nginx może zapewnić dodatkowe funkcje, których osiągnięcie nie byłoby możliwe w przeciwnym wypadku, np. zabezpieczenie interfejsu ASF za pomocą podstawowego **[autoryzacji](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Przykładowa konfiguracja Nginx znajduje się poniżej. Uwzględniliśmy cały blok `serwer` , chociaż jesteś zainteresowany głównie `lokalizacją`. Proszę zapoznać się z dokumentacją **[nginx](https://nginx.org/en/docs)** jeśli potrzebujesz dalszych wyjaśnień.
+Przykładowa konfiguracja Nginx znajduje się poniżej. Zawarliśmy pełną, kompletną, ale minimalistyczną definicję. Proszę zapoznać się z dokumentacją **[nginx](https://nginx.org/en/docs)** jeśli potrzebujesz dalszych wyjaśnień.
 
 ```nginx
-serwer {
-    nasłuchuje *:443 ssl;
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
+server {
+    listen *:443 ssl;
+
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
     server_name asf.mydomain.com;
-    ssl_certific/path/to/your/fullchain. em;
-    ssl_certificate_key /path/to/your/privkey. em;
 
-    lokalizacja ~* /Api/NLog {
-        proxy_pass http://127.0.0. :1242;
+    location ~* /Api/NLog {
+        proxy_pass http://asf-server;
 
-        # Tylko jeśli chcesz nadpisać domyślny host
-# proxy_set_header Host 127. .0. ;
-
-        # nagłówki X powinny być zawsze określane, gdy żądania proxy do ASF
-        # Są kluczowe dla prawidłowej identyfikacji pierwotnego IP, zezwalanie ASF np. zbanuj rzeczywistych sprawców zamiast twojego serwera nginx
-        # Określanie ich pozwala ASF na prawidłowe rozwiązywanie adresów IP użytkowników składających wnioski - sprawiając, że nginx działa jako odwrócony serwer proxy
-        # Nieokreślanie ich sprawi, że ASF będzie traktować twój nginx jako klienta - nginx będzie działał jako tradycyjne proxy w tym przypadku
-        # Jeśli nie możesz hostować usługi nginx na tym samym komputerze co ASF, najprawdopodobniej chcesz odpowiednio ustawić KnownNetworks oprócz tych
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
-        proxy_set_header X-forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header X-Forwarded-Proto $scheme;
 
-        # Dodajemy te 3 dodatkowe opcje dla proxy'ów websocket, zobacz https://nginx. rg/pl/docs/http/websocket.html
-        proxy_http_version 1. ;
-        połączenie proxy_set_header "Upgrade";
-        Ulepszenie proxy_set_header $http_upgrade;
+        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        proxy_http_version 1.1;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Upgrade $http_upgrade;
     }
 
-    lokalizacja / {
-        proxy_pass http://127. .0. :1242;
+    location / {
+        proxy_pass http://asf-server;
 
-        # Tylko jeśli chcesz nadpisać domyślny host
-# proxy_set_header Host 127. .0. ;
-
-        # nagłówki X powinny być zawsze określone, gdy żądania proxy do ASF
-        # Są kluczowe dla prawidłowej identyfikacji pierwotnego IP, zezwalanie ASF np. zbanuj rzeczywistych sprawców zamiast twojego serwera nginx
-        # Określanie ich pozwala ASF na prawidłowe rozwiązywanie adresów IP użytkowników składających wnioski - sprawiając, że nginx działa jako odwrócony serwer proxy
-        # Nieokreślanie ich sprawi, że ASF będzie traktować twój nginx jako klienta - nginx będzie działał jako tradycyjne proxy w tym przypadku
-        # Jeśli nie możesz hostować usługi nginx na tym samym komputerze co ASF, najprawdopodobniej chcesz ustawić KnownNetworks jako dodatek do tych
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
-        proxy_set_header X-forwarded-Proto $scheme,
-        proxy_set_header X-forwarded-Server $host;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```
@@ -254,16 +284,18 @@ Przykładowa konfiguracja Apache znajduje się poniżej. Proszę zapoznać się 
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain.com
-
         SSLEngine On
         SSLCertificateFile /path/to/your/fullchain.pem
         SSLCertificateKeyFile /path/to/your/privkey.pem
 
+        ServerName asf.mydomain.com
+
         # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
         ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>

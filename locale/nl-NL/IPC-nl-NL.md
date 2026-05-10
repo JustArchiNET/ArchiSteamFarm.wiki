@@ -71,7 +71,7 @@ Het configuratiebestand is gebaseerd op de volgende JSON-structuur:
                 "Url": "http://[::1]:1242"
             },
             "voorbeeld-https4": {
-                "Url": "https://127. .0.1:1242",
+                "Url": "https://127. .0. :1242",
                 "Certificaat": {
                     "Pad": "/path/to/certificaat. fx",
                     "Wachtwoord: "passwordToPfxFileAbove"
@@ -83,19 +83,22 @@ Het configuratiebestand is gebaseerd op de volgende JSON-structuur:
                     "Pad": "/path/to/certificaat. fx",
                     "Wachtwoord: "passwordToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf. ock"
+            },
         },
         "KnownNetworks": [
             "10. .0.0/8",
-            "172.16.0. /12",
+            "172. 6.0.0/12",
             "192.168.0. /16"
         ],
         "PathBase": "/"
     }
- } }
+}
 ```
 
-`Eindpunten` - Dit is een verzameling van eindpunten, elk eindpunt heeft zijn eigen unieke naam (zoals `example-http4`) en `Url` eigenschap die `Protocol://Host:Port` luisteradres specificeert. ASF luistert standaard op IPv4 en IPv6 http adressen, maar we hebben https voorbeelden voor gebruik toegevoegd, indien nodig. Je moet alleen die eindpunten aangeven die je nodig hebt, we hebben 4 voorbeeld hierboven opgenomen, zodat je ze makkelijker kunt bewerken.
+`Eindpunten` - Dit is een verzameling van eindpunten, elk eindpunt heeft zijn eigen unieke naam (zoals `example-http4`) en `Url` eigenschap die `Protocol://Host:Port` luisteradres specificeert. ASF luistert standaard op IPv4 en IPv6 http adressen, maar we hebben https voorbeelden voor gebruik toegevoegd, indien nodig. Je moet alleen die eindpunten aangeven die je nodig hebt, we hebben meerdere voorbeeld hierboven opgenomen, zodat je ze makkelijker kunt bewerken.
 
 `Host` accepteert ofwel `localhost`, een vast IP-adres van de interface waar het naar zou moeten luisteren (IPv4/IPv6), of `*` waarde die ASF's http server verbindt met alle beschikbare interfaces. Andere waarden zoals `mydomain.com` of `192.168.0 gebruiken.` handelt hetzelfde als `*`, er is geen IP filtering geïmplementeerd. Wees daarom uiterst voorzichtig wanneer je `Host` waarden gebruikt die toegang op afstand mogelijk maken. Hierdoor krijgt toegang tot de ASF's IPC-interface van andere machines, die een veiligheidsrisico kunnen opleveren. We raden ten zeerste aan om `IPCPassword` (en bij voorkeur ook uw eigen firewall te gebruiken) **in een minimum** in dit geval.
 
@@ -145,6 +148,26 @@ De volgende configuratie zorgt voor externe toegang van alle bronnen, Daarom moe
 ```
 
 Als u geen toegang van alle bronnen vereist, maar bijvoorbeeld alleen uw LAN. dan is het veel beter om te controleren of het lokale IP-adres van de machine ASF hosting, bijvoorbeeld `192. 68.0.10` en gebruik het in plaats van `*` in voorbeeld configuratie hierboven. Helaas is dat alleen mogelijk als uw LAN-adres altijd hetzelfde is. als anders heb je waarschijnlijk meer bevredigende resultaten met `*` en je eigen firewall bovenop die geven alleen lokale subnetten toegang tot ASF's poort.
+
+---
+
+### unix socket gebruiken in plaats van TCP
+
+Unix sockets worden ondersteund op niet-windows platformen. De hieronder werkt uit het vak als u gebruik maakt van onze **[systeemdienst](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** onder `asf` gebruiker. Anders past u zich aan uw eisen aan.
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+ASF heeft een aangepaste logica die automatisch `chmod` de unix socket naar `0666` na de schepping zal gebruiken. Als dit niet gewenst is, raden we aan om in plaats daarvan de permissie van de onderliggende map van de socket te wijzigen. door `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** onder `[Service]` te gebruiken.
 
 ---
 
@@ -199,52 +222,59 @@ Ja, we raden aan om hiervoor een reverse-proxy te gebruiken. Op deze manier kun 
 
 **Ja**, onze IPC is volledig compatibel met deze installatie, dus je bent vrij om het ook voor je eigen gereedschappen te hosten voor extra beveiliging en compatibiliteit als je dat wilt. Over het algemeen is de ASF's http-server zeer veilig en heeft geen risico wanneer ze direct verbonden zijn met het internet. maar het plaatsen van het achter een reverse-proxy zoals Apache of Nginx kan extra functionaliteit bieden die niet mogelijk is om anders te bereiken. zoals het beveiligen van ASF's interface met een **[basic auth-](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Voorbeeld configuratie kan hieronder worden gevonden. We hebben volledige `server` blok opgenomen, hoewel je vooral geïnteresseerd bent in `locatie` blok. Raadpleeg **[nginx documentatie](https://nginx.org/en/docs)** als je verdere uitleg nodig hebt.
+Voorbeeld configuratie kan hieronder worden gevonden. We hebben volledige, complete, maar minimalistische definitie gebruikt. Raadpleeg **[nginx documentatie](https://nginx.org/en/docs)** als je verdere uitleg nodig hebt.
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
 server {
-    luister *:443 ssl;
+    listen *:443 ssl;
+
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
     server_name asf.mydomain.com;
-    ssl_certificaat /path/to/your/fullchain. em;
-    ssl_certificate_key /path/naar/jouw/privkey. em;
 
-    locatie ~* /Api/NLog {
-        proxy_pass http://127.0.0. :1242;
+    location ~* /Api/NLog {
+        proxy_pass http://asf-server;
 
-        # Alleen als u de standaard host
-# proxy_set_header host 127 moet overschrijven. .0. ;
-
-        # X-headers moeten altijd worden opgegeven bij proxying verzoeken naar ASF
-        # Ze zijn cruciaal voor een goede identificatie van de originele IP, ASF toestaan om te geven verbant de echte overtreders in plaats van je nginx server
-        # Specificeren stelt ASF in staat IP-adressen op te lossen van gebruikers die verzoeken doen - nginx werken als een reverse proxy
-        # Niet opgeven zal ervoor zorgen dat ASF je nginx als client behandelt - nginx in dit geval als een traditionele proxy werkt
-        # Als je geen nginx kunt hosten op dezelfde machine als ASF, u wilt hoogstwaarschijnlijk KnownNetworks correct instellen naast die
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
 
-        # We voegen deze 3 extra opties toe voor websockets proxy's, zie https://nginx. rg/nl/docs/http/websocket.html
-        proxy_http_version 1. ;
-        proxy_set_header Connectie "Upgrade";
+        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        proxy_http_version 1.1;
+        proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
     }
 
-    locatie / {
-        proxy_pass http://127. .0. :1242;
+    location / {
+        proxy_pass http://asf-server;
 
-        # Alleen als u de standaard host
-# proxy_set_header host 127 wilt overschrijven. .0. ;
-
-        # X-headers moeten altijd worden opgegeven wanneer proxying verzoeken naar ASF
-        # ze cruciaal zijn voor een goede identificatie van de originele IP, ASF toestaan om te geven verbant de echte overtreders in plaats van je nginx server
-        # Specificatie ervan stelt ASF in staat IP-adressen op te lossen van gebruikers die verzoeken doen - nginx werken als een reverse-proxy
-        # Als je ze niet specificeert zal ASF je nginx als client behandelen - nginx in dit geval als een traditionele proxy handelen in dit geval
-        # Als je nginx niet kunt hosten op dezelfde machine als ASF, u wilt hoogstwaarschijnlijk KnownNetworks correct instellen naast die
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
@@ -254,19 +284,21 @@ Voorbeeld Apache configuratie kan hieronder worden gevonden. Raadpleeg **[apache
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerNaam asf.mydomain. om
-
         SSLEngine On
         SSLCertificateFile /path/to/your/fullchain.
-        SSLCertificateKeyFile /path/naar/uw/privkey. Aem
+        SSLCertificateKeyFile /path/to/your/privkey.pem
 
-        # TODO: Apache kan hoofdlettergevoelig niet goed overeenkomen. dus hebben we twee meest gebruikte gevallen
-        ProxyPass "/api/nlog" "ws://127 hardcoderen. .0. :1242/api/nlog"
+        ServerName asf. jdomein. om
+
+        # TODO: Apache kan hoofdlettergevoelig niet goed overeenkomen. dus we maken hardcoderen twee meest gebruikte gevallen
+        # Je kunt ook unix socket gebruiken als je het hebt ingeschakeld. . unix:/run/asf-asf/asf.sockplorws://localhost/
+        ProxyPass "/api/nlog" "ws://127. .0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
+        # Je kunt ook unix socket gebruiken als je het hebt ingeschakeld, bijvoorbeeld unix:/run/asf-asf/asf. ockØ http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
-</IfModule> </IfModule> A
+</IfModule>
 ```
 
 ### Kan ik via het HTTPS-protocol toegang krijgen tot de IPC-interface?

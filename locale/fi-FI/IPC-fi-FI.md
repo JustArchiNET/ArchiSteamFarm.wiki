@@ -71,7 +71,7 @@ Konfiguraatiotiedosto perustuu seuraavaan JSON rakenteeseen:
                 "Url": "http://[:1]:1242"
             },
             "example-ċ4": {
-                "Url": "https://127. .0.1:1242",
+                "Url": "https://127. .0. :1242",
                 "Certificate": {
                     "Polku": "/path/to/certificate. fx",
                     "Salasana": "salasanaToPfxFileAbove"
@@ -83,11 +83,14 @@ Konfiguraatiotiedosto perustuu seuraavaan JSON rakenteeseen:
                     "Polku": "/path/to/certificate. fx",
                     "Salasana": "salasanaToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf. ock"
+            },
         },
         "Tiedeverkostot": [
             "10. .0.0/8",
-            "172.16.0. /12",
+            "172. 6.0.0/12",
             "192.168.0. /16"
         ],
         "PathBase": "/"
@@ -95,7 +98,7 @@ Konfiguraatiotiedosto perustuu seuraavaan JSON rakenteeseen:
 }
 ```
 
-`päätepisteet` - Tämä on kokoelma päätepisteitä, jokainen päätepiste, jolla on oma ainutlaatuinen nimi (kuten `esimerkki-http4`) ja `Url` ominaisuus, joka määrittää `Protocol://Host:Port` kuunteluosoite. Oletuksena ASF kuuntelee IPv4- ja IPv6-http-osoitteita, mutta olemme lisänneet https-esimerkkejä, joita voit käyttää tarvittaessa. Sinun pitäisi ilmoittaa vain ne päätepisteet, joita tarvitset, olemme sisällyttäneet yllä 4 esimerkkiä, jotta voit muokata niitä.
+`päätepisteet` - Tämä on kokoelma päätepisteitä, jokainen päätepiste, jolla on oma ainutlaatuinen nimi (kuten `esimerkki-http4`) ja `Url` ominaisuus, joka määrittää `Protocol://Host:Port` kuunteluosoite. Oletuksena ASF kuuntelee IPv4- ja IPv6-http-osoitteita, mutta olemme lisänneet https-esimerkkejä, joita voit käyttää tarvittaessa. Sinun pitäisi ilmoittaa vain ne päätepisteet joita tarvitset, olemme sisällyttäneet useita esimerkkejä, jotta voit muokata niitä helpommin.
 
 `Host` hyväksyy joko `localhost`, kiinteä IP-osoite käyttöliittymän jota pitäisi kuunnella (IPv4/IPv6), tai `*` arvo, joka sitoo ASF:n http-palvelinta kaikkiin käytettävissä oleviin rajapintoihin. Käyttämällä muita arvoja, kuten `mydomain.com` tai `192.168.0.` toimii samalla tavalla kuin `*`, IP- suodatus ei ole toteutettu, ole siis erittäin varovainen, kun käytät `Host` -arvoja, jotka mahdollistavat etäkäytön. Näin mahdollistetaan muiden koneiden pääsy ASF:n IPC-rajapintaan, mikä saattaa aiheuttaa turvallisuusriskin. Suosittelemme käyttämään `IPCPassword` (ja mieluiten myös omaa palomuuria) **vähintään** tässä tapauksessa.
 
@@ -145,6 +148,26 @@ Seuraava asetus sallii etäyhteyden kaikista lähteistä, siksi sinun pitäisi *
 ```
 
 Jos et vaadi pääsyä kaikista lähteistä, mutta esimerkiksi vain lähiverkkosi, sitten se on paljon parempi idea tarkistaa paikallinen IP-osoite koneen hosting ASF, esimerkiksi `192. 68.0.10` ja käytä sitä `*` -sovelluksen sijasta. Valitettavasti se on mahdollista vain, jos LAN-osoite on aina sama, Kuten muuten sinulla on luultavasti enemmän tyydyttäviä tuloksia `*` ja oma palomuuri sen päällä, että vain paikalliset aliverkot pääsevät ASF:n satamaan.
+
+---
+
+### Käyttämällä unix pistorasia TCP:n sijaan
+
+Unix-pistorasiat ovat tuettuja ei-ikkunoita alustoilla. Alla oleva kohta poistuu laatikosta jos käytät **[-järjestelmäpalvelua](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** `asf` -käyttäjän alla. Muussa tapauksessa sopeudutaan vaatimuksiisi.
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+ASF on mukautettu logiikka, joka automaattisesti `chmod` unix pistorasia `0666` luokse. Jos sattumalta tätä ei haluta, suosittelemme sen sijaan muuttamaan pistokkeen taustalla olevan kansion lupia, esim. käyttämällä `RuntimeDirectoryMode=0700` **[-järjestelmässä ohita](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** `[Service]`.
 
 ---
 
@@ -199,52 +222,59 @@ Kyllä, suosittelemme käyttämään käänteistä välityspalvelinta tähän. N
 
 **Kyllä**, IPC on täysin yhteensopiva tällaisten asetusten kanssa, joten voit isännöidä sitä myös omien työkalujesi edessä lisäturvallisuuden ja yhteensopivuuden takaamiseksi, jos haluat. ASF:n Kestrel http -palvelin on yleensä erittäin turvallinen, eikä sillä ole mitään vaaraa, kun se on suoraan yhteydessä Internetiin, mutta laittamalla sen taakse reverse-proxy kuten Apache tai Nginx voisi tarjota ylimääräistä toiminnallisuutta, joka ei olisi mahdollista saavuttaa muuten, kuten ASF:n käyttöliittymän turvaaminen **[perusauth](https://en.wikipedia.org/wiki/Basic_access_authentication)** -toiminnolla.
 
-Esimerkki Nginx konfiguraatio löytyy alta. Olemme sisällyttäneet täyden `-palvelimen` -lohkon, vaikka olet kiinnostunut pääasiassa `sijainnista` -lohkosta. Katso **[nginx dokumentaatio](https://nginx.org/en/docs)** jos tarvitset lisäselvityksiä.
+Esimerkki Nginx konfiguraatio löytyy alta. Olemme sisällyttäneet täydellisen, täydellisen, mutta minimalistisen määritelmän. Katso **[nginx dokumentaatio](https://nginx.org/en/docs)** jos tarvitset lisäselvityksiä.
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
 server {
     listen *:443 ssl;
-    server_name asf.mydomain.com;
+
     ssl_certificate /path/to/your/fullchain.pem;
     ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
+    server_name asf.mydomain.com;
 
     location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
-
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        proxy_pass http://asf-server;
 
         # X-headers should always be specified when proxying requests to ASF
         # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
         # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
         # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
         # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
 
         # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
+        proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
     }
 
     location / {
-        proxy_pass http://127.0.0.1:1242;
-
-        # Only if you need to override default host
-#       proxy_set_header Host 127.0.0.1;
+        proxy_pass http://asf-server;
 
         # X-headers should always be specified when proxying requests to ASF
         # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
         # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
         # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
         # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
@@ -254,16 +284,18 @@ Esimerkki Apache- konfiguraatio löytyy alta. Katso **[apache dokumentaatio](htt
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain. om
-
         SSLEngine
         SSLCertificateFile /path/to/your/fullchain. em
-        SSLCertificateKeyFile /path/to/your/privkey. em
+        SSLCertificateKeyFile /path/to/your/privkey.pem
 
-        # TODO: Apache ei voi tehdä tapauskohtaista vastaavuutta kunnolla, joten me hardcode kaksi yleisimmin käytettyjä tapauksia
-        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ServerName ASf. ydomaiini. om
+
+        # TODO: Apache ei voi tehdä tapauskohtaista vastaavuutta kunnolla, joten me hardcode kaksi yleisimmin käytetty tapaus
+        # Voit myös käyttää unix pistorasia jos olet ottanut sen käyttöön, e. . unix:/run/asf-asf/asf.sockěws://localhost/
+        ProxyPass "/api/nlog" "ws://127. .0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
+        # Voit myös käyttää unix-pistorasiaa, jos olet ottanut sen käyttöön, esim. unix:/run/asf-asf/asf. ock¶ http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>

@@ -71,7 +71,7 @@ Konfigurační soubor je založen na následující struktuře JSON:
                 "Url": "http://[:::1]:1242"
             },
             "example-https4": {
-                "Url": "https://127. .0.1:1242“
+                "Url": "https://127. .0. :1242“,
                 "Certifikát": {
                     "Cesta": "/cesta/to/certifikát". fx",
                     "Heslo": "passwordToPfxFileAbove"
@@ -83,11 +83,14 @@ Konfigurační soubor je založen na následující struktuře JSON:
                     "Cesta": "/cesta/to/certifikát". fx",
                     "Heslo": "passwordToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf. ock"
+            },
         },
         "KnownNetworks": [
             "10. .0.0/8",
-            "172.16.0. /12",
+            "172. 6.0.0/12",
             „192.168.0. /16"
         ],
         "Cestová základna": "/"
@@ -95,7 +98,7 @@ Konfigurační soubor je založen na následující struktuře JSON:
 }
 ```
 
-`koncové body` - Toto je sbírka koncových bodů, každý koncový bod s vlastním jedinečným názvem (jako `example-http4`) a `Url` , který specifikuje `Protocol://Host:Port` naslouchací adresu. Ve výchozím nastavení ASF naslouchá na IPv4 a IPv6 http adresách, ale v případě potřeby jsme přidali https příklady. Měli byste deklarovat pouze ty koncové body, které potřebujete, jsme přidali 4 příklady výše, abyste je mohli snadněji upravovat.
+`koncové body` - Toto je sbírka koncových bodů, každý koncový bod s vlastním jedinečným názvem (jako `example-http4`) a `Url` , který specifikuje `Protocol://Host:Port` naslouchací adresu. Ve výchozím nastavení ASF naslouchá na IPv4 a IPv6 http adresách, ale v případě potřeby jsme přidali https příklady. Měli byste vyhlásit pouze ty koncové body, které potřebujete, vložili jsme několik příkladů výše, abyste je mohli snadněji upravovat.
 
 `Hostitel` přijímá buď `localhost`, pevnou IP adresu rozhraní, které by měl poslouchat (IPv4/IPv6), nebo `*` hodnota, která spojuje http server ASF se všemi dostupnými rozhraními. Použití jiných hodnot jako `mydomain.com` nebo `192.168.0.` jedná stejně jako `*`, není zavedeno filtrování IP proto buďte velmi opatrní, když používáte hodnoty `Hostitel` , které umožňují vzdálený přístup. To umožní přístup k IPC rozhraní ASF z jiných strojů, což může představovat bezpečnostní riziko. Důrazně doporučujeme použít `IPCPassword` (a pokud možno váš vlastní firewall tako) **minimálně** v tomto případě.
 
@@ -145,6 +148,26 @@ Následující konfigurace umožní vzdálený přístup ze všech zdrojů, Prot
 ```
 
 Pokud nepotřebujete přístup ze všech zdrojů, například z LAN, pak je mnohem lepší zkontrolovat místní IP adresu stroje ASF, například `192. 68.0.10` a použijte místo `*` v příkladu v konfiguraci výše. Bohužel je to jen možné, pokud vaše LAN adresa je vždy stejná, jako jinak budete mít pravděpodobně více vyhovujících výsledků s `*` a vaším vlastním firewallem nahoře, který umožňuje přístup pouze místním podsítím k portu ASF.
+
+---
+
+### Použití unixového soketu namísto TCP
+
+Unixové zásuvky jsou podporovány na platformě bez oken. Níže uvedené pole bude vypadat, pokud používáte naši službu **[systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `jako uživatel`. V opačném případě se přizpůsobte vašim požadavkům.
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+ASF má vlastní logiku, která bude při vytvoření automaticky `chmod` unix socket `0666`. Pokud je to náhodou nechtěné, doporučujeme upravit místo toho oprávnění základní složky socketu, např. použitím `RuntimeDirectoryMode=0700` v **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** pod `[Service]`.
 
 ---
 
@@ -199,52 +222,59 @@ Ano, doporučujeme pro to použít reverzní zástupce. Tímto způsobem můžet
 
 **Ano**, náš IPC je s tímto nastavením plně kompatibilní, abyste ho mohli hostit i před vlastními nástroji pro zabezpečení a kompatibilitu, pokud chcete. Obecně platí, že server Kestrel http je velmi bezpečný a při přímém připojení k internetu nepředstavuje žádné riziko. ale jeho umístění za reverzní proxy jako Apache nebo Nginx by mohlo zajistit další funkčnost, které by nebylo možné jinak dosáhnout, jako zabezpečení rozhraní ASF s **[základní auth](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-Příklad konfigurace Nginx je uveden níže. Obsahovali jsme celý blok `server` , i když máte zájem hlavně o `lokaci`. Pokud potřebujete další vysvětlení, podívejte se na **[nginx dokumentaci](https://nginx.org/en/docs)**.
+Příklad konfigurace Nginx je uveden níže. Obsahovali jsme plné, úplné, ale minimalistické definice. Pokud potřebujete další vysvětlení, podívejte se na **[nginx dokumentaci](https://nginx.org/en/docs)**.
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
 server {
-    poslouchejte *:443 ssl;
+    listen *:443 ssl;
+
+    ssl_certificate /path/to/your/fullchain.pem;
+    ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
     server_name asf.mydomain.com;
-    ssl_certificate /path/to/your/fullchain. em;
-    ssl_certificate_key /cesta/k/vaše/privátní klíč. em;
 
-    místo ~* /Api/NLog {
-        proxy_pass http://127.0.0. :1242;
+    location ~* /Api/NLog {
+        proxy_pass http://asf-server;
 
-        # Pouze pokud potřebujete přepsat výchozí hostitele
-# proxy_set_header Host 127. .0. ;
-
-        # X-headers by měl být vždy specifikován při proxování požadavků ASF
-        # Jsou klíčové pro správnou identifikaci původního IP, umožnění aplikace ASF např. zabanovat skutečné pachatele namísto vašeho nginx serveru
-        # zadáním umožňuje ASF správně vyřešit IP adresy uživatelů podávající žádosti - aby nginx fungoval jako reverzní proxy
-        # Jejich zadání způsobí, že ASF bude přistupovat k vašemu nginx jako ke klientovi - nginx bude v tomto případě fungovat jako tradiční proxy v
-        # Pokud nemůžete hostit nginx službu na stejném počítači jako ASF, pravděpodobně chcete nastavit KnownNetworks odpovídajícím způsobem navíc k
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host
 
-        # Přidáme tyto 3 další možnosti pro proxyování websocketů, viz https://nginx. rg/cs/docs/http/websocket.html
-        proxy_http_version 1. ;
-        proxy_set_header spojení "Upgrade";
-        proxy_set_header Upgrade $http_upgrade
+        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        proxy_http_version 1.1;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Upgrade $http_upgrade;
     }
 
-    lokace / {
-        proxy_pass http://127. .0. :1242;
+    location / {
+        proxy_pass http://asf-server;
 
-        # Pouze pokud potřebujete přepsat výchozí hostitel
-# proxy_set_header Host 127. .0. ;
-
-        # X-hlavičky by měly být vždy specifikovány při proxování požadavků ASF
-        # Jsou klíčové pro správnou identifikaci původní IP, umožnění aplikace ASF např. zabanovat skutečné pachatele namísto vašeho nginx serveru
-        # zadáním umožňuje ASF správně vyřešit IP adresy uživatelů podávající žádosti - aby nginx fungoval jako reverzní proxy
-        # jejich zadání způsobí, že ASF bude přistupovat k vašemu nginx jako ke klientovi - nginx bude v tomto případě fungovat jako tradiční proxy v
-        # Pokud nemůžete hostit nginx službu na stejném počítači jako ASF, s největší pravděpodobností chcete vedle
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_fornastavit KnownNetworks odpovídajícím způsobem;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
@@ -254,16 +284,18 @@ Příklad konfigurace Apache naleznete níže. Pokud potřebujete další vysvě
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName asf.mydomain. om
-
         SSLEngine na
-        SSLCertificateFile /path/do/your/fullchain. u
-        SSLCertificateKeyFile /path/do/your/privkey.
+        SSLCertificateFile /path/do/your/fullchain.
+        SSLCertificateKeyFile /path/to/your/privkey.pem
 
-        # TODO: Apache nemůže správně řešit malá a malá písmena, takže tvrdě kódujeme dva nejčastěji používané případy
-        ProxyPass "/api/nlog" "ws://127. .0. :1242/api/nlog"
+        ServerName asf. ydomain. om
+
+        # TODO: Apache nemůže správně nastavovat malá a malá písmena, takže tvrdý kód dvou nejčastěji používaných případů
+        # Můžete také použít unix soket, pokud jste to povolili. . unix:/run/asf-asf/asf.sock|ws://localhost/
+        ProxyPass "/api/nlog" "ws://127. .0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
 
+        # Můžete také použít unix socket pokud jste to povolili, např. unix:/run/asf-asf/asf. Ok|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>

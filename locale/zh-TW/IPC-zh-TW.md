@@ -73,17 +73,20 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
             "example-https4": {
                 "Url": "https://127.0.0.1:1242",
                 "Certificate": {
-                    "Path": "/路徑/至/certificate.pfx",
+                    "Path": "/path/to/certificate.pfx",
                     "Password": "passwordToPfxFileAbove"
                 }
             },
             "example-https6": {
                 "Url": "https://[::1]:1242",
                 "Certificate": {
-                    "Path": "/路徑/至/certificate.pfx",
+                    "Path": "/path/to/certificate.pfx",
                     "Password": "passwordToPfxFileAbove"
                 }
-            }
+            },
+            "example-unix-socket": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            },
         },
         "KnownNetworks": [
             "10.0.0.0/8",
@@ -95,7 +98,7 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 }
 ```
 
-`Endpoints`&#8203;：這是端點的集合，每個端點都有自己的唯一名稱（像是&#8203;`example-http4`&#8203;）與&#8203;`Protocol://Host:Port`&#8203;指定監聽地址的&#8203;`Url`&#8203;屬性。 預設情形下，ASF監聽IPv4與IPv6的HTTP位址，但如果需要，我們加入了HTTP範例以供您使用。 您應只宣告您所需的端點，我們在上面包含了4個範例端點，讓您能夠輕鬆地編輯它們。
+`Endpoints`&#8203;：這是端點的集合，每個端點都有自己的唯一名稱（像是&#8203;`example-http4`&#8203;）與&#8203;`Protocol://Host:Port`&#8203;指定監聽地址的&#8203;`Url`&#8203;屬性。 預設情形下，ASF監聽IPv4與IPv6的HTTP位址，但如果需要，我們加入了HTTP範例以供您使用。 You should declare only those endpoints that you need, we've included several example ones above so you can edit them easier.
 
 `Host`&#8203;接受&#8203;`localhost`&#8203;、監聽介面的固定IP位址（IPv4/IPv6），或將ASF的HTTP伺服器綁定至所有可用介面的&#8203;`*`&#8203;值。 使用其他值，像是&#8203;`mydomain.com`&#8203;或&#8203;`192.168.0.*`&#8203;的作用與&#8203;`*`&#8203;相同，沒有實現IP篩選，因此當您使用允許遠端存取的&#8203;`Host`&#8203;值時應格外小心。 這樣將會允許其他設備存取ASF的IPC介面，並可能會帶來安全風險。 在這種情形下，我們強烈建議您&#8203;**至少**&#8203;使用&#8203;`IPCPassword`&#8203;（最好也使用您自己的防火牆）。
 
@@ -145,6 +148,26 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 ```
 
 若您不需從所有來源存取，例如只需您的LAN，那麼最好是檢查代管ASF設備的本機IP位址，例如使用&#8203;`192.168.0.10`&#8203;來代替上述範例設定的&#8203;`*`&#8203;。 但可惜的是，這只有在您的LAN位址不變的情況下才能成立，否則您需要使用&#8203;`*`&#8203;，配合您的防火牆，才能達到預期的效果。最重要的一點，記得設定僅允許本機子網路存取ASF的連接埠。
+
+---
+
+### Using unix socket instead of TCP
+
+Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements.
+
+```json
+{
+    "Kestrel": {
+        "Endpoints": {
+            "Unix": {
+                "Url": "http://unix:/run/asf-asf/asf.sock"
+            }
+        }
+    }
+}
+```
+
+ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation. If by any chance this is unwanted, we recommend to modify permission of the socket's underlying folder instead, e.g. by using `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
 ---
 
@@ -199,52 +222,59 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 
 **可以**&#8203;，我們的IPC與這類方法完全相容，因此如果您願意，您也可以在自己的工具前自由代管它，以獲得額外的安全性與相容性。 在一般情形下，ASF的Kestrel HTTP伺服器非常安全，即使直接連線至網際網路也沒有什麼風險，但將其部署在例如Apache或Nginx的反向代理後面，能夠提供一些其他方式無法達成的功能，例如使用&#8203;**[HTTP基本認證](https://zh.wikipedia.org/zh-tw/HTTP基本认证)**&#8203;來保護ASF的介面。
 
-下列是Nginx的設定範例。 我們包含了完整的&#8203;`server`&#8203;區塊，但您可能對&#8203;`location`&#8203;區塊更感興趣。 若您需要進一步說明，請參閱&#8203;**[Nginx文件](https://nginx.org/en/docs)**&#8203;。
+下列是Nginx的設定範例。 We've included full, complete, yet minimalistic definition. 若您需要進一步說明，請參閱&#8203;**[Nginx文件](https://nginx.org/en/docs)**&#8203;。
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+upstream asf-server {
+    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    server 127.0.0.1:1242;
+}
+
 server {
     listen *:443 ssl;
-    server_name asf.mydomain.com;
+
     ssl_certificate /path/to/your/fullchain.pem;
     ssl_certificate_key /path/to/your/privkey.pem;
+    ssl_trusted_certificate /path/to/your/chain.pem;
+
+    server_name asf.mydomain.com;
 
     location ~* /Api/NLog {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://asf-server;
 
-        # 只有當您需要覆寫預設的 Host 時
-#       proxy_set_header Host 127.0.0.1;
-
-        # 請求代理到 ASF 時，應始終指定 X- 頭欄位
-        # 這對於正確識別原始 IP 特別重要，使 ASF 能夠封鎖真正的攻擊者而不是你的 Nginx 伺服器
-        # 指定它們使 ASF 能夠正確解析發出請求的使用者 IP 位址⸺使 Nginx 成為反向代理
-        # 不指定它們會使 ASF 將您的 Nginx 視為用戶端⸺在這種情形下 Nginx 將作為普通代理
-        # 若您無法在與 ASF 相同的設備上代管 Nginx 服務，除了上述設定外，您很可能還想正確設定 KnownNetworks
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
 
-        #我們加入了下列 3 個額外選項用於 Websocket 代理，詳見 https://nginx.org/en/docs/http/websocket.html
+        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
-        proxy_set_header Connection "Upgrade";
+        proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
     }
 
     location / {
-        proxy_pass http://127.0.0.1:1242;
+        proxy_pass http://asf-server;
 
-        # 只有當您需要覆寫預設的 Host 時
-#       proxy_set_header Host 127.0.0.1;
-
-        # 請求代理到 ASF 時，應始終指定 X- 頭欄位
-        # 這對於正確識別原始 IP 特別重要，使 ASF 能夠封鎖真正的攻擊者而不是你的 Nginx 伺服器
-        # 指定它們使 ASF 能夠正確解析發出請求的使用者 IP 位址⸺使 Nginx 成為反向代理
-        # 不指定它們會使 ASF 將您的 Nginx 視為用戶端⸺在這種情形下 Nginx 將作為普通代理
-        # 若您無法在與 ASF 相同的設備上代管 Nginx 服務，除了上述設定外，您很可能還想正確設定 KnownNetworks
+        # X-headers should always be specified when proxying requests to ASF
+        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
+        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
+        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
+        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host $host:$server_port;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Server $host;
     }
 }
 ```
@@ -254,16 +284,18 @@ server {
 ```apache
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
+        SSLEngine On
+        SSLCertificateFile /path/to/your/fullchain.pem
+        SSLCertificateKeyFile /path/to/your/privkey.pem
+
         ServerName asf.mydomain.com
 
-        SSLEngine On
-        SSLCertificateFile /路徑/至/您的/fullchain.pem
-        SSLCertificateKeyFile /路徑/至/您的/privkey.pem
-
-        # TODO: Apache 無法正確進行不區分大小寫的匹配，因此我們硬編碼了兩種最常使用的情形
+        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
         ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
