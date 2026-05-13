@@ -58,7 +58,7 @@ Alternatively, you can simply build ASF-ui, whether manually or with the help of
 
 ---
 
-## Development
+## Fejlesztés
 
 If you'd like to edit ASF code, you can use any .NET compatible IDE for that purpose, although even that is optional, since you can as well edit with a notepad and compile with `dotnet` command described above.
 

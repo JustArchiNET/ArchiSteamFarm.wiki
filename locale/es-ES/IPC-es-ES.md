@@ -65,40 +65,40 @@ El archivo de configuración se basa en la siguiente estructura JSON:
     "Kestrel": {
         "Endpoints": {
             "example-http4": {
-                "Url": "http://127. .0. :1242"
+                "Url": "http://127.0.0.1:1242"
             },
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
             "example-https4": {
-                "Url": "https://127. .0. :1242",
+                "Url": "https://127.0.0.1:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate. fx",
-                    "Contraseña": "passwordToPfxFile.Uve"
+                    "Path": "/path/to/certificate.pfx",
+                    "Password": "passwordToPfxFileAbove"
                 }
             },
             "example-https6": {
                 "Url": "https://[::1]:1242",
                 "Certificate": {
-                    "Path": "/path/to/certificate. fx",
-                    "Contraseña": "passwordToPfxFile.Uve"
+                    "Path": "/path/to/certificate.pfx",
+                    "Password": "passwordToPfxFileAbove"
                 }
             },
             "example-unix-socket": {
-                "Url": "http://unix:/run/asf-asf/asf. ock"
+                "Url": "http://unix:/run/asf-asf/asf.sock"
             },
         },
-        "knownNetworks": [
-            "10. .0.0/8",
-            "172. 6.0.0/12",
-            "192.168.0. /16"
+        "KnownNetworks": [
+            "10.0.0.0/8",
+            "172.16.0.0/12",
+            "192.168.0.0/16"
         ],
         "PathBase": "/"
     }
 }
 ```
 
-`Endpoints` - Esta es una colección de endpoints, con cada endpoint con su propio nombre único (como `ejemplo-http4`) y la propiedad `Url` que especifica la dirección de escucha `Protocol://Host:Port`. Por defecto, ASF escucha en las direcciones http IPv4 y IPv6, pero hemos añadido ejemplos https para que uses, si es necesario. Deberías declarar sólo aquellos puntos finales que necesites, hemos incluido varios ejemplos anteriores para que puedas editarlos más fácilmente.
+`Endpoints` - Esta es una colección de endpoints, con cada endpoint con su propio nombre único (como `ejemplo-http4`) y la propiedad `Url` que especifica la dirección de escucha `Protocol://Host:Port`. Por defecto, ASF escucha en las direcciones http IPv4 y IPv6, pero hemos añadido ejemplos https para que uses, si es necesario. Solo debes declarar aquellos endpoints que necesitas, hemos incluido varios ejemplos arriba para que puedas editarlos más fácilmente.
 
 `Host` acepta tanto `localhost`, una dirección IP fija de la interfaz en la que debería escuchar (IPv4/IPv6), o el valor `*` que vincula el servidor http de ASF a todas las interfaces disponibles. Usar otros valores como `mydomain.com` o `192.168.0.*` actúa igual que `*`, no hay ningún filtro IP implementado, por lo tanto debes ser extremadamente cuidadoso al usar valores `Host` que permitan el acceso remoto. Si lo haces se habilitará el acceso a la interfaz IPC de ASF desde otras máquinas, lo que puede suponer un riesgo de seguridad. Recomendamos fuertemente usar `IPCPassword` (y de preferencia también tu propio cortafuegos) **como mínimo** en este caso.
 
@@ -153,7 +153,7 @@ Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por eje
 
 ### Usando socket unix en lugar de TCP
 
-Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguiente funcionará de forma automática si estás usando nuestro servicio **[de sistema](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** bajo `asf` usuario. De lo contrario, adapte a sus necesidades.
+Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguiente funcionará automáticamente si estás usando nuestro **[servicio systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-ES#servicio-systemd-para-linux)** bajo el usuario `asf`. De lo contrario, adáptalo a tus necesidades.
 
 ```json
 {
@@ -167,7 +167,7 @@ Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguie
 }
 ```
 
-ASF tiene lógica personalizada que automáticamente `chmod` el socket unix a `0666` al crearse. Si por casualidad esto no es deseado, recomendamos modificar el permiso de la carpeta subyacente del socket, en su lugar, p.ej. mediante el uso de `RuntimeDirectoryMode=0700` en **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** bajo `[Service]`.
+ASF tiene una lógica personalizada que automáticamente hará `chmod` al socket unix a `0666` al crearse. Si por algún motivo esto no es lo deseado, en su lugar recomendamos modificar los persmisos de la carpeta subyacente del socket, por ejemplo, usando `RuntimeDirectoryMode=0700` en **[anular systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-es#anular-parte-de-la-unidad-de-servicio)** bajo `[Service]`.
 
 ---
 
@@ -197,7 +197,7 @@ Nuestra interfaz IPC, además de la ASF API y ASF-ui también incluye documentac
 
 Además de usar nuestra documentación Swagger como una especificación completa de la API de ASF, también puedes usarla como una forma amigable de ejecutar varios endpoints API, principalmente aquellos que no están implementados por ASF-ui. Dado que nuestra documentación Swagger es generada automáticamente a partir del código de ASF, tienes la garantía de que la documentación siempre estará actualizada con los endpoints API que incluye tu versión de ASF.
 
-![Documentación Swagger](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
+![Swagger documentation](https://github.com/user-attachments/assets/ce998e08-f5db-46b0-a9e8-e6b69abd94bb)
 
 
 ---
@@ -222,7 +222,7 @@ Sí, recomendamos usar un proxy inverso para eso. De esta manera puedes acceder 
 
 **Sí**, nuestra IPC es totalmente compatible con tal configuración, por lo que eres libre de alojarlo frente a tus propias herramientas para seguridad y compatibilidad adicionales, si es lo que deseas. En general, el servidor http Kestrel de ASF es muy seguro y no presenta ningún riesgo cuando se conecta directamente a internet, pero ponerlo tras un proxy inverso como Apache o Nginx podría proporcionar funcionalidad adicional que no se podría lograr de otra forma, como asegurar la interfaz de ASF con **[autenticación básica](https://es.wikipedia.org/wiki/Autenticación_de_acceso_básica)**.
 
-A continuación puedes encontrar un ejemplo de configuración Nginx. Hemos incluido una definición completa, completa pero minimalista. Por favor, consulta la **[documentación nginx](https://nginx.org/en/docs)** si necesitas más detalles.
+A continuación puedes encontrar un ejemplo de configuración Nginx. Hemos incluido una definición completa, pero minimalista. Por favor, consulta la **[documentación nginx](https://nginx.org/en/docs)** si necesitas más detalles.
 
 ```nginx
 map $http_upgrade $connection_upgrade {
@@ -285,17 +285,17 @@ A continuación puedes encontrar un ejemplo de configuración Apache. Por favor,
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
         SSLEngine On
-        SSLCertificateFile /path/to/your/fullchain. em
+        SSLCertificateFile /path/to/your/fullchain.pem
         SSLCertificateKeyFile /path/to/your/privkey.pem
 
-        ServerName asf. ydominio. om
+        ServerName asf.mydomain.com
 
-        # TODO: Apache no puede hacer coincidencias entre mayúsculas y minúsculas correctamente, así que hacemos hardcode de dos casos más comúnmente usados
-        # También puedes usar socket unix si lo has activado, e. . unix:/run/asf-asf/asf.sock|ws://localhost/
-        ProxyPass "/api/nlog" "ws://127. .0.1:1242/api/nlog"
-        ProxyPass "/Api/NLog" "ws://127.0.0. :1242/Api/NLog"
+        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
+        ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
+        ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
-        # También puede usar socket unix si lo ha activado, por ejemplo, unix:/run/asf-asf/asf. ock|http://localhost/
+        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
