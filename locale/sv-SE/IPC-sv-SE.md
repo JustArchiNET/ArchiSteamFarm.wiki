@@ -153,7 +153,7 @@ Om du inte behöver åtkomst från alla källor, men till exempel ditt LAN endas
 
 ### Använda unix uttag istället för TCP
 
-Unix-uttag stöds på plattformar som inte är fönster. Nedanstående kommer att fungera ur rutan om du använder vår **[systemdtjänst](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` användare. Annars, anpassa dig till dina behov.
+Unix-uttag stöds på plattformar som inte är fönster. Nedanstående kommer att fungera ur rutan om du använder vår **[systemdtjänst](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` användare. Annars, anpassa vägen till dina behov.
 
 ```json
 {

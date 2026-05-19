@@ -153,7 +153,7 @@ If you do not require access from all sources, but for example your LAN only, th
 
 ### Using unix socket instead of TCP
 
-Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements.
+Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt the path to your requirements.
 
 ```json
 {

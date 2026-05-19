@@ -153,7 +153,7 @@ Pokud nepotřebujete přístup ze všech zdrojů, například z LAN, pak je mnoh
 
 ### Použití unixového soketu namísto TCP
 
-Unixové zásuvky jsou podporovány na platformě bez oken. Níže uvedené pole bude vypadat, pokud používáte naši službu **[systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `jako uživatel`. V opačném případě se přizpůsobte vašim požadavkům.
+Unixové zásuvky jsou podporovány na platformě bez oken. Níže uvedené pole bude vypadat, pokud používáte naši službu **[systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `jako uživatel`. V opačném případě přizpůsobte cestu vašim požadavkům.
 
 ```json
 {

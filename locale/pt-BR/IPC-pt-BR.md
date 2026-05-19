@@ -153,7 +153,7 @@ Se você não precisa de acesso vindo de todos os locais, mas apenas de sua LAN,
 
 ### Usando soquete unix em vez de TCP
 
-Soquetes Unix são suportados em plataformas não-janelas. O abaixo funcionará da caixa se você estiver usando nosso usuário **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sob `asf`. Caso contrário, adapte-se às suas necessidades.
+Soquetes Unix são suportados em plataformas não-janelas. O abaixo funcionará da caixa se você estiver usando nosso usuário **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sob `asf`. Caso contrário, adapte o caminho às suas necessidades.
 
 ```json
 {

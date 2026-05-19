@@ -153,7 +153,7 @@ Dacă nu aveți nevoie de acces din toate sursele, dar de exemplu doar pentru LA
 
 ### Foloseste socket unix in loc de TCP
 
-Sockurile Unix sunt acceptate pe platformele non-windows. Mai jos va funcţiona din caseta de mai jos dacă utilizaţi serviciul nostru **[de sistem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sub `asf` utilizator. Altfel, adaptaţi-vă la cerinţele dumneavoastră.
+Sockurile Unix sunt acceptate pe platformele non-windows. Mai jos va funcţiona din caseta de mai jos dacă utilizaţi serviciul nostru **[de sistem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sub `asf` utilizator. Altfel, adaptați calea la cerințele dvs.
 
 ```json
 {

@@ -153,7 +153,7 @@ Jeśli nie potrzebujesz dostępu ze wszystkich źródeł, ale na przykład tylko
 
 ### Używanie unikalnego gniazda zamiast TCP
 
-Gniazda Unix są obsługiwane na platformach innych niż okienka. Poniżej zadziała jeśli używasz naszej usługi **[systemowej](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `asf` użytkownika. W przeciwnym razie należy dostosować się do swoich wymagań.
+Gniazda Unix są obsługiwane na platformach innych niż okienka. Poniżej zadziała jeśli używasz naszej usługi **[systemowej](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** pod `asf` użytkownika. W przeciwnym razie należy dostosować ścieżkę do swoich wymagań.
 
 ```json
 {

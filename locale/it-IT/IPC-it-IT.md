@@ -153,7 +153,7 @@ Se non si richiede l'accesso da tutte le fonti, ma per esempio solo la LAN, allo
 
 ### Usare il socket unix invece di TCP
 
-I socket Unix sono supportati su piattaforme non-Windows. Il seguente funzionerà fuori dalla casella se stai utilizzando il nostro servizio **[di sistema](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sotto `asf` utente. Altrimenti, adattati alle tue esigenze.
+I socket Unix sono supportati su piattaforme non-Windows. Il seguente funzionerà fuori dalla casella se stai utilizzando il nostro servizio **[di sistema](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sotto `asf` utente. Altrimenti, adattate il percorso alle vostre esigenze.
 
 ```json
 {

@@ -153,7 +153,7 @@ If you do not require access from all sources, but for example your LAN only, th
 
 ### Використання unix сокету замість TCP
 
-Unix сокети підтримуються на невіконних платформах. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Інакше пристосовуйтеся до ваших вимог.
+Unix сокети підтримуються на невіконних платформах. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. В іншому випадку адаптуйте шлях до ваших вимог.
 
 ```json
 {

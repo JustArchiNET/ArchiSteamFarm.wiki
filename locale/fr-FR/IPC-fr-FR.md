@@ -153,7 +153,7 @@ Si vous n'avez pas besoin d'accéder à partir de toutes les sources, mais par e
 
 ### Utiliser une socket unix au lieu de TCP
 
-Les sockets Unix sont supportées sur des plates-formes non-Windows. Ce qui suit fonctionnera sans problème si vous utilisez notre service **[de système](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sous l'utilisateur `asf`. Sinon, adaptez-vous à vos exigences.
+Les sockets Unix sont supportées sur des plates-formes non-Windows. Ce qui suit fonctionnera sans problème si vous utilisez notre service **[de système](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** sous l'utilisateur `asf`. Sinon, adaptez le chemin à vos exigences.
 
 ```json
 {

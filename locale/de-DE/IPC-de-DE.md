@@ -153,7 +153,7 @@ Wenn Sie nicht von allen Quellen aus Zugriff benötigen, sondern zum Beispiel vo
 
 ### Verwenden von Unix-Socket statt TCP
 
-Unix-Sockets werden auf nicht-Windows-Plattformen unterstützt. Die unten angeführten werden aus der Box heraus funktionieren, wenn Sie unseren **[Systemd Service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** unter `asf` Benutzer verwenden. Ansonsten passen Sie sich an Ihre Anforderungen an.
+Unix-Sockets werden auf nicht-Windows-Plattformen unterstützt. Die unten angeführten werden aus der Box heraus funktionieren, wenn Sie unseren **[Systemd Service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** unter `asf` Benutzer verwenden. Andernfalls passen Sie den Weg an Ihre Anforderungen an.
 
 ```json
 {

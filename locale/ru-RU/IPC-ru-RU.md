@@ -153,7 +153,7 @@ ASF-ui это проект сообщества, цель которого со�
 
 ### Использование unix сокета вместо TCP
 
-Сокеты Unix поддерживаются на неоконных платформах. Для использования нашей системной службы **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** под `asf` пользователя ниже. В противном случае адаптируйтесь к вашим требованиям.
+Сокеты Unix поддерживаются на неоконных платформах. Для использования нашей системной службы **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** под `asf` пользователя ниже. В противном случае адаптируйте путь к вашим требованиям.
 
 ```json
 {

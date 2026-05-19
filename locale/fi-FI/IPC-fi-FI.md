@@ -153,7 +153,7 @@ Jos et vaadi pääsyä kaikista lähteistä, mutta esimerkiksi vain lähiverkkos
 
 ### Käyttämällä unix pistorasia TCP:n sijaan
 
-Unix-pistorasiat ovat tuettuja ei-ikkunoita alustoilla. Alla oleva kohta poistuu laatikosta jos käytät **[-järjestelmäpalvelua](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** `asf` -käyttäjän alla. Muussa tapauksessa sopeudutaan vaatimuksiisi.
+Unix-pistorasiat ovat tuettuja ei-ikkunoita alustoilla. Alla oleva kohta poistuu laatikosta jos käytät **[-järjestelmäpalvelua](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** `asf` -käyttäjän alla. Muussa tapauksessa mukauta polku tarpeisiisi.
 
 ```json
 {

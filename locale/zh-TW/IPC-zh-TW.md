@@ -153,7 +153,7 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 
 ### Using unix socket instead of TCP
 
-Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt to your requirements.
+Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt the path to your requirements.
 
 ```json
 {

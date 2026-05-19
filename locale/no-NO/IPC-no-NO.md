@@ -153,7 +153,7 @@ Hvis du ikke trenger tilgang fra alle kilder, men kun for eksempel ditt LAN så 
 
 ### Bruker unix socket istedenfor TCP
 
-Unix silker støttes på ikke-vinduer plattformer. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Ellers tilpasser du kravene dine.
+Unix silker støttes på ikke-vinduer plattformer. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Ellers tilpasser du stien til kravene dine.
 
 ```json
 {

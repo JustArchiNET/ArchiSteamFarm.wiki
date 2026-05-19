@@ -153,7 +153,7 @@ Hvis du ikke har brug for adgang fra alle kilder, men for eksempel kun dit LAN, 
 
 ### Brug unix socket i stedet for TCP
 
-Unix-stikkontakter understøttes på ikke-windows platforme. The below will work out of the box if you using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. (Automatic Copy) Ellers kan du tilpasse dig dine krav.
+Unix-stikkontakter understøttes på ikke-windows platforme. The below will work out of the box if you using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. (Automatic Copy) Ellers, tilpasse vejen til dine krav.
 
 ```json
 {

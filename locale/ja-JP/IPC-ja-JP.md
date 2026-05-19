@@ -153,7 +153,7 @@ If you do not require access from all sources, but for example your LAN only, th
 
 ### TCP の代わりに unix ソケットを使用する
 
-Unix ソケットは Windows 以外のプラットフォームでサポートされています。 **[systemd サービス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** を `asf` ユーザーの下で使用している場合、以下はボックスから動作します。 そうでなければ、あなたの要求に適応する。
+Unix ソケットは Windows 以外のプラットフォームでサポートされています。 **[systemd サービス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** を `asf` ユーザーの下で使用している場合、以下はボックスから動作します。 それ以外の場合は、あなたの要件に沿って適応します。
 
 ```json
 {
