@@ -153,7 +153,7 @@ Si no requieres acceso desde todas las fuentes, sino solamente de tu LAN por eje
 
 ### Usando socket unix en lugar de TCP
 
-Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguiente funcionará automáticamente si estás usando nuestro **[servicio systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-ES#servicio-systemd-para-linux)** bajo el usuario `asf`. De lo contrario, adapte la ruta a tus requerimientos.
+Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguiente funcionará automáticamente si estás usando nuestro **[servicio systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-ES#servicio-systemd-para-linux)** bajo el usuario `asf`. De lo contrario, adapta la ruta a tus requerimientos.
 
 ```json
 {
