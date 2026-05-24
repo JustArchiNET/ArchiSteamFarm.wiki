@@ -74,6 +74,7 @@ The configuration file is based on following JSON structure:
 
 			"example-https4": {
 				"Url": "https://127.0.0.1:1242",
+
 				"Certificate": {
 					"Path": "/path/to/certificate.pfx",
 					"Password": "passwordToPfxFileAbove"
@@ -82,6 +83,7 @@ The configuration file is based on following JSON structure:
 
 			"example-https6": {
 				"Url": "https://[::1]:1242",
+
 				"Certificate": {
 					"Path": "/path/to/certificate.pfx",
 					"Password": "passwordToPfxFileAbove"
