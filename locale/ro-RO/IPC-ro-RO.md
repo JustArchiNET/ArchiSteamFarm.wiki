@@ -67,32 +67,40 @@ Fișierul de configurare se bazează pe următoarea structură JSON:
             "example-http4": {
                 "Url": "http://127. .0. :1242"
             },
+
             "example-http6": {
                 "Url": "http://[:1]:1242"
             },
+
             "exemplu" 4": {
                 "Url": "https://127. .0. :1242”,
+
                 "Certificate": {
                     "Cale": "/path/to/certificate. fx",
                     "Parolă": "passwordToPfxFileAbove"
                 }
             },
+
             "exemplu" 6": {
                 "Url": "https://[:1]:1242",
+
                 "Certificate": {
                     "Cale": "/path/to/certificate. fx",
                     "Parolă": "passwordToPfxFileAbove"
                 }
             },
+
             "exemple-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "Reţele de ştiinţă": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ Următoarea configurație pur și simplu schimbă portul ASF de ascultare de la 
             "HTTP4": {
                 "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[:1]:1337"
             }

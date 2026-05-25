@@ -67,32 +67,40 @@ Le fichier de configuration est basé sur la structure JSON suivante :
             "example-http4": {
                 "Url": "http://127. 0.0. :1242"
             },
+
             "exemple-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "exemple-https4": {
                 "Url": "https://127. 0.0. :1242",
+
                 "Certificate": {
                     "Chemine": "/chemin/vers/certificate. fx",
                     "Mot de passe": "passwordToPfxFileAbove"
                 }
             },
+
             "exemple-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificate": {
                     "Path": "/path/to/certificate. fx",
                     "Mot de passe": "passwordToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "Base de chemin": "/"
     }
 }
@@ -121,6 +129,7 @@ La configuration suivante change simplement le port d'écoute ASF par défaut de
             "HTTP4": {
                 "Url": "http://127. 0.0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

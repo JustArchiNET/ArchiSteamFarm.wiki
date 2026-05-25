@@ -67,32 +67,40 @@ TEH CONFIGURASHUN FILE IZ BASD ON FOLLOWIN JSON STRUCCHUR:
             "example-http4": {
                 "Url": "http://127.0.0.1:1242"
             },
+
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "example-https4": {
                 "Url": "https://127.0.0.1:1242",
+
                 "Certificate": {
                     "Path": "/path/to/certificate.pfx",
                     "Password": "passwordToPfxFileAbove"
                 }
             },
+
             "example-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificate": {
                     "Path": "/path/to/certificate.pfx",
                     "Password": "passwordToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf.sock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10.0.0.0/8",
             "172.16.0.0/12",
             "192.168.0.0/16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ TEH FOLLOWIN CONFIG SIMPLY CHANGEZ DEFAULT ASF LISTENIN PORT FRUM `1242` 2 `1337
             "HTTP4": {
                 "Url": "http://127.0.0.1:1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

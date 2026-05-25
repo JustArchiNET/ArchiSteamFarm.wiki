@@ -67,32 +67,40 @@ Konfigurationsfilen er baseret på følgende JSON struktur:
             "eksempel-http4": {
                 "Url": "http://127. .0. :1242"
             },
+
             "eksempel-http6": {
                 "Url": "http://[:1]:1242"
             },
+
             "eksempel-https4": {
                 "Url": "https://127. .0. :1242",
+
                 "Certifikat": {
                     "Sti": "/path/to/certifikat. fx",
                     "Adgangskode": "passwordToPfxFileAbove"
                 }
             },
+
             "eksempel-https6": {
                 "Url": "https://[:1]:1242"
+
                 "Certifikat": {
                     "Sti": "/sti/til/certifikat. fx",
                     "Adgangskode": "passwordToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ Den følgende konfiguration ændrer simpelthen standard ASF lytter port fra `124
             "HTTP4": {
                 "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

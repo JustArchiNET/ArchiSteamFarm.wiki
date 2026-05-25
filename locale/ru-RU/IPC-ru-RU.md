@@ -67,32 +67,40 @@ ASF-ui это проект сообщества, цель которого со�
             "example-http4": {
                 "Url": "http://127. .0. :1242"
             },
+
             "example-http6": {
                 "Url": "http://[:1]:1242"
             },
+
             "example-https4": {
                 "Url": "https://127. .0. :1242",
+
                 "Certificate": {
                     "Путь": "/path/to/certificate. fx",
                     "Пароль": "ПарольToPfxFileAbove"
                 }
             },
+
             "example-https6": {
                 "Url": "https://[:1]:1242",
+
                 "Certificate": {
                     "Путь: "/path/to/certificate. fx",
                     "Пароль": "passwordToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "База Пути": "/"
     }
 }
@@ -119,14 +127,15 @@ ASF-ui это проект сообщества, цель которого со�
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
-                "Url": "http://[::1]:1337"
+                "Url": "http://[:1]:1337"
             }
         }
     }
-}
+ } }
 ```
 
 ---

@@ -67,32 +67,40 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
             "example-http4": {
                 "Url": "http://127.0.0.1:1242"
             },
+
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "example-https4": {
                 "Url": "https://127.0.0.1:1242",
+
                 "Certificate": {
                     "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Password": "上面 PFX 文件的密码"
                 }
             },
+
             "example-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificate": {
                     "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Password": "上面 PFX 文件的密码"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf.sock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10.0.0.0/8",
             "172.16.0.0/12",
             "192.168.0.0/16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
             "HTTP4": {
                 "Url": "http://127.0.0.1:1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

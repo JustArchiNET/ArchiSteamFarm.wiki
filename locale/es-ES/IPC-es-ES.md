@@ -65,34 +65,42 @@ El archivo de configuración se basa en la siguiente estructura JSON:
     "Kestrel": {
         "Endpoints": {
             "example-http4": {
-                "Url": "http://127.0.0.1:1242"
+                "Url": "http://127. .0. :1242"
             },
+
             "example-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "example-https4": {
-                "Url": "https://127.0.0.1:1242",
+                "Url": "https://127. .0. :1242",
+
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Path": "/path/to/certificate. fx",
+                    "Contraseña": "passwordToPfxFile.Uve"
                 }
             },
+
             "example-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificate": {
-                    "Path": "/path/to/certificate.pfx",
-                    "Password": "passwordToPfxFileAbove"
+                    "Path": "/path/to/certificate. fx",
+                    "Contraseña": "passwordToPfxFile.Uve"
                 }
             },
+
             "example-unix-socket": {
-                "Url": "http://unix:/run/asf-asf/asf.sock"
-            },
+                "Url": "http://unix:/run/asf-asf/asf. ock"
+            }
         },
-        "KnownNetworks": [
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16"
+
+        "knownNetworks": [
+            "10. .0.0/8",
+            "172. 6.0.0/12",
+            "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -119,8 +127,9 @@ La siguiente configuración simplemente cambia el puerto de escucha de ASF de `1
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

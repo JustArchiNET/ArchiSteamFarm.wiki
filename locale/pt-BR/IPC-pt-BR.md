@@ -67,32 +67,40 @@ O arquivo de configuração baseia-se na seguinte estrutura JSON:
             "example-http4": {
                 "Url": "http://127. 0,0. :1242"
             },
+
             "exemplo-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "exemplo-https4": {
                 "Url": "https://127. 0,0. :1242",
+
                 "Certificado": {
                     "Path": "/path/to/certificate. fx",
                     "Senha": "senhaToPfxFileAbove"
                 }
             },
+
             "exemplo-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificado": {
                     "Path": "/caminho/para/certificado. fx",
                     "Senha": "senhaToPfxFileAbove"
                 }
             },
+
             "exemplo-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -119,8 +127,9 @@ A configuração a seguir muda a porta padrão de escuta do ASF de `1242` para `
     "Kestrel": {
         "Endpoints": {
             "HTTP4": {
-                "Url": "http://127.0.0.1:1337"
+                "Url": "http://127. 0,0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }

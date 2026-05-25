@@ -67,32 +67,40 @@ Konfiguraatiotiedosto perustuu seuraavaan JSON rakenteeseen:
             "example-http4": {
                 "Url": "http://127. .0. :1242"
             },
+
             "example-http6": {
                 "Url": "http://[:1]:1242"
             },
+
             "example-ċ4": {
                 "Url": "https://127. .0. :1242",
+
                 "Certificate": {
                     "Polku": "/path/to/certificate. fx",
                     "Salasana": "salasanaToPfxFileAbove"
                 }
             },
+
             "example-ċ6": {
                 "Url": "https://[:1]:1242",
+
                 "Certificate": {
                     "Polku": "/path/to/certificate. fx",
                     "Salasana": "salasanaToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "Tiedeverkostot": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ Seuraava asetus yksinkertaisesti muuttaa oletuksena ASF kuunteluportin `1242` `1
             "HTTP4": {
                 "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[:1]:1337"
             }

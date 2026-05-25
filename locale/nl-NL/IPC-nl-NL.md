@@ -67,32 +67,40 @@ Het configuratiebestand is gebaseerd op de volgende JSON-structuur:
             "example-http4": {
                 "Url": "http://127. .0. :1242"
             },
+
             "voorbeeld-http6": {
                 "Url": "http://[::1]:1242"
             },
+
             "voorbeeld-https4": {
                 "Url": "https://127. .0. :1242",
+
                 "Certificaat": {
                     "Pad": "/path/to/certificaat. fx",
                     "Wachtwoord: "passwordToPfxFileAbove"
                 }
             },
+
             "voorbeeld-https6": {
                 "Url": "https://[::1]:1242",
+
                 "Certificaat": {
                     "Pad": "/path/to/certificaat. fx",
                     "Wachtwoord: "passwordToPfxFileAbove"
                 }
             },
+
             "example-unix-socket": {
                 "Url": "http://unix:/run/asf-asf/asf. ock"
-            },
+            }
         },
+
         "KnownNetworks": [
             "10. .0.0/8",
             "172. 6.0.0/12",
             "192.168.0. /16"
         ],
+
         "PathBase": "/"
     }
 }
@@ -121,6 +129,7 @@ De volgende configuratie verandert de standaard ASF luisterpoort van `1242` naar
             "HTTP4": {
                 "Url": "http://127. .0. :1337"
             },
+
             "HTTP6": {
                 "Url": "http://[::1]:1337"
             }
