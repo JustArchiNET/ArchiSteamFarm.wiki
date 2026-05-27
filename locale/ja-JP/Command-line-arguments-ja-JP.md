@@ -88,7 +88,7 @@ Linux/macOS：
 
 `--no-restart` - デフォルトのASFは **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** 設定プロパティに従います。 これは、必要に応じて再起動が許可されるかどうかを指定するために使用できます。 当社が提供する一部のソリューションは、プロセス管理を担当し、ASFの自動再起動機能と明示的に互換性がありません。 例えば、 `docker` または `systemd`でASFを実行するなど。 終了するにはプロセスが必要だから適切と判断された場合は 後で再起動するのが彼らの責任だからです 任意の設定編集はユーザーエクスペリエンスからは不要ですので。 このスイッチは `AutoRestart` config プロパティを明示的に `false`に初期化するだけです。 たとえ設定で指定したとしてもです そのおかげで、ASFはそのような環境での実行について事前に通知することができます。 互換性のある `AutoRestart: false` 設定ファイルを提供する必要はありません。
 
-In addition to the above, `--no-restart`, in contrary to `AutoRestart: false`, will also forbid you from using `restart` command or otherwise issuing ASF process to restart, since the switch explicitly states it's not compatible with such setup, while `AutoRestart` property only specifies default behaviour.
+上記に加えて、`--no-restart` は `AutoRestart: false` とは異なり、`restart` コマンドの使用、またはその他の方法による ASF プロセスの再起動指示も禁止します。これは、このスイッチがそのような構成と互換性がないことを明示している一方で、`AutoRestart` プロパティは既定の動作を指定するだけであるためです。
 
 通常は、ここで説明されている動作を制御することができます(また、設定ファイルで説明されている動作を制御する必要があります)。 カスタムスクリプトやその他の同様の環境でASFを実行している場合は、 ASFの再起動を禁止するこのスイッチを使用することもできます。
 

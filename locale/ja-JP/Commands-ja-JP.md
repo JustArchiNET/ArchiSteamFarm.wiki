@@ -27,9 +27,9 @@ SteamチャットでもASFボットにコマンドを実行できます。 明�
 
 ![スクリーンショット](https://i.imgur.com/IvFRJ5S.png)
 
-同様に、特定のSteamグループのグループチャットを使用することもできます。 このオプションは `SteamMasterClanID` プロパティを正しく設定する必要があることに留意してください。 その場合、ボットはグループチャットでもコマンドをリッスンします(必要に応じて参加します)。 プライベートチャットではなく、専用のボットアカウントを必要としないため、これは「自分自身と話す」ためにも使用できます。 You can simply set `SteamMasterClanID` property to your newly-created group, then give yourself access either through `SteamOwnerID` or `SteamUserPermissions` of your own bot. これにより、ASFボット(あなた)は選択したグループのグループとチャットに参加し、自分のアカウントからのコマンドを聞くことができます。 同じグループのチャットルームに参加して自分自身にコマンドを発行することができます(チャットルームにコマンドを送信することになります)。 そして、同じチャットルームに座っているASFインスタンスは、たとえアカウントとしてのみ表示されていても、それらを受信します)。
+同様に、特定のSteamグループのグループチャットを使用することもできます。 このオプションは `SteamMasterClanID` プロパティを正しく設定する必要があることに留意してください。 その場合、ボットはグループチャットでもコマンドをリッスンします(必要に応じて参加します)。 プライベートチャットではなく、専用のボットアカウントを必要としないため、これは「自分自身と話す」ためにも使用できます。 `SteamMasterClanID` プロパティを新しく作成したグループに設定し、自分のボットの `SteamOwnerID` または `SteamUserPermissions` を使って、自分にアクセス権を付与すれば十分です。 これにより、ASFボット(あなた)は選択したグループのグループとチャットに参加し、自分のアカウントからのコマンドを聞くことができます。 同じグループのチャットルームに参加して自分自身にコマンドを発行することができます(チャットルームにコマンドを送信することになります)。 そして、同じチャットルームに座っているASFインスタンスは、たとえアカウントとしてのみ表示されていても、それらを受信します)。
 
-コマンドをグループチャットに送信すると、リレーのように動作します。 If you're saying `redeem X` to 3 of your bots sitting together with you on the group chat, it'll result in the same as you'd say `redeem X` to every single one of them privately. In most cases **this is not what you want**, and instead you should use `given bot` command that is being sent to **a single bot in private window**. ASFは、多くの場合、唯一のボットとの通信に有用な情報源となるため、グループチャットをサポートしています。 しかし、2つ以上のASFボットが存在する場合は、グループチャットでコマンドを実行しないでください。 ここに書かれているASFの動作を完全に理解していて、実際にはあなたが聞いているすべてのボットに同じコマンドをリレーしたい場合を除きます。
+コマンドをグループチャットに送信すると、リレーのように動作します。 グループチャットで、自分と一緒に参加している 3 つのボットに対して `redeem X` と発言した場合、それぞれのボットに個別で `redeem X` と送った場合と同じ結果になります。 In most cases **this is not what you want**, and instead you should use `given bot` command that is being sent to **a single bot in private window**. ASFは、多くの場合、唯一のボットとの通信に有用な情報源となるため、グループチャットをサポートしています。 しかし、2つ以上のASFボットが存在する場合は、グループチャットでコマンドを実行しないでください。 ここに書かれているASFの動作を完全に理解していて、実際にはあなたが聞いているすべてのボットに同じコマンドをリレーしたい場合を除きます。
 
 *この場合でも、代わりに `[Bots]` 構文を使用する必要があります。*
 
