@@ -76,7 +76,7 @@ ASFは、ドロップする必要があるカードの数に基づいてラフ�
 
 ### ASFは私のアンドロイド/スマートフォンで動作できますか?
 
-ASFは.NETの実装を必要とするC#プログラムです。 Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making ASF happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. 利用可能なネイティブオプションはありませんが、ARMアーキテクチャ上でGNU/Linux用の適切で動作しているビルドがあります。 したがって、Linuxのインストールに **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** のようなものを使用することは完全に可能です。 そんなLinuxのクロートでASFを使います。
+ASFは.NETの実装を必要とするC#プログラムです。 Android は .NET 6.0 以降、有効なプラットフォームとなりました。しかし現在、Android で ASF を動作させるには、**[利用可能な ASP.NET ランタイムがない](https://github.com/dotnet/aspnetcore/issues/35077)**ことが大きな障壁になっています。 利用可能なネイティブオプションはありませんが、ARMアーキテクチャ上でGNU/Linux用の適切で動作しているビルドがあります。 したがって、Linuxのインストールに **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** のようなものを使用することは完全に可能です。 そんなLinuxのクロートでASFを使います。
 
 すべてのASF要件が満たされた場合は、公式のAndroidビルドをリリースすることを検討します。
 
@@ -84,7 +84,7 @@ ASFは.NETの実装を必要とするC#プログラムです。 Android became a
 
 ### ASFは、CS:GOやUnturnedなどのスチームゲームからファームアイテムを取得できますか?
 
-**No**, this is against **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and Valve clearly stated that with last wave of community bans for farming TF2 items. ASFは、ゲームアイテム農家ではなく、Steamカード農業プログラムです。ゲームアイテムを農業する能力はありません。 今後はそのような機能を追加する予定はありませんが、主にSteam利用規約に違反したためです。 これについて質問しないでください - あなたが得ることができる最善は、いくつかの塩辛いユーザーからのレポートであり、あなたが問題を抱えています。 同じことは、CS:GOの放送からの農業ドロップなど、他のすべての種類の農業のために行く。 ASFはスチームトレーディングカードだけに注力しています。
+**いいえ**。これは **[Steam 利用規約](https://store.steampowered.com/subscriber_agreement)** に反しており、Valve は TF2 アイテムのファーミングに対する前回のコミュニティBANの波で、その点を明確に示しています。 ASFは、ゲームアイテム農家ではなく、Steamカード農業プログラムです。ゲームアイテムを農業する能力はありません。 今後はそのような機能を追加する予定はありませんが、主にSteam利用規約に違反したためです。 これについて質問しないでください - あなたが得ることができる最善は、いくつかの塩辛いユーザーからのレポートであり、あなたが問題を抱えています。 同じことは、CS:GOの放送からの農業ドロップなど、他のすべての種類の農業のために行く。 ASFはスチームトレーディングカードだけに注力しています。
 
 ---
 
@@ -92,7 +92,7 @@ ASFは.NETの実装を必要とするC#プログラムです。 Android became a
 
 **はい**, いくつかの異なる方法で. あなたが農業隊列のデフォルトの順序を変更する場合、 そして、 `FarmingOrders` **[ボット構成プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** を使用することができます。 自動的にファームされないように、指定されたゲームを手動でブラックリストに登録したい場合 アイドル状態のブラックリストは、 `fb` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** で使用できます。 すべてをファームしますが、他のすべてよりもいくつかのアプリを優先させたい場合。 これは、 `fq` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** で使用できるアイドル優先キューです。 そして最後に、あなただけのあなたの選択の特定のゲームをファームしたい場合。 その後、ボットの `` **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** でこれを達成するために宣言できます。 選択したアプリをアイドル優先順位キューに追加します。
 
-In addition to managing automatic cards farming module which was described above, you can also switch ASF to manual farming mode with `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, or use some other misc external settings such as `GamesPlayedWhileIdle` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
+上記で説明した自動カードファーミングモジュールを管理するだけでなく、`play` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を使用して ASF を手動ファーミングモードに切り替えたり、`GamesPlayedWhileIdle` **[ボット設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** など、その他の外部設定を使用したりすることもできます。
 
 ---
 
@@ -100,7 +100,7 @@ In addition to managing automatic cards farming module which was described above
 
 はい、ASFは少なくともいくつかの方法でそれを行うことができます。
 
-そのための最良の方法は、 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** 設定プロパティを使用することです。 ASFにファームへのカードがない場合、選択したアプリIDを再生します。 If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
+そのための最良の方法は、 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** 設定プロパティを使用することです。 ASFにファームへのカードがない場合、選択したアプリIDを再生します。 カードドロップがある他のゲームを所有していても、常に自分のゲームをプレイしたい場合は、**[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** と組み合わせられます。そうすると、ASF は明示的に設定したゲームのみをカードドロップ目的でファーミングします。あるいは **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** を使うことで、自分で再開するまでカードファーミングモジュールを一時停止させることもできます。
 
 **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** コマンドを使用することもできます。これにより、ASFが選択したゲームをプレイします。 ただし、 `` は一時的にプレイしたいゲームにのみ使用することに注意してください。 永続的な状態ではないため、ASFはデフォルトの状態に戻ります。 Steamネットワークから切断された際。 そのため、 `GamesPlayedWhileIdle`を使用することをお勧めします。 選択したゲームを短期間だけ開始し、一般的なフローに戻す必要がない限り。
 
@@ -130,13 +130,13 @@ In addition to managing automatic cards farming module which was described above
 
 ASFは **未発表のゲーム** に適切なロジックを持っています。IMはすでにカードを追加したゲームをファームしようとします。 たとえ釈放されなくても もちろん、それらのゲームはリリース日までファームできませんので、農業プロセスは行き詰まります。 これにより、ブラックリストに追加するか、リリースを待つか、手動でスキップする必要があります。 それらのどちらのソリューションも良いことではなく、それらのすべてがあなたの注意を必要とします - ASFは自動的に未発表のゲームの農業をスキップします (一時的に) 後で戻ってきます問題を完全に回避し 効率よく対処するのです
 
-ASFには、 **シリーズ** ビデオの適切なロジックもあります。 There are many videos on Steam that have cards, yet are announced with wrong `appID` on the badges page, such as **[Double Fine Adventure](https://store.steampowered.com/app/402590)** - IM will falsely farm wrong `appID`, which will yield no drops and process being stuck. もう一度、あなたはそれをブラックリストに載せるか、手動でスキップする必要があります。 ASFは、カードドロップを引き起こす農業のための適切な `appID` を自動的に発見します。
+ASFには、 **シリーズ** ビデオの適切なロジックもあります。 Steam 上にはカードを持つ動画が多数ありますが、バッジページでは誤った `appID` で表示されるものがあります。たとえば **[Double Fine Adventure](https://store.steampowered.com/app/402590)** などです。その場合、IM は誤った `appID` をファーミングしてしまい、ドロップが発生せず、処理が停止したままになります。 もう一度、あなたはそれをブラックリストに載せるか、手動でスキップする必要があります。 ASFは、カードドロップを引き起こす農業のための適切な `appID` を自動的に発見します。
 
-In addition to that, ASF is **much more stable and reliable** when it comes to network problems and Steam quirks - it works most of the time and doesn't require your attention at all once configured, while IM often breaks for many people, requires extra fixes or simply doesn't work regardless. また、Steamクライアントに完全に依存しているため、Steamクライアントに深刻な問題が発生しても動作しません。 ASFはSteamネットワークに接続できる限り正常に動作しており、Steamクライアントの実行やインストールさえ必要ありません。
+それに加えて、ネットワークの問題や Steam 特有の癖に関しては、ASF の方が**はるかに安定していて信頼性があります**。設定さえ済ませれば、ほとんどの場合は動作し、まったく注意を払う必要がありません。一方、IM は多くの人の環境で頻繁に壊れ、追加の修正が必要になったり、単にどうしても動作しなかったりします。 また、Steamクライアントに完全に依存しているため、Steamクライアントに深刻な問題が発生しても動作しません。 ASFはSteamネットワークに接続できる限り正常に動作しており、Steamクライアントの実行やインストールさえ必要ありません。
 
 これらは、ASFの使用を検討すべき3つの **非常に重要な** ポイントです。 彼らは直接皆に影響を与えます スチームカード そして「これは私を考慮していません」と言う方法はありません スチームメンテナンスと癖が皆に起こっているので。 あなたがFAQの残りの部分で学ぶかもしれない余分なより少なく、より重要な理由のダースがある。 そのため、まもなく、 **はい**, IMと比較して利用可能な追加のASF機能が必要ない場合でも、ASFを使用する必要があります。
 
-それに加えて、IMは正式に廃止され、将来完全に破損する可能性があります。 より強力な解決策(ASFだけでなく)が存在することを考えると、誰もそれを解決することができません。 IMはすでに多くの人には機能しませんその数は上がっています 下がっていません IMだけでなく、他のすべての非推奨プログラムも同様に、そもそも時代遅れのソフトウェアを使用することは避けるべきです。 No active maintainer means that nobody cares whether it works or not and **nobody is responsible for its functionality**, which is a crucial matter in terms of security. Steamインフラストラクチャに実際の問題を引き起こす重大なバグが発生するだけで十分です - 誰もそれを修正していません。 Steamは、これが問題であることに気づかずにヒットする別のBAN波を発行することができます。 ASFの時代遅れのバージョンを使っている人もいるでしょう
+それに加えて、IMは正式に廃止され、将来完全に破損する可能性があります。 より強力な解決策(ASFだけでなく)が存在することを考えると、誰もそれを解決することができません。 IMはすでに多くの人には機能しませんその数は上がっています 下がっていません IMだけでなく、他のすべての非推奨プログラムも同様に、そもそも時代遅れのソフトウェアを使用することは避けるべきです。 アクティブなメンテナーがいないということは、それが動作するかどうかを気にする人が誰もおらず、**その機能について責任を持つ人も誰もいない**ということです。これはセキュリティの観点から非常に重要な問題です。 Steamインフラストラクチャに実際の問題を引き起こす重大なバグが発生するだけで十分です - 誰もそれを修正していません。 Steamは、これが問題であることに気づかずにヒットする別のBAN波を発行することができます。 ASFの時代遅れのバージョンを使っている人もいるでしょう
 
 ---
 
@@ -152,13 +152,13 @@ In addition to that, ASF is **much more stable and reliable** when it comes to n
 
 - **未プレイのゲーム** (`SkipUnplayedGames` は、ボットの `農業環境設定` 機能でスキップできます)。 ASFにはゲーム内の時間に適切なロジックが組み込まれており、未プレイのゲームを自動的にファームしないようにASFを設定できます。 これにより、すべてのゲームを手動でブラックリストに登録したり、ASFを使用してスキップしたりすることなく、プレイするゲームやファームを自分でコントロールすることができます。
 
-- **You can automatically mark new items as received** (`BotBehaviour` of `DismissInventoryNotifications` feature). ASFで農業を行うと、アカウントに新しいカードが届きます。 あなたはすでにこれが起こることを知っているので、ASFがあなたに役に立たない通知をクリアさせてください。 重要なことだけが注目されるようにするのです もちろん、あなたがしたい場合にのみ。
+- **新しいアイテムを受け取り済みとして自動的にマークできます**（`DismissInventoryNotifications` 機能の `BotBehaviour`）。 ASFで農業を行うと、アカウントに新しいカードが届きます。 あなたはすでにこれが起こることを知っているので、ASFがあなたに役に立たない通知をクリアさせてください。 重要なことだけが注目されるようにするのです もちろん、あなたがしたい場合にのみ。
 
 - **より多くの利用可能なオプション** (`FarmingOrders` 機能)で好みの農業オーダーをカスタマイズできます。 おそらく、あなたは最初にあなたの新しく買ったゲームを養殖したいですか? それとも最も古いのか？ カードドロップの数によると? バッジレベルは既に作成されていますか？ プレイした時間は？ アルファベット順? AppIDによると？ それとも完全にランダム？ それはあなた次第です。
 
 - **ASFはセット** (`TradingPreferences` と `SteamTradeMatcher` 機能を完了するのに役立ちます) もう少し高度なティンカリングで ASFをフル機能のユーザーボットに変換して、 **[STM](https://www.steamtradematcher.com)** オファーを自動的に受け入れます。 ユーザーの操作なしで毎日セットに合わせるのに役立ちます ASFには独自のASF2FAモジュールも含まれており、Steamモバイル認証システムをインポートすることができ、承認を受け付けることでプロセス全体を完全に自動化することができます。 あるいは、手動で受け入れてASFにこれらの取引のみを準備させたいと思うかもしれません。 それは再び、完全に決めるためにあなた次第です。
 
-- **ASF can redeem keys in background for you** (**[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** feature). 多分あなた自身を引き換えるのに遅すぎる様々なバンドルからの百のキーを持っているかもしれません 何度も何度も蒸気の条件に同意しました ASFにキーのリストをコピーして貼り付けて、その作業をさせてみませんか? ASFはバックグラウンドのすべてのキーを自動的に引き換え、各リデムの試行がどのようになったかをお知らせするための適切な出力を提供します。 さらに、何百ものキーを持っている場合は、遅かれ早かれSteamによって料金制限を受けることが保証されています。 ASFはそれについても知っていますが、レート制限がなくなるのを辛抱強く待って、残った場所を再開します。
+- **ASF はバックグラウンドであなたの代わりにキーを引き換えることができます**（**[バックグラウンドゲーム引き換え](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**機能）。 多分あなた自身を引き換えるのに遅すぎる様々なバンドルからの百のキーを持っているかもしれません 何度も何度も蒸気の条件に同意しました ASFにキーのリストをコピーして貼り付けて、その作業をさせてみませんか? ASFはバックグラウンドのすべてのキーを自動的に引き換え、各リデムの試行がどのようになったかをお知らせするための適切な出力を提供します。 さらに、何百ものキーを持っている場合は、遅かれ早かれSteamによって料金制限を受けることが保証されています。 ASFはそれについても知っていますが、レート制限がなくなるのを辛抱強く待って、残った場所を再開します。
 
 **[ASFウィキ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**の全てを続けることができました。 プログラムの全ての特徴を指摘していますが どこかに線を引かなければなりません これがASFユーザーとして楽しめる機能の一覧です 振り返らない大きな理由と考えることができます そして実際に **をたくさん** リストに載せました。さらに多くのことを私たちのwikiで知ることができます。 そうですね。ASFのAPIなどでは、独自のコマンドをスクリプト化することさえできませんでした。 簡単にしておきたかったからです
 
@@ -166,7 +166,7 @@ In addition to that, ASF is **much more stable and reliable** when it comes to n
 
 ### ASFはアイドルマスターよりも速いですか？
 
-**Yes**, although the explanation is rather complicated.
+**はい**。ただし、説明はやや複雑です。
 
 新しいプロセスがあなたのシステムに生成され、終了します。 steamクライアントは自動的にあなたが現在プレイしているすべてのゲームを含む要求を送信します - このようにsteamネットワークは時間を計算し、カードのドロップを行うことができます。 ただし、steamネットワークは1秒間隔で再生された時間をカウントし、新しい要求を送信すると現在の状態がリセットされます。 言い換えれば、新しいプロセスを0.5秒ごとにスポーン/キルした場合、0ごとにカードをドロップすることはありません。 2番目のスチーム・クライアントは新しい要求を送信し steamネットワークは 再生時間の1秒もカウントされません さらに、オペレーティングシステムの仕組みにより、実際には何もせずに新しいプロセスが生成/終了されるのを見ることが非常に一般的です。 だから、あなたのPC上で何もしていない場合でも - バックグラウンドでまだ多くのプロセスが動作しています、他のプロセスを常に生成/終了します。 アイドルマスターはスチームクライアントに基づいているため、このメカニズムは使用している場合に影響します。
 
@@ -178,13 +178,13 @@ ASFはスチームクライアントに基づいていない、それは独自�
 
 いいえ。 通常のスチームクライアントとアイドルマスターで起こっている割込みは、カードのドロップに無視できる効果があります。 ASFが優れるのは目立った違いではありません
 
-However, there **is** a difference, and you can clearly notice that, as depending on how busy your OS is, cards **will** drop faster, from a few seconds to even a few minutes, if you're extremely unlucky. ASFとIdle Masterの両方がsteamウェブの仕組みの影響を受けているため、カードを落とすためだけにASFを使用することは考えられませんでした。 ASFは蒸気ウェブとより効果的に相互作用するだけです Idle Masterは、実際にどのスチームクライアントが行っているかを制御できませんが(Idle Masterの障害ではなく、スチームクライアント自体)。
+しかし、違いは**あります**し、それは明確に分かります。OS の負荷状況によっては、運が非常に悪い場合でも数秒から数分程度の差で、カードはより早くドロップする**ことになります**。 ASFとIdle Masterの両方がsteamウェブの仕組みの影響を受けているため、カードを落とすためだけにASFを使用することは考えられませんでした。 ASFは蒸気ウェブとより効果的に相互作用するだけです Idle Masterは、実際にどのスチームクライアントが行っているかを制御できませんが(Idle Masterの障害ではなく、スチームクライアント自体)。
 
 ---
 
 ### ASFは複数のゲームを同時にファームできますか?
 
-**はい**, しかし、ASFは、選択された **[カード養殖アルゴリズム](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** に基づいて、その機能をいつ使用するかをよりよく知っています。 Card drops rate when farming multiple games is close to zero, this is why ASF is using multiple games farming exclusively for hours in order to overcome `HoursUntilCardDrops` faster, for up to `32` games at once. これもASFの構成部分に焦点を当てるべき理由です。 そしてアルゴリズムに目標を達成するための最善の方法を決めさせてください - あなたが正しいと思うこと 実際には必ずしも正しいとは限りません複数のゲームを同時に農業することは、どんなカードドロップを提供しません。
+**はい**, しかし、ASFは、選択された **[カード養殖アルゴリズム](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** に基づいて、その機能をいつ使用するかをよりよく知っています。 複数のゲームをファーミングしている場合、カードのドロップ率はほぼゼロになります。そのため、ASF は `HoursUntilCardDrops` をより早く超えるための時間稼ぎとしてのみ、最大 `32` 個のゲームを同時にファーミングします。 これもASFの構成部分に焦点を当てるべき理由です。 そしてアルゴリズムに目標を達成するための最善の方法を決めさせてください - あなたが正しいと思うこと 実際には必ずしも正しいとは限りません複数のゲームを同時に農業することは、どんなカードドロップを提供しません。
 
 ---
 
@@ -202,7 +202,7 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### ASFが農業をしている間にゲームをすることはできますか?
 
-****. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. しかし、ゲームを開始すると、好きなときにいつでもASFを切断することができます(Steamネットワークが他のクライアントを切断する必要があるかどうかを尋ねられたら「OK」をクリックします) - ASFはプレイが終わるまで辛抱強く待ってくれます。 その後プロセスを再開します。 または、あなたはまだあなたが好きなときにオフラインモードで再生することができます, それはあなたのために満足している場合.
+****. ASF は、Steam クライアントと連携する一部の他ツールとは異なり、そのクライアントの独立した実装を内蔵しています。そして Steam ネットワークでは、ゲームをプレイできる Steam クライアントは一度に**1 つ**だけです。 しかし、ゲームを開始すると、好きなときにいつでもASFを切断することができます(Steamネットワークが他のクライアントを切断する必要があるかどうかを尋ねられたら「OK」をクリックします) - ASFはプレイが終わるまで辛抱強く待ってくれます。 その後プロセスを再開します。 または、あなたはまだあなたが好きなときにオフラインモードで再生することができます, それはあなたのために満足している場合.
 
 いずれにせよ、複数のゲームをプレイする際のカードドロップ率はゼロに近いことに留意してください。 従って他のツールを使うことで 直接的な利益は得られません 重要なeであるASFで起動された他のゲームに干渉しないことの強い利点があります。 を選択します。
 
@@ -214,13 +214,13 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ### これを使用するVAC禁止にすることはできますか?
 
-いいえ、ASF（Idle Masterのような他のツールと違って）のため可能ではありません。 SGIまたはSAM)は、蒸気クライアントやそのプロセスに一切干渉しません。 It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASFは、現在VACフリーであることを保証できる数少ない農業プログラムの1つです。
+いいえ、ASF（Idle Masterのような他のツールと違って）のため可能ではありません。 SGIまたはSAM)は、蒸気クライアントやそのプロセスに一切干渉しません。 ASF を使用したことで VAC BAN を受けることは物理的に不可能です。ASF の実行中に保護されたサーバーでプレイしていた場合でも同様です。これは、ASF が正しく動作するために**Steam クライアントのインストールすらまったく必要としない**ためです。 ASFは、現在VACフリーであることを保証できる数少ない農業プログラムの1つです。
 
 ---
 
 ### ASFを使用すると、ここで述べられている **[](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)** のように、VACで保護されたサーバーでの再生を防ぐことができますか?
 
-ASFはSteamクライアントが実行されたり、インストールされたりする必要はありません。 According to this concept, it should **not** cause any VAC-related issues, because ASF guarantees lack of interfering with Steam client and all its processes - this is the main point when talking about VAC-free guarantee that ASF offers.
+ASFはSteamクライアントが実行されたり、インストールされたりする必要はありません。 この考え方に基づけば、VAC 関連の問題を引き起こす**ことはない**はずです。ASF は Steam クライアントおよびそのすべてのプロセスに干渉しないことを保証しているためです。これこそが、ASF が提供する VAC フリー保証について語るうえでの重要な点です。
 
 ユーザーと私の知る限りでは、これは今のところそうです。 ASFの使用中に上記のリンクに記載されているような問題は誰も報告していないので。 上記の問題もASFで再現することはできませんでしたが、Idle Masterではっきりと再現することができました。
 
@@ -263,9 +263,7 @@ ASFを考慮する唯一の実際の点は以下のとおりです。
 上記は **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** の解釈のみであり、さまざまなポイント - ASF は Apache 2 の下でライセンスされていることに注意してください。 明確に述べているライセンス:
 
 ```
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+適用される法律で要求される場合、または書面で合意された場合を除き、本ライセンスの下で配布されるソフトウェアは、明示または黙示を問わず、いかなる種類の保証または条件もなく、「現状有姿」で配布されます。
 ```
 
 自己責任でこのソフトウェアを使用しています。 それを禁じられる可能性は非常に低いのですが、そうすれば自分自身だけを責めることができます。
@@ -292,7 +290,7 @@ ASFがそうすることを可能にしているので、あなたがそんな�
 
 > HelloXXX, Steam サポートへのご連絡ありがとうございます。 このアカウントおよびその他のアカウントは、Steamオンライン行為の違反であるネットワークインフラストラクチャの洪水に使用されました。 アカウントは完全にブロックされており、Steam サポートはこの問題について追加のサポートを提供できません。
 
-このケースは、ユーザーが提供する追加の詳細のため、分析が少し簡単になります。 Apparently the user was using **a very outdated ASF version** that included a bug causing ASF to send excessive number of requests to Steam servers. バグ自体は最初は存在しませんでしたが、今後のバージョンで修正された Steam 破壊の変更により有効化されました。 **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**.
+このケースは、ユーザーが提供する追加の詳細のため、分析が少し簡単になります。 どうやらそのユーザーは、Steam サーバーへ過剰な数のリクエストを送信してしまうバグを含んだ、**非常に古い ASF バージョン**を使用していたようです。 バグ自体は最初は存在しませんでしたが、今後のバージョンで修正された Steam 破壊の変更により有効化されました。 **ASF は GitHub でリリースされている[最新の安定版](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)のみがサポート対象です**。
 
 古いASFバージョンの一部が永久に動作すると仮定することはできません。 特に蒸気は好きかどうかに関わらず絶えず変化しているからです 世界中でこのようなことが起きると、すぐにパッチアップされ、バグフィックスとしてすべてのユーザーにリリースされます。 バルブは明白な理由から、当社またはその間違いのために、突然100万人以上のASFユーザーを禁止しません。 しかし、意図的に最新のASFを使用しない場合。 その定義によれば、 **** がサポートされていないため、 **このような**のようなインシデントにさらされているごく少数のユーザーです。 古いバージョンのASFを誰も監視していないので 誰も修理をしないし、誰もあなたがそれを起動するだけで完全に禁止されないことを保証しない。 **ASFだけでなく、他のすべてのアプリケーションも最新のソフトウェア**を使用してください。
 
@@ -304,9 +302,9 @@ ASFがそうすることを可能にしているので、あなたがそんな�
 
 ---
 
-上記のすべてのインシデントには共通点が1つあります。ASFは単なるツールであり、どのように使用するかは **あなたの** 意思決定です。 You do not get banned for using ASF directly, but for **how** you're using it. たった１つのアカウントでのヘルパーツール農業や 何千ものボットから作られた 大規模な農業ネットワークです いずれにせよ、私は法的なアドバイスを提供していません。そして、あなたは最初にASFの使用について自分で決めるべきです。 役に立つ情報を隠していません。例えば、 ASFが何人かの人々を禁止したという事実(そしてどのような文脈で) 私がする理由がないので- それはあなたがその情報をしたいと思うものである。
+上記のすべてのインシデントには共通点が1つあります。ASFは単なるツールであり、どのように使用するかは **あなたの** 意思決定です。 ASF を直接使用したことでBANされるわけではなく、**どのように**使用しているかによってBANされます。 たった１つのアカウントでのヘルパーツール農業や 何千ものボットから作られた 大規模な農業ネットワークです いずれにせよ、私は法的なアドバイスを提供していません。そして、あなたは最初にASFの使用について自分で決めるべきです。 役に立つ情報を隠していません。例えば、 ASFが何人かの人々を禁止したという事実(そしてどのような文脈で) 私がする理由がないので- それはあなたがその情報をしたいと思うものである。
 
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. **何らかの理由でこの性質のすべての単一の事件** 常に私たちの勧告を無視している人々に起こりました。 ベストプラクティスや提案は我々よりもよく知っていると信じています を選択します。 偶然であろうと実際の要因であろうと、決めるのはあなた次第です。 私たちは法的なアドバイスを提供していません。あなたが役に立つと思うことをあなたに伝えるだけです。 それらを完全に無視して上記にリンクされた事実のみで運営されています
+私としては、常識の範囲で使うことをおすすめします。私たちの推奨を超える数のボットを所有せず、何百ものトレードを同時に送信せず、常に最新の ASF バージョンを使用していれば、問題ない_はずです_。 **何らかの理由でこの性質のすべての単一の事件** 常に私たちの勧告を無視している人々に起こりました。 ベストプラクティスや提案は我々よりもよく知っていると信じています を選択します。 偶然であろうと実際の要因であろうと、決めるのはあなた次第です。 私たちは法的なアドバイスを提供していません。あなたが役に立つと思うことをあなたに伝えるだけです。 それらを完全に無視して上記にリンクされた事実のみで運営されています
 
 ---
 
@@ -322,7 +320,7 @@ If you ask me - use some common sense, avoid owning more bots than our recommend
 
 ### 32ビットWindowsのようなサポートされていないOSを使用していますが、最新バージョンのASFを使用することはできますか?
 
-はい、そしてそのバージョンはどのような方法でもサポートされていません、ただ正式に構築されていません。 Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASFはOSに強い依存性を持っておらず、作業できる場所であればどこでも作業できます。 `win-x86` OS固有のパッケージがない場合でも、32ビットWindowsを含むETランタイム。
+はい、そしてそのバージョンはどのような方法でもサポートされていません、ただ正式に構築されていません。 generic バリアントについては、**[互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** セクションを確認してください。 ASFはOSに強い依存性を持っておらず、作業できる場所であればどこでも作業できます。 `win-x86` OS固有のパッケージがない場合でも、32ビットWindowsを含むETランタイム。
 
 ---
 
@@ -340,9 +338,9 @@ If you ask me - use some common sense, avoid owning more bots than our recommend
 
 ### ASFがデフォルトでゲームをファームするのは望んでいませんが、追加のASF機能を使用したいと思っています。 これは可能ですか?
 
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. This will allow you to `resume` it during runtime.
+はい。カードファーミングモジュールを一時停止した状態で ASF を起動したいだけであれば、`FarmingPreferences` ボット設定プロパティで `FarmingPausedByDefault` を設定することで実現できます。 これにより、実行中にそれを `resume` できるようになります。
 
-If you want to completely disable cards farming module and ensure that it'll never run without you explicitly telling it otherwise, then we recommend to set `FarmPriorityQueueOnly` in bot's `FarmingPreferences`, which instead of just pausing it, will disable the farming completely until you add the games to idle priority queue yourself.
+カードファーミングモジュールを完全に無効化し、明示的に指示しない限り決して実行されないようにしたい場合は、ボットの `FarmingPreferences` で `FarmPriorityQueueOnly` を設定することをおすすめします。これは単に一時停止するのではなく、自分でゲームをアイドル優先キューに追加するまで、ファーミングを完全に無効化します。
 
 カードファーミングモジュールを一時停止/無効にすると、 `GamesPlayedWhileIdle` などの追加の ASF 機能を使用できます。
 
@@ -350,7 +348,7 @@ If you want to completely disable cards farming module and ensure that it'll nev
 
 ### ASFはトレイに最小化できますか?
 
-ASFはコンソールアプリであり、OSによってウィンドウが作成されるため、最小化するウィンドウはありません。 You can however use any third-party tool capable of doing so, such as **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[screen](https://linux.die.net/man/1/screen)** for Linux/macOS. これらは唯一の例であり、同様の機能を持つ他の多くのアプリがあります。
+ASFはコンソールアプリであり、OSによってウィンドウが作成されるため、最小化するウィンドウはありません。 ただし、Windows では **[RBTray](https://github.com/benbuck/rbtray)**、Linux/macOS では **[screen](https://linux.die.net/man/1/screen)** など、それが可能な任意のサードパーティツールを使用できます。 これらは唯一の例であり、同様の機能を持つ他の多くのアプリがあります。
 
 ---
 
@@ -380,13 +378,13 @@ ASFはコンソールアプリであり、OSによってウィンドウが作成
 
 ### ASFは動作しているようですが、私はカードドロップを受け取っていません!
 
-**[パフォーマンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** で読むことができるので、農業カードはゲームによって異なります。 It takes a while, usually **several hours per game**, and you shouldn't expect cards to drop in a few minutes since launching a program. ASFがカードの状態を積極的にチェックし、現在のものが完全に農業化された後にゲームを切り替えることができる場合は、すべてうまく動作します。 It's possible that you've enabled an option such as `DismissInventoryNotifications` of `BotBehaviour` which automatically dismisses inventory notifications. 詳細については、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 設定を確認してください。
+**[パフォーマンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** で読むことができるので、農業カードはゲームによって異なります。 時間がかかります。通常は**ゲームごとに数時間**かかるため、プログラムを起動してから数分でカードがドロップするとは期待しないでください。 ASFがカードの状態を積極的にチェックし、現在のものが完全に農業化された後にゲームを切り替えることができる場合は、すべてうまく動作します。 `BotBehaviour` の `DismissInventoryNotifications` など、インベントリ通知を自動的に消去するオプションを有効にしている可能性があります。 詳細については、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** 設定を確認してください。
 
 ---
 
 ### アカウントのASFプロセスを完全に停止するには?
 
-たとえば、Windowsの [X] をクリックするなどして、ASFプロセスをシャットダウンするだけです。 If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
+たとえば、Windowsの [X] をクリックするなどして、ASFプロセスをシャットダウンするだけです。 代わりに、選択した特定のボットだけを停止し、他のボットは実行したままにしたい場合は、`Enabled` **[ボット設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**、または `stop` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を確認してください。 代わりに、自動ファーミング処理だけを停止しつつ、アカウント用に ASF は実行したままにしたい場合は、`FarmingPausedByDefault` オプションを `FarmingPreferences` の **[ボット設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** で使用するか、`pause` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を使用します。これらはそのために用意されています。
 
 ---
 
@@ -394,7 +392,7 @@ ASFはコンソールアプリであり、OSによってウィンドウが作成
 
 プログラムとしてのASFにはボットインスタンスの上限がありません。 マシン上にあるメモリと同じくらい走ることができます しかし、あなたはまだSteamネットワークや他のSteamサービスによって制限されています。 現在、単一のIPと単一のASFインスタンスで最大100-200ボットを実行できます。 IP 制限を回避することで、より多くの IP や ASF インスタンスでより多くのボットを実行することができます。 その大量のボットを使用している場合は、自分自身で自分の番号を制御する必要があることを覚えておいてください。 例えば全員が同時にログインして働いているか確認することです ASFはその膨大な数のボットのために調整されていませんでした。 そして、一般的なルールは、 **ボットが多いほど、**問題が多く発生します。 また、上記の制限は、多くの内部要因に依存することに注意してください。 厳密な制限ではなく近似です。上記で指定したよりも多く/少ないボットを実行できる可能性が最も高いでしょう。
 
-ASF team suggests **owning** up to **10 Steam accounts in total**, and therefore also running up to **10 bots in total**. 上記のものは、ここで行われた私たちの提案に対して、あなた自身のリスクでサポートされ、行われていません。 この推奨は、バルブ内部ガイドラインと私たち自身の提案に基づいています。 このルールを遵守するかどうかはあなたの選択であり、ツールとしてのASFはあなた自身の意志に反しません。 たとえSteamアカウントが停止されたとしても したがって、私たちが推奨するものを上回る場合は、ASFに警告が表示されます。 しかしそれでもあなた自身の責任で あなたが望むことを実行することを許可する そして私たちの支援の欠如。
+ASF チームは、**所有する** Steam アカウントを合計 **10 個まで**、したがって実行するボットも合計 **10 個まで**にすることを推奨しています。 上記のものは、ここで行われた私たちの提案に対して、あなた自身のリスクでサポートされ、行われていません。 この推奨は、バルブ内部ガイドラインと私たち自身の提案に基づいています。 このルールを遵守するかどうかはあなたの選択であり、ツールとしてのASFはあなた自身の意志に反しません。 たとえSteamアカウントが停止されたとしても したがって、私たちが推奨するものを上回る場合は、ASFに警告が表示されます。 しかしそれでもあなた自身の責任で あなたが望むことを実行することを許可する そして私たちの支援の欠如。
 
 ---
 
@@ -437,7 +435,7 @@ ASFはリベラルApache 2.0ライセンスでライセンスされており、�
 
 > お客様は、バルブが特別に許可する場合を除き、お客様のパスワードまたはアカウントを明示、共有、または他のユーザーが使用することを許可することはできません。
 
-それはあなたのアカウントとあなたの選択です。 誰もあなたに警告しなかったと言わないでください。 プログラムとしてのASFは、アカウントの詳細を誰とも共有していないため、上記のすべてのルールを満たしています。 あなたは自分の個人的な用途にプログラムを使っています しかし、他の「カード養殖サービス」は、アカウントの資格情報を必要とするため、上記の規則(実際にはいくつか)に違反します。 Like with **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** evaluation, we're not offering any legal advice, and you should decide yourself if you want to use those services, or not - according to us **it directly violates [Steam ToS](https://store.steampowered.com/subscriber_agreement)** and may result in suspension if Valve finds out. Like pointed out above, **we strongly recommend to NOT use any of such services**.
+それはあなたのアカウントとあなたの選択です。 誰もあなたに警告しなかったと言わないでください。 プログラムとしてのASFは、アカウントの詳細を誰とも共有していないため、上記のすべてのルールを満たしています。 あなたは自分の個人的な用途にプログラムを使っています しかし、他の「カード養殖サービス」は、アカウントの資格情報を必要とするため、上記の規則(実際にはいくつか)に違反します。 **[Steam 利用規約](https://store.steampowered.com/subscriber_agreement)** の判断と同様に、私たちは法的助言を提供しているわけではありません。そのため、それらのサービスを使用するかどうかは自分で判断してください。私たちの見解では、**それは [Steam 利用規約](https://store.steampowered.com/subscriber_agreement) に直接違反します**し、Valve に発覚した場合は停止につながる可能性があります。 上記で指摘したとおり、**そのようなサービスは一切使用しないことを強くおすすめします**。
 
 ---
 
@@ -449,7 +447,7 @@ ASFはリベラルApache 2.0ライセンスでライセンスされており、�
 
 その理由は、スチームの既知の問題に関連している可能性があります。 同じゲームに2つのライセンスがある場合に発生しますそのうちの1つはカードのドロップが限られています これは通常、Steamの大量プレゼント中に無料でゲームをアクティベートした場合に発生します。 そして、同じゲームのキーを有効にします(制限なし)。 をクリックします。 このような状況が発生した場合、Steamはバッジページにカードをドロップすることを報告します。 しかし、どのくらいゲームをプレイしても、カードはあなたのアカウント上の無料ライセンスのためにドロップすることはありません。 ASFの問題ではなくSteamの問題なので、ASF側では何らかの方法で回避することはできず、自分で解決する必要があります。
 
-問題を解決するには二つの方法があります。 Firstly, you can blacklist this game in ASF, either with `fbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. これにより、ASFがこのゲームからカードをファームしようとしないようになります。 しかし、影響を受けたゲームからカードドロップを得ることを妨げる根本的な問題は解決しません。 第二に、Steamサポートセルフサービスツールを使用して、カードドロップを含む完全なライセンスのみを残して、アカウントから無料のライセンスを削除することができます。 そのために まず、 **[ライセンスとプロダクトキーアクティベーション](https://store.steampowered.com/account/licenses)** ページにアクセスし、影響を受けるゲームの無料ライセンスと有料ライセンスの両方を見つけます。 通常、それはかなり簡単です - どちらも同様の名前を持っていますが、無料のものは、ライセンス名に「限定無料プロモーションパッケージ」または他の「プロモーション」を持っています 加えて、"獲得方法"フィールドの"補完"です。 場合によっては、例えば、無料のパッケージがいくつかのバンドルにあり、別の名前を持っている場合、それはより厄介かもしれません。 そのような2つのライセンスを発見した場合 - それは確かにここで説明されている問題です。 ゲームを失うことなく無事にライセンスを取り除くことができます
+問題を解決するには二つの方法があります。 まず、`fbadd` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**、または `Blacklist` **[設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** を使用して、このゲームを ASF のブラックリストに追加できます。 これにより、ASFがこのゲームからカードをファームしようとしないようになります。 しかし、影響を受けたゲームからカードドロップを得ることを妨げる根本的な問題は解決しません。 第二に、Steamサポートセルフサービスツールを使用して、カードドロップを含む完全なライセンスのみを残して、アカウントから無料のライセンスを削除することができます。 そのために まず、 **[ライセンスとプロダクトキーアクティベーション](https://store.steampowered.com/account/licenses)** ページにアクセスし、影響を受けるゲームの無料ライセンスと有料ライセンスの両方を見つけます。 通常、それはかなり簡単です - どちらも同様の名前を持っていますが、無料のものは、ライセンス名に「限定無料プロモーションパッケージ」または他の「プロモーション」を持っています 加えて、"獲得方法"フィールドの"補完"です。 場合によっては、例えば、無料のパッケージがいくつかのバンドルにあり、別の名前を持っている場合、それはより厄介かもしれません。 そのような2つのライセンスを発見した場合 - それは確かにここで説明されている問題です。 ゲームを失うことなく無事にライセンスを取り除くことができます
 
 無料ライセンスをアカウントから削除するために。 **[Steamサポートページ](https://help.steampowered.com/wizard/HelpWithGame)** にアクセスし、影響を受けるゲーム名を検索フィールドに入力してください。 ゲームは「商品」セクションで利用可能になるはずです。クリックしてください。 あるいは、 `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` リンクを使用し、 `<appID>` 問題を引き起こすゲームの appID に置き換えることもできます。 その後、「アカウントからこのゲームを永久に削除したい」をクリックし、上記で見つけた欠陥のある無料ライセンスを選択してください。 通常、名前の「限定された無料プロモーションパッケージ」を持つもの(または類似したもの)。 フリーライセンスを削除した後、ASFは問題なく影響を受けるゲームからカードをドロップすることができます。 今度は蒸気が適切なライセンスを取っていることを確認するために、撤去後、農業事業を再開すべきです。
 
@@ -457,13 +455,13 @@ ASFはリベラルApache 2.0ライセンスでライセンスされており、�
 
 ### ASFは農業用のゲーム `X` を検出しませんが、スチームトレーディングカードが含まれていることはわかります!
 
-ここには主に二つの理由があります。 まず最初に最も明白な理由は、あなたが **Steamストア** を参照しているという事実であり、与えられたゲームはカードドロップ対応ゲームとして発表されます。 This is **wrong** assumption, as it simply states that the game **has** card drops included, but not necessarily this function for that game is **enabled** right away. 詳細については、 **[公式アナウンス](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)** をご覧ください。
+ここには主に二つの理由があります。 まず最初に最も明白な理由は、あなたが **Steamストア** を参照しているという事実であり、与えられたゲームはカードドロップ対応ゲームとして発表されます。 これは**誤った**推測です。単にそのゲームにカードドロップが**含まれている**ことを示しているだけで、そのゲームでこの機能がすぐに**有効**になっているとは限らないためです。 詳細については、 **[公式アナウンス](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)** をご覧ください。
 
-簡単に言うと、Steamストアのカードドロップアイコンは意味がありません。 **[バッジページ](https://steamcommunity.com/my/badges)** を確認して、ゲームがカードドロップを有効にしているかどうかを確認してください - これもASFが行っていることです。 If your game doesn't appear on the list as a game with cards possible to drop, then this game is **not** possible to farm, regardless of reason.
+簡単に言うと、Steamストアのカードドロップアイコンは意味がありません。 **[バッジページ](https://steamcommunity.com/my/badges)** を確認して、ゲームがカードドロップを有効にしているかどうかを確認してください - これもASFが行っていることです。 そのゲームがカードをドロップ可能なゲームとして一覧に表示されない場合、理由を問わず、そのゲームはファーミング**できません**。
 
 第二の問題は明白ではありません あなたのゲームがバッジのページにカードがドロップされていることがわかる状況です でも今はASFに養殖されていません ASFがバッジページを確認できない(以下で説明する)など、他のバグにぶつかっていない場合。 これは単なるキャッシュ効果であり、ASF側ではSteamが古いバッジページを報告しています。 この問題は、キャッシュが無効になったときに遅かれ早かれ解決するはずです。 私たちの側でこれを修正する方法もありません。
 
-Of course, all of that assumes that you're running ASF with default untouched settings, since you could also add this game to farming blacklist, use selected `FarmingPreferences` such as `FarmPriorityQueueOnly` or `SkipRefundableGames`, and so on.
+もちろん、これはすべて、ASF をデフォルトの未変更設定で実行していることを前提としています。そのゲームをファーミングブラックリストに追加したり、`FarmPriorityQueueOnly` や `SkipRefundableGames` など、特定の `FarmingPreferences` を使用したりすることもできるためです。
 
 ---
 
@@ -475,11 +473,11 @@ Of course, all of that assumes that you're running ASF with default untouched se
 
 ### 警告とログのエラーの違いは何ですか?
 
-ASFは、ログにさまざまなログレベルに関する多くの情報を書き込みます。 Our objective is to explain **precisely** what ASF is doing, including what Steam issues it has to deal with, or other problems to overcome. ほとんどの場合、すべてが適切ではありません。 このため、ASFでは警告レベルとエラーレベルの2つの大きなレベルが使用されています。
+ASFは、ログにさまざまなログレベルに関する多くの情報を書き込みます。 私たちの目的は、ASF が何をしているのかを**正確に**説明することです。これには、ASF が対処しなければならない Steam 側の問題や、克服すべきその他の問題も含まれます。 ほとんどの場合、すべてが適切ではありません。 このため、ASFでは警告レベルとエラーレベルの2つの大きなレベルが使用されています。
 
-General ASF rule is that warnings are **not** errors, therefore they should **not** be reported. 警告とは、不要なことが起こる可能性があることを示すものです。 Steamが反応しない、APIスローエラー、ネットワーク接続がダウンしているかどうかにかかわらず、警告です。 実現すると予想されていたことになりますのでASFの開発を気にしないでください もちろん、それらについて質問したり、当社のサポートを使用して助けを得ることができます。 しかし、それらは報告に値するASFエラーであると仮定するべきではありません(別途確認しない限り)。
+ASF の一般的なルールとして、警告はエラーでは**ありません**。したがって、報告するべきでは**ありません**。 警告とは、不要なことが起こる可能性があることを示すものです。 Steamが反応しない、APIスローエラー、ネットワーク接続がダウンしているかどうかにかかわらず、警告です。 実現すると予想されていたことになりますのでASFの開発を気にしないでください もちろん、それらについて質問したり、当社のサポートを使用して助けを得ることができます。 しかし、それらは報告に値するASFエラーであると仮定するべきではありません(別途確認しない限り)。
 
-一方、エラーは起こるべきでない状況を示しています 従って彼らは報告する価値があります あなたが彼らを引き起こしているのは あなたではないことを確認した限りね それが起こると予想される一般的な状況であれば、代わりに警告に変換されます。 そうでなければ、それはおそらく修正されるべきバグであり、黙って無視されることはありません。それはあなた自身の技術的な問題の結果ではないと仮定します。 For example, putting invalid content in `ASF.json` file will throw an error, as ASF won't be able to parse it, but it was you who put it there, so you should not report that error to us (unless you confirmed that ASF is wrong and your structure is in fact absolutely correct).
+一方、エラーは起こるべきでない状況を示しています 従って彼らは報告する価値があります あなたが彼らを引き起こしているのは あなたではないことを確認した限りね それが起こると予想される一般的な状況であれば、代わりに警告に変換されます。 そうでなければ、それはおそらく修正されるべきバグであり、黙って無視されることはありません。それはあなた自身の技術的な問題の結果ではないと仮定します。 たとえば、`ASF.json` ファイルに無効な内容を入れると、ASF はそれを解析できないためエラーが発生します。しかし、それを入れたのはあなた自身なので、そのエラーを私たちに報告するべきではありません（ASF が間違っており、あなたの構造が実際には完全に正しいことを確認した場合を除きます）。
 
 1 つの TL; DR 文では、エラーを報告します。警告を報告しないでください。 警告について質問したり、サポートセクションでヘルプを受けることができます。
 
@@ -487,15 +485,15 @@ General ASF rule is that warnings are **not** errors, therefore they should **no
 
 ### ASFが起動しません。プログラムウィンドウはすぐに閉じます！
 
-In normal conditions, any ASF crash or exit will generate a `log.txt` in the program's directory for you to view, which can be used for finding the cause of that. In addition to that, a few last log files are also archived in `logs` directory, since the main `log.txt` file is overwritten with each ASF run.
+通常、ASF がクラッシュまたは終了した場合は、プログラムのディレクトリに `log.txt` が生成されます。このファイルは確認用として利用でき、原因の特定にも役立ちます。 それに加えて、メインの `log.txt` ファイルは ASF を実行するたびに上書きされるため、直近いくつかのログファイルも `logs` ディレクトリにアーカイブされます。
 
-ただし、.NET ランタイムでもマシンで起動できない場合は、 `log.txt` は生成されません。 それが起こった場合、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** ガイドに記載されているように、.NET の前提条件をインストールするのを忘れてしまう可能性があります。 その他の一般的な問題としては、お使いのOSで間違ったASFバリアントを起動しようとしたり、ネイティブの.NETランタイム依存性を欠落させたりするなどがあります。 メッセージを読むためにコンソールウィンドウがあまりにも早く閉じた場合は、独立したコンソールを開き、そこからASFバイナリを起動します。 For example on Windows, open ASF directory, hold `Shift`, right click inside the folder and choose "*open command window here*" (or *powershell*), then type into the console `.\ArchiSteamFarm.exe` and confirm with enter. この方法で、ASFが適切に開始されていない理由を正確にメッセージが表示されます。
+ただし、.NET ランタイムでもマシンで起動できない場合は、 `log.txt` は生成されません。 それが起こった場合、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** ガイドに記載されているように、.NET の前提条件をインストールするのを忘れてしまう可能性があります。 その他の一般的な問題としては、お使いのOSで間違ったASFバリアントを起動しようとしたり、ネイティブの.NETランタイム依存性を欠落させたりするなどがあります。 メッセージを読むためにコンソールウィンドウがあまりにも早く閉じた場合は、独立したコンソールを開き、そこからASFバイナリを起動します。 たとえば Windows では、ASF ディレクトリを開き、`Shift` を押しながらフォルダー内を右クリックして「*コマンド ウィンドウをここで開く*」（または *PowerShell*）を選択します。その後、コンソールに `.\ArchiSteamFarm.exe` と入力し、Enter キーで確定してください。 この方法で、ASFが適切に開始されていない理由を正確にメッセージが表示されます。
 
 出力がなく、Windows にいる場合。 通常の原因は、利用可能なすべてのWindowsアップデートがインストールされていないことです - 最新のOSを使用していることを確認してください Windows上でASFを実行することはどちらの方法でもサポートしていないため。
 
 ---
 
-### ASFは私がプレイしている間、私のSteamクライアントセッションをキックしています！ / *This account is logged on another PC*
+### ASFは私がプレイしている間、私のSteamクライアントセッションをキックしています！ / *このアカウントは別の PC でログオンしています*
 
 これはSteamオーバーレイに表示され、再生中にアカウントが別の場所で使用されているメッセージとして表示されます。 この問題には二つの異なる理由があります。
 
@@ -505,19 +503,19 @@ ASFが待機中(特に別のマシンで)にネットワーク接続が失われ
 
 ASF側の両方の原因は、実際には非常に回避しにくいです。 ASFは、Steamネットワークが再び無料で使用することを知らせるだけで農業を再開します。 これは、ゲームを閉じるときに通常起こっていることです。 しかし、壊れたパッケージがあれば、すぐに起こることがありますあなたのゲームがまだ実行されていても。 ASFはあなたが切断されたかどうかを知る方法がありません ゲームをやめたりロックを適切に保持しないゲームを続けていたりします
 
-The only proper solution to this problem is manually pausing your bot with `pause` before you start playing, and resuming it with `resume` once you're done. あるいは、問題を無視し、オフラインのSteamクライアントでプレイした場合と同じように動作するだけです。
+この問題に対する唯一の適切な解決策は、プレイを始める前に `pause` でボットを手動で一時停止し、終わったら `resume` で再開することです。 あるいは、問題を無視し、オフラインのSteamクライアントでプレイした場合と同じように動作するだけです。
 
 ---
 
 ### `Steamから切断！` - Steamサーバーとの接続が確立できません。
 
-ASF can only **try** to establish connection with Steam servers, and it can fail due to many reasons, including lack of internet connection, Steam being down, your firewall blocking connection, third-party tools, incorrectly configured routes or temporary failures. `デバッグ` モードを有効にして、正確な失敗の理由を記載した詳細なログをチェックすることができます。 通常は単純に自分の行動によって 例えば、「CS:GO MM Server Picker」を使用すると、Steam IPの多くをブラックリストに載せるなど、Steamネットワークに到達するのは非常に難しいです。
+ASF にできるのは Steam サーバーへの接続確立を**試みる**ことだけであり、インターネット接続の欠如、Steam の障害、ファイアウォールによる接続ブロック、サードパーティツール、誤って設定されたルート、一時的な障害など、多くの理由で失敗する可能性があります。 `デバッグ` モードを有効にして、正確な失敗の理由を記載した詳細なログをチェックすることができます。 通常は単純に自分の行動によって 例えば、「CS:GO MM Server Picker」を使用すると、Steam IPの多くをブラックリストに載せるなど、Steamネットワークに到達するのは非常に難しいです。
 
 ASFは接続を確立するために最善を尽くします 更新されたサーバーのリストについて尋ねるだけでなく、最後に失敗したときに別のIPを試してみることも含まれます。 特定のサーバーやルートに本当に一時的な問題が発生した場合、ASFは遅かれ早かれ接続されます。 ただし、ファイアウォールの背後にいる場合や、Steamサーバーにアクセスできない場合があります。 `` モードの潜在的な助けを借りて、明らかに自分で修正する必要があります。
 
-ASFでデフォルトプロトコルを使用してSteamサーバーとの接続を確立できない場合もあります。 `SteamProtocols` グローバル設定プロパティを変更することで、ASFが使用できるプロトコルを変更できます。 For example, if you have problems reaching Steam with `UDP` protocol (e.g. due to firewalls), perhaps you'll have more luck with `TCP` or `WebSocket`.
+ASFでデフォルトプロトコルを使用してSteamサーバーとの接続を確立できない場合もあります。 `SteamProtocols` グローバル設定プロパティを変更することで、ASFが使用できるプロトコルを変更できます。 たとえば、`UDP` プロトコルで Steam に接続する際に問題がある場合（ファイアウォールが原因の場合など）は、`TCP` または `WebSocket` の方がうまくいくかもしれません。
 
-In a very unlikely situation of having incorrect servers being cached, for example because of moving ASF `config` folder from one machine to another machine located in entirely different country, deleting `ASF.db` in order to refresh Steam servers on the next launch may help. そのリストは最初の起動時に自動的に更新されるため、頻繁には不要で、行う必要はありません。 接続が確立されたときだけでなく、ASFによってキャッシュされたSteamサーバーのリストに関連するものを削除する方法として言及しています。
+誤ったサーバーがキャッシュされている可能性がある非常にまれな状況、たとえば ASF の `config` フォルダーを、まったく別の国にあるマシンへ移動した場合などには、`ASF.db` を削除して次回起動時に Steam サーバーを更新させると改善する場合があります。 そのリストは最初の起動時に自動的に更新されるため、頻繁には不要で、行う必要はありません。 接続が確立されたときだけでなく、ASFによってキャッシュされたSteamサーバーのリストに関連するものを削除する方法として言及しています。
 
 ---
 
@@ -535,13 +533,13 @@ In a very unlikely situation of having incorrect servers being cached, for examp
 
 ---
 
-### ASF is failing with `Request failed after 5 tries` errors!
+### ASF が `5 回試行した後にリクエストが失敗` エラーで失敗します！
 
 通常、SteamペアレンタルPINを使用してアカウントにアクセスしていることを意味しますが、ASFの設定に入れるのを忘れています。 有効なPINを `SteamParentalCode` botの設定プロパティに入力してください。 そうでなければ、ASFはほとんどのWebコンテンツにアクセスできないため、正常に動作することはできません。 **[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** に進み、 `SteamParentalCode` の詳細を確認してください。
 
 ペアレンタルPINが理由でない場合は、これは最も一般的なエラーであり、それに慣れる必要があります。 これは、ASFがSteam Networkにリクエストを送り、有効な応答を5回連続で取得しなかったことを意味します。 通常、スチームがダウンしているか、またはいくつかの問題やメンテナンスがあることを意味します - ASFはそのような問題を認識しており、あなたはそれらを心配する必要はありません。 彼らが常に数時間以上続けている場合を除き、他のユーザーはこのような問題を抱えていません。
 
-Steamがダウンしているかどうかを確認する方法は? **[Steam Status](https://steamstat.us)** is an excellent source of checking if Steam **should be** up, if you notice errors, especially related to Community or Web API, then Steam is having difficulties. ASFを離れて、短時間のダウンタイムの後に仕事をさせるか、または辞めて自分自身を待つことができます。
+Steamがダウンしているかどうかを確認する方法は? **[Steam Status](https://steamstat.us)** は、Steam が正常に稼働している**はずかどうか**を確認するのに非常に優れた情報源です。特に Community や Web API に関連するエラーが見つかる場合は、Steam 側に問題があります。 ASFを離れて、短時間のダウンタイムの後に仕事をさせるか、または辞めて自分自身を待つことができます。
 
 ただし、いくつかの状況ではSteamの問題がSteam ステータスによって検出されない可能性がありますので、必ずしもそうではありません。 たとえば、バルブが Steam Community のHTTPSサポートを破った場合などが発生しました。2016 年 6 月 7 日 - **[SteamCommunity](https://steamcommunity.com)** にHTTPSを介してアクセスするとエラーが発生しました。 したがって、Steamステータスを盲目的に信頼しないでください。すべてが想定どおりに動作するかどうかを自分で確認するのが最善です。
 
@@ -574,25 +572,25 @@ Windows を使用している可能性が高く、コンソールで QuickEdit �
 
 次に、 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**を使用しない場合。 ASFは実際に貿易を受け入れたり、送られたりする可能性がありますが、電子メールで確認する必要があります。 同様に、クラシック2FAを使用する場合は、認証器を介して取引を確認する必要があります。 確認は **必須の** なので、自分で受け入れたくない場合は、認証器をASF2FAにインポートすることを検討してください。
 
-また、あなたの友人、および既知の貿易リンクを持つ人々とのみ取引することができることに気づく。 If you're trying to initiate *Bot -> Master* trade, such as `loot`, then you need to either have your bot on your friendlist, or your `SteamTradeToken` declared in Bot's config. トークンが有効であることを確認してください - そうでなければ、注文を送信することはできません。
+また、あなたの友人、および既知の貿易リンクを持つ人々とのみ取引することができることに気づく。 *Bot -> Master* トレード、たとえば `loot` を開始しようとしている場合は、ボットをフレンドリストに入れておくか、ボットの設定で `SteamTradeToken` を宣言しておく必要があります。 トークンが有効であることを確認してください - そうでなければ、注文を送信することはできません。
 
-最後に、新しいデバイスは7日間のトレードロックを持っていることを覚えておいてください。 少なくとも7日間待ってください - すべてがその期間の後に動作するはずです。 That limitation includes **both** accepting **and** sending trades. それは必ずしも引き金となるわけではなく、即座に取引を送受理できる人もいます。 Majority of the people are affected though, and the lock **will** happen, even if you can send and accept trades through your steam client on the same machine. 辛抱強く待ってください。速くするためにできることは何もありません。 同様に、2FA、SteamGuard、パスワード、電子メールなど、さまざまなSteamセキュリティ関連の設定を削除/変更するための同様のロックを取得することができます。 一般的に、その口座から自分で取引を送ることができるかどうかを確認してください、はいの場合、おそらくそれは新しいデバイスからの古典的な7日間のロックです。
+最後に、新しいデバイスは7日間のトレードロックを持っていることを覚えておいてください。 少なくとも7日間待ってください - すべてがその期間の後に動作するはずです。 その制限には、トレードの受信**と**送信の**両方**が含まれます。 それは必ずしも引き金となるわけではなく、即座に取引を送受理できる人もいます。 ただし、大多数の人は影響を受け、同じマシン上の Steam クライアントからトレードを送信・承認できる場合でも、ロックは発生**します**。 辛抱強く待ってください。速くするためにできることは何もありません。 同様に、2FA、SteamGuard、パスワード、電子メールなど、さまざまなSteamセキュリティ関連の設定を削除/変更するための同様のロックを取得することができます。 一般的に、その口座から自分で取引を送ることができるかどうかを確認してください、はいの場合、おそらくそれは新しいデバイスからの古典的な7日間のロックです。
 
 そして最後に、1つの口座が別の口座に5保留中の取引しか持つことができないことに注意してください。 したがって、ASFは、その1つのボットからすでに受け入れられる5つ以上の保留中のものがある場合、取引を送信できません。 これはめったに問題ではありませんが、特にASFを自動送信に設定している場合は特に言及する価値があります。 しかし、あなたはASFの2FAを使用しておらず、実際にそれらを確認するのを忘れています。
 
 何の役にも立たない場合は、 `デバッグ` モードを常に有効にして、リクエストが失敗する理由を自分で確認できます。 Steamはほとんどの場合ナンセンスを話し、提供された理由は論理的には意味がないことに注意してください。 または完全に間違っている場合もあります - あなたがその理由を解釈することにした場合は、Steamとその癖についてまともな知識を持っていることを確認してください。 また、論理的な理由もなく、その問題を見ることは非常に一般的です。 そして、この場合の唯一の解決策は、ASFにアカウントを再追加することです(そして、再び7日間待つ)。 時々、この問題はまたそれ自身を修正する *魔法のように*、それが壊れるのと同じ方法。 しかし、通常は7日間のトレードロック、一時的なスチーム問題、またはその両方です。 何が間違っているかを手動で確認する前に数日間それを与えることをお勧めします 本当の原因を解明しようとする衝動がない限りは エラーメッセージは意味をなさないため、どちらも少しでも役に立ちません)。
 
-In any case, ASF can only **try** to send a proper request to Steam in order to accept/send trade. Steamがその要求を受け入れるかどうかに関わらず、ASFの範囲外であり、ASFは魔法のように動作しません。 その機能に関連するバグはなく、改善するものもありません。なぜなら、ロジックはASF以外で行われているからです。 Therefore, do not ask for fixing stuff that is not broken, and also do not ask why ASF can't accept or send trades - **I don't know, and ASF doesn't know either**. あなたがよく知っていれば、それに対処するか、自分で修理してください。
+いずれにせよ、ASF にできるのは、トレードを承認または送信するために、適切なリクエストを Steam へ送信することを**試みる**だけです。 Steamがその要求を受け入れるかどうかに関わらず、ASFの範囲外であり、ASFは魔法のように動作しません。 その機能に関連するバグはなく、改善するものもありません。なぜなら、ロジックはASF以外で行われているからです。 したがって、壊れていないものを修正してほしいと頼まないでください。また、なぜ ASF がトレードを承認または送信できないのかも尋ねないでください。**私には分かりませんし、ASF にも分かりません**。 あなたがよく知っていれば、それに対処するか、自分で修理してください。
 
 ---
 
-### ログインごとに2FA/SteamGuardコードを入力する必要があるのはなぜですか? / *Removed expired login key*
+### ログインごとに2FA/SteamGuardコードを入力する必要があるのはなぜですか? / *期限切れのログインキーを削除しました*
 
-ASF uses login keys (if you kept `UseLoginKeys` enabled) for keeping credentials valid, the same mechanism that Steam uses - 2FA/SteamGuard token is required only once. ただし、Steamネットワークの問題や癖のため、ログインキーがネットワークに保存されていない可能性があります。 我々は既にASFだけでなくこのような問題を見てきました しかし、通常のsteamクライアントでも(「覚えておく」オプションに関係なく、各実行時にログイン+パスワードを入力する必要があります)。
+ASF は認証情報を有効なまま維持するために、ログインキー（`UseLoginKeys` を有効のままにしている場合）を使用します。これは Steam が使用しているものと同じ仕組みで、2FA/SteamGuard トークンが必要になるのは一度だけです。 ただし、Steamネットワークの問題や癖のため、ログインキーがネットワークに保存されていない可能性があります。 我々は既にASFだけでなくこのような問題を見てきました しかし、通常のsteamクライアントでも(「覚えておく」オプションに関係なく、各実行時にログイン+パスワードを入力する必要があります)。
 
-You could remove `BotName.db` and `BotName.bin` (if available) of affected account and try to link ASF to your account once again, but that likely won't do anything. 一部のユーザーは、Steam側の **[全てのデバイス](https://store.steampowered.com/twofactor/manage)** の承認を解除すると、パスワードの変更も同様に行われることを報告しています。 しかし、それらは動作することさえ保証されていない回避策だけです。 実際のASFベースのソリューションは、認証器を **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** としてインポートすることです。これにより、ASFは必要に応じてトークンを自動的に生成できます。 手動で入力する必要はありません 通常、この問題はしばらくすると魔法のように解決されるので、単にそれが起こるのを待つことができます。 もちろん、私はSteamネットワークにログインキーを受け入れるよう強制することはできませんので、バルブにソリューションを求めることもできます。
+影響を受けているアカウントの `BotName.db` と `BotName.bin`（存在する場合）を削除して、ASF をもう一度アカウントにリンクし直すこともできますが、おそらく何も変わらないでしょう。 一部のユーザーは、Steam側の **[全てのデバイス](https://store.steampowered.com/twofactor/manage)** の承認を解除すると、パスワードの変更も同様に行われることを報告しています。 しかし、それらは動作することさえ保証されていない回避策だけです。 実際のASFベースのソリューションは、認証器を **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** としてインポートすることです。これにより、ASFは必要に応じてトークンを自動的に生成できます。 手動で入力する必要はありません 通常、この問題はしばらくすると魔法のように解決されるので、単にそれが起こるのを待つことができます。 もちろん、私はSteamネットワークにログインキーを受け入れるよう強制することはできませんので、バルブにソリューションを求めることもできます。
 
-サイドノートとして。 また、 `UseLoginKeys` config プロパティで `false`のログインキーをオフにすることもできます。 しかし、これは問題を解決することはできません。最初のログインキーの失敗をスキップするだけです。 ASF is already aware of the issue explained here and will try its best to not use login keys if it can guarantee itself all login credentials, so there is no need to tweak `UseLoginKeys` manually if you can provide all login details together with using ASF 2FA.
+サイドノートとして。 また、 `UseLoginKeys` config プロパティで `false`のログインキーをオフにすることもできます。 しかし、これは問題を解決することはできません。最初のログインキーの失敗をスキップするだけです。 ASF はここで説明した問題をすでに認識しており、すべてのログイン認証情報を確実に保持できる場合は、ログインキーを使用しないよう最善を尽くします。そのため、ASF 2FA を使用しつつすべてのログイン情報を提供できる場合は、`UseLoginKeys` を手動で調整する必要はありません。
 
 ---
 
@@ -615,7 +613,7 @@ You could remove `BotName.db` and `BotName.bin` (if available) of affected accou
 
 ASFには独自のシステムが組み込まれており、蒸気の速度に応じて反応することに注意してください。 結局は繋がって仕事を再開するから 問題が一時的だったら 何もしなくていい 魔法のように問題を解決するためにASFを再起動すると、事態が悪化するだけです(新しいASFは以前のASF状態がログインできないことがわからないので)。 待つ代わりに接続しようとするので、自分が何をしているのか分からない限りは避けてください。
 
-Finally, as with every Steam request - ASF can only **try** to log in, using your provided credentials. その要求が成功するかどうかはASFの範囲とロジックから外れています - バグはありません。 この点で改善されることはありません
+最後に、すべての Steam リクエストと同様に、ASF にできるのは、あなたが提供した認証情報を使用してログインを**試みる**ことだけです。 その要求が成功するかどうかはASFの範囲とロジックから外れています - バグはありません。 この点で改善されることはありません
 
 ---
 
@@ -624,9 +622,9 @@ Finally, as with every Steam request - ASF can only **try** to log in, using you
 ### `System.IO.IOException: 入出力エラー`
 ### `RequestInput()入力が無効です！`
 
-このエラーがASF入力中に発生した場合 (例: スタックトレースで `GetUserInput()` を見ることができます。それは、ASFがコンソールの標準入力を読み取ることを禁止している環境によって引き起こされます。 That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of e.g. `screen` on Linux). ASFが標準入力にアクセスできない場合、このエラーが記録され、実行中にASFの詳細を使用できないことがわかります。
+このエラーがASF入力中に発生した場合 (例: スタックトレースで `GetUserInput()` を見ることができます。それは、ASFがコンソールの標準入力を読み取ることを禁止している環境によって引き起こされます。 これはさまざまな理由で発生する可能性がありますが、最も一般的なのは、ASF を誤った環境で実行している場合です（たとえば Linux で `screen` ではなく、`systemd`、`nohup`、または `&` によるバックグラウンド実行をしている場合など）。 ASFが標準入力にアクセスできない場合、このエラーが記録され、実行中にASFの詳細を使用できないことがわかります。
 
-通常、上記の問題を修正する必要があります。すなわち、ASFが標準入力にアクセスできるようにしてください。 However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. これにより、ASFはいかなる状況下でもユーザーの入力を求めることはなく、入力レス環境で安全にASFを実行することができます。 ASF-uiのように、このモードでは他の方法で選択した入力プロンプトに答えることができます。
+通常、上記の問題を修正する必要があります。すなわち、ASFが標準入力にアクセスできるようにしてください。 ただし、これが発生することを**想定**しており、入力のない環境で ASF を実行する**つもり**である場合は、**[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** モードを適切に設定して、そのことを ASF に明示的に伝える必要があります。 これにより、ASFはいかなる状況下でもユーザーの入力を求めることはなく、入力レス環境で安全にASFを実行することができます。 ASF-uiのように、このモードでは他の方法で選択した入力プロンプトに答えることができます。
 
 ---
 
@@ -634,11 +632,11 @@ Finally, as with every Steam request - ASF can only **try** to log in, using you
 
 このエラーは、ほぼSSL証明書の不信が原因で、ASFが指定されたサーバーとのセキュアな接続を確立できない場合に発生します。
 
-In almost all cases this error is caused by **wrong date/time on your machine**. すべての SSL 証明書は、日付と有効期限を発行しています。 あなたの日付が無効で、その2つの境界から外れた場合、証明書は潜在的な **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** 攻撃を受け、ASF は接続を拒否します。
+ほとんどの場合、このエラーは**マシンの日付や時刻が間違っている**ことが原因です。 すべての SSL 証明書は、日付と有効期限を発行しています。 あなたの日付が無効で、その2つの境界から外れた場合、証明書は潜在的な **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** 攻撃を受け、ASF は接続を拒否します。
 
 明らかに、マシンの日付を適切に設定することです。 Windowsで利用可能なネイティブ同期、Linuxでは `ntpd` などの自動同期を使用することを強くお勧めします。
 
-マシン上の日付が適切で、エラーが消えたくないことを確認した場合 システムが信頼している SSL 証明書は、古いものか無効なものかもしれません。 In this case you should ensure that your machine can establish secure connections, for example by checking if you can access `https://github.com` with any browser of your choice, or CLI tool such as `curl`. これが正しく動作することを確認された場合は、お気軽にお問い合わせください。
+マシン上の日付が適切で、エラーが消えたくないことを確認した場合 システムが信頼している SSL 証明書は、古いものか無効なものかもしれません。 この場合、任意のブラウザーや `curl` などの CLI ツールで `https://github.com` にアクセスできるか確認するなどして、マシンが安全な接続を確立できることを確認してください。 これが正しく動作することを確認された場合は、お気軽にお問い合わせください。
 
 ---
 
@@ -650,14 +648,14 @@ In almost all cases this error is caused by **wrong date/time on your machine**.
 
 ### `'System.Security.Cryptography.CngKeyLite' の型イニシャライザが例外を投げました`
 
-この問題は、ほぼ独占的に無効/停止された `CNGキー分離` Windowsサービスによって引き起こされます。 これはASFのコア暗号機能を提供しますが、プログラムは実行できません。 You can fix this issue by launching `services.msc` and ensuring that `CNG Key Isolation` Windows service doesn't have disabled startup and is currently running.
+この問題は、ほぼ独占的に無効/停止された `CNGキー分離` Windowsサービスによって引き起こされます。 これはASFのコア暗号機能を提供しますが、プログラムは実行できません。 この問題は、`services.msc` を起動し、`CNG Key Isolation` Windows サービスのスタートアップが無効になっておらず、現在実行中であることを確認することで修正できます。
 
 ---
 
 ### ASFがAntiVirusによってマルウェアとして検出されました! 何が起きているのか？
 
-**信頼できるソース** からASFをダウンロードしたことを確認してください。 The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
+**信頼できるソース** からASFをダウンロードしたことを確認してください。 唯一の公式かつ信頼できるソースは、GitHub の **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ページです（ASF の自動更新でもこのソースが使用されます）。**それ以外のソースは定義上信頼できず、他者によって追加されたマルウェアを含んでいる可能性があります**。他のダウンロード元は信頼せず、ASF が必ず私たちから提供されたものであることを確認してください。
 
 ASFが信頼できるソースからダウンロードされていることを確認した場合、単に誤検出である可能性が非常に高いです。 この **は過去**、 **は現在**、そして **は未来**に起こります。 ASFを使用する際に実際の安全性が心配な場合は、実際の検出比率のために多くの異なるAVでASFをスキャンすることをお勧めします。 例えば、 **[VirusTotal](https://www.virustotal.com)** (または、このようにあなたの選択した他のWebサービス) を介して。
 
-If the AV that you're using falsely detects ASF as a malware, then **it's a good idea to send this file sample back to developers of your AV, so they can analyze it and improve their detection engine**, as clearly it's not working as good as you think it does. ASFコードに問題はありません。そもそもマルウェアを配布していないため、修正するものは何もありません。 したがって偽陽性を我々に報告するのは意味がありません 上記のような詳細な分析のためにASFサンプルを送信することを強くお勧めしますが、気にしたくない場合は、このサンプルを送信することをお勧めします。 その後、いつでも何らかのAV例外にASFを追加したり、AVを無効にしたり、別のAVを使用したりすることができます。 Sadly, we're used to AVs being stupid, as every once in a while some AV detects ASF as a virus, which usually lasts very short and is being patched up quickly by the devs, but like we pointed out above - **it happened**, **happens** and **will happen** all the time. ASFには悪意のあるコードは含まれていません。ASFコードを確認し、ソースから自分でコンパイルすることもできます。 AVヒューリスティックと誤検出から隠すためにASFコードを難読化するハッカーではありません。 だから、私たちが壊れていないものを修正することを期待しないでください - 私たちが修正するための「ウイルス」はありません。
+使用しているアンチウイルスソフトが ASF をマルウェアとして誤検出する場合は、**そのファイルサンプルをアンチウイルスソフトの開発者へ送り、解析して検出エンジンを改善してもらうのがよいでしょう**。明らかに、その検出エンジンはあなたが思っているほど正しく動作していないためです。 ASFコードに問題はありません。そもそもマルウェアを配布していないため、修正するものは何もありません。 したがって偽陽性を我々に報告するのは意味がありません 上記のような詳細な分析のためにASFサンプルを送信することを強くお勧めしますが、気にしたくない場合は、このサンプルを送信することをお勧めします。 その後、いつでも何らかのAV例外にASFを追加したり、AVを無効にしたり、別のAVを使用したりすることができます。 残念ながら、アンチウイルスソフトが愚かな判定をすることには慣れています。時折、何らかのアンチウイルスソフトが ASF をウイルスとして検出しますが、たいていは短期間で終わり、開発者によってすぐに修正されます。それでも上で述べたように、これは**起きたことがあり**、**今も起きており**、今後も**起きる**ものです。 ASFには悪意のあるコードは含まれていません。ASFコードを確認し、ソースから自分でコンパイルすることもできます。 AVヒューリスティックと誤検出から隠すためにASFコードを難読化するハッカーではありません。 だから、私たちが壊れていないものを修正することを期待しないでください - 私たちが修正するための「ウイルス」はありません。

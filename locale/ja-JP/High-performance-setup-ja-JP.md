@@ -12,7 +12,7 @@ ASFは、一般的なバランス調整に関しては、すでにパフォー�
 
 以下のトリック **には深刻なメモリ増加** が含まれているため、注意して使用する必要があります。
 
-これらの設定を適用する推奨方法は、 `DOTNET_` 環境プロパティです。 Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+これらの設定を適用する推奨方法は、 `DOTNET_` 環境プロパティです。 もちろん、`runtimeconfig.json` など他の方法を使用することもできますが、この方法では設定できない項目もあります。さらに、次回の更新時に ASF がカスタムの `runtimeconfig.json` を独自のものに置き換えてしまうため、プロセスを起動する前に簡単に設定できる環境プロパティをおすすめします。
 
 .NET ランタイムでは、さまざまな方法で **[ガベージコレクタ](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** を微調整できます。 GCプロセスを効果的に微調整します。 私たちは、私たちの意見では特に重要な特性以下を記録しました。
 

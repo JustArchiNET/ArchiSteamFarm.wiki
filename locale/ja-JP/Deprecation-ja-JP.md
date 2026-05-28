@@ -38,11 +38,11 @@ ASFは2つの非推奨ステージに従い、移行をはるかに簡単かつ�
 
 ## 例
 
-We moved pre-V3.1.2.2 `--server` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** into `IPC` **[global configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**.
+V3.1.2.2 より前の `--server` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** は、`IPC` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)** に移動されました。
 
 ### ステージ1
 
-ステージ 1 は `--server` の使用に適切な警告を追加したバージョン V3.1.2.2 で発生しました。 Now-obsolete `--server` argument was automatically mapped into `IPC: true` global config property, effectively acting exactly the same as old `--server` switch for time being. これにより、ASFが古い議論を受け付けなくなる前に、誰もが適切なスイッチを行うことができました。
+ステージ 1 は `--server` の使用に適切な警告を追加したバージョン V3.1.2.2 で発生しました。 現在は廃止された `--server` 引数は、`IPC: true` グローバル設定プロパティに自動的にマッピングされ、当面の間は古い `--server` スイッチとまったく同じように動作します。 これにより、ASFが古い議論を受け付けなくなる前に、誰もが適切なスイッチを行うことができました。
 
 ### ステージ2
 

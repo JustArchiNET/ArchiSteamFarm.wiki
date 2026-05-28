@@ -1,22 +1,22 @@
 # ItemsMatcherPlugin
 
-`ItemsMatcherPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that extends ASF STM listing features. In particular, this includes `PublicListing` in **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** and `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)**. ASFには、リリースにバンドルされた `ItemsMatcherPlugin` が付属しているため、すぐに使用できます。
+`ItemsMatcherPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that extends ASF STM listing features. 具体的には、これには `PublicListing` が含まれます。これは **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** 内のものです。また、`MatchActively` も含まれます。これは **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** 内のものです。 ASFには、リリースにバンドルされた `ItemsMatcherPlugin` が付属しているため、すぐに使用できます。
 
 ---
 
 ## `公開リスト`
 
-名前が示すように、公開リストは現在利用可能な ASF STM ボットのリストです。 It's located on **[our website](https://asf.justarchi.net/STM)**, managed automatically and used as a public service for both ASF users that make use of `MatchActively`, as well as ASF and non-ASF users for manual matching.
+名前が示すように、公開リストは現在利用可能な ASF STM ボットのリストです。 これは **[私たちの Web サイト](https://asf.justarchi.net/STM)** に設置され、自動的に管理されています。`MatchActively` を使用する ASF ユーザーと、手動マッチングを行う ASF ユーザーおよび非 ASF ユーザーの両方に向けた公開サービスとして使われます。
 
-表示されるためには、満たすための要件のセットがあります。 At the minimum, you must have allowed `PublicListing` in `RemoteCommunication` (default setting), `SteamTradeMatcher` enabled in `TradingPreferences`, **[public inventory](https://steamcommunity.com/my/edit/settings)** privacy settings, an **[unrestricted](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** account and **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** active. 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません 当然のことながら、トレーディングカードなど、指定された `MatchableTypes`から在庫に少なくとも1つ(取引可能な)アイテムを持っている必要があります。 それに加えて、 `500000` 以上のアイテムを持つボットは、過度のオーバーヘッドのため受け入れられません。 この場合いくつかの口座で在庫を分割することをお勧めします
+表示されるためには、満たすための要件のセットがあります。 最低限、`PublicListing` を `RemoteCommunication` で許可し（デフォルト設定）、`SteamTradeMatcher` を `TradingPreferences` で有効にしている必要があります。さらに、**[公開インベントリ](https://steamcommunity.com/my/edit/settings)**のプライバシー設定、**[制限なし](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)**のアカウント、そして有効な **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** も必要です。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません 当然のことながら、トレーディングカードなど、指定された `MatchableTypes`から在庫に少なくとも1つ(取引可能な)アイテムを持っている必要があります。 それに加えて、 `500000` 以上のアイテムを持つボットは、過度のオーバーヘッドのため受け入れられません。 この場合いくつかの口座で在庫を分割することをお勧めします
 
-While `PublicListing` is enabled by default, please note that you will **not** be displayed on the website if you do not meet all of the requirements, especially `SteamTradeMatcher`, which isn't enabled by default. 基準を満たしていない人は、たとえ彼らが `PublicListing` を有効にしていても、ASFはいかなる方法でもサーバーと通信しません。 公開リストは、最新の安定版ASFとのみ互換性があり、古いボットの表示を拒否することがあります。 特に新しいバージョンでしか見つからないコア機能が欠けている場合は
+`PublicListing` はデフォルトで有効ですが、すべての要件を満たしていない場合、Web サイトには表示**されない**ことに注意してください。特に `SteamTradeMatcher` はデフォルトでは有効になっていません。 基準を満たしていない人は、たとえ彼らが `PublicListing` を有効にしていても、ASFはいかなる方法でもサーバーと通信しません。 公開リストは、最新の安定版ASFとのみ互換性があり、古いボットの表示を拒否することがあります。 特に新しいバージョンでしか見つからないコア機能が欠けている場合は
 
 ### 正確にどのように動作するか
 
 ASFはログイン後、公開リストが使用するすべてのプロパティを含む初期データを一度送信します。 次に、ASFは10分ごとに、ボットがまだ起動していることをサーバーに通知する、非常に小さな「ハートビート」リクエストを送信します。 何らかの理由でハートビートが到着しなかった場合、例えばネットワークの問題のために。 ASFは、サーバーがそれを登録するまで、毎分送信を再試行します。 この方法で、サーバーはどのボットがまだ稼働しているかを正確に把握し、トレードオファーを受け入れる準備ができています。 ASFはまた、前回の発表から在庫が変更されたことを検出した場合など、必要に応じて初期発表を送信します。
 
-**過去15分**で有効なすべてのASFアカウントが表示されます。 Users are sorted according to their relative usefulness - `MatchEverything` bots which are shown with `Any` banner that accept all 1:1 trades, then unique games count, and finally items count.
+**過去15分**で有効なすべてのASFアカウントが表示されます。 ユーザーは相対的な有用性に基づいて並べ替えられます。まず、すべての 1:1 トレードを受け入れる `MatchEverything` ボットが `Any` バナー付きで表示され、次にユニークゲーム数、最後にアイテム数の順です。
 
 ### API
 
@@ -50,19 +50,19 @@ ASF STMリストは当面ASFボットのみを受け付けています。 今の
 
 `MatchActively` の設定は、 **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** には、ボットが他の人に取引を送信するインタラクティブマッチングを含みます。 スタンドアロンでも、 `SteamTradeMatcher` の設定でも動作します。 この機能は、サードパーティのサーバーと有料リソースを使用して動作するため、 `LicenseID` を設定する必要があります。
 
-そのオプションを使用するには、満たすための要件のセットがあります。 At the minimum, you must have an **[unrestricted](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** account, **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** active and at least one valid type in `MatchableTypes`, such as trading cards. 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません
+そのオプションを使用するには、満たすための要件のセットがあります。 最低限、**[制限なし](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)**のアカウント、有効な **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)**、そしてトレーディングカードなど、`MatchableTypes` に少なくとも 1 つの有効な種類が必要です。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません
 
 上記のすべての要件を満たす場合。 ASFは、現在利用可能なボットを積極的にマッチさせるために、定期的に弊社の **[公開ASF STMリスティング](#publiclisting)** と通信します。
 
 マッチング中、ASFボットは自身のインベントリを取得します 次に、私たちのサーバーと通信して、 `MatchableTypes` が他の現在利用可能なボットから一致しているすべてを見つけます。 私たちのサーバーと直接通信してくれたおかげで、 このプロセスは単一のリクエストを必要とし、利用可能なボットが私たちのために何か興味深いものを提供してくれるかどうかを直ちに情報を持っています - 一致が見つかった場合。 ASFは自動的にトレードオファーを送信し、確認します。
 
-このモジュールは透明になっています。 ASF開始から約 `1` 時間でマッチングが開始され、必要に応じて各 `6` 時間を繰り返します。 `MatchActively` feature is aimed to be used as a long-run, periodical measure to ensure that we're actively heading towards sets completion, however, people that are not running ASF 24/7 may also consider using a `match` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. このモジュールのターゲットユーザーはプライマリアカウントと「stash」代替アカウントです `MatchEverything` に設定されていないボットでも使用できます。 それに加えて、 `500000` を超えるアイテムを持つボットはオーバーヘッドが多いためマッチングできません。 この場合いくつかの口座で在庫を分割することをお勧めします
+このモジュールは透明になっています。 ASF開始から約 `1` 時間でマッチングが開始され、必要に応じて各 `6` 時間を繰り返します。 `MatchActively` 機能は、セット完成に向けて継続的に進めるための、長期的・定期的な手段として使うことを目的としています。一方、ASF を常時実行していない人は、`match` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を使うことも検討できます。 このモジュールのターゲットユーザーはプライマリアカウントと「stash」代替アカウントです `MatchEverything` に設定されていないボットでも使用できます。 それに加えて、 `500000` を超えるアイテムを持つボットはオーバーヘッドが多いためマッチングできません。 この場合いくつかの口座で在庫を分割することをお勧めします
 
 ASFは、このオプションを使用して発生する要求と圧力を最小限に抑えるために最善を尽くします。 同時に上限とのマッチング効率を最大限に高めることができます 一致させ、プロセス全体を整理するためにボットを選択する正確なアルゴリズム はASFの実装の詳細であり、フィードバック、状況、および可能性のある将来のアイデアに関して変更することができます。
 
 現在のバージョンのアルゴリズムにより、ASFは `Any` ボットを最初に優先します。 ゲームの多様性を高めることができます `任意の` ボットを使い果たした場合、ASFは同じダイバーシティルールの下で `フェア` に移動します。 ASFは、設定された進行状況で欠落していないことを確認するために、少なくとも1回はすべての利用可能なボットを一度に一致させようとします。
 
-`MatchActively` takes into account bots that you blacklisted from trading through `tbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** and will not attempt to actively match them. これは、私たちが使用する可能性のあるダップがあっても、ASFには一致しないボットを伝えるために使用できます。
+`MatchActively` は、`tbadd` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** でトレード対象からブラックリストに追加したボットを考慮し、それらとのアクティブマッチングは試みません。 これは、私たちが使用する可能性のあるダップがあっても、ASFには一致しないボットを伝えるために使用できます。
 
 ASFはまた、貿易の申し出が通過するように最善を尽くします。 次の実行では、通常6時間以内に発生しますが、ASFはまだ受け入れられていなかった未定の取引オファーをキャンセルします。 積極的なボットを最初に好むよりも しかし、もしボットの優先順位を下げることが、私たちが必要とするマッチが最後にある場合でも、それらを再びマッチさせようとします(再び)。
 
@@ -74,7 +74,7 @@ ASFは、2015年10月のプロジェクトの開始時に設立されたオー�
 
 非常に長い間、 `MatchActively` 機能はASFコアの一部であり、誰でも使用できるようになっていました。 2022年10月、Steamの背後にあるValve社。 他のボットの在庫を取得することに非常に厳しいレート制限があります - これは以前の機能が完全に壊れています この問題を解決する可能性はありません そのため、機能が完全に消滅し、固定される可能性もなくなったことから。 時代遅れとしてASFコアから取り除かなければなりませんでした
 
-`マッチアクティブ` は、アクティブなカードマッチング機能でASFをさらに強化する公式の `ItemsMatcher` プラグインの一部として復活させました 完全に改良されたコンセプトに基づいています Resurrecting `MatchActively` feature required from us **extraordinary amount of work** to create ASF backend, entirely new service hosted on a server, with more than a hundred of paid proxies attached for resolving inventories, all exclusively to allow ASF clients to make use of `MatchActively` like before. 仕事の量のために、 私たち(ドメイン、サーバー、プロキシ)が毎月支払う必要がある無料のリソースだけでなく、 スポンサーにこの機能を提供することにしました 月単位でASFプロジェクトを支援している人々は、そのおかげで有料のリソースを利用できるようになりました。
+`マッチアクティブ` は、アクティブなカードマッチング機能でASFをさらに強化する公式の `ItemsMatcher` プラグインの一部として復活させました 完全に改良されたコンセプトに基づいています `MatchActively` 機能を復活させるには、ASF バックエンドを作成するために**途方もない量の作業**が必要でした。これはサーバー上でホストされるまったく新しいサービスであり、インベントリを解決するために 100 個を超える有料プロキシが接続されています。これらはすべて、ASF クライアントが以前と同じように `MatchActively` を利用できるようにするためだけのものです。 仕事の量のために、 私たち(ドメイン、サーバー、プロキシ)が毎月支払う必要がある無料のリソースだけでなく、 スポンサーにこの機能を提供することにしました 月単位でASFプロジェクトを支援している人々は、そのおかげで有料のリソースを利用できるようになりました。
 
 私たちの目標はそれから利益を得ることではなく、むしろそれから利益を得ることです。 このオプションを提供することで独占的にリンクされている **月額費用** をカバーします - そのため、基本的には何も提供していません。 1ヶ月に数百ドルは自分のポケットから払えないから少し請求しなければなりません 利用できるようにするためです 私たちは価格について議論する立場にあるわけではありませんが、それらのコストを私たちに押し付けたバルブです。 そしてそのような機能は全く利用できません もちろん理由を問わず我々のプラグインを使うのは正当化できない
 

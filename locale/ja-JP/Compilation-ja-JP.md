@@ -1,6 +1,6 @@
 # コンパイル
 
-コンパイルは、実行ファイルを作成するプロセスです。 ASFに独自の変更を追加したい場合は、これを行います。 何らかの理由で公式の **[で提供されている実行可能ファイルを信頼しない場合は、](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** をリリースします。 開発者でなくユーザーの場合は、事前にコンパイルされたバイナリを使用したいと思うでしょう。 でも自分のものを使ったり新しいことを学んだりしたら読んでみてください
+コンパイルは、実行ファイルを作成するプロセスです。 ASFに独自の変更を追加したい場合は、これを行います。 何らかの理由で公式の **[で提供されている実行可能ファイルを信頼しない場合は、](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** をリリースします。 あなたが開発者ではなくユーザーであれば、ほとんどの場合は、すでにプリコンパイル済みのバイナリを使用するのがよいでしょう。ただし、自分で用意したものを使いたい場合や、新しいことを学びたい場合は、このまま読み進めてください。
 
 ASFは、現在サポートされているプラットフォーム上でコンパイルすることができます。
 
@@ -14,7 +14,7 @@ ASFは、現在サポートされているプラットフォーム上でコン�
 
 ## コンパイル
 
-.NET SDKが動作し、適切なバージョンである場合、ソースのASFディレクトリ(ASFリポジトリのクローンまたはダウンロードおよび解凍)に移動して実行するだけです。
+.NET SDK が動作可能で適切なバージョンであることを前提として、ASF のソースディレクトリ（クローン、またはダウンロードして展開した ASF リポジトリ）に移動し、次を実行します：
 
 ```shell
 dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
@@ -22,39 +22,39 @@ dotnet publish ArchiSteamFarm -c "Release" -o "out/generic"
 
 Linux/macOSを使用している場合は、代わりに `cc.sh` スクリプトを使用することができます。
 
-コンパイルが正常に終了した場合は、 `ソースの` フレーバーの `out/generic` ディレクトリにASFがあります。 これは公式の `ジェネリック` ASFビルドと同じです。 しかし、` UpdateChannel ` と `UpdateChannel` と `UpdatePeriod` の `0`を強制しました 自己構築に適しています
+コンパイルが正常に終了した場合は、 `ソースの` フレーバーの `out/generic` ディレクトリにASFがあります。 これは公式の `generic` ASF ビルドと同じですが、セルフビルド向けとして `UpdateChannel` と `UpdatePeriod` が強制的に `0` に設定されています。
 
 ### OS 専用
 
-特定の必要性がある場合は、OS 固有の .NET パッケージを生成することもできます。 一般的には、インストール済みの `ジェネリック` フレーバーをコンパイルしたばかりなので、これを行うべきではありません。 最初の場所でコンパイルに使用したETランタイムですが、念のため次のようにします:
+特定の必要性がある場合は、OS 固有の .NET パッケージを生成することもできます。 一般的には、これを行うべきではありません。というのも、先ほどコンパイルしたのは `generic` 版であり、そもそもコンパイルに使用した、すでにインストール済みの .NET ランタイムで実行できるためです。ただし、念のため実行したい場合は、次のようにします：
 
 ```shell
 dotnet publish ArchiSteamFarm -c "Release" -o "out/linux-x64" -r "linux-x64" --self-contained
 ```
 
-もちろん、 `linux-x64` を、 `win-x64` のように、対象とするOSアーキテクチャに置き換えます。 このビルドではアップデートも無効になります。 When building `--self-contained` you can also optionally declare two more switches: `-p:PublishTrimmed=true` will produce trimmed build, while `-p:PublishSingleFile=true` will produce a single file. 両方を追加すると、独自のビルドで使用する同じ設定になります。
+もちろん、 `linux-x64` を、 `win-x64` のように、対象とするOSアーキテクチャに置き換えます。 このビルドではアップデートも無効になります。 `--self-contained` でビルドする場合、任意でさらに 2 つのスイッチを指定することもできます。`-p:PublishTrimmed=true` はトリミング済みビルドを生成し、`-p:PublishSingleFile=true` は単一ファイルを生成します。 両方を追加すると、独自のビルドで使用する同じ設定になります。
 
 ### ASF-ui
 
-上記のステップは、ASFの完全に動作するビルドを持つために必要なすべてです。 *また、* は、 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**の構築に興味がある可能性があります。 From ASF side, all you need to do is dropping ASF-ui build output in standard `ASF-ui/dist` location, then building ASF with it (again, if needed).
+上記の手順だけで ASF の完全に動作するビルドを用意できますが、*さらに*、グラフィカルな Web インターフェースである **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** のビルドにも関心があるかもしれません。 ASF 側で必要なのは、ASF-ui のビルド出力を標準の `ASF-ui/dist` の場所に配置し、その状態で ASF をビルドすることだけです（必要であれば再度）。
 
-ASF-ui is part of ASF's source tree as a **[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**, ensure that you've cloned the repo with `git clone --recursive`, as otherwise you'll not have the required files. また、作業中の NPM、 **[Node.js](https://nodejs.org)** が付属しています。 If you're using Linux/macOS, we recommend our `cc.sh` script, which will automatically cover building and shipping ASF-ui (if possible, that is, if you're meeting the requirements we've just mentioned).
+ASF-ui は ASF のソースツリーの一部として **[git サブモジュール](https://git-scm.com/book/en/v2/Git-Tools-Submodules)**になっています。必要なファイルが取得されないため、リポジトリは必ず `git clone --recursive` でクローンしてください。 また、作業中の NPM、 **[Node.js](https://nodejs.org)** が付属しています。 Linux/macOS を使用している場合は、`cc.sh` スクリプトの使用をおすすめします。このスクリプトは、ASF-ui のビルドと同梱を自動的に処理します（可能な場合、つまり先ほど述べた要件を満たしている場合）。
 
-In addition to the `cc.sh` script, we also attach the simplified build instructions below, refer to **[ASF-ui repo](https://github.com/JustArchiNET/ASF-ui)** for additional documentation. ASFのソースツリーの場所から、上記のように以下のコマンドを実行します。
+`cc.sh` スクリプトに加えて、以下に簡略化したビルド手順も記載しています。追加のドキュメントについては、**[ASF-ui リポジトリ](https://github.com/JustArchiNET/ASF-ui)**を参照してください。 上記と同じく、ASF のソースツリーの場所から、以下のコマンドを実行します：
 
 ```shell
-rm -rf "ASF-ui/dist" # ASF-uiは古いビルド
+rm -rf "ASF-ui/dist" # ASF-ui は古いビルド後に自身をクリーンアップしません
 
 npm ci --prefix ASF-ui
 npm run-script deploy --prefix ASF-ui
 
-rm -rf "out/generic/www" # ビルド出力が古いファイルのクリーンであることを確認する
-dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # または上記のように必要なものに応じて。
+rm -rf "out/generic/www" # ビルド出力に古いファイルが残らないようにします
+dotnet publish ArchiSteamFarm -c "Release" -o "out/generic" # または、上記に従って必要に応じて変更します
 ```
 
 これで、 `out/generic/www` フォルダにASF-uiファイルが見つかるはずです。 ASFはそれらのファイルをブラウザに提供することができます。
 
-Alternatively, you can simply build ASF-ui, whether manually or with the help of our repo, then copy the build output over to `${OUT}/www` folder manually, where `${OUT}` is the output folder of ASF that you've specified with `-o` parameter. これはまさにASFがビルドプロセスの一環として行っていることです。 `ASF-ui/dist` (存在する場合) を `${OUT}/www`にコピーします。 何も特別なものではなく、必要に応じてポストビルドも行えます。
+または、手動でも私たちのリポジトリを利用しても構いませんので、ASF-ui をそのままビルドし、そのビルド出力を手動で `${OUT}/www` フォルダーにコピーすることもできます。ここで `${OUT}` は、`-o` パラメーターで指定した ASF の出力フォルダーです。 これはまさにASFがビルドプロセスの一環として行っていることです。 `ASF-ui/dist` (存在する場合) を `${OUT}/www`にコピーします。 何も特別なものではなく、必要に応じてポストビルドも行えます。
 
 ---
 
@@ -68,12 +68,12 @@ ASFコードを編集したい場合は、任意のものを使用できます�
 
 ## タグ
 
-`メイン` ブランチがコンパイルに成功したり、最初の場所で完璧なASF実行を可能にする状態にあることは保証されません。 ` ` リリースサイクル **[に記載されているように開発ブランチなので、](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**. ソースからASFをコンパイルまたは参照したい場合。 そのためには、適切な **[タグ](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** を使用する必要があります。 これは少なくともコンパイルが成功することを保証し、(ビルドが安定版リリースとしてマークされている場合)非常にも完璧な実行を保証します。 ツリーの現在の「健全性」を確認するには、CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)** を使用します。
+`main` ブランチは、そもそも正常にコンパイルできる状態や、ASF を問題なく実行できる状態であることが保証されていません。**[リリースサイクル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**で述べているように、これは開発ブランチだからです。 ソースからASFをコンパイルまたは参照したい場合。 そのためには、適切な **[タグ](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** を使用する必要があります。 これは少なくともコンパイルが成功することを保証し、(ビルドが安定版リリースとしてマークされている場合)非常にも完璧な実行を保証します。 ツリーの現在の「健全性」を確認するには、CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)** を使用します。
 
 ---
 
 ## 公式リリース
 
-Official ASF releases are compiled by **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)**, with latest .NET SDK that matches ASF **[runtime requirements](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)**. テストを渡した後、すべてのパッケージはリリースとして、またGitHub上でデプロイされます。 GitHubは常にすべてのビルドに公式のパブリックソースを使用しているため、これは透明性も保証します。 GitHubのアーティファクトのチェックサムとGitHubのリリースアセットを比較できます。 ASFの開発者は、プライベートな開発プロセスとデバッグを除いて、自分自身でビルドをコンパイルまたは公開しません。
+公式の ASF リリースは **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** によって、ASF の **[ランタイム要件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** に一致する最新の .NET SDK を使用してコンパイルされています。 テストを渡した後、すべてのパッケージはリリースとして、またGitHub上でデプロイされます。 GitHubは常にすべてのビルドに公式のパブリックソースを使用しているため、これは透明性も保証します。 GitHubのアーティファクトのチェックサムとGitHubのリリースアセットを比較できます。 ASFの開発者は、プライベートな開発プロセスとデバッグを除いて、自分自身でビルドをコンパイルまたは公開しません。
 
 上記に加えて、ASFメンテナは、追加のセキュリティ対策として、GitHubのリモートASFサーバーから独立してビルドチェックサムを手動で検証し、公開します。 この手順は、既存のASFがリリースを自動更新機能の有効な候補とみなすために必須です。

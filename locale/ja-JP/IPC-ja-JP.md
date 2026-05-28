@@ -15,7 +15,7 @@ INFO|ASF|Start() IPCサーバーを起動...
 INFO|ASF|Start() IPCサーバーの準備ができました!
 ```
 
-ASFのhttpサーバーが選択されたエンドポイントでリッスンしています。 If you didn't provide a custom configuration file for IPC, it'll be `localhost`, both IPv4-based **[127.0.0.1](http://127.0.0.1:1242)** and IPv6-based **[[::1]](http://[::1]:1242)** on default `1242` port. 上記のリンクからIPCインターフェースにアクセスできますが、ASFプロセスを実行しているものと同じマシンからのみアクセスできます。
+ASFのhttpサーバーが選択されたエンドポイントでリッスンしています。 IPC 用のカスタム設定ファイルを指定していない場合、デフォルトの `1242` ポートで、IPv4 ベースの **[127.0.0.1](http://127.0.0.1:1242)** と IPv6 ベースの **[[::1]](http://[::1]:1242)** の両方を含む `localhost` になります。 上記のリンクからIPCインターフェースにアクセスできますが、ASFプロセスを実行しているものと同じマシンからのみアクセスできます。
 
 ASFのIPCインターフェイスは、予定されている使用方法に応じて、3つの異なる方法でアクセスできます。
 
@@ -106,13 +106,13 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 }
 ```
 
-`Endpoints` - This is a collection of endpoints, each endpoint having its own unique name (like `example-http4`) and `Url` property that specifies `Protocol://Host:Port` listening address. デフォルトでは、ASFはIPv4とIPv6のhttpアドレスをリッスンしますが、必要に応じてhttpsの例を追加しています。 必要なエンドポイントのみを宣言する必要があります。上記にいくつかの例を含めているので、より簡単に編集できます。
+`Endpoints` - エンドポイントのコレクションです。各エンドポイントには、一意の名前（`example-http4` など）と、待ち受けアドレス `Protocol://Host:Port` を指定する `Url` プロパティがあります。 デフォルトでは、ASFはIPv4とIPv6のhttpアドレスをリッスンしますが、必要に応じてhttpsの例を追加しています。 必要なエンドポイントのみを宣言する必要があります。上記にいくつかの例を含めているので、より簡単に編集できます。
 
-`Host` accepts either `localhost`, a fixed IP address of the interface it should listen on (IPv4/IPv6), or `*` value that binds ASF's http server to all available interfaces. Using other values like `mydomain.com` or `192.168.0.*` acts the same as `*`, there is no IP filtering implemented, therefore be extremely careful when you use `Host` values that allow remote access. そうすることで、ASFのIPCインターフェイスに他のマシンからアクセスできるようになり、セキュリティ上のリスクが生じる可能性があります。 この場合は、 `IPCPassword` (および好ましくは独自のファイアウォールも) **を最低でも** で使用することを強くお勧めします。
+`Host` には、`localhost`、待ち受けるインターフェースの固定 IP アドレス（IPv4/IPv6）、または ASF の HTTP サーバーを利用可能なすべてのインターフェースにバインドする `*` 値を指定できます。 `mydomain.com` や `192.168.0.*` などの値は `*` と同じ扱いになります。IP フィルタリングは実装されていないため、リモートアクセスを許可する `Host` 値を使う場合は、細心の注意を払ってください。 そうすることで、ASFのIPCインターフェイスに他のマシンからアクセスできるようになり、セキュリティ上のリスクが生じる可能性があります。 この場合は、 `IPCPassword` (および好ましくは独自のファイアウォールも) **を最低でも** で使用することを強くお勧めします。
 
-`KnownNetworks` - This **optional** variable specifies network addresses which we consider trustworthy. デフォルトでは、ASFはループバックインターフェイス(`localhost`、同じマシン) **のみ** を信頼するように設定されています。 このプロパティは二つの方法で使用されています。 まず、 `IPCPassword`を省略した場合 次に、既知のネットワークからのマシンのみASFのAPIにアクセスし、セキュリティ対策として他のすべてのマシンを拒否することを許可します。 第二に、このプロパティは、ASFにアクセスする逆プロキシに関して重要です。 ASFは、リバースプロキシサーバーが既知のネットワーク内からの場合にのみ、そのヘッダを尊重します。 問題が発生した場合にリバースプロキシを禁止するのではなく、ASFのアンチブルートフォースメカニズムに関してヘッダを尊重することは非常に重要です。 リバースプロキシで指定されたIPが元のメッセージのソースとして禁止されます。 ここで指定したネットワークには非常に注意してください 信頼されたマシンが侵害されたり誤って設定された場合に備えて、潜在的なIPスプーフィング攻撃と不正アクセスを可能にします。
+`KnownNetworks` - 信頼できると見なすネットワークアドレスを指定する**任意**の変数です。 デフォルトでは、ASFはループバックインターフェイス(`localhost`、同じマシン) **のみ** を信頼するように設定されています。 このプロパティは二つの方法で使用されています。 まず、 `IPCPassword`を省略した場合 次に、既知のネットワークからのマシンのみASFのAPIにアクセスし、セキュリティ対策として他のすべてのマシンを拒否することを許可します。 第二に、このプロパティは、ASFにアクセスする逆プロキシに関して重要です。 ASFは、リバースプロキシサーバーが既知のネットワーク内からの場合にのみ、そのヘッダを尊重します。 問題が発生した場合にリバースプロキシを禁止するのではなく、ASFのアンチブルートフォースメカニズムに関してヘッダを尊重することは非常に重要です。 リバースプロキシで指定されたIPが元のメッセージのソースとして禁止されます。 ここで指定したネットワークには非常に注意してください 信頼されたマシンが侵害されたり誤って設定された場合に備えて、潜在的なIPスプーフィング攻撃と不正アクセスを可能にします。
 
-`PathBase` - IPCインターフェイスで使用される **オプションの** ベースパスです。 デフォルトは `/` であり、大部分のユースケースを変更する必要はありません。 このプロパティを変更すると、 `http://localhost:1242/MyPrefix` の代わりに `http://localhost:1242` のように、IPCインターフェイス全体をカスタムプレフィックスでホストできます。 Using custom `PathBase` may be wanted in combination with specific setup of a reverse proxy where you'd like to proxy a specific URL only, for example `mydomain.com/ASF` instead of entire `mydomain.com` domain. Normally that would require from you to write a rewrite rule for your web server that would map `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X`, but instead you can define a custom `PathBase` of `/ASF` and achieve easier setup of `mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X`.
+`PathBase` - IPCインターフェイスで使用される **オプションの** ベースパスです。 デフォルトは `/` であり、大部分のユースケースを変更する必要はありません。 このプロパティを変更すると、 `http://localhost:1242/MyPrefix` の代わりに `http://localhost:1242` のように、IPCインターフェイス全体をカスタムプレフィックスでホストできます。 特定の URL だけをプロキシしたいリバースプロキシ設定と組み合わせる場合は、カスタムの `PathBase` を使用したいことがあります。たとえば、`mydomain.com` ドメイン全体ではなく、`mydomain.com/ASF` だけをプロキシしたい場合です。 通常、そのためには、Web サーバーに `mydomain.com/ASF/Api/X` -> `localhost:1242/Api/X` をマッピングするリライトルールを書く必要があります。しかし代わりに、カスタムの `PathBase` として `/ASF` を定義することで、`mydomain.com/ASF/Api/X` -> `localhost:1242/ASF/Api/X` という、より簡単な設定を実現できます。
 
 本当にカスタムベースパスを指定する必要がない限り、デフォルトのままにするのが最善です。
 
@@ -120,7 +120,7 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 
 ### 既定のポートを変更する
 
-以下の設定は、デフォルトのASFリスニングポートを `1242` から `1337` に変更するだけです。 You can pick any port you like, but we recommend `1024-32767` range, as other ports are typically **[registered](https://en.wikipedia.org/wiki/Registered_port)**, and may for example require `root` access on Linux.
+以下の設定は、デフォルトのASFリスニングポートを `1242` から `1337` に変更するだけです。 任意のポートを選択できますが、`1024-32767` の範囲をおすすめします。他のポートは通常**[登録済み](https://en.wikipedia.org/wiki/Registered_port)**であり、たとえば Linux では `root` アクセスが必要になる場合があるためです。
 
 ```json
 {
@@ -156,7 +156,7 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 }
 ```
 
-If you do not require access from all sources, but for example your LAN only, then it's much better idea to check local IP address of the machine hosting ASF, for example `192.168.0.10` and use it instead of `*` in example config above. 残念ながら、LAN アドレスが常に同じ場合にのみ可能です。 そうでなければ、おそらく `*` と、ローカルサブネットのみがASFのポートにアクセスできるようにする上に独自のファイアウォールでより満足のいく結果が得られるでしょう。
+すべての送信元からのアクセスが必要ない場合、たとえば LAN 内だけでよい場合は、ASF をホストしているマシンのローカル IP アドレス、たとえば `192.168.0.10` を確認し、上記の設定例では `*` の代わりにそれを使用する方がはるかに適切です。 残念ながら、LAN アドレスが常に同じ場合にのみ可能です。 そうでなければ、おそらく `*` と、ローカルサブネットのみがASFのポートにアクセスできるようにする上に独自のファイアウォールでより満足のいく結果が得られるでしょう。
 
 ---
 
@@ -176,13 +176,13 @@ Unix ソケットは Windows 以外のプラットフォームでサポートさ
 }
 ```
 
-ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation. これが望ましくない場合は、代わりにソケットの下にあるフォルダの権限を変更することをお勧めします。 `RuntimeDirectoryMode=0700` を **[systemd が](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** で `[Service]` をオーバーライドします。
+ASF には、作成時に unix ソケットを自動的に `chmod` して `0666` にする独自のロジックがあります。 これが望ましくない場合は、代わりにソケットの下にあるフォルダの権限を変更することをお勧めします。 `RuntimeDirectoryMode=0700` を **[systemd が](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** で `[Service]` をオーバーライドします。
 
 ---
 
 # 認証
 
-`IPCPassword` が `null` に設定されているため、デフォルトでは、ASF IPCインターフェイスは一切の種類の認証を必要としません。 However, if `IPCPassword` is enabled by being set to any non-empty value, every call to ASF's API requires the password that matches set `IPCPassword`. 認証または間違ったパスワードを省略すると、 `401 - Unauthorized` エラーが発生します。 5回の認証に失敗した後(パスワードが間違っています)、 `403 - 禁止された` エラーで一時的にブロックされます。
+`IPCPassword` が `null` に設定されているため、デフォルトでは、ASF IPCインターフェイスは一切の種類の認証を必要としません。 ただし、`IPCPassword` が空でない値に設定されて有効になっている場合、ASF の API へのすべての呼び出しには、設定された `IPCPassword` と一致するパスワードが必要です。 認証または間違ったパスワードを省略すると、 `401 - Unauthorized` エラーが発生します。 5回の認証に失敗した後(パスワードが間違っています)、 `403 - 禁止された` エラーで一時的にブロックされます。
 
 認証は二つの方法で行うことができます。
 
@@ -192,7 +192,7 @@ ASF has custom logic that will automatically `chmod` the unix socket to `0666` u
 
 ## クエリ文字列の `パスワード` パラメータ
 
-Alternatively you can append `password` parameter to the end of the URL you're about to call, for example by calling `/Api/ASF?password=MyPassword` instead of `/Api/ASF` alone. このアプローチは十分に良いですが、明らかにオープンでパスワードを公開します。これは必ずしも適切ではありません。 それに加えて、クエリ文字列の余分な引数です。 これはURLの外観を複雑にし、URL固有のように感じさせますが、パスワードはASF API通信全体に適用されます。
+または、呼び出そうとしている URL の末尾に `password` パラメーターを追加することもできます。たとえば、`/Api/ASF` だけを呼び出す代わりに、`/Api/ASF?password=MyPassword` を呼び出します。 このアプローチは十分に良いですが、明らかにオープンでパスワードを公開します。これは必ずしも適切ではありません。 それに加えて、クエリ文字列の余分な引数です。 これはURLの外観を複雑にし、URL固有のように感じさせますが、パスワードはASF API通信全体に適用されます。
 
 ---
 
@@ -215,17 +215,17 @@ ASF APIの完全な仕様として当社のSwaggerドキュメントを使用す
 
 ### ASFのIPCインターフェイスは安全で安全ですか?
 
-ASF by default listens only on `localhost` addresses, which means that accessing ASF IPC from any other machine but your own **is impossible**. デフォルトのエンドポイントを変更しない限り、ASFのIPCにアクセスするには、攻撃者は自分のマシンに直接アクセスする必要があります。 だから安全で他に誰もアクセスできない 自分のLANからでも
+ASF はデフォルトでは `localhost` アドレスでのみ待ち受けるため、自分のマシン以外から ASF IPC にアクセスすることは**できません**。 デフォルトのエンドポイントを変更しない限り、ASFのIPCにアクセスするには、攻撃者は自分のマシンに直接アクセスする必要があります。 だから安全で他に誰もアクセスできない 自分のLANからでも
 
-However, if you decide to change default `localhost` bind addresses to something else, then you're supposed to set proper firewall rules **yourself** in order to allow only authorized IPs to access ASF's IPC interface. それに加えて、 `IPCPassword`を設定する必要があります。 ASFは、他のマシンがASF APIにアクセスしないようにすることを拒否するため、別のセキュリティ層が追加されます。 この場合、ASFのIPCインターフェースをリバースプロキシの後ろで実行することもできます。
+ただし、デフォルトの `localhost` バインドアドレスを別のものに変更する場合は、許可された IP のみが ASF の IPCインターフェースにアクセスできるように、適切なファイアウォールルールを**自分で**設定する必要があります。 それに加えて、 `IPCPassword`を設定する必要があります。 ASFは、他のマシンがASF APIにアクセスしないようにすることを拒否するため、別のセキュリティ層が追加されます。 この場合、ASFのIPCインターフェースをリバースプロキシの後ろで実行することもできます。
 
 ### 自分のツールやユーザースクリプトを使ってASF APIにアクセスできますか?
 
-これは、ASF APIが設計されたものであり、アクセスするためにHTTPリクエストを送信できるものは何でも使用できます。 Local userscripts follow **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** logic, and we allow access from all origins for them (`*`), as long as `IPCPassword` is set, as an extra security measure. これにより、さまざまな認証済みの ASF API リクエストを実行できます。 潜在的に悪意のあるスクリプトを自動的に実行させることはありません( `IPCPassword` を知る必要があります)。
+これは、ASF APIが設計されたものであり、アクセスするためにHTTPリクエストを送信できるものは何でも使用できます。 ローカル userscript は **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** の仕組みに従います。そのため、追加のセキュリティ対策として `IPCPassword` が設定されている限り、すべてのオリジンからのアクセス（`*`）を許可します。 これにより、さまざまな認証済みの ASF API リクエストを実行できます。 潜在的に悪意のあるスクリプトを自動的に実行させることはありません( `IPCPassword` を知る必要があります)。
 
 ### ASFのIPCにリモートでアクセスすることはできますか?
 
-はい、リバースプロキシを使用することをお勧めします。 これにより、典型的な方法でWebサーバーにアクセスし、同じマシン上のASFのIPCにアクセスします。 あるいは、リバースプロキシで実行したくない場合は、適切な URL を指定して **[カスタム設定](#enabling-access-from-all-ips)** を使用できます。 For example, if your machine is in a VPN with `10.8.0.1` address, then you can set `http://10.8.0.1:1242` listening URL in IPC config, which would enable IPC access from within your private VPN, but not from anywhere else.
+はい、リバースプロキシを使用することをお勧めします。 これにより、典型的な方法でWebサーバーにアクセスし、同じマシン上のASFのIPCにアクセスします。 あるいは、リバースプロキシで実行したくない場合は、適切な URL を指定して **[カスタム設定](#enabling-access-from-all-ips)** を使用できます。 たとえば、あなたのマシンが `10.8.0.1` アドレスの VPN 内にある場合、IPC 設定で `http://10.8.0.1:1242` の待ち受け URL を設定できます。これにより、プライベート VPN 内からの IPC アクセスは有効になりますが、それ以外の場所からはアクセスできません。
 
 ### Apache や Nginx などのリバースプロキシの背後に ASF の IPC を使用できますか?
 
@@ -240,7 +240,7 @@ map $http_upgrade $connection_upgrade {
 }
 
 upstream asf-server {
-    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    # 有効にしている場合は unix ソケットも使用できます。例：unix:/run/asf-asf/asf.sock
     server 127.0.0.1:1242;
 }
 
@@ -256,17 +256,17 @@ server {
     location ~* /Api/NLog {
         proxy_pass http://asf-server;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # ASF へリクエストをプロキシする場合、X-headers は常に指定する必要があります
+        # これらは元の IP を正しく識別するために重要であり、ASF が nginx サーバーではなく実際の違反者を BAN できるようにします
+        # 指定することで、ASF はリクエストを行ったユーザーの IP アドレスを正しく解決できます - nginx をリバースプロキシとして動作させるためです
+        # 指定しない場合、ASF は nginx をクライアントとして扱います - この場合、nginx は従来のプロキシとして動作します
+        # ASF と同じマシンで nginx サービスをホストできない場合は、これらに加えて KnownNetworks も適切に設定することをおすすめします
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        # WebSocket プロキシ用に、これら 3 つの追加オプションを追加します。https://nginx.org/en/docs/http/websocket.html を参照してください
         proxy_http_version 1.1;
         proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
@@ -275,11 +275,11 @@ server {
     location / {
         proxy_pass http://asf-server;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # ASF へリクエストをプロキシする場合、X-headers は常に指定する必要があります
+         # これらは元の IP を正しく識別するために重要であり、ASF が nginx サーバーではなく実際の違反者を BAN できるようにします
+        # 指定することで、ASF はリクエストを行ったユーザーの IP アドレスを正しく解決できます - nginx をリバースプロキシとして動作させるためです
+        # 指定しない場合、ASF は nginx をクライアントとして扱います - この場合、nginx は従来のプロキシとして動作します
+        # ASF と同じマシンで nginx サービスをホストできない場合は、これらに加えて KnownNetworks も適切に設定することをおすすめします
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $http_host;
@@ -299,12 +299,12 @@ Apache の設定例 以下に示します。 詳細については、 **[apache 
 
         ServerName asf.mydomain.com
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
+        # TODO: Apache は大文字小文字を区別しないマッチングを適切に行えないため、最もよく使われる 2 つのケースをハードコードしています
+        # 有効にしている場合は unix ソケットも使用できます。例：unix:/run/asf-asf/asf.sock|ws://localhost/
         ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
-        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
+        # 有効にしている場合は unix ソケットも使用できます。例：unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>
@@ -318,18 +318,18 @@ Apache の設定例 以下に示します。 詳細については、 **[apache 
 
 ---
 
-### During startup of IPC I'm getting an error: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
+### IPC の起動中にエラーが発生します：`System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
 
-このエラーは、マシン上の何かが既にそのポートを使用しているか、将来の使用のために予約されていることを示します。 これは、同じマシン上で2番目のASFインスタンスを実行しようとしている場合に使用できます。 しかし、ほとんどの場合、それは使用状況からポート `1242` を除くWindowsであるため、ASFを別のポートに移動する必要があります。 In order to do that, follow **[example config](#changing-default-port)** above, and simply try to pick another port, such as `12420`.
+このエラーは、マシン上の何かが既にそのポートを使用しているか、将来の使用のために予約されていることを示します。 これは、同じマシン上で2番目のASFインスタンスを実行しようとしている場合に使用できます。 しかし、ほとんどの場合、それは使用状況からポート `1242` を除くWindowsであるため、ASFを別のポートに移動する必要があります。 そのためには、上記の **[設定例](#changing-default-port)** に従い、`12420` など別のポートを選んでみてください。
 
 もちろん、ASFの使用からポート `1242` をブロックしているものを調べて、それを削除することもできます。 しかし、それは通常、ASFに別のポートを使うように指示するよりもはるかに厄介ですので、ここでは詳しく説明します。
 
 ---
 
-### Why am I getting `403 Forbidden` error when not using `IPCPassword`?
+### `IPCPassword` を使用していないときに `403 Forbidden` エラーが出るのはなぜですか？
 
-ASF includes additional security measure that, by default, allows only loopback interface (`localhost`, your own machine) to access ASF API without `IPCPassword` set in the config. これは、 `IPCPassword` を使用する場合、ASFインターフェイスをさらに公開することを決定したすべての人によって設定された **最小** セキュリティ対策にする必要があるためです。
+ASF には追加のセキュリティ対策が含まれており、デフォルトでは、設定で `IPCPassword` が設定されていない場合、ループバックインターフェース（`localhost`、自分のマシン）からのみ ASF API へのアクセスを許可します。 これは、 `IPCPassword` を使用する場合、ASFインターフェイスをさらに公開することを決定したすべての人によって設定された **最小** セキュリティ対策にする必要があるためです。
 
 この変更は、無意識のユーザーによって世界中でホストされている大量のASFが悪意のある意図に引き継がれているという事実によって決定されました。 普通は口座もアイテムもないまま放置されるんだ 今、私たちは「世界にASFを開く前に、彼らはこのページを読むことができます」と言うことができます。 しかし、代わりに、デフォルトで安全でないASF設定を禁止する方が理にかなっています。 ユーザーが明示的に許可したい場合は、以下で説明します。
 
-In particular, you're able to override our decision by specifying the networks which you trust to reach ASF without `IPCPassword` specified, you can set those in `KnownNetworks` property in custom config. However, unless you **really** know what you're doing and fully understand the risks, you should instead use `IPCPassword` as declaring `KnownNetworks` will allow everybody from those networks to access ASF API unconditionally. 私たちは真面目で、人々はすでに自分の逆プロキシと iptables ルールは安全であると信じて足元で自分自身を撃っていました, しかし、彼らはそうではありませんでした. `IPCPassword` が最初で、時には最後の守護者です。 このシンプルでしかも非常に効果的で安全なメカニズムを拒否するなら 自分のせいにするしかない
+具体的には、`IPCPassword` を指定せずに ASF へアクセスすることを信頼するネットワークを指定することで、この判断を上書きできます。それらはカスタム設定の `KnownNetworks` プロパティで設定できます。 ただし、自分が何をしているのかを**本当に**理解しており、リスクも完全に把握している場合を除き、代わりに `IPCPassword` を使用するべきです。`KnownNetworks` を宣言すると、それらのネットワーク内の全員が無条件で ASF API にアクセスできるようになるためです。 私たちは真面目で、人々はすでに自分の逆プロキシと iptables ルールは安全であると信じて足元で自分自身を撃っていました, しかし、彼らはそうではありませんでした. `IPCPassword` が最初で、時には最後の守護者です。 このシンプルでしかも非常に効果的で安全なメカニズムを拒否するなら 自分のせいにするしかない

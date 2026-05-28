@@ -8,9 +8,9 @@ ASFでは、ランタイム中に使用する独自のカスタムロギング�
 
 デフォルトでは、ASFは `ColoredConsole` (標準出力) と `File` にロギングされています。 `` ロギングには `log.txt` ファイルがプログラムのディレクトリに含まれ、アーカイブの目的で `logs` ディレクトリが含まれます。
 
-Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. これにより、 **追加の** ロギングターゲットを追加するだけでなく、 **デフォルトの** ものを無効にしたり変更したりすることができます。
+カスタム NLog 設定を使用すると、ASF のデフォルト設定は自動的に無効になります。あなたの設定は ASF のデフォルトロギングを**完全に**上書きするため、たとえば私たちの `ColoredConsole` ターゲットを保持したい場合は、それを**自分で**定義する必要があります。 これにより、 **追加の** ロギングターゲットを追加するだけでなく、 **デフォルトの** ものを無効にしたり変更したりすることができます。
 
-If you want to use default ASF logging without any modifications, you don't need to do anything - you also don't need to define it in custom `NLog.config`. ただし、参照として、ハードコーディングされたASFデフォルトロギングと同等のものは以下のようになります。
+ASF のデフォルトロギングをそのまま使用したい場合は、何もする必要はありません。カスタム `NLog.config` に定義する必要もありません。 ただし、参照として、ハードコーディングされたASFデフォルトロギングと同等のものは以下のようになります。
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -19,27 +19,27 @@ If you want to use default ASF logging without any modifications, you don't need
     <target xsi:type="ColoredConsole" name="ColoredConsole" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" />
     <target xsi:type="File" name="File" archiveFileName="${currentdir:cached=true}/logs/log.txt" archiveOldFileOnStartup="true" archiveSuffixFormat=".{1:yyyyMMdd-HHmmss}" fileName="${currentdir:cached=true}/log.txt" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxArchiveFiles="10" />
 
-    <!-- Below becomes active when ASF's IPC interface is started -->
+    <!-- 以下は ASF の IPCインターフェースが開始されると有効になります -->
     <target type="History" name="History" layout="${date:format=yyyy-MM-dd HH\:mm\:ss}|${processname}-${processid}|${level:uppercase=true}|${logger}|${message}${onexception:inner= ${exception:format=toString,Data}}" maxCount="20" />
   </targets>
 
   <rules>
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 以下のエントリは ASP.NET (IPC) ロギングを指定します。最後の Debug catch-all に ASP.NET ログがデフォルトで含まれないようにするため、これらを宣言しています -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="ColoredConsole" />
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="ColoredConsole" />
 
     <logger name="*" minlevel="Debug" writeTo="ColoredConsole" />
 
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 以下のエントリは ASP.NET (IPC) ロギングを指定します。最後の Debug catch-all に ASP.NET ログがデフォルトで含まれないようにするため、これらを宣言しています -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="File" />
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="File" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="File" />
 
     <logger name="*" minlevel="Debug" writeTo="File" />
 
-    <!-- Below becomes active when ASF's IPC interface is enabled -->
-    <!-- The following entries specify ASP.NET (IPC) logging, we declare those so our last Debug catch-all doesn't include ASP.NET logs by default -->
+    <!-- 以下は ASF の IPCインターフェースが有効になると有効になります -->
+    <!-- 以下のエントリは ASP.NET (IPC) ロギングを指定します。最後の Debug catch-all に ASP.NET ログがデフォルトで含まれないようにするため、これらを宣言しています -->
     <logger name="Microsoft.Hosting.Lifetime" finalMinLevel="Info" writeTo="History" />
     <logger name="Microsoft.*" finalMinLevel="Warn" writeTo="History" />
     <logger name="System.*" finalMinLevel="Warn" writeTo="History" />
@@ -55,7 +55,7 @@ If you want to use default ASF logging without any modifications, you don't need
 
 ASFにはNLogとの統合を強化する素晴らしいコードトリックが含まれており、特定のメッセージをより簡単にキャッチできます。
 
-NLog-specific `${logger}` variable will always distinguish the source of the message - it will be either `BotName` of one of your bots, or `ASF` if message comes from ASF process directly. この方法で、特定のボットを考慮したメッセージを簡単にキャッチできます。 または、ロガーの名前に基づいて、すべてのロガーの代わりに、ASFプロセス(のみ)を実行します。
+NLog 固有の `${logger}` 変数は、常にメッセージの発生元を区別します。これは、いずれかのボットの `BotName` か、メッセージが ASF プロセスから直接送られた場合は `ASF` になります。 この方法により、ロガー名に基づいて、すべてのメッセージではなく、特定のボットまたは ASF プロセスのみのメッセージを簡単にキャッチできます。
 
 ASFは、NLogが提供するロギングレベルに基づいて適切にメッセージをマークしようとします。 特定のログレベルからのメッセージのみをキャッチすることが可能になります もちろん、特定のメッセージのロギングレベルをカスタマイズすることはできません。ASFハードコードされたメッセージの深刻度を決めるためです。 しかし、あなたが適合しているように、確実にASFを少なく/より静かにすることができます。
 
@@ -88,11 +88,11 @@ ASF統合の一環として、ASFには追加のASF NLogロギングターゲッ
 </nlog>
 ```
 
-The explanation of above config is rather simple - we define one **logging target**, which is `ColoredConsole`, then we redirect **all loggers** (`*`) of level `Debug` and higher to `ColoredConsole` target we defined earlier.
+上記の設定の説明は比較的簡単です。まず **ロギングターゲット** を 1 つ定義します。これは `ColoredConsole` です。次に、`Debug` 以上のレベルの **すべてのロガー**（`*`）を、先ほど定義した `ColoredConsole` ターゲットへリダイレクトします。
 
-If you start ASF with above `NLog.config` now, only `ColoredConsole` target will be active, and ASF won't write to `File`, regardless of hardcoded ASF NLog configuration.
+上記の `NLog.config` で ASF を起動すると、現在は `ColoredConsole` ターゲットのみが有効になり、ハードコードされた ASF の NLog 設定に関係なく、ASF は `File` へ書き込みません。
 
-Since we didn't define a lot of properties, such as `layout`, it was initialized to a default built-in value, in this case `${longdate}|${level:uppercase=true}|${logger}|${message}`. 以下のようにカスタマイズできます: メッセージのみをログに記録する:
+`layout` など、多くのプロパティを定義していなかったため、デフォルトの組み込み値で初期化されました。この場合は `${longdate}|${level:uppercase=true}|${logger}|${message}` です。 以下のようにカスタマイズできます: メッセージのみをログに記録する:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -128,7 +128,7 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 
 これで、 `ColoredConsole` および `ファイル` にすべてのデータを記録します。 カスタム `fileName` と追加オプションを指定することもできます。
 
-最後に、ASFはさまざまなログレベルを使用して、何が起こっているかを理解しやすくします。 この情報を使用して重大度ログを修正できます。 Let's say that we want to log everything (`Trace`) to `File`, but only `Warning` and above **[log level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** to the `ColoredConsole`. We can achieve that by modifying our `rules`:
+最後に、ASF はさまざまなログレベルを使用して、何が起こっているのかを理解しやすくしています。この情報を利用して、ログの重大度を調整できます。 この情報を使用して重大度ログを修正できます。 たとえば、すべて（`Trace`）を `File` にログ出力し、`Warning` 以上の **[ログレベル](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** のみを `ColoredConsole` に出力したいとします。 これは `rules` を変更することで実現できます：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -170,13 +170,13 @@ Since we didn't define a lot of properties, such as `layout`, it was initialized
 
 ## 高度な使い方
 
-上記の例は簡単で、ASFで使用できる独自のロギングルールを定義するのがいかに簡単かを示しています。 You can use NLog for various different things, including complex targets (such as keeping logs in `Database`), logs rotation (such as removing old `File` logs), using custom `Layout`s, declaring your own `<when>` logging filters and much more. **[NLog ドキュメント](https://github.com/nlog/nlog/wiki/Configuration-file)** 全体を読んで、利用可能なすべてのオプションについて学ぶことをお勧めします。 あなたが望むようにASFロギングモジュールを微調整することができます。 これは非常に強力なツールであり、ASFロギングのカスタマイズは決して容易ではありませんでした。
+上記の例は簡単で、ASFで使用できる独自のロギングルールを定義するのがいかに簡単かを示しています。 NLog はさまざまな用途に使用できます。たとえば、複雑なターゲット（`Database` にログを保存するなど）、ログローテーション（古い `File` ログを削除するなど）、カスタム `Layout` の使用、独自の `<when>` ロギングフィルターの宣言など、さらに多くのことが可能です。 **[NLog ドキュメント](https://github.com/nlog/nlog/wiki/Configuration-file)** 全体を読んで、利用可能なすべてのオプションについて学ぶことをお勧めします。 あなたが望むようにASFロギングモジュールを微調整することができます。 これは非常に強力なツールであり、ASFロギングのカスタマイズは決して容易ではありませんでした。
 
 ---
 
 ## 制限事項
 
-ASF will temporarily disable **all** rules that include `ColoredConsole` or `Console` targets when expecting user input. したがって、ASFがユーザー入力を期待している場合でも、他のターゲットのロギングを続けたい場合は、それらのターゲットを独自のルールで定義する必要があります。 上記の例に示すように 同じルールの `writeTo` に多くのターゲットを置く代わりに (これがあなたの指名行動でない限り) 。 ユーザー入力を待っているときにコンソールをきれいに保つため、一時的にコンソールターゲットを無効にします。
+ASF はユーザー入力を待っている間、**すべて**のルールのうち、`ColoredConsole` または `Console` ターゲットを含むものを一時的に無効にします。 したがって、ASF がユーザー入力を待っている間も他のターゲットへのロギングを続けたい場合は、上記の例に示すように、それらのターゲットを独自のルールで定義する必要があります。同じルールの `writeTo` に複数のターゲットを入れるのではなく、個別に定義してください（それが意図した動作である場合を除きます）。 ユーザー入力を待っているときにコンソールをきれいに保つため、一時的にコンソールターゲットを無効にします。
 
 ---
 
@@ -217,9 +217,9 @@ ASFには、 `トレース` ロギングレベルですべての受信/送信メ
 </nlog>
 ```
 
-基本的な `ColoredConsole` の例から始め、さらに拡張しました。 何よりも 各グループチャンネルとSteamユーザーごとに恒久的なチャットログファイルを用意しました。ASFが私たちに見せてくれる追加プロパティのおかげで可能になります。 また、現在の日付、メッセージ、sent/received info、Steamユーザー自身を書き込むカスタムレイアウトにも対応することにしました。 Lastly, we've enabled our chat logging rule only for `Trace` level, only for our `MainAccount` bot and only for functions related to chat logging (`OnIncoming*` which is used for receiving messages and echos, and `SendMessage*` for ASF messages sending).
+基本的な `ColoredConsole` の例から始め、さらに拡張しました。 何よりも 各グループチャンネルとSteamユーザーごとに恒久的なチャットログファイルを用意しました。ASFが私たちに見せてくれる追加プロパティのおかげで可能になります。 また、現在の日付、メッセージ、sent/received info、Steamユーザー自身を書き込むカスタムレイアウトにも対応することにしました。 最後に、チャットログ用のルールは、`Trace` レベル、`MainAccount` ボット、そしてチャットログに関連する関数に対してのみ有効にしました（メッセージとエコーの受信に使用される `OnIncoming*`、および ASF がメッセージを送信するための `SendMessage*`）。
 
-The example above will generate `logs/chat/0-0-76561198069026042.txt` file when talking with **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**:
+上記の例では、`logs/chat/0-0-76561198069026042.txt` ファイルが生成されます。これは **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)** と会話するときのものです：
 
 ```text
 2018-07-26 01:38:38 元気ですか? -> 76561198069026042
@@ -299,15 +299,15 @@ _layout_ - レンダリングされるテキスト。 [](https://github.com/NLog
 
 _chatGroupID_ - 64ビットの符号なし整数として宣言されたグループチャットのID。 必須ではありません。 デフォルトは `0 0` で、グループチャット機能を無効にし、代わりにプライベートチャットを使用します。 有効な場合 (ゼロ以外の値に設定) `steamID` プロパティは `chatID` として機能し、ボットがメッセージを送信する必要がある `chatGroupID` 内のチャンネルの ID を指定します。
 
-_steamID_ - SteamID declared as 64-bit long unsigned integer of target Steam user (like `SteamOwnerID`), or target `chatID` (when `chatGroupID` is set). 必須です。 デフォルトは `0 0` で、ロギングターゲットを完全に無効にします。
+_steamID_ - 対象の Steam ユーザーの 64 ビット長符号なし整数として宣言された SteamID（`SteamOwnerID` など）、または対象の `chatID`（`chatGroupID` が設定されている場合）。 必須です。 デフォルトは `0` で、ロギングターゲットを完全に無効にします。
 
-_botName_ - 上記で宣言した `steamID` にメッセージを送信する (ASFによって認識されているように、大文字と小文字を区別します)。 必須ではありません。 Defaults to `null` which will automatically select **any** currently connected bot. It's recommended to set this value appropriately, as `SteamTarget` does not take into account many Steam limitations, such as the fact that you must have `steamID` of the target on your friendlist. This variable is defined as [layout](https://github.com/NLog/NLog/wiki/Layouts) type, therefore you can use special syntax in it, such as `${logger}` in order to use the bot that generated the message.
+_botName_ - 上記で宣言した `steamID` にメッセージを送信する (ASFによって認識されているように、大文字と小文字を区別します)。 必須ではありません。 デフォルトは `null` で、現在接続されているボットのうち**任意**のものが自動的に選択されます。 `SteamTarget` は Steam の多くの制限を考慮しないため、この値は適切に設定することをおすすめします。たとえば、対象の `steamID` がフレンドリストに入っている必要がある、といった制限があります。 この変数は [layout](https://github.com/NLog/NLog/wiki/Layouts) 型として定義されているため、メッセージを生成したボットを使用するために `${logger}` などの特殊な構文を使用できます。
 
 ---
 
 #### SteamTarget の例
 
-In order to write all messages of `Debug` level and above, from bot named `MyBot` to steamID of `76561198006963719`, you should use `NLog.config` similar to below:
+`MyBot` という名前のボットから、steamID `76561198006963719` 宛てに送られる `Debug` 以上のレベルのすべてのメッセージを書き込むには、以下のような `NLog.config` を使用してください：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -322,9 +322,9 @@ In order to write all messages of `Debug` level and above, from bot named `MyBot
 </nlog>
 ```
 
-**Notice:** Our `SteamTarget` is custom target, so you should make sure that you're declaring it as `type="Steam"`, NOT `xsi:type="Steam"`, as xsi is reserved for official targets supported by NLog.
+**注意：** `SteamTarget` は ASF 独自のターゲットです。そのため、`xsi:type="Steam"` ではなく、必ず `type="Steam"` として宣言してください。xsi は NLog がサポートする公式ターゲット用に予約されています。
 
-When you launch ASF with `NLog.config` similar to above, `MyBot` will start messaging `76561198006963719` Steam user with all usual ASF log messages. メッセージを送信するには、 `MyBot` が接続されている必要があります。 したがって、ボットがSteamネットワークに接続する前に発生したすべての最初のASFメッセージは転送されません。
+上記と同様の `NLog.config` で ASF を起動すると、`MyBot` は通常の ASF ログメッセージをすべて、Steam ユーザー `76561198006963719` へ送信し始めます。 メッセージを送信するには、 `MyBot` が接続されている必要があります。 したがって、ボットがSteamネットワークに接続する前に発生したすべての最初のASFメッセージは転送されません。
 
 もちろん、 `SteamTarget` には、一般的な `TargetWithLayout`から期待できるすべての典型的な関数があります。 eと組み合わせて使うことができます を選択します。 上記の例は、最も基本的な例にすぎません。
 
