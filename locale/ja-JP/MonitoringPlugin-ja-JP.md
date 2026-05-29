@@ -7,7 +7,7 @@
 ## スクリーンショット
 
 <details>
-  <summary>Show</summary>
+<summary>表示</summary>
 
 ![screenshot](https://github.com/JustArchiNET/ArchiSteamFarm/assets/1069029/46778d0b-1ee6-4dab-8645-eb179f09468e)
 

@@ -6,13 +6,13 @@
 
 ASFは、Linuxを搭載した128メガバイトのVPSでさえも実行可能であるため、定義上、リソース上で非常に軽量です。 その低さは推奨されず様々な問題につながる可能性がありますが ASFは軽いが、OSに多くのメモリを要求することを恐れず、ASFが最適な速度で動作するためにそのようなメモリが必要な場合。
 
-アプリケーションとしてのASFは、可能な限り最適化され、効率的であり、実行中に使用されるリソースも念頭に置いています。 メモリに関しては、ASFは一時的なメモリ「スパイク」につながる可能性のあるメモリ消費量よりもパフォーマンスを好みます。例えば、 3つ以上のバッジページを持つアカウントで、ASFは最初のページを取得して解析し、合計ページ数から読み取ります。 次に、追加のページごとにfetch タスクを起動し、残りのページのフェッチと解析が同時に行われます。 余分なメモリ使用量(動作の最小限と比較して)は、実行を劇的に高速化し、全体的なパフォーマンスを向上させることができます。 これらすべてを並行して行うのに必要なメモリ使用量を増やすことができます 同様のことは、並列に実行できる他のすべての一般的なASFタスクにも起こっています。例えば、 アクティブなトレードオファーを解析することで、ASFはすべて独立しているため、すべてを一度に解析できます。 On top of that, ASF (C# runtime) will **not** return unused memory back to OS immediately afterwards, which you can quickly notice in form of ASF process only taking more and more memory, but (almost) never giving that memory back to the OS. 何人かの人々はすでにそれが疑わしい見つけるかもしれません, 多分メモリーリークが疑わしいです, しかし、心配しないでください, これのすべてが期待されています.
+アプリケーションとしてのASFは、可能な限り最適化され、効率的であり、実行中に使用されるリソースも念頭に置いています。 メモリに関しては、ASFは一時的なメモリ「スパイク」につながる可能性のあるメモリ消費量よりもパフォーマンスを好みます。例えば、 3つ以上のバッジページを持つアカウントで、ASFは最初のページを取得して解析し、合計ページ数から読み取ります。 次に、追加のページごとにfetch タスクを起動し、残りのページのフェッチと解析が同時に行われます。 余分なメモリ使用量(動作の最小限と比較して)は、実行を劇的に高速化し、全体的なパフォーマンスを向上させることができます。 これらすべてを並行して行うのに必要なメモリ使用量を増やすことができます 同様のことは、並列に実行できる他のすべての一般的なASFタスクにも起こっています。例えば、 アクティブなトレードオファーを解析することで、ASFはすべて独立しているため、すべてを一度に解析できます。 それに加えて、ASF（C# ランタイム）は、未使用になったメモリをその直後に OS へ**返却しません**。そのため、ASF プロセスのメモリ使用量が増え続ける一方で、そのメモリが OS に返されることは（ほとんど）ない、という形ですぐに気づくことができます。 何人かの人々はすでにそれが疑わしい見つけるかもしれません, 多分メモリーリークが疑わしいです, しかし、心配しないでください, これのすべてが期待されています.
 
-ASFは極めて最適化されており、可能な限り利用可能なリソースを利用しています。 ASFのメモリ使用量が多いということは、ASFが積極的に **を使用し、** が **が**を必要とするということではありません。 ASFは、将来のアクションのために割り当てられたメモリを「ルーム」として保持します。 使用しようとしている全てのメモリチャンクをOSに問い合わせる必要がなければパフォーマンスが大幅に向上するからです The runtime should automatically release unused ASF memory back to OS when OS will **truly** need it. **[未使用のメモリは](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)** メモリを無駄にします。 You run into issues when the memory you **need** is higher than the memory that is available for you, not when ASF keeps some extra allocated with purpose of speeding up functions that will execute in a moment. LinuxカーネルがOOM(メモリ不足)のためにASFプロセスを停止しているときに問題が発生します。 `htop` でASFプロセスがトップメモリコンシューマとして表示された場合はそうではありません。
+ASFは極めて最適化されており、可能な限り利用可能なリソースを利用しています。 ASFのメモリ使用量が多いということは、ASFが積極的に **を使用し、** が **が**を必要とするということではありません。 ASFは、将来のアクションのために割り当てられたメモリを「ルーム」として保持します。 使用しようとしている全てのメモリチャンクをOSに問い合わせる必要がなければパフォーマンスが大幅に向上するからです OS が未使用の ASF メモリを**本当に**必要としたときには、ランタイムが自動的にそのメモリを OS へ解放するはずです。 **[未使用のメモリは](https://www.howtogeek.com/128130/htg-explains-why-its-good-that-your-computers-ram-is-full)** メモリを無駄にします。 問題が発生するのは、あなたが**必要とする**メモリが利用可能なメモリを上回った場合です。ASF が、すぐ後に実行される機能を高速化する目的で、余分なメモリを確保したままにしている場合ではありません。 LinuxカーネルがOOM(メモリ不足)のためにASFプロセスを停止しているときに問題が発生します。 `htop` でASFプロセスがトップメモリコンシューマとして表示された場合はそうではありません。
 
 **[ガベージコレクション](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** は、ASFで使用される非常に複雑なメカニズムです。 ASF自体だけでなく、OSやその他のプロセスも考慮できるほどスマートです。 多くの空きメモリがある場合、ASFはパフォーマンスを向上させるために必要なものは何でも要求します。 これは、最大1GB(サーバーGC)を使用することができます。 お使いのOSメモリがいっぱいに近い場合、ASFはその一部をOSに自動的に解放し、解決に役立ちます。 これにより、ASF全体のメモリ使用量は50MBと低くなります。 50 MB と 1 GB の違いは巨大です。 しかし、小型512 MBのVPSと32 GBの巨大な専用サーバーの違いもあります。 ASFがこのメモリが役に立つことを保証でき、同時に今すぐ必要としない場合。 過去に実行されたルーチンに基づいて自動的に最適化する ASFで使用されているGCはセルフチューニングであり、プロセスの実行時間が長くなります。
 
-This is also why ASF process memory varies from setup to setup, as ASF will do its best to use available resources in **as efficient way as possible**, and not in a fixed way like it was done during Windows XP times. The actual (real) memory usage that ASF is using can be verified with `stats` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, and is usually around 4 MB for just a few bots, up to 30 MB if you use stuff like **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** and other advanced features. `stats` コマンドによって返されるメモリには、ガベージコレクタによってまだ回収されていない空きメモリも含まれていることに注意してください。 それ以外のものは、ランタイムメモリ(約40〜50MB)と実行の余地(異なります)を共有しています。 同じASFが低メモリVPS環境でわずか50MBを使用できる理由でもあります。 デスクトップでも1GBを使用しています。 ASFはあなたの環境に積極的に適応しており、OSを圧迫しないように最適なバランスを見つけようとします。 使用される可能性のある未使用のメモリをたくさん持っている場合は、独自のパフォーマンスを制限することもありません。
+ASF プロセスのメモリ使用量が環境によって異なるのも、このためです。ASF は、Windows XP 時代のように固定的な方法ではなく、利用可能なリソースを**できるだけ効率的に**使用しようとします。 ASF が使用している実際の（本当の）メモリ使用量は、`stats` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** で確認できます。通常は、ボットが数個だけなら約 4 MB、**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** やその他の高度な機能を使用している場合でも最大 30 MB 程度です。 `stats` コマンドによって返されるメモリには、ガベージコレクタによってまだ回収されていない空きメモリも含まれていることに注意してください。 それ以外のものは、ランタイムメモリ(約40〜50MB)と実行の余地(異なります)を共有しています。 同じASFが低メモリVPS環境でわずか50MBを使用できる理由でもあります。 デスクトップでも1GBを使用しています。 ASFはあなたの環境に積極的に適応しており、OSを圧迫しないように最適なバランスを見つけようとします。 使用される可能性のある未使用のメモリをたくさん持っている場合は、独自のパフォーマンスを制限することもありません。
 
 ---
 
@@ -24,12 +24,12 @@ This is also why ASF process memory varies from setup to setup, as ASF will do i
 
 ## ASFセットアップ（簡単）
 
-Below tricks **do not affect performance negatively** and can be safely applied to all setups.
+以下のテクニックは**パフォーマンスに悪影響を与えない**ため、すべての環境に安全に適用できます。
 
 - 可能であれば、ASFの **[ジェネリックバージョン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** を実行します。 ASFの一般的なバージョンは、ランタイムが内部に含まれていないため、単一のファイルとして来ないので、より少ないメモリを使用しています。 実行中に自分自身を解凍する必要はありませんしたがって、より小さく、メモリの足跡が少なくなります。 OS固有のパッケージは便利で便利ですが、ASFを起動するために必要なすべてのパッケージも同梱されています。 これは自分の世話をし、代わりに汎用ASFバリアントを使用することができます。
 - 複数のASFインスタンスを実行しないでください。 ASFは、一度に無制限のボット数を処理することを意図しており、すべてのASFインスタンスを異なるインターフェース/IPアドレスにバインドしていない限り。 必要に応じて複数のボットを使用して、 **** ASFプロセスを正確に行う必要があります。
-- Make use of `ShutdownOnFarmingFinished` in bot's `FarmingPreferences`. アクティブなボットは、無効化されたボットよりも多くのリソースを消費します。 Botの状態を保持する必要があるため、それは重要な保存ではありません。 しかし、あなたはいくらかの量のリソースを節約しています、特にTCPソケットのようなネットワークに関連するすべてのリソースです。 必要に応じて、いつでも他のボットを呼び出すことができます。
-- あなたのボット番号を低くしてください。 `有効ではない` ボットインスタンスは、ASFが起動することを気にしないので、リソースが少なくなります。 Also keep in mind that ASF has to create a bot for each of your configs, therefore if you don't need to `start` given bot and you want to save some extra memory, you can temporarily rename `Bot.json` to e.g. `Bot.json.bak` in order to avoid creating state for your disabled bot instance in ASF. This way you won't be able to `start` it without renaming it back, but ASF also won't bother keeping state of this bot in memory, leaving room for other things (very small save, in 99.9% cases you shouldn't bother with it, just keep your bots with `Enabled` of `false`).
+- ボットの `FarmingPreferences` で `ShutdownOnFarmingFinished` を使用します。 アクティブなボットは、無効化されたボットよりも多くのリソースを消費します。 Botの状態を保持する必要があるため、それは重要な保存ではありません。 しかし、あなたはいくらかの量のリソースを節約しています、特にTCPソケットのようなネットワークに関連するすべてのリソースです。 必要に応じて、いつでも他のボットを呼び出すことができます。
+- あなたのボット番号を低くしてください。 `有効ではない` ボットインスタンスは、ASFが起動することを気にしないので、リソースが少なくなります。 また、ASF は設定ごとにボットを作成する必要があることにも注意してください。そのため、指定したボットを`起動`する必要がなく、少しでもメモリを節約したい場合は、無効化したボットインスタンスの状態が ASF 内に作成されないよう、`Bot.json` を一時的に `Bot.json.bak` などへリネームできます。 この方法では、元の名前に戻さない限りそのボットを`起動`できなくなりますが、ASF もそのボットの状態をメモリ内に保持しなくなるため、他の用途に使える余裕ができます（節約できる量はごくわずかなので、99.9% の場合は気にする必要はありません。単にボットの `Enabled` を `false` にしておけば十分です）。
 - 設定を微調整します。 特にグローバル ASF 設定には、調整する多くの変数があります。例えば、 `LoginLimiterDelay` を増やすと、ボットが遅くなります。 すでに起動済みのインスタンスにバッジを取得させることができます。ボットを素早く呼び出すのではなく より多くのボットが同時に主要な作業(バッジの解析など)を行うため、より多くのリソースを必要とします。 同時に行う必要がある作業が少ないほど、メモリが少なくなります。
 
 これらは、メモリ使用量を扱うときに覚えておくことができるいくつかのことです。 しかし、これらのことは、メモリ使用量に関して「重要な」問題を持っていません。 メモリ使用量は主にASFが扱うべきものであり、カードの農業に使用される内部構造ではないためです。
@@ -46,7 +46,7 @@ Below tricks **do not affect performance negatively** and can be safely applied 
 
 以下のトリック **は性能劣化** を伴い、注意して使用する必要があります。
 
-これらの設定を適用する推奨方法は、 `DOTNET_` 環境プロパティです。 Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+これらの設定を適用する推奨方法は、 `DOTNET_` 環境プロパティです。 もちろん、`runtimeconfig.json` など他の方法を使用することもできますが、この方法では設定できない項目もあります。さらに、次回の更新時に ASF がカスタムの `runtimeconfig.json` を独自のものに置き換えてしまうため、プロセスを起動する前に簡単に設定できる環境プロパティをおすすめします。
 
 .NET ランタイムでは、さまざまな方法で **[ガベージコレクタ](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** を微調整できます。 GCプロセスを効果的に微調整します。 私たちは、私たちの意見では特に重要な特性以下を記録しました。
 
@@ -87,31 +87,31 @@ ASFプロセスの「ハード」メモリ制限。この設定では、GCを合
 適切な環境変数を設定することで、選択したプロパティを有効にできます。 例えば、Linux (shell):
 
 ```shell
-# Don't forget to tune those if you're planning to make use of them
-export DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-export DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# これらを使用する予定がある場合は、調整を忘れないでください
+export DOTNET_GCHeapHardLimitPercent=0x4B # 16進数で 75%
+export DOTNET_GCHighMemPercent=0x50 # 16進数で 80%
 
 export DOTNET_GCConserveMemory=9
 export DOTNET_GCLatencyLevel=0
 export DOTNET_gcTrimCommitOnLowMemory=1
 
-./ArchiSteamFarm # For OS-specific build
-./ArchiSteamFarm.sh # For generic build
+./ArchiSteamFarm # OS 固有ビルド用
+./ArchiSteamFarm.sh # generic ビルド用
 ```
 
 または、Windows (powershell)上で:
 
 ```powershell
-# Don't forget to tune those if you're planning to make use of them
-$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 75% as hex
-$Env:DOTNET_GCHighMemPercent=0x50 # 80% as hex
+# これらを使用する予定がある場合は、調整を忘れないでください
+$Env:DOTNET_GCHeapHardLimitPercent=0x4B # 16進数で 75%
+$Env:DOTNET_GCHighMemPercent=0x50 # 16進数で 80%
 
 $Env:DOTNET_GCConserveMemory=9
 $Env:DOTNET_GCLatencyLevel=0
 $Env:DOTNET_gcTrimCommitOnLowMemory=1
 
-.\ArchiSteamFarm.exe # For OS-specific build
-.\ArchiSteamFarm.cmd # For generic build
+.\ArchiSteamFarm.exe # OS 固有ビルド用
+.\ArchiSteamFarm.cmd # generic ビルド用
 ```
 
 特に、 `GCLatencyLevel` は、ランタイムが実際にメモリ用のコードを最適化し、メモリ使用量を大幅に削減することを検証したため、非常に便利になります。 サーバーGCでさえも `OptimizationMode` でパフォーマンスを低下させずにASFメモリ使用量を大幅に削減したい場合に適用できる最良のトリックの1つです。
@@ -122,7 +122,7 @@ $Env:DOTNET_gcTrimCommitOnLowMemory=1
 
 以下のトリック **は、深刻な性能劣化** を伴い、注意して使用する必要があります。
 
-- 最後の手段として、 `MinMemoryUsage` を `OptimizationMode` **[global config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)** で調整できます。 これはほとんどメモリの利益のために深刻な性能劣化であるため、その目的を注意深く読んでください。 This is typically **the last thing you want to do**, long after you go through **[runtime tuning](#runtime-tuning-advanced)** to ensure that you're forced to do this. セットアップに絶対的な重要性がない限り、 `MinMemoryUsage`を使用することをお勧めしません。
+- 最後の手段として、 `MinMemoryUsage` を `OptimizationMode` **[global config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)** で調整できます。 これはほとんどメモリの利益のために深刻な性能劣化であるため、その目的を注意深く読んでください。 これは通常、**最後に検討すべきこと**です。先に **[ランタイムチューニング](#runtime-tuning-advanced)** を十分に行い、本当にそうせざるを得ないことを確認してからにしてください。 セットアップに絶対的な重要性がない限り、 `MinMemoryUsage`を使用することをお勧めしません。
 
 ---
 

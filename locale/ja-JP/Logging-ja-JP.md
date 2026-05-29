@@ -338,15 +338,15 @@ _botName_ - 上記で宣言した `steamID` にメッセージを送信する (A
 
 #### 注意
 
-`` ロギングレベルを `SteamTarget` と ASFプロセスに参加している `steamID` を組み合わせるときは注意してください。 これは、潜在的な `StackOverflowException` につながる可能性があります。なぜなら、与えられたメッセージを受け取るASFの無限ループを作成するからです。 Steam経由でログを記録し、別のメッセージを記録する必要があります。 Currently the only possibility for it to happen is to log `Trace` level (where ASF records its own chat messages), or `Debug` level while also running ASF in `Debug` mode (where ASF records all Steam packets).
+`` ロギングレベルを `SteamTarget` と ASFプロセスに参加している `steamID` を組み合わせるときは注意してください。 これは、潜在的な `StackOverflowException` につながる可能性があります。なぜなら、与えられたメッセージを受け取るASFの無限ループを作成するからです。 Steam経由でログを記録し、別のメッセージを記録する必要があります。 現在これが起こり得るのは、`Trace` レベルでログを記録する場合（ここでは ASF 自身のチャットメッセージが記録されます）、または ASF を `Debug` モードで実行しながら `Debug` レベルでログを記録する場合（ここではすべての Steam パケットが記録されます）だけです。
 
-In short, if your `steamID` is taking part in the same ASF process, then the `minlevel` logging level of your `SteamTarget` should be `Info` (or `Debug` if you're also not running ASF in `Debug` mode) and above. あるいは、無限のロギングループを避けるために、独自の `<when>` ロギングフィルターを定義することもできます。 あなたのケースに適切なレベルを変更する場合 この警告は、グループチャットにも適用されます。
+要するに、あなたの `steamID` が同じ ASF プロセスに参加している場合、`SteamTarget` の `minlevel` ログレベルは `Info` 以上にするべきです（ASF を `Debug` モードで実行していない場合は `Debug` 以上でも構いません）。 あるいは、無限のロギングループを避けるために、独自の `<when>` ロギングフィルターを定義することもできます。 あなたのケースに適切なレベルを変更する場合 この警告は、グループチャットにも適用されます。
 
 ---
 
 ### HistoryTarget
 
-このターゲットは、 `/Api/NLog` エンドポイント **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** で固定サイズのロギング履歴を提供するため、ASF-uiやその他のツールで使用できます。 一般的に、他のカスタマイズにカスタムNLog設定を使用している場合にのみ、このターゲットを定義する必要があります。また、ASF APIでログを公開したい場合に限ります。 ASF-ui用 It can also be declared when you'd want to modify default layout or `maxCount` of saved messages.
+このターゲットは、 `/Api/NLog` エンドポイント **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)** で固定サイズのロギング履歴を提供するため、ASF-uiやその他のツールで使用できます。 一般的に、他のカスタマイズにカスタムNLog設定を使用している場合にのみ、このターゲットを定義する必要があります。また、ASF APIでログを公開したい場合に限ります。 ASF-ui用 保存されるメッセージのデフォルトレイアウトや `maxCount` を変更したい場合にも宣言できます。
 
 ASFが使用するすべての環境でサポートされています。
 

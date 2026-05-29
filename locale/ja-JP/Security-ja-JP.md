@@ -2,7 +2,7 @@
 
 ## 暗号化
 
-ASF currently supports the following encryption methods as a definition of `ECryptoMethod`:
+ASF は現在、`ECryptoMethod` の定義として、以下の暗号化方式をサポートしています：
 
 | 値 | 名前                           |
 | - | ---------------------------- |
@@ -16,7 +16,7 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 ### セットアップ
 
-暗号化されたパスワードを生成するため、例えば、 `SteamPassword` 使用時。 ` 暗号化format@@1 <code>` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、選択した適切な暗号化と元のプレーンテキストパスワードで実行する必要があります。 Afterwards, put the encrypted string that you've got as `SteamPassword` bot config property, and finally change `PasswordFormat` to the one that matches your chosen encryption method. `encrypt` コマンドを必要としないフォーマットがあります。例えば、 `EnvironmentVariable` または `File`のように、適切なパスを指定します。
+暗号化されたパスワードを生成するため、例えば、 `SteamPassword` 使用時。 ` 暗号化format@@1 <code>` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、選択した適切な暗号化と元のプレーンテキストパスワードで実行する必要があります。 その後、取得した暗号化済み文字列をボット設定プロパティの `SteamPassword` として設定し、最後に `PasswordFormat` を選択した暗号化方式に一致するものへ変更してください。 `encrypt` コマンドを必要としないフォーマットがあります。例えば、 `EnvironmentVariable` または `File`のように、適切なパスを指定します。
 
 ---
 
@@ -28,9 +28,9 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 ### `AES`
 
-今日の基準で安全とみなされています **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** パスワードを格納する方法は、 `` `1` の ECryptoMethod </code> として定義されている。 ASF expects the string to be a **[base64-encoded](https://en.wikipedia.org/wiki/Base64)** sequence of characters resulting in AES-encrypted byte array after translation, which then should be decrypted using included **[initialization vector](https://en.wikipedia.org/wiki/Initialization_vector)** and ASF encryption key.
+今日の基準で安全とみなされています **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** パスワードを格納する方法は、 `` `1` の ECryptoMethod </code> として定義されている。 ASF は、その文字列が**[base64 エンコード](https://en.wikipedia.org/wiki/Base64)**された文字列の並びであることを期待します。これは変換後に AES で暗号化されたバイト配列となり、その後、含まれている**[初期化ベクトル](https://en.wikipedia.org/wiki/Initialization_vector)**と ASF 暗号化キーを使用して復号されます。
 
-上記の方法は、攻撃者が復号とパスワードの暗号化に使用されているASF暗号化キーを知らない限り、セキュリティを保証します。 ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を介してキーを指定できます。これは最大限のセキュリティのために使用すべきです。 If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning anybody can reverse the ASF encryption and get decrypted password. それはまだいくらかの努力を必要とし、それほど簡単ではないが、可能です。 そのため、ほとんどの場合、秘密に保たれている `AES` 暗号化を `--cryptkey` で行う必要があります。 AES method used in ASF provides security that should be satisfying and it's a balance between simplicity of `PlainText` and complexity of `ProtectedDataForCurrentUser`, but it's highly recommended to use it with custom `--cryptkey`.
+上記の方法は、攻撃者が復号とパスワードの暗号化に使用されているASF暗号化キーを知らない限り、セキュリティを保証します。 ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を介してキーを指定できます。これは最大限のセキュリティのために使用すべきです。 これを省略した場合、ASF はアプリケーションにハードコードされた、**既知**の独自キーを使用します。つまり、誰でも ASF の暗号化をリバースして、復号されたパスワードを取得できるということです。 それはまだいくらかの努力を必要とし、それほど簡単ではないが、可能です。 そのため、ほとんどの場合、秘密に保たれている `AES` 暗号化を `--cryptkey` で行う必要があります。 ASF で使用される AES 方式は、十分満足できるはずのセキュリティを提供し、`PlainText` の単純さと `ProtectedDataForCurrentUser` の複雑さのバランスを取ったものです。ただし、カスタム `--cryptkey` と併用することを強くおすすめします。
 
 適切に使用されている場合 (長い、カスタム `--cryptkey`), 安全なストレージのための非常に高いセキュリティを保証します。
 
@@ -38,9 +38,9 @@ ASF currently supports the following encryption methods as a definition of `ECry
 
 ### `ProtectedDataFortCurrentUser`
 
-今日の基準で安全とみなされています **[DPAPI](https://en.wikipedia.org/wiki/Data_Protection_API)** パスワードを格納する方法は、 `ECryptoMethod` `2` として定義されています。 The major advantage of this method is at the same time the major disadvantage - instead of using encryption key (like in `AES`), data is encrypted using login credentials of currently logged in user, which means that it's possible to decrypt the data **only** on the machine it was encrypted on, and in addition to that, **only** by the user who issued the encryption.
+今日の基準で安全とみなされています **[DPAPI](https://en.wikipedia.org/wiki/Data_Protection_API)** パスワードを格納する方法は、 `ECryptoMethod` `2` として定義されています。 この方式の最大の利点は、同時に最大の欠点でもあります。暗号化キーを使用する代わりに（`AES` のように）、現在ログインしているユーザーのログイン資格情報を使用してデータが暗号化されます。つまり、データを復号できるのは、暗号化されたマシン上で**のみ**、さらに暗号化を実行したユーザーによって**のみ**です。
 
-This ensures that even if you send your entire `Bot.json` with encrypted `SteamPassword` using this method to somebody else, they will not be able to decrypt the password without direct access to your PC. This is excellent security measure, but at the same time has a major disadvantage of being least compatible, as the password encrypted using this method will be incompatible with any other user as well as machine - including **your own** if you decide to e.g. reinstall your operating system. 自分以外のマシンから設定にアクセスする必要がない場合は、これは推奨される方法です。 クロスマシンの互換性も必要としません
+これにより、この方式で暗号化された `SteamPassword` を含む `Bot.json` 全体を誰かに送ったとしても、その人はあなたの PC に直接アクセスできない限り、パスワードを復号できません。 これは優れたセキュリティ対策ですが、同時に互換性が最も低いという大きな欠点もあります。この方式で暗号化されたパスワードは、他のユーザーや他のマシンとは互換性がありません。たとえば OS を再インストールした場合は、**自分自身**であっても互換性がなくなります。 自分以外のマシンから設定にアクセスする必要がない場合は、これは推奨される方法です。 クロスマシンの互換性も必要としません
 
 **このオプションは、現時点で Windows OS を実行しているマシンでのみ使用できます。**
 
@@ -56,7 +56,7 @@ ASFプロセスの環境変数に権限のないユーザーがアクセスで�
 
 ### `ファイル`
 
-`4` の `ECryptoMethod` として定義されたファイルベースのストレージ (おそらくASF設定ディレクトリの外側)。 ASFは、パスワードフィールドで指定されたファイルパスからパスワードを読み込みます(例: `SteamPassword`)。 The specified path can be either absolute, or relative to ASF's "home" location (the folder with `config` directory inside, taking into account `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**). このメソッドは、例えば **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**で使用できます。 このようなファイルを使用するために作成しますが、適切なファイルを作成する場合はDockerの外でも使用できます。 For example, setting `SteamPassword` to `/etc/secrets/MyAccount.pass` and `PasswordFormat` to `4` will cause ASF to read `/etc/secrets/MyAccount.pass` and use whatever is written to that file as the account password.
+`4` の `ECryptoMethod` として定義されたファイルベースのストレージ (おそらくASF設定ディレクトリの外側)。 ASFは、パスワードフィールドで指定されたファイルパスからパスワードを読み込みます(例: `SteamPassword`)。 指定するパスは、絶対パスでも、ASF の「home」場所からの相対パスでも構いません（内部に `config` ディレクトリがあるフォルダーで、`--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** も考慮されます）。 このメソッドは、例えば **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**で使用できます。 このようなファイルを使用するために作成しますが、適切なファイルを作成する場合はDockerの外でも使用できます。 たとえば、`SteamPassword` を `/etc/secrets/MyAccount.pass` に、`PasswordFormat` を `4` に設定すると、ASF は `/etc/secrets/MyAccount.pass` を読み取り、そのファイルに書かれている内容をアカウントのパスワードとして使用します。
 
 パスワードを含むファイルが許可されていないユーザーによって読み取れないことを確認してください, この方法の全体の目的を打ち負かすように.
 
@@ -64,11 +64,11 @@ ASFプロセスの環境変数に権限のないユーザーがアクセスで�
 
 ## 暗号化のおすすめ項目
 
-If compatibility is not an issue for you, and you're fine with the way how `ProtectedDataForCurrentUser` method works, it is the **recommended** option of storing the password in ASF, as it provides the best security and convenience. `AES` method is a good choice for people who still want to make use of their configs on any machine they want, while `PlainText` is the most simple way of storing the password, if you don't mind that anybody can look into JSON configuration file for it.
+互換性が問題にならず、`ProtectedDataForCurrentUser` 方式の動作に納得できるのであれば、これは ASF でパスワードを保存するための**推奨**オプションです。最高のセキュリティと利便性を提供するためです。 `AES` 方式は、任意のマシンで設定を引き続き使用したい人に適した選択肢です。一方、`PlainText` はパスワードを保存する最も単純な方法ですが、JSON 設定ファイルを見れば誰でもそのパスワードを確認できることを気にしない場合に限ります。
 
-攻撃者があなたのPCにアクセスできる場合、すべての暗号化方式は **安全でない** とみなされることに注意してください。 ASFは暗号化されたパスワードを復号できる必要があり、マシン上で実行されているプログラムがそれを行うことができる場合。 同じマシン上で動作する他のプログラムも同様に動作することができます `ProtectedDataForCurrentUser` is the most secure variant as **even other user using the same PC will not be able to decrypt it**, but it's still possible to decrypt the data if somebody is able to steal your login credentials and machine info in addition to ASF config file.
+攻撃者があなたのPCにアクセスできる場合、すべての暗号化方式は **安全でない** とみなされることに注意してください。 ASFは暗号化されたパスワードを復号できる必要があり、マシン上で実行されているプログラムがそれを行うことができる場合。 同じマシン上で動作する他のプログラムも同様に動作することができます `ProtectedDataForCurrentUser` は最も安全な方式です。**同じ PC を使用している別のユーザーであっても、これを復号できない**ためです。ただし、ASF 設定ファイルに加えて、ログイン資格情報とマシン情報を盗まれた場合は、データを復号される可能性があります。
 
-高度な設定では、 `EnvironmentVariable` と `File` を利用できます。 They have limited usability, the `EnvironmentVariable` will be a good idea if you'd prefer to obtain password through some kind of custom solution and store it in memory exclusively, while `File` is good for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**. しかし、どちらも暗号化されていないので、基本的にリスクをASFの設定ファイルから選択したものに移動します。
+高度な設定では、 `EnvironmentVariable` と `File` を利用できます。 これらは用途が限られています。何らかのカスタムソリューションでパスワードを取得し、メモリ内にのみ保存したい場合は `EnvironmentVariable` が適しています。一方、`File` は、たとえば **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** と組み合わせる場合に適しています。 しかし、どちらも暗号化されていないので、基本的にリスクをASFの設定ファイルから選択したものに移動します。
 
 上記で指定した暗号化方式に加えて、パスワードを完全に指定しないようにすることも可能です。 例えば、 `SteamPassword` のように、空文字列または `null` の値を使用します。 ASFが必要なときにパスワードを要求します。 それをどこにも保存しませんが、現在進行中のプロセスを記憶に留めておきましょう パスワードを扱う最も安全な方法である間(どこにも保存されていません)。 ASF実行ごとに手動でパスワードを入力する必要があるので、最も厄介なことです(必要なとき)。 それがあなたにとって問題でない場合は、存在しない何かを漏らすことはできないので、これはあなたの最善の賭けのセキュリティーワイズです。
 
@@ -82,7 +82,7 @@ ASFは暗号化されたパスワードを復号する方法をサポートし�
 
 ## ハッシュ
 
-ASF currently supports the following hashing methods as a definition of `EHashingMethod`:
+ASF は現在、`EHashingMethod` の定義として、以下のハッシュ化方式をサポートしています：
 
 | 値 | 名前              |
 | - | --------------- |
@@ -94,7 +94,7 @@ ASF currently supports the following hashing methods as a definition of `EHashin
 
 ### セットアップ
 
-ハッシュを生成するために `IPCPassword` の使用用 ` ハッシュ ` `` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、適切なハッシュ方法と元のプレーンテキストパスワードで実行する必要があります。 Afterwards, put the hashed string that you've got as `IPCPassword` ASF config property, and finally change `IPCPasswordFormat` to the one that matches your chosen hashing method.
+ハッシュを生成するために `IPCPassword` の使用用 ` ハッシュ ` `` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を、適切なハッシュ方法と元のプレーンテキストパスワードで実行する必要があります。 その後、取得したハッシュ化済み文字列を ASF 設定プロパティの `IPCPassword` として設定し、最後に `IPCPasswordFormat` を選択したハッシュ化方式に一致するものへ変更してください。
 
 ---
 
@@ -106,9 +106,9 @@ ASF currently supports the following hashing methods as a definition of `EHashin
 
 ### `SCryptformat@@0`
 
-今日の基準で安全とみなされています **[](https://en.wikipedia.org/wiki/Scrypt)** パスワードのハッシュ方法は、 `EHashingMethod` `1` として定義されています。 ASF will use the `SCrypt` implementation using `8` blocks, `8192` iterations, `32` hash length and encryption key as a salt to generate the array of bytes. 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
+今日の基準で安全とみなされています **[](https://en.wikipedia.org/wiki/Scrypt)** パスワードのハッシュ方法は、 `EHashingMethod` `1` として定義されています。 ASF は、`8` ブロック、`8192` 回の反復、`32` のハッシュ長、およびソルトとしての暗号化キーを使用する `SCrypt` 実装を使って、バイト配列を生成します。 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
 
-ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure.
+ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです これを省略した場合、ASF はアプリケーションにハードコードされた、**既知**の独自キーを使用します。つまり、ハッシュ化の安全性は低くなります。
 
 適切に使用された場合 (カスタムソルト、長いパスワード)、安全なストレージのための非常に高いセキュリティを保証します。
 
@@ -116,14 +116,14 @@ ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/Jus
 
 ### `Pbkdf2`
 
-今日の基準では弱いとされています **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** ハッシュ化の方法は、 `` `2` の EHashingMethod </code> として定義されています。 ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm. 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
+今日の基準では弱いとされています **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** ハッシュ化の方法は、 `` `2` の EHashingMethod </code> として定義されています。 ASF は `Pbkdf2` 実装を使用します。この実装では、`10000` 回の反復、`32` のハッシュ長、ソルトとしての暗号化キー、および HMAC アルゴリズムとして `SHA-256` を使用します。 結果のバイトは **[base64](https://en.wikipedia.org/wiki/Base64)** 文字列としてエンコードされます。
 
-ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです If you decide to omit it, ASF will use its own key which is **known** and hardcoded into the application, meaning hashing will be less secure.
+ASFでは、 `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**を使用してこのメソッドのsalt を指定できます。 最大限のセキュリティのために使うべきです これを省略した場合、ASF はアプリケーションにハードコードされた、**既知**の独自キーを使用します。つまり、ハッシュ化の安全性は低くなります。
 
 ---
 
 ## ハッシュの推奨事項
 
-If you'd like to use a hashing method for storing some secrets, such as `IPCPassword`, we recommend to use `SCrypt` with custom salt, as it provides a very decent security against brute-forcing attempts.
+`IPCPassword` などの機密情報を保存するためにハッシュ化方式を使用したい場合は、カスタムソルト付きの `SCrypt` を使用することをおすすめします。ブルートフォース攻撃に対して、非常に十分な安全性を提供するためです。
 
 `Pbkdf2` は互換性の理由からのみ提供されます。 主な理由は、すでにSteamプラットフォーム全体で他のユースケースのために機能している(そして必要な)実装があるからです。 を選択します。 それはまだ安全と考えられていますが、代替品(例えば `SCrypt`)に比べて弱いです。

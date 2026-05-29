@@ -2,19 +2,19 @@
 
 ASFは、 `A.B.C.D` として記述された4つの数字を持つ一般的なC#バージョン管理を使用します。 それぞれのバージョンは常に凍結されており、そこからビルドされた固定ソースコードを指します(リリースとバンドルされています)。 当社のホスティングプロバイダ(GitHub)が無期限に保存されている限り、以前に公開されたバージョンを削除するつもりはありません。 自動コピーを作らなくても安全に転がせます
 
-In general in terms of ASF versioning, we're doing our best to follow **[semver](https://semver.org)** versioning of `MAJOR.MINOR.PATCH` on the 3 least significant numbers - `B.C.D`. これらの3つの数字はASFのコードに直接関係しています。 最も重要な `` 数字は、通常ASFコードベース自体を超えるスコープでの変更を示します。 非常に頻繁にプログラムの基礎に影響を与えます
+一般的に、ASF のバージョニングについては、**[semver](https://semver.org)** の `MAJOR.MINOR.PATCH` バージョニングにできるだけ従うようにしています。これは下位 3 つの番号、つまり `B.C.D` に適用されます。 これらの3つの数字はASFのコードに直接関係しています。 最も重要な `` 数字は、通常ASFコードベース自体を超えるスコープでの変更を示します。 非常に頻繁にプログラムの基礎に影響を与えます
 
-ASF as a project is aiming to have more or less **one feature release per month**, indicated by a bump of `C` number. In order to make such release possible, we have smaller **pre-releases** dedicated to advanced users, which serve as smaller milestones of changes that are released on as-needed basis when there will be enough of changes since the last pre-release to focus on. 最終的に 最終的なプレリリースが安定して成熟していると判断された場合、 既知の重大な回帰がなく、 以前の安定したリリースと比較して修正されるべきです。 新安定版に昇格すると同時に次の月次の月次サイクルを開放する
+ASF プロジェクトとしては、おおよそ**月に 1 回の機能リリース**を目指しており、これは `C` 番号の増加で示されます。 そのようなリリースを可能にするために、上級ユーザー向けの小規模な**プレリリース**を用意しています。これは変更の小さなマイルストーンとして機能し、前回のプレリリース以降に注目すべき変更が十分にたまった時点で、必要に応じてリリースされます。 最終的に 最終的なプレリリースが安定して成熟していると判断された場合、 既知の重大な回帰がなく、 以前の安定したリリースと比較して修正されるべきです。 新安定版に昇格すると同時に次の月次の月次サイクルを開放する
 
-プレリリースが比較的安定していることを確認するために最善を尽くしています。 **プレリリースは、本番環境**で実行する場合は慎重に評価する必要があることに注意してください。 Pre-releases might have **critical bugs** and otherwise broken functionality, which is exactly why we're releasing them to begin with - so we can avoid all of that mess in our stable builds and offer reliable software.
+プレリリースが比較的安定していることを確認するために最善を尽くしています。 **プレリリースは、本番環境**で実行する場合は慎重に評価する必要があることに注意してください。 プレリリースには**重大なバグ**や壊れた機能が含まれている可能性があります。そもそもプレリリースを公開しているのは、まさに安定版ビルドでそのような混乱を避け、信頼できるソフトウェアを提供するためです。
 
 潜在的に不安定なソフトウェアを使用することから生じるリスク増加を受け入れたくない場合。 **プレリリースビルド** の使用を避け、代わりに **[最新安定](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ビルドを使用してください。 大多数のユーザーには適しています
 
 一方、 あなた自身を上級者と見なし、誰にとっても新しいリリースをテストするのを手伝いたいと思うなら - あなたはそれを試してフィードバックを提供することを歓迎しています 特に現在の安定版には存在しないバグや問題に関してはね
 
-Depending on amount of changes in the cycle, usually there will be a single `C` version bump (from previous stable), and `D` bumps for every pre-release on as-needed basis. しかし、はるかに大きなスコープで変更を導入する場合、特に変更を破ります。 サイクルは `B` または `` バンプから始まる可能性があります。このようなスイッチは、現在のリリースサイクルが通常よりも不安定になる可能性があることを示します。 慎重にテストするべきです
+サイクル内の変更量にもよりますが、通常は（前回の安定版から）`C` バージョンが 1 回上がり、各プレリリースでは必要に応じて `D` が上がります。 しかし、はるかに大きなスコープで変更を導入する場合、特に変更を破ります。 サイクルは `B` または `` バンプから始まる可能性があります。このようなスイッチは、現在のリリースサイクルが通常よりも不安定になる可能性があることを示します。 慎重にテストするべきです
 
-Keep in mind that semver changes we're making relate only to previously released stable version, we do not track versioning across pre-releases in a cycle themselves, which means that version `1.0.1.2` might have a new feature that `1.0.1.1` didn't have, as long as the previously marked stable release is from `1.0.0.X` family. 同様に、同じサイクルからの2つのプレリリースでも大きな変更が発生する可能性があります。 新しく導入された機能などの最終的な形状を決めているときは特にそうです
+私たちが行う semver 上の変更は、以前にリリースされた安定版のみを基準にしていることに注意してください。サイクル内のプレリリース同士のバージョニングは追跡していません。つまり、以前に安定版としてマークされたリリースが `1.0.0.X` 系である限り、`1.0.1.2` には `1.0.1.1` になかった新機能が含まれている場合があります。 同様に、同じサイクルからの2つのプレリリースでも大きな変更が発生する可能性があります。 新しく導入された機能などの最終的な形状を決めているときは特にそうです
 
 | バージョンバンプ | Semver | 変更の例                                                                       |
 | -------- | ------ | -------------------------------------------------------------------------- |

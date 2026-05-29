@@ -2,7 +2,7 @@
 
 このセクションには、ASFと一緒に使用するために排他的に(または主に)書かれたさまざまなサードパーティーの追加が含まれます。 ASFプラグインから、シンプルなWebアプリケーション、統合用の内部ライブラリまで、他のプラットフォーム向けの完全な機能を備えたボットで終了します。 リストに何かを追加したい場合は、DiscordまたはSteamグループでお知らせください。
 
-Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. このリストは参照のみでメンテナンスされます。 あなたが使用しようとしているサードパーティのユーティリティが安全で合法であることを常に確認する必要があります。 全てを自分の責任で使っているのです
+以下のプログラムは ASF 開発者によって保守されて**いない**ため、特にセキュリティ、安全性、Steam 利用規約への準拠に関して、**私たちはそれらのいずれについても保証しません**。 このリストは参照のみでメンテナンスされます。 あなたが使用しようとしているサードパーティのユーティリティが安全で合法であることを常に確認する必要があります。 全てを自分の責任で使っているのです
 
 ---
 
@@ -41,7 +41,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 ## 統合
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, asF統合でPythonで書かれたテレグラムボット.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, for those who want to send automated trade offers to bots on our **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** through web browser, without using `MatchActively` feature provided by ASF.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**。Web ブラウザー経由で **[ASF STM リスト](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** 上のボットへ自動取引オファーを送りたい人向けです。ASF が提供する `MatchActively` 機能は使用しません。
 - **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, asf-integrationを搭載したPythonで書かれた別の(最小)テレグラムボット.
 
 ---
@@ -74,4 +74,4 @@ Please note that below programs are **not** maintained by ASF developers and the
 
 ## もっと知りたいですか？
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. ただし、ASFプロジェクトとは無関係にタグを使用しようとすることもあることに留意してください。 通常は自己宣伝をするのでダブルチェックするのは良いアイデアです
+ASF と連携するすべてのプロジェクトには、GitHub 上の **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** トピックを使用することをおすすめします。 ただし、ASFプロジェクトとは無関係にタグを使用しようとすることもあることに留意してください。 通常は自己宣伝をするのでダブルチェックするのは良いアイデアです

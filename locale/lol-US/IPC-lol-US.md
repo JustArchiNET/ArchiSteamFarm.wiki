@@ -106,7 +106,7 @@ TEH CONFIGURASHUN FILE IZ BASD ON FOLLOWIN JSON STRUCCHUR:
 }
 ```
 
-`Endpoints` - DIS AR TEH COLLECSHUN OV ENDPOINTS, EACH ENDPOINT HAVIN ITZ OWN UNIQUE NAYM (LIEK `example-http4`) AN `Url` PROPERTY DAT SPECIFIEZ `Protocol://Host:Port` LISTENIN ADDRES. BY DEFAULT, ASF LISTENS ON IPV4 AN IPV6 HTTP ADDRESEZ, BUT WEVE ADDD HTTPS EXAMPLEZ 4 U 2 USE, IF NEEDD. You should declare only those endpoints that you need, we've included several example ones above so you can edit them easier.
+`Endpoints` - DIS AR TEH COLLECSHUN OV ENDPOINTS, EACH ENDPOINT HAVIN ITZ OWN UNIQUE NAYM (LIEK `example-http4`) AN `Url` PROPERTY DAT SPECIFIEZ `Protocol://Host:Port` LISTENIN ADDRES. BY DEFAULT, ASF LISTENS ON IPV4 AN IPV6 HTTP ADDRESEZ, BUT WEVE ADDD HTTPS EXAMPLEZ 4 U 2 USE, IF NEEDD. U SHUD DECLARE ONLY DOSE ENDPOINTS DAT U NED, WEVE INCLUDD SEVERAL EXAMPLE ONEZ ABOOV SO U CAN EDIT THEM EASIR.
 
 `Host` ACCEPTS EITHR `localhost`, FIXD IP ADDRES OV TEH INTERFACE IT SHUD LISTEN ON (IPV4/IPV6), OR `*` VALUE DAT BINDZ ASFS HTTP SERVR 2 ALL AVAILABLE INTERFACEZ. USIN OTHR VALUEZ LIEK `mydomain.com` OR `192.168.0.*` ACTS TEH SAME AS `*`, THAR IZ NO IP FILTERIN IMPLEMENTD, THEREFORE BE EXTREMELY CAREFUL WHEN U USE `Host` VALUEZ DAT ALLOW REMOTE ACCES. DOIN SO WILL ENABLE ACCES 2 ASFS IPC INTERFACE FRUM OTHR MACHINEZ, WHICH CUD POSE SECURITY RISK. WE STRONGLY RECOMMEND 2 USE `IPCPassword` (AN PREFERABLY UR OWN FIREWALL 2) **AT MINIMUM** IN DIS CASE.
 
@@ -160,9 +160,9 @@ IF U DO NOT REQUIRE ACCES FRUM ALL SOURCEZ, BUT 4 EXAMPLE UR LAN ONLY, DEN IZ MU
 
 ---
 
-### Using unix socket instead of TCP
+### USIN UNIX SOCKET INSTEAD OV TCP
 
-Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt the path to your requirements.
+UNIX SOCKETS R SUPPORTD ON NON-WINDOWS PLATFORMS. TEH BELOW WILL WERK OUT OV TEH BOX IF URE USIN R **[systemd SERVICE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-US#systemd-service-4-linux)** UNDR `asf` USR. OTHERWIZE, ADAPT TEH PATH 2 UR REQUIREMENTS.
 
 ```json
 {
@@ -176,7 +176,7 @@ Unix sockets are supported on non-windows platforms. The below will work out of 
 }
 ```
 
-ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation. If by any chance this is unwanted, we recommend to modify permission of the socket's underlying folder instead, e.g. by using `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
+ASF HAS CUSTOM LOGIC DAT WILL AUTOMATICALLY `chmod` TEH UNIX SOCKET 2 `0666` UPON CREASHUN. IF BY ANY CHANCE DIS AR TEH UNWANTD, WE RECOMMEND 2 MODIFY PERMISHUN OV TEH SOCKETS UNDERLYIN FOLDR INSTEAD, E.G. BY USIN `RuntimeDirectoryMode=0700`> IN **[systemd OVERRIDE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-US#overridin-part-ov-teh-service-unit)** UNDR `[Service]`.
 
 ---
 
@@ -231,7 +231,7 @@ YEZ, WE RECOMMEND 2 USE REVERSE PROXY 4 DAT. DIS WAI U CAN ACCES UR WEB SERVR IN
 
 **YEZ**, R IPC IZ FULLY COMPATIBLE WIF SUCH SETUP, SO URE FREE 2 HOST IT ALSO IN FRUNT OV UR OWN TOOLS 4 EXTRA SECURITY AN COMPATIBILITY, IF UD LIEK 2. IN GENERAL ASFS KESTREL HTTP SERVR IZ VRY SECURE AN POSESSEZ NO RISK WHEN BEAN CONNECTD DIRECTLY 2 TEH INTERNET, BUT PUTTIN IT BEHIND REVERSE-PROXY SUCH AS APACHE OR NGINX CUD PROVIDE EXTRA FUNCSHUNALITY DAT WOULDNT BE POSIBLE 2 ACHIEVE OTHERWIZE, SUCH AS SECURIN ASFS INTERFACE WIF  **[BASIC AUTH](https://en.wikipedia.org/wiki/Basic_access_authentication)**.
 
-EXAMPLE NGINX CONFIGURASHUN CAN BE FINDZ BELOW. We've included full, complete, yet minimalistic definition. PLZ REFR 2 **[NGINX DOCUMENTASHUN](https://nginx.org/en/docs)** IF U NED FURTHR EXPLANASHUN.
+EXAMPLE NGINX CONFIGURASHUN CAN BE FINDZ BELOW. WEVE INCLUDD FULL, COMPLETE, YET MINIMALISTIC DEFINISHUN. PLZ REFR 2 **[NGINX DOCUMENTASHUN](https://nginx.org/en/docs)** IF U NED FURTHR EXPLANASHUN.
 
 ```nginx
 map $http_upgrade $connection_upgrade {

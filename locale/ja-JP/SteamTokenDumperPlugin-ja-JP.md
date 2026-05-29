@@ -1,6 +1,6 @@
 # Steam Token出力プラグイン
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. 送信されたデータには潜在的に機密情報は含まれず、上記の説明に記載されているように、セキュリティ/プライバシーリスクはありません。
+`SteamTokenDumperPlugin` は、私たちが開発した公式 ASF **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**です。このプラグインを使用すると、あなたの Steam アカウントがアクセスできるパッケージトークン、アプリトークン、Depot キーを共有することで、**[SteamDB](https://steamdb.info)** プロジェクトに貢献できます。 収集されるデータの詳細と、SteamDB がそれを必要とする理由については、SteamDB の **[Token Dumper](https://steamdb.info/tokendumper)** ページで確認できます。 送信されたデータには潜在的に機密情報は含まれず、上記の説明に記載されているように、セキュリティ/プライバシーリスクはありません。
 
 ---
 
@@ -30,7 +30,7 @@ ASFプログラムの起動時に、プラグインは標準のASFロギング�
 
 ## データ
 
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. 発表された貢献者は、継続的なヘルプのためにSteamDBからいくつかの追加の特典を受け取る可能性があります(e. をクリックします。寄付者はウェブサイト上でランク付けされていますが、それは完全にSteamDBの裁量次第です。
+ASF はリクエストに貢献者の `steamID` を含めます。これは、ASF で設定した `SteamOwnerID` として判定されます。設定していない場合は、最も多くのライセンスを所有しているボットの Steam ID が使用されます。 発表された貢献者は、継続的なヘルプのためにSteamDBからいくつかの追加の特典を受け取る可能性があります(e. をクリックします。寄付者はウェブサイト上でランク付けされていますが、それは完全にSteamDBの裁量次第です。
 
 いずれにせよ、SteamDBのスタッフはあなたの助けを事前に感謝したいと思います。 送信されたデータにより、SteamDBを操作し、特にパッケージに関する情報を追跡することができます。 アプリやデポがあれば助けが必要になります
 
@@ -90,7 +90,7 @@ STDプラグインには、 `std [Bots]`が追加されています。 これに
 
 ### `SkipAutoGrantPackages`
 
-`bool` type, デフォルト値 `true`. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` の支払い方法は、 **[Steamworks](https://partner.steamgames.com)** が開発者アカウントにパッケージを自動的に付与するために使用します。 While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` type, デフォルト値 `true`. このプロパティは `SecretPackageIDs` と非常によく似た動作をします。有効にすると、`EPaymentMethod` が `AutoGrant` のパッケージは、以下で説明する解決処理中にスキップされます。 `AutoGrant` の支払い方法は、 **[Steamworks](https://partner.steamgames.com)** が開発者アカウントにパッケージを自動的に付与するために使用します。 これは他の `Secret` オプションほど明示的ではないため、何かを保証するものではありません（`AutoGrant` 以外にも、送信したくないパッケージがある可能性があるためです）。それでも、すべてではないとしても、大半の secret パッケージをスキップするには十分なはずです。 このオプションはデフォルトで有効です。実際に `AutoGrant` パッケージへアクセスできる人が、それらを一般公開に漏らしたいと思うことはほとんどないため、`false` の値を使用する状況はかなり限られます。
 
 ---
 
@@ -111,8 +111,8 @@ web+graphie:/ka-perseus-graphie.s3.amazonaws.com/ja-perseus-graphie.s3.amazonaws
 
 私たちのプラグインには、スキップされた項目を考慮する 2 つのルーチンが含まれています - 解決ルーチンと提出ルーチン。
 
-resolve ルーチンは上記のツリーを解決する責任があります。 事前にパッケージ/アプリ/デポをブラックリストに載せることで、 ブラックリストに登録されているブランチ/リーフの代わりに、残りの部分を指定することなく、効果的にツリーをカットします。 In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. ただし、プラグインがすでにツリーを解決している場合、効果的には与えられた項目が更新されないようにすることに注意してください。 新しいアプリが追加されました)、既に解決された既存のアイテムについてプラグインを「忘れる」ことはありません(e. を選択します。 If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+resolve ルーチンは上記のツリーを解決する責任があります。 事前にパッケージ/アプリ/デポをブラックリストに載せることで、 ブラックリストに登録されているブランチ/リーフの代わりに、残りの部分を指定することなく、効果的にツリーをカットします。 上記の例で、`124923` パッケージが `SecretPackageIDs` または `SkipAutoGrantPackages` によって無視され、それが `292030` appID にリンクしている唯一の所有パッケージだった場合、appID `292030` も解決されません。また定義上、`292031` および `378648` Depot にリンクしている解決済みアプリが他に存在しない場合、それらも解決されません。 ただし、プラグインがすでにツリーを解決している場合、効果的には与えられた項目が更新されないようにすることに注意してください。 新しいアプリが追加されました)、既に解決された既存のアイテムについてプラグインを「忘れる」ことはありません(e. を選択します。 スキップ系のオプションを有効にしたばかりで、ASF がすでに解決済みのツリーをたどらないようにしたい場合は、プラグインがキャッシュを保持している `config/SteamTokenDumper.cache` ファイルを一度削除することを検討してください。
 
 提出ルーチンは、(上記の resolve ルーチンによって)すでに解決されたアイテムのパッケージトークン、アプリトークン、デポキーを送信する責任があります。 ここでは、ブラックリストは、プラグインがすでに情報を解決している場合でも、即時の効果があります。 ブラックリストに登録されている場合、解決されているかどうかに関わらず、提出ルーチンはSteamDBに送信しません。 しかし、私たちはもうこの時点で木について話していないことを覚えておいてください。 このアプリの情報がこのパッケージから来ているかどうかは分かりませんが ブラックリストに載っているアイテムの情報は他との関係を問わず省略されます
 
-For majority of the developers and publishers, it should be enough to keep `SkipAutoGrantPackages` enabled, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. 確認したい場合は、それに加えて、 `SecretAppID`を使用することもできます。 ブラックリストに登録していないライセンスがあっても、アプリの解決を飛ばします。 特定の値がない限り、 `SecretDepotID` を使用する必要はありません。 特定の必要性 (パッケージやアプリに関する情報を送信中に特定のデポのみをスキップするなど) さらに別の層を追加してトリプルセーフにしたい場合にも。
+ほとんどの開発者やパブリッシャーにとっては、`SkipAutoGrantPackages` を有効にしておくだけで十分なはずです。必要に応じて `SecretPackageIDs` のみを併用して強化できます。これにより、ツリーを開始分岐の時点で効果的に切り落とし、同じアプリにリンクしている他のパッケージが存在しない限り、その先に含まれるアプリや Depot が送信されないことを保証できます。 確認したい場合は、それに加えて、 `SecretAppID`を使用することもできます。 ブラックリストに登録していないライセンスがあっても、アプリの解決を飛ばします。 特定の値がない限り、 `SecretDepotID` を使用する必要はありません。 特定の必要性 (パッケージやアプリに関する情報を送信中に特定のデポのみをスキップするなど) さらに別の層を追加してトリプルセーフにしたい場合にも。

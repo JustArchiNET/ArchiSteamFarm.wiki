@@ -4,7 +4,7 @@
 
 ## Steam
 
-ASF communicates with Steam network (**[CM servers](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**), as well as **[Steam API](https://steamcommunity.com/dev)**, **[Steam store](https://store.steampowered.com)** and **[Steam community](https://steamcommunity.com)**.
+ASF は Steam ネットワーク（**[CM サーバー](https://api.steampowered.com/ISteamDirectory/GetCMList/v1?cellid=0)**）のほか、**[Steam API](https://steamcommunity.com/dev)**、**[Steam ストア](https://store.steampowered.com)**、**[Steam コミュニティ](https://steamcommunity.com)** と通信します。
 
 上記の通信を無効にすることはできません。 ASFは基本的な機能を提供するための基盤となっています。 上記の操作に慣れていない場合は、ASFの使用を控える必要があります。
 
@@ -16,15 +16,15 @@ ASFは私たちの **[Steamグループ](https://steamcommunity.com/groups/archi
 
 ## GitHub
 
-ASF communicates with **[GitHub's API](https://api.github.com)** in order to fetch **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** for the update functionality. This is done as part of auto-updates (if you've kept **[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** enabled), as well as `update` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** プロパティ - それを `None` に設定すると、アップデート機能全体が無効になります この点に関してGitHub通信を含む。
+ASF は **[GitHub API](https://api.github.com)** と通信し、更新機能のために **[ASF リリース](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** を取得します。 これは自動更新の一部として行われます（**[`UpdatePeriod`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updateperiod)** を有効にしたままにしている場合）。また、`update` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** でも行われます。 **[`UpdateChannel`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#updatechannel)** プロパティ - それを `None` に設定すると、アップデート機能全体が無効になります この点に関してGitHub通信を含む。
 
 ## ASFのサーバー
 
 ASFは、より高度な機能のために、私たち自身のサーバー **[](https://asf.justarchi.net)** と通信します。 特に、以下が含まれます。
 - すべてのダウンロードされたビルドが正当であることを確認するために、GitHubからダウンロードされたASFビルドのチェックサムを私たち自身の独立したデータベースに対して検証する (マルウェアのない) MITM 攻撃またはその他の改ざん)
 - `FilterBadBots` グローバル設定を有効にしている場合は、フィルタリング用の不正なボットのリストを取得しています。
-- Announcing your bot in **[our listing](https://asf.justarchi.net/STM)** if you've enabled `SteamTradeMatcher` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
-- Downloading currently available bots to trade from **[our listing](https://asf.justarchi.net/STM)** if you've enabled `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** and meet other criteria
+- **[私たちのリスト](https://asf.justarchi.net/STM)** であなたのボットを告知します。これは、`SteamTradeMatcher` を **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** で有効にしており、その他の条件も満たしている場合に行われます
+- 取引可能な現在利用可能なボットを **[私たちのリスト](https://asf.justarchi.net/STM)** からダウンロードします。これは、`MatchActively` を **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** で有効にしており、その他の条件も満たしている場合に行われます
 
 セキュリティ対策として、ASFビルドのチェックサム検証を無効にすることはできません。 ただし、上記のGitHubセクションで説明されているように、これを避けたい場合は、自動更新を完全に無効にすることができます。
 

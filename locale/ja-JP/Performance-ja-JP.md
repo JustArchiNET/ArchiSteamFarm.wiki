@@ -6,23 +6,23 @@ ASFの主な目的は、可能な限り効果的に栽培することです。 A
 
 ---
 
-しばらく前に、Valveはカードドロップのアルゴリズムを変更しました。 From that point onwards, we can categorize steam accounts by two categories: those **with** card drops restricted, and those **without**. 唯一の違いは、カードドロップが制限されているアカウントでは、少なくとも `X` 時間ゲームをプレイするまで、特定のゲームからカードを取得できないという事実です。 It seems that older accounts that never asked for refund have **unrestricted card drops**, while new accounts and those who did ask for refund have **restricted card drops**. ただし、これはあくまで理論であり、原則とすべきではない。 That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
+しばらく前に、Valveはカードドロップのアルゴリズムを変更しました。 その時点以降、Steam アカウントは 2 つのカテゴリに分類できます。カードドロップが制限されている**もの**と、制限されていない**もの**です。 唯一の違いは、カードドロップが制限されているアカウントでは、少なくとも `X` 時間ゲームをプレイするまで、特定のゲームからカードを取得できないという事実です。 返金を申請したことがない古いアカウントでは**カードドロップが制限されていない**一方で、新しいアカウントや返金を申請したことがあるアカウントでは**カードドロップが制限されている**ようです。 ただし、これはあくまで理論であり、原則とすべきではない。 そのため、**明確な答えはありません**。ASF は、あなたのアカウントにどちらのケースが適しているかを**あなた**が伝えることに依存しています。
 
 ---
 
 ASFには現在、2つの農業アルゴリズムが含まれています:
 
-**`Simple`** アルゴリズムは、無制限のカードドロップのアカウントに最適です。 これは、ASFが使用する主要なアルゴリズムです。 Botは農場にゲームを見つけて、すべてのカードがドロップされるまで1つずつ農場を耕します。 これは、1つ以上のゲームを作るときにカードがゼロに近く、完全に効果がないためです。
+**`Simple`** アルゴリズムは、無制限のカードドロップのアカウントに最適です。 これは、ASFが使用する主要なアルゴリズムです。 ボットはファーミング対象のゲームを見つけ、すべてのカードがドロップするまで 1 つずつファーミングします。 これは、1つ以上のゲームを作るときにカードがゼロに近く、完全に効果がないためです。
 
-**`Complex`** は、制限された口座が利益を最大化できるようにするために実装された新しいアルゴリズムです。 ASF will firstly use standard **`Simple`** algorithm on all games that passed `HoursUntilCardDrops` hours of playtime, then, if no games with >= `HoursUntilCardDrops` hours are left, it will farm all games (up to `32` limit) with < `HoursUntilCardDrops` hours left simultaneously, until any of them hits `HoursUntilCardDrops` hours mark, then ASF will continue the loop from beginning (use **`Simple`** on that game, return to simultaneous on < `HoursUntilCardDrops` and so on). 私たちは、この場合、私たちが最初に適切な値にファームする必要があるゲームの時間をバンプに複数のゲーム農業を使用することができます. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
+**`Complex`** は、制限された口座が利益を最大化できるようにするために実装された新しいアルゴリズムです。 ASF はまず、標準の **`Simple`** アルゴリズムを、プレイ時間が `HoursUntilCardDrops` 時間を超えたすべてのゲームに対して使用します。その後、プレイ時間が >= `HoursUntilCardDrops` 時間のゲームが残っていない場合、残り時間が < `HoursUntilCardDrops` 時間のすべてのゲームを、いずれかが `HoursUntilCardDrops` 時間に到達するまで同時にファーミングします（上限は `32` 個）。その後、ASF は最初からループを続行します（そのゲームに対して **`Simple`** を使用し、< `HoursUntilCardDrops` の同時ファーミングに戻る、という流れです）。 私たちは、この場合、私たちが最初に適切な値にファームする必要があるゲームの時間をバンプに複数のゲーム農業を使用することができます. ファーミング時間中は、ASF はカードをファーミング**しない**ことに注意してください。そのため、その期間中はカードドロップの確認も行いません（理由は上記のとおりです）。
 
-現在、ASFは純粋に `HoursUntilCarddrops` config property (これは **you** に基づいて養殖カードアルゴリズムを選択しています)。 If `HoursUntilCardDrops` is set to `0`, **`Simple`** algorithm will be used, otherwise, **`Complex`** algorithm will be used instead - configured to bump playtime in all games to given amount of hours before farming them for card drops.
+現在、ASFは純粋に `HoursUntilCarddrops` config property (これは **you** に基づいて養殖カードアルゴリズムを選択しています)。 `HoursUntilCardDrops` が `0` に設定されている場合は、**`Simple`** アルゴリズムが使用されます。それ以外の場合は、代わりに **`Complex`** アルゴリズムが使用されます。これは、カードドロップ目的でファーミングする前に、すべてのゲームのプレイ時間を指定された時間まで増やすように設定されます。
 
 ---
 
 ### **** の方が良いアルゴリズムは明らかではありません。
 
-これが、カード養殖アルゴリズムを選択しない理由の1つです。代わりに、アカウントがドロップを制限しているかどうかをASFに伝えます。 If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. On the other hand, if your account has card drops restricted, **`Complex`** algorithm will be better for you, as there's no point in farming solo if game didn't reach `HoursUntilCardDrops` hours yet - so we'll farm **playtime** first, **then** cards in solo mode.
+これが、カード養殖アルゴリズムを選択しない理由の1つです。代わりに、アカウントがドロップを制限しているかどうかをASFに伝えます。 アカウントのドロップが制限されていない場合、そのアカウントでは **`Simple`** アルゴリズムの方が**よりうまく機能します**。すべてのゲームを `X` 時間まで引き上げるために時間を無駄にせずに済むためです。複数のゲームをファーミングしている間、カードのドロップ率はほぼ 0% です。 一方、アカウントのカードドロップが制限されている場合は、**`Complex`** アルゴリズムの方が適しています。ゲームがまだ `HoursUntilCardDrops` 時間に達していないなら、単独でファーミングしても意味がないためです。そのため、まず**プレイ時間**をファーミングし、**その後**単独モードでカードをファーミングします。
 
 盲目的に `HoursUntilCarddrops` を設定しないでください。 結果を比較して得られたデータに基づいて どちらの方がいいか決めてください 最小限の労力を費やした場合、ASFがあなたのアカウントの可能な限り最大限の効率で動作していることを確認します。 今あなたがこのwikiページを読んでいることを考えると 皆のために働く解決策があれば、あなたは選択肢を与えられない- ASFはそれ自身を決定する。
 
@@ -30,15 +30,15 @@ ASFには現在、2つの農業アルゴリズムが含まれています:
 
 ### アカウントが制限されているかどうかを確認するための最善の方法は何ですか?
 
-Make sure you have some games with **no playtime recorded** to farm, preferably 5+, and run ASF with `HoursUntilCardDrops` of `0`. あなたがより正確な結果を得るために農業期間中に何も再生しなかった場合、それは良いアイデアです(夜の間にASFを実行するのが最善です)。 ASFはこれらの5つのゲームをファームし、その後、結果をチェックアウトしてください。
+ファーミング対象として、**プレイ時間が記録されていない**ゲームをいくつか、できれば 5 個以上用意し、`HoursUntilCardDrops` を `0` にして ASF を実行してください。 あなたがより正確な結果を得るために農業期間中に何も再生しなかった場合、それは良いアイデアです(夜の間にASFを実行するのが最善です)。 ASFはこれらの5つのゲームをファームし、その後、結果をチェックアウトしてください。
 
-ASFは、特定のゲームのカードがドロップされたときに明確に述べています。 あなたはASFによって達成された最速のカードドロップに興味があります。 たとえば、アカウントが制限されていない場合、農業を始めてから約30分後に最初のカードドロップが発生するはずです。 If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
+ASFは、特定のゲームのカードがドロップされたときに明確に述べています。 あなたはASFによって達成された最速のカードドロップに興味があります。 たとえば、アカウントが制限されていない場合、農業を始めてから約30分後に最初のカードドロップが発生するはずです。 最初の 30 分間でカードをドロップしたゲームが**少なくとも 1 つ**見つかった場合、それはアカウントが制限されて**いない**ことを示す指標であり、`HoursUntilCardDrops` には `0` を使用するべきです。
 
-On the other hand, if you notice that **every** game is taking at least `X` amount of hours before it drops its first card, then this is an indicator to you what you should set `HoursUntilCardDrops` to. Majority (if not all) of restricted users require at least `3` hours of playtime for cards to drop, and this is also the default value for `HoursUntilCardDrops` setting.
+一方、**すべて**のゲームで、最初のカードがドロップするまでに少なくとも `X` 時間かかっていることが分かった場合、それが `HoursUntilCardDrops` に設定すべき値の目安になります。 制限付きユーザーの大多数（すべてではないとしても）は、カードがドロップするまでに少なくとも `3` 時間のプレイ時間を必要とします。また、これは `HoursUntilCardDrops` 設定のデフォルト値でもあります。
 
-ゲームは異なるドロップレートを持つことができることを覚えておいてください これがあなたの理論が **少なくとも** 3ゲームで正しいかどうかをテストする理由です。 好ましくは、偶然の一致によって誤った結果に遭遇していないことを確認するために5+。 A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
+ゲームは異なるドロップレートを持つことができることを覚えておいてください これがあなたの理論が **少なくとも** 3ゲームで正しいかどうかをテストする理由です。 好ましくは、偶然の一致によって誤った結果に遭遇していないことを確認するために5+。 1 つのゲームで 1 時間未満にカードがドロップした場合、そのアカウントが制限されて**いない**ことの確認になり、`HoursUntilCardDrops` に `0` を使用できます。一方で、アカウントが制限されて**いる**ことを確認するには、一定の時間に達するまでカードをドロップしないゲームが少なくとも複数必要です。
 
-It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2`, and this is why ASF had a single `CardDropsRestricted` property that allowed to switch between those two values. With recent changes we noticed that not only majority of users require `3` hours in place of previous `2` now, but also that `HoursUntilCardDrops` is now dynamic and can hit any value on per-account basis.
+過去には `HoursUntilCardDrops` が `0` または `2` のみだったことに注意してください。そのため ASF には、この 2 つの値を切り替えるための `CardDropsRestricted` プロパティが 1 つだけありました。 最近の変更により、現在では大多数のユーザーが以前の `2` 時間ではなく `3` 時間を必要とするだけでなく、`HoursUntilCardDrops` が動的になり、アカウントごとに任意の値になり得ることも分かりました。
 
 最終的には、もちろん、決定はあなた次第です。
 
@@ -46,7 +46,7 @@ It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2
 
 ---
 
-By default, ASF assumes that `HoursUntilCardDrops` is `3`, as the negative effect of setting this to `3` when it should be less is smaller than done the other way. This is because, in the worst possible case, we'll waste `3` hours of farming per `32` games, compared to wasting `3` hours of farming per every single game if `HoursUntilCardDrops` was set to `0` by default. ただし、最大限の効率のためにアカウントと一致するようにこの変数を調整する必要があります。 これは潜在的な欠点と大多数のユーザーに基づいた盲目の推測にすぎないため(デフォルトでは「より悪」を選択しようとしています)。
+デフォルトでは、ASF は `HoursUntilCardDrops` が `3` であると想定します。本来はもっと小さい値であるべき場合に `3` を設定する悪影響の方が、その逆の場合よりも小さいためです。 これは、最悪の場合でも、`32` 個のゲームごとに `3` 時間のファーミングを無駄にするだけで済むためです。これに対して、`HoursUntilCardDrops` がデフォルトで `0` に設定されていた場合は、ゲーム 1 本ごとに `3` 時間のファーミングを無駄にすることになります。 ただし、最大限の効率のためにアカウントと一致するようにこの変数を調整する必要があります。 これは潜在的な欠点と大多数のユーザーに基づいた盲目の推測にすぎないため(デフォルトでは「より悪」を選択しようとしています)。
 
 現時点では、上記の2つのアルゴリズムは、現在考えられるすべてのアカウントシナリオに十分です。 できるだけ効果的に養殖するために他の養殖を追加する予定はありません
 
@@ -60,17 +60,17 @@ Cards drop algorithm doesn't always work the way it should, and it entreally pos
 
 このセクションは、主にASFが **X**を行わない理由を疑問に思っている人のためのものです。 例えばゲームをより早く農場に切り替えるとか
 
-What is a **Steam glitch** - a specific action triggering **undefined** behaviour, which is **not intended, undocumented, and considered as a logic flaw**. **は定義**によって信頼性が低く、クリーンなテスト環境では確実に再現できないことを意味します。 したがって、故に、グリッチが起こったときに推測されるハックに頼らずにコード化され、それと戦う方法/それを乱用します。 通常は、開発者がロジックの欠陥を修正するまで一時的ですが、いくつかの不具合は非常に長い期間気付かれない可能性があります。
+**Steam グリッチ**とは何か - 特定の操作によって**未定義**の動作が引き起こされることを指します。これは**意図されたものではなく、文書化もされておらず、ロジック上の欠陥と見なされます**。 **は定義**によって信頼性が低く、クリーンなテスト環境では確実に再現できないことを意味します。 したがって、故に、グリッチが起こったときに推測されるハックに頼らずにコード化され、それと戦う方法/それを乱用します。 通常は、開発者がロジックの欠陥を修正するまで一時的ですが、いくつかの不具合は非常に長い期間気付かれない可能性があります。
 
 **Steamの不具合** の良い例は、ゲームが閉じられているときにカードをドロップするという珍しい状況ではありません。 マスターのゲームスキップ機能である程度乱用されることがあります
 
 - **未定義の動作** - グリッチをトリガーしたときに 0 または 1 枚のカードがドロップされているかどうかを判断できません。
 - **** - 単一のリクエストを送信するときに同じ動作をしない過去の経験とSteamネットワークの動作に基づいて意図されていません。
-- **Undocumented** - it's clearly documented on Steam website how cards are being obtained, and **in every single place** it's clearly stated that it's obtained through **playing**, NOT closing games, getting achievements, games switching or launching 32 games concurrently.
-- **Considered as a logic flaw** - closing game(s) or switching them should have no outcome on cards being dropped which are clearly stated to be obtained through **gaining playtime**.
-- **Unreliable by definition, can't be reproduced reliably** - it doesn't work for everybody, and even if it did work for you once, it could no longer work for the second time.
+- **文書化されていない** - カードがどのように入手されるかは Steam の Web サイトに明確に記載されており、**どの場所でも例外なく**、カードはゲームを**プレイ**することで入手されると明記されています。ゲームを終了すること、実績を解除すること、ゲームを切り替えること、または 32 個のゲームを同時に起動することではありません。
+- **ロジック上の欠陥と見なされる** - カードは**プレイ時間を増やす**ことで入手されると明確に記載されているため、ゲームを終了したり切り替えたりすること（複数のゲームを含む）が、カードのドロップに影響するべきではありません。
+- **定義上信頼できず、安定して再現することもできない** - すべての人に機能するわけではなく、たとえ一度は機能したとしても、二度目にはもう機能しない可能性があります。
 
-Now once we realized what Steam glitch is, and the fact that cards being dropped when game gets closed **is** one, we can move on to the second point - **ASF is not abusing Steam network in any way by definition, and it's doing its best to comply with Steam ToS, its protocols and what is generally accepted**. 一定のゲーム開始/終了リクエストでスチームネットワークをスパムすることは、 **[DoS攻撃](https://en.wikipedia.org/wiki/Denial-of-service_attack)** と **が [Steam オンライン行動](https://store.steampowered.com/online_conduct/?l=english)** に直接違反していると見なすことができます。
+ここまでで Steam グリッチとは何か、そしてゲームを終了したときにカードがドロップすることがその一例で**ある**と分かったので、次の点に進めます。つまり、**ASF は定義上、いかなる形でも Steam ネットワークを悪用しておらず、Steam 利用規約、そのプロトコル、および一般的に受け入れられているものに従うよう最善を尽くしています**。 一定のゲーム開始/終了リクエストでスチームネットワークをスパムすることは、 **[DoS攻撃](https://en.wikipedia.org/wiki/Denial-of-service_attack)** と **が [Steam オンライン行動](https://store.steampowered.com/online_conduct/?l=english)** に直接違反していると見なすことができます。
 
 > Steam加入者として、以下の行動規範に従うことに同意するものとします。
 > 
@@ -80,6 +80,6 @@ Now once we realized what Steam glitch is, and the fact that cards being dropped
 
 他のプログラム(IMなど)でSteamの不具合を引き起こせるかどうかは関係ありません。 また、あなたが私たちに同意し、DoS攻撃などの行動を考慮するかどうかに関係ありません。 あるいはそうではない - これを判断するのはバルブ次第ですが、Steamネットワークリクエストを過剰に行うことで意図しない行為を悪用/悪用すると考える場合。 バルブも同じような見方をしていると確信できます
 
-ASF is **never** going to take advantage of Steam exploits, abuses, hacks or any other activity that we see as **illegal or unwanted** according to Steam ToS, Steam Online Conduct or any other trusted source that could indicate that ASF activity is unwanted by Steam network, as stated in **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** section.
+ASF は**決して**、Steam の exploit、悪用、ハック、その他いかなる活動も利用しません。対象となるのは、Steam 利用規約、Steam オンライン行動規範、または ASF の活動が Steam ネットワークに望まれていないことを示し得るその他の信頼できる情報源に照らして、私たちが**違法または望ましくない**と見なすものです。これは **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** セクションで述べているとおりです。
 
 あなたはいつもより速く数セントのカードを農業のためにあなたのスチームアカウントを危険にさらすためにすべてのコストでしたい場合。 悲しいことにASFは自動モードではこのようなものを提供しません `` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** はまだありますが、Steamネットワークの相互作用の観点から望むことを行うためのツールとして使用できます。 スチームグリッチを利用し、あなた自身の利益のためにそれらを悪用することはお勧めしません - ASFだけでなく。 他のどんな道具でも同様です しかし、最終的にはあなたのアカウントです。 あなたがそれで何をしたいのかを選択してください - 私たちがあなたに警告したことに留意してください。
