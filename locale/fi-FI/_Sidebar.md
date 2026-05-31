@@ -10,48 +10,48 @@
 
 ## 👨‍🏫 Perusasiat
 
-* **[🏡 Koti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[💬 UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
+* **[🏡 Koti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-fi-FI)**
+* **[💬 UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-fi-FI)**
 * **[⚙️ Käytön aloittaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(aloita tästä)**
 
 
 ## 👨‍🎓️ Pääasiat
 
-* **[👥 Pelien lunastaminen taustalla](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 Komennot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️ Yhteensopivuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🔧 Asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Hallinta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Suorituskyky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡Etä kommunikaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Steamin Perhejako](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Vaihtaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[👥 Pelien lunastaminen taustalla](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-fi-FI)**
+* **[📢 Komennot](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-fi-FI)**
+* **[🛠️ Yhteensopivuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-fi-FI)**
+* **[🔧 Asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-fi-FI)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-fi-FI)**
+* **[📋 Hallinta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-fi-FI)**
+* **[⏱️ Suorituskyky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-fi-FI)**
+* **[📡Etä kommunikaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-fi-FI)**
+* **[👪 Steamin Perhejako](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-fi-FI)**
+* **[🔄 Vaihtaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-fi-FI)**
 
 
 ## 🧙 Lisäasetukset
 
-* **[Komentorivin argumentit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
-* **[🚧 Deprekaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
-* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 Laajennettu UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
-* **[🚀 Korkean suorituskyvyn asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
-* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Lokalisointi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Lokiin kirjaus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾Alhaisen muistilla valmistaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
-* **[🔌 Laajennukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 Turvallisuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[⬆️ SteamTokenDumperPlugin -laajennus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 Kolmannes osapuoli](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 Kaksivaiheinen tunnistautuminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[Komentorivin argumentit](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-fi-FI)**
+* **[🚧 Deprekaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-fi-FI)**
+* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-fi-FI)**
+* **[🤔 Laajennettu UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-fi-FI)**
+* **[🚀 Korkean suorituskyvyn asetukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-fi-FI)**
+* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-fi-FI)**
+* **[🌐 Lokalisointi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-fi-FI)**
+* **[📝 Lokiin kirjaus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-fi-FI)**
+* **[💾Alhaisen muistilla valmistaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-fi-FI)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-fi-FI)**
+* **[🔌 Laajennukset](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-fi-FI)**
+* **[🔐 Turvallisuus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-fi-FI)**
+* **[⬆️ SteamTokenDumperPlugin -laajennus](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-fi-FI)**
+* **[📦 Kolmannes osapuoli](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-fi-FI)**
+* **[📵 Kaksivaiheinen tunnistautuminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-fi-FI)**
 
 
 ## 👷 Kehittäjille
 
-* **[🏗️ Kompilaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🏗️ Kompilaatio](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-fi-FI)**
 * **[🤝 Osallistumisohjeet](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ Lisenssi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Lisäosien kehittäminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
-* **[🏭 Julkaisukierto](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
+* **[⚖️ Lisenssi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-fi-FI)**
+* **[🥷 Lisäosien kehittäminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-fi-FI)**
+* **[🏭 Julkaisukierto](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-fi-FI)**

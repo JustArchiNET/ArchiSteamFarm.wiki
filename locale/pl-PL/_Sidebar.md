@@ -21,12 +21,12 @@
 * **[📢 Komendy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-pl-PL)**
 * **[🛠️ Kompatybilność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-pl-PL)**
 * **[🔧 Konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-pl-PL)**
-* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Zarządzanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 Zdalne połączenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Udostępnianie gier Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-pl-PL)**
+* **[📋 Zarządzanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-pl-PL)**
+* **[⏱️ Wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-pl-PL)**
+* **[📡 Zdalne połączenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-pl-PL)**
+* **[👪 Udostępnianie gier Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-pl-PL)**
+* **[🔄 Handel](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-pl-PL)**
 
 
 ## 🧙 Zaawansowane
@@ -37,15 +37,15 @@
 * **[🤔 Rozszerzone FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-pl-PL)**
 * **[🚀 Konfiguracja pod zwiększoną wydajność](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-pl-PL)**
 * **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-pl-PL)**
-* **[🌐 Tłumaczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Logowanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 Konfiguracja pod zmniejszone zużycie pamięci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[:man_detective_średnie_skin_tone: Dodatek Monitorujący](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
-* **[🔌 Wtyczki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 Zabezpieczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 Zasoby zewnętrzne](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 Weryfikacja dwu-etapowa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[🌐 Tłumaczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-pl-PL)**
+* **[📝 Logowanie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-pl-PL)**
+* **[💾 Konfiguracja pod zmniejszone zużycie pamięci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-pl-PL)**
+* **[:man_detective_średnie_skin_tone: Dodatek Monitorujący](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-pl-PL)**
+* **[🔌 Wtyczki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-pl-PL)**
+* **[🔐 Zabezpieczenia](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-pl-PL)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-pl-PL)**
+* **[📦 Zasoby zewnętrzne](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-pl-PL)**
+* **[📵 Weryfikacja dwu-etapowa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-pl-PL)**
 
 
 ## 👷 Deweloperzy
@@ -53,5 +53,5 @@
 * **[🏗️ Kompilacja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-pl-PL)**
 * **[🤝 Zasady współpracy](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ Licencja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-pl-PL)**
-* **[🥷 Rozwój wtyczek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 Rozwój wtyczek](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-pl-PL)**
 * **[🏭 Cykl wydań](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-pl-PL)**

@@ -10,48 +10,48 @@
 
 ## Základní informace
 
-* **[🏡 Domovská stránka](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[💬 Často kladené otázky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
+* **[🏡 Domovská stránka](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-cs-CZ)**
+* **[💬 Často kladené otázky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-cs-CZ)**
 * **[⚙️ Nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(začněte zde)**
 
 
 ## Hlavní
 
-* **[👥 Aktivace her v pozadí](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 Příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️ Kompatibilita](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🔧 Konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Správa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 Vzdálená komunikace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Rodinné sdílení na Steamu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[Trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[👥 Aktivace her v pozadí](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-cs-CZ)**
+* **[📢 Příkazy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-cs-CZ)**
+* **[🛠️ Kompatibilita](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-cs-CZ)**
+* **[🔧 Konfigurace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-cs-CZ)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-cs-CZ)**
+* **[📋 Správa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-cs-CZ)**
+* **[⏱️ Výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-cs-CZ)**
+* **[📡 Vzdálená komunikace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-cs-CZ)**
+* **[👪 Rodinné sdílení na Steamu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-cs-CZ)**
+* **[Trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-cs-CZ)**
 
 
 ## 🧙 Pokročilá nastavení
 
-* **[⌨️ Argumenty příkazového řádku](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
-* **[🚧 Zastaralé](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
-* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 Rozšířené FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
-* **[🚀 Nastavení pro vysoký výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
-* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Lokalizace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Log záznamy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 Nastavení pro nízký výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
-* **[🔌 Pluginy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 Zabezpečení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 Třetí strana](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 Dvoufaktorové ověření](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[⌨️ Argumenty příkazového řádku](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-cs-CZ)**
+* **[🚧 Zastaralé](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-cs-CZ)**
+* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-cs-CZ)**
+* **[🤔 Rozšířené FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-cs-CZ)**
+* **[🚀 Nastavení pro vysoký výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-cs-CZ)**
+* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-cs-CZ)**
+* **[🌐 Lokalizace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-cs-CZ)**
+* **[📝 Log záznamy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-cs-CZ)**
+* **[💾 Nastavení pro nízký výkon](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-cs-CZ)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-cs-CZ)**
+* **[🔌 Pluginy](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-cs-CZ)**
+* **[🔐 Zabezpečení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-cs-CZ)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-cs-CZ)**
+* **[📦 Třetí strana](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-cs-CZ)**
+* **[📵 Dvoufaktorové ověření](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-cs-CZ)**
 
 
 ## 👷 Vývojáři
 
-* **[🏗️ Kompilace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🏗️ Kompilace](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-cs-CZ)**
 * **[🤝Jak přispět](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ Licence](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Vývoj pluginů](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
-* **[🏭 Cyklus vydávání](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
+* **[⚖️ Licence](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-cs-CZ)**
+* **[🥷 Vývoj pluginů](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-cs-CZ)**
+* **[🏭 Cyklus vydávání](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-cs-CZ)**
