@@ -1,8 +1,8 @@
 # バックグラウンドゲーム有効化
 
-バックグラウンドゲーム有効化機能は、ASFに組み込まれた特別な機能で、指定されたSteamCDキーのセット（名前と一緒に）をバックグラウンドで有効化することができます。 この機能は、有効化するキーが大量にあり、全てのバッチを処理する前に確実に`RateLimited`**[ステータス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ#what-is-the-meaning-of-status-when-redeeming-a-key)**に到達してしまう場合に特に有用です。
+バックグラウンドゲーム有効化は、指定された Steam CD キーのセット（名前も含む）をインポートし、バックグラウンドで有効化できるようにする、ASF の特別な組み込み機能です。 有効化したいキーが大量にあり、バッチ全体を処理し終える前に `RateLimited` **[ステータス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ja-JP#what-is-the-meaning-of-status-when-redeeming-a-key)** に到達することが確実な場合に、特に便利です。
 
-バックグラウンドゲーム有効化機能は単一ボットスコープで動作するように設計されており、`RedeemingPreferences`を使用しません。 この機能は、必要に応じて`redeem`**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**と組み合わせて（または代わりに）使用することができます。
+バックグラウンドゲーム有効化は単一のボットを対象とするように作られているため、`RedeemingPreferences` を利用しません。 この機能は、必要に応じて `redeem` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)**と併用して（または代わりに）使用できます。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ### ファイル
 
-ASFは`config`ディレクトリ内で`BotName.keys`という名前のファイルを認識します。 このファイルは、ゲーム名とCDキーが決められた構造で記述され、お互いにタブ文字で区切られ、改行で終わって次のエントリを示します。 複数のタブが使用される場合、最初のエントリはゲーム名、最後のエントリはCDキー、その間にあるものは無視されます。 例：
+ASFは`config`ディレクトリ内で`BotName.keys`という名前のファイルを認識します。 そのファイルは、ゲーム名と CD キーをタブ文字で区切り、次のエントリを示すために改行で終わる、想定された固定構造を持っています。 複数のタブが使用される場合、最初のエントリはゲーム名、最後のエントリはCDキー、その間にあるものは無視されます。 例：
 
 ```text
 POSTAL 2    ABCDE-EFGHJ-IJKLM
@@ -34,7 +34,7 @@ ZXCVB-ASDFG-QWERT
 
 ### プロセス間通信
 
-上記のキーファイルの使用に加えて、ASFは`GamesToRedeemInBackground`**[ASF APIエンドポイント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)**も公開しており、ASF-uiを含む任意のIPCツールで実行できます。 IPCを使用する方が強力な場合があります。 タブ文字に強制されることなくカスタム区切り文字を使用するなど、適切な解析を自分で行ったり、完全に独自のカスタマイズされたキー構造を導入したりできるためです。
+上記のキーファイルの使用に加えて、ASF は `GamesToRedeemInBackground` **[ASF API エンドポイント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#asf-api)**も公開しており、ASF-ui を含む任意の IPC ツールで実行できます。 IPCを使用する方が強力な場合があります。 タブ文字に強制されることなくカスタム区切り文字を使用するなど、適切な解析を自分で行ったり、完全に独自のカスタマイズされたキー構造を導入したりできるためです。
 
 ---
 

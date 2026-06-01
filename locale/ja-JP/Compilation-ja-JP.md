@@ -8,7 +8,7 @@ ASFは、現在サポートされているプラットフォーム上でコン�
 
 ## .NET SDK
 
-プラットフォームに関係なく、ASFをコンパイルするには、完全な.NET SDK(実行時だけでなく)が必要です。 インストール手順は、 **[.NET ダウンロードページ](https://dotnet.microsoft.com/download)** にあります。 OS に適切な .NET SDK バージョンをインストールする必要があります。 インストールに成功した後、 `dotnet` コマンドは動作し、動作する必要があります。 `dotnet --info` で動作するか確認できます。 .NET SDKがASF **[ランタイム要件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** と一致することも確認してください。
+プラットフォームに関係なく、ASFをコンパイルするには、完全な.NET SDK(実行時だけでなく)が必要です。 インストール手順は、 **[.NET ダウンロードページ](https://dotnet.microsoft.com/download)** にあります。 OS に適切な .NET SDK バージョンをインストールする必要があります。 インストールに成功した後、 `dotnet` コマンドは動作し、動作する必要があります。 `dotnet --info` で動作するか確認できます。 また、.NET SDK が ASF の**[ランタイム要件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ja-JP#runtime-requirements)**を満たしていることも確認してください。
 
 ---
 
@@ -68,12 +68,12 @@ ASFコードを編集したい場合は、任意のものを使用できます�
 
 ## タグ
 
-`main` ブランチは、そもそも正常にコンパイルできる状態や、ASF を問題なく実行できる状態であることが保証されていません。**[リリースサイクル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**で述べているように、これは開発ブランチだからです。 ソースからASFをコンパイルまたは参照したい場合。 そのためには、適切な **[タグ](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** を使用する必要があります。 これは少なくともコンパイルが成功することを保証し、(ビルドが安定版リリースとしてマークされている場合)非常にも完璧な実行を保証します。 ツリーの現在の「健全性」を確認するには、CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)** を使用します。
+`main` ブランチは、そもそも正常にコンパイルできる状態や、ASF を問題なく実行できる状態であることは保証されていません。**[リリースサイクル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ja-JP)**で述べているように、これは開発ブランチだからです。 ASF をソースからコンパイルまたは参照したい場合は、その目的に適した**[タグ](https://github.com/JustArchiNET/ArchiSteamFarm/tags)**を使用してください。これにより、少なくとも正常にコンパイルできることが保証され、問題なく実行できる可能性も非常に高くなります（そのビルドが安定版リリースとしてマークされている場合）。 ツリーの現在の「健全性」を確認するには、CI - **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)** を使用します。
 
 ---
 
 ## 公式リリース
 
-公式の ASF リリースは **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** によって、ASF の **[ランタイム要件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility#runtime-requirements)** に一致する最新の .NET SDK を使用してコンパイルされています。 テストを渡した後、すべてのパッケージはリリースとして、またGitHub上でデプロイされます。 GitHubは常にすべてのビルドに公式のパブリックソースを使用しているため、これは透明性も保証します。 GitHubのアーティファクトのチェックサムとGitHubのリリースアセットを比較できます。 ASFの開発者は、プライベートな開発プロセスとデバッグを除いて、自分自身でビルドをコンパイルまたは公開しません。
+公式 ASF リリースは、ASF の**[ランタイム要件](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ja-JP#runtime-requirements)**に一致する最新の .NET SDK を使用して、**[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** によってコンパイルされています。 テストを渡した後、すべてのパッケージはリリースとして、またGitHub上でデプロイされます。 GitHubは常にすべてのビルドに公式のパブリックソースを使用しているため、これは透明性も保証します。 GitHubのアーティファクトのチェックサムとGitHubのリリースアセットを比較できます。 ASFの開発者は、プライベートな開発プロセスとデバッグを除いて、自分自身でビルドをコンパイルまたは公開しません。
 
 上記に加えて、ASFメンテナは、追加のセキュリティ対策として、GitHubのリモートASFサーバーから独立してビルドチェックサムを手動で検証し、公開します。 この手順は、既存のASFがリリースを自動更新機能の有効な候補とみなすために必須です。

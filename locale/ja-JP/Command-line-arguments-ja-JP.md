@@ -26,7 +26,7 @@ Linux/macOS：
 ./ArchiSteamFarm --引数 --別の引数
 ```
 
-コマンドライン引数は、 `ArchiSteamFarm.cmd` や `ArchiSteamFarm.sh` などの一般的なヘルパースクリプトでもサポートされています。 それに加えて、 `ASF_ARGS` 環境プロパティも使用できます。 例えば、` ` **[管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** と **[docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** セクションで述べているように。
+コマンドライン引数は、 `ArchiSteamFarm.cmd` や `ArchiSteamFarm.sh` などの一般的なヘルパースクリプトでもサポートされています。 それに加えて、`ASF_ARGS` 環境プロパティも使用できます。これは、**[管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#environment-variables)**セクションおよび**[Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ja-JP#command-line-arguments)**セクションで述べているとおりです。
 
 もしコマンドライン引数にスペースが含まれる場合は、その引数を引用符（クォーテーションマーク）で囲む必要があります。 この二つは間違っています：
 
@@ -44,7 +44,7 @@ Linux/macOS：
 
 ## 引数
 
-`--cryptkey <key>` または `--cryptkey=<key>` - `<key>` の値のカスタム暗号鍵でASFを開始します。 このオプションは **[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** に影響を与え、デフォルトの 1 つのハードコードされた `<key>` キーを使用します。 このプロパティはデフォルトの暗号化キー(目的の暗号化)とソルト(目的のハッシュ化)に影響を与えるため、 このキーで暗号化された/ハッシュされたすべてのものは、ASF実行ごとにそれを渡す必要があることに注意してください。
+`--cryptkey <key>` または `--cryptkey=<key>` - `<key>` の値のカスタム暗号鍵でASFを開始します。 このオプションは**[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ja-JP)**に影響し、ASF が実行ファイルにハードコードされたデフォルトのキーではなく、指定されたカスタムの `<key>` キーを使用するようになります。 このプロパティはデフォルトの暗号化キー(目的の暗号化)とソルト(目的のハッシュ化)に影響を与えるため、 このキーで暗号化された/ハッシュされたすべてのものは、ASF実行ごとにそれを渡す必要があることに注意してください。
 
 `<key>` の長さや文字に要件はありませんが、セキュリティ上の理由から、例えばランダムな32文字からなる十分に長いパスフレーズを選ぶことをお勧めします。例えば、Linuxで `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` コマンドを使用することで生成できます。
 
@@ -72,7 +72,7 @@ Linux/macOS：
 
 ---
 
-`--network-group <group>` または `--network-group=<group>` - カスタムネットワークグループ `<group>` の値でリミッターを初期化します。 このオプションは、 **[複数のインスタンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** で、同じネットワークグループを共有するインスタンスにのみ依存することを示すことによって、ASFを実行することに影響します。 残りの部分から独立しています。 通常、このプロパティはカスタムメカニズムを介してASFリクエストをルーティングしている場合にのみ使用します。 異なるIPアドレス）ネットワークグループを ASFに自動的に実行させることなく（現在、 `WebProxy` のみを考慮しています）自分で設定します。 カスタムネットワークグループを使用する場合、これはローカルマシン内でユニークな識別子であり、ASFは ` WebProxy`値のような他の詳細を 考慮しないことに 注意してください。
+`--network-group <group>` または `--network-group=<group>` - カスタムネットワークグループ `<group>` の値でリミッターを初期化します。 このオプションは、指定されたインスタンスが同じネットワークグループを共有するインスタンスのみに依存し、それ以外からは独立していることを示すことで、ASF を**[複数インスタンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)**で実行する場合に影響します。 通常、このプロパティはカスタムメカニズムを介してASFリクエストをルーティングしている場合にのみ使用します。 異なるIPアドレス）ネットワークグループを ASFに自動的に実行させることなく（現在、 `WebProxy` のみを考慮しています）自分で設定します。 カスタムネットワークグループを使用する場合、これはローカルマシン内でユニークな識別子であり、ASFは ` WebProxy`値のような他の詳細を 考慮しないことに 注意してください。
 
 このプロパティの性質上、 `ASF_CRYPTKEY` 環境変数を宣言することで cryptkey を設定することもできます。 プロセスの議論で機密性の高い詳細を避けたい人には適しているかもしれません。
 
@@ -86,7 +86,7 @@ Linux/macOS：
 
 ---
 
-`--no-restart` - デフォルトのASFは **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** 設定プロパティに従います。 これは、必要に応じて再起動が許可されるかどうかを指定するために使用できます。 当社が提供する一部のソリューションは、プロセス管理を担当し、ASFの自動再起動機能と明示的に互換性がありません。 例えば、 `docker` または `systemd`でASFを実行するなど。 終了するにはプロセスが必要だから適切と判断された場合は 後で再起動するのが彼らの責任だからです 任意の設定編集はユーザーエクスペリエンスからは不要ですので。 このスイッチは `AutoRestart` config プロパティを明示的に `false`に初期化するだけです。 たとえ設定で指定したとしてもです そのおかげで、ASFはそのような環境での実行について事前に通知することができます。 互換性のある `AutoRestart: false` 設定ファイルを提供する必要はありません。
+`--no-restart` - デフォルトでは、ASF は**[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#autorestart)**設定プロパティに従います。このプロパティを使用すると、必要な場合に再起動を許可するかどうかを指定できます。 当社が提供する一部のソリューションは、プロセス管理を担当し、ASFの自動再起動機能と明示的に互換性がありません。 例えば、 `docker` または `systemd`でASFを実行するなど。 終了するにはプロセスが必要だから適切と判断された場合は 後で再起動するのが彼らの責任だからです 任意の設定編集はユーザーエクスペリエンスからは不要ですので。 このスイッチは `AutoRestart` config プロパティを明示的に `false`に初期化するだけです。 たとえ設定で指定したとしてもです そのおかげで、ASFはそのような環境での実行について事前に通知することができます。 互換性のある `AutoRestart: false` 設定ファイルを提供する必要はありません。
 
 上記に加えて、`--no-restart` は `AutoRestart: false` とは異なり、`restart` コマンドの使用、またはその他の方法による ASF プロセスの再起動指示も禁止します。これは、このスイッチがそのような構成と互換性がないことを明示している一方で、`AutoRestart` プロパティは既定の動作を指定するだけであるためです。
 
@@ -94,30 +94,23 @@ Linux/macOS：
 
 ---
 
-`--no-steam-parental generation` - デフォルトではASFは自動的にSteamペアレンタルPINを生成しようとします。 を ` ` **
+`--no-steam-parental-generation` - デフォルトでは、ASF は Steam ペアレンタル PIN の生成を自動的に試みます。これは、**[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#steamparentalcode)** 設定プロパティで説明されています。 ただし、OSリソースの過剰な量が必要になる可能性があるため、このスイッチを使用すると、その動作を無効にできます。 自動生成をスキップし、代わりにユーザーにPINを要求するためにASFが発生します。 通常は自動生成が失敗した場合にのみ起こります。 設定イベントを有効にしておくことをお勧めします。 しかし、それらを無効にする特定の理由があり、代わりにASFがそうしないことを好む場合は、 このスイッチを使ってその目的を達成することができます。
 
-`SteamParentalCode</0></a></strong> 設定プロパティで説明します。 ただし、OSリソースの過剰な量が必要になる可能性があるため、このスイッチを使用すると、その動作を無効にできます。 自動生成をスキップし、代わりにユーザーにPINを要求するためにASFが発生します。 通常は自動生成が失敗した場合にのみ起こります。 設定イベントを有効にしておくことをお勧めします。 しかし、それらを無効にする特定の理由があり、代わりにASFがそうしないことを好む場合は、 このスイッチを使ってその目的を達成することができます。</p>
+---
 
-<hr />
-
-<p spaces-before="0"><code>--path <path>` または `--path=<path>` - ASFは常に起動時に独自のディレクトリに移動します。 この引数を指定すると、ASFは初期化後に指定されたディレクトリに移動します。これにより、バイナリを同じ場所に複製する必要なく、様々なアプリケーション部分（`config`、`logs`、`plugins`、`www`ディレクトリ、`NLog.config`ファイルなど）にカスタムパスを使用することができます。 実際の設定からバイナリを分離したい場合に特に便利になるかもしれません。 Linuxのようなパッケージングで行われているため、この方法では複数の異なるセットアップで1つの(最新の)バイナリを使用することができます。 パスは、ASFバイナリの現在の場所に従って相対するか、絶対パスにするかのどちらかです。 このコマンドは新しい "ASFホーム" を指すことに留意してください - オリジナルのASFと同じ構造を持つディレクトリです。 with `config` directory 詳細は以下の例を参照してください。</p> 
+`--path <path>` または `--path=<path>` - ASFは常に起動時に独自のディレクトリに移動します。 この引数を指定すると、ASFは初期化後に指定されたディレクトリに移動します。これにより、バイナリを同じ場所に複製する必要なく、様々なアプリケーション部分（`config`、`logs`、`plugins`、`www`ディレクトリ、`NLog.config`ファイルなど）にカスタムパスを使用することができます。 実際の設定からバイナリを分離したい場合に特に便利になるかもしれません。 Linuxのようなパッケージングで行われているため、この方法では複数の異なるセットアップで1つの(最新の)バイナリを使用することができます。 パスは、ASFバイナリの現在の場所に従って相対するか、絶対パスにするかのどちらかです。 このコマンドは新しい "ASFホーム" を指すことに留意してください - オリジナルのASFと同じ構造を持つディレクトリです。 with `config` directory 詳細は以下の例を参照してください。
 
 このプロパティの性質上、 `ASF_CRYPTKEY` 環境変数を宣言することで cryptkey を設定することもできます。 プロセスの議論で機密性の高い詳細を避けたい人には適しているかもしれません。
 
-ASFの複数のインスタンスを実行するために、このコマンドライン引数を使用することを検討している場合。 **[管理ページ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)** をこの方法で読むことをお勧めします。
+ASF の複数インスタンスを実行するためにこのコマンドライン引数の使用を検討している場合は、この件について説明している**[管理ページ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)**を読むことをおすすめします。
 
 例：
-
-
 
 ```shell
 dotnet /opt/ASF/ArchiSteamFarm.dll --path /opt/TargetDirectory # 絶対パス
 dotnet /opt/ASF/ArchiSteamFarm.dll --path ../TargetDirectory # 相対パスも有効
 ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # env 変数と同じ
 ```
-
-
-
 
 ```text
 ├── 📁 /opt
@@ -134,19 +127,14 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # env 変数と
 └── …
 ```
 
-
-
-
 ---
 
 `--service` - このスイッチは主に `systemd` サービスで使用され、 `ヘッドレス` の `true` を強制します。 特定のニーズがない限り、設定で `AutoRestart` プロパティを直接設定してください。 このスイッチはここにありますので、docker スクリプトは、独自の環境に合わせるためにグローバル設定に触れる必要はありません。 もちろん、スクリプト内でASFを実行している場合は、このスイッチを使用することもできます (そうでなければ、グローバル設定プロパティを使用する方が良いです)。
-
-
 
 ---
 
 `--system-required` - このスイッチを宣言すると、ASFはプロセスがシステムを起動し、その寿命全体にわたって実行する必要があるというOSをシグナルしようとします。 これは、夜間にPCやラップトップでファーミングをするときに特に有用であることが証明できます ASFは起動中にシステムをスリープ状態に保つことができます。 この機能は現在 Linux と Windows でサポートされています。
 
-Linuxでは、 **[dbus](https://en.wikipedia.org/wiki/D-Bus)** ログインデーモンで **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数を正しく動作させる必要があります。 2つの最も人気のあるデーモン、 `systemd` と `elogind`がそれをサポートすることを確認しています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASFが開始後に阻害ロックを正しく保持しているかどうかを確認することができます。 デスクトップ環境(GnomeやKDEなど)の大部分は、このボックスからうまくいくはずです。 すでにこの機能に依存しているため、他のDEは `dbus`をインストールする必要があります。 何らかの理由でマシンにはまだ搭載されていません
+Linux では、**[dbus](https://en.wikipedia.org/wiki/D-Bus)** が正しく動作しており、**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数をサポートするログインデーモンが必要です。 2つの最も人気のあるデーモン、 `systemd` と `elogind`がそれをサポートすることを確認しています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASFが開始後に阻害ロックを正しく保持しているかどうかを確認することができます。 デスクトップ環境(GnomeやKDEなど)の大部分は、このボックスからうまくいくはずです。 すでにこの機能に依存しているため、他のDEは `dbus`をインストールする必要があります。 何らかの理由でマシンにはまだ搭載されていません
 
 Windows上で特別な要件はありません、それは箱の外で動作するはずです。
