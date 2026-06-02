@@ -1,6 +1,6 @@
 # モニタリングプラグイン
 
-`MonitoringPlugin`は公式ASF\*\*[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**で、**[Prometheus](https://prometheus.io)\*\*時系列データベースを介してASFプロセスを監視することができます。
+`MonitoringPlugin` は公式 ASF **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ja-JP)** であり、**[Prometheus](https://prometheus.io)** 時系列データベースを介して ASF プロセスを監視できます。
 
 ---
 
@@ -17,7 +17,7 @@
 
 ## 要件
 
-\*\*[技術的制約](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#native-dependencies)\*\*のため、このプラグインには `generic` variant of ASFが必要です。
+**[技術的な制約](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ja-JP#native-dependencies)** により、このプラグインには ASF の `generic` バリアントが必要です。
 
 ---
 

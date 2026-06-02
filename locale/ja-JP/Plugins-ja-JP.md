@@ -2,7 +2,7 @@
 
 ASFには、ランタイム中にロードできるカスタムプラグインのサポートが含まれています。 プラグインを使用すると、カスタムコマンド、カスタム取引ロジック、サードパーティのサービスやAPIとの統合などでASFの動作をカスタマイズできます。
 
-このページでは、ASFプラグインについて、ユーザーの視点から解説、利用状況などについて説明します。 開発者視点の内容を見たい場合は、代わりに**[こちら](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**に移動してください。
+このページでは、ASFプラグインについて、ユーザーの視点から解説、利用状況などについて説明します。 開発者向けの観点を確認したい場合は、代わりに **[こちら](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ja-JP)** に移動してください。
 
 ---
 
@@ -14,7 +14,7 @@ ASFは、ASFフォルダにある `プラグイン` ディレクトリからプ�
 
 プラグインが正常にロードされた場合、ログにその名前とバージョンが表示されます。 質問、問題、使用を決定したプラグインに関連する使用方法については、プラグイン開発者に相談してください。
 
-いくつかの注目プラグインは **[サード パーティ製](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** セクションにあります。
+注目のプラグインの一部は、**[サードパーティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-ja-JP#asf-plugins)** セクションで確認できます。
 
 **ASF プラグインは悪意のあるものである可能性があることに注意してください**。 上記のサードパーティーセクションからのプラグインでも、信頼できる開発者が作ったプラグインを常に使用していることを確認する必要があります。 ASF開発者は、カスタムプラグインを使用する場合、通常のASFのメリット(マルウェア不足やVACフリーなど)を保証することはできません。 プラグインがロードされると、ASFプロセスを完全に制御できることを理解する必要があります。 そのため、カスタムプラグインを使用するセットアップもサポートできません。vanilla ASFコードを実行していないので。
 
@@ -22,7 +22,7 @@ ASFは、ASFフォルダにある `プラグイン` ディレクトリからプ�
 
 ## 互換性
 
-プラグインの複雑さ、範囲、その他多くの要因によっては、**[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#generic-setup)** ASF バリアントを使用する必要が出てくる可能性も十分にあります。通常推奨される **[OS 固有](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** ASF バリアントではなく、こちらが必要になる場合があります。 これは、OS 固有のバリアントは、ASF自体に必要なコア機能のみを備えているためです。 プラグインにはメインの ASF スコープ外のパーツが必要な場合があります。そのため、トリミングされた OS 固有のビルドと互換性がありません。
+プラグインの複雑さ、対象範囲、その他多くの要因によっては、通常推奨される **[OS-specific](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ja-JP#os-specific-setup)** ではなく、**[generic](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ja-JP#generic-setup)** ASF バリアントの使用が必要になる場合があります。 これは、OS 固有のバリアントは、ASF自体に必要なコア機能のみを備えているためです。 プラグインにはメインの ASF スコープ外のパーツが必要な場合があります。そのため、トリミングされた OS 固有のビルドと互換性がありません。
 
 一般に、サードパーティのプラグインを使用する場合は、互換性を最大限に発揮するためにASFジェネリックバリアントを使用することをお勧めします。 ただし、 すべてのプラグインがそれを必要とするわけではありません - 一般的なASFバリアントを使用する必要があるかどうかを確認するために、プラグインの情報を参照してください。
 
@@ -31,8 +31,8 @@ ASFは、ASFフォルダにある `プラグイン` ディレクトリからプ�
 
 ## 自動アップデート
 
-ASFにはプラグインの自動アップデートのための組み込みメカニズムがあります。 その機能を動作させるには、まず、選択したプラグインは **[そのメカニズムの](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development#automatic-updates)** をサポートする必要があります。 自動更新をサポートするプラグインをロードした場合、ASFはプラグインの初期化中に適切にログに記録されます。 例えば、「プラグインは自動更新から無効になっています」や「プラグインは登録され、自動更新で有効になっています」など。
+ASFにはプラグインの自動アップデートのための組み込みメカニズムがあります。 その機能を動作させるには、まず、選択したプラグインがその仕組みを **[サポート](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ja-JP#automatic-updates)** している必要があります。 自動更新をサポートするプラグインをロードした場合、ASFはプラグインの初期化中に適切にログに記録されます。 例えば、「プラグインは自動更新から無効になっています」や「プラグインは登録され、自動更新で有効になっています」など。
 
-デフォルトでは、セキュリティ上の理由により、カスタムプラグインの自動更新は**無効**になっています。 **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** および/または **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** を使用して、設定内で自動更新を構成できます。詳細については、これらの設定プロパティの説明を読むことをおすすめします。 また、ASFアップデートと同様に、自動アップデートを無効にしてから、必要に応じてアップデートすることもできます。 手動ベースで、 `updateplugins` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を発行することで。
+デフォルトでは、セキュリティ上の理由により、カスタムプラグインの自動更新は**無効**になっています。 設定では、**[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#pluginsupdatelist)** および/または **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#pluginsupdatemode)** を使用して自動更新を設定できます。詳細については、これらの設定プロパティの説明を読むことをおすすめします。 ASF の更新と同様に、自動更新を無効のままにしておき、必要に応じて `updateplugins` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** を発行することで、手動で更新することもできます。
 
 どちらのアプローチでも、プロセスに読み込んだカスタムプラグインを none、some 、またはすべてアップデートできます。

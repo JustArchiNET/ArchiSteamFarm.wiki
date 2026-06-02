@@ -66,13 +66,13 @@ systemctl status ArchiSteamFarm@asf
 
 プロセスを停止したい場合は、 `systemctl stop ArchiSteamFarm@asf` を実行してください。 同様に、起動時にASFが自動的に起動されることを無効にしたい場合も同様です。 `systemctl disable ArchiSteamFarm@asf` はあなたのためにそれを行います, それは非常に簡単です.
 
-`systemd` サービスの標準入力が有効になっていないため、ご注意ください。 通常の方法でコンソールから詳細を入力することはできません `systemd` を実行することは、 **[`ヘッドレス: true`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** の設定を指定することと同等であり、そのすべての意味が含まれます。 幸いなことに、 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**を介してASFを管理することは非常に簡単です。 ログイン中に追加の情報を提供する必要がある場合や、ASFプロセスをさらに管理する必要がある場合には、お勧めします。
+`systemd` サービスの標準入力が有効になっていないため、ご注意ください。 通常の方法でコンソールから詳細を入力することはできません `systemd` 経由で実行することは、**[`Headless: true`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#headless)** 設定を指定することと同等であり、それに伴うすべての影響があります。 幸いなことに、**[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#asf-ui)** を通じて ASF を管理するのは非常に簡単です。ログイン中に追加情報を入力する必要がある場合や、ASF プロセスをさらに管理したい場合には、これをおすすめします。
 
 
 
 ### 環境変数
 
-追加の環境変数を `systemd` サービスに渡すこともできます。たとえば、カスタムの `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** を使用したい場合、つまり `ASF_CRYPTKEY` 環境変数を指定したい場合に便利です。
+私たちの `systemd` サービスに追加の環境変数を指定することができます。たとえば、カスタムの `--cryptkey` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP#arguments)** を使用したい場合には、`ASF_CRYPTKEY` 環境変数を指定することになるため、この方法が役立ちます。
 
 カスタム環境変数を提供するには、 `/etc/asf` フォルダを作成します (存在しない場合)、 `mkdir -p /etc/asf`。 これらのファイルには `ASF_CRYPTKEY` などの機密プロパティが含まれている可能性があるため、`chown -hR root:root /etc/asf && chmod 700 /etc/asf` を実行し、`root` ユーザーだけが読み取りアクセスできるようにすることをおすすめします。 その後、`/etc/asf/<user>` ファイルに書き込みます。ここで `<user>` は、サービスを実行するユーザーです（上記の例では `asf` なので、`/etc/asf/asf` になります）。
 
@@ -126,7 +126,7 @@ Restart=always
 
 `` `[Service]` の下で、Aformat@@5 Restart=always [Service] を持っているかのように、ユニットは同じ動作をします。
 
-もちろん、代わりにファイルを `cp` して自分で管理することもできますが、この方法なら、たとえば **[シンボリックリンク](https://wikipedia.org/wiki/Symbolic_link)** で元の ASF ユニットを保持することにした場合でも、柔軟に変更できます。
+もちろん、代替手段としてファイルを `cp` して自分で管理することもできますが、この方法なら、たとえば **[シンボリックリンク](https://wikipedia.org/wiki/Symbolic_link)** を使って元の ASF ユニットを維持することにした場合でも、柔軟に変更できます。
 
 
 
@@ -178,14 +178,14 @@ ASFは強制的にあなたがそうすることを止めるわけではあり�
 
 ## 複数のインスタンス
 
-ASFは、同じマシン上で複数のプロセスインスタンスを実行することと互換性があります。 インスタンスは完全にスタンドアロンであるか、同じバイナリの場所から派生することができます (その場合は、この場合)。 異なる `--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** で実行します。
+ASFは、同じマシン上で複数のプロセスインスタンスを実行することと互換性があります。 インスタンスは完全に独立したものにすることも、同じバイナリの場所から派生させることもできます（その場合は、それぞれ異なる `--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP)** で実行する必要があります）。
 
 同じバイナリから複数のインスタンスを実行する場合、通常はすべての設定で自動更新を無効にする必要があることに注意してください。 自動更新に関しては同期が行われていないからです 自動更新を有効にしたい場合は、スタンドアロンインスタンスをお勧めします。 しかし、他のすべてのASFインスタンスが閉じられていることを確認できる限り、更新は機能します。
 
-ASFは、OS全体で他のASFインスタンスとのクロスプロセス通信を最小限に抑えるために最善を尽くします。 これには、ASFの設定ディレクトリを他のインスタンスに対してチェックすることが含まれます。 `*LimiterDelay` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**で設定されたコアプロセス全体のリミッターを共有する 複数のASFインスタンスを実行してもレート制限の問題が発生しないことを保証します。 技術的側面に関しては、すべてのプラットフォームが一時ディレクトリに作成されたカスタムASFファイルベースのロックの専用メカニズムを使用します。 は、Windowsでは `C:\Users\<YourUser>\AppData\Local\Temp\ASF` 、Unix では `/tmp/ASF` です。
+ASFは、OS全体で他のASFインスタンスとのクロスプロセス通信を最小限に抑えるために最善を尽くします。 これには、ASF が自身の設定ディレクトリを他のインスタンスと照合することや、`*LimiterDelay` の **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#global-config)** で設定された、プロセス全体に関わる主要なリミッターを共有することが含まれます。これにより、複数の ASF インスタンスを実行しても、レート制限の問題に遭遇する可能性が生じないようにします。 技術的側面に関しては、すべてのプラットフォームが一時ディレクトリに作成されたカスタムASFファイルベースのロックの専用メカニズムを使用します。 は、Windowsでは `C:\Users\<YourUser>\AppData\Local\Temp\ASF` 、Unix では `/tmp/ASF` です。
 
 同じ `*LimiterDelay` プロパティを共有するために ASF インスタンスを実行する必要はありません。 各ASFはロックを取得した後にリリース時間に独自に設定された遅延を追加するため、異なる値を使用できます。 設定された `*LimiterDelay` が `0`に設定されている場合 ASFインスタンスは、他のインスタンスと共有される特定のリソースのロックを完全にスキップします(つまり、お互いに共有されたロックを維持する可能性があります)。 他の値に設定すると、ASFは他のASFインスタンスと正しく同期し、順番を待機します 次に、他のインスタンスを継続できるように、遅延設定後にロックを解除します。
 
-ASF は共有スコープを判断する際に `WebProxy` 設定を考慮します。つまり、異なる `WebProxy` 設定を使用している 2 つの ASF インスタンスは、互いにリミッターを共有しません。 これは、異なるネットワークインターフェイスから期待されるように、 `WebProxy` の過度の遅延なしに動作するようにするために実装されています。 これは、大部分のユースケースで十分に良いはずですが、例えば、特定のカスタムセットアップがある場合など。 ルーティングは自分自身を別の方法で要求します `--network-group` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**を使用してネットワークグループを指定できます。 このインスタンスと同期するASFグループを宣言することができます。 カスタムネットワークグループは排他的に使用されていることに注意してください。 つまり、ASFは `WebProxy` を使用して正しいグループを決定することはできなくなります。 この場合のグループ化を担当しています
+ASF は共有スコープを判断する際に `WebProxy` 設定を考慮します。つまり、異なる `WebProxy` 設定を使用している 2 つの ASF インスタンスは、互いにリミッターを共有しません。 これは、異なるネットワークインターフェイスから期待されるように、 `WebProxy` の過度の遅延なしに動作するようにするために実装されています。 これはほとんどのユースケースで十分なはずです。ただし、たとえばリクエストを自分で別の方法にルーティングしているような特定のカスタムセットアップがある場合は、`--network-group` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP)** を通じてネットワークグループを自分で指定できます。これにより、このインスタンスと同期される ASF グループを宣言できます。 カスタムネットワークグループは排他的に使用されていることに注意してください。 つまり、ASFは `WebProxy` を使用して正しいグループを決定することはできなくなります。 この場合のグループ化を担当しています
 
 複数の ASF インスタンスで上記の **[`systemd` サービス](#systemd-service-for-linux)** を利用したい場合は、とても簡単です。`ArchiSteamFarm@` サービス宣言で別のユーザーを使用し、残りの手順を続けてください。 これは、複数の ASF インスタンスを別々のバイナリで実行するのと同等なので、自動的に更新して動作させることもできます。

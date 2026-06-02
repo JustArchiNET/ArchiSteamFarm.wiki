@@ -1,6 +1,6 @@
 # Steam Token出力プラグイン
 
-`SteamTokenDumperPlugin` は、私たちが開発した公式 ASF **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**です。このプラグインを使用すると、あなたの Steam アカウントがアクセスできるパッケージトークン、アプリトークン、Depot キーを共有することで、**[SteamDB](https://steamdb.info)** プロジェクトに貢献できます。 収集されるデータの詳細と、SteamDB がそれを必要とする理由については、SteamDB の **[Token Dumper](https://steamdb.info/tokendumper)** ページで確認できます。 送信されたデータには潜在的に機密情報は含まれず、上記の説明に記載されているように、セキュリティ/プライバシーリスクはありません。
+`SteamTokenDumperPlugin` は、私たちが開発した公式 ASF **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ja-JP)** です。あなたの Steam アカウントがアクセスできるパッケージトークン、アプリトークン、デポキーを共有することで、**[SteamDB](https://steamdb.info)** プロジェクトに貢献できます。 収集されるデータの詳細と、SteamDB がそれを必要とする理由については、SteamDB の **[Token Dumper](https://steamdb.info/tokendumper)** ページで確認できます。 送信されたデータには潜在的に機密情報は含まれず、上記の説明に記載されているように、セキュリティ/プライバシーリスクはありません。
 
 ---
 

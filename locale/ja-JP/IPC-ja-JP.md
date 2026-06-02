@@ -1,14 +1,14 @@
 # プロセス間通信
 
-ASFには、プロセスとのさらなる相互作用に使用できる独自のIPCインターフェイスが含まれています。 IPC は、 **[プロセス間通信](https://en.wikipedia.org/wiki/Inter-process_communication)** を表し、最もシンプルな定義では、これは、 **[Kestrel HTTP サーバ](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** に基づいて、プロセスとさらに統合するために使用することができます。 エンドユーザー(ASF-ui)のフロントエンドとサードパーティ統合(ASF API)のバックエンドの両方。
+ASFには、プロセスとのさらなる相互作用に使用できる独自のIPCインターフェイスが含まれています。 IPC は **[プロセス間通信](https://en.wikipedia.org/wiki/Inter-process_communication)** の略で、最も簡単に定義するなら、**[Kestrel HTTP サーバー](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** をベースにした「ASF Web インターフェース」です。これはプロセスとのさらなる連携に使用でき、エンドユーザー向けのフロントエンド（ASF-ui）としても、サードパーティ連携向けのバックエンド（ASF API）としても利用できます。
 
-IPCはあなたのニーズやスキルに応じて、多くの異なるものに使用することができます。 たとえば、ASFとすべてのボットのステータスの取得、ASFコマンドの送信、グローバル/ボットの設定の取得と編集などに使用できます。 新しいボットを追加したり、既存のボットを削除したり、 **[BFR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** キーを送信したり、ASFのログファイルにアクセスしたりします。 これらのアクションはすべてAPIによって公開されます。 つまり、実行時にASFと通信し、影響を与える独自のツールやスクリプトをコーディングすることができます。 それに加えて 選択されたアクション(コマンド送信など)は、フレンドリーなWebインターフェイスを介して簡単にアクセスすることができます当社のASF-uiによっても実装されています。
+IPCはあなたのニーズやスキルに応じて、多くの異なるものに使用することができます。 たとえば、ASF とすべてのボットの状態を取得したり、ASF コマンドを送信したり、グローバル設定やボット設定を取得・編集したり、新しいボットを追加したり、既存のボットを削除したり、**[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ja-JP)** にキーを送信したり、ASF のログファイルにアクセスしたりするために使用できます。 これらのアクションはすべてAPIによって公開されます。 つまり、実行時にASFと通信し、影響を与える独自のツールやスクリプトをコーディングすることができます。 それに加えて 選択されたアクション(コマンド送信など)は、フレンドリーなWebインターフェイスを介して簡単にアクセスすることができます当社のASF-uiによっても実装されています。
 
 ---
 
 # 使用法
 
-`IPC` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**を使用して手動でIPCを無効にしない限り、デフォルトで有効になります。 ASFはIPCの起動をログに記録し、IPCインターフェイスが正しく起動したかどうかを確認するために使用できます。
+`IPC` の **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#global-config)** で IPC を手動で無効にしていない限り、これは既定で有効になっています。 ASFはIPCの起動をログに記録し、IPCインターフェイスが正しく起動したかどうかを確認するために使用できます。
 
 ```text
 INFO|ASF|Start() IPCサーバーを起動...
@@ -23,7 +23,7 @@ ASFのIPCインターフェイスは、予定されている使用方法に応�
 
 媒体には、ASF APIのフロントエンドとして機能する **[Swagger documentation](#swagger-documentation)** があります。 ASF APIの完全なドキュメントを備えており、より簡単にアクセスできます。 これは、ツールを作成することを計画しているかどうかを確認するものです。 APIを通じてASFと通信するはずのユーティリティまたはその他のプロジェクト。
 
-最高レベルには、当社のASFAPIに基づいており、さまざまなASFアクションを実行するためのユーザーフレンドリーな方法を提供する **[ASF-ui](#asf-ui)** があります。 これはエンドユーザー向けに設計された当社のデフォルトのIPCインターフェースであり、ASF APIを使用して構築できるものの完璧な例です。 ご希望の場合は、独自のカスタム Web UI を使用してASFで使用できます。 `--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** を指定し、そこにあるカスタム `www` ディレクトリを使用します。
+最高レベルには、当社のASFAPIに基づいており、さまざまなASFアクションを実行するためのユーザーフレンドリーな方法を提供する **[ASF-ui](#asf-ui)** があります。 これはエンドユーザー向けに設計された当社のデフォルトのIPCインターフェースであり、ASF APIを使用して構築できるものの完璧な例です。 必要であれば、`--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP#arguments)** を指定し、そこに配置したカスタムの `www` ディレクトリを使用することで、ASF で独自のカスタム Web UI を使用できます。
 
 ---
 
@@ -41,7 +41,7 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 
 # ASF API
 
-当社のASFAPIは典型的な **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** ウェブAPIで、JSONを主要データ形式として使用します。 HTTPステータスコード(適切な場合)を使用して、レスポンスを正確に記述するために最善を尽くしています。 答えと同様に自分自身を解析することができます 要求が成功したかどうかを知るために そしてそうでなかった場合 その理由を。
+ASF API は、JSON を主要なデータ形式とする一般的な **[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer)** Web API です。 HTTPステータスコード(適切な場合)を使用して、レスポンスを正確に記述するために最善を尽くしています。 答えと同様に自分自身を解析することができます 要求が成功したかどうかを知るために そしてそうでなかった場合 その理由を。
 
 当社のASF APIは、適切な `/Api` エンドポイントに適切なリクエストを送信することでアクセスできます。 これらのAPIエンドポイントを使用して、独自のヘルパースクリプト、ツール、GUIなどを作成できます。 これはまさに、当社のASF-UIが実現したものであり、他のすべてのツールも同じことができます。 ASF APIは、コアASFチームによって公式にサポートされ、維持されています。
 
@@ -120,7 +120,7 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 
 ### 既定のポートを変更する
 
-以下の設定は、デフォルトのASFリスニングポートを `1242` から `1337` に変更するだけです。 任意のポートを選択できますが、`1024-32767` の範囲をおすすめします。他のポートは通常**[登録済み](https://en.wikipedia.org/wiki/Registered_port)**であり、たとえば Linux では `root` アクセスが必要になる場合があるためです。
+以下の設定は、デフォルトのASFリスニングポートを `1242` から `1337` に変更するだけです。 任意のポートを選択できますが、`1024-32767` の範囲を推奨します。他のポートは通常 **[登録済み](https://en.wikipedia.org/wiki/Registered_port)** であり、たとえば Linux では `root` アクセスが必要になる場合があります。
 
 ```json
 {
@@ -162,7 +162,7 @@ ASF-uiはASFプロセスの一般的な管理に使用できます。 例えば�
 
 ### TCP の代わりに unix ソケットを使用する
 
-Unix ソケットは Windows 以外のプラットフォームでサポートされています。 **[systemd サービス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** を `asf` ユーザーの下で使用している場合、以下はボックスから動作します。 それ以外の場合は、あなたの要件に沿って適応します。
+Unix ソケットは Windows 以外のプラットフォームでサポートされています。 以下は、**[systemd サービス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#systemd-service-for-linux)** を `asf` ユーザーで使用している場合、そのまま動作します。 それ以外の場合は、あなたの要件に沿って適応します。
 
 ```json
 {
@@ -176,7 +176,7 @@ Unix ソケットは Windows 以外のプラットフォームでサポートさ
 }
 ```
 
-ASF には、作成時に unix ソケットを自動的に `chmod` して `0666` にする独自のロジックがあります。 これが望ましくない場合は、代わりにソケットの下にあるフォルダの権限を変更することをお勧めします。 `RuntimeDirectoryMode=0700` を **[systemd が](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** で `[Service]` をオーバーライドします。
+ASF には、作成時に unix ソケットを自動的に `chmod` して `0666` にする独自のロジックがあります。 万が一これが望ましくない場合は、代わりにソケットの基盤となるフォルダーの権限を変更することを推奨します。たとえば、`RuntimeDirectoryMode=0700` を **[systemd オーバーライド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#overriding-part-of-the-service-unit)** の `[Service]` で使用します。
 
 ---
 
@@ -188,7 +188,7 @@ ASF には、作成時に unix ソケットを自動的に `chmod` して `0666`
 
 ## `認証` ヘッダー
 
-一般的には、 **[HTTPリクエストヘッダ](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**を使用する必要があります。 `認証` フィールドを値として設定します。 その方法は、ASFのIPCインターフェイスにアクセスするために使用している実際のツールによって異なります。 例えば、 `curl` を使用している場合は、パラメータとして `-H 'Authentication: MyPassword'` を追加する必要があります。 このようにして認証はリクエストのヘッダで渡されます。ここでは実際に行われるべきです。
+通常は、**[HTTP リクエストヘッダー](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)** を使用し、`Authentication` フィールドにパスワードを値として設定してください。 その方法は、ASFのIPCインターフェイスにアクセスするために使用している実際のツールによって異なります。 例えば、 `curl` を使用している場合は、パラメータとして `-H 'Authentication: MyPassword'` を追加する必要があります。 このようにして認証はリクエストのヘッダで渡されます。ここでは実際に行われるべきです。
 
 ## クエリ文字列の `パスワード` パラメータ
 
@@ -221,7 +221,7 @@ ASF はデフォルトでは `localhost` アドレスでのみ待ち受けるた
 
 ### 自分のツールやユーザースクリプトを使ってASF APIにアクセスできますか?
 
-これは、ASF APIが設計されたものであり、アクセスするためにHTTPリクエストを送信できるものは何でも使用できます。 ローカル userscript は **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** の仕組みに従います。そのため、追加のセキュリティ対策として `IPCPassword` が設定されている限り、すべてのオリジンからのアクセス（`*`）を許可します。 これにより、さまざまな認証済みの ASF API リクエストを実行できます。 潜在的に悪意のあるスクリプトを自動的に実行させることはありません( `IPCPassword` を知る必要があります)。
+これは、ASF APIが設計されたものであり、アクセスするためにHTTPリクエストを送信できるものは何でも使用できます。 ローカルユーザースクリプトは **[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)** のロジックに従います。また、追加のセキュリティ対策として `IPCPassword` が設定されている限り、これらについてはすべてのオリジンからのアクセス（`*`）を許可しています。 これにより、さまざまな認証済みの ASF API リクエストを実行できます。 潜在的に悪意のあるスクリプトを自動的に実行させることはありません( `IPCPassword` を知る必要があります)。
 
 ### ASFのIPCにリモートでアクセスすることはできますか?
 
@@ -229,7 +229,7 @@ ASF はデフォルトでは `localhost` アドレスでのみ待ち受けるた
 
 ### Apache や Nginx などのリバースプロキシの背後に ASF の IPC を使用できますか?
 
-**はい**, 当社のIPCは、このような設定と完全に互換性があります. セキュリティと互換性を確保するために自分のツールの前でも自由にホストできる 一般的に、ASFのKestrel httpサーバーは非常に安全であり、インターネットに直接接続されてもリスクはありません。 しかし、Apache や Nginx などのリバースプロキシの背後に置くと、それ以外の場合は不可能な追加機能を提供することができます。 例えば、ASFのインターフェイスを **[ベーシック認証](https://en.wikipedia.org/wiki/Basic_access_authentication)** で保護するなど。
+**はい**, 当社のIPCは、このような設定と完全に互換性があります. セキュリティと互換性を確保するために自分のツールの前でも自由にホストできる 一般的に、ASF の Kestrel HTTP サーバーは非常に安全で、インターネットに直接接続してもリスクはありません。ただし、Apache や Nginx などのリバースプロキシの背後に配置すると、**[基本認証](https://en.wikipedia.org/wiki/Basic_access_authentication)** で ASF のインターフェースを保護するなど、他の方法では実現できない追加機能を利用できます。
 
 例 Nginx 構成は以下にあります。 私たちは、完全で完全でありながらミニマリズム的な定義を含んでいます。 詳細については、 **[nginx ドキュメント](https://nginx.org/en/docs)** を参照してください。
 

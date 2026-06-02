@@ -21,7 +21,7 @@
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, 宝石をブースターパックに変えるための使いやすいインターフェースを提供するASF用のプラグインや、在庫や市場上場を管理するためのさまざまな機能。
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** を使用してカウンターストライク2と対話できるASF用プラグイン.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**。**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP)** を使用して Counter-Strike 2 とやり取りできる ASF 用プラグイン。
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, Steamで無料パッケージを見つけてアカウントに追加するASF用のプラグイン.
 
 ### **[Vita](https://github.com/ezhevita)**
@@ -41,7 +41,7 @@
 ## 統合
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, asF統合でPythonで書かれたテレグラムボット.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**。Web ブラウザー経由で **[ASF STM リスト](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** 上のボットへ自動取引オファーを送りたい人向けです。ASF が提供する `MatchActively` 機能は使用しません。
+- **[ASF STM ユーザースクリプト](https://greasyfork.org/en/scripts/404754-asf-stm)**。ASF が提供する `MatchActively` 機能を使用せず、Web ブラウザーを通じて、私たちの **[ASF STM リスト](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ja-JP#publiclisting)** 上のボットに自動トレードオファーを送信したい人向け。
 - **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, asf-integrationを搭載したPythonで書かれた別の(最小)テレグラムボット.
 
 ---

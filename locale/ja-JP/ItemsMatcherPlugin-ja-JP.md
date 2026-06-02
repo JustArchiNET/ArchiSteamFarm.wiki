@@ -1,6 +1,6 @@
 # ItemsMatcherPlugin
 
-`ItemsMatcherPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that extends ASF STM listing features. 具体的には、これには `PublicListing` が含まれます。これは **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#remotecommunication)** 内のものです。また、`MatchActively` も含まれます。これは **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#tradingpreferences)** 内のものです。 ASFには、リリースにバンドルされた `ItemsMatcherPlugin` が付属しているため、すぐに使用できます。
+`ItemsMatcherPlugin` は、ASF に ASF STM リスト機能を追加する公式 ASF **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ja-JP)** です。 具体的には、これには `PublicListing` in **[`RemoteCommunication`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#remotecommunication)** と `MatchActively` in **[`TradingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#tradingpreferences)** が含まれます。 ASFには、リリースにバンドルされた `ItemsMatcherPlugin` が付属しているため、すぐに使用できます。
 
 ---
 
@@ -8,7 +8,7 @@
 
 名前が示すように、公開リストは現在利用可能な ASF STM ボットのリストです。 これは **[私たちの Web サイト](https://asf.justarchi.net/STM)** に設置され、自動的に管理されています。`MatchActively` を使用する ASF ユーザーと、手動マッチングを行う ASF ユーザーおよび非 ASF ユーザーの両方に向けた公開サービスとして使われます。
 
-表示されるためには、満たすための要件のセットがあります。 最低限、`PublicListing` を `RemoteCommunication` で許可し（デフォルト設定）、`SteamTradeMatcher` を `TradingPreferences` で有効にしている必要があります。さらに、**[公開インベントリ](https://steamcommunity.com/my/edit/settings)**のプライバシー設定、**[制限なし](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)**のアカウント、そして有効な **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)** も必要です。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません 当然のことながら、トレーディングカードなど、指定された `MatchableTypes`から在庫に少なくとも1つ(取引可能な)アイテムを持っている必要があります。 それに加えて、 `500000` 以上のアイテムを持つボットは、過度のオーバーヘッドのため受け入れられません。 この場合いくつかの口座で在庫を分割することをお勧めします
+表示されるためには、満たすための要件のセットがあります。 最低限、`PublicListing` が `RemoteCommunication` で許可されていること（既定の設定）、`SteamTradeMatcher` が `TradingPreferences` で有効になっていること、**[インベントリ公開](https://steamcommunity.com/my/edit/settings)** のプライバシー設定、**[制限されていない](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** アカウント、そして **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ja-JP#asf-2fa)** が有効である必要があります。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません 当然のことながら、トレーディングカードなど、指定された `MatchableTypes`から在庫に少なくとも1つ(取引可能な)アイテムを持っている必要があります。 それに加えて、 `500000` 以上のアイテムを持つボットは、過度のオーバーヘッドのため受け入れられません。 この場合いくつかの口座で在庫を分割することをお勧めします
 
 `PublicListing` はデフォルトで有効ですが、すべての要件を満たしていない場合、Web サイトには表示**されない**ことに注意してください。特に `SteamTradeMatcher` はデフォルトでは有効になっていません。 基準を満たしていない人は、たとえ彼らが `PublicListing` を有効にしていても、ASFはいかなる方法でもサーバーと通信しません。 公開リストは、最新の安定版ASFとのみ互換性があり、古いボットの表示を拒否することがあります。 特に新しいバージョンでしか見つからないコア機能が欠けている場合は
 
@@ -20,7 +20,7 @@ ASFはログイン後、公開リストが使用するすべてのプロパテ�
 
 ### API
 
-ASF STMリストは当面ASFボットのみを受け付けています。 今のところ、私たちのリストにサードパーティのボットをリストする方法はありません。 彼らのコードを簡単に見直すことができないため、彼らが我々の取引ロジック全体を満たしていることを確認できません。 したがって、リストへの参加には最新の安定したASFバージョンが必要ですが、カスタム **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** で実行できます。
+ASF STMリストは当面ASFボットのみを受け付けています。 今のところ、私たちのリストにサードパーティのボットをリストする方法はありません。 彼らのコードを簡単に見直すことができないため、彼らが我々の取引ロジック全体を満たしていることを確認できません。 そのため、リストへの参加には最新の安定版 ASF が必要ですが、カスタム **[プラグイン](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ja-JP)** と併用して実行することは可能です。
 
 リスティングの消費者には、非常にシンプルな **[`/Api/Listing/Bots`](https://asf.justarchi.net/Api/Listing/Bots)** エンドポイントがあります。 `MatchActively` 機能の一部であるユーザーの在庫を除いて、私たちが持っているすべてのデータが含まれます。
 
@@ -48,21 +48,21 @@ ASF STMリストは当面ASFボットのみを受け付けています。 今の
 
 ## `一致するアクティブな`
 
-`MatchActively` の設定は、 **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading#steamtradematcher)** には、ボットが他の人に取引を送信するインタラクティブマッチングを含みます。 スタンドアロンでも、 `SteamTradeMatcher` の設定でも動作します。 この機能は、サードパーティのサーバーと有料リソースを使用して動作するため、 `LicenseID` を設定する必要があります。
+`MatchActively` 設定は、**[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ja-JP#steamtradematcher)** のアクティブ版であり、ボットが他の人にトレードを送信するインタラクティブなマッチングを含みます。 スタンドアロンでも、 `SteamTradeMatcher` の設定でも動作します。 この機能は、サードパーティのサーバーと有料リソースを使用して動作するため、 `LicenseID` を設定する必要があります。
 
-そのオプションを使用するには、満たすための要件のセットがあります。 最低限、**[制限なし](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)**のアカウント、有効な **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication#asf-2fa)**、そしてトレーディングカードなど、`MatchableTypes` に少なくとも 1 つの有効な種類が必要です。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません
+そのオプションを使用するには、満たすための要件のセットがあります。 最低限、**[制限されていない](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)** アカウント、有効な **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ja-JP#asf-2fa)**、そしてトレーディングカードなど、`MatchableTypes` に少なくとも 1 つの有効な種類が必要です。 追加の要件には、少なくとも15日以降にアクティブな2FAが含まれます。 最後のパスワードは5日以上前に変更されます。 ロックダウンや経済的な禁止、取引禁止などの口座制限はありません
 
 上記のすべての要件を満たす場合。 ASFは、現在利用可能なボットを積極的にマッチさせるために、定期的に弊社の **[公開ASF STMリスティング](#publiclisting)** と通信します。
 
 マッチング中、ASFボットは自身のインベントリを取得します 次に、私たちのサーバーと通信して、 `MatchableTypes` が他の現在利用可能なボットから一致しているすべてを見つけます。 私たちのサーバーと直接通信してくれたおかげで、 このプロセスは単一のリクエストを必要とし、利用可能なボットが私たちのために何か興味深いものを提供してくれるかどうかを直ちに情報を持っています - 一致が見つかった場合。 ASFは自動的にトレードオファーを送信し、確認します。
 
-このモジュールは透明になっています。 ASF開始から約 `1` 時間でマッチングが開始され、必要に応じて各 `6` 時間を繰り返します。 `MatchActively` 機能は、セット完成に向けて継続的に進めるための、長期的・定期的な手段として使うことを目的としています。一方、ASF を常時実行していない人は、`match` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** を使うことも検討できます。 このモジュールのターゲットユーザーはプライマリアカウントと「stash」代替アカウントです `MatchEverything` に設定されていないボットでも使用できます。 それに加えて、 `500000` を超えるアイテムを持つボットはオーバーヘッドが多いためマッチングできません。 この場合いくつかの口座で在庫を分割することをお勧めします
+このモジュールは透明になっています。 ASF開始から約 `1` 時間でマッチングが開始され、必要に応じて各 `6` 時間を繰り返します。 `MatchActively` 機能は、セット完成に向けて積極的に進めるための、長期的かつ定期的な手段として使用することを目的としています。ただし、ASF を 24 時間 365 日実行していない場合は、`match` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** の使用も検討できます。 このモジュールのターゲットユーザーはプライマリアカウントと「stash」代替アカウントです `MatchEverything` に設定されていないボットでも使用できます。 それに加えて、 `500000` を超えるアイテムを持つボットはオーバーヘッドが多いためマッチングできません。 この場合いくつかの口座で在庫を分割することをお勧めします
 
 ASFは、このオプションを使用して発生する要求と圧力を最小限に抑えるために最善を尽くします。 同時に上限とのマッチング効率を最大限に高めることができます 一致させ、プロセス全体を整理するためにボットを選択する正確なアルゴリズム はASFの実装の詳細であり、フィードバック、状況、および可能性のある将来のアイデアに関して変更することができます。
 
 現在のバージョンのアルゴリズムにより、ASFは `Any` ボットを最初に優先します。 ゲームの多様性を高めることができます `任意の` ボットを使い果たした場合、ASFは同じダイバーシティルールの下で `フェア` に移動します。 ASFは、設定された進行状況で欠落していないことを確認するために、少なくとも1回はすべての利用可能なボットを一度に一致させようとします。
 
-`MatchActively` は、`tbadd` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** でトレード対象からブラックリストに追加したボットを考慮し、それらとのアクティブマッチングは試みません。 これは、私たちが使用する可能性のあるダップがあっても、ASFには一致しないボットを伝えるために使用できます。
+`MatchActively` は、`tbadd` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** を通じてトレード対象からブラックリストに登録したボットを考慮し、それらをアクティブマッチングの対象にしようとはしません。 これは、私たちが使用する可能性のあるダップがあっても、ASFには一致しないボットを伝えるために使用できます。
 
 ASFはまた、貿易の申し出が通過するように最善を尽くします。 次の実行では、通常6時間以内に発生しますが、ASFはまだ受け入れられていなかった未定の取引オファーをキャンセルします。 積極的なボットを最初に好むよりも しかし、もしボットの優先順位を下げることが、私たちが必要とするマッチが最後にある場合でも、それらを再びマッチさせようとします(再び)。
 
@@ -84,6 +84,6 @@ ASFは、2015年10月のプロジェクトの開始時に設立されたオー�
 
 ### アクセスを取得するにはどうすればよいですか?
 
-`ItemsMatcher` は、 **[JustArchの GitHub](https://github.com/sponsors/JustArchi)** の月額$5+スポンサー層の一部として提供されます。 一度限りのスポンサーになることも可能です ただし、この場合、ライセンスは 1 か月間のみ有効になります (同じように拡張機能の可能性があります)。 $5 Tier (またはそれ以上)のスポンサーになったら、 **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#licenseid)** セクションを読んで、 `LicenseID` を取得して入力してください。 その後、選択したボットの `取引環境設定` で `マッチアクティブ` を有効にするだけです。
+`ItemsMatcher` は、 **[JustArchの GitHub](https://github.com/sponsors/JustArchi)** の月額$5+スポンサー層の一部として提供されます。 一度限りのスポンサーになることも可能です ただし、この場合、ライセンスは 1 か月間のみ有効になります (同じように拡張機能の可能性があります)。 $5 ティア以上のスポンサーになったら、**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#licenseid)** セクションを読んで `LicenseID` を取得し、入力してください。 その後、選択したボットの `取引環境設定` で `マッチアクティブ` を有効にするだけです。
 
 ライセンスを使用すると、限られた量のリクエストをサーバーに送信できます。 $5の階層では、 `マッチング` を1つのボットアカウントに使用できます（毎日4リクエスト） さらに5ドル追加するごとに、さらに2つのボットアカウントが追加されます(毎日8リクエスト)。 たとえば、3つのアカウントで実行したい場合は、10ドル以上のレベルが適用されます。

@@ -2,7 +2,7 @@
 
 ASFには、ランタイム中にロードできるカスタムプラグインのサポートが含まれています。 プラグインを使用すると、カスタムコマンド、カスタム取引ロジック、サードパーティのサービスやAPIとの統合などでASFの動作をカスタマイズできます。
 
-このページでは、作成、保守、公開など、開発者の視点から ASF プラグインについて説明します。 ユーザー視点の内容を見たい場合は、代わりに **[こちら](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** に移動してください。
+このページでは、作成、保守、公開など、開発者の視点から ASF プラグインについて説明します。 ユーザー向けの観点を確認したい場合は、代わりに **[こちら](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ja-JP)** に移動してください。
 
 ---
 
@@ -16,7 +16,7 @@ ASFには、ランタイム中にロードできるカスタムプラグイン�
 
 プラグインプロジェクトのベースとして使用できる（そして使用するべき） **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** を用意しています。 テンプレートの使用は**必須ではありません**（すべてを一から作成することもできます）が、開発を大幅に加速し、すべてを正しく整えるために必要な時間を短縮できるため、使用することを強くおすすめします。 テンプレートの **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** を確認するだけで、その先の手順を案内してくれます。 とはいえ、一から始めたい場合や、プラグインテンプレートで使用されている概念をよりよく理解したい場合に備えて、以下で基本を説明します。通常、私たちのプラグインテンプレートを使用することにした場合は、これらを行う必要はありません。
 
-プロジェクトは、**[コンパイル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** セクションで指定されている、対象 ASF バージョンに適したフレームワークをターゲットとする標準的な .NET ライブラリである必要があります。
+プロジェクトは、**[コンパイル](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-ja-JP)** セクションで指定されている、対象の ASF バージョンに適したフレームワークをターゲットとする標準の .NET ライブラリである必要があります。
 
 プロジェクトは、メインの `ArchiSteamFarm` アセンブリを参照する必要があります。参照先は、リリースの一部としてダウンロードしたビルド済みの `ArchiSteamFarm.dll` ライブラリ、またはソースプロジェクトのどちらでも構いません（たとえば、ASF ツリーをサブモジュールとして追加することにした場合など）。 これにより、ASF の構造、メソッド、プロパティにアクセスして確認できるようになります。特に、次の手順で継承する必要がある中核的な `IPlugin` インターフェースを確認できます。 プロジェクトは少なくとも `System.Composition.AttributedModel` も参照する必要があります。これにより、ASF が使用できるように `IPlugin` を `[Export]` できます。 それに加えて、一部のインターフェースで渡されるデータ構造を解釈するために、他の共通ライブラリを参照したい、または参照する必要がある場合もあります。ただし、それらが明示的に必要でない限り、現時点ではこれで十分です。
 
@@ -81,7 +81,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 これは、まず始めるためのごく基本的な例にすぎません。 独自のプラグイン内で使用できるインターフェースや実行できる操作の例を、役立つコメント付きで示した **[`ExamplePlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** プロジェクトを用意しています。 動作するコードから学びたい場合は、自由に確認してみてください。また、自分で `ArchiSteamFarm.Plugins` 名前空間を調べ、利用可能なすべてのオプションについて付属のドキュメントを参照することもできます。 以下では、それらをより分かりやすく説明するために、いくつかの中核的な概念についてもさらに詳しく取り上げます。
 
-サンプルプラグインではなく実際のプロジェクトから学びたい場合は、私たちが開発した公式プラグインがいくつかあります。たとえば、**[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**、**[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)**、**[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)** などです。 それに加えて、**[サードパーティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** セクションには、他の開発者によって開発されたプラグインもあります。
+サンプルプラグインではなく実際のプロジェクトから学びたい場合は、私たちが開発した公式プラグインがいくつかあります。たとえば、**[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**、**[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)**、**[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)** などです。 それに加えて、**[サードパーティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-ja-JP#asf-plugins)** セクションには、他の開発者によって開発されたプラグインもあります。
 
 ---
 
@@ -99,7 +99,7 @@ API の利用可否については非常にオープンな方針を取ってい�
 
 ASF はコンシューマーアプリケーションであり、無条件に依存できる固定された API サーフェスを持つ一般的なライブラリではない、という点を強調しておくことが重要です。 つまり、一度コンパイルしたプラグインが、今後のすべての ASF リリースで必ず動作し続けるとは考えられない、ということです。プログラムの開発を続けていく以上、それは単純に不可能ですし、後方互換性のために絶えず続く Steam の変更へ対応できなくなることは、私たちのケースでは適切ではありません。 これは当然のことと思われるかもしれませんが、その点を強調しておくことが重要です。
 
-ASF の公開部分が動作し続け、安定した状態を保てるよう最善を尽くしますが、十分な理由がある場合には、互換性を破ることも恐れません。その際は、私たちの **[非推奨化](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)** ポリシーに従います。 これは、ASF インフラストラクチャの一部として公開されている内部 ASF 構造 (例：`ArchiWebHandler`) に関して特に重要です。これらは将来のいずれかのバージョンで、ASF の改善の一環として改良される可能性があります (したがって、書き換えられる可能性もあります)。 変更ログで適切にお知らせし、実行時にも廃止予定の機能について適切な警告を表示するよう最善を尽くします。 私たちは、書き換えること自体を目的としてすべてを書き換えるつもりはありません。そのため、次の ASF マイナーバージョンが、バージョン番号が上がったという理由だけでプラグインを完全に壊してしまうことはまずないと考えてよいでしょう。ただし、変更ログを確認し、ときどきすべてが正常に動作しているか検証しておくことは、とても良い考えです。
+ASF の公開部分が動作し、安定した状態を保てるよう最善を尽くしますが、十分な理由が生じた場合には、**[非推奨](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-ja-JP)** ポリシーに従いながら、互換性を破ることもためらいません。 これは、ASF インフラストラクチャの一部として公開されている内部 ASF 構造 (例：`ArchiWebHandler`) に関して特に重要です。これらは将来のいずれかのバージョンで、ASF の改善の一環として改良される可能性があります (したがって、書き換えられる可能性もあります)。 変更ログで適切にお知らせし、実行時にも廃止予定の機能について適切な警告を表示するよう最善を尽くします。 私たちは、書き換えること自体を目的としてすべてを書き換えるつもりはありません。そのため、次の ASF マイナーバージョンが、バージョン番号が上がったという理由だけでプラグインを完全に壊してしまうことはまずないと考えてよいでしょう。ただし、変更ログを確認し、ときどきすべてが正常に動作しているか検証しておくことは、とても良い考えです。
 
 ---
 
@@ -159,7 +159,7 @@ ASF は、プラグインで自動更新を実装するための 2 つのイン�
 
 補足事項：
 
-- プラグインの更新には適切なASF設定値が必要です。 **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatemode)** または **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#pluginsupdatelist)** 。
+- プラグインの更新には、適切な ASF 設定値、具体的には **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#pluginsupdatemode)** および/または **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#pluginsupdatelist)** が必要になる場合があります。
 - 私たちのプラグインテンプレートには必要なものがすべて含まれているため、プラグインを適切な値に **[リネーム](https://github.com/JustArchiNET/ASF-PluginTemplate?tab=readme-ov-file#renaming-myawesomeplugin)** するだけで、そのまま動作します。
 - 最新リリースとプレリリースを組み合わせて使用できます。これらは、ユーザーが定義した `UpdateChannel` に従って使用されます。
 - プラグイン更新の無効化または有効化をプラグイン側で行うために、オーバーライド可能な `CanUpdate` boolean プロパティがあります。たとえば、一時的に更新をスキップしたい場合や、その他の理由がある場合に使用できます。

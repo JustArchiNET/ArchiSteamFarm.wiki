@@ -12,13 +12,13 @@ ASFは、Steamの非対話型（オフライン）取引をサポートしてい
 
 ASFは、`Master`（またはそれ以上）のアクセス権を持つユーザーから送信された取引は、アイテムの内容に関わらず常に承認します。 これにより、ボットインスタンスで集めたSteamカードを簡単に回収できるだけでなく、ボットがインベントリに保管しているSteamアイテム（CS:GOなど他のゲームのアイテムも含む）を簡単に管理できます。
 
-ASFは、取引モジュールからブラックリストに登録された（マスター以外の）ユーザーからの取引オファーは、内容に関わらず拒否します。 ブラックリストは標準の`BotName.db`データベースに保存され、`tb`、`tbadd`、`tbrm`**[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**で管理できます。 これはSteamが提供する標準のユーザーブロックの代替として機能しますが、慎重に使用してください。
+ASFは、取引モジュールからブラックリストに登録された（マスター以外の）ユーザーからの取引オファーは、内容に関わらず拒否します。 ブラックリストは標準の `BotName.db` データベースに保存され、`tb`、`tbadd`、`tbrm` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** で管理できます。 これはSteamが提供する標準のユーザーブロックの代替として機能しますが、慎重に使用してください。
 
 ASFは、`TradingPreferences`で`DontAcceptBotTrades`が指定されていない限り、ボット間で送信されるすべての`loot`系の取引も承認します。 つまり、デフォルトの`TradingPreferences`である`None`では、ASFはボットへの`Master`アクセス権を持つユーザーからの取引（上記で説明）と、ASFプロセスに参加している他のボットからのすべての寄付取引を自動的に承認します。
 
 `TradingPreferences`で`AcceptDonations`を有効にすると、ASFは寄付取引（ボットアカウントがアイテムを失わない取引）も承諾します。 このプロパティは非ボットアカウントにのみ影響し、ボットアカウントは`DontAcceptBotTrades`の影響を受けます。 `AcceptDonations`を使用すると、他の人やASFプロセスに参加していないボットからの寄付を簡単に承諾できます。
 
-`AcceptDonations`は**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**を必要としないことに注意してください。アイテムを失わない場合は確認が必要ないためです。
+`AcceptDonations` には **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ja-JP)** が必要ないことも覚えておくとよいでしょう。アイテムを失うわけではない場合、確認は不要だからです。
 
 `TradingPreferences`を適切に変更することで、ASFの取引機能をさらにカスタマイズすることもできます。 主要な`TradingPreferences`機能の1つは`SteamTradeMatcher`オプションで、これによりASFは欠けているバッジの完成に役立つ取引を承諾するための組み込みロジックを使用します。これは**[SteamTradeMatcher](https://www.steamtradematcher.com)**の公開リストとの連携で特に有用ですが、それなしでも機能します。 詳細は以下で説明されています。
 
@@ -49,4 +49,4 @@ STMは良好 (good)トレードのみを対象としています。つまり、S
 
 どの`TradingPreferences`を選択しても、ASFによってトレードが拒否された場合でも、自分で手動で承認することは可能です。 `BotBehaviour`のデフォルト値（`RejectInvalidTrades`を含まない）を維持していれば、ASFはこれらのトレードを無視するだけで、興味があれば自分で判断できます。 `MatchableTypes`以外のアイテムを含むトレードやその他すべてについても同様です。このモジュールはSTMトレードの自動化を支援するものであり、「良いトレード／悪いトレード」を決定するものではありません。 唯一の例外は、`tbadd`コマンドでトレードモジュールのブラックリストに登録したユーザーからのトレードで、これらは`BotBehaviour`設定に関わらず即座に拒否されます。
 
-SteamTradeMatcherオプションを有効にする場合は、**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**の利用を強く推奨します。この機能は、すべてのトレードを手動で承認する場合、その利便性が大きく損なわれるためです。 `SteamTradeMatcher`は、トレードの承認機能がなくても動作しますが、承認が遅れると確認待ちが溜まる可能性があります。
+このオプションを有効にする場合は、**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ja-JP)** の使用を強くおすすめします。すべてのトレードを手動で確認することにした場合、この機能の可能性を十分に活かせなくなるためです。 `SteamTradeMatcher`は、トレードの承認機能がなくても動作しますが、承認が遅れると確認待ちが溜まる可能性があります。

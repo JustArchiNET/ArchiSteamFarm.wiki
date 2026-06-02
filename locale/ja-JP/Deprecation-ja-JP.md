@@ -38,7 +38,7 @@ ASFは2つの非推奨ステージに従い、移行をはるかに簡単かつ�
 
 ## 例
 
-V3.1.2.2 より前の `--server` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)** は、`IPC` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)** に移動されました。
+V3.1.2.2 より前の `--server` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP)**は、`IPC` **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#global-config)**へ移動されました。
 
 ### ステージ1
 

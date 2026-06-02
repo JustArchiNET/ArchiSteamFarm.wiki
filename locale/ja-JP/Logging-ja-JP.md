@@ -1,6 +1,6 @@
 # ロギング
 
-ASFでは、ランタイム中に使用する独自のカスタムロギングモジュールを設定できます。 アプリケーションのディレクトリに `NLog.config` という名前の特別なファイルを入れることで行うことができます。 NLog on **[NLog wiki](https://github.com/NLog/NLog/wiki/Configuration-file)**のドキュメント全体を読むことができます。 しかしそれに加えて有用な例もあります
+ASFでは、ランタイム中に使用する独自のカスタムロギングモジュールを設定できます。 アプリケーションのディレクトリに `NLog.config` という名前の特別なファイルを入れることで行うことができます。 NLog のドキュメント全体は **[NLog Wiki](https://github.com/NLog/NLog/wiki/Configuration-file)** で読むことができますが、ここにも役立つ例がいくつかあります。
 
 ---
 
@@ -63,7 +63,7 @@ ASFは、 `トレース` ロギングレベルのユーザー/チャットメッ
 
 一般的に、ASFはできるだけ簡単で便利なものにしようとしています。 `grep` などのサードパーティツールを使用して手動でフィルタリングするのではなく、必要なメッセージのみをログに記録することができます。 以下に書かれているように NLog を適切に設定してください 非常に複雑なロギングルールをデータベース全体などのカスタムターゲットで指定できるはずです
 
-バージョン管理について - ASFは、ASFリリース時に **[NuGet](https://www.nuget.org/packages/NLog)** で利用可能な最新バージョンのNLogを常に出荷しようとしています。 ASFのNLogのwikiで見つけることができる機能を使用するのは問題ではありません - 最新のASFも使用していることを確認してください。
+バージョン管理について - ASFは、ASFリリース時に **[NuGet](https://www.nuget.org/packages/NLog)** で利用可能な最新バージョンのNLogを常に出荷しようとしています。 NLog Wiki で見つかる機能は、ASF で使用しても問題ないはずです。ただし、ASF も最新のものを使用していることを確認してください。
 
 ASF統合の一環として、ASFには追加のASF NLogロギングターゲットのサポートも含まれています。
 
@@ -73,7 +73,7 @@ ASF統合の一環として、ASFには追加のASF NLogロギングターゲッ
 
 以下の例では、好みに合わせてログをカスタマイズする方法を示します。
 
-スターターとして、 **[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** ターゲットのみを使用します。 最初の `NLog.config` は次のようになります。
+手始めに、**[ColoredConsole](https://github.com/nlog/nlog/wiki/ColoredConsole-target)** ターゲットのみを使用します。 最初の `NLog.config` は次のようになります。
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
