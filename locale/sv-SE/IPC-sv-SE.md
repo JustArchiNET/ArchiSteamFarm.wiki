@@ -178,6 +178,8 @@ Unix-uttag stöds på plattformar som inte är fönster. Nedanstående kommer at
 
 ASF har anpassad logik som automatiskt kommer `chmod` unix socket till `0666` vid skapandet. Om detta av någon chans är oönskat rekommenderar vi att ändra behörigheten för sockets underliggande mapp istället, t.ex. genom att använda `RuntimeDirectoryMode=0700` i **[systemd åsidosätta](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
+Unix uttag kan användas som ett alternativ till standard TCP uttag i utvalda program som stöder denna typ av kommunikation, e. . som uppströms server för olika **[omvänd proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mekanismer.
+
 ---
 
 # Autentisering

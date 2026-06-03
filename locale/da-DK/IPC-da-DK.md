@@ -178,6 +178,8 @@ Unix-stikkontakter understøttes på ikke-windows platforme. The below will work
 
 ASF har brugerdefineret logik, der automatisk `chmod` unix socket til `0666` ved oprettelsen. Hvis dette tilfældigvis er uønsket, anbefaler vi at ændre tilladelse til stikkontaktens underliggende mappe i stedet, f.eks. ved at bruge `RuntimeDirectoryMode=0700` i **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
+Unix stikkontakter kan bruges som et alternativ til standard TCP stikkontakter i udvalgte software, der understøtter denne type kommunikation, e. . som opstrømsserver for forskellige **[omvendt proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mekanismer.
+
 ---
 
 # Godkendelse

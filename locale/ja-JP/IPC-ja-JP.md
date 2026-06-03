@@ -178,6 +178,8 @@ Unix ソケットは Windows 以外のプラットフォームでサポートさ
 
 ASF には、作成時に unix ソケットを自動的に `chmod` して `0666` にする独自のロジックがあります。 万が一これが望ましくない場合は、代わりにソケットの基盤となるフォルダーの権限を変更することを推奨します。たとえば、`RuntimeDirectoryMode=0700` を **[systemd オーバーライド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#overriding-part-of-the-service-unit)** の `[Service]` で使用します。
 
+Unix ソケットは、このタイプの通信をサポートする選択されたソフトウェアにおける標準の TCP ソケットの代替として使用することができます。e. を選択します。 **[リバースプロキシ](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** メカニズムの上流サーバとして
+
 ---
 
 # 認証

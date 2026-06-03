@@ -178,6 +178,8 @@ Unixové zásuvky jsou podporovány na platformě bez oken. Níže uvedené pole
 
 ASF má vlastní logiku, která bude při vytvoření automaticky `chmod` unix socket `0666`. Pokud je to náhodou nechtěné, doporučujeme upravit místo toho oprávnění základní složky socketu, např. použitím `RuntimeDirectoryMode=0700` v **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** pod `[Service]`.
 
+Unix sockety lze použít jako alternativu ke standardním TCP zásuvkám ve vybraném softwaru, který podporuje tento typ komunikace, např. . jako předcházející server pro různé mechanismy **[reverzní proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
+
 ---
 
 # Ověření

@@ -178,6 +178,8 @@ Sockurile Unix sunt acceptate pe platformele non-windows. Mai jos va funcţiona 
 
 ASF are logică personalizată care va avea automat `chmod` socket-ul unix la `0666` la creare. Dacă cu orice șansă acest lucru nu este dorit, vă recomandăm să modificați în schimb permisiunea pentru dosarul de bază al socket-ului, de ex. folosind `RuntimeDirectoryMode=0700` în **[sistem de suprascriere](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** sub `[Service]`.
 
+Sockurile Unix pot fi folosite ca o alternativă la prizele TCP standard în software-ul selectat care acceptă acest tip de comunicare, e. . ca server din amonte pentru diverse mecanisme **[verso proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
+
 ---
 
 # Autentificare

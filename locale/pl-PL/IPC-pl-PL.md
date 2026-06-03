@@ -178,6 +178,8 @@ Gniazda Unix są obsługiwane na platformach innych niż okienka. Poniżej zadzi
 
 ASF posiada własną logikę, która automatycznie `chmod` gniazdo unix do `0666` po utworzeniu. Jeśli jakakolwiek szansa to nie jest pożądane, zalecamy zmodyfikowanie uprawnień do folderu bazowego gniazda, np. używając `RuntimeDirectoryMode=0700` w **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** w `[Service]`.
 
+Gniazda Unix mogą być używane jako alternatywa dla standardowych gniazd TCP w wybranym oprogramowaniu obsługującym ten rodzaj komunikacji. . jako serwer upstream dla różnych mechanizmów **[reverse proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
+
 ---
 
 # Uwierzytelnianie

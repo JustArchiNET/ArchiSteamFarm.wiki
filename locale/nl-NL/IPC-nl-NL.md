@@ -178,6 +178,8 @@ Unix sockets worden ondersteund op niet-windows platformen. De hieronder werkt u
 
 ASF heeft een aangepaste logica die automatisch `chmod` de unix socket naar `0666` na de schepping zal gebruiken. Als dit niet gewenst is, raden we aan om in plaats daarvan de permissie van de onderliggende map van de socket te wijzigen. door `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** onder `[Service]` te gebruiken.
 
+Unix sockets kunnen worden gebruikt als een alternatief voor standaard TCP-sockets in geselecteerde software die dit type communicatie bijvoorbeeld ondersteunt. . als upstream server voor verschillende **[reverse proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mechanismen.
+
 ---
 
 # Authenticatie

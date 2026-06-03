@@ -178,6 +178,8 @@ Unix сокети підтримуються на невіконних плат�
 
 ASF має користувацьку логіку, яка буде автоматично `chmod` unix сокет до `0666` при створенні. If by any chance this is unwanted, we recommend to modify permission of the socket's underlying folder instead, e.g. by using `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
+Unix сокети можна використовувати як альтернативу стандартним TCP сокетам у вибраному програмному забезпеченні, що підтримує такий тип з'єднання. . як сервер upstream для різних **[зворотний проксі](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
+
 ---
 
 # Автентифікація

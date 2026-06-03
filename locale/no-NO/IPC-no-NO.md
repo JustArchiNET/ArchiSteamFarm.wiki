@@ -178,6 +178,8 @@ Unix silker støttes på ikke-vinduer plattformer. The below will work out of th
 
 ASF har egendefinert logikk som automatisk vil `chmod` unix kontakten til `0666` ved oppretting. Hvis dette på en eller annen sjanse ikke ønskes, anbefaler vi å endre tillatelsen av lommeens underliggende mappe i stedet, f.eks. ved hjelp av `RuntimeDirectoryMode=0700` i **[systemd overstyring](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
 
+Unix kontakter kan brukes som et alternativ til standard TCP-kontakter i valgt programvare som støtter denne typen kommunikasjon, . . Som oppstrøms server for ulike **[revers-proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mekanismer.
+
 ---
 
 # Autentisering

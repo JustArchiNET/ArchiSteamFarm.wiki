@@ -178,6 +178,8 @@ ASF-ui 是一个社区项目，主要为最终用户提供了一个用户友好�
 
 在创建 Unix 套接字时，ASF 有自己的逻辑，自动执行 `chmod` 设置套接字的权限为 `0666`。 如果您不希望这样做，我们建议您修改套接字底层目录的权限，例如，通过 [**Systemd 覆盖**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-zh-CN#覆盖服务单元的部分配置)，在 `[Service]` 下设置 `RuntimeDirectoryMode=0700`。
 
+对于支持的软件来说，Unix 套接字可以作为标准 TCP 套接字的替代进行通信，例如，作为各种[**反向代理**](#我可以将-asf-的-ipc-部署在-apache-或者-nginx-的反向代理后吗)的上游服务器。
+
 ---
 
 # 身份认证

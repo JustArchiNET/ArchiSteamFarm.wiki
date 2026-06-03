@@ -178,6 +178,8 @@ Los sockets Unix están soportados en plataformas que no sean Windows. Lo siguie
 
 ASF tiene una lógica personalizada que automáticamente hará `chmod` al socket unix a `0666` al crearse. Si por algún motivo esto no es lo deseado, en su lugar recomendamos modificar los persmisos de la carpeta subyacente del socket, por ejemplo, usando `RuntimeDirectoryMode=0700` en **[anular systemd](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-es-es#anular-parte-de-la-unidad-de-servicio)** bajo `[Service]`.
 
+Los sockets Unix se pueden utilizar como alternativa a los sockets TCP estándar en el software seleccionado que soporta este tipo de comunicación. . como servidor principal para varios mecanismos **[proxy inverso](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
+
 ---
 
 # Autenticación

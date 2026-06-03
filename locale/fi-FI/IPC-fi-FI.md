@@ -178,6 +178,8 @@ Unix-pistorasiat ovat tuettuja ei-ikkunoita alustoilla. Alla oleva kohta poistuu
 
 ASF on mukautettu logiikka, joka automaattisesti `chmod` unix pistorasia `0666` luokse. Jos sattumalta tätä ei haluta, suosittelemme sen sijaan muuttamaan pistokkeen taustalla olevan kansion lupia, esim. käyttämällä `RuntimeDirectoryMode=0700` **[-järjestelmässä ohita](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** `[Service]`.
 
+Unix pistorasiat voidaan käyttää vaihtoehtona vakio TCP pistorasiat valituissa ohjelmisto, joka tukee tällaista viestintää, e. . kuten ylävirtaan palvelimen eri **[käänteinen välityspalvelin](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mekanismit.
+
 ---
 
 # Todennus
