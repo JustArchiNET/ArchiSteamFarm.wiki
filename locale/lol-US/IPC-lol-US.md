@@ -178,7 +178,7 @@ UNIX SOCKETS R SUPPORTD ON NON-WINDOWS PLATFORMS. TEH BELOW WILL WERK OUT OV TEH
 
 ASF HAS CUSTOM LOGIC DAT WILL AUTOMATICALLY `chmod` TEH UNIX SOCKET 2 `0666` UPON CREASHUN. IF BY ANY CHANCE DIS AR TEH UNWANTD, WE RECOMMEND 2 MODIFY PERMISHUN OV TEH SOCKETS UNDERLYIN FOLDR INSTEAD, E.G. BY USIN `RuntimeDirectoryMode=0700`> IN **[systemd OVERRIDE](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-lol-US#overridin-part-ov-teh-service-unit)** UNDR `[Service]`.
 
-Unix sockets can be used as an alternative to standard TCP sockets in selected software that supports this type of communication, e.g. as upstream server for various **[reverse proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mechanisms.
+UNIX SOCKETS CAN BE USD AS AN ALTERNATIV 2 STANDARD TCP SOCKETS IN SELECTD SOFTWARE DAT SUPPORTS DIS TYPE OV COMMUNICASHUN, E.G. AS UPSTREAM SERVR 4 VARIOUS <STRONG X-ID="1"><A HREF="#i-can-use-asfs-ipc-behind-reverse-proxy-such-as-apache-or-nginx">REVERSE PROXY</A></STRONG> MECHANISMS.
 
 ---
 
