@@ -40,7 +40,7 @@
 * **[🌐 לוקליזציה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
 * **[📝 רישום](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
 * **[💾 הגדרת זיכרון נמוך](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
+* **[🕵🏼‍♂️ תוסף ניטור](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
 * **[🔌 פלאגינים](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
 * **[🔐 אבטחה](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
 * **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
@@ -53,5 +53,5 @@
 * **[🏗️ הידור](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
 * **[🤝 הנחיות תרומה](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
 * **[⚖️ רישיון](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Plugins development](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
+* **[🥷 פיתוח תוספים](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
 * **[🏭 מחזור שחרור](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
