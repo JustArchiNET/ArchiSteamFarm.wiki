@@ -24,15 +24,15 @@ ASF는 모든 사람들이 ASF를 전세계의 모든 언어로 번역할 수 �
 
 예를 들어, 아래와 같은 문자열이 있습니다.
 
-> We have {0} games to farm.
+> 파밍할 게임이 {0}개 있습니다.
 
 하지만 당신의 언어로는 다음 문장이 더 말이 될 수도 있습니다.
 
-> The number of games to farm is equal to {0}.
+> 파밍할 게임 수는 {0}개입니다.
 
 또는,
 
-> {0} is the number of games to farm.
+> {0}은(는) 파밍할 게임 수입니다.
 
 이 유연성은 당신을 위해 특별히 제공되므로, 각 부분을 잘라서 번역하는 대신 ASF 문장을 당신의 언어에 더 알맞게 약간 말을 바꾸고 ASF에서 제공하는 숫자나 다른 정보를 당신이 한 번역에 맞는 장소로 옮길 수 있습니다. 이렇게 해서 전체적인 번역 품질이 개선됩니다.
 
@@ -60,13 +60,13 @@ Crowdin 혹은 우리가 신뢰하고 확인가능한 다른 현지화 플랫폼
 
 어떻게 번역할지 모르거나, 승인된 번역이 틀렸거나, 더욱 정확한 문맥이 필요하는 등 특정 번역에 문제가 있는 경우, [X] 이슈로 표시하여 해당 문자열에 댓글로 달아주시기 바랍니다.
 
-**기술적/개발 설명이나 관리자 작업이 필요하지 않은 경우 이슈마크를 사용하지 마십시오.** You're free to use comments for discussion related to translation of given string, but issue should be used only when you need further technical explanation or admin correction, and it will typically involve somebody who does not even speak the language you're translating to, so please stick with English when writing issue comment (so we can understand what the issue is).
+**기술적/개발 설명이나 관리자 작업이 필요하지 않은 경우 이슈마크를 사용하지 마십시오.** 특정 문자열의 번역과 관련된 논의를 위해 댓글 기능을 자유롭게 사용하실 수 있습니다. 다만 이슈(issue)는 추가적인 기술적 설명이나 관리자의 수정이 필요한 경우에만 사용해 주세요. 이슈를 처리하는 사람이 대상 언어를 전혀 모를 수도 있으니, 저희가 문제를 파악할 수 있도록 이슈 댓글은 영어로 작성해 주시기 바랍니다.
 
 현재 4가지 종류의 이슈를 지원합니다:
 - 일반 질문 - 아래 이슈에 해당하지 않는 모든 경우를 말합니다. 일반적으로 이 종류는 **피해주시기 바랍니다**. 만약 문제가 아래 종류에 해당사항이 없다면 번역 이슈가 **아닐 가능성이 높습니다**. 모든 경우의 수를 대비해서 만들어 둔 상태입니다.
-- 현재 번역이 잘못됨 - 이미 교정자에 의해 승인된 번역이지만 오타가 있거나 번역을 개선할 유효한 제안이 있는 경우 등 **틀렸다고** 판단될때에만 사용하시기 바랍니다. 또한, 커뮤니티나 투표로 정해진 번역에는 절대 사용하지 마십시오. 이 경우 해당 번역자와 연락하여 수정을 요청하거나, 혹은 리뷰하기 항목에서 설명한 것 처럼 더 나은 번역에 투표하십시오. We'll remove the approval of the translation and notify the appropriate proof-reader in charge of the language to take into account your comment and verify again.
+- 현재 번역이 잘못됨 - 이미 교정자에 의해 승인된 번역이지만 오타가 있거나 번역을 개선할 유효한 제안이 있는 경우 등 **틀렸다고** 판단될때에만 사용하시기 바랍니다. 또한, 커뮤니티나 투표로 정해진 번역에는 절대 사용하지 마십시오. 이 경우 해당 번역자와 연락하여 수정을 요청하거나, 혹은 리뷰하기 항목에서 설명한 것 처럼 더 나은 번역에 투표하십시오. 해당 번역의 승인을 취소하고, 해당 언어를 담당하는 교정자(proof-reader)에게 알려 의견을 반영하여 다시 검토하도록 하겠습니다.
 - 문맥 정보 부족 - 현재 번역중인 내용이 ASF의 어느 부분인지, 해당 문자열의 문맥 혹은 의도가 무엇인지 확실하지 않을때 사용하시기 바랍니다. 이 종류는 ASF 개발쪽에서만 사용하여야 합니다. 즉 해당 문자열을 어떻게 번역할지 확실치 않아서 기술적 지원이 필요하다는 뜻입니다.
-- 원본 문자열 오류 - 영어 원본 문자열이 틀렸다고 생각하는 경우에만 사용하십시오. Quite rare, but not all of us are speaking English natively either, so feel free to use it if you have a general idea how it could be improved. Alternatively, since this is strictly related to the development, you may use our **[GitHub issues](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)** for that purpose, if you'd like to.
+- 원본 문자열 오류 - 영어 원본 문자열이 틀렸다고 생각하는 경우에만 사용하십시오. 드문 경우이긴 하지만, 저희 모두가 영어를 모국어로 쓰는 것도 아니니 개선할 부분에 대한 대략적인 아이디어가 있으시다면 편하게 사용해 주세요. 또는 이 사안이 개발과 직접적으로 관련이 있다면, 원하실 경우 저희 **[GitHub 이슈](https://github.com/JustArchiNET/ArchiSteamFarm/issues/new/choose)**를 이용하셔도 됩니다.
 
 ---
 
@@ -78,7 +78,7 @@ Crowdin 혹은 우리가 신뢰하고 확인가능한 다른 현지화 플랫폼
 
 선택된 언어에는 적절한 교정자가 있을 수 있으며, 이들은 번역을 검증하고 최종 버전을 승인합니다. 이는 번역이 이루어진 후 최종 단계이며, 현지화를 더욱 개선할 수 있게 해줍니다.
 
-ASF는 해당 언어를 **가능한 한 빨리** 추가할 것입니다. 즉, 승인을 받거나 심지어 100% 번역되지 않아도 된다는 뜻입니다. 드문 일이지만 선택된 교정자가 다르게 결정하지 않는한, 항상 투표에서 가장 인기있는 문자열이 실제 문자열로 사용될 것입니다. Therefore, you can see your efforts being included in the very next ASF release - our automation systems merge translations from Crowdin back to ASF repo on daily basis.
+ASF는 해당 언어를 **가능한 한 빨리** 추가할 것입니다. 즉, 승인을 받거나 심지어 100% 번역되지 않아도 된다는 뜻입니다. 드문 일이지만 선택된 교정자가 다르게 결정하지 않는한, 항상 투표에서 가장 인기있는 문자열이 실제 문자열로 사용될 것입니다. 따라서 여러분의 번역 기여는 바로 다음 ASF 릴리스에 반영되는 것을 확인하실 수 있습니다 - 저희 자동화 시스템이 매일 Crowdin의 번역을 ASF 저장소(repo)에 병합하고 있습니다.
 
 ---
 
@@ -144,8 +144,8 @@ Crowdin에서 처음 할 일은 편집기 설정으로 가서 HTML 태그가 "Sh
 
 이제 Crowdin에서 형식에 맞추어 번역을 하는 동안 다음과 같이 텍스트에 포함된 ASF 링크를 보게될 것입니다:
 
-* String to translate together with HTML tags (majority of strings, where only a part of the sentence is a link)
-* Alone string to translate, with link included in `Hidden texts` -> `Link addresses` (rare, where entire string is a link, most common in sidebar - those require proofreader access to translate, sadly)
+* HTML 태그와 함께 번역해야 하는 문자열 (문장의 일부만 링크인 대부분의 경우)
+* `Hidden texts` -> `Link addresses`에 링크가 포함된, 단독으로 번역해야 하는 문자열 (문자열 전체가 링크인 드문 경우이며, 사이드바에서 가장 흔합니다 - 아쉽게도 이런 항목은 번역하려면 교정자(proofreader) 권한이 필요합니다)
 
 위의의 예제는 첫번째 경우입니다. "설치하기"만 링크이므로 Crowdin에서는 다음과 같이 표시됩니다:
 
@@ -185,7 +185,7 @@ Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[p
 
 > Jeśli jesteś nowym użytkownikiem, zalecamy rozpoczęcie od korzystania z **[przewodnika po konfiguracji](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pl-PL)**.
 
-When no HTML is present (second case), this is even easier since you can just go to `Hidden texts` -> `Link addresses`.
+HTML이 없는 경우(두 번째 경우)라면, `Hidden texts` -> `Link addresses`로 바로 이동하시면 되므로 더욱 간단합니다.
 
 ---
 
@@ -233,7 +233,7 @@ When no HTML is present (second case), this is even easier since you can just go
 
 > 이는 특히 등록할 키가 많고 전체를 다 등록하기 전에 <code>RateLimited</code>에 도달할 것이 확실한 경우에 유용합니다.
 
-보다시피 위의 `RateLimited` 단어는 코드 블록 안에 있으며 ASF 내부 코드 상태를 가리키므로 번역되어서는 안됩니다. Likewise, you shouldn't translate other code blocks, such as names of config properties (e.g. `TradingPreferences`), enum members (e.g. `Stable` and `PreRelease` options of `UpdateChannel`) and likewise.
+보다시피 위의 `RateLimited` 단어는 코드 블록 안에 있으며 ASF 내부 코드 상태를 가리키므로 번역되어서는 안됩니다. 마찬가지로, 설정 속성 이름(예: `TradingPreferences`)이나 열거형(enum) 값(예: `UpdateChannel`의 `Stable`, `PreRelease` 옵션) 같은 다른 코드 블록도 번역하시면 안 됩니다.
 
 하지만, 이 단어들이 번역되어서는 안된다고해서 괄호등을 사용해서 적절한 번역을 그 옆에 넣어서는 안된다는 것은 아닙니다.
 
@@ -247,17 +247,17 @@ When no HTML is present (second case), this is even easier since you can just go
 
 ## 명예의 전당
 
-더 나은 ASF 현지화를 위해 자신의 소중한 시간을 할애해준 사람들에게 영원한 감사를 전하고 싶습니다. 그들의 노력은 믿을 수 없는 것이고, 당신은 그들 덕에 위키를 포함한 완벽한 번역을 즐길 수 있습니다. As a token of appreciation, all people listed here are offered free access to **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature upon a **[request](https://crowdin.com/messages/create/13177432/240376)**.
+더 나은 ASF 현지화를 위해 자신의 소중한 시간을 할애해준 사람들에게 영원한 감사를 전하고 싶습니다. 그들의 노력은 믿을 수 없는 것이고, 당신은 그들 덕에 위키를 포함한 완벽한 번역을 즐길 수 있습니다. 감사의 표시로, 여기 명단에 있는 모든 분들께는 **[요청](https://crowdin.com/messages/create/13177432/240376)** 시 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** 기능을 무료로 이용하실 수 있도록 제공합니다.
 
-| 기여자                                                        | 언어              |
-| ---------------------------------------------------------- | --------------- |
-| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, Spanish |
-| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | 포르투칼어(BR)       |
-| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | 중국어(CN)         |
-| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | Chinese (TW)    |
-| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | 독일어             |
-| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | 러시아어와 우크라이나어    |
-| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, German  |
-| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | 중국어(HK)         |
+| 기여자                                                        | 언어           |
+| ---------------------------------------------------------- | ------------ |
+| **[Astaroth](https://crowdin.com/profile/astaroth2012)**   | LOLCAT, 스페인어 |
+| **[Dead_Sam](https://crowdin.com/profile/Dead_Sam)**       | 포르투칼어(BR)    |
+| **[deluxghost](https://crowdin.com/profile/deluxghost)**   | 중국어(CN)      |
+| **[DragonTaki](https://crowdin.com/profile/dragontaki)**   | 중국어(TW)      |
+| **[LittleFreak](https://crowdin.com/profile/littlefreak)** | 독일어          |
+| **[Ryzhehvost](https://crowdin.com/profile/Ryzhehvost)**   | 러시아어와 우크라이나어 |
+| **[MrBurrBurr](https://crowdin.com/profile/MrBurrBurr)**   | LOLCAT, 독일어  |
+| **[XinxingChen](https://crowdin.com/profile/XinxingChen)** | 중국어(HK)      |
 
 ASF 현지화의 품질을 개선해주셔서 감사합니다!

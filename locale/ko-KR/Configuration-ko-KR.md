@@ -4,7 +4,7 @@
 
 * **[소개](#introduction)**
 * **[웹 기반 환경설정 생성기(ConfigGenerator)](#web-based-configgenerator)**
-* **[ASF-ui configuration](#asf-ui-configuration)**
+* **[ASF-ui 설정](#asf-ui-configuration)**
 * **[수동 환경설정](#manual-configuration)**
 * **[일반 환경설정](#global-config)**
 * **[봇 환경설정](#bot-config)**
@@ -24,7 +24,7 @@ ASF 환경설정은 두개의 주요 부분으로 나누어집니다. 일반(프
 
 ASF는 환경설정 파일을 저장하기 위하여 **[JSON](https://ko.wikipedia.org/wiki/JSON)** 형식을 사용합니다. 사람에게 친숙하고, 읽을 수 있으며 프로그램을 설정할 수 있는 가장 보편적인 형식입니다. 걱정하지 마십시오. ASF를 설정하기 위해 JSON을 알 필요는 없습니다. 어떤 종류의 bash 스크립트로 ASF 환경설정을 대량생성하길 원하는 경우가 있어서 언급했을 뿐입니다.
 
-Configuration can be done in several ways. You can use our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**, which is a local app independent of ASF. You can use our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC frontend for configuration done directly in ASF. Lastly, you can always generate config files manually, as they follow fixed JSON structure specified below. We'll explain shortly the available options.
+설정은 여러 방법으로 진행할 수 있습니다. 저희의 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**를 사용할 수 있으며, 이는 ASF와 독립적으로 실행되는 로컬 앱입니다. ASF 내에서 직접 설정을 진행할 수 있는 저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC 프론트엔드를 사용할 수도 있습니다. 마지막으로, 아래에 명시된 고정된 JSON 구조를 따르기만 하면 언제든지 설정 파일을 직접 수동으로 생성할 수도 있습니다. 사용 가능한 옵션들은 곧이어 설명드리겠습니다.
 
 ---
 
@@ -38,19 +38,19 @@ The purpose of our **[Web-based ConfigGenerator](https://justarchinet.github.io/
 
 ---
 
-## ASF-ui configuration
+## ASF-ui 설정
 
-Our **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC interface allows you to configure ASF as well, and is superior solution for reconfiguring ASF after generating the initial configs due to the fact that it can edit the configs in-place, as opposed to Web-based ConfigGenerator which generates them statically.
+저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC 인터페이스로도 ASF를 설정할 수 있으며, 초기 설정을 생성한 이후 ASF를 다시 설정하려는 경우에는 더 우수한 방법입니다. Web 기반 ConfigGenerator가 설정을 정적으로 생성하는 것과 달리, 이 방식은 설정을 그 자리에서(in-place) 바로 수정할 수 있기 때문입니다.
 
-In order to use ASF-ui, you must have our **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** interface enabled itself. `IPC` is enabled by default, therefore you can access it right away, as long as you didn't disable it yourself.
+ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** 인터페이스가 활성화되어 있어야 합니다. `IPC`는 기본적으로 활성화되어 있으므로, 직접 비활성화하지 않는 한 바로 접근할 수 있습니다.
 
-After launching the program, simply navigate to ASF's **[IPC address](http://localhost:1242)**. If everything worked properly, you can change ASF configuration from there as well.
+프로그램을 실행한 후, ASF의 **[IPC 주소](http://localhost:1242)**로 이동하기만 하면 됩니다. 모든 것이 정상적으로 작동했다면, 그곳에서 ASF 설정도 변경할 수 있습니다.
 
 ---
 
 ## 수동 환경설정
 
-In general we strongly recommend using either our ConfigGenerator or ASF-ui, as it's much easier and ensures you won't make a mistake in the JSON structure, but if for some reason you don't want to, then you can also create proper configs manually. Check JSON examples below for a good start in proper structure, you can copy the content into a file and use it as a base for your config. Since you're not using any of our frontends, ensure that your config is **[valid](https://jsonlint.com)**, as ASF will refuse to load it if it can't be parsed. Even if it's a valid JSON, you also have to ensure that all the properties have the proper type, as required by ASF. For proper JSON structure of all available fields, refer to **[JSON mapping](#json-mapping)** section and our documentation below.
+일반적으로 저희 ConfigGenerator나 ASF-ui 중 하나를 사용하시길 강력히 권장합니다. 이 방법이 훨씬 쉽고 JSON 구조에서 실수하지 않도록 보장해주기 때문입니다. 하지만 어떤 이유로든 이를 원하지 않으신다면, 직접 수동으로 올바른 설정을 작성하실 수도 있습니다. 올바른 구조로 시작하려면 아래의 JSON 예시를 확인하세요. 해당 내용을 파일에 복사하여 설정의 기본 틀로 사용할 수 있습니다. 저희 프론트엔드를 전혀 사용하지 않으시는 경우, 설정 파일이 **[유효한지(valid)](https://jsonlint.com)** 확인하세요. ASF는 파싱할 수 없는 파일은 로드를 거부합니다. 유효한 JSON이라 하더라도, ASF가 요구하는 대로 모든 속성이 올바른 타입을 가지고 있는지도 반드시 확인해야 합니다. 모든 사용 가능한 필드의 올바른 JSON 구조에 대해서는, **[JSON 매핑](#json-mapping)** 섹션과 아래의 문서를 참고하세요.
 
 ---
 
@@ -104,7 +104,7 @@ In general we strongly recommend using either our ConfigGenerator or ASF-ui, as 
 
 ### `AutoRestart`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 필요할때 ASF가 자동으로 재시작할지를 정의합니다. `UpdatePeriod` 혹은 `update` 명령으로 수행되는 ASF업데이트나, `ASF.json` 환경설정 변경, `restart` 명령 등 ASF가 재시작을 필요로 하는 몇가지 이벤트가 있습니다. 일반적으로, 재시작은 두 부분으로 이루어져 있습니다. 새로운 프로세스의 생성과 현재 프로세스의 종료입니다. Most users should be fine with it and keep this property with default value of `true`, however - if you're running ASF through your own script and/or with `dotnet`, you may want to have full control over starting the process, and avoid a situation such as having new (restarted) ASF process running somewhere silently in the background, and not in the foreground of the script, that exited together with old ASF process. 새 프로세스가 더이상 직계 차일드 프로세스가 아니라는 사실이 특히 중요합니다. 표준 콘솔 입력을 사용하지 못할수도 있습니다.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 필요할때 ASF가 자동으로 재시작할지를 정의합니다. `UpdatePeriod` 혹은 `update` 명령으로 수행되는 ASF업데이트나, `ASF.json` 환경설정 변경, `restart` 명령 등 ASF가 재시작을 필요로 하는 몇가지 이벤트가 있습니다. 일반적으로, 재시작은 두 부분으로 이루어져 있습니다. 새로운 프로세스의 생성과 현재 프로세스의 종료입니다. 대부분의 사용자는 이 속성을 기본값인 `true`로 유지하셔도 괜찮습니다. 하지만 직접 작성한 스크립트나 `dotnet`을 통해 ASF를 실행 중이라면, 프로세스 시작을 완전히 직접 제어하고 싶으실 수 있습니다. 예를 들어 새로 (재시작된) ASF 프로세스가 스크립트의 foreground가 아닌 백그라운드 어딘가에서 조용히 실행 중이고, 기존 ASF 프로세스와 함께 스크립트가 종료되어버리는 상황을 방지하고 싶을 때입니다. 새 프로세스가 더이상 직계 차일드 프로세스가 아니라는 사실이 특히 중요합니다. 표준 콘솔 입력을 사용하지 못할수도 있습니다.
 
 이 경우 이 속성값을 `false`로 설정할 수 있습니다. 하지만 이 경우 프로세스를 재시작하는 것은 **당신** 이라는 것을 명심하십시오. 업데이트 후 등 새 프로세스를 낳는 대신 종료만 하는 것은 꽤 중요합니다. 당신이 추가한 논리구조가 없다면 당신이 다시 시작하기 전까지 작동을 멈출것입니다. ASF는 항상 성공(0) 또는 성공아님(0이외의 값) 등의 적절한 오류 코드를 가지고 종료합니다. 이렇게 해서 실패하는 경우 ASF를 자동으로 재시작하는 것을 방지하는 적절한 논리구조를 추가할 수 있고, 적어도 향후의 분석을 위한 `log.txt`을 작성합니다. `restart` 명령은 이 속성값이 어떻게 설정되어있는지와 상관없이 항상 ASF를 재시작함을 명심하십시오. 이 속성값은 기본 행동을 정의하지만 `restart` 명령은 항상 프로세스를 재시작합니다. 이 속성값을 비활성화할 이유가 있지 않다면 활성화 상태로 유지해야 합니다.
 
@@ -112,11 +112,11 @@ In general we strongly recommend using either our ConfigGenerator or ASF-ui, as 
 
 ### `Blacklist`
 
-`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. As the name suggests, this global config property defines appIDs (games) that will be entirely ignored by automatic ASF farming process. 불행히도 Steam은 여름/겨울 할인 배지를 "카드 획득 가능"으로 분류하는 걸 좋아합니다. 이는 ASF 프로세스를 혼란시켜서 여름/겨울 할인 배지도 농사지어야 할 유효한 게임으로 믿게합니다. 어떠한 블랙리스트도 없다면 ASF는 실제로는 게임이 아닌 게임을 농사짓느라고 결국 매달려있을 것이고, 일어나지 않을 카드 획득을 무한히 기다릴 것입니다. ASF의 블랙리스트는 이러한 배지를 농사용이 아님으로 표시하여 어떤 것을 농사지을지 결정할때 이들을 조용히 무시하고 함정에 빠지지 않게 하려는 목적입니다.
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. 이름에서 알 수 있듯, 이 전역(global) 설정 속성은 ASF의 자동 파밍 프로세스에서 완전히 무시할 appID(게임)를 정의합니다. 불행히도 Steam은 여름/겨울 할인 배지를 "카드 획득 가능"으로 분류하는 걸 좋아합니다. 이는 ASF 프로세스를 혼란시켜서 여름/겨울 할인 배지도 농사지어야 할 유효한 게임으로 믿게합니다. 어떠한 블랙리스트도 없다면 ASF는 실제로는 게임이 아닌 게임을 농사짓느라고 결국 매달려있을 것이고, 일어나지 않을 카드 획득을 무한히 기다릴 것입니다. ASF의 블랙리스트는 이러한 배지를 농사용이 아님으로 표시하여 어떤 것을 농사지을지 결정할때 이들을 조용히 무시하고 함정에 빠지지 않게 하려는 목적입니다.
 
-ASF includes two blacklists by default - `SalesBlacklist`, which is hardcoded into the ASF code and not possible to edit, and normal `Blacklist`, which is defined here. `SalesBlacklist` is updated together with ASF version and typically includes all "bad" appIDs at the time of release, so if you're using up-to-date ASF then you do not need to maintain your own `Blacklist` defined here. 이 속성값의 주 목적은 ASF 릴리스 시점에 알려지지 않은 새로운 농사짓지 말아야 할 appID를 당신이 관리할 수 있게하는 것입니다. Hardcoded `SalesBlacklist` is being updated as fast as possible, therefore you're not required to update your own `Blacklist` if you're using latest ASF version, but without `Blacklist` you'd be forced to update ASF in order to "keep running" when Valve releases new sale badge - I don't want to force you to use latest ASF code, therefore this property is here to allow you "fixing" ASF yourself if you for some reason don't want to, or can't, update to new hardcoded `SalesBlacklist` in new ASF release, yet you want to keep your old ASF running. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코드에 하드코딩되어 있어 수정이 불가능한 `SalesBlacklist`, 그리고 여기서 정의되는 일반 `Blacklist`입니다. `SalesBlacklist`는 ASF 버전과 함께 업데이트되며, 일반적으로 릴리스 시점 기준의 모든 "문제 있는(bad)" appID를 포함합니다. 따라서 최신 ASF를 사용 중이라면 여기서 정의하는 `Blacklist`를 별도로 직접 관리할 필요가 없습니다. 이 속성값의 주 목적은 ASF 릴리스 시점에 알려지지 않은 새로운 농사짓지 말아야 할 appID를 당신이 관리할 수 있게하는 것입니다. 하드코딩된 `SalesBlacklist`는 최대한 빠르게 업데이트되므로, 최신 ASF 버전을 사용 중이라면 직접 `Blacklist`를 업데이트할 필요는 없습니다. 하지만 `Blacklist`가 없다면, Valve가 새로운 세일 배지를 출시할 때 "계속 작동하도록" 하려면 ASF를 업데이트할 수밖에 없게 됩니다 – 저는 여러분이 항상 최신 ASF 코드를 사용하도록 강제하고 싶지 않으며, 그래서 어떤 이유로든 새 ASF 릴리스의 새로운 하드코딩된 `SalesBlacklist`로 업데이트하고 싶지 않거나 업데이트할 수 없는 상황에서도 기존 ASF를 계속 실행하고 싶을 때, 직접 ASF를 "고칠" 수 있도록 이 속성이 존재하는 것입니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
-If you're looking for bot-based blacklist instead, take a look at `fb`, `fbadd` and `fbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+봇 단위(bot-based) 블랙리스트를 찾고 계시다면, `fb`, `fbadd`, `fbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 확인해보세요.
 
 ---
 
@@ -134,19 +134,19 @@ If you're looking for bot-based blacklist instead, take a look at `fb`, `fbadd` 
 
 ### `ConnectionTimeout`
 
-`byte` 타입으로 기본값은 `90`입니다. 이 속성값은 ASF가 수행하는 다양한 네트워크 활동의 타임아웃을 초단위로 정의합니다. 특히, `ConnectionTimeout`은 HTTP와 IPC 요청의 타임아웃을 정의하고, `ConnectionTimeout / 10`은 실패한 heartbeat 최대 숫자를, `ConnectionTimeout / 30`은 최초 Steam 네트워크 연결요청에 허용되는 분단위 숫자를 정의합니다. Default value of `90` should be fine for majority of people, however, if you have rather slow network connection or PC, you may want to increase this number to something higher (like `120`). 더 큰 값이 느리거나 혹은 접속이 불가능한 Steam 서버를 마술처럼 고치는 것은 아님을 명심하십시오. 일어나지 않을 일을 무한히 기다리지 않고 그냥 다음에 다시 시도할 것입니다. 이 값을 너무 높게 설정하면 네트워크 이슈를 탐지하는데 극도의 지연과 전체적인 성능 저하가 발생합니다. 이 값을 너무 낮게 설정하면 ASF가 파싱중인 유효한 요청도 취소하게되어 전체적인 안정성과 성능을 저하시킬 것입니다. Therefore setting this value lower than default has no advantage in general, as Steam servers tend to be super slow from time to time, and could require more time for parsing ASF requests. 기본값은 네트워크 연결이 안정적이라는 믿음과 Steam 네트워크가 우리의 요청을 주어진 타임아웃 내에 처리하지 못할 것이라는 의심 사이의 균형점입니다. 이슈를 더 빨리 탐지하고 ASF가 더 빨리 재연결/반응하길 원한다면 기본값이면 됩니다.(혹은 아주 살짝 낮은값, `60` 정도면 ASF가 참을성이 약간 없어집니다.) If you instead notice that ASF is running into network issues, such as failing requests, heartbeats being lost or connection to Steam interrupted, it probably makes sense to increase this value if you're sure that it's **not** caused by your network, but by Steam itself, as increasing timeouts makes ASF more "patient" and not deciding to reconnect right away.
+`byte` 타입으로 기본값은 `90`입니다. 이 속성값은 ASF가 수행하는 다양한 네트워크 활동의 타임아웃을 초단위로 정의합니다. 특히, `ConnectionTimeout`은 HTTP와 IPC 요청의 타임아웃을 정의하고, `ConnectionTimeout / 10`은 실패한 heartbeat 최대 숫자를, `ConnectionTimeout / 30`은 최초 Steam 네트워크 연결요청에 허용되는 분단위 숫자를 정의합니다. 기본값인 `90`은 대다수의 사용자에게 적합하지만, 네트워크 연결이나 PC 사양이 다소 느린 편이라면 이 수치를 더 높게(예: `120`) 늘리는 것을 고려해볼 수 있습니다. 더 큰 값이 느리거나 혹은 접속이 불가능한 Steam 서버를 마술처럼 고치는 것은 아님을 명심하십시오. 일어나지 않을 일을 무한히 기다리지 않고 그냥 다음에 다시 시도할 것입니다. 이 값을 너무 높게 설정하면 네트워크 이슈를 탐지하는데 극도의 지연과 전체적인 성능 저하가 발생합니다. 이 값을 너무 낮게 설정하면 ASF가 파싱중인 유효한 요청도 취소하게되어 전체적인 안정성과 성능을 저하시킬 것입니다. 따라서 이 값을 기본값보다 낮게 설정하는 것은 일반적으로 아무런 이점이 없습니다. Steam 서버는 종종 매우 느려질 때가 있으며, ASF 요청을 처리하는 데 더 많은 시간이 필요할 수 있기 때문입니다. 기본값은 네트워크 연결이 안정적이라는 믿음과 Steam 네트워크가 우리의 요청을 주어진 타임아웃 내에 처리하지 못할 것이라는 의심 사이의 균형점입니다. 이슈를 더 빨리 탐지하고 ASF가 더 빨리 재연결/반응하길 원한다면 기본값이면 됩니다.(혹은 아주 살짝 낮은값, `60` 정도면 ASF가 참을성이 약간 없어집니다.) 반대로 ASF가 요청 실패, heartbeat 손실, Steam 연결 끊김과 같은 네트워크 문제를 겪고 있다면, 이것이 여러분의 네트워크가 **아니라** Steam 자체 문제라고 확신하는 경우 이 값을 늘리는 것이 합리적일 수 있습니다. 타임아웃을 늘리면 ASF가 더 "인내심 있게" 동작하여 바로 재연결을 시도하지 않게 되기 때문입니다.
 
-An example situation that may require increase of this property is letting ASF to deal with a very huge trade offers that can take good 2+ minutes to be fully accepted and handled by Steam. 기본 타임아웃을 증가시키면 ASF는 더 참을성이 있게되고 거래가 성사되지 않아서 최초 요청을 중단하는 결정을 하기 전에 더 오래 기다릴 것입니다.
+이 속성을 늘려야 할 수 있는 예시 상황으로는, Steam이 완전히 수락하고 처리하는 데 족히 2분 이상 걸리는 매우 큰 거래 제안(trade offer)을 ASF가 처리해야 하는 경우가 있습니다. 기본 타임아웃을 증가시키면 ASF는 더 참을성이 있게되고 거래가 성사되지 않아서 최초 요청을 중단하는 결정을 하기 전에 더 오래 기다릴 것입니다.
 
 또 다른 상황은 전송된 데이터를 처리하는데 더 많은 시간이 필요한 매우 느린 기기나 인터넷 연결로 인해 발생할 수 있습니다. 이는 매우 드문 경우로 CPU/네트워크 대역폭은 거의 보틀넥을 겪지 않지만 언급해둘 가능성은 여전히 있습니다.
 
-In short, default value should be decent for most cases, but you may want to increase it if needed. 하지만 타임아웃을 크게 잡는다고 해서 접속이 불가능한 Steam 서버를 마술처럼 고칠수는 없으므로 기본값보다 한참 크게하는 것은 의미가 없습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+요약하자면, 기본값은 대부분의 경우 적절하지만, 필요에 따라 늘릴 수도 있습니다. 하지만 타임아웃을 크게 잡는다고 해서 접속이 불가능한 Steam 서버를 마술처럼 고칠수는 없으므로 기본값보다 한참 크게하는 것은 의미가 없습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `CurrentCulture`
 
-`string` 타입으로 기본값은 `null`입니다. ASF는 기본적으로 운영체제의 언어를 사용하려하고, 가능하다면 그 언어로 번역된 문자열을 사용합니다. 이는 ASF를 거의 모든 대중적 언어로 **[현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-ko-KR)** 하려고 노력중인 커뮤니티 덕분에 가능합니다. 어떤 이유로든 OS를 모국어로 사용하고 싶지 않다면, 이 환경설정 속성값으로 대신 사용하길 원하는 유효한 언어를 고를 수 있습니다. 모든 가능한 국가 및 언어 리스트는 **[MSDN](https://msdn.microsoft.com/ko-kr/library/cc233982.aspx)** 을 방문하여 `Language tag`를 찾아보시기 바랍니다. It's nice to note that ASF accepts both specific cultures, such as `"en-GB"`, but also neutral ones, such as `"en"`. Specifying current culture will also affect other culture-specific behaviour, such as currency/date format and alike. Please note that you may need additional font/language packs for displaying language-specific characters properly, if you picked non-native culture that makes use of them. 일반적으로 ASF를 모국어가 아니라 영어로 사용하려는 경우 이 속성값을 활용합니다.
+`string` 타입으로 기본값은 `null`입니다. ASF는 기본적으로 운영체제의 언어를 사용하려하고, 가능하다면 그 언어로 번역된 문자열을 사용합니다. 이는 ASF를 거의 모든 대중적 언어로 **[현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-ko-KR)** 하려고 노력중인 커뮤니티 덕분에 가능합니다. 어떤 이유로든 OS를 모국어로 사용하고 싶지 않다면, 이 환경설정 속성값으로 대신 사용하길 원하는 유효한 언어를 고를 수 있습니다. 모든 가능한 국가 및 언어 리스트는 **[MSDN](https://msdn.microsoft.com/ko-kr/library/cc233982.aspx)** 을 방문하여 `Language tag`를 찾아보시기 바랍니다. ASF는 `"en-GB"`와 같은 특정 문화권(culture)뿐만 아니라 `"en"`과 같은 중립적인(neutral) 문화권도 모두 허용한다는 점을 참고하시면 좋습니다. 현재 문화권(culture)을 지정하면 통화/날짜 형식 등 문화권에 따라 달라지는 다른 동작에도 영향을 미칩니다. 네이티브가 아닌(non-native) 문화권을 선택하여 해당 언어 특유의 문자를 사용하는 경우, 이를 올바르게 표시하려면 추가 글꼴/언어 팩이 필요할 수 있다는 점을 참고하세요. 일반적으로 ASF를 모국어가 아니라 영어로 사용하려는 경우 이 속성값을 활용합니다.
 
 ---
 
@@ -154,27 +154,27 @@ In short, default value should be decent for most cases, but you may want to inc
 
 `bool` 타입으로 기본값은 `false`입니다. 이 속성값은 프로세스를 디버그 모드에서 실행해야 하는 지를 정의합니다. 디버그 모드에서 ASF는 `config` 디렉토리 옆에 특별한 `debug` 디렉토리를 생성하여 ASF와 Steam 서버간의 모든 통신을 기록합니다. 디버그 정보는 네트워킹과 일반적인 ASF 작업흐름과 관련된 불쾌한 문제를 찾아내는데 도움이 됩니다. 또한, 일부 프로그램 루틴은 훨씬 더 자세해집니다. 예를 들어 `WebBrowser`는 일부 요청이 왜 실패하는지 정확한 이유를 표시하는데, 이 항목이 일반 ASF 로그에 기록됩니다. **개발자가 요청하지 않는 한 ASF를 디버그 모드로 실행하지 마십시오**. ASF를 디버그 모드로 실행하면 **성능 감소** 및 **안정성에 부정적 영향**을 주고, **여러 곳에서 훨씬 더 자세해지므로** 특정 이슈를 디버그하기 위해서 문제를 재생산하거나 요청 실패에 대한 더 많은 정보를 얻으려는 등 **오직** 의도했을때만 짧게 사용해야 합니다. 일반적 실행을 위해서는 사용하지 **마십시오**. **많은** 새로운 오류, 이슈, 예외를 보게 될 것입니다. ASF, Steam과 이상행동을 모두 직접 분석하려면 이에 대한 충분한 지식이 있는지 확인하십시오.
 
-**WARNING:** enabling this mode includes logging of **potentially sensitive** information such as logins and passwords that you're using for logging in to Steam (due to network logging). That data is written to both `debug` directory, as well as standard `log.txt` (that is now intentionally much more verbose to log this info). You should not post debug content generated by ASF in any public location, ASF developer should always remind you of sending it to his e-mail, or other secure location. We're not storing, neither making use of those sensitive details, they're written as part of debug routines since their presence could be relevant to the issue that is affecting you. We'd prefer if you didn't alter ASF logging in any way, but if you're worried, you're free to redact those sensitive details appropriately.
+**경고:** 이 모드를 활성화하면 (네트워크 로깅으로 인해) Steam 로그인에 사용하는 로그인 정보 및 비밀번호와 같은 **잠재적으로 민감한** 정보까지 로그에 기록됩니다. 해당 데이터는 `debug` 디렉터리와 표준 `log.txt`(이 정보를 기록하기 위해 의도적으로 훨씬 상세하게 기록되도록 되어 있음) 양쪽 모두에 기록됩니다. ASF가 생성한 debug 콘텐츠를 어떠한 공개된 장소에도 게시해서는 안 됩니다. ASF 개발자는 항상 이를 본인의 이메일이나 다른 보안이 확보된 장소로 전송하도록 안내할 것입니다. 저희는 이러한 민감한 정보를 저장하거나 활용하지 않습니다. 이는 여러분이 겪고 있는 문제와 관련이 있을 수 있기 때문에 debug 루틴의 일부로 기록될 뿐입니다. 가능하다면 ASF 로깅을 어떠한 방식으로도 변경하지 않으시길 권장드리지만, 걱정되신다면 해당 민감한 정보를 적절히 가려서(redact) 제공하셔도 무방합니다.
 
-> Redacting involves replacing sensitive details, for example with stars. You should refrain from removing sensitive lines entirely, as their pure existence could be relevant and should be preserved.
+> 가리기(redact)한다는 것은 민감한 정보를 예를 들어 별표(*) 등으로 대체하는 것을 의미합니다. 민감한 줄을 아예 삭제하는 것은 자제해야 합니다. 해당 줄이 존재한다는 사실 자체가 문제와 관련이 있을 수 있으므로 보존되어야 하기 때문입니다.
 
 ---
 
 ### `DefaultBot`
 
-`string` 타입으로 기본값은 `null`입니다. In some scenarios ASF functions with a concept of a default bot responsible for handling something - for example IPC commands or interactive console when you don't specify target bot. This property allows you to choose default bot responsible for handling such scenarios, by putting its `BotName` here. If given bot doesn't exist, or you use a default value of `null`, ASF will pick first registered bot sorted alphabetically instead. Typically you want to make use of this config property if you want to omit `[Bots]` argument in IPC and interactive console commands, and always pick the same bot as the default one for such calls.
+`string` 타입으로 기본값은 `null`입니다. 일부 시나리오에서 ASF는 특정 작업을 처리할 책임이 있는 "기본 봇(default bot)"이라는 개념으로 동작합니다 – 예를 들어 대상 봇을 지정하지 않았을 때의 IPC 명령이나 인터랙티브 콘솔의 경우가 그렇습니다. 이 속성은 이러한 시나리오를 처리할 기본 봇을 여기에 `BotName`을 입력하여 지정할 수 있게 해줍니다. 지정한 봇이 존재하지 않거나 기본값인 `null`을 사용하는 경우, ASF는 대신 알파벳순으로 정렬했을 때 가장 먼저 등록된 봇을 선택합니다. 일반적으로 이 설정 속성은 IPC 및 인터랙티브 콘솔 명령에서 `[Bots]` 인자를 생략하고, 이러한 호출에 대해 항상 동일한 봇을 기본값으로 사용하고 싶을 때 활용하게 됩니다.
 
 ---
 
 ### `FarmingDelay`
 
-`byte` 타입으로 기본값은 `15`입니다. In order for ASF to work, it will check currently farmed game every `FarmingDelay` minutes, if it perhaps dropped all cards already. Setting this property too low can result in excessive amount of steam requests being sent, while setting it too high can result in ASF still "farming" given title for up to `FarmingDelay` minutes after it's fully farmed. Default value should be excellent for most users, but if you have many bots running, you may consider increasing it to something like `30` minutes in order to limit steam requests being sent. It's nice to note that ASF uses event-based mechanism and checks game badge page on each Steam item dropped, so in general **we don't even need to check it in fixed time intervals**, but as we don't fully trust Steam network - we check game badge page anyway, if we didn't check it through card being dropped event in last `FarmingDelay` minutes (in case Steam network didn't inform us about item dropped or stuff like that). Assuming that Steam network is working properly, decreasing this value **will not improve farming efficiency in any way**, while **increasing network overhead significantly** - it's recommended only to increase it (if needed) from default of `15` minutes. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+`byte` 타입으로 기본값은 `15`입니다. ASF가 작동하려면, 현재 파밍 중인 게임에서 카드가 모두 드롭되었는지를 `FarmingDelay`분마다 확인합니다. 이 속성을 너무 낮게 설정하면 과도한 양의 Steam 요청이 전송될 수 있고, 반대로 너무 높게 설정하면 해당 타이틀이 완전히 파밍되었음에도 최대 `FarmingDelay`분 동안 ASF가 계속 "파밍 중"인 상태로 남아있을 수 있습니다. 기본값은 대부분의 사용자에게 충분히 적합하지만, 많은 봇을 운영 중이라면 전송되는 Steam 요청을 줄이기 위해 `30`분 정도로 늘리는 것을 고려해볼 수 있습니다. 참고로 ASF는 이벤트 기반(event-based) 방식을 사용하여 Steam 아이템이 드롭될 때마다 게임 배지 페이지를 확인하므로, 일반적으로 **정해진 시간 간격으로 확인할 필요조차 없습니다**. 하지만 Steam 네트워크를 완전히 신뢰하지는 않기 때문에, 최근 `FarmingDelay`분 동안 카드 드롭 이벤트를 통해 확인하지 못했다면(예: Steam 네트워크가 아이템 드롭을 제대로 알려주지 않은 경우 등) 어쨌든 게임 배지 페이지를 확인합니다. Steam 네트워크가 정상적으로 작동한다고 가정할 때, 이 값을 줄이더라도 **파밍 효율은 전혀 개선되지 않으며**, 오히려 **네트워크 부하만 크게 증가시킵니다** – 필요한 경우 기본값인 `15`분에서 늘리는 것만 권장됩니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `FilterBadBots`
 
-`bool` 타입으로 기본값은 `true`입니다. This property defines whether ASF will automatically decline trade offers that are received from known and marked bad actors. In order to do that, ASF will communicate with our server on as-needed basis to fetch a list of blacklisted Steam identificators. The bots listed are operated by people that are classified as harmful towards ASF initiative by us, such as those that violate our **[code of conduct](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**, use provided functionality and resources by us such as **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to abuse and exploit other people, or are doing outright criminal activity such as launching DDoS attacks on the server. Since ASF has strong stance on overall fairness, honesty and cooperation between its users in order to make the whole community thrive, this property is enabled by default, and therefore ASF filters bots that we've classified as harmful from services offered. Unless you have a **strong** reason to edit this property, such as disagreeing with our statement and intentionally allowing those bots to operate (including exploiting your accounts), you should keep it at default.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 알려져 있고 악의적인 것으로 표시된 사용자(bad actor)로부터 받은 거래 제안을 ASF가 자동으로 거부할지 여부를 정의합니다. 이를 위해, ASF는 필요할 때마다 저희 서버와 통신하여 블랙리스트에 등록된 Steam 식별자 목록을 가져옵니다. 목록에 있는 봇들은 저희가 ASF 이니셔티브에 유해하다고 분류한 사람들이 운영하는 것으로, 저희의 **[행동 강령](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**을 위반하거나, **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**과 같이 저희가 제공하는 기능 및 리소스를 악용하여 다른 사람을 착취하거나, 서버에 DDoS 공격을 가하는 등 노골적인 범죄 행위를 저지르는 경우 등이 포함됩니다. ASF는 전체 커뮤니티가 번창할 수 있도록 사용자 간의 전반적인 공정성, 정직성, 협력을 매우 중요하게 여기기 때문에, 이 속성은 기본적으로 활성화되어 있으며, 이에 따라 저희가 유해하다고 분류한 봇들은 제공되는 서비스에서 필터링됩니다. Unless you have a **strong** reason to edit this property, such as disagreeing with our statement and intentionally allowing those bots to operate (including exploiting your accounts), you should keep it at default.
 
 ---
 
@@ -240,38 +240,38 @@ Unless you want to enable extra ASF functionalities, there is no need to obtain/
 
 `byte` 타입으로 기본값은 `10`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 연결 시도 사이에 적어도 `LoginLimiterDelay`초의 간격을 둡니다. Default value of `10` was set based on connecting over 100 bot instances, and should satisfy most (if not all) of the users. You may however want to increase/decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and connect to Steam much faster. Be warned though, as setting it too low while having too many bots **will** result in Steam temporarily banning your IP, and that will prevent you from logging in **at all**, with `InvalidPassword/RateLimitExceeded` error - and that also includes your normal Steam client, not only ASF. Likewise, if you're running excessive number of bots, especially together with other Steam clients/tools using the same IP address, most likely you'll need to increase this value in order to spread logins across longer period of time.
 
-As a side note, this value is also used as load-balancing buffer in all ASF-scheduled actions, such as trades in `SendTradePeriod`. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+참고로, 이 값은 `SendTradePeriod`에서의 거래(trade)와 같이 ASF가 예약한(scheduled) 모든 작업에서 부하 분산(load-balancing) 버퍼로도 사용됩니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `MaxFarmingTime`
 
-`byte` 타입으로 기본값은 `10`입니다. As you should know, Steam is not always working properly, sometimes weird situations can happen such as our playtime not being recorded, despite of, in fact, playing a game. ASF는 한 게임을 솔로모드로 최대 `MaxFarmingTime` 시간동안 농사지을 것입니다. 그리고 그 후에는 완전히 농사를 지은것으로 간주합니다. This is required to not freeze farming process in case of weird situations happening, but also if for some reason Steam released a new badge that would stop ASF from progressing further (see: `Blacklist`). Default value of `10` hours should be enough for dropping all steam cards from one game. Setting this property too low can result in valid games being skipped (and yes, there are valid games taking even up to 9 hours to farm), while setting it too high can result in farming process being frozen. Please note that this property affects only a single game in a single farming session (so after going through entire queue ASF will return to that title), also it's not based on total playtime but internal ASF farming time, so ASF will also return to that title after a restart. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+`byte` 타입으로 기본값은 `10`입니다. 아시다시피 Steam이 항상 정상적으로 작동하는 것은 아니며, 실제로 게임을 플레이 중임에도 플레이타임이 기록되지 않는 등 이상한 상황이 발생할 수 있습니다. ASF는 한 게임을 솔로모드로 최대 `MaxFarmingTime` 시간동안 농사지을 것입니다. 그리고 그 후에는 완전히 농사를 지은것으로 간주합니다. 이는 이러한 이상 상황이 발생했을 때 파밍 프로세스가 멈추지 않도록 하기 위해 필요하며, Steam이 어떤 이유로든 ASF의 진행을 막는 새로운 배지를 출시한 경우(참고: `Blacklist`)에도 마찬가지입니다. 기본값인 `10`시간이면 한 게임의 모든 Steam 카드를 드롭하는 데 충분할 것입니다. 이 속성을 너무 낮게 설정하면 정상적인 게임이 건너뛰어질 수 있고(실제로 파밍에 최대 9시간까지 걸리는 정상적인 게임도 있습니다), 반대로 너무 높게 설정하면 파밍 프로세스가 멈출 수 있습니다. 이 속성은 하나의 파밍 세션에서 단일 게임에만 영향을 미치며(따라서 전체 대기열을 모두 거친 후 ASF는 해당 타이틀로 다시 돌아옵니다), 총 플레이타임이 아니라 ASF 내부의 파밍 시간을 기준으로 하므로, 재시작 이후에도 ASF는 해당 타이틀로 다시 돌아온다는 점을 참고하세요. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `MaxTradeHoldDuration`
 
-`byte` 타입으로 기본값은 `15`입니다. This property defines maximum duration of trade hold in days that we're willing to accept - ASF will reject trades that are being held for more than `MaxTradeHoldDuration` days, as defined in **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section. This option makes sense only for bots with `TradingPreferences` of `SteamTradeMatcher`, as it doesn't affect `Master`/`SteamOwnerID` trades, neither donations. Trade holds are annoying for everyone, and nobody really wants to deal with them. ASF is supposed to work on liberal rules and help everyone, regardless if on trade hold or not - that's why this option is set to `15` by default. However, if you'd instead prefer to reject all trades affected by trade holds, you can specify `0` here. Please consider the fact that cards with short lifespan are not affected by this option and automatically rejected for people with trade holds, as described in **[trading](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** section, so there is no need to globally reject everybody only because of that. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+`byte` 타입으로 기본값은 `15`입니다. 이 속성은 저희가 수용할 수 있는 거래 보류(trade hold)의 최대 기간(일 단위)을 정의합니다 – ASF는 **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** 섹션에 정의된 대로 `MaxTradeHoldDuration`일을 초과하여 보류 중인 거래를 거부합니다. 이 옵션은 `TradingPreferences`가 `SteamTradeMatcher`로 설정된 봇에만 의미가 있으며, `Master`/`SteamOwnerID` 거래나 기부(donation)에는 영향을 미치지 않습니다. 거래 보류는 모두에게 성가신 존재이며, 누구도 이를 굳이 상대하고 싶어하지 않습니다. ASF는 관대한 규칙에 따라 작동하며 거래 보류 여부와 관계없이 모두를 돕는 것을 지향합니다 – 그래서 이 옵션은 기본적으로 `15`로 설정되어 있습니다. 하지만 거래 보류의 영향을 받는 모든 거래를 거부하고 싶으시다면, 여기에 `0`을 지정하시면 됩니다. **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** 섹션에서 설명한 것처럼, 수명이 짧은 카드는 이 옵션의 영향을 받지 않으며 거래 보류 중인 사용자에 대해 자동으로 거부되므로, 그것 때문에 모든 사용자를 전체적으로 거부할 필요는 없다는 점을 참고하세요. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 
 ---
 
 ### `MinFarmingDelayAfterBlock`
 
-`byte` 타입으로 기본값은 `60`입니다. This property defines minimum amount of time, in seconds, which ASF will wait before resuming cards farming if it got previously disconnected with `LoggedInElsewhere`, which happens when you decide to forcefully disconnect currently-farming ASF by launching a game. This delay exists mainly for convenience and overhead reasons, for example it allows you to restart the game without having to fight with ASF occupying your account again only because playing lock was available for a split second. Due to the fact that reclaiming the session causes `LoggedInElsewhere` disconnect, ASF has to go through whole reconnect procedure, which puts additional pressure on the machine and Steam network, therefore avoiding additional disconnects, if possible, is preferable. By default, this is configured at `60` seconds, which should be enough to allow you restart the game without much hassle. However, there are scenarios when you could be interested in increasing it, for example if your network disconnects often and ASF is taking over too soon, which causes being forced to go through the reconnect process yourself. We allow a maximum value of `255` for this property, which should be enough for all common scenarios. In addition to the above, it's also possible to decrease the delay, or even remove it entirely with a value of `0`, although that is usually not recommended due to reasons stated above. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+`byte` 타입으로 기본값은 `60`입니다. 이 속성은, 현재 파밍 중인 ASF를 게임을 실행하여 강제로 연결 해제시켰을 때 발생하는 `LoggedInElsewhere`로 인해 이전에 연결이 끊긴 경우, 카드 파밍을 재개하기 전까지 ASF가 대기할 최소 시간(초 단위)을 정의합니다. 이 딜레이는 주로 편의성 및 오버헤드 문제로 존재합니다. 예를 들어, playing lock이 순간적으로 풀렸다는 이유만으로 ASF가 다시 계정을 점유해버려 이와 충돌하지 않고도 게임을 재시작할 수 있게 해줍니다. 세션을 다시 가져오면 `LoggedInElsewhere` 연결 해제가 발생하기 때문에, ASF는 전체 재연결 절차를 다시 거쳐야 하며, 이는 기기와 Steam 네트워크에 추가적인 부담을 줍니다. 따라서 가능하다면 추가적인 연결 해제를 피하는 것이 바람직합니다. 기본적으로 이 값은 `60`초로 설정되어 있으며, 큰 번거로움 없이 게임을 재시작하기에 충분한 시간입니다. 하지만 이 값을 늘리는 것이 유용한 경우도 있습니다. 예를 들어 네트워크 연결이 자주 끊기고 ASF가 너무 빨리 계정을 다시 점유해버려서, 결국 여러분이 직접 재연결 과정을 다시 거쳐야 하는 상황이 발생할 수 있습니다. 이 속성에는 최대 `255`까지 설정할 수 있으며, 이는 일반적인 모든 상황에 충분한 값입니다. 위 내용에 더해, 딜레이를 줄이거나 `0` 값을 사용해 아예 없앨 수도 있지만, 앞서 언급한 이유들로 인해 일반적으로는 권장하지 않습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `OptimizationMode`
 
-`byte` 타입으로 기본값은 `0`입니다. This property defines optimization mode which ASF will prefer during runtime. Currently ASF supports two modes - `0` which is called `MaxPerformance`, and `1` which is called `MinMemoryUsage`. By default ASF prefers to run as many things in parallel (concurrently) as possible, which enhances performance by load-balancing work across all CPU cores, multiple CPU threads, multiple sockets and multiple threadpool tasks. For example, ASF will ask for your first badge page when checking for games to farm, and then once request arrived, ASF will read from it how many badge pages you actually have, then request each other one concurrently. This is what you should want **almost always**, as the overhead in most cases is minimal and benefits from asynchronous ASF code can be seen even on the oldest hardware with a single CPU core and heavily limited power. However, with many tasks being processed in parallel, ASF runtime is responsible for their maintenance, e.g. keeping sockets open, threads alive and tasks being processed, which can result in increased memory usage from time to time, and if you're extremely constrained by available memory, you may want to switch this property to `1` (`MinMemoryUsage`) in order to force ASF into using as little tasks as possible, and typically running possible-to-parallel asynchronous code in a synchronous manner. You should consider switching this property only if you previously read **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and you intentionally want to sacrifice gigantic performance boost, for a very small memory overhead decrease. Usually this option is **much worse** than what you can achieve with other possible ways, such as by limiting your ASF usage or tuning runtime's garbage collector, as explained in **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**. Therefore, you should use `MinMemoryUsage` as a **last resort**, right before runtime recompilation, if you couldn't achieve satisfying results with other (much better) options. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 런타임 중 ASF가 선호할 최적화 모드를 정의합니다. 현재 ASF는 두 가지 모드를 지원합니다 – `MaxPerformance`라고 불리는 `0`, 그리고 `MinMemoryUsage`라고 불리는 `1`입니다. 기본적으로 ASF는 가능한 한 많은 작업을 병렬(동시에)로 실행하는 것을 선호하며, 이는 모든 CPU 코어, 다중 CPU 스레드, 다중 소켓, 다중 스레드풀 작업에 걸쳐 작업을 부하 분산함으로써 성능을 향상시킵니다. 예를 들어, ASF는 파밍할 게임을 확인할 때 첫 번째 배지 페이지를 요청하고, 요청이 도착하면 실제로 몇 개의 배지 페이지가 있는지 읽어들인 다음, 나머지 페이지들을 동시에 요청합니다. 대부분의 경우 오버헤드가 미미하고, ASF의 비동기(asynchronous) 코드로 인한 이점은 CPU 코어가 하나뿐이고 성능이 크게 제한된 매우 오래된 하드웨어에서도 확인할 수 있으므로, **거의 항상** 이 방식을 원하시게 될 것입니다. 하지만 많은 작업이 병렬로 처리되는 동안, ASF 런타임은 소켓을 열린 상태로 유지하고 스레드를 살아있게 하며 작업이 처리되도록 하는 등 이를 유지 관리해야 하며, 이로 인해 때때로 메모리 사용량이 증가할 수 있습니다. 사용 가능한 메모리가 극도로 제한되어 있다면, 이 속성을 `1`(`MinMemoryUsage`)로 전환하여 ASF가 최대한 적은 작업만 사용하도록 강제하고, 병렬로 처리 가능한 비동기 코드를 일반적으로 동기(synchronous) 방식으로 실행하게 할 수 있습니다. 이 속성은 **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**을 사전에 읽어보셨고, 매우 적은 메모리 오버헤드 감소를 위해 의도적으로 큰 성능 향상을 포기하고자 하는 경우에만 전환을 고려하셔야 합니다. 일반적으로 이 옵션은 **훨씬 더 나쁜** 결과를 보이는데, **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**에서 설명한 것처럼 ASF 사용량을 제한하거나 런타임의 가비지 컬렉터를 튜닝하는 등의 다른 방법으로 달성할 수 있는 결과에 비해 그렇습니다. 따라서 `MinMemoryUsage`는 다른 (훨씬 더 나은) 옵션들로 만족스러운 결과를 얻지 못했을 때, 런타임을 다시 컴파일하기 직전의 **최후의 수단**으로만 사용하셔야 합니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
 
 ---
 
 ### `PluginsUpdateList`
 
-`ImmutableHashSet<string>` 타입으로 기본값은 비어있습니다. This property defines list of plugin assembly names that are either blacklisted or whitelisted for being considered for automatic updates, as per `PluginsUpdateMode` defined below.
+`ImmutableHashSet<string>` 타입으로 기본값은 비어있습니다. 이 속성은 아래에 정의된 `PluginsUpdateMode`에 따라, 자동 업데이트 대상으로 고려될 때 블랙리스트 또는 화이트리스트로 처리될 플러그인 어셈블리 이름 목록을 정의합니다.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -279,14 +279,14 @@ As a side note, this value is also used as load-balancing buffer in all ASF-sche
 
 ### `PluginsUpdateMode`
 
-`byte` 타입으로 기본값은 `0`입니다. This property defines plugins update mode that gives meaning to `PluginsUpdateList` defined above. By specifying this property you can easily enable/disable automatic updates for all plugins except those declared.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 위에 정의된 `PluginsUpdateList`에 의미를 부여하는 플러그인 업데이트 모드를 정의합니다. 이 속성을 지정하면 선언된 항목을 제외한 모든 플러그인의 자동 업데이트를 손쉽게 활성화/비활성화할 수 있습니다.
 
-- Value of `0`, called `Whitelist`, **disables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
-- Value of `1`, called `Blacklist`, **enables** automatic update of all plugins, except those defined in `PluginsUpdateList`.
+- 값 `0`은 `Whitelist`라고 불리며, `PluginsUpdateList`에 정의된 항목을 제외한 모든 플러그인의 자동 업데이트를 **비활성화**합니다.
+- 값 `1`은 `Blacklist`라고 불리며, `PluginsUpdateList`에 정의된 항목을 제외한 모든 플러그인의 자동 업데이트를 **활성화**합니다.
 
-**ASF team would like to remind you that, for your own safety, you should enable automatic updates only from trusted parties**. Keep in mind that malicious plugins can decide to update themselves or execute remote commands **regardless** of this setting, this is why this setting applies to ASF-provided plugins update functionality exclusively, and you should still ensure that you've appropriately verified every plugin that you've decided to use.
+**ASF 팀은 여러분의 안전을 위해, 신뢰할 수 있는 곳에서 제공하는 플러그인에 대해서만 자동 업데이트를 활성화하시길 다시 한번 안내드립니다**. 악성 플러그인은 이 설정과 **무관하게** 스스로를 업데이트하거나 원격 명령을 실행할 수 있다는 점을 유의하세요. 이러한 이유로 이 설정은 오직 ASF가 제공하는 플러그인 업데이트 기능에만 적용되며, 사용하기로 결정한 모든 플러그인을 적절히 검증했는지는 여전히 직접 확인하셔야 합니다.
 
-Updates of plugins are performed by default along with ASF update routine - **[`UpdateChannel`](#updatechannel)** and **[`UpdatePeriod`](#updateperiod)**. Standard ASF update mechanisms such as `update` command will also trigger optional plugins update. If instead you'd like to update plugins manually without updating ASF version at the same time, `updateplugins` command offers such possibility.
+플러그인 업데이트는 기본적으로 ASF 업데이트 루틴인 **[`UpdateChannel`](#updatechannel)** 및 **[`UpdatePeriod`](#updateperiod)**와 함께 수행됩니다. `update` 명령어와 같은 표준 ASF 업데이트 메커니즘도 선택적 플러그인 업데이트를 함께 트리거합니다. 대신 ASF 버전을 함께 업데이트하지 않고 플러그인만 수동으로 업데이트하고 싶다면, `updateplugins` 명령어를 통해 이를 수행할 수 있습니다.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -294,9 +294,9 @@ Updates of plugins are performed by default along with ASF update routine - **[`
 
 ### `ShutdownIfPossible`
 
-`bool` 타입으로 기본값은 `false`입니다. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
+`bool` 타입으로 기본값은 `false`입니다. 활성화하면, ASF는 가능한 경우 – 즉 등록된 모든 봇이 정지된 경우 – 프로세스를 종료하려고 시도합니다. 모든 봇 인스턴스에 `ShutdownOnFarmingFinished`를 함께 적용하면 특히 유용할 수 있습니다. 마지막 봇의 파밍이 끝났을 때 ASF가 자동으로 종료될 수 있기 때문입니다.
 
-Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
+대다수의 사용자는 예를 들어 `IPC` 사용 등을 위해 프로세스가 항상 실행 중이길 기대하므로, 이 옵션은 기본적으로 비활성화되어 있습니다.
 
 ---
 
@@ -308,7 +308,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `SteamOwnerID`
 
-`ulong` 타입으로 기본값은 `0`입니다. 이 속성값은 ASF 프로세스 소유자의 64비트 형태로 된 Steam ID를 정의합니다. 봇 인스턴스(일반 환경설정이 아닙니다)의 `주인(Master)` 권한과 매유 유사합니다. 이 속성값은 당신 자신의 메인 Steam 계정의 ID로 설정합니다. `주인(Master)` 권한은 봇 인스턴스에 대한 전체 제어를 갖지만, `exit`, `restart` 또는 `update` 같은 일반 환경의 명령어는 `SteamOwnerID` 전용입니다. This is convenient, as you may want to run bots for your friends, while not allowing them to control ASF process, such as exiting it via `exit` command. 기본값인 `0`은 ASF 프로세스의 소유자가 없다는 것으로, 일반 ASF 명령을 누구도 실행할 수 없다는 뜻입니다. Keep in mind that this property applies to Steam chat exclusively. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**, as well as interactive console, will still allow you to execute `Owner` commands even if this property is not set.
+`ulong` 타입으로 기본값은 `0`입니다. 이 속성값은 ASF 프로세스 소유자의 64비트 형태로 된 Steam ID를 정의합니다. 봇 인스턴스(일반 환경설정이 아닙니다)의 `주인(Master)` 권한과 매유 유사합니다. 이 속성값은 당신 자신의 메인 Steam 계정의 ID로 설정합니다. `주인(Master)` 권한은 봇 인스턴스에 대한 전체 제어를 갖지만, `exit`, `restart` 또는 `update` 같은 일반 환경의 명령어는 `SteamOwnerID` 전용입니다. 이는 예를 들어 친구들을 위해 봇을 실행하면서도, `exit` 명령어로 프로세스를 종료하는 등 ASF 프로세스를 직접 제어하지는 못하게 하고 싶을 때 편리합니다. 기본값인 `0`은 ASF 프로세스의 소유자가 없다는 것으로, 일반 ASF 명령을 누구도 실행할 수 없다는 뜻입니다. 이 속성은 Steam 채팅에만 적용된다는 점을 유의하세요. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**와 인터랙티브 콘솔에서는 이 속성이 설정되어 있지 않더라도 여전히 `Owner` 명령어를 실행할 수 있습니다.
 
 ---
 
@@ -532,36 +532,36 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableList<byte>` type with default value of being empty. 이 속성값은 해당 봇 계정에서 ASF가 사용할 **선호하는** 농사 순서를 정의합니다. 현재 가능한 농사 순서는 다음과 같습니다.
 
-| 값  | 이름                                       | 설명                                                                                     |
-| -- | ---------------------------------------- | -------------------------------------------------------------------------------------- |
-| 0  | 순서 없음(Unordered)                         | 정렬하지 않음, CPU 성능 약간 개선                                                                  |
-| 1  | App ID 오름차순(AppIDsAscending)             | `appID`가 작은 게임부터 먼저 농사 시도                                                              |
-| 2  | App ID 내림차순(AppIDsDescending)            | `appID`가 큰 게임부터 먼저 농사 시도                                                               |
-| 3  | 카드 드롭 오름차순(CardDropsAscending)           | 얻을 수 있는 카드의 수가 적은 게임부터 먼저 농사 시도                                                        |
-| 4  | 카드 드롭 내림차순(CardDropsDescending)          | 얻을 수 있는 카드의 수가 많은 게임부터 먼저 농사 시도                                                        |
-| 5  | 시간 오름차순(HoursAscending)                  | 플레이 시간이 적은 게임부터 먼저 농사 시도                                                               |
-| 6  | 시간 내림차순(HoursDescending)                 | 플레이 시간이 많은 게임부터 먼저 농사 시도                                                               |
-| 7  | 이름 오름차순(NamesAscending)                  | A부터 시작하는 알파벳 순으로 농사 시도                                                                 |
-| 8  | 이름 내림차순(NamesDescending)                 | Z부터 시작하는 알파벳 역순으로 농사 시도                                                                |
-| 9  | 무작위(Random)                              | 완전히 무작위 순서로 농사 시도(프로그램 실행시마다 변경)                                                       |
-| 10 | 배지 레벨 오름차순(BadgeLevelsAscending)         | 배지 레벨이 낮은 게임부터 먼저 농사 시도                                                                |
-| 11 | 배지 레벨 내림차순(BadgeLevelsDescending)        | 배지 레벨이 높은 게임부터 먼저 농사 시도                                                                |
-| 12 | 등록 날짜 시간 오름차순(RedeemDateTimesAscending)  | 계정 등록이 오래된 게임부터 먼저 농사 시도                                                               |
-| 13 | 등록 날짜 시간 내림차순(RedeemDateTimesDescending) | 계정 등록이 최근인 게임부터 먼저 농사 시도                                                               |
-| 14 | 장터화 오름차순(MarketableAscending)            | Try to farm games with unmarketable card drops first (warning: expensive to calculate) |
-| 15 | 장터화 내림차순(MarketableDescending)           | Try to farm games with marketable card drops first (warning: expensive to calculate)   |
+| 값  | 이름                                       | 설명                                                          |
+| -- | ---------------------------------------- | ----------------------------------------------------------- |
+| 0  | 순서 없음(Unordered)                         | 정렬하지 않음, CPU 성능 약간 개선                                       |
+| 1  | App ID 오름차순(AppIDsAscending)             | `appID`가 작은 게임부터 먼저 농사 시도                                   |
+| 2  | App ID 내림차순(AppIDsDescending)            | `appID`가 큰 게임부터 먼저 농사 시도                                    |
+| 3  | 카드 드롭 오름차순(CardDropsAscending)           | 얻을 수 있는 카드의 수가 적은 게임부터 먼저 농사 시도                             |
+| 4  | 카드 드롭 내림차순(CardDropsDescending)          | 얻을 수 있는 카드의 수가 많은 게임부터 먼저 농사 시도                             |
+| 5  | 시간 오름차순(HoursAscending)                  | 플레이 시간이 적은 게임부터 먼저 농사 시도                                    |
+| 6  | 시간 내림차순(HoursDescending)                 | 플레이 시간이 많은 게임부터 먼저 농사 시도                                    |
+| 7  | 이름 오름차순(NamesAscending)                  | A부터 시작하는 알파벳 순으로 농사 시도                                      |
+| 8  | 이름 내림차순(NamesDescending)                 | Z부터 시작하는 알파벳 역순으로 농사 시도                                     |
+| 9  | 무작위(Random)                              | 완전히 무작위 순서로 농사 시도(프로그램 실행시마다 변경)                            |
+| 10 | 배지 레벨 오름차순(BadgeLevelsAscending)         | 배지 레벨이 낮은 게임부터 먼저 농사 시도                                     |
+| 11 | 배지 레벨 내림차순(BadgeLevelsDescending)        | 배지 레벨이 높은 게임부터 먼저 농사 시도                                     |
+| 12 | 등록 날짜 시간 오름차순(RedeemDateTimesAscending)  | 계정 등록이 오래된 게임부터 먼저 농사 시도                                    |
+| 13 | 등록 날짜 시간 내림차순(RedeemDateTimesDescending) | 계정 등록이 최근인 게임부터 먼저 농사 시도                                    |
+| 14 | 장터화 오름차순(MarketableAscending)            | 판매 불가능한(unmarketable) 카드 드롭이 있는 게임을 우선 파밍 시도 (경고: 계산 비용이 큼) |
+| 15 | 장터화 내림차순(MarketableDescending)           | 판매 가능한(marketable) 카드 드롭이 있는 게임을 우선 파밍 시도 (경고: 계산 비용이 큼)    |
 
-이 속성값은 배열이므로 고정된 순서를 여러 다른 설정을 사용할 수 있게 해 줍니다. 예를 들어 카드 판매가능한 게임을 먼저, 배지 레벨이 높은 게임을 그 다음에, 마지막으로 알파벳순으로 정렬하려고 `15`, `11`, 그리고 `7` 값을 포함할 수 있습니다. As you can guess, the order actually matters, as reverse one (`7`, `11` and `15`) achieves something entirely different (sorts games alphabetically first, and due to game names being unique, the other two are effectively useless). 대부분의 사람들은 한 가지 순서만 사용하지만, 만약 원한다면 추가 매개 변수로 더 깊이있게 정렬할 수 있습니다.
+이 속성값은 배열이므로 고정된 순서를 여러 다른 설정을 사용할 수 있게 해 줍니다. 예를 들어 카드 판매가능한 게임을 먼저, 배지 레벨이 높은 게임을 그 다음에, 마지막으로 알파벳순으로 정렬하려고 `15`, `11`, 그리고 `7` 값을 포함할 수 있습니다. 짐작하시다시피, 순서는 실제로 중요합니다. 순서를 반대로 하면(`7`, `11`, `15`) 완전히 다른 결과를 얻게 되기 때문입니다(게임 이름을 알파벳순으로 먼저 정렬하게 되며, 게임 이름이 고유하기 때문에 나머지 두 기준은 사실상 무의미해집니다). 대부분의 사람들은 한 가지 순서만 사용하지만, 만약 원한다면 추가 매개 변수로 더 깊이있게 정렬할 수 있습니다.
 
-위의 설명에 있는 "시도"라는 단어에 유의하십시오. 실제 ASF의 순서는 선택한 **[카드 농사 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)**에 심하게 영향을 받고 정렬방식은 동일한 성능측면을 고려한 경우에만 영향을 줍니다. For example, in `Simple` algorithm, selected `FarmingOrders` should be entirely respected in current farming session (as every game has the same performance value), while in `Complex` algorithm actual order is affected by hours first, and then sorted according to chosen `FarmingOrders`. This will lead to different results, as games with existing playtime will have a priority over others, so effectively ASF will prefer games that already passed required `HoursUntilCardDrops` firstly, and only then sorting those games further by your chosen `FarmingOrders`. Likewise, once ASF runs out of already-bumped games, it'll sort remaining queue by hours first (as that will decrease time required for bumping any of remaining titles to `HoursUntilCardDrops`). Therefore, this config property is only a **suggestion** that ASF will try to respect, as long as it doesn't affect performance negatively (in this case, ASF will always prefer farming performance over `FarmingOrders`).
+위의 설명에 있는 "시도"라는 단어에 유의하십시오. 실제 ASF의 순서는 선택한 **[카드 농사 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)**에 심하게 영향을 받고 정렬방식은 동일한 성능측면을 고려한 경우에만 영향을 줍니다. 예를 들어, `Simple` 알고리즘에서는 (모든 게임이 동일한 성능 값을 가지므로) 선택한 `FarmingOrders`가 현재 파밍 세션에서 완전히 존중됩니다. 반면 `Complex` 알고리즘에서는 실제 순서가 먼저 시간(hours)의 영향을 받은 다음, 선택한 `FarmingOrders`에 따라 정렬됩니다. 이는 서로 다른 결과로 이어지는데, 기존에 플레이타임이 있는 게임이 다른 게임보다 우선순위를 갖기 때문입니다. 따라서 실질적으로 ASF는 필요한 `HoursUntilCardDrops`를 이미 충족한 게임을 우선적으로 선호하며, 그 다음에야 선택한 `FarmingOrders`에 따라 해당 게임들을 추가로 정렬합니다. 마찬가지로, 이미 bump된 게임들이 소진되면 ASF는 남은 대기열을 시간(hours) 기준으로 먼저 정렬합니다(이렇게 하면 남은 타이틀들을 `HoursUntilCardDrops`까지 끌어올리는 데 필요한 시간이 줄어들기 때문입니다). 따라서 이 설정 속성은 어디까지나 ASF가 존중하려고 시도하는 **제안(suggestion)**일 뿐이며, 이는 성능에 부정적인 영향을 주지 않는 한에서만 적용됩니다(이 경우 ASF는 항상 `FarmingOrders`보다 파밍 성능을 우선시합니다).
 
-There is also farming priority queue that is accessible through `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If it's used, actual farming order is sorted firstly by performance, then by farming queue, and finally by your `FarmingOrders`.
+또한 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 통해 접근할 수 있는 파밍 우선순위 대기열(farming priority queue)도 있습니다. 이것이 사용되는 경우, 실제 파밍 순서는 먼저 성능(performance)으로, 그 다음 파밍 대기열(farming queue)로, 마지막으로 여러분이 설정한 `FarmingOrders`로 정렬됩니다.
 
 ---
 
 ### `FarmingPreferences`
 
-`byte flags` 타입으로 기본값은 `0`입니다. This property defines ASF behaviour related to farming, and is defined as below:
+`byte flags` 타입으로 기본값은 `0`입니다. 이 속성은 파밍과 관련된 ASF의 동작을 정의하며, 아래와 같이 정의됩니다:
 
 | 값   | 이름                        |
 | --- | ------------------------- |
@@ -575,27 +575,27 @@ There is also farming priority queue that is accessible through `fq` **[commands
 | 64  | EnableRiskyCardsDiscovery |
 | 256 | AutoUnpackBoosterPacks    |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-mapping)**을 확인해보세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
-All of the options are described below.
+모든 옵션은 아래에서 설명합니다.
 
-`FarmingPausedByDefault` defines initial state of `CardsFarmer` module. Normally bot will automatically start farming when it's started, either because of `Enabled` or `start` command. Using `FarmingPausedByDefault` can be used if you want to manually `resume` automatic farming process, for example because you want to use `play` all the time and never use automatic `CardsFarmer` module - this works exactly the same as `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+`FarmingPausedByDefault`는 `CardsFarmer` 모듈의 초기 상태를 정의합니다. 일반적으로 봇은 `Enabled` 설정이나 `start` 명령어로 인해 시작될 때 자동으로 파밍을 시작합니다. `FarmingPausedByDefault`는 자동 파밍 프로세스를 수동으로 `resume`하고 싶을 때 사용할 수 있습니다. 예를 들어 항상 `play`만 사용하고 자동 `CardsFarmer` 모듈은 전혀 사용하고 싶지 않은 경우입니다 – 이는 `pause` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**와 정확히 동일하게 작동합니다.
 
-`ShutdownOnFarmingFinished` allows you to shutdown bot once it's done farming. Normally ASF is "occupying" an account for the whole time of process being active. 해당 계정의 농사가 끝났다면, ASF는 주기적으로 매 `IdleFarmingPeriod` 시간마다 Steam 카드가 있는 새로운 게임이 그 사이에 추가되었는지를 확인하여 프로세스를 재시작할 필요없이 농사를 계속할 수 있도록 합니다. 이는 대부분의 사람들에게 유용한데, ASF는 필요하면 자동으로 농사를 이어서할 수 있기 때문입니다. However, you may actually want to stop the process when given account is fully farmed, you can achieve that by using this flag. 활성화되면 ASF는 계정의 농사가 완전히 끝나면 로그오프하여 더이상 주기적으로 체크하거나 점유하지 않게 합니다. ASF가 모든 시간을 봇 인스턴스에 사용하도록 하거나, 혹은 농사 프로세스가 끝나면 멈추게 할지를 스스로 정해야 합니다.
+`ShutdownOnFarmingFinished`를 사용하면 파밍이 끝났을 때 봇을 종료할 수 있습니다. 일반적으로 ASF는 프로세스가 활성화되어 있는 동안 계속해서 계정을 "점유"합니다. 해당 계정의 농사가 끝났다면, ASF는 주기적으로 매 `IdleFarmingPeriod` 시간마다 Steam 카드가 있는 새로운 게임이 그 사이에 추가되었는지를 확인하여 프로세스를 재시작할 필요없이 농사를 계속할 수 있도록 합니다. 이는 대부분의 사람들에게 유용한데, ASF는 필요하면 자동으로 농사를 이어서할 수 있기 때문입니다. 하지만 해당 계정의 파밍이 모두 끝났을 때 프로세스를 중지시키고 싶으실 수 있는데, 이 플래그를 사용하면 그렇게 할 수 있습니다. 활성화되면 ASF는 계정의 농사가 완전히 끝나면 로그오프하여 더이상 주기적으로 체크하거나 점유하지 않게 합니다. ASF가 모든 시간을 봇 인스턴스에 사용하도록 하거나, 혹은 농사 프로세스가 끝나면 멈추게 할지를 스스로 정해야 합니다.
 
-This option makes the most sense to be combined with `ShutdownIfPossible`, so when all accounts are stopped, ASF will shutdown as well, putting your machine at rest and allowing you to schedule other actions, such as sleep or shutdown at the same moment of last card dropping.
+이 옵션은 `ShutdownIfPossible`과 함께 사용할 때 가장 의미가 있습니다. 이렇게 하면 모든 계정이 정지되었을 때 ASF도 함께 종료되어 기기를 유휴 상태로 전환할 수 있고, 마지막 카드가 드롭되는 시점에 맞춰 절전 모드나 종료와 같은 다른 작업을 예약할 수도 있습니다.
 
-`SendOnFarmingFinished` allows you to automatically send steam trade containing everything farmed up to this point to user with `Master` permission, which is very convenient if you don't want to bother with trades yourself. This option works the same as `loot` command, therefore keep in mind that it requires user with `Master` permission set, you may also need a valid `SteamTradeToken`, as well as using an account that is eligible for trading in the first place. 이 옵션이 켜져있다면 농사 후 `루팅`을 시작하는 것과 함께, ASF는 거래로 생기는 새로운 아이템의 알림도 `루팅`을 시작합니다. 이것은 다른 사람이 우리 계정에 보낸 아이템을 "전달"하는데 매우 유용합니다. Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion.
+`SendOnFarmingFinished`를 사용하면, 그 시점까지 파밍한 모든 것을 담은 Steam 거래를 `Master` 권한을 가진 사용자에게 자동으로 전송할 수 있어, 직접 거래를 신경 쓰고 싶지 않을 때 매우 편리합니다. 이 옵션은 `loot` 명령어와 동일하게 작동하므로, `Master` 권한이 설정된 사용자가 필요하다는 점을 유의하세요. 또한 유효한 `SteamTradeToken`이 필요할 수 있으며, 애초에 거래가 가능한 계정을 사용하고 있어야 합니다. 이 옵션이 켜져있다면 농사 후 `루팅`을 시작하는 것과 함께, ASF는 거래로 생기는 새로운 아이템의 알림도 `루팅`을 시작합니다. 이것은 다른 사람이 우리 계정에 보낸 아이템을 "전달"하는데 매우 유용합니다. 일반적으로 이 기능과 함께 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하는 것이 좋지만, 2FA 확인을 제때 직접 처리할 계획이라면 필수는 아닙니다.
 
-`FarmPriorityQueueOnly` defines if ASF should consider for automatic farming only apps that you added yourself to priority farming queue available with `fq` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. When this option is enabled, ASF will skip all `appIDs` that are missing on the list, effectively allowing you to cherry-pick games for automatic ASF farming. Keep in mind that if you didn't add any games to the queue then ASF will act as if there is nothing to farm on your account.
+`FarmPriorityQueueOnly`는 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 사용할 수 있는 우선순위 파밍 대기열에 직접 추가한 앱만 자동 파밍 대상으로 고려할지 여부를 정의합니다. 이 옵션을 활성화하면, ASF는 목록에 없는 모든 `appIDs`를 건너뛰며, 이를 통해 자동 ASF 파밍 대상 게임을 직접 선별(cherry-pick)할 수 있게 됩니다. 대기열에 게임을 하나도 추가하지 않았다면, ASF는 해당 계정에 파밍할 것이 아무것도 없는 것처럼 동작한다는 점을 유의하세요.
 
-`SkipRefundableGames` defines if ASF should skip games that are still refundable from automatic farming. 환불 가능한 게임은 **[Steam 환불](https://store.steampowered.com/steam_refunds)** 페이지에 게시된 것 처럼 Steam 상점에서 구매한지 2주 이내이고 2시간을 넘지않게 플레이한 게임입니다. By default, ASF ignores Steam refunds policy entirely and farms everything, as most people would expect. However, you can use this flag if you want to ensure that ASF won't farm any of your refundable games too soon, allowing you to evaluate those games yourself and refund if needed without worrying about ASF affecting playtime negatively. Please note that if you enable this option then games you purchased from Steam Store won't be farmed by ASF for up to 14 days since redeem date, which will show as nothing to farm if your account doesn't own anything else.
+`SkipRefundableGames`는 아직 환불 가능한 게임을 자동 파밍에서 건너뛸지 여부를 정의합니다. 환불 가능한 게임은 **[Steam 환불](https://store.steampowered.com/steam_refunds)** 페이지에 게시된 것 처럼 Steam 상점에서 구매한지 2주 이내이고 2시간을 넘지않게 플레이한 게임입니다. 기본적으로 ASF는 Steam 환불 정책을 완전히 무시하고 모든 것을 파밍하며, 이는 대부분의 사용자가 기대하는 방식입니다. 하지만 환불 가능한 게임을 ASF가 너무 빨리 파밍하지 않도록 하고 싶다면 이 플래그를 사용할 수 있습니다. 이렇게 하면 ASF가 플레이타임에 부정적인 영향을 줄까 걱정하지 않고, 직접 해당 게임들을 평가한 뒤 필요하다면 환불할 수 있습니다. 이 옵션을 활성화하면, Steam 스토어에서 구매한 게임은 redeem(구매 등록) 날짜로부터 최대 14일 동안 ASF에 의해 파밍되지 않는다는 점을 유의하세요. 계정에 다른 게임이 없다면 이는 파밍할 것이 없는 것처럼 표시됩니다.
 
-`SkipUnplayedGames` defines if ASF should skip games that you didn't launch yet. Unplayed game in this context means that you have exactly no playtime recorded for it on Steam. If you use this flag, then such games will be skipped until Steam registers any playtime for them. This allows you to control better which games ASF is eligible to farm, skipping those that you didn't have a chance of trying out yet, keeping selected Steam features more useful - such as suggesting unplayed games to play.
+`SkipUnplayedGames`는 아직 실행하지 않은 게임을 ASF가 건너뛸지 여부를 정의합니다. 여기서 말하는 "플레이하지 않은 게임"이란 Steam에 기록된 플레이타임이 정확히 0인 게임을 의미합니다. 이 플래그를 사용하면, Steam에 해당 게임의 플레이타임이 조금이라도 기록될 때까지는 이러한 게임들이 건너뛰어집니다. 이를 통해 ASF가 파밍할 수 있는 게임을 더 세밀하게 제어할 수 있습니다. 아직 플레이해볼 기회가 없었던 게임은 건너뛰어, 플레이하지 않은 게임을 추천해주는 기능과 같은 특정 Steam 기능이 계속 유용하게 유지되도록 해줍니다.
 
-`EnableRiskyCardsDiscovery` enables additional fallback which triggers when ASF is unable to load one or more of badge pages and is therefore unable to find games available for farming. In particular, some accounts with massive amount of card drops might cause a situation where loading badge pages is no longer possible (due to overhead), and those accounts are impossible for farming purely because we can't load the information based on which we can start the process. For those handful cases, this option allows alternative algorithm to be used, which uses a combination of boosters possible to craft and booster packs the account is eligible for, in order to find potentially available games to idle, then spending excessive amount of resources for verifying and fetching required information, and attempting to start the process of farming on limited amount of data and information in order to eventually reach a situation when badge page loads and we'll be able to use normal approach. Please note that when this fallback is used, ASF operates only with limited data, therefore it's completely normal for ASF to find much less drops than in reality - other drops will be found at later stage of farming process.
+`EnableRiskyCardsDiscovery`는 ASF가 하나 이상의 배지 페이지를 로드하지 못해 파밍 가능한 게임을 찾을 수 없을 때 트리거되는 추가적인 폴백(fallback)을 활성화합니다. 특히 카드 드롭 양이 매우 많은 일부 계정의 경우, (오버헤드로 인해) 배지 페이지를 더 이상 로드할 수 없는 상황이 발생할 수 있으며, 이러한 계정은 파밍 프로세스를 시작할 근거가 되는 정보를 로드할 수 없다는 단순한 이유만으로 파밍이 불가능해집니다. 이러한 극소수의 경우를 위해, 이 옵션은 대체 알고리즘을 사용할 수 있게 해줍니다. 이 알고리즘은 제작 가능한 부스터와 해당 계정이 받을 자격이 있는 부스터 팩을 조합하여 idle 가능한 게임을 찾아낸 다음, 필요한 정보를 검증하고 가져오는 데 상당한 양의 리소스를 소모하며, 제한된 데이터와 정보만으로 파밍 프로세스를 시작하려 시도합니다. 이는 결국 배지 페이지가 정상적으로 로드되어 일반적인 방식을 다시 사용할 수 있는 상황에 도달하기 위한 것입니다. 이 폴백(fallback)이 사용될 때는 ASF가 제한된 데이터만으로 작동하므로, 실제보다 훨씬 적은 드롭만 찾아내는 것이 완전히 정상이라는 점을 유의하세요 – 나머지 드롭들은 파밍 프로세스의 이후 단계에서 발견됩니다.
 
-This option is called "risky" for a very good reason - it's extremely slow and requires significant amount of resources (including network requests) for operation, therefore it's **not recommended** to be enabled, and especially in long-term. You should use this option only if you previously determined that your account suffers from being unable to load badge pages and ASF can't operate on it, always failing to load necessary information to start the process. Even if we made our best to optimize the process as much as possible, it's still possible for this option to backfire, and it might cause unwanted outcomes, such as temporary and maybe even permanent bans from Steam side for sending too many requests and otherwise causing overhead on Steam servers. Therefore, we warn you in advance and we're offering this option with absolutely no guarantees, you're using it at your own risk.
+이 옵션이 "위험"하다고 불리는 데에는 그럴 만한 이유가 있습니다 – 작동을 위해 매우 느리고 상당한 양의 리소스(네트워크 요청 포함)를 필요로 하므로, 활성화하는 것은 **권장되지 않으며**, 특히 장기적으로는 더욱 그렇습니다. 이 옵션은 여러분의 계정이 배지 페이지를 로드하지 못해 문제를 겪고 있고, ASF가 프로세스를 시작하는 데 필요한 정보를 항상 로드하지 못해 해당 계정에서 작동할 수 없다는 것을 사전에 확인한 경우에만 사용해야 합니다. 저희가 이 프로세스를 최대한 최적화하기 위해 최선을 다했더라도, 이 옵션이 역효과를 일으킬 가능성은 여전히 존재하며, 너무 많은 요청을 보내거나 Steam 서버에 부하를 일으킴으로써 Steam 측의 일시적인, 혹은 심지어 영구적인 차단과 같은 원치 않는 결과를 초래할 수도 있습니다. Therefore, we warn you in advance and we're offering this option with absolutely no guarantees, you're using it at your own risk.
 
 `AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
 
@@ -690,7 +690,7 @@ Unless you know what you're doing, you should keep it with default value of `nul
 | 13 | AvatarProfileFrame          | Special avatar frame for Steam profile       |
 | 14 | AnimatedAvatar              | Special animated avatar for Steam profile    |
 | 15 | KeyboardSkin                | Special keyboard skin for Steam deck         |
-| 16 | StartupVideo                | Special startup video for Steam deck         |
+| 16 | StartupVideo                | Steam deck 전용 특수 시작 영상                       |
 
 물론, 이 속성값에 사용해야 할 타입은 보통 `2`, `3`, `4`, `5`만을 포함해야 하는데, 이 타입만 STM에서 지원하기 때문입니다. ASF는 아이템의 희귀도를 구별하는 적절한 논리구조를 가지고 있으며, 따라서 이모티콘이나 배경을 안전하게 매치할 수 있습니다. ASF는 같은 게임의 같은 타입의 이모티콘이나 배경을 공평하다고 판단하고 동일한 희귀도를 공유합니다.
 
@@ -702,21 +702,21 @@ Unless you know what you're doing, you should keep it with default value of `nul
 
 ### `OnlineFlags`
 
-`ushort flags` type with default value of `0`. This property works as supplement to **[`OnlineStatus`](#onlinestatus)** and specifies additional online presence features announced to Steam network. Requires **[`OnlineStatus`](#onlinestatus)** other than `Offline`, and is defined as below:
+기본값이 `0`인 `ushort flags` 타입입니다. 이 속성은 **[`OnlineStatus`](#onlinestatus)**를 보완하는 역할을 하며, Steam 네트워크에 알릴 추가적인 온라인 상태(presence) 기능을 지정합니다. `Offline`이 아닌 **[`OnlineStatus`](#onlinestatus)**이 필요하며, 아래와 같이 정의됩니다:
 
-| 값    | 이름                 | 설명                                           |
-| ---- | ------------------ | -------------------------------------------- |
-| 0    | 없음(None)           | No special online presence flags, default    |
-| 2    | InJoinableGame     | Client is in joinable game                   |
-| 8    | RemotePlayTogether | Client is using remote play together session |
-| 256  | ClientTypeWeb      | Client is using web interface                |
-| 512  | ClientTypeMobile   | Client is using mobile app                   |
-| 1024 | ClientTypeTenfoot  | Client is using big picture                  |
-| 2048 | ClientTypeVR       | Client is using VR headset                   |
+| 값    | 이름                 | 설명                                    |
+| ---- | ------------------ | ------------------------------------- |
+| 0    | 없음(None)           | 특별한 온라인 상태(presence) 플래그 없음, 기본값      |
+| 2    | InJoinableGame     | 클라이언트가 참가 가능한(joinable) 게임 중임         |
+| 8    | RemotePlayTogether | 클라이언트가 remote play together 세션을 사용 중임 |
+| 256  | ClientTypeWeb      | 클라이언트가 web 인터페이스를 사용 중임               |
+| 512  | ClientTypeMobile   | 클라이언트가 모바일 앱을 사용 중임                   |
+| 1024 | ClientTypeTenfoot  | 클라이언트가 big picture 모드를 사용 중임          |
+| 2048 | ClientTypeVR       | 클라이언트가 VR 헤드셋을 사용 중임                  |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-mapping)**을 확인해보세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
-The underlying `EPersonaStateFlag` type that this property is based on includes more available flags, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+이 속성의 기반이 되는 `EPersonaStateFlag` 타입에는 더 많은 사용 가능한 플래그가 있지만, 저희가 아는 한 오늘날 기준으로는 전혀 효과가 없어서 가독성을 위해 제외했습니다.
 
 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
 
@@ -735,15 +735,15 @@ The underlying `EPersonaStateFlag` type that this property is based on includes 
 | 4 | 수면 중           |
 | 5 | LookingToTrade |
 | 6 | LookingToPlay  |
-| 7 | Invisible      |
+| 7 | 숨기(Invisible)  |
 
 `오프라인` 상태는 주 계정에 극도로 유용합니다. 알다시피 게임을 농사지으면 스팀 상태가 "XXX를 플레이중"으로 나타나며, 실제로는 농사를 짓고 있는데 플레이를 하는것으로 혼동울 주어 당신의 친구들이 오해할 수 있습니다. `오프라인` 상태를 사용하면 ASF로 카드 농사중일때 "게임중"으로 표시하지 않아 이런 문제를 해결해줍니다. 이것은 ASF가 정상작동하기 위해서 스팀 커뮤니티에 로그인할 필요가 없기 때문에 가능합니다. 우리는 사실 스팀 네트워크에 접속해서, 게임을 플레이중이지만, 우리의 존재를 전혀 알리지 않습니다. 오프라인 상태에서 플레이했던 게임도 플레이 시간에 포함되며, 프로필의 "최근에 플레이한 게임"에 표시된 다는 것을 명심하십시오.
 
 그 외에, 이 기능은 ASF는 실행중이지만 스팀 클라이언트는 동시에 열어놓지 않고도 알림과 읽지 않은 메시지를 수신하려는 경우에 중요합니다. 이것은 ASF가 스팀 클라이언트 그 자체인 것 처럼 행동하며, ASF가 그렇게 하던 아니던 스팀이 모든 메시지와 이벤트를 ASF로 보내주기 때문입니다. ASF와 스팀 클라이언트를 둘 다 실행하는 것은 문제가 없습니다. 두 클라이언트 모두 정확하게 동일한 이벤트를 수신합니다. 하지만 만약 ASF가 실행중이라면 스팀 클라이언트가 존재하지 않아 받을 수 없음에도 불구하고 특정 이벤트와 메시지를 "배달된" 것으로 표시할 수도 있습니다. 오프라인 상태는 이 문제도 해결합니다. ASF는 이 경우 어떤 커뮤니티 이벤트트로도 간주되지 않기때문에 모든 읽지 않은 메시지와 다른 이벤트가 당신이 돌아오면 읽지 않은 상태로 정상적으로 표시될 것입니다.
 
-It's important to note that ASF running on `Offline` mode will **not** be able to receive commands in usual Steam chat way, as the chat, as well as entire community presence is in fact, entirely offline. A solution to this issue is using `Invisible` mode instead which works in a similar way (not exposing status), but keeps the ability to receive and respond to messages (so also a potential to dismiss notifications and unread messages as stated above). `Invisible` mode makes the most sense on alt accounts that you don't want to expose (status-wise), but still be able to send commands to.
+`오프라인(Offline)` 모드로 실행 중인 ASF는 채팅뿐만 아니라 전체 커뮤니티 상태(presence)가 사실상 완전히 오프라인 상태이기 때문에, 평소처럼 Steam 채팅을 통한 명령을 받을 수 **없다는** 점을 유의해야 합니다. 이 문제에 대한 해결책은 대신 `숨기(Invisible)` 모드를 사용하는 것입니다. 이 모드는 비슷한 방식으로 작동하지만(상태를 노출하지 않음), 메시지를 받고 응답하는 기능은 유지됩니다(따라서 위에서 언급한 것처럼 알림과 읽지 않은 메시지를 정리할 가능성도 있습니다). `숨기(Invisible)` 모드는 (상태 측면에서) 노출하고 싶지 않지만 여전히 명령을 보낼 수 있어야 하는 부계정에 가장 적합합니다.
 
-However, there is one catch with `Invisible` mode - it doesn't go well with primary accounts. This is because **any** Steam session that is currently online **exposes** the status, even if ASF itself does not. This is caused by the current limitation/bug of the Steam network that isn't possible to be fixed on ASF side, so if you want to use `Invisible` mode you will also need to ensure that **all** other sessions to the same account use `Invisible` mode as well. This will be the case on alt accounts where ASF is hopefully the only active session, but on primary accounts you'll almost always prefer to show as `Online` to your friends, hiding only ASF activity, and in this case `Invisible` mode will be entirely useless for you (we recommend to use `Offline` mode instead). Hopefully this limitation/bug will be eventually solved in the future by Valve, but I wouldn't expect that to happen anytime soon...
+하지만 `숨기(Invisible)` 모드에는 한 가지 함정이 있습니다 – 주(primary) 계정과는 잘 맞지 않는다는 점입니다. 이는 ASF 자체는 상태를 노출하지 않더라도, 현재 온라인 상태인 **어떤** Steam 세션이든 상태를 **노출시키기** 때문입니다. 이는 ASF 측에서 고칠 수 없는 Steam 네트워크의 현재 한계/버그로 인해 발생합니다. 따라서 `숨기(Invisible)` 모드를 사용하고 싶다면, 동일한 계정의 **다른 모든** 세션도 `숨기(Invisible)` 모드를 사용하도록 해야 합니다. 이는 ASF가 유일한 활성 세션일 가능성이 높은 부계정에서는 문제가 없겠지만, 주 계정에서는 친구들에게 `온라인(Online)`으로 표시되면서 ASF 활동만 숨기고 싶은 경우가 거의 대부분일 것입니다. 이런 경우 `숨기(Invisible)` 모드는 여러분에게 전혀 쓸모가 없습니다 (대신 `오프라인(Offline)` 모드 사용을 권장합니다). 이 한계/버그가 언젠가 Valve에 의해 해결되길 바라지만, 조만간 그렇게 될 거라고 기대하지는 않습니다...
 
 이 속성값을 어떻게 설정할지 잘 모르겠다면, 주 계정은 `0` (`오프라인`)으로 놓고 다른 계정은 기본값인 `1` (`온라인`) 로 두는 것을 추천합니다.
 
@@ -751,9 +751,9 @@ However, there is one catch with `Invisible` mode - it doesn't go well with prim
 
 ### `PasswordFormat`
 
-`byte` type with default value of `0` (`PlainText`). This property defines the format of `SteamPassword` property, and currently supports values specified in the **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section. You should follow the instructions specified there, as you'll need to ensure that `SteamPassword` property indeed includes password in matching `PasswordFormat`. 즉, `PasswordFormat`을 변경하면 `SteamPassword`는 그 후에 변경하는 것이 아니고 **이미** 그 형식으로 바뀌어있어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
+기본값이 `0`(`PlainText`)인 `byte` 타입입니다. 이 속성은 `SteamPassword` 속성의 형식(format)을 정의하며, 현재 **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** 섹션에 명시된 값들을 지원합니다. `SteamPassword` 속성이 실제로 일치하는 `PasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하므로, 해당 섹션에 명시된 안내를 따라야 합니다. 즉, `PasswordFormat`을 변경하면 `SteamPassword`는 그 후에 변경하는 것이 아니고 **이미** 그 형식으로 바뀌어있어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
 
-If you decide to change `PasswordFormat` of a bot that has already logged in to Steam network at least once, it's possible that you'll get one-time decrypt error on the next bot's start - this is caused by the fact that `PasswordFormat` is also used in regards to automatic encryption/decryption of sensitive properties in `Bot.db` database file. You can safely ignore that error, as ASF will be able to recover from this situation on its own. If it's happening on constant basis though, e.g. each restart, it should be investigated.
+이미 최소 한 번 Steam 네트워크에 로그인한 적이 있는 봇의 `PasswordFormat`을 변경하기로 결정하면, 다음 봇 시작 시 일회성 복호화(decrypt) 오류가 발생할 수 있습니다 – 이는 `PasswordFormat`이 `Bot.db` 데이터베이스 파일 내 민감한 속성들의 자동 암호화/복호화에도 사용되기 때문입니다. 이 오류는 안전하게 무시하셔도 됩니다. ASF가 이 상황에서 자체적으로 복구할 수 있기 때문입니다. 다만 매번 재시작할 때마다 등 지속적으로 발생한다면, 원인을 조사해봐야 합니다.
 
 ---
 
@@ -763,10 +763,10 @@ If you decide to change `PasswordFormat` of a bot that has already logged in to 
 
 | 값 | 이름                                 | 설명                                                                                                                              |
 | - | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0 | 없음(None)                           | No special redeeming preferences, default                                                                                       |
-| 1 | Forwarding                         | Forward keys unavailable to redeem to other bots                                                                                |
-| 2 | Distributing                       | Distribute all keys among itself and other bots                                                                                 |
-| 4 | KeepMissingGames                   | Keep keys for (potentially) missing games when forwarding, leaving them unused                                                  |
+| 0 | 없음(None)                           | 특별한 redeeming preference 없음, 기본값                                                                                                |
+| 1 | Forwarding                         | redeem할 수 없는 키를 다른 봇으로 전달                                                                                                       |
+| 2 | Distributing                       | 모든 키를 본인 및 다른 봇들에게 분배                                                                                                           |
+| 4 | KeepMissingGames                   | 전달할 때 (잠재적으로) 없는 게임에 대한 키는 유지하며, 사용하지 않은 채로 남겨둠                                                                                 |
 | 8 | AssumeWalletKeyOnBadActivationCode | Assume that `BadActivationCode` keys are equal to `CannotRedeemCodeFromClient`, and therefore try to redeem them as wallet keys |
 
 이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.

@@ -6,7 +6,7 @@ ASF 라이센스는 매우 관대하고 표준 GPL 라이센스보다 더 많은
 
 > 필요한 공지사항을 포함한다면 이 소프트웨어로 원하는 무엇이든 할 수 있습니다. 이 관대한 라이센스는 코드의 기여자로부터의 특허 라이센스도 포함합니다.
 
-By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
+ASF가 **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** 라이선스를 따른다고 명시할 때, 이는 소스 코드를 포함한 메인 프로젝트에 **한해서만** 해당하는 것이며, ASF가 사용하는 다른 프로젝트(특히 라이브러리, 도구, 프레임워크, **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**` 같은 프런트엔드 등)에 대해서는 어떠한 언급도 하지 않습니다. 이러한 프로젝트들은 대개 다른 라이선스 조건을 따릅니다.
 
 -----
 

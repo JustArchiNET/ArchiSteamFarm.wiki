@@ -33,7 +33,7 @@ Below we discuss all possible options and known to us methods.
 
 ## Creation
 
-ASF comes with an official `MobileAuthenticator` **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that further extends ASF 2FA, allowing you to link a completely new 2FA authenticator. This can be useful in case you're unable or unwilling to use other tools and do not mind ASF 2FA becoming your main (and maybe only) authenticator. Creation process is also used in joint-authenticator method, naturally in this scenario your authenticator can co-exist in two places at once - both will generate the same codes and both will be able to confirm the same confirmations.
+ASF는 공식 `MobileAuthenticator` **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**을 함께 제공하며, 이는 ASF 2FA를 확장하여 완전히 새로운 2FA authenticator를 연동할 수 있게 해줍니다. This can be useful in case you're unable or unwilling to use other tools and do not mind ASF 2FA becoming your main (and maybe only) authenticator. Creation process is also used in joint-authenticator method, naturally in this scenario your authenticator can co-exist in two places at once - both will generate the same codes and both will be able to confirm the same confirmations.
 
 ### Common steps for both scenarios
 
@@ -92,7 +92,7 @@ Ensure that your authenticator works by checking if above actions work - if they
 
 ### 안드로이드 전화기
 
-In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
+일반적으로 Android 휴대폰에서 authenticator를 가져오려면 **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** 권한이 필요합니다. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
 
 **As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
 

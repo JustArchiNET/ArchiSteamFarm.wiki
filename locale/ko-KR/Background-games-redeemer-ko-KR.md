@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-사용하기로 한 형식과 상관없이 ASF는 봇 시작시나 이후의 실행동안 `키` 파일을 불러올 것입니다. 파일의 구문분석과 잘못된 항목의 생략이 끝나면 정상적으로 감지된 게임이 백그라운드 대기열에 추가되며, `BotName.keys` 파일은 `config` 디렉토리에서 삭제됩니다. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
+사용하기로 한 형식과 상관없이 ASF는 봇 시작시나 이후의 실행동안 `키` 파일을 불러올 것입니다. 파일의 구문분석과 잘못된 항목의 생략이 끝나면 정상적으로 감지된 게임이 백그라운드 대기열에 추가되며, `BotName.keys` 파일은 `config` 디렉토리에서 삭제됩니다. 유효하지 않은 줄이 발견되면 나중에 수정하여 다시 가져올 수 있도록 `BotName.keys.invalid` 파일에 기록됩니다.
 
 ### IPC
 
@@ -42,7 +42,7 @@ ZXCVB-ASDFG-QWERT
 
 게임을 성공적으로 불러오면 대기열에 추가됩니다. ASF는 봇이 Steam 네트워크에 연결되어있고 대기열이 비어있지 않는 한 계속 백그라운드 대기열을 검토합니다. 등록을 시도하고 `RateLimited` 결과가 나오지 않은 키는 대기열에서 삭제됩니다. 결과는 `config` 디렉토리에 파일로 저장됩니다. `NoDetail`, `BadActivationCode`, `DuplicateActivationCode` 등 키를 사용한 경우`BotName.keys.used` 파일에, 그 외의 경우 `BotName.keys.unused` 에 저장됩니다. Steam 네트워크는 키에 대해 의미있는 게임이름의 회신을 보장하지 않기 때문에 ASF는 사용자가 입력한 게임 이름을 사용합니다. 이렇게 해서 필요하거나 원하는 경우 사용자 지정이름을 사용해서 키를 태그지정할 수 있습니다.
 
-이 과정에서 계정이 `RateLimited` 상태가 되면 쿨다운이 사라지기를 기다리기 위해서 대기열이 임시로 한시간동안 정지됩니다. Afterwards, the process continues where it left, until the entire queue is empty or another `RateLimited` occurs.
+이 과정에서 계정이 `RateLimited` 상태가 되면 쿨다운이 사라지기를 기다리기 위해서 대기열이 임시로 한시간동안 정지됩니다. 그 후 프로세스는 대기열이 모두 비거나 또 다른 `RateLimited`가 발생할 때까지 중단된 지점부터 계속 진행됩니다.
 
 ---
 
