@@ -30,7 +30,7 @@ ASF는 환경설정 파일을 저장하기 위하여 **[JSON](https://ko.wikiped
 
 ## 웹 기반 환경설정 생성기(ConfigGenerator)
 
-The purpose of our **[Web-based ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** is to provide you with a friendly frontend that is used for generating ASF configuration files. 웹 기반 환경설정 생성기는 100% 클라이언트 기반입니다. 즉 입력한 세부내용은 다른 어디로도 보내지지 않고 로컬에서만 처리된다는 뜻입니다. 이렇게 해서 보안성과 신뢰성을 보장할 수 있습니다. 모든 파일을 다운로드 받고 `index.html` 파일을 당신의 웹 브라우저에서 실행하면 **[오프라인](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** 으로 작동할 수도 있습니다.
+저희 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**의 목적은 ASF 설정 파일 생성에 사용할 수 있는 사용자 친화적인 프론트엔드를 제공하는 것입니다. 웹 기반 환경설정 생성기는 100% 클라이언트 기반입니다. 즉 입력한 세부내용은 다른 어디로도 보내지지 않고 로컬에서만 처리된다는 뜻입니다. 이렇게 해서 보안성과 신뢰성을 보장할 수 있습니다. 모든 파일을 다운로드 받고 `index.html` 파일을 당신의 웹 브라우저에서 실행하면 **[오프라인](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** 으로 작동할 수도 있습니다.
 
 웹 기반 환경설정 생성기는 크롬과 파이어폭스에서 정상작동됨을 검증하였습니다. 또한 자바스크립트가 가능한 대부분의 유명한 웹 브라우저에서도 정상적으로 작동할 것입니다.
 
@@ -174,39 +174,39 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `FilterBadBots`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성은 알려져 있고 악의적인 것으로 표시된 사용자(bad actor)로부터 받은 거래 제안을 ASF가 자동으로 거부할지 여부를 정의합니다. 이를 위해, ASF는 필요할 때마다 저희 서버와 통신하여 블랙리스트에 등록된 Steam 식별자 목록을 가져옵니다. 목록에 있는 봇들은 저희가 ASF 이니셔티브에 유해하다고 분류한 사람들이 운영하는 것으로, 저희의 **[행동 강령](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**을 위반하거나, **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**과 같이 저희가 제공하는 기능 및 리소스를 악용하여 다른 사람을 착취하거나, 서버에 DDoS 공격을 가하는 등 노골적인 범죄 행위를 저지르는 경우 등이 포함됩니다. ASF는 전체 커뮤니티가 번창할 수 있도록 사용자 간의 전반적인 공정성, 정직성, 협력을 매우 중요하게 여기기 때문에, 이 속성은 기본적으로 활성화되어 있으며, 이에 따라 저희가 유해하다고 분류한 봇들은 제공되는 서비스에서 필터링됩니다. Unless you have a **strong** reason to edit this property, such as disagreeing with our statement and intentionally allowing those bots to operate (including exploiting your accounts), you should keep it at default.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 알려져 있고 악의적인 것으로 표시된 사용자(bad actor)로부터 받은 거래 제안을 ASF가 자동으로 거부할지 여부를 정의합니다. 이를 위해, ASF는 필요할 때마다 저희 서버와 통신하여 블랙리스트에 등록된 Steam 식별자 목록을 가져옵니다. 목록에 있는 봇들은 저희가 ASF 이니셔티브에 유해하다고 분류한 사람들이 운영하는 것으로, 저희의 **[행동 강령](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**을 위반하거나, **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**과 같이 저희가 제공하는 기능 및 리소스를 악용하여 다른 사람을 착취하거나, 서버에 DDoS 공격을 가하는 등 노골적인 범죄 행위를 저지르는 경우 등이 포함됩니다. ASF는 전체 커뮤니티가 번창할 수 있도록 사용자 간의 전반적인 공정성, 정직성, 협력을 매우 중요하게 여기기 때문에, 이 속성은 기본적으로 활성화되어 있으며, 이에 따라 저희가 유해하다고 분류한 봇들은 제공되는 서비스에서 필터링됩니다. 저희의 입장에 동의하지 않아 의도적으로 이러한 봇들이 활동하도록(계정을 악용당하는 것까지 포함하여) 허용하려는 경우와 같이 **강력한** 이유가 없다면, 이 속성은 기본값으로 유지하셔야 합니다.
 
 ---
 
 ### `GiftsLimiterDelay`
 
-`byte` 타입으로 기본값은 `1`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 선물/키/라이센스 처리(등록) 요청 사이에 적어도 `GiftsLimiterDelay`초의 간격을 둡니다. In addition to that it'll also be used as global limiter for game list requests, such as the one issued by `owns` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Unless you have a **strong** reason to edit this property, you should keep it at default.
+`byte` 타입으로 기본값은 `1`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 선물/키/라이센스 처리(등록) 요청 사이에 적어도 `GiftsLimiterDelay`초의 간격을 둡니다. 그 외에도, `owns` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**에서 발생하는 것과 같은 게임 목록 요청에 대한 전역(global) 제한 장치로도 사용됩니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
 
 ---
 
 ### `Headless`
 
-`bool` 타입으로 기본값은 `false`입니다. 이 속성값은 프로세스를 headless 모드에서 실행해야 하는 지를 정의합니다. When in headless mode, ASF assumes that it's running on a server or in other non-interactive environment, therefore it will not attempt to read any information through console input. This includes on-demand details (account credentials such as 2FA code, SteamGuard code, password or any other variable required for ASF to operate) as well as all other console inputs (such as interactive command console). In other words, `Headless` mode is equal to making ASF console read-only. This setting is useful mainly for users running ASF on their servers, as instead of asking e.g. for 2FA code, ASF will silently abort the operation by stopping an account. Unless you're running ASF on a server, and you previously confirmed that ASF is able to operate in non-headless mode, you should keep this property disabled. Any user interaction will be denied when in headless mode, and your accounts will not run if they require **any** console input during starting. This is useful for servers, as ASF can abort trying to log onto the account when asked for credentials, instead of waiting (infinitely) for user to provide those.
+`bool` 타입으로 기본값은 `false`입니다. 이 속성값은 프로세스를 headless 모드에서 실행해야 하는 지를 정의합니다. headless 모드일 때, ASF는 자신이 서버나 다른 비대화형(non-interactive) 환경에서 실행 중이라고 간주하며, 따라서 콘솔 입력을 통해 어떠한 정보도 읽으려고 시도하지 않습니다. 여기에는 필요 시 요청되는 세부정보(2FA 코드, SteamGuard 코드, 비밀번호 등 ASF 작동에 필요한 계정 자격 증명 및 기타 변수)뿐만 아니라, 인터랙티브 명령 콘솔과 같은 그 외 모든 콘솔 입력도 포함됩니다. 다시 말해, `Headless` 모드는 ASF 콘솔을 읽기 전용(read-only)으로 만드는 것과 동일합니다. 이 설정은 주로 서버에서 ASF를 운영하는 사용자에게 유용합니다. 예를 들어 2FA 코드를 요청하는 대신, ASF는 해당 계정을 정지시켜 작업을 조용히 중단하기 때문입니다. 서버에서 ASF를 운영 중이며 ASF가 non-headless 모드에서도 정상적으로 작동한다는 것을 사전에 확인한 경우가 아니라면, 이 속성은 비활성화된 상태로 유지하셔야 합니다. headless 모드에서는 모든 사용자 상호작용이 거부되며, 계정이 시작 중에 **어떠한** 콘솔 입력이라도 필요로 한다면 실행되지 않습니다. 이는 서버에 유용한데, 사용자가 자격 증명을 제공할 때까지 (무한정) 기다리는 대신, 자격 증명을 요구받았을 때 ASF가 계정 로그인 시도를 중단할 수 있기 때문입니다.
 
-Enabling this mode will allow you to supply required console input through other means, i.e. ASF-ui (ASF API), or through **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** command. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `false`로 두십시오.
+이 모드를 활성화하면 필요한 콘솔 입력을 다른 방법을 통해 제공할 수 있습니다. 예를 들면: ASF-ui(ASF API)를 통하거나, **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** 명령어를 통해서입니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `false`로 두십시오.
 
 ---
 
 ### `IdleFarmingPeriod`
 
-`byte` 타입으로 기본값은 `8`입니다. ASF가 농사지을 것이 없다면 주기적으로 `IdleFarmingPeriod` 시간마다 계정에 새로운 농사지을 게임이 있는지 확인합니다. 이 기능은 우리가 갖게될 새 게임에 대해 이야기 할때는 필요없습니다. ASF는 배지 페이지를 자동으로 확인할 만큼 똑똑합니다. `IdleFarmingPeriod`는 주로 이미 갖고 있는 오래된 게임에 트레이딩 카드가 추가되는 경우를 위한 것입니다. 이경우 아무런 알림도 없어서 이것을 알기 위해서는 ASF가 주기적으로 배지 페이지를 확인해야 합니다. `0`값은 이 기능을 비활성화 합니다. Also check: `ShutdownOnFarmingFinished` preference in `FarmingPreferences`.
+`byte` 타입으로 기본값은 `8`입니다. ASF가 농사지을 것이 없다면 주기적으로 `IdleFarmingPeriod` 시간마다 계정에 새로운 농사지을 게임이 있는지 확인합니다. 이 기능은 우리가 갖게될 새 게임에 대해 이야기 할때는 필요없습니다. ASF는 배지 페이지를 자동으로 확인할 만큼 똑똑합니다. `IdleFarmingPeriod`는 주로 이미 갖고 있는 오래된 게임에 트레이딩 카드가 추가되는 경우를 위한 것입니다. 이경우 아무런 알림도 없어서 이것을 알기 위해서는 ASF가 주기적으로 배지 페이지를 확인해야 합니다. `0`값은 이 기능을 비활성화 합니다. 다음도 함께 확인해보세요: `FarmingPreferences`의 `ShutdownOnFarmingFinished` 설정.
 
 ---
 
 ### `InventoryLimiterDelay`
 
-`byte` type with default value of `4`. ASF will ensure that there will be at least `InventoryLimiterDelay` seconds in between of two consecutive web inventory requests to avoid triggering rate-limit - those are being used for example during marking inventory notifications as read, might also be used by third-party plugins fetching inventory of other users. This property is not used for fetching our own inventory, as ASF is using much more efficient internal network call for that, so it'll not affect commands like `loot` or `transfer` in any way. Default value of `4` was set based on marking inventories of over 100 consecutive bot instances, and should satisfy most (if not all) of the users. You may however want to decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and mark Steam inventories much faster. Be warned though, as setting it too low **will** result in Steam temporarily banning your IP, and that will prevent you from making any calls at all. You also may need to increase this value if you're running a lot of bots with a lot of inventory requests, although in this case you should probably try to limit number of those requests instead. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+기본값이 `4`인 `byte` 타입입니다. ASF는 속도 제한(rate-limit)에 걸리지 않도록, 연속되는 두 웹 인벤토리 요청 사이에 최소 `InventoryLimiterDelay`초의 간격을 두도록 보장합니다 – 이는 예를 들어 인벤토리 알림을 읽음 처리할 때 사용되며, 다른 사용자의 인벤토리를 가져오는 서드파티 플러그인에서도 사용될 수 있습니다. 이 속성은 자신의 인벤토리를 가져올 때는 사용되지 않는데, ASF가 이를 위해 훨씬 더 효율적인 내부 네트워크 호출을 사용하기 때문입니다. 따라서 `loot`나 `transfer`와 같은 명령어에는 어떠한 영향도 미치지 않습니다. 기본값인 `4`는 100개 이상의 연속된 봇 인스턴스의 인벤토리를 읽음 처리하는 것을 기준으로 설정되었으며, 대부분(전부는 아니더라도)의 사용자를 만족시킬 것입니다. 하지만 봇의 수가 매우 적다면 이 값을 줄이거나 심지어 `0`으로 변경하고 싶으실 수 있습니다. 그러면 ASF는 딜레이를 무시하고 Steam 인벤토리를 훨씬 더 빠르게 읽음 처리합니다. 다만 이 값을 너무 낮게 설정하면 Steam이 여러분의 IP를 일시적으로 차단하게 **됩니다**, 그렇게 되면 어떠한 호출도 할 수 없게 되니 주의하세요. 많은 인벤토리 요청을 발생시키는 다수의 봇을 운영 중이라면 이 값을 늘려야 할 수도 있지만, 이런 경우에는 대신 해당 요청의 수 자체를 줄이는 방법을 시도해보시는 것이 좋습니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `IPC`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 ASF 프로세스와 함께 시작되는 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR)** 서버를 정의합니다. IPC allows for inter-process communication, including usage of **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**, by booting a local HTTP server. If you do not intend to use any third-party IPC integration with ASF, including our ASF-ui, you can safely disable this option. Otherwise, it's a good idea to keep it enabled (default option).
+`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 ASF 프로세스와 함께 시작되는 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR)** 서버를 정의합니다. IPC는 로컬 HTTP 서버를 구동함으로써, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** 사용을 포함한 프로세스 간 통신(inter-process communication)을 가능하게 합니다. 저희 ASF-ui를 포함하여 ASF와 연동되는 서드파티 IPC를 사용할 계획이 없다면, 이 옵션을 안전하게 비활성화할 수 있습니다. 그렇지 않다면, 활성화된 상태(기본 옵션)로 유지하는 것이 좋습니다.
 
 ---
 
@@ -218,27 +218,27 @@ Enabling this mode will allow you to supply required console input through other
 
 ### `IPCPasswordFormat`
 
-`byte` 타입으로 기본값은 `0`입니다. This property defines the format of `IPCPassword` property and uses `EHashingMethod` as underlying type. Please refer to **[Security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** section if you want to learn more, as you'll need to ensure that `IPCPassword` property indeed includes password in matching `IPCPasswordFormat`. In other words, when you change `IPCPasswordFormat` then your `IPCPassword` should be **already** in that format, not just aiming to be. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 `IPCPassword` 속성의 형식(format)을 정의하며, 내부적으로 `EHashingMethod` 타입을 사용합니다. 더 알아보고 싶으시다면 **[보안(Security)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** 섹션을 참고하세요. `IPCPassword` 속성이 실제로 일치하는 `IPCPasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하기 때문입니다. 다시 말해, `IPCPasswordFormat`을 변경하면 `IPCPassword`는 목표로만 삼는 것이 아니라 **이미** 해당 형식이어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
 
 ---
 
 ### `LicenseID`
 
-`Guid?` type with default value of `null`. This property allows our **[sponsors](https://github.com/sponsors/JustArchi)** to enhance ASF with optional features that require paid resources to work. For now, this allows you to make use of **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** feature in `ItemsMatcher` plugin.
+기본값이 `null`인 `Guid?` 타입입니다. 이 속성은 저희 **[스폰서(sponsor)](https://github.com/sponsors/JustArchi)**가 유료 리소스가 필요한 선택적 기능으로 ASF를 강화할 수 있게 해줍니다. 현재로서는, 이를 통해 `ItemsMatcher` 플러그인의 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** 기능을 사용할 수 있습니다.
 
-While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. See **[this post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** for instructions on how to donate using other methods in order to get a manual license valid for given period.
+월간 및 일회성 등급을 제공하고, 완전 자동화와 즉시 접근이 가능한 GitHub 이용을 권장드리지만, 현재 이용 가능한 다른 모든 **[후원 방법](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)****도** 지원합니다. 다른 방법으로 후원하여 특정 기간 동안 유효한 수동 라이선스를 받는 방법은 **[이 게시물](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)**을 참고하세요.
 
-Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User/Status)**. You'll need to sign in with GitHub for confirming your identity, we ask only for read-only public information, which is your username. `LicenseID` is made out of 32 hexadecimal characters, such as `f6a0529813f74d119982eb4fe43a9a24`.
+어떤 방법을 사용했든, ASF 스폰서(sponsor)라면 **[여기](https://asf.justarchi.net/User/Status)**에서 라이선스를 발급받을 수 있습니다. 신원 확인을 위해 GitHub으로 로그인해야 하며, 읽기 전용(read-only)의 공개 정보인 사용자 이름(username)만 요청합니다. `LicenseID`는 `f6a0529813f74d119982eb4fe43a9a24`와 같이 32자리의 16진수 문자로 구성됩니다.
 
-**Ensure that you do not share your `LicenseID` with other people**. Since it's issued on personal basis, it might get revoked if it's leaked. If by any chance this happened to you accidentally, you can generate a new one from the same place.
+**본인의 `LicenseID`를 다른 사람과 공유하지 않도록 주의하세요**. 이는 개인 단위로 발급되므로, 유출될 경우 취소될 수 있습니다. 혹시라도 실수로 이런 일이 발생했다면, 같은 곳에서 새로 발급받을 수 있습니다.
 
-Unless you want to enable extra ASF functionalities, there is no need to obtain/provide the license.
+추가적인 ASF 기능을 활성화하고 싶은 것이 아니라면, 라이선스를 발급받거나 제공할 필요는 없습니다.
 
 ---
 
 ### `LoginLimiterDelay`
 
-`byte` 타입으로 기본값은 `10`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 연결 시도 사이에 적어도 `LoginLimiterDelay`초의 간격을 둡니다. Default value of `10` was set based on connecting over 100 bot instances, and should satisfy most (if not all) of the users. You may however want to increase/decrease it, or even change to `0` if you have very low amount of bots, so ASF will ignore the delay and connect to Steam much faster. Be warned though, as setting it too low while having too many bots **will** result in Steam temporarily banning your IP, and that will prevent you from logging in **at all**, with `InvalidPassword/RateLimitExceeded` error - and that also includes your normal Steam client, not only ASF. Likewise, if you're running excessive number of bots, especially together with other Steam clients/tools using the same IP address, most likely you'll need to increase this value in order to spread logins across longer period of time.
+`byte` 타입으로 기본값은 `10`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 연결 시도 사이에 적어도 `LoginLimiterDelay`초의 간격을 둡니다. 기본값인 `10`은 100개 이상의 봇 인스턴스를 연결하는 것을 기준으로 설정되었으며, 대부분(전부는 아니더라도)의 사용자를 만족시킬 것입니다. 하지만 봇의 수가 매우 적다면 이 값을 늘리거나 줄이거나, 심지어 `0`으로 변경하고 싶으실 수 있습니다. 그러면 ASF는 딜레이를 무시하고 Steam에 훨씬 더 빠르게 연결됩니다. 다만 봇이 너무 많은 상태에서 이 값을 너무 낮게 설정하면 Steam이 여러분의 IP를 일시적으로 차단하게 **됩니다**. 그렇게 되면 `InvalidPassword/RateLimitExceeded` 오류와 함께 로그인 자체가 **완전히** 불가능해지며, 이는 ASF뿐만 아니라 일반 Steam 클라이언트에도 동일하게 적용됩니다. 마찬가지로, 특히 동일한 IP 주소를 사용하는 다른 Steam 클라이언트/도구와 함께 과도한 수의 봇을 운영 중이라면, 로그인을 더 긴 시간에 걸쳐 분산시키기 위해 이 값을 늘려야 할 가능성이 높습니다.
 
 참고로, 이 값은 `SendTradePeriod`에서의 거래(trade)와 같이 ASF가 예약한(scheduled) 모든 작업에서 부하 분산(load-balancing) 버퍼로도 사용됩니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -323,9 +323,9 @@ Unless you want to enable extra ASF functionalities, there is no need to obtain/
 | 2 | UDP       | **[User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**               |
 | 4 | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                         |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 어떤 플래그도 활성화하지 않으면 `없음(None)` 옵션과 동일하며, 이는 유효하지 않은 값입니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-mapping)**을 확인해보세요. 어떤 플래그도 활성화하지 않으면 `없음(None)` 옵션과 동일하며, 이는 유효하지 않은 값입니다.
 
-By default ASF will use all available Steam protocols as a measure for fighting with downtimes and other similar Steam issues. Typically you want to change this property if you want to limit ASF into using only one or two specific protocols. Such measures could be needed in various situations, for example if you've blocked UDP traffic on your firewall and you want to ensure only TCP traffic goes through, or if you're using `WebProxy` and want to use it also for Steam client connection, as only `WebSocket` protocol supports that.
+기본적으로 ASF는 다운타임(downtime) 및 이와 유사한 Steam 문제에 대응하기 위한 수단으로 사용 가능한 모든 Steam 프로토콜을 사용합니다. 일반적으로 ASF가 하나 또는 두 개의 특정 프로토콜만 사용하도록 제한하고 싶을 때 이 속성을 변경하게 됩니다. 이러한 조치는 다양한 상황에서 필요할 수 있습니다. 예를 들어 방화벽에서 UDP 트래픽을 차단하고 TCP 트래픽만 통과하도록 하고 싶은 경우, 혹은 `WebProxy`를 사용 중이며 이를 Steam 클라이언트 연결에도 사용하고 싶은 경우입니다(이는 `WebSocket` 프로토콜에서만 지원됩니다).
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -333,7 +333,7 @@ By default ASF will use all available Steam protocols as a measure for fighting 
 
 ### `UpdateChannel`
 
-`byte` 타입으로 기본값은 `1`입니다. 이 속성값은 자동 업데이트(`UpdatePeriod` 가 `0`보다 큰 경우)나 업데이트 알림에서 사용할 업데이트 채널을 정의합니다. Currently ASF supports three update channels - `0` which is called `None`, `1`, which is called `Stable`, and `2`, which is called `PreRelease`. `안정(Stable)` 채널은 기본 릴리스 채널로, 대부분의 사용자가 사용해야 합니다. `PreRelease` channel in addition to `Stable` releases, also includes **pre-releases** dedicated for advanced users and other developers in order to test new features, confirm bugfixes or give feedback about planned enhancements. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. If you don't consider yourself advanced user, please stay with default `1` (`Stable`) update channel. `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. 더 알고 싶다면 ASF의 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-KR)** 를 참고하십시오. 모든 버전확인을 완전히 제거하고 싶다면 `UpdateChannel`을 `0`(`없음(None)`)으로 설정할 수도 있습니다. `UpdateChannel`을 `0`으로 설정하면 `update` 명령을 포함한 업데이트와 관련된 모든 기능을 모두 비활성화합니다. 아래의 `UpdatePeriod` 설명에서 언급하는 모든 종류의 문제에 노출되므로 `없음(None)` 채널은 **하지 않기를 강력하게 권고합니다**.
+`byte` 타입으로 기본값은 `1`입니다. 이 속성값은 자동 업데이트(`UpdatePeriod` 가 `0`보다 큰 경우)나 업데이트 알림에서 사용할 업데이트 채널을 정의합니다. 현재 ASF는 세 가지 업데이트 채널을 지원합니다 – `None`이라고 불리는 `0`, `Stable`이라고 불리는 `1`, 그리고 `PreRelease`라고 불리는 `2`입니다. `안정(Stable)` 채널은 기본 릴리스 채널로, 대부분의 사용자가 사용해야 합니다. `PreRelease` 채널은 `Stable` 릴리스뿐만 아니라, 새로운 기능을 테스트하고 버그 수정을 확인하거나 예정된 개선 사항에 대한 피드백을 제공하기 위한 고급 사용자 및 기타 개발자 전용의 **pre-release**도 포함합니다. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. If you don't consider yourself advanced user, please stay with default `1` (`Stable`) update channel. `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. 더 알고 싶다면 ASF의 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-KR)** 를 참고하십시오. 모든 버전확인을 완전히 제거하고 싶다면 `UpdateChannel`을 `0`(`없음(None)`)으로 설정할 수도 있습니다. `UpdateChannel`을 `0`으로 설정하면 `update` 명령을 포함한 업데이트와 관련된 모든 기능을 모두 비활성화합니다. 아래의 `UpdatePeriod` 설명에서 언급하는 모든 종류의 문제에 노출되므로 `없음(None)` 채널은 **하지 않기를 강력하게 권고합니다**.
 
 **지금 하고 있는 것이 뭔지 알고 있지 않다면**, 기본값 그대로 두는 것을 **강력하게** 권장합니다.
 
@@ -609,14 +609,14 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 ### `GamingDeviceType`
 
-`ushort` type with default value of `1`. This property can enable some additional online features on the Steam platform, and is defined as below:
+`ushort` type with default value of `1`. 이 속성은 Steam 플랫폼에서 일부 추가적인 온라인 기능을 활성화할 수 있으며, 아래와 같이 정의됩니다:
 
-| 값   | 이름         | 설명                           |
-| --- | ---------- | ---------------------------- |
-| 1   | StandardPC | No special mode, default     |
-| 544 | SteamDeck  | Present itself as Steam Deck |
+| 값   | 이름         | 설명              |
+| --- | ---------- | --------------- |
+| 1   | StandardPC | 특별한 모드 없음, 기본값  |
+| 544 | SteamDeck  | Steam Deck으로 표시 |
 
-The underlying `EGamingDeviceType` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility.
+이 속성의 기반이 되는 `EGamingDeviceType` 타입에는 더 많은 사용 가능한 값이 있지만, 저희가 아는 한 오늘날 기준으로는 전혀 효과가 없어서 가독성을 위해 제외했습니다.
 
 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `1`으로 두십시오.
 
@@ -630,7 +630,7 @@ The underlying `EGamingDeviceType` type that this property is based on includes 
 
 ### `LootableTypes`
 
-`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. This property defines ASF behaviour when looting - both manual, using a **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, as well as automatic one, through one or more configuration properties. ASF는 `LootableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
+`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 loot할 때의 ASF 동작을 정의합니다 – **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 사용한 수동 loot와, 하나 이상의 설정 속성을 통한 자동 loot 모두에 해당됩니다. ASF는 `LootableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
 
 | 값  | 이름                          | 설명                                           |
 | -- | --------------------------- | -------------------------------------------- |
@@ -684,8 +684,8 @@ Unless you know what you're doing, you should keep it with default value of `nul
 | 7  | 판매 아이템(SaleItem)            | Steam 할인기간동안 획득하는 특별한 아이템                    |
 | 8  | 소모품(Consumable)             | 사용하면 사라지는 특별한 소모 아이템                         |
 | 9  | 프로필 수정(ProfileModifier)     | Steam 프로필 모양을 수정할 수 있는 특별한 아이템               |
-| 10 | Sticker                     | Special items that can be used on Steam chat |
-| 11 | ChatEffect                  | Special items that can be used on Steam chat |
+| 10 | 스티커(Sticker)                | Special items that can be used on Steam chat |
+| 11 | 채팅 효과(ChatEffect)           | Special items that can be used on Steam chat |
 | 12 | MiniProfileBackground       | Special background for Steam profile         |
 | 13 | AvatarProfileFrame          | Special avatar frame for Steam profile       |
 | 14 | AnimatedAvatar              | Special animated avatar for Steam profile    |

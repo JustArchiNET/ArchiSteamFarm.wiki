@@ -1,18 +1,18 @@
 # 거래
 
-ASF는 Steam 비-대화형(오프라인) 거래를 지원합니다. 거래를 받는것(수락/거절)과 보내는 것이 즉시 가능하고, 특별한 설정이 필요하지 않지만 분명히 제한되지 않은 Steam 계정이 필요합니다.(상점에서 $5를 이미 사용한 계정) Only limited trading functionality is available for restricted accounts.
+ASF는 Steam 비-대화형(오프라인) 거래를 지원합니다. 거래를 받는것(수락/거절)과 보내는 것이 즉시 가능하고, 특별한 설정이 필요하지 않지만 분명히 제한되지 않은 Steam 계정이 필요합니다.(상점에서 $5를 이미 사용한 계정) 제한된 계정에서는 제한적인 거래 기능만 사용할 수 있습니다.
 
 ---
 
 ## 논리구조
 
-First of all, it's possible to disable **all** incoming trade offers, by using `DisableIncomingTradesParsing` flag in `BotBehaviour`. Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes below default logic, as well as all extra features available which depend on reacting to the incoming trade offer. Since default settings are already non-intrusive, you should consider using that option only if you have absolutely no intent from ASF to do anything related to the incoming trades at all.
+우선, `BotBehaviour`의 `DisableIncomingTradesParsing` 플래그를 사용하여 들어오는(incoming) 거래 제안을 **모두** 비활성화할 수 있습니다. 이름에서 알 수 있듯이, 이를 사용하면 들어오는 거래 파싱과 관련된 모든 기능이 비활성화되며, 여기에는 아래의 기본 로직뿐만 아니라 들어오는 거래 제안에 반응하는 것에 의존하는 모든 추가 기능도 포함됩니다. 기본 설정은 이미 비침해적(non-intrusive)이므로, 들어오는 거래와 관련하여 ASF가 어떠한 작업도 하지 않기를 전혀 원하지 않는 경우에만 이 옵션의 사용을 고려하셔야 합니다.
 
-The below explains logic when incoming trade offers parsing is enabled, which is the default option.
+아래에서는 들어오는 거래 제안 파싱이 활성화되어 있을 때(기본 옵션)의 로직을 설명합니다.
 
-ASF는 `주인(Master)` 혹은 그 이상의 봇 접근권한을 가진 사용자가 보낸 모든 거래를 항목에 상관없이 수락합니다. This allows not only easily looting steam cards farmed by the bot instance, but also allows to easily manage Steam items that bot stashes in the inventory - including those from other games (such as CS:GO).
+ASF는 `주인(Master)` 혹은 그 이상의 봇 접근권한을 가진 사용자가 보낸 모든 거래를 항목에 상관없이 수락합니다. 이를 통해 봇 인스턴스가 파밍한 Steam 카드를 손쉽게 loot할 수 있을 뿐만 아니라, 봇이 인벤토리에 보관 중인 Steam 아이템도(CS:GO와 같은 다른 게임의 아이템 포함) 손쉽게 관리할 수 있습니다.
 
-ASF는 거래 모듈의 블랙리스트에 오른 주인이 아닌 모든 사용자로부터의 거래 제안을 내용과 상관없이 거절합니다. Blacklist is stored in standard `BotName.db` database, and can be managed via `tb`, `tbadd` and `tbrm` **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. 이는 Steam이 제공하는 표준 사용자 차단의 대안으로써 작동하므로 사용에 주의하시기 바랍니다.
+ASF는 거래 모듈의 블랙리스트에 오른 주인이 아닌 모든 사용자로부터의 거래 제안을 내용과 상관없이 거절합니다. Blacklist는 표준 `BotName.db` 데이터베이스에 저장되며, `tb`, `tbadd`, `tbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 통해 관리할 수 있습니다. 이는 Steam이 제공하는 표준 사용자 차단의 대안으로써 작동하므로 사용에 주의하시기 바랍니다.
 
 ASF는 `TradingPreferences`에 `봇거래수락안함(DontAcceptBotTrades)`이 명시되어있지 않는 한 봇 간의 모든 `loot` 같은 거래를 수락합니다. 즉, `TradingPreferences`의 기본값인 `없음(None)`은 위에서 설명한대로 봇의 `주인(Master)` 권한을 가진 사용자로부터의 거래를 자동으로 수락하도록 합니다. 또한 ASF 프로세스로 일어나는 다른 봇의 기부 거래도 자동으로 수락합니다.
 
@@ -29,7 +29,7 @@ ASF는 `TradingPreferences`에 `봇거래수락안함(DontAcceptBotTrades)`이 �
 `SteamTradeMatcher`가 활성화 되면, ASF는 거래가 STM의 규칙을 통과하고 우리에게 적어도 중립인지를 확인하는 꽤 복잡한 알고리즘을 사용합니다. 실제 논리구조는 다음과 같습니다.
 
 - `MatchableTypes`에 특정된 항목타입이 아닌 것을 잃게 되면 거래를 거절합니다.
-- Reject the trade if we're not receiving at least the same number of items on per-game, per-type and per-rarity basis.
+- 게임별, 타입별, 희귀도별로 최소한 동일한 개수의 아이템을 받지 못하는 경우 해당 거래를 거부합니다.
 - 사용자가 특별한 Steam 여름/겨울 세일 카드를 요청하고, 거래 지연의 영향을 받는다면 거래를 거절합니다.
 - 거래 지연 기간이 일반 환경설정의 `MaxTradeHoldDuration` 속성값을 초과하는 경우 거래를 거절합니다.
 - `MatchEverything` 설정이 아니라면 거래를 거절합니다. 이는 우리에게 중립보다 더 나쁩니다.
@@ -39,14 +39,14 @@ ASF가 과지급을 지원함을 알아두십시오. 이 논리구조는 위의 
 
 처음 4개의 거절 조건은 모두에게 명백해야 합니다. 마지막 거절 조건은 우리 보관함의 현재 상태를 확인하고 거래 상태를 결정하는 실제 중복 논리구조를 포함합니다.
 
-- 세트 완성 진행도가 증가했다면 이 거래는 **좋음(good)** 입니다. Example: A A (before) -> A B (after)
-- 세트 완성 진행도가 현상태 그대로라면 이 거래는 **중립(neutral)** 입니다. Example: A B (before) -> A C (after)
-- 세트 완성 진행도가 감소했다면 이 거래는 **나쁨(bad)** 입니다. Example: A C (before) -> A A (after)
+- 세트 완성 진행도가 증가했다면 이 거래는 **좋음(good)** 입니다. 예시: A A (변경 전) -> A B (변경 후)
+- 세트 완성 진행도가 현상태 그대로라면 이 거래는 **중립(neutral)** 입니다. 예시: A B (변경 전) -> A C (변경 후)
+- 세트 완성 진행도가 감소했다면 이 거래는 **나쁨(bad)** 입니다. 예시: A C (변경 전) -> A A (변경 후)
 
 STM은 좋음 거래만 수행합니다. 즉, 중복 매칭을 위해 STM을 사용하는 사용자는 우리에게는 항상 좋음 거래만 제안할 것입니다. 하지만 ASF는 자유민주주의라서 중립 거래도 수락합니다. 중립 거래는 실제로 우리가 잃는것이 없기 때문에, 거절할 이유가 없습니다. 이는 당신의 친구들에게 특히 유용합니다. 그들은 STM을 전혀 사용하지 않고도 당신의 과도한 카드를 교환할 수 있습니다. 당신의 세트 완성 진행도도 떨어지지 않습니다.
 
-기본적으로 ASF는 나쁨 거래를 거절합니다. 이는 사용자라면 거의 항상 원하는 것입니다. 하지만, ASF가 **나쁨 거래**를 포함한 모든 중복 거래를 받아들일 수 있도록 `TradingPreferences`의 `MatchEverything`를 활성화할 수도 있습니다. 이는 당신의 계정에서 1:1 거래 봇을 실행하고 싶은 경우 유용합니다. 물론 **ASF는 더이상 당신의 배지완성 진행도를 도와주지 않을것이고, 완성된 세트를 중복 카드 N장으로 바꿔버리기 쉽게 함을** 알고 계십시오. If you want to intentionally run a trade bot that is **never** supposed to finish any set, and should offer its whole inventory to every interested user, then you can enable that option.
+기본적으로 ASF는 나쁨 거래를 거절합니다. 이는 사용자라면 거의 항상 원하는 것입니다. 하지만, ASF가 **나쁨 거래**를 포함한 모든 중복 거래를 받아들일 수 있도록 `TradingPreferences`의 `MatchEverything`를 활성화할 수도 있습니다. 이는 당신의 계정에서 1:1 거래 봇을 실행하고 싶은 경우 유용합니다. 물론 **ASF는 더이상 당신의 배지완성 진행도를 도와주지 않을것이고, 완성된 세트를 중복 카드 N장으로 바꿔버리기 쉽게 함을** 알고 계십시오. 의도적으로 어떤 세트도 **절대** 완성하지 않고, 관심 있는 모든 사용자에게 인벤토리 전체를 제공하는 거래 봇으로 운영하고 싶다면 이 옵션을 활성화할 수 있습니다.
 
-Regardless of your chosen `TradingPreferences`, a trade being rejected by ASF doesn't mean that you can't accept it yourself. If you kept default value of `BotBehaviour`, which doesn't include `RejectInvalidTrades`, ASF will just ignore those trades - allowing you to decide yourself if you're interested in them or not. Same goes for trades with items outside of `MatchableTypes`, as well as everything else - the module is supposed to help you automate STM trades, not decide what is a good trade and what is not. The only exception from this rule is when talking about users that you blacklisted from trading module using `tbadd` command - trades from those users are immediately rejected regardless of `BotBehaviour` settings.
+선택한 `TradingPreferences`와 관계없이, ASF가 거래를 거부했다고 해서 직접 수락할 수 없다는 의미는 아닙니다. `RejectInvalidTrades`가 포함되지 않은 `BotBehaviour` 기본값을 유지하고 있다면, ASF는 해당 거래들을 그냥 무시하며, 관심이 있는지 여부는 직접 판단하여 결정할 수 있습니다. `MatchableTypes` 범위 밖의 아이템이 포함된 거래나 그 외의 모든 경우도 마찬가지입니다 – 이 모듈은 STM 거래를 자동화하는 데 도움을 주기 위한 것이지, 어떤 거래가 좋고 나쁜지를 판단하기 위한 것이 아닙니다. 이 규칙의 유일한 예외는 `tbadd` 명령어를 사용하여 거래 모듈에서 blacklist 처리한 사용자와 관련된 경우입니다 – 이러한 사용자로부터의 거래는 `BotBehaviour` 설정과 관계없이 즉시 거부됩니다.
 
-It's highly recommended to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** when you enable this option, as this function loses its whole potential if you decide to manually confirm every trade. `SteamTradeMatcher` will work properly even without ability to confirm trades, but it can generate backlog of confirmations if you're not accepting them in time.
+이 옵션을 활성화할 때는 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하는 것을 강력히 권장합니다. 모든 거래를 수동으로 확인(confirm)하기로 하면 이 기능의 잠재력을 완전히 잃게 되기 때문입니다. `SteamTradeMatcher`는 거래를 확인(confirm)할 수 없는 상태에서도 정상적으로 작동하지만, 제때 수락하지 않으면 확인(confirmation) 대기열이 쌓일 수 있습니다.
