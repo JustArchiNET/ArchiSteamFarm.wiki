@@ -1,6 +1,6 @@
 # 자주 묻는 질문(FAQ)
 
-Our basic FAQ covers standard questions and answers that you may have. 덜 일반적인 문제에 대해서는 **[확장된 자주 묻는 질문(FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-ko-KR)** 을 이용하시기 바랍니다.
+저희 기본 FAQ에서는 일반적으로 가질 수 있는 표준적인 질문과 답변을 다룹니다. 덜 일반적인 문제에 대해서는 **[확장된 자주 묻는 질문(FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-ko-KR)** 을 이용하시기 바랍니다.
 
 # 목차
 
@@ -14,101 +14,101 @@ Our basic FAQ covers standard questions and answers that you may have. 덜 일�
 
 ## 일반 사항
 
-### What is ASF?
-### Why does the program claim that there is nothing to farm on my account?
-### Why ASF doesn't detect all of my games?
-### Why is my account limited?
+### ASF란 무엇인가요?
+### 왜 프로그램이 제 계정에 파밍할 것이 없다고 하나요?
+### 왜 ASF가 제 게임을 전부 감지하지 못하나요?
+### 왜 제 계정이 제한(limited) 상태인가요?
 
-Before trying to understand what ASF is, you should make sure that you understand what Steam cards are, and how to obtain them, which is nicely described in official FAQ **[here](https://steamcommunity.com/tradingcards/faq)**.
+ASF가 무엇인지 이해하기에 앞서, Steam 카드가 무엇이고 어떻게 얻는지부터 이해해야 하며, 이는 **[여기](https://steamcommunity.com/tradingcards/faq)** 공식 FAQ에 잘 설명되어 있습니다.
 
-In short, Steam cards are collectible items that you're eligible for when owning particular game, and can be used for crafting badges, selling on Steam market or any other purpose of your choice.
+간단히 말해, Steam 카드는 특정 게임을 보유했을 때 받을 자격이 생기는 수집형 아이템으로, 배지 제작, Steam 마켓 판매, 또는 원하는 다른 용도로 사용할 수 있습니다.
 
-Core points are stated once again here, because people in general don't want to agree with them and prefer to pretend that those do not exist:
+핵심 사항을 여기서 다시 한번 언급합니다. 사람들이 일반적으로 이를 받아들이지 않고 없는 것처럼 취급하는 경우가 많기 때문입니다:
 
-- **You need to own the game on your Steam account in order to be eligible for any card drops from it. Family sharing is not ownership and doesn't count.**
-- **Your game can't be marked as [private](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966), ASF will automatically skip such games during farming.**
-- **You can't farm the game infinitely, every game has fixed number of card drops. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. It doesn't matter whether you've sold, traded, crafted or forgot what happened to those cards you've obtained, once you run out of card drops, the game is finished.**
-- **You can't drop cards from F2P games without spending any money in them. This means permanently F2P games like Team Fortress 2 or Dota 2. Owning F2P games does not grant you card drops.**
-- **You can't drop cards on [limited accounts](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A), regardless of owned games and their method of activation.**
-- **Paid games that you've obtained for free during a promotion can't be farmed for card drops, regardless of what is displayed on the store page.**
+- **게임에서 카드를 받을 자격을 얻으려면 해당 게임을 본인의 Steam 계정에서 보유하고 있어야 합니다. 가족 공유(family sharing)는 소유가 아니며 인정되지 않습니다.**
+- **게임이 [비공개(private)](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966)로 설정되어 있으면 안 됩니다. ASF는 파밍 중 그런 게임을 자동으로 건너뜁니다.**
+- **게임을 무한정 파밍할 수는 없으며, 모든 게임에는 고정된 카드 드롭 개수가 있습니다. 카드를 모두 드롭받고 나면(보통 전체 세트의 절반 정도), 그 게임은 더 이상 파밍 대상이 아닙니다. 이미 받은 카드를 팔았든, 거래했든, 배지로 제작했든, 혹은 어떻게 됐는지 잊어버렸든 상관없이, 카드 드롭이 소진되면 그 게임은 종료된 것입니다.**
+- **무료(F2P) 게임에서는 돈을 쓰지 않으면 카드를 드롭받을 수 없습니다. 이는 Team Fortress 2나 Dota 2처럼 완전히 무료(F2P)인 게임을 의미합니다. F2P 게임을 보유하고 있다고 해서 카드 드롭이 부여되지는 않습니다.**
+- **보유한 게임이나 그 활성화 방식과 관계없이, [제한된(limited) 계정](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)에서는 카드를 드롭받을 수 없습니다.**
+- **프로모션을 통해 무료로 얻은 유료 게임은, 스토어 페이지에 표시되는 내용과 관계없이 카드 드롭을 위해 파밍할 수 없습니다.**
 
-So as you can see, Steam cards are awarded to you for playing a game that you bought, or F2P game that you've put money into. If you play such game long enough, all cards for that game will eventually drop to your inventory, making it possible for you to complete a badge (after obtaining the remaining half of the set), sell them, or do whatever else you want.
+보시다시피, Steam 카드는 구매한 게임을 플레이하거나, 돈을 쓴 F2P 게임을 플레이할 때 지급됩니다. 그런 게임을 충분히 오래 플레이하면 결국 해당 게임의 모든 카드가 인벤토리로 드롭되며, (나머지 절반의 세트를 얻은 후) 배지를 완성하거나, 카드를 판매하거나, 원하는 다른 무엇이든 할 수 있게 됩니다.
 
-Now that we've explained the basics of Steam, we can explain ASF. The program itself is quite complex to understand fully, so instead of digging into all the technical details, we'll offer a very simplified explanation below.
+이제 Steam의 기본 개념을 설명했으니, ASF에 대해 설명할 수 있습니다. 프로그램 자체는 완전히 이해하기에는 상당히 복잡하므로, 모든 기술적 세부사항을 다루는 대신 아래에서 매우 단순화된 설명을 제공하겠습니다.
 
-ASF logs into your Steam account through our built-in, custom Steam client implementation using your provided credentials. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). After parsing all pages and constructing final list of games that are available, ASF chooses most efficient farming algorithm and starts the process. The process depends upon chosen **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** but usually it consists of playing eligible game and periodically (plus on each item drop) checking if game is fully farmed already - if yes, ASF can proceed with the next title, using the same procedure, until all games are fully farmed.
+ASF는 제공받은 계정 정보를 사용하여, 자체 내장된 커스텀 Steam 클라이언트 구현을 통해 Steam 계정에 로그인합니다. 로그인에 성공하면, **[배지](https://steamcommunity.com/my/badges)** 페이지를 파싱하여 파밍 가능한 게임(카드 드롭이 `X`개 남은 게임)을 찾습니다. 모든 페이지를 분석하고 파밍 가능한 게임의 최종 목록을 구성한 뒤, ASF는 가장 효율적인 파밍 알고리즘을 선택하여 프로세스를 시작합니다. 이 과정은 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**에 따라 달라지지만, 일반적으로는 대상 게임을 플레이하면서 주기적으로(그리고 아이템 드롭 시마다) 해당 게임이 이미 완전히 파밍되었는지 확인하는 방식입니다 - 완료되었다면, ASF는 동일한 절차로 다음 게임으로 넘어가며, 모든 게임이 완전히 파밍될 때까지 이를 반복합니다.
 
-Keep in mind that explanation above is simplified and doesn't describe dozen of extra features and functions that ASF offers. Visit the rest of **[our wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)** if you want to know every ASF detail. I tried to make it simple enough to understand for everybody, without bringing in technical details - advanced users are encouraged to dig deeper.
+위 설명은 단순화된 것이며, ASF가 제공하는 수많은 추가 기능은 다루지 않는다는 점에 유의하세요. ASF의 모든 세부사항을 알고 싶다면 **[저희 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)**의 나머지 부분을 확인해보세요. 기술적인 세부사항을 다루지 않고, 누구나 이해할 수 있을 만큼 단순하게 설명하려고 노력했습니다 - 고급 사용자라면 더 깊이 파고들어 보시는 것을 권장합니다.
 
-Now as a program - ASF offers some magic. Firsty, it doesn't have to download any of your game files, it can play games right away. Secondly, it's entirely independent of your normal Steam client - you don't need to have Steam client running or even installed at all. Thirdly, it's automated solution - which means that ASF automatically does everything behind your back, without a need of telling it what to do - which saves you hassle and time. Lastly, it doesn't have to trick Steam network by process emulation (which e.g. Idle Master is using), as it can communicate with it directly. It's also super fast and lightweight, being an amazing solution for everybody who wants to get cards easily without much hassle - it comes especially useful by leaving it running in the background while doing something else, or even playing in offline mode.
+이제 프로그램으로서의 ASF는 몇 가지 마법 같은 기능을 제공합니다. 첫째, 게임 파일을 전혀 다운로드할 필요 없이 게임을 바로 "플레이"할 수 있습니다. 둘째, 일반 Steam 클라이언트와 완전히 독립적으로 작동합니다 - Steam 클라이언트가 실행 중일 필요도, 심지어 설치되어 있을 필요도 없습니다. 셋째, 자동화된 솔루션입니다 - 즉, ASF는 특별히 무엇을 하라고 지시할 필요 없이 뒤에서 모든 것을 자동으로 처리해주므로 번거로움과 시간을 절약해줍니다. 마지막으로, (예를 들어 Idle Master가 사용하는 방식인) 프로세스 에뮬레이션으로 Steam 네트워크를 속일 필요 없이, Steam 네트워크와 직접 통신할 수 있습니다. 또한 매우 빠르고 가벼워서, 큰 번거로움 없이 손쉽게 카드를 얻고 싶은 모든 사람에게 훌륭한 해결책입니다 - 다른 작업을 하는 동안 백그라운드에서 실행해두거나, 심지어 오프라인 모드로 게임을 플레이하는 동안에도 특히 유용합니다.
 
-All of the above is nice, but ASF also has some technical limitations that are enforced by Steam - we can't farm games that you don't own, we can't farm games forever in order to get extra drops past the enforced limit, and we can't farm games while you're playing. All of that should be "logical", considering the way how ASF works, but it's nice to note that ASF doesn't have super-powers and won't do something that is physically impossible, so keep that in mind - it's basically the same as if you told someone to log in on your account from another PC and farm those games for you.
+위 내용들은 모두 좋지만, ASF에는 Steam에 의해 강제되는 몇 가지 기술적 한계도 있습니다 - 보유하지 않은 게임은 파밍할 수 없고, 강제된 한도를 넘어서는 추가 드롭을 얻기 위해 게임을 무한정 파밍할 수도 없으며, 사용자가 직접 플레이 중인 동안에는 파밍할 수 없습니다. ASF의 작동 방식을 고려하면 이는 모두 "논리적으로 당연한" 내용이지만, ASF에는 초능력이 없으며 물리적으로 불가능한 일은 하지 않는다는 점을 짚어두고 싶습니다 - 이는 기본적으로 다른 사람에게 다른 PC에서 본인의 계정으로 로그인해서 대신 게임을 파밍해달라고 부탁하는 것과 동일합니다.
 
-So to sum up - ASF is a program that helps you drop those cards you're eligible for, without much hassle. It also offers several other functions, but let's stick to this one for now.
+정리하자면 - ASF는 받을 자격이 있는 카드를 큰 번거로움 없이 드롭받을 수 있도록 도와주는 프로그램입니다. 이 외에도 여러 다른 기능을 제공하지만, 지금은 이 부분에 집중하겠습니다.
 
 ---
 
 ### 내 계정 비밀번호를 넣어야 하나요?
 
-**예**. ASF requires your account credentials in the same way as official Steam client does, as it's using the same method for Steam network interaction. This however doesn't mean that you have to put your account credentials in ASF configs, you can keep using ASF with empty `SteamLogin` and/or `SteamPassword`, and input that data on each ASF run, when required (as well as several other login credentials, refer to configuration). This way your details are not saved anywhere, but of course ASF can't autostart without your help. ASF also offers several other ways of increasing your **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**, so feel free to read that part of the wiki if you're advanced user. If you're not, and you don't want to put your account credentials in ASF configs, then simply don't do that, and instead input them as-needed when ASF asks for them.
+**예**. ASF는 Steam 네트워크와의 상호작용에 동일한 방식을 사용하기 때문에, 공식 Steam 클라이언트와 마찬가지로 계정 정보를 필요로 합니다. 다만 이것이 반드시 계정 정보를 ASF config에 저장해야 한다는 의미는 아닙니다. `SteamLogin`과 `SteamPassword`를 비워둔 채 ASF를 계속 사용하면서, 필요할 때마다 ASF를 실행할 때마다 해당 정보를 입력할 수도 있습니다 (그 외 여러 로그인 정보도 마찬가지이며, 자세한 내용은 설정 문서를 참고하세요). 이 방식으로는 정보가 어디에도 저장되지 않지만, 물론 이 경우 ASF는 사용자의 도움 없이 자동으로 시작될 수 없습니다. ASF는 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**을 강화할 수 있는 여러 다른 방법도 제공하므로, 고급 사용자라면 위키의 해당 부분을 자유롭게 읽어보시기 바랍니다. 고급 사용자가 아니고 계정 정보를 ASF config에 저장하고 싶지 않다면, 그렇게 하지 말고 ASF가 요청할 때마다 필요에 따라 직접 입력하면 됩니다.
 
-Keep in mind that ASF tool is for your personal use and your credentials are never leaving your computer. You're also not sharing them with anybody, which fulfills **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** - a very important thing that many people forget about. You're not sending your details to our servers or some third-party, only directly to Steam servers operated by Valve. We don't know your credentials and we're also unable to recover them for you, regardless if you put them in your configs or not.
+ASF 도구는 개인적인 사용을 위한 것이며, 사용자의 계정 정보는 절대 본인 컴퓨터 밖으로 전송되지 않는다는 점을 유의하세요. 또한 그 정보를 누구와도 공유하지 않으므로, 많은 사람이 종종 잊는 매우 중요한 사항인 **[Steam 이용약관(ToS)](https://store.steampowered.com/subscriber_agreement)**을 준수하게 됩니다. 본인의 정보를 저희 서버나 어떤 제3자에게도 전송하지 않으며, 오직 Valve가 운영하는 Steam 서버로만 직접 전송됩니다. 저희는 사용자의 계정 정보를 알지 못하며, config에 저장했든 안 했든 이를 복구해드릴 수도 없습니다.
 
 ---
 
 ### 카드가 나올때까지 얼마나 오래 기다려야 하나요?
 
-**걸리는 시간만큼 기다려야 합니다** - 정말입니다. Every game has different farming difficulty set by developer/publisher, and it's totally up to them how fast cards are being dropped. Majority of the games follow 1 drop per 30 minutes of playing, but there are also games requiring from you to play even several hours before dropping a card. In addition to that, your account could be restricted from receiving card drops from games you didn't play for enough time yet, as stated in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section. Do not attempt to make guesses how long ASF should farm given title - it's not up to you, neither ASF to decide. There is nothing you can do to make it faster, and there is no "bug" related to cards not being dropped in timely fashion - you do not control cards dropping process, neither does ASF. In the best case, you'll receive average of 1 drop per 30 minutes. In the worst case, you won't receive any card even for 4 hours since starting ASF. Both of those situations are normal and covered in our **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** section.
+**걸리는 시간만큼 기다려야 합니다** - 정말입니다. 각 게임의 파밍 난이도는 개발사/퍼블리셔가 설정하며, 카드가 얼마나 빠르게 드롭되는지는 전적으로 그들에게 달려 있습니다. 대부분의 게임은 30분 플레이당 1개의 드롭을 지급하지만, 카드 하나가 드롭되기까지 몇 시간을 플레이해야 하는 게임도 있습니다. 이에 더해, **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** 섹션에서 언급한 대로, 아직 충분히 플레이하지 않은 게임에서는 카드 드롭을 받지 못하도록 계정이 제한될 수도 있습니다. ASF가 특정 게임을 얼마나 오래 파밍해야 하는지 추측하려 하지 마세요 - 이는 사용자도, ASF도 결정할 수 있는 부분이 아닙니다. 이를 더 빠르게 만들기 위해 할 수 있는 것은 아무것도 없으며, 카드가 제때 드롭되지 않는 것과 관련된 "버그"도 존재하지 않습니다 - 카드 드롭 과정은 사용자도, ASF도 제어할 수 없습니다. 가장 좋은 경우, 평균 30분당 1개의 드롭을 받게 됩니다. 가장 나쁜 경우, ASF를 시작한 지 4시간이 지나도 카드를 하나도 받지 못할 수 있습니다. 이 두 상황 모두 정상적인 것이며, 저희 **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** 섹션에서 다루고 있습니다.
 
 ---
 
 ### 농사가 너무 오래 걸립니다. 어떻게든 속도를 높일 수 있나요?
 
-The only thing which heavily affects speed of farming is selected **[cards farming algorithm](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** for your bot instance. Everything else has negligible effect and will not make farming faster, while some actions such as launching ASF process several times will even **make it worse**. If you really have an urge of making every single second from farming process, then ASF allows you to fine-tune some core farming variables such as `FarmingDelay` - all of them are explained in **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. However, as I said, the effect is negligible, and choosing proper cards farming algorithm for given account is one and the only crucial choice that can heavily affect speed of farming, everything else is pure cosmetic. Instead of worrying about farming speed, just launch ASF and let it do its job - I can assure you that it's doing it in the most effective way I could come up with. The less you care, the more you will be satisfied.
+파밍 속도에 큰 영향을 미치는 유일한 요소는 봇 인스턴스에서 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**입니다. 그 외의 모든 것은 영향이 미미하며 파밍을 더 빠르게 만들지 않습니다. 오히려 ASF 프로세스를 여러 번 실행하는 것과 같은 일부 행동은 **오히려 상황을 더 악화**시킬 수 있습니다. 파밍 과정의 매 순간까지 최대한 활용하고 싶다는 강한 욕구가 있다면, ASF는 `FarmingDelay`와 같은 핵심 파밍 변수를 미세 조정할 수 있게 해줍니다 - 이 모든 변수는 **[설정 문서](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**에 설명되어 있습니다. 다만 말씀드린 것처럼 그 효과는 미미하며, 해당 계정에 맞는 적절한 카드 파밍 알고리즘을 선택하는 것만이 파밍 속도에 크게 영향을 줄 수 있는 유일한 핵심 선택이고, 그 외의 것들은 순전히 부수적인 요소일 뿐입니다. 파밍 속도를 걱정하는 대신, 그냥 ASF를 실행하고 맡겨두세요 - 제가 생각해낼 수 있는 가장 효과적인 방식으로 작동하고 있음을 장담할 수 있습니다. 덜 신경 쓸수록 더 만족하실 겁니다.
 
 ---
 
 ### 하지만 ASF는 X 시간이 걸릴거라고 했는데요.
 
-ASF gives you rough approximation based on number of cards you need to drop, and your chosen algorithm - this is nowhere close to the actual time that you will spend on farming, which is usually longer than this, as ASF assumes best case only, and ignores all Steam Network quirks, internet disconnections, overload of Steam servers and likewise. It should be seen only as a general indicator how long you can expect ASF to be farming, very often in best case, as actual time will differ, even significantly in some cases. Like pointed out above, do not try to guess how long given game will be farmed, it's not up to you, neither ASF to decide.
+ASF는 드롭받아야 할 카드 수와 선택한 알고리즘을 기반으로 대략적인 예상치를 제공하지만, 이는 실제로 파밍에 소요될 시간과는 전혀 다르며, 실제 시간은 대체로 이보다 더 깁니다. ASF는 최상의 경우만을 가정하며 Steam 네트워크의 이상 현상, 인터넷 연결 끊김, Steam 서버 과부하 등을 고려하지 않기 때문입니다. 이는 ASF가 파밍하는 데 걸리는 시간에 대한 대략적인 지표(주로 최상의 경우 기준)로만 참고해야 하며, 실제 시간은 경우에 따라 상당히 다를 수 있습니다. 위에서 언급했듯이, 특정 게임이 얼마나 오래 파밍될지 추측하려 하지 마세요. 이는 사용자도, ASF도 결정할 수 있는 부분이 아닙니다.
 
 ---
 
-### Can ASF work on my android/smartphone?
+### ASF가 제 안드로이드/스마트폰에서 작동할 수 있나요?
 
-ASF is a C# program that requires working implementation of .NET. Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making ASF happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. Even though there isn't a native option available, there are proper and working builds for GNU/Linux on ARM architecture, so it's totally possible to use something like **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** for installing Linux, then using ASF in such Linux chroot as usual.
+ASF는 작동하는 .NET 구현이 필요한 C# 프로그램입니다. 안드로이드는 .NET 6.0부터 유효한 플랫폼이 되었지만, **[ASP.NET 런타임이 안드로이드에서 사용 불가능하다는 점](https://github.com/dotnet/aspnetcore/issues/35077)** 때문에 현재 ASF를 안드로이드에서 구동하는 데 큰 걸림돌이 있습니다. 네이티브 옵션은 없지만, ARM 아키텍처용 GNU/Linux 빌드는 제대로 작동하므로, **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)**와 같은 것을 사용해 Linux를 설치한 뒤 해당 Linux chroot 환경에서 평소처럼 ASF를 사용하는 것은 충분히 가능합니다.
 
-When/If all ASF requirements are satisfied, we'll consider releasing an official Android build.
-
----
-
-### Can ASF farm items from Steam games, such as CS:GO or Unturned?
-
-**No**, this is against **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and Valve clearly stated that with last wave of community bans for farming TF2 items. ASF is a Steam cards farming program, not game items farmer - it doesn't have any capability of farming game items, and it's not planned to add such feature in the future, ever, mainly because of violating Steam terms of use. Please do not ask about this - the best you can get is a report from some salty user and you having problems. The same goes for all other types of farming, such as farming drops from CS:GO broadcasts. ASF is focusing on Steam trading cards exclusively.
+ASF의 모든 요구사항이 충족되면(혹은 충족될 경우), 공식 안드로이드 빌드 출시를 검토할 예정입니다.
 
 ---
 
-### Can I choose which games should be farmed?
+### ASF가 CS:GO나 Unturned 같은 Steam 게임의 아이템도 파밍할 수 있나요?
 
-**Yes**, through several different ways. If you want to alter the default order of farming queue, then that's what `FarmingOrders` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** can be used for. If you want to manually blacklist given games from being farmed automatically, you can use idle blacklist which is available with `fb` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you'd like to farm everything but give some apps priority over everything else, that is what idle priority queue available with `fq` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** can be used for. And finally, if you want to farm specific games of your choice only, then you can declare `FarmPriorityQueueOnly` in bot's **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** in order to achieve this, together with adding your selected apps to idle priority queue.
-
-In addition to managing automatic cards farming module which was described above, you can also switch ASF to manual farming mode with `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**, or use some other misc external settings such as `GamesPlayedWhileIdle` **[bot configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
+**아니요**, 이는 **[Steam 이용약관(ToS)](https://store.steampowered.com/subscriber_agreement)**에 위배되며, Valve는 최근 TF2 아이템 파밍에 대한 커뮤니티 차단 조치를 통해 이를 명확히 밝힌 바 있습니다. ASF는 Steam 카드 파밍 프로그램이지 게임 아이템 파머가 아닙니다 - 게임 아이템을 파밍하는 기능은 전혀 없으며, 주로 Steam 이용약관 위반이라는 이유로 향후에도 그런 기능을 추가할 계획이 전혀 없습니다. 이에 대해서는 문의하지 말아 주세요 - 기대할 수 있는 최선의 결과는 불만 가득한 사용자로부터의 신고와 그로 인한 문제뿐입니다. CS:GO 방송에서 드롭스를 파밍하는 것과 같이, 다른 모든 종류의 파밍에도 동일하게 적용됩니다. ASF는 오로지 Steam 트레이딩 카드에만 집중합니다.
 
 ---
 
-### I'm not interested in card drops, I'd like to farm hours played instead, is that possible?
+### 어떤 게임을 파밍할지 직접 선택할 수 있나요?
 
-Yes, ASF allows you to do that through at least several ways.
+**네**, 여러 가지 방법으로 가능합니다. 기본 파밍 대기열 순서를 변경하고 싶다면, `FarmingOrders` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**을 사용하면 됩니다. 특정 게임을 자동 파밍 대상에서 수동으로 블랙리스트 처리하고 싶다면, `fb` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 제공되는 idle 블랙리스트를 사용할 수 있습니다. 모든 것을 파밍하되 일부 앱에 다른 것보다 우선순위를 주고 싶다면, `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 제공되는 idle 우선순위 대기열을 사용하면 됩니다. 마지막으로, 원하는 특정 게임만 파밍하고 싶다면 봇의 **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**에서 `FarmPriorityQueueOnly`를 지정하고, 선택한 앱을 idle 우선순위 대기열에 추가하면 됩니다.
 
-The best way to achieve that is to make use of **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** configuration property, which will play your chosen appIDs when ASF has no cards to farm. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, so ASF will farm only those games for card drops that you explicitly set, or, alternatively, **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**, which will cause cards farming module to be paused until you unpause it yourself.
-
-You can also make use of the **[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** command, which will cause ASF to play your selected games. However, keep in mind that `play` should be used only for games you want to play temporarily, as it's not a persistent state, causing ASF to revert back to default state e.g. upon disconnection from Steam network. Therefore, we recommend you to use `GamesPlayedWhileIdle`, unless you indeed want to start your selected games just for a short time period, and then revert back to general flow.
+위에서 설명한 자동 카드 파밍 모듈을 관리하는 것 외에도, `play` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 ASF를 수동 파밍 모드로 전환하거나, `GamesPlayedWhileIdle` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**과 같은 다른 여러 외부 설정을 사용할 수도 있습니다.
 
 ---
 
-### I'm Linux / macOS user, will ASF farm games that are not available for my OS? Will ASF farm 64-bit games when I'm running it on 32-bit OS?
+### 카드 드롭에는 관심이 없고, 대신 플레이 시간을 채우고 싶은데, 가능한가요?
 
-Yes, ASF is not even bothering with downloading actual game files, so it will work with all your licenses tied to your Steam account, regardless of any platform or technical requirements. It should also work for games tied to specific region (region-locked games) even when you're not in the matching region, although we don't guarantee that (it worked last time we tried).
+네, ASF는 여러 가지 방법으로 이를 가능하게 해줍니다.
+
+이를 위한 가장 좋은 방법은 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** 설정 속성을 활용하는 것입니다. 이 속성은 ASF가 파밍할 카드가 없을 때 지정한 appID를 플레이합니다. 다른 게임에서 카드 드롭이 있더라도 지정한 게임을 항상 플레이하고 싶다면, **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**와 함께 사용하여 명시적으로 지정한 게임만 카드 드롭을 위해 파밍하도록 하거나, 또는 **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**를 사용하여 직접 재개하기 전까지 카드 파밍 모듈이 일시 정지 상태로 유지되도록 할 수 있습니다.
+
+**[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** 명령어를 사용하여 선택한 게임을 ASF가 플레이하도록 할 수도 있습니다. 다만, `play`는 지속적인 상태가 아니므로 일시적으로 플레이하고 싶은 게임에만 사용해야 한다는 점에 유의하세요. 예를 들어 Steam 네트워크 연결이 끊기면 ASF는 기본 상태로 되돌아갑니다. 따라서, 선택한 게임을 정말로 짧은 시간 동안만 실행한 후 일반적인 흐름으로 되돌아가고자 하는 경우가 아니라면 `GamesPlayedWhileIdle`을 사용하는 것을 권장합니다.
+
+---
+
+### 저는 Linux / macOS 사용자인데, 제 OS에서 지원되지 않는 게임도 ASF가 파밍해주나요? 32비트 OS에서 ASF를 실행하면 64비트 게임도 파밍되나요?
+
+네, ASF는 실제 게임 파일을 다운로드하지도 않으므로, 플랫폼이나 기술적 요구사항과 관계없이 Steam 계정에 연결된 모든 라이선스에 대해 작동합니다. 특정 지역에 묶인 게임(지역 제한 게임)의 경우에도 해당 지역에 있지 않아도 작동할 가능성이 높지만, 이를 보장하지는 않습니다 (저희가 마지막으로 시도했을 때는 작동했습니다).
 
 ---
 
@@ -118,9 +118,9 @@ Yes, ASF is not even bothering with downloading actual game files, so it will wo
 
 ### ASF가 Idle Master와 비슷한 건가요?
 
-The only similarity is the general purpose of both programs, which is farming Steam games in order to receive card drops. Everything else, including the actual farming method, program structure, functionality, compatibility, used algorithms, especially the source code itself, is entirely different and those two programs have nothing common with each other, even the core foundation - IM is running on .NET Framework, ASF on .NET (Core). ASF was created to solve IM issues that were not possible to solve with a simple code edit - this is why ASF was written from scratch, without using a single code line or even general idea from IM, because that code and those ideas were entirely flawed to begin with. IM and ASF are like Windows and Linux - both are operating systems and both can be installed on your PC, but they share almost nothing with each other, apart from serving the similar purpose.
+두 프로그램의 유일한 공통점은 카드 드롭을 받기 위해 Steam 게임을 파밍한다는 일반적인 목적뿐입니다. 실제 파밍 방식, 프로그램 구조, 기능, 호환성, 사용된 알고리즘, 특히 소스 코드 자체를 포함한 그 외 모든 것은 완전히 다르며, 두 프로그램은 핵심 기반조차 서로 공통점이 전혀 없습니다 - IM은 .NET Framework에서 실행되고, ASF는 .NET (Core)에서 실행됩니다. ASF는 단순한 코드 수정으로는 해결할 수 없었던 IM의 문제들을 해결하기 위해 만들어졌습니다 - 이 때문에 ASF는 IM의 코드 한 줄, 심지어 일반적인 아이디어조차 사용하지 않고 처음부터 새로 작성되었습니다. 그 코드와 아이디어들은 애초에 근본적으로 결함이 있었기 때문입니다. IM과 ASF는 Windows와 Linux 같은 관계입니다 - 둘 다 운영체제이고 PC에 설치할 수 있지만, 비슷한 목적을 수행한다는 것 외에는 서로 거의 공통점이 없습니다.
 
-This is also why you shouldn't compare ASF to IM based on IM expectations. You should treat ASF and IM as entirely independent programs with their own exclusive sets of features. Some of them indeed overlap and you can find a particular feature in both of them, but very rarely, as ASF is serving its purpose with entirely different approach compared to IM.
+이런 이유로 IM에 대한 기대치를 기준으로 ASF를 IM과 비교해서는 안 됩니다. You should treat ASF and IM as entirely independent programs with their own exclusive sets of features. Some of them indeed overlap and you can find a particular feature in both of them, but very rarely, as ASF is serving its purpose with entirely different approach compared to IM.
 
 ---
 
@@ -154,13 +154,13 @@ First and foremost, you have some built-in features mentioned **[above](#is-it-w
 
 - **You can automatically mark new items as received** (`BotBehaviour` of `DismissInventoryNotifications` feature). Farming with ASF will result in your account receiving new card drops. You already know that this is going to happen, so let ASF clear that useless notification for you, ensuring that only important things will raise your attention. Of course, only if you want to.
 
-- **You can customize preferred farming order with more available options** (`FarmingOrders` feature). Perhaps you want to farm your newly bought games first? Or your oldest ones? According to number of card drops? Badge levels you already crafted? Played hours? Alphabetically? According to AppIDs? Or maybe fully random? That's entirely up to you to decide.
+- **You can customize preferred farming order with more available options** (`FarmingOrders` feature). Perhaps you want to farm your newly bought games first? Or your oldest ones? According to number of card drops? 이미 제작한 배지 레벨 순서로? 플레이 시간 순서로? 알파벳순으로? AppID 순서로? 아니면 완전 무작위로? 이는 전적으로 사용자가 결정할 문제입니다.
 
-- **ASF can help you complete your sets** (`TradingPreferences` with `SteamTradeMatcher` feature). With a bit more advanced tinkering, you can convert your ASF into fully-featured user-bot that will automatically accept **[STM](https://www.steamtradematcher.com)** offers, helping you each day to match your sets without any user interaction. ASF even includes its very own ASF 2FA module allowing you to import your Steam mobile authenticator and let you fully automate the entire process with accepting confirmations as well. Or, maybe you want to accept manually and let ASF only prepare those trades for you? That's once again, fully up to you to decide.
+- **ASF는 세트 완성을 도와줄 수 있습니다** (`SteamTradeMatcher` 기능이 포함된 `TradingPreferences`). 조금 더 고급 설정을 활용하면, ASF를 **[STM](https://www.steamtradematcher.com)** 제안을 자동으로 수락하는 완전한 기능의 사용자 봇으로 만들 수 있으며, 사용자의 개입 없이도 매일 세트 매칭을 도와줍니다. ASF에는 자체 ASF 2FA 모듈까지 포함되어 있어, Steam 모바일 인증기를 가져와서 확인(confirmation) 수락 과정까지 전체를 완전히 자동화할 수 있습니다. 아니면, 직접 수동으로 수락하고 ASF는 그 거래를 준비만 해주기를 원하시나요? 이 역시 전적으로 사용자가 결정할 문제입니다.
 
-- **ASF can redeem keys in background for you** (**[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** feature). Maybe you have a hundred of keys from various bundles that you're too lazy to redeem yourself, going through bunch of windows and agreeing to Steam terms and conditions over and over again. Why not copy-paste your list of keys into ASF and let it do its job? ASF will automatically redeem all of those keys in background, providing you with appropriate output to let you know how each redeem attempt turned out. Moreover, if you have hundreds of keys, you're guaranteed to get rate-limited by Steam sooner or later, and ASF also knows about that, it'll patiently wait for the rate-limit to go away, and resume where it left.
+- **ASF는 백그라운드에서 키를 대신 등록해줄 수 있습니다** (**[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** 기능). 여러 번들에서 나온 수백 개의 키를 가지고 있지만, 여러 창을 계속 넘나들며 매번 Steam 이용약관에 동의하면서 직접 등록하기 귀찮으실 수 있습니다. 키 목록을 ASF에 복사해서 붙여넣고 알아서 처리하도록 맡기는 건 어떨까요? ASF는 백그라운드에서 해당 키들을 자동으로 등록하며, 각 등록 시도가 어떻게 진행되었는지 알려주는 적절한 출력을 제공합니다. 게다가, 수백 개의 키를 등록하다 보면 언젠가는 반드시 Steam으로부터 rate limit(속도 제한)에 걸리게 되는데, ASF는 이를 알고 있어 rate limit이 풀릴 때까지 인내심 있게 기다렸다가 중단된 지점부터 다시 이어서 처리합니다.
 
-We could now go on and on with entire **[ASF wiki](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**, pointing out every single feature of the program, but we have to draw a line somewhere. This is it, this is a list of features that you can enjoy as ASF user, where just one of those could easily be considered a major reason to never look back, and we actually listed **a lot** of them, with even more you can learn about on the rest of our wiki. Ah yes, and we didn't even go into detail with things like ASF's API allowing you to script your own commands, or awesome bots management, since we wanted to keep it simple.
+이런 식으로 **[ASF 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** 전체를 통해 프로그램의 모든 기능을 하나하나 짚어드릴 수도 있지만, 어딘가에서는 선을 그어야겠지요. 이상이 ASF 사용자로서 누리실 수 있는 기능 목록입니다. 이 중 단 하나만으로도 다시는 돌아보지 않을 만한 확실한 이유가 될 수 있으며, 저희는 실제로 **많은** 기능을 소개해드렸고, 저희 위키의 나머지 부분에서 훨씬 더 많은 내용을 알아보실 수 있습니다. 아, 그리고 간단하게 설명하고자 ASF의 API를 통해 직접 명령어를 스크립트로 작성할 수 있는 기능이나 훌륭한 봇 관리 기능 같은 것은 자세히 다루지도 않았습니다.
 
 ---
 

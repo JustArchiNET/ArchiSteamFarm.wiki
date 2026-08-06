@@ -333,7 +333,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `UpdateChannel`
 
-`byte` 타입으로 기본값은 `1`입니다. 이 속성값은 자동 업데이트(`UpdatePeriod` 가 `0`보다 큰 경우)나 업데이트 알림에서 사용할 업데이트 채널을 정의합니다. 현재 ASF는 세 가지 업데이트 채널을 지원합니다 – `None`이라고 불리는 `0`, `Stable`이라고 불리는 `1`, 그리고 `PreRelease`라고 불리는 `2`입니다. `안정(Stable)` 채널은 기본 릴리스 채널로, 대부분의 사용자가 사용해야 합니다. `PreRelease` 채널은 `Stable` 릴리스뿐만 아니라, 새로운 기능을 테스트하고 버그 수정을 확인하거나 예정된 개선 사항에 대한 피드백을 제공하기 위한 고급 사용자 및 기타 개발자 전용의 **pre-release**도 포함합니다. **PreRelease versions often contain unpatched bugs, work-in-progress features or rewritten implementations**. If you don't consider yourself advanced user, please stay with default `1` (`Stable`) update channel. `PreRelease` channel is dedicated to users who know how to report bugs, deal with issues and give feedback - no technical support will be given. 더 알고 싶다면 ASF의 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-KR)** 를 참고하십시오. 모든 버전확인을 완전히 제거하고 싶다면 `UpdateChannel`을 `0`(`없음(None)`)으로 설정할 수도 있습니다. `UpdateChannel`을 `0`으로 설정하면 `update` 명령을 포함한 업데이트와 관련된 모든 기능을 모두 비활성화합니다. 아래의 `UpdatePeriod` 설명에서 언급하는 모든 종류의 문제에 노출되므로 `없음(None)` 채널은 **하지 않기를 강력하게 권고합니다**.
+`byte` 타입으로 기본값은 `1`입니다. 이 속성값은 자동 업데이트(`UpdatePeriod` 가 `0`보다 큰 경우)나 업데이트 알림에서 사용할 업데이트 채널을 정의합니다. 현재 ASF는 세 가지 업데이트 채널을 지원합니다 – `None`이라고 불리는 `0`, `Stable`이라고 불리는 `1`, 그리고 `PreRelease`라고 불리는 `2`입니다. `안정(Stable)` 채널은 기본 릴리스 채널로, 대부분의 사용자가 사용해야 합니다. `PreRelease` 채널은 `Stable` 릴리스뿐만 아니라, 새로운 기능을 테스트하고 버그 수정을 확인하거나 예정된 개선 사항에 대한 피드백을 제공하기 위한 고급 사용자 및 기타 개발자 전용의 **pre-release**도 포함합니다. **PreRelease 버전에는 아직 패치되지 않은 버그, 개발 중인 기능, 또는 새로 작성된 구현이 포함되어 있는 경우가 많습니다**. 스스로를 고급 사용자라고 생각하지 않는다면, 기본값인 `1`(`Stable`) 업데이트 채널을 유지하시기 바랍니다. `PreRelease` 채널은 버그를 신고하는 법을 알고, 문제를 처리하며, 피드백을 줄 수 있는 사용자를 위한 채널입니다 - 기술 지원은 제공되지 않습니다. 더 알고 싶다면 ASF의 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-KR)** 를 참고하십시오. 모든 버전확인을 완전히 제거하고 싶다면 `UpdateChannel`을 `0`(`없음(None)`)으로 설정할 수도 있습니다. `UpdateChannel`을 `0`으로 설정하면 `update` 명령을 포함한 업데이트와 관련된 모든 기능을 모두 비활성화합니다. 아래의 `UpdatePeriod` 설명에서 언급하는 모든 종류의 문제에 노출되므로 `없음(None)` 채널은 **하지 않기를 강력하게 권고합니다**.
 
 **지금 하고 있는 것이 뭔지 알고 있지 않다면**, 기본값 그대로 두는 것을 **강력하게** 권장합니다.
 
@@ -341,9 +341,9 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `UpdatePeriod`
 
-`byte` 타입으로 기본값은 `24`입니다. 이 속성값은 자동 업데이트를 위해 ASF가 얼마나 자주 확인할지를 정의합니다. 업데이트는 새로운 기능과 심각한 보안 패치를 받기위해서 뿐 아니라 버그수정, 성능개선, 안정성 향상 등을 위해서도 중요합니다. `0`보다 큰 값이 설정되면 ASF는 새로운 업데이트가 나오면 자동으로 다운로드받아 교체하고 재시작(`AutoRestart`가 허용된 경우)합니다. 이렇게 하기 위해서 ASF는 매 `UpdatePeriod` 시간마다 새 업데이트가 GitHub repo에 있는지 확인합니다. `0` 값은 자동 업데이트를 비활성화 합니다. 하지만 수동으로 `update` 명령을 실행할 수는 있습니다. You may also be interested in setting appropriate `UpdateChannel` that `UpdatePeriod` should follow.
+`byte` 타입으로 기본값은 `24`입니다. 이 속성값은 자동 업데이트를 위해 ASF가 얼마나 자주 확인할지를 정의합니다. 업데이트는 새로운 기능과 심각한 보안 패치를 받기위해서 뿐 아니라 버그수정, 성능개선, 안정성 향상 등을 위해서도 중요합니다. `0`보다 큰 값이 설정되면 ASF는 새로운 업데이트가 나오면 자동으로 다운로드받아 교체하고 재시작(`AutoRestart`가 허용된 경우)합니다. 이렇게 하기 위해서 ASF는 매 `UpdatePeriod` 시간마다 새 업데이트가 GitHub repo에 있는지 확인합니다. `0` 값은 자동 업데이트를 비활성화 합니다. 하지만 수동으로 `update` 명령을 실행할 수는 있습니다. `UpdateChannel`에 따라 `UpdatePeriod`가 적절히 설정되도록 하는 것에도 관심이 있으실 수 있습니다.
 
-Update process of ASF involves update of entire folder structure that ASF is using, but without touching your own configs or databases located in `config` directory - this means that any extra files unrelated to ASF in its directory can be lost during update. 기본값인 `24`는 불필요한 확인과 충분히 새제품간의 적절한 균형점입니다.
+업데이트 과정에서는 ASF가 사용 중인 폴더 구조 전체가 갱신되지만, `config` 디렉토리에 있는 사용자 본인의 설정 파일이나 데이터베이스는 건드리지 않습니다 - 즉, ASF 디렉토리 내에 있는 ASF와 관련 없는 추가 파일들은 업데이트 과정에서 손실될 수 있습니다. 기본값인 `24`는 불필요한 확인과 충분히 새제품간의 적절한 균형점입니다.
 
 이 속성값을 비활성화할 **명확한** 이유가 있지 않다면 **당신 자신을 위해서** 합리적인 `UpdatePeriod` 기간으로 자동 업데이트를 활성화상태로 유지해야 합니다. 우리는 최신의 안정 ASF 릴리스만 지원하며, **최신 버전에만 보안성을 보장하기** 때문입니다. 만약 오래된 ASF 버전을 사용한다면, 작은 버그부터 기능 깨짐, 종국에는 **[영구적인 Steam 계정 정지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-KR#차단당한-사람이-있나요)** 까지 온갖 종류의 이슈에 일부러 노출하는 것입니다. 그러므로 자신을 위해서 항상 ASF를 최신버전으로 업데이트할 것을 **강력하게 권장합니다**. 자동 업데이트는 문제가 되는 코드를 일이 커지기 전에 비활성화 하거나 패치하여 모든 종류의 이슈에 빠르게 대응할 수 있게 합니다. 하지 않겠다면 모든 보안성 보장을 버리고 Steam 네트워크 뿐 아니라 자신의 Steam 계정에도 잠재적으로 해로울 수 있는 코드를 실행하는 위험을 감수하는 것입니다.
 
@@ -355,7 +355,7 @@ Update process of ASF involves update of entire folder structure that ASF is usi
 
 기본값은 ASF가 `steamcommunity.com`, `api.steampowered.com` 그리고 `store.steampowered.com`와 같은 Steam 웹서비스에 접근하는 유일한 도구라고 가정하고 설정하였습니다. 동일한 웹서비스에 요청을 보내는 다른 도구를 사용중이라면 그 도구에 `WebLimiterDelay`와 유사한 기능이 있는지를 확인하고, 양 쪽 모두를 기본값의 두배인 `600` 정도로 설정하여야 합니다. 이렇게 하면 어떤 경우에서건 한개의 요청이 `300` ms을 넘지 않을 것입니다.
 
-In general, lowering `WebLimiterDelay` under default value is **strongly discouraged** as it could lead to various IP-related blocks, some of which are possible to be permanent. 기본값은 서버에서 단일 ASF 인스턴스를 실행하는데도 충분하고, 원본 Steam 클라이언트와 함께 ASF를 정상적인 시나리오대로 사용하는데도 충분합니다. It should be correct for majority of usages, and you should only increase it (never lower it). 즉, 단일 IP에서 단일 Steam 도메인으로 보내지는 모든 요청의 전체 숫자는 절대 `300` ms 당 1개 요청을 초과해서는 안됩니다.
+일반적으로 `WebLimiterDelay`를 기본값보다 낮추는 것은 **강력히 권장되지 않습니다**. IP 관련 차단으로 이어질 수 있으며, 이 중 일부는 영구적일 수 있습니다. 기본값은 서버에서 단일 ASF 인스턴스를 실행하는데도 충분하고, 원본 Steam 클라이언트와 함께 ASF를 정상적인 시나리오대로 사용하는데도 충분합니다. 대부분의 경우 기본값이 적절하며, 값을 조정해야 한다면 낮추지 말고 늘리기만 해야 합니다. 즉, 단일 IP에서 단일 Steam 도메인으로 보내지는 모든 요청의 전체 숫자는 절대 `300` ms 당 1개 요청을 초과해서는 안됩니다.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -363,15 +363,15 @@ In general, lowering `WebLimiterDelay` under default value is **strongly discour
 
 ### `WebProxy`
 
-`string` 타입으로 기본값은 `null`입니다. This property defines a web proxy address that will be used for internal http-related communication, especially to services such as `github.com`, `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. It applies to general (non-bot specific) communication, as well as bot-specific communication if their equivalent `WebProxy` configuration property is not set. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+`string` 타입으로 기본값은 `null`입니다. 이 속성은 내부 http 관련 통신, 특히 `github.com`, `api.steampowered.com`, `steamcommunity.com`, `store.steampowered.com`과 같은 서비스에 사용될 웹 프록시 주소를 정의합니다. 이 설정은 일반(봇에 국한되지 않는) 통신뿐만 아니라, 해당 봇의 `WebProxy` 설정 속성이 지정되어 있지 않은 경우 봇별 통신에도 적용됩니다. ASF 요청을 프록시를 통해 전달하는 것은 다양한 종류의 방화벽, 특히 중국의 만리방화벽을 우회하는 데 매우 유용할 수 있습니다.
 
 이 속성값은 아래와 같은 uri 문자열로 정의됩니다.
 
-> A URI string is composed of a scheme (supported: http/https/socks4/socks4a/socks5), a host, and an optional port. 다음은 완전한 uri 문자열의 예시입니다. `"http://contoso.com:8080"`.
+> URI 문자열은 스킴(프로토콜)(지원 형식: http/https/socks4/socks4a/socks5), 호스트, 그리고 선택 사항인 포트로 구성됩니다. 다음은 완전한 uri 문자열의 예시입니다. `"http://contoso.com:8080"`.
 
 프록시가 인증을 필요로 하면, `WebProxyUsername`과 `WebProxyPassword`를 설정해야 합니다. 그럴 필요가 없다면 이 속성값을 설정하는 것만으로 충분합니다.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+내부 Steam 네트워크 통신(CM)도 프록시로 우회시키고자 한다면, 봇의 **[`SteamProtocols`](#steamprotocols)** 속성을 오직 websocket 전송만 허용하는 값, 즉 `4`로 설정해야 합니다. 프록시로는 websocket만 지원되기 때문입니다.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -456,20 +456,20 @@ If you require proxying internal Steam network communication (CMs) as well, then
 
 `byte flags` 타입으로 기본값은 `0`입니다. 이 속성값은 다양한 이벤트 발생시 ASF 봇의 행동을 아래와 같이 정의합니다.
 
-| 값  | 이름                                          | 설명                                                                                                       |
-| -- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 0  | 없음(None)                                    | No special bot behaviour, sane default settings                                                          |
-| 1  | 유효하지 않은 친구초대 거절(RejectInvalidFriendInvites) | ASF는 유효하지 않은 친구 초대를 거절합니다.(무시 아님)                                                                        |
-| 2  | 유효하지 않은 거래 거절(RejectInvalidTrades)          | ASF는 유효하지 않은 거래 제안을 거절합니다.(무시 아님)                                                                        |
-| 4  | 유효하지 않은 그룹 초대 거절(RejectInvalidGroupInvites) | ASF는 유효하지 않은 그룹 초대를 거절합니다.(무시 아님)                                                                        |
-| 8  | 보관함 알림 해제(DismissInventoryNotifications)    | ASF가 모든 보관함 알림을 자동으로 해제합니다.                                                                              |
-| 16 | 받은 메시지 읽은상태로 표시(MarkReceivedMessagesAsRead) | ASF가 모든 도착한 메시지를 자동으로 읽은 상태로 표시합니다.                                                                      |
-| 32 | MarkBotMessagesAsRead                       | Will cause ASF to automatically mark messages from other ASF bots (running in the same instance) as read |
-| 64 | DisableIncomingTradesParsing                | Will cause ASF to never process incoming trade offers                                                    |
+| 값  | 이름                                             | 설명                                                            |
+| -- | ---------------------------------------------- | ------------------------------------------------------------- |
+| 0  | 없음(None)                                       | 특별한 봇 동작 없음, 무난한 기본 설정                                        |
+| 1  | 유효하지 않은 친구초대 거절(RejectInvalidFriendInvites)    | ASF는 유효하지 않은 친구 초대를 거절합니다.(무시 아님)                             |
+| 2  | 유효하지 않은 거래 거절(RejectInvalidTrades)             | ASF는 유효하지 않은 거래 제안을 거절합니다.(무시 아님)                             |
+| 4  | 유효하지 않은 그룹 초대 거절(RejectInvalidGroupInvites)    | ASF는 유효하지 않은 그룹 초대를 거절합니다.(무시 아님)                             |
+| 8  | 보관함 알림 해제(DismissInventoryNotifications)       | ASF가 모든 보관함 알림을 자동으로 해제합니다.                                   |
+| 16 | 받은 메시지 읽은상태로 표시(MarkReceivedMessagesAsRead)    | ASF가 모든 도착한 메시지를 자동으로 읽은 상태로 표시합니다.                           |
+| 32 | 봇 메시지 읽은상태로 표시 (MarkBotMessagesAsRead)         | ASF가 (같은 인스턴스에서 실행 중인) 다른 ASF 봇으로부터 온 메시지를 자동으로 읽음 처리하도록 합니다. |
+| 64 | 들어오는 거래 파싱 비활성화 (DisableIncomingTradesParsing) | ASF가 들어오는 거래 제안(trade offer)을 절대 처리하지 않도록 합니다.                |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
-In general you want to modify this property if you expect to change various automation settings related to bot's activity. The default settings involve ASF running in non-invasive mode, which enables only beneficial automation that does not go against user's will.
+일반적으로 봇 활동과 관련된 다양한 자동화 설정을 변경하고자 할 때 이 속성을 수정하게 됩니다. 기본 설정은 ASF가 비침해적(non-invasive) 모드로 실행되도록 되어 있으며, 이는 사용자의 의사에 반하지 않는 유익한 자동화만을 허용합니다.
 
 유효하지 않은 친구 초대는 `SteamUserPermissions`에 정의된 `가족 공유(FamilySharing)` 이상의 권한을 가진 사용자가 아닌 사람으로 부터 온 친구 초대입니다. 예상하시는 대로 보통 모드에서 ASF는 이 초대를 무시하고 이를 받아들일지 말지 선택권을 당신에게 줍니다. `유효하지 않은 친구초대 거절(RejectInvalidFriendInvites)`은 이러한 초대를 자동으로 거절합니다. 따라서 실제적으로 다른 사람들이 당신을 친구 리스트에 추가하는 옵션을 막습니다. 당신이 `SteamUserPermissions`에 정의한 사람들을 제외하고 그런 요청을 모두 거부합니다. 모든 친구 초대를 완전히 거부하려는 것이 아니라면 이 옵션을 활성화해서는 안됩니다.
 
@@ -477,13 +477,13 @@ In general you want to modify this property if you expect to change various auto
 
 유효하지 않은 그룹 초대는 `SteamMasterClanID` 그룹이 아닌 그룹에서 온 초대입니다. 예상하시는대로 보통 모드에서 ASF는 이러한 그룹 초대를 무시하고, 특정 Steam 그룹에 가입할지 말지를 스스로 정하도록 합니다. `유효하지 않은 그룹초대 거절(RejectInvalidGroupInvites)`은 이러한 그룹 초대를 자동으로 거절하고, `SteamMasterClanID`가 아닌 다른 그룹이 당신을 초대할 수 없도록 합니다. 모든 그룹 초대를 완전히 거부하려는 것이 아니라면 이 옵션을 활성화해서는 안됩니다.
 
-`DismissInventoryNotifications` is extremely useful when you start getting annoyed by constant Steam notification about receiving new items. 이 알림은 Steam 클라이언트에 내장되어있기 때문에 ASF가 이 알림을 없앨수는 없지만, 알림을 받은 후 이를 자동으로 클리어 할 수는 있으며, "새로운 보관함 항목" 알림을 놔두지 않아도 됩니다. If you expect to evaluate yourself all received items (especially cards farmed with ASF), then naturally you shouldn't enable this option. 미쳐가고 있다면 이 옵션이 있음을 기억하십시오.
+`DismissInventoryNotifications`는 새 아이템 수신에 대한 Steam 알림이 계속 떠서 거슬리기 시작할 때 매우 유용합니다. 이 알림은 Steam 클라이언트에 내장되어있기 때문에 ASF가 이 알림을 없앨수는 없지만, 알림을 받은 후 이를 자동으로 클리어 할 수는 있으며, "새로운 보관함 항목" 알림을 놔두지 않아도 됩니다. 수신한 모든 아이템(특히 ASF로 파밍한 카드)을 직접 확인할 계획이라면, 당연히 이 옵션을 활성화해서는 안 됩니다. 미쳐가고 있다면 이 옵션이 있음을 기억하십시오.
 
-`MarkReceivedMessagesAsRead` will automatically mark **all** messages being received by the account on which ASF is running, both private and group, as read. 이는 보통 부계정에서 ASF 명령어 수행중에 자신이 보낸 "새로운 메시지"를 클리어하기 위해서만 사용합니다. 당신은 오프라인이지만 ASF는 여전히 알림을 해제하고 있었던 메시지를 **포함한** 모든 종류의 새로운 메시지 알림을 잘라내버리고 싶지 않는 한, 이 옵션을 주 계정에서 사용하는 것을 권장하지 않습니다.
+`MarkReceivedMessagesAsRead`는 ASF가 실행 중인 계정이 수신하는 **모든** 메시지(개인 및 그룹 채팅 포함)를 자동으로 읽음 처리합니다. 이는 보통 부계정에서 ASF 명령어 수행중에 자신이 보낸 "새로운 메시지"를 클리어하기 위해서만 사용합니다. 당신은 오프라인이지만 ASF는 여전히 알림을 해제하고 있었던 메시지를 **포함한** 모든 종류의 새로운 메시지 알림을 잘라내버리고 싶지 않는 한, 이 옵션을 주 계정에서 사용하는 것을 권장하지 않습니다.
 
-`MarkBotMessagesAsRead` works in a similar manner by marking only bot messages as read. However, keep in mind that when using that option on group chats with your bots and other people, Steam implementation of acknowledging chat message **also** acknowledges all messages that happened **before** the one you decided to mark, so if by any chance you don't want to miss unrelated message that happened in-between, you typically want to avoid using this feature. Obviously, it's also risky when you have multiple primary accounts (e.g. from different users) running in the same ASF instance, as you can also miss their normal out-of-ASF messages.
+`MarkBotMessagesAsRead`는 이와 유사한 방식으로 작동하지만, 봇 메시지만 읽음 처리합니다. 다만, 봇과 다른 사용자가 함께 있는 그룹 채팅에서 이 옵션을 사용할 경우, Steam의 채팅 메시지 확인(acknowledge) 방식은 읽음 처리하려는 메시지 **이전에** 발생한 모든 메시지 **또한** 함께 확인 처리한다는 점에 유의하세요. 따라서 그 사이에 발생한 관련 없는 메시지를 놓치고 싶지 않다면, 일반적으로 이 기능을 사용하지 않는 것이 좋습니다. 당연히, 같은 ASF 인스턴스에서 여러 개의 주 계정(예: 서로 다른 사용자의 계정)을 운용 중인 경우에도 위험할 수 있습니다. ASF와 무관한 일반 메시지를 놓칠 수 있기 때문입니다.
 
-`DisableIncomingTradesParsing` will stop ASF from parsing incoming trade offers, this means that whole trading functionality related to that will be non-operative. Since ASF works in the least invasive mode by default, accepting only trade offers from `Master` users and above, never touching other trade offers - incoming trades parsing is enabled by default. This setting makes the most sense for people that would like to ensure no additional requests/overhead related to trades parsing, disabling whole logic in process, for example because they know that their bots will never receive master trade requests, and therefore do not require ASF participating in their trading activity at all. Keep in mind that having this option specified will disable all other options that depend on incoming trades as well, such as `AcceptDonations` or `SteamTradeMatcher` - custom plugins will also be unable to process incoming trade offers in usual way.
+`DisableIncomingTradesParsing`는 ASF가 들어오는 거래 제안을 파싱하지 않도록 합니다. 즉, 이와 관련된 거래 기능 전체가 작동하지 않게 됩니다. ASF는 기본적으로 최소 침해 모드로 동작하여 `Master` 이상 권한의 사용자가 보낸 거래 제안만 수락하고 그 외의 거래 제안은 건드리지 않습니다 - 따라서 들어오는 거래 파싱은 기본적으로 활성화되어 있습니다. 이 설정은 거래 파싱과 관련된 추가 요청/오버헤드가 발생하지 않도록 관련 로직 전체를 비활성화하고 싶은 사용자에게 가장 적합합니다. 예를 들어, 자신의 봇이 master로부터 거래 요청을 받을 일이 전혀 없어서 거래 활동에 ASF가 관여할 필요가 아예 없다는 것을 아는 경우가 이에 해당합니다. 이 옵션을 지정하면 `AcceptDonations`나 `SteamTradeMatcher`처럼 들어오는 거래에 의존하는 다른 옵션들도 모두 함께 비활성화된다는 점에 유의하세요 - 커스텀 플러그인 또한 들어오는 거래 제안을 평소 방식대로 처리할 수 없게 됩니다.
 
 이 옵션을 어떻게 설정해야 할지 확실치 않다면 기본값으로 두는 것이 최선입니다.
 
@@ -491,18 +491,18 @@ In general you want to modify this property if you expect to change various auto
 
 ### `CompleteTypesToSend`
 
-`ImmutableHashSet<byte>` 타입으로 기본값은 비어있습니다. When ASF is done with completing a given set of item types specified here, it can automatically send steam trade with all finished sets to the user with `Master` permission, which is very convenient if you'd like to utilize given bot account for e.g. STM matching, while moving finished sets to some other account. This option works the same as `loot` command, therefore keep in mind that it requires user with `Master` permission set, you may also need a valid `SteamTradeToken`, as well as using an account that is eligible for trading in the first place.
+`ImmutableHashSet<byte>` 타입으로 기본값은 비어있습니다. ASF가 여기서 지정한 아이템 타입의 세트를 완성하면, `Master` 권한을 가진 사용자에게 완성된 세트 전체를 Steam 거래로 자동 전송할 수 있습니다. 예를 들어 해당 봇 계정을 STM 매칭 용도로 활용하면서 완성된 세트는 다른 계정으로 옮기고 싶을 때 매우 편리합니다. 이 옵션은 `loot` 명령어와 동일하게 작동합니다. 따라서 `Master` 권한이 설정된 사용자가 필요하며, 유효한 `SteamTradeToken`이 필요할 수도 있고, 애초에 거래가 가능한 계정을 사용해야 한다는 점에 유의하세요.
 
-As of today, the following item types are supported in this setting:
+현재 이 설정에서 지원되는 아이템 타입은 다음과 같습니다:
 
 | 값 | 이름                          | 설명                              |
 | - | --------------------------- | ------------------------------- |
 | 3 | 은박 트레이딩 카드(FoilTradingCard) | `트레이딩 카드(TradingCard)`의 은박 버전   |
 | 5 | 트레이딩 카드(TradingCard)        | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님 |
 
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
+위 설정과 관계없이 ASF는 **[Steam 커뮤니티 아이템](https://steamcommunity.com/my/inventory/#753_6)**(`appID` 753, `contextID` 6)만 요청한다는 점에 유의하세요. 따라서 게임 아이템, 선물 등은 거래 제안 대상에서 원래부터 제외됩니다.
 
-Due to additional overhead of using this option, it's recommended to use it only on bot accounts that have a realistic chance of finishing sets on their own - for example, it makes no sense to activate if you're already using `SendOnFarmingFinished` preference in `FarmingPreferences`, `SendTradePeriod` or `loot` command on usual basis.
+이 옵션은 추가적인 오버헤드가 발생하므로, 세트를 스스로 완성할 가능성이 실질적으로 있는 봇 계정에만 사용하는 것을 권장합니다 - 예를 들어, 이미 `FarmingPreferences`의 `SendOnFarmingFinished` 설정이나 `SendTradePeriod`, 혹은 `loot` 명령어를 평소에 사용하고 있다면 이 옵션을 활성화하는 것은 의미가 없습니다.
 
 이 옵션을 어떻게 설정해야 할지 확실치 않다면 기본값으로 두는 것이 최선입니다.
 
@@ -510,15 +510,15 @@ Due to additional overhead of using this option, it's recommended to use it only
 
 ### `CustomGamePlayedWhileFarming`
 
-`string` 타입으로 기본값은 `null`입니다. ASF가 농사를 짓는 동안 현재 농사짓는 게임 대신 "`CustomGamePlayedWhileFarming`을 플레이중"으로 표시합니다. 이것은 친구들에게 자신이 농사를 짓는 중이라고 알려주고는 싶지만 기본 `OnlineStatus`를 `오프라인`으로 사용하고 싶지는 않을때 유용합니다. ASF는 Steam 네트워크의 실제 표시 순서를 보장하지 않습니다. 정확하게, 혹은 부정확하게 표시될 수 있는 제안일 뿐입니다. In particular, custom name will not display in `Complex` farming algorithm if ASF fills all `32` slots with games requiring hours to be bumped. 기본값 `null`은 이 기능을 비활성화 합니다.
+`string` 타입으로 기본값은 `null`입니다. ASF가 농사를 짓는 동안 현재 농사짓는 게임 대신 "`CustomGamePlayedWhileFarming`을 플레이중"으로 표시합니다. 이것은 친구들에게 자신이 농사를 짓는 중이라고 알려주고는 싶지만 기본 `OnlineStatus`를 `오프라인`으로 사용하고 싶지는 않을때 유용합니다. ASF는 Steam 네트워크의 실제 표시 순서를 보장하지 않습니다. 정확하게, 혹은 부정확하게 표시될 수 있는 제안일 뿐입니다. 특히, ASF가 `32`개 슬롯을 모두 시간 누적이 필요한 게임으로 채우는 경우, `Complex` 파밍 알고리즘에서는 커스텀 이름이 표시되지 않습니다. 기본값 `null`은 이 기능을 비활성화 합니다.
 
-ASF provides a few special variables that you can optionally use in your text. `{0}` will be replaced by ASF with `AppID` of currently farmed game(s), while `{1}` will be replaced by ASF with `GameName` of currently farmed game(s).
+ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변수를 제공합니다. `{0}`은 ASF에 의해 현재 파밍 중인 게임의 `AppID`로 대체되며, `{1}`은 현재 파밍 중인 게임의 `GameName`으로 대체됩니다.
 
 ---
 
 ### `CustomGamePlayedWhileIdle`
 
-`string` 타입으로 기본값은 `null`입니다. `CustomGamePlayedWhileFarming`와 비슷하지만 농사가 끝난 계정 등 ASF가 할 일이 없을 경에 사용합니다. ASF는 Steam 네트워크의 실제 표시 순서를 보장하지 않습니다. 정확하게, 혹은 부정확하게 표시될 수 있는 제안일 뿐입니다. If you're using `GamesPlayedWhileIdle` together with this option, then keep in mind that `GamesPlayedWhileIdle` get priority, therefore you can't declare more than `31` of them, as otherwise `CustomGamePlayedWhileIdle` will not be able to occupy the slot for custom name. 기본값 `null`은 이 기능을 비활성화 합니다.
+`string` 타입으로 기본값은 `null`입니다. `CustomGamePlayedWhileFarming`와 비슷하지만 농사가 끝난 계정 등 ASF가 할 일이 없을 경에 사용합니다. ASF는 Steam 네트워크의 실제 표시 순서를 보장하지 않습니다. 정확하게, 혹은 부정확하게 표시될 수 있는 제안일 뿐입니다. 이 옵션과 함께 `GamesPlayedWhileIdle`을 사용하는 경우, `GamesPlayedWhileIdle`이 우선순위를 가진다는 점에 유의하세요. 따라서 `31`개를 초과해서 지정할 수 없으며, 그렇지 않으면 `CustomGamePlayedWhileIdle`이 커스텀 이름을 위한 슬롯을 차지할 수 없게 됩니다. 기본값 `null`은 이 기능을 비활성화 합니다.
 
 ---
 
@@ -530,7 +530,7 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 ### `FarmingOrders`
 
-`ImmutableList<byte>` type with default value of being empty. 이 속성값은 해당 봇 계정에서 ASF가 사용할 **선호하는** 농사 순서를 정의합니다. 현재 가능한 농사 순서는 다음과 같습니다.
+`ImmutableList<byte>` 타입이며 기본값은 빈 상태입니다. 이 속성값은 해당 봇 계정에서 ASF가 사용할 **선호하는** 농사 순서를 정의합니다. 현재 가능한 농사 순서는 다음과 같습니다.
 
 | 값  | 이름                                       | 설명                                                          |
 | -- | ---------------------------------------- | ----------------------------------------------------------- |
@@ -595,21 +595,21 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `EnableRiskyCardsDiscovery`는 ASF가 하나 이상의 배지 페이지를 로드하지 못해 파밍 가능한 게임을 찾을 수 없을 때 트리거되는 추가적인 폴백(fallback)을 활성화합니다. 특히 카드 드롭 양이 매우 많은 일부 계정의 경우, (오버헤드로 인해) 배지 페이지를 더 이상 로드할 수 없는 상황이 발생할 수 있으며, 이러한 계정은 파밍 프로세스를 시작할 근거가 되는 정보를 로드할 수 없다는 단순한 이유만으로 파밍이 불가능해집니다. 이러한 극소수의 경우를 위해, 이 옵션은 대체 알고리즘을 사용할 수 있게 해줍니다. 이 알고리즘은 제작 가능한 부스터와 해당 계정이 받을 자격이 있는 부스터 팩을 조합하여 idle 가능한 게임을 찾아낸 다음, 필요한 정보를 검증하고 가져오는 데 상당한 양의 리소스를 소모하며, 제한된 데이터와 정보만으로 파밍 프로세스를 시작하려 시도합니다. 이는 결국 배지 페이지가 정상적으로 로드되어 일반적인 방식을 다시 사용할 수 있는 상황에 도달하기 위한 것입니다. 이 폴백(fallback)이 사용될 때는 ASF가 제한된 데이터만으로 작동하므로, 실제보다 훨씬 적은 드롭만 찾아내는 것이 완전히 정상이라는 점을 유의하세요 – 나머지 드롭들은 파밍 프로세스의 이후 단계에서 발견됩니다.
 
-이 옵션이 "위험"하다고 불리는 데에는 그럴 만한 이유가 있습니다 – 작동을 위해 매우 느리고 상당한 양의 리소스(네트워크 요청 포함)를 필요로 하므로, 활성화하는 것은 **권장되지 않으며**, 특히 장기적으로는 더욱 그렇습니다. 이 옵션은 여러분의 계정이 배지 페이지를 로드하지 못해 문제를 겪고 있고, ASF가 프로세스를 시작하는 데 필요한 정보를 항상 로드하지 못해 해당 계정에서 작동할 수 없다는 것을 사전에 확인한 경우에만 사용해야 합니다. 저희가 이 프로세스를 최대한 최적화하기 위해 최선을 다했더라도, 이 옵션이 역효과를 일으킬 가능성은 여전히 존재하며, 너무 많은 요청을 보내거나 Steam 서버에 부하를 일으킴으로써 Steam 측의 일시적인, 혹은 심지어 영구적인 차단과 같은 원치 않는 결과를 초래할 수도 있습니다. Therefore, we warn you in advance and we're offering this option with absolutely no guarantees, you're using it at your own risk.
+이 옵션이 "위험"하다고 불리는 데에는 그럴 만한 이유가 있습니다 – 작동을 위해 매우 느리고 상당한 양의 리소스(네트워크 요청 포함)를 필요로 하므로, 활성화하는 것은 **권장되지 않으며**, 특히 장기적으로는 더욱 그렇습니다. 이 옵션은 여러분의 계정이 배지 페이지를 로드하지 못해 문제를 겪고 있고, ASF가 프로세스를 시작하는 데 필요한 정보를 항상 로드하지 못해 해당 계정에서 작동할 수 없다는 것을 사전에 확인한 경우에만 사용해야 합니다. 저희가 이 프로세스를 최대한 최적화하기 위해 최선을 다했더라도, 이 옵션이 역효과를 일으킬 가능성은 여전히 존재하며, 너무 많은 요청을 보내거나 Steam 서버에 부하를 일으킴으로써 Steam 측의 일시적인, 혹은 심지어 영구적인 차단과 같은 원치 않는 결과를 초래할 수도 있습니다. 따라서 미리 경고드리며, 이 옵션은 그 어떤 보증도 제공하지 않습니다. 사용은 전적으로 본인의 책임입니다.
 
-`AutoUnpackBoosterPacks` will automatically unpack all booster packs upon receiving new items notification. This will allow you to immediately acquire additional card drops, which might be wanted scenario especially in combination with other options (e.g. `SteamTradeMatcher` or `CompleteTypesToSend`).
+`AutoUnpackBoosterPacks`는 새 아이템 수신 알림을 받는 즉시 모든 부스터 팩을 자동으로 개봉합니다. 이를 통해 추가 카드 드롭을 즉시 획득할 수 있으며, 특히 `SteamTradeMatcher`나 `CompleteTypesToSend`와 같은 다른 옵션과 함께 사용할 경우 유용한 시나리오가 될 수 있습니다.
 
 ---
 
 ### `GamesPlayedWhileIdle`
 
-`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. ASF가 농사지을 것이 없다면 대신 특정 게임(`appIDs`)을 플레이할 수 있습니다. 이 방법으로 플레이하면 "플레이한 시간"을 늘릴 수 있지만, 그게 끝입니다. In order for this feature to work properly, your Steam account **must** own a valid license to all the `appIDs` that you specify here, this includes F2P games as well. 이 기능은 Steam 네트워크에서 사용자정의 상태를 보여주면서 선택한 게임을 플레이하기 위해 `CustomGamePlayedWhileIdle`와 동시에 활성화 될 수 있습니다. 하지만 이 경우 `CustomGamePlayedWhileFarming`의 경우와 같이 실제 표시 순서는 보장하지 않습니다. Steam은 ASF가 총 `32`개의 `appIDs`를 플레이 할 수 있도록 허락하고 있으며, 따라서 이 속성값에 그만큼을 넣을 수 있습니다.
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. ASF가 농사지을 것이 없다면 대신 특정 게임(`appIDs`)을 플레이할 수 있습니다. 이 방법으로 플레이하면 "플레이한 시간"을 늘릴 수 있지만, 그게 끝입니다. 이 기능이 제대로 작동하려면, 사용자의 Steam 계정이 여기서 지정한 모든 `appID`에 대한 유효한 라이선스를 **반드시** 보유하고 있어야 합니다. 이는 F2P 게임도 포함됩니다. 이 기능은 Steam 네트워크에서 사용자정의 상태를 보여주면서 선택한 게임을 플레이하기 위해 `CustomGamePlayedWhileIdle`와 동시에 활성화 될 수 있습니다. 하지만 이 경우 `CustomGamePlayedWhileFarming`의 경우와 같이 실제 표시 순서는 보장하지 않습니다. Steam은 ASF가 총 `32`개의 `appIDs`를 플레이 할 수 있도록 허락하고 있으며, 따라서 이 속성값에 그만큼을 넣을 수 있습니다.
 
 ---
 
 ### `GamingDeviceType`
 
-`ushort` type with default value of `1`. 이 속성은 Steam 플랫폼에서 일부 추가적인 온라인 기능을 활성화할 수 있으며, 아래와 같이 정의됩니다:
+`ushort` 타입이며 기본값은 `1`입니다. 이 속성은 Steam 플랫폼에서 일부 추가적인 온라인 기능을 활성화할 수 있으며, 아래와 같이 정의됩니다:
 
 | 값   | 이름         | 설명              |
 | --- | ---------- | --------------- |
@@ -632,39 +632,39 @@ ASF provides a few special variables that you can optionally use in your text. `
 
 `ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 loot할 때의 ASF 동작을 정의합니다 – **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 사용한 수동 loot와, 하나 이상의 설정 속성을 통한 자동 loot 모두에 해당됩니다. ASF는 `LootableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
 
-| 값  | 이름                          | 설명                                           |
-| -- | --------------------------- | -------------------------------------------- |
-| 0  | 알 수 없음(Unknown)             | 아래의 어느것에도 해당하지 않는 모든 타입                      |
-| 1  | 부스터 팩(BoosterPack)          | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩                  |
-| 2  | 이모티콘(Emoticon)              | Steam 대화에서 사용하는 이모티콘                         |
-| 3  | 은박 트레이딩 카드(FoilTradingCard) | `트레이딩 카드(TradingCard)`의 은박 버전                |
-| 4  | 프로필 배경(ProfileBackground)   | Steam 프로필에서 사용하는 프로필 배경                      |
-| 5  | 트레이딩 카드(TradingCard)        | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님              |
-| 6  | Steam 보석(SteamGems)         | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함            |
-| 7  | 판매 아이템(SaleItem)            | Steam 할인기간동안 획득하는 특별한 아이템                    |
-| 8  | 소모품(Consumable)             | 사용하면 사라지는 특별한 소모 아이템                         |
-| 9  | 프로필 수정(ProfileModifier)     | Steam 프로필 모양을 수정할 수 있는 특별한 아이템               |
-| 10 | Sticker                     | Special items that can be used on Steam chat |
-| 11 | ChatEffect                  | Special items that can be used on Steam chat |
-| 12 | MiniProfileBackground       | Special background for Steam profile         |
-| 13 | AvatarProfileFrame          | Special avatar frame for Steam profile       |
-| 14 | AnimatedAvatar              | Special animated avatar for Steam profile    |
-| 15 | KeyboardSkin                | Special keyboard skin for Steam deck         |
-| 16 | StartupVideo                | Special startup video for Steam deck         |
+| 값  | 이름                          | 설명                                |
+| -- | --------------------------- | --------------------------------- |
+| 0  | 알 수 없음(Unknown)             | 아래의 어느것에도 해당하지 않는 모든 타입           |
+| 1  | 부스터 팩(BoosterPack)          | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩       |
+| 2  | 이모티콘(Emoticon)              | Steam 대화에서 사용하는 이모티콘              |
+| 3  | 은박 트레이딩 카드(FoilTradingCard) | `트레이딩 카드(TradingCard)`의 은박 버전     |
+| 4  | 프로필 배경(ProfileBackground)   | Steam 프로필에서 사용하는 프로필 배경           |
+| 5  | 트레이딩 카드(TradingCard)        | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님   |
+| 6  | Steam 보석(SteamGems)         | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함 |
+| 7  | 판매 아이템(SaleItem)            | Steam 할인기간동안 획득하는 특별한 아이템         |
+| 8  | 소모품(Consumable)             | 사용하면 사라지는 특별한 소모 아이템              |
+| 9  | 프로필 수정(ProfileModifier)     | Steam 프로필 모양을 수정할 수 있는 특별한 아이템    |
+| 10 | Sticker                     | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 11 | ChatEffect                  | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 12 | MiniProfileBackground       | Steam 프로필용 특수 배경화면                |
+| 13 | 아바타 액자(AvatarProfileFrame)  | Steam 프로필용 특수 아바타 액자              |
+| 14 | 움직이는 아바타(AnimatedAvatar)    | Steam 프로필용 특수 움직이는 아바타            |
+| 15 | KeyboardSkin                | Steam Deck용 특수 키보드 스킨             |
+| 16 | StartupVideo                | Steam Deck용 특수 부팅 영상              |
 
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
+위 설정과 관계없이 ASF는 **[Steam 커뮤니티 아이템](https://steamcommunity.com/my/inventory/#753_6)**(`appID` 753, `contextID` 6)만 요청한다는 점에 유의하세요. 따라서 게임 아이템, 선물 등은 거래 제안 대상에서 원래부터 제외됩니다.
 
-Default ASF setting is based on the most common usage of the bot, with looting only booster packs, and trading cards (including foils). 여기 정의된 속성값은 당신을 만족시킬수 있도록 어떻게든 행동을 변경할 수 있게 합니다. 위에 정의되지 않은 모든 타입은 `알 수 없음(Unknown)` 타입으로 표시됨을 명심하십시오. Valve가 새로운 Steam 아이템을 내놓았을때 특히 중요한데, 향후 릴리스에서 여기에 추가되기 전까지는 ASF에서 `알 수 없음(Unknown)` 으로 표시될 것입니다. 이것이 당신이 무엇을 하고 있는지를 알고 있고, 만약 Steam 네트워크가 깨져서 모든 항목을 `알 수 없음(Unknown)`으로 표시한다면 ASF는 전체 보관함을 거래 제안으로 보낼것이라는 점도 이해하고 있지않는 한, 일반적으로 `알 수 없음(Unknown)` 타입을 `LootableTypes`에 포함시키는 것을 권장하지 않는 이유입니다. My strong suggestion is to not include `Unknown` type in the `LootableTypes`, even if you expect to loot everything (else).
+ASF의 기본 설정은 봇의 가장 일반적인 사용 방식을 기준으로 하며, 부스터 팩과 (foil 포함) 트레이딩 카드만을 loot 대상으로 합니다. 여기 정의된 속성값은 당신을 만족시킬수 있도록 어떻게든 행동을 변경할 수 있게 합니다. 위에 정의되지 않은 모든 타입은 `알 수 없음(Unknown)` 타입으로 표시됨을 명심하십시오. Valve가 새로운 Steam 아이템을 내놓았을때 특히 중요한데, 향후 릴리스에서 여기에 추가되기 전까지는 ASF에서 `알 수 없음(Unknown)` 으로 표시될 것입니다. 이것이 당신이 무엇을 하고 있는지를 알고 있고, 만약 Steam 네트워크가 깨져서 모든 항목을 `알 수 없음(Unknown)`으로 표시한다면 ASF는 전체 보관함을 거래 제안으로 보낼것이라는 점도 이해하고 있지않는 한, 일반적으로 `알 수 없음(Unknown)` 타입을 `LootableTypes`에 포함시키는 것을 권장하지 않는 이유입니다. 다른 모든 것을 loot 대상으로 하고 싶더라도, `LootableTypes`에 `Unknown` 타입은 포함하지 않을 것을 강력히 권장합니다.
 
 ---
 
 ### `MachineName`
 
-`string` 타입으로 기본값은 `null`입니다. ASF will use this property when logging in to Steam network, which can be used for customization in regards to how exactly Steam will display ASF machine and session, e.g. when displaying devices that are currently logged in **[here](https://store.steampowered.com/account/authorizeddevices)**.
+`string` 타입으로 기본값은 `null`입니다. ASF는 Steam 네트워크에 로그인할 때 이 속성을 사용하며, 예를 들어 **[여기](https://store.steampowered.com/account/authorizeddevices)**처럼 현재 로그인된 기기 목록을 표시할 때 Steam이 ASF 기기와 세션을 정확히 어떻게 표시할지 사용자화하는 데 활용할 수 있습니다.
 
-ASF provides a few special variables that you can optionally use in your text. `{0}` will be replaced by machine name as provided by your OS, `{1}` will be replaced by ASF's public identifier, while `{2}` will be replaced by ASF's version.
+ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변수를 제공합니다. `{0}`은 OS가 제공하는 기기 이름으로, `{1}`은 ASF의 공개 식별자로, `{2}`는 ASF의 버전으로 대체됩니다.
 
-Unless you know what you're doing, you should keep it with default value of `null`. In this case, ASF will decide internally about the proper value, which is `{0} ({1}/{2})` as of today. Keep in mind that this is only a suggestion that Steam network may, or may not, respect in full.
+정확히 무엇을 하는지 알고 있는 경우가 아니라면, 기본값인 `null`을 그대로 유지해야 합니다. 이 경우 ASF가 내부적으로 적절한 값을 결정하며, 현재 기준으로는 `{0} ({1}/{2})` 형식입니다. 이는 어디까지나 제안일 뿐이며, Steam 네트워크가 이를 완전히 반영할 수도, 반영하지 않을 수도 있다는 점에 유의하세요.
 
 ---
 
@@ -672,25 +672,25 @@ Unless you know what you're doing, you should keep it with default value of `nul
 
 `ImmutableHashSet<byte>` 타입으로 기본값은 `5` Steam 아이템 타입입니다. 이 속성값은 `TradingPreferences`의 `SteamTradeMatcher` 옵션이 활성화 되었을 때 매칭을 허락할 Steam 아이템 타입을 정의합니다. 타입은 아래와 같이 정의됩니다.
 
-| 값  | 이름                          | 설명                                           |
-| -- | --------------------------- | -------------------------------------------- |
-| 0  | 알 수 없음(Unknown)             | 아래의 어느것에도 해당하지 않는 모든 타입                      |
-| 1  | 부스터 팩(BoosterPack)          | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩                  |
-| 2  | 이모티콘(Emoticon)              | Steam 대화에서 사용하는 이모티콘                         |
-| 3  | 은박 트레이딩 카드(FoilTradingCard) | `트레이딩 카드(TradingCard)`의 은박 버전                |
-| 4  | 프로필 배경(ProfileBackground)   | Steam 프로필에서 사용하는 프로필 배경                      |
-| 5  | 트레이딩 카드(TradingCard)        | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님              |
-| 6  | Steam 보석(SteamGems)         | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함            |
-| 7  | 판매 아이템(SaleItem)            | Steam 할인기간동안 획득하는 특별한 아이템                    |
-| 8  | 소모품(Consumable)             | 사용하면 사라지는 특별한 소모 아이템                         |
-| 9  | 프로필 수정(ProfileModifier)     | Steam 프로필 모양을 수정할 수 있는 특별한 아이템               |
-| 10 | 스티커(Sticker)                | Special items that can be used on Steam chat |
-| 11 | 채팅 효과(ChatEffect)           | Special items that can be used on Steam chat |
-| 12 | MiniProfileBackground       | Special background for Steam profile         |
-| 13 | AvatarProfileFrame          | Special avatar frame for Steam profile       |
-| 14 | AnimatedAvatar              | Special animated avatar for Steam profile    |
-| 15 | KeyboardSkin                | Special keyboard skin for Steam deck         |
-| 16 | StartupVideo                | Steam deck 전용 특수 시작 영상                       |
+| 값  | 이름                               | 설명                                |
+| -- | -------------------------------- | --------------------------------- |
+| 0  | 알 수 없음(Unknown)                  | 아래의 어느것에도 해당하지 않는 모든 타입           |
+| 1  | 부스터 팩(BoosterPack)               | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩       |
+| 2  | 이모티콘(Emoticon)                   | Steam 대화에서 사용하는 이모티콘              |
+| 3  | 은박 트레이딩 카드(FoilTradingCard)      | `트레이딩 카드(TradingCard)`의 은박 버전     |
+| 4  | 프로필 배경(ProfileBackground)        | Steam 프로필에서 사용하는 프로필 배경           |
+| 5  | 트레이딩 카드(TradingCard)             | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님   |
+| 6  | Steam 보석(SteamGems)              | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함 |
+| 7  | 판매 아이템(SaleItem)                 | Steam 할인기간동안 획득하는 특별한 아이템         |
+| 8  | 소모품(Consumable)                  | 사용하면 사라지는 특별한 소모 아이템              |
+| 9  | 프로필 수정(ProfileModifier)          | Steam 프로필 모양을 수정할 수 있는 특별한 아이템    |
+| 10 | 스티커(Sticker)                     | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 11 | 채팅 효과(ChatEffect)                | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 12 | 미니 프로필 배경(MiniProfileBackground) | Steam 프로필용 특수 배경화면                |
+| 13 | 아바타 액자(AvatarProfileFrame)       | Steam 프로필용 특수 아바타 액자              |
+| 14 | 움직이는 아바타(AnimatedAvatar)         | Steam 프로필용 특수 움직이는 아바타            |
+| 15 | 키보드 스킨(KeyboardSkin)             | Steam Deck용 특수 키보드 스킨             |
+| 16 | StartupVideo                     | Steam deck 전용 특수 시작 영상            |
 
 물론, 이 속성값에 사용해야 할 타입은 보통 `2`, `3`, `4`, `5`만을 포함해야 하는데, 이 타입만 STM에서 지원하기 때문입니다. ASF는 아이템의 희귀도를 구별하는 적절한 논리구조를 가지고 있으며, 따라서 이모티콘이나 배경을 안전하게 매치할 수 있습니다. ASF는 같은 게임의 같은 타입의 이모티콘이나 배경을 공평하다고 판단하고 동일한 희귀도를 공유합니다.
 
@@ -761,61 +761,61 @@ Unless you know what you're doing, you should keep it with default value of `nul
 
 `byte flags` 타입으로 기본값은 `0`입니다. 이 속성값은 cd키 등록에서 ASF 봇의 행동을 아래와 같이 정의합니다.
 
-| 값 | 이름                                 | 설명                                                                                                                              |
-| - | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0 | 없음(None)                           | 특별한 redeeming preference 없음, 기본값                                                                                                |
-| 1 | Forwarding                         | redeem할 수 없는 키를 다른 봇으로 전달                                                                                                       |
-| 2 | Distributing                       | 모든 키를 본인 및 다른 봇들에게 분배                                                                                                           |
-| 4 | KeepMissingGames                   | 전달할 때 (잠재적으로) 없는 게임에 대한 키는 유지하며, 사용하지 않은 채로 남겨둠                                                                                 |
-| 8 | AssumeWalletKeyOnBadActivationCode | Assume that `BadActivationCode` keys are equal to `CannotRedeemCodeFromClient`, and therefore try to redeem them as wallet keys |
+| 값 | 이름                                 | 설명                                                                                              |
+| - | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 0 | 없음(None)                           | 특별한 redeeming preference 없음, 기본값                                                                |
+| 1 | Forwarding                         | redeem할 수 없는 키를 다른 봇으로 전달                                                                       |
+| 2 | Distributing                       | 모든 키를 본인 및 다른 봇들에게 분배                                                                           |
+| 4 | KeepMissingGames                   | 전달할 때 (잠재적으로) 없는 게임에 대한 키는 유지하며, 사용하지 않은 채로 남겨둠                                                 |
+| 8 | AssumeWalletKeyOnBadActivationCode | `BadActivationCode` 키를 `CannotRedeemCodeFromClient`와 동일한 것으로 간주하여, 지갑 키(wallet key)로 등록을 시도합니다. |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
-`Forwarding` will cause bot to forward a key that is not possible to redeem, to another connected and logged on bot that is missing that particular game (if possible to check). The most common situation is forwarding `AlreadyPurchased` game to another bot that is missing that particular game, but this option also covers other scenarios, such as `DoesNotOwnRequiredApp`, `RateLimited` or `RestrictedCountry`.
+`Forwarding`은 등록할 수 없는 키를 해당 게임을 보유하지 않은 다른 연결되어 로그인 중인 봇에게 전달합니다 (확인이 가능한 경우). 가장 흔한 경우는 `AlreadyPurchased`(이미 구매한 게임)를 해당 게임이 없는 다른 봇에게 전달하는 것이지만, 이 옵션은 `DoesNotOwnRequiredApp`, `RateLimited`, `RestrictedCountry` 등 다른 상황도 함께 처리합니다.
 
-`Distributing` will cause bot to distribute all received keys among itself and other bots. This means that every bot will get a single key from the batch. Typically this is used only when you're redeeming many keys for the same game, and you want to evenly distribute them among your bots, as opposed to redeeming keys for various different games. This feature makes no sense if you're redeeming only one key in a single `redeem` action (as there are no extra keys to be distributed).
+`Distributing`은 봇이 받은 모든 키를 자기 자신과 다른 봇들에게 나누어 분배하도록 합니다. 즉, 각 봇이 배치(batch)에서 키를 하나씩 받게 됩니다. 이는 일반적으로 여러 가지 다른 게임의 키를 등록하는 경우가 아니라, 동일한 게임의 키를 여러 개 등록하면서 봇들에게 고르게 분배하고 싶을 때만 사용됩니다. 이 기능은 한 번의 `redeem` 작업에서 키를 단 하나만 등록하는 경우에는 의미가 없습니다 (분배할 추가 키가 없기 때문입니다).
 
-`KeepMissingGames` will cause bot to skip `Forwarding` when we can't be sure if key being redeemed is in fact owned by our bot, or not. This basically means that `Forwarding` will apply **only** to `AlreadyPurchased` keys, instead of covering also other cases such as `DoesNotOwnRequiredApp`, `RateLimited` or `RestrictedCountry`. Typically you want to use this option on primary account, to ensure that keys being redeemed on it won't be forwarded further if your bot for example becomes temporarily `RateLimited`. As you can guess from the description, this field has absolutely no effect if `Forwarding` is not enabled.
+`KeepMissingGames`는 등록 중인 키가 실제로 본인의 봇이 보유한 것인지 확실하지 않은 경우 `Forwarding`을 건너뛰도록 합니다. 즉, `Forwarding`은 `DoesNotOwnRequiredApp`, `RateLimited`, `RestrictedCountry` 등 다른 경우도 함께 처리하는 대신, `AlreadyPurchased` **키만** 적용됩니다. 일반적으로 이 옵션은 주 계정에서 사용하며, 봇이 일시적으로 `RateLimited` 상태가 되더라도 해당 계정에서 등록 중인 키가 다른 곳으로 전달되지 않도록 보장하기 위한 용도입니다. 설명에서 짐작할 수 있듯이, `Forwarding`이 활성화되어 있지 않으면 이 필드는 아무런 효과가 없습니다.
 
-`AssumeWalletKeyOnBadActivationCode` will cause `BadActivationCode` keys to be treated as `CannotRedeemCodeFromClient`, and therefore result in ASF trying to redeem them as wallet keys. This is needed because Steam might announce wallet keys as `BadActivationCode` (and not `CannotRedeemCodeFromClient` as it used to), resulting in ASF never attempting to redeem them. However, we recommend **against** using this preference, as it'll result in ASF trying to redeem every invalid key as a wallet code, resulting in excessive amount of (potentially invalid) requests sent to the Steam service, with all the potential consequences. Instead, we recommend to use `ForceAssumeWalletKey` **[`redeem^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#redeem-modes)** mode while knowingly redeeming wallet keys, which will enable the needed workaround only when it's required, on as-needed basis.
+`AssumeWalletKeyOnBadActivationCode`는 `BadActivationCode` 키를 `CannotRedeemCodeFromClient`로 간주하도록 하여, ASF가 이를 지갑 키(wallet key)로 등록을 시도하게 만듭니다. 이는 Steam이 지갑 키를 (기존처럼 `CannotRedeemCodeFromClient`가 아니라) `BadActivationCode`로 알리는 경우가 있어서, 이로 인해 ASF가 해당 키를 아예 등록 시도조차 하지 않게 되는 것을 방지하기 위해 필요합니다. 다만, 이 설정을 사용하지 **않을 것**을 권장합니다. 모든 유효하지 않은 키를 지갑 코드로 등록 시도하게 되어, (잠재적으로 유효하지 않은) 과도한 요청이 Steam 서비스로 전송되며 그로 인한 여러 잠재적 문제가 발생할 수 있기 때문입니다. 대신, 지갑 키를 등록한다는 것을 알고 있는 경우에는 `ForceAssumeWalletKey` **[`redeem^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#redeem-modes)** 모드를 사용할 것을 권장합니다. 이 모드는 필요한 경우에만, 필요한 만큼만 해당 우회 처리를 활성화합니다.
 
-Enabling both `Forwarding` and `Distributing` will add distributing feature on top of forwarding one, which makes ASF trying to redeem one key on all bots firstly (forwarding) before moving to the next one (distributing). Typically you want to use this option only when you want `Forwarding`, but with altered behaviour of switching the bot on key being used, instead of always going in-order with every key (which would be `Forwarding` alone). This behaviour can be beneficial if you know that majority or even all of your keys are tied to the same game, because in this situation `Forwarding` alone would try to redeem everything on one bot firstly (which makes sense if your keys are for unique games), and `Forwarding` + `Distributing` will switch the bot on the next key, "distributing" the task of redeeming new key onto another bot than the initial one (which makes sense if keys are for the same game, skipping one pointless attempt per key).
+`Forwarding`과 `Distributing`을 둘 다 활성화하면 forwarding 기능 위에 distributing 기능이 추가되어, ASF가 하나의 키를 모든 봇에 순서대로 먼저 등록 시도한 뒤(forwarding) 다음 키로 넘어가게 됩니다(distributing). 이 옵션은 일반적으로 `Forwarding`을 사용하고 싶지만, 매번 순서대로 모든 키를 처리하는 대신(이는 `Forwarding`만 사용할 때의 동작입니다) 키가 사용될 때마다 봇을 전환하는 방식으로 동작을 변경하고 싶을 때만 사용하면 됩니다. 이 동작 방식은 대부분 혹은 모든 키가 동일한 게임에 연결되어 있다는 것을 알고 있을 때 유용합니다. 이런 경우 `Forwarding`만 사용하면 먼저 한 봇에게 모든 것을 등록 시도하게 되는데(이는 각 키가 서로 다른 게임인 경우에 적합합니다), `Forwarding` + `Distributing`을 함께 사용하면 다음 키를 처리할 때 봇을 전환하여 새 키 등록 작업을 처음 봇이 아닌 다른 봇에게 "분배"합니다(이는 키가 모두 같은 게임인 경우, 키마다 발생하는 불필요한 시도 한 번을 건너뛸 수 있어 적합합니다).
 
-The actual bots order for all of the redeeming scenarios is alphabetical, excluding bots that are unavailable (not connected, stopped or likewise). Please keep in mind that there is per-IP and per-account hourly limit of redeeming tries, and every redeem try that didn't end with `OK` contributes to failed tries. ASF will do its best to minimize number of `AlreadyPurchased` failures, e.g. by trying to avoid forwarding a key to another bot that already owns that particular game, but it's not always guaranteed to work due to how Steam is handling licenses. Using redeeming flags such as `Forwarding` or `Distributing` will always increase your likelyhood to hit `RateLimited`.
+모든 등록 시나리오에서 실제 봇 순서는 알파벳순이며, 사용할 수 없는 봇(연결되지 않음, 중지됨 등)은 제외됩니다. IP별 및 계정별로 시간당 등록 시도 횟수 제한이 있으며, `OK`로 끝나지 않은 모든 등록 시도는 실패한 시도로 집계된다는 점에 유의하세요. ASF는 `AlreadyPurchased` 실패 횟수를 최소화하기 위해 최선을 다합니다. 예를 들어 이미 해당 게임을 보유한 다른 봇에게 키를 전달하지 않도록 시도하지만, Steam의 라이선스 처리 방식으로 인해 항상 보장되지는 않습니다. `Forwarding`이나 `Distributing`과 같은 등록 플래그를 사용하면 `RateLimited`에 걸릴 가능성이 항상 높아집니다.
 
-Also keep in mind that you can't forward or distribute keys to bots that you do not have access to. This should be obvious, but ensure that you're at least `Operator` of all the bots you want to include in your redeeming process, for example with `status ASF` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+또한 접근 권한이 없는 봇에게는 키를 전달하거나 배포할 수 없다는 점도 유의하세요. 당연한 이야기지만, 예를 들어 `status ASF` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 사용해서 등록 과정에 포함하려는 모든 봇에 대해 최소 `Operator` 권한을 가지고 있는지 확인하세요.
 
 ---
 
 ### `RemoteCommunication`
 
-`byte flags` 타입으로 기본값은 `3`입니다. This property defines per-bot ASF behaviour when it comes to communication with remote, third-party services, and is defined as below:
+`byte flags` 타입으로 기본값은 `3`입니다. 이 속성은 원격 제3자 서비스와의 통신에 대한 봇별 ASF 동작을 정의하며, 다음과 같이 구성됩니다:
 
-| 값 | 이름            | 설명                                                                                                                                                                                                                                                                |
-| - | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 | 없음(None)      | No allowed third-party communication, rendering selected ASF features unusable                                                                                                                                                                                    |
-| 1 | SteamGroup    | Allows communication with **[ASF's Steam group](https://steamcommunity.com/groups/archiasf)**                                                                                                                                                                     |
-| 2 | PublicListing | Allows communication with **[ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** in order to being listed, if user has also enabled `SteamTradeMatcher` in **[`TradingPreferences`](#tradingpreferences)** |
+| 값 | 이름            | 설명                                                                                                                                                                                                                            |
+| - | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 | 없음(None)      | 제3자와의 통신이 전혀 허용되지 않으며, 이로 인해 일부 ASF 기능을 사용할 수 없게 됩니다.                                                                                                                                                                         |
+| 1 | SteamGroup    | **[ASF의 Steam 그룹](https://steamcommunity.com/groups/archiasf)**과의 통신을 허용합니다                                                                                                                                                   |
+| 2 | PublicListing | 사용자가 **[`TradingPreferences`](#tradingpreferences)**에서 `SteamTradeMatcher`도 활성화한 경우, 등록(listing)을 위해 **[ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**과의 통신을 허용합니다 |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
-This option doesn't include every third-party communication offered by ASF, only those that are not implied by other settings. For example, if you've enabled ASF's auto-updates, ASF will communicate with both GitHub (for downloads) and our server (for checksum verification), as per your configuration. Likewise, enabling `MatchActively` in **[`TradingPreferences`](#tradingpreferences)** implies communication with our server to fetch listed bots, which is required for that functionality.
+이 옵션은 ASF가 제공하는 모든 제3자 통신을 포함하지는 않으며, 다른 설정에서 암시적으로 포함되지 않는 통신만을 대상으로 합니다. 예를 들어, ASF의 자동 업데이트를 활성화한 경우, ASF는 설정에 따라 GitHub(다운로드용)와 저희 서버(체크섬 검증용) 양쪽 모두와 통신하게 됩니다. 마찬가지로, **[`TradingPreferences`](#tradingpreferences)**에서 `MatchActively`를 활성화하면 등록된 봇 목록을 가져오기 위해 저희 서버와 통신하게 되며, 이는 해당 기능에 필수적입니다.
 
-Further explanation on this subject is available in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+이 주제에 대한 자세한 설명은 **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션에서 확인할 수 있습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
 ### `SendTradePeriod`
 
-`byte` 타입으로 기본값은 `0`입니다. This property works very similar to `SendOnFarmingFinished` preference in `FarmingPreferences`, with one difference - instead of sending trade when farming is done, we can also send it every `SendTradePeriod` hours, regardless of how much we have to farm left. 부계정의 농사가 끝날때까지 기다리는 대신 평소에 `루팅` 하고 싶은 경우 유용합니다. 기본값인 `0`은 이 기능을 비활성화합니다. 예를 들어 봇이 매일 거래를 보내길 원한다면 여기에 `24`를 넣으십시오.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 `FarmingPreferences`의 `SendOnFarmingFinished` 설정과 매우 유사하게 작동하지만, 한 가지 차이가 있습니다 - 파밍이 끝났을 때 거래를 보내는 대신, 남은 파밍량과 관계없이 `SendTradePeriod` 시간마다 거래를 보낼 수도 있습니다. 부계정의 농사가 끝날때까지 기다리는 대신 평소에 `루팅` 하고 싶은 경우 유용합니다. 기본값인 `0`은 이 기능을 비활성화합니다. 예를 들어 봇이 매일 거래를 보내길 원한다면 여기에 `24`를 넣으십시오.
 
-Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** together with this feature, although it's not a requirement if you intend to handle 2FA confirmations manually in timely fashion. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
+일반적으로 이 기능은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**와 함께 사용하는 것이 권장되지만, 2FA 확인을 수동으로 제때 처리할 계획이라면 필수는 아닙니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
 
 ---
 
 ### `SteamLogin`
 
-`string` 타입으로 기본값은 `null`입니다. 이 속성값은 당신이 Steam에 로그인할때 사용하는 Steam 로그인 아이디를 정의합니다. In addition to defining steam login here, you may also keep default value of `null` if you want to enter your steam login on each ASF startup instead of putting it in the config. This may be useful for you if you don't want to save sensitive data in config file.
+`string` 타입으로 기본값은 `null`입니다. 이 속성값은 당신이 Steam에 로그인할때 사용하는 Steam 로그인 아이디를 정의합니다. 여기서 Steam 로그인 정보를 지정하는 대신, config에 저장하지 않고 ASF를 시작할 때마다 직접 입력하고 싶다면 기본값인 `null`을 유지해도 됩니다. 민감한 정보를 config 파일에 저장하고 싶지 않은 경우 유용할 수 있습니다.
 
 ---
 
@@ -827,15 +827,15 @@ Typically you'll want to use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSt
 
 ### `SteamParentalCode`
 
-`string` 타입으로 기본값은 `null`입니다. This property defines your steam parental PIN. ASF requires an access to resources protected by steam parental, therefore if you use that feature, you should provide ASF with parental unlock PIN, so it can operate normally. Default value of `null` means that there is no steam parental PIN required to unlock this account, and this is probably what you want if you don't use steam parental functionality.
+`string` 타입으로 기본값은 `null`입니다. 이 속성은 Steam 보호자 PIN을 정의합니다. ASF는 Steam 보호자 기능으로 보호된 리소스에 접근해야 하므로, 이 기능을 사용 중이라면 정상적으로 작동할 수 있도록 보호자 잠금 해제 PIN을 ASF에 제공해야 합니다. 기본값인 `null`은 이 계정을 잠금 해제하는 데 Steam 보호자 PIN이 필요하지 않다는 뜻이며, Steam 보호자 기능을 사용하지 않는다면 대체로 이 값을 그대로 두면 됩니다.
 
-In limited circumstances, ASF is also able to generate a valid Steam parental code itself, although that requires excessive amount of OS resources and additional time to complete, not to mention that it's not guaranteed to succeed, therefore we recommend to not rely on that feature and instead put valid `SteamParentalCode` in the config for ASF to use. If ASF determines that PIN is required, and it'll be unable to generate one on its own, it'll ask you for input.
+제한된 상황에서는 ASF가 유효한 Steam 보호자 코드를 직접 생성할 수도 있지만, 이는 과도한 OS 리소스와 추가 시간이 소요되며 성공이 보장되지도 않습니다. 따라서 이 기능에 의존하지 말고, ASF가 사용할 수 있도록 config에 유효한 `SteamParentalCode`를 직접 입력하는 것을 권장합니다. ASF가 PIN이 필요하다고 판단했지만 스스로 생성할 수 없는 경우, 사용자에게 입력을 요청합니다.
 
 ---
 
 ### `스팀 암호(SteamPassword)`
 
-`string` 타입으로 기본값은 `null`입니다. 이 속성값은 당신이 Steam에 로그인할때 사용하는 Steam 암호를 정의합니다. In addition to defining steam password here, you may also keep default value of `null` if you want to enter your steam password on each ASF startup instead of putting it in the config. This may be useful for you if you don't want to save sensitive data in config file.
+`string` 타입으로 기본값은 `null`입니다. 이 속성값은 당신이 Steam에 로그인할때 사용하는 Steam 암호를 정의합니다. 여기서 Steam 비밀번호를 지정하는 대신, config에 저장하지 않고 ASF를 시작할 때마다 직접 입력하고 싶다면 기본값인 `null`을 유지해도 됩니다. 민감한 정보를 config 파일에 저장하고 싶지 않은 경우 유용할 수 있습니다.
 
 ---
 
@@ -851,16 +851,16 @@ In limited circumstances, ASF is also able to generate a valid Steam parental co
 
 `ImmutableDictionary<ulong, byte>` 타입으로 기본값은 비어있습니다. 이 속성값은 64비트 Steam ID로 인식되는 Steam 사용자와 ASF 인스턴스에서의 권한을 특정하는 `byte` 숫자로 매칭되는 사전 속성값입니다. ASF에서 현재 가능한 봇 권한은 다음과 같습니다.
 
-| 값 | 이름                   | 설명                                                                                                                                                                         |
-| - | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 | 없음(None)             | No special permission, this is mainly a reference value that is assigned to steam IDs missing in this dictionary - there is no need to define anybody with this permission |
-| 1 | 가족 공유(FamilySharing) | 가족 공유 사용자에 대한 최소한의 접근만 제공합니다. 이 또한 참조용 값입니다. ASF는 라이브러리를 허용한 Steam ID를 자동으로 발견할 수 있습니다.                                                                                    |
-| 2 | 운영자(Operator)        | 주로 라이선스 추가와 키 등록과 같은 봇 인스턴스에 대한 기본적인 권한을 제공합니다.                                                                                                                            |
-| 3 | 주인(Master)           | 봇 인스턴스에 대한 전체 권한을 제공합니다.                                                                                                                                                   |
+| 값 | 이름                   | 설명                                                                                      |
+| - | -------------------- | --------------------------------------------------------------------------------------- |
+| 0 | 없음(None)             | 특별한 권한 없음. 이는 주로 이 딕셔너리에 없는 Steam ID에 부여되는 기준값이며, 이 권한으로 누군가를 별도로 지정할 필요는 없습니다.         |
+| 1 | 가족 공유(FamilySharing) | 가족 공유 사용자에 대한 최소한의 접근만 제공합니다. 이 또한 참조용 값입니다. ASF는 라이브러리를 허용한 Steam ID를 자동으로 발견할 수 있습니다. |
+| 2 | 운영자(Operator)        | 주로 라이선스 추가와 키 등록과 같은 봇 인스턴스에 대한 기본적인 권한을 제공합니다.                                         |
+| 3 | 주인(Master)           | 봇 인스턴스에 대한 전체 권한을 제공합니다.                                                                |
 
-간단하게 말하면 주어진 사용자에 대해 권한을 부여하는 속성값입니다. 권한은 ASF **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-KR)** 에 접근할 때 중요하지만, 거래를 수락하는 것 같은 많은 ASF 기능을 활성화하는데도 중요합니다. For example you may want to set your own account as `Master`, and give `Operator` access to 2-3 of your friends so they can easily redeem keys for your bot with ASF, while **not** being eligible e.g. for stopping it. 사용자에게 권한을 쉽게 줄수 있으므로 당신의 봇을 특정행동을 하도록 허용할 수 있습니다.
+간단하게 말하면 주어진 사용자에 대해 권한을 부여하는 속성값입니다. 권한은 ASF **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-KR)** 에 접근할 때 중요하지만, 거래를 수락하는 것 같은 많은 ASF 기능을 활성화하는데도 중요합니다. 예를 들어 본인 계정을 `Master`로 설정하고, 친구 2~3명에게는 `Operator` 권한을 부여하여 ASF로 봇의 키를 쉽게 등록할 수 있게 하되, 봇을 중지시키는 것과 같은 작업은 **할 수 없도록** 할 수 있습니다. 사용자에게 권한을 쉽게 줄수 있으므로 당신의 봇을 특정행동을 하도록 허용할 수 있습니다.
 
-정확히 한 사용자만을 `주인(Master)`으로, 그리고 필요한 만큼을 `운영자(Operator)` 및 그 이하로 설정하기를 권장합니다. While it's technically possible to set multiple `Masters` and ASF will work correctly with them, for example by accepting all of their trades sent to the bot, ASF will use only one of them (with lowest steam ID) for every action that requires a single target, for example a `loot` request, so also properties like `SendOnFarmingFinished` preference in `FarmingPreferences` or `SendTradePeriod`. If you perfectly understand those limitations, especially the fact that `loot` request will always send items to the `Master` with lowest steam ID, regardless of the `Master` that actually executed the command, then you can define multiple users with `Master` permission here, but we still recommend a single master scheme.
+정확히 한 사용자만을 `주인(Master)`으로, 그리고 필요한 만큼을 `운영자(Operator)` 및 그 이하로 설정하기를 권장합니다. 기술적으로는 여러 명의 `Master`를 설정할 수 있으며, ASF는 예를 들어 봇에게 전송된 모든 Master의 거래를 수락하는 방식으로 이들과 정상적으로 작동합니다. 다만 단일 대상이 필요한 작업(예: `loot` 요청, 그리고 `FarmingPreferences`의 `SendOnFarmingFinished` 설정이나 `SendTradePeriod`와 같은 속성)에서는 이들 중 (Steam ID가 가장 낮은) 한 명만 사용합니다. 이러한 제약사항, 특히 `loot` 요청이 실제로 명령을 실행한 `Master`와 관계없이 항상 Steam ID가 가장 낮은 `Master`에게 아이템을 전송한다는 점을 완전히 이해하고 있다면, 여기에 여러 명의 `Master` 권한 사용자를 지정할 수 있습니다. 다만 단일 master 방식을 여전히 권장합니다.
 
 `소유자(Owner)` 권한이 또 하나 있습니다. 일반 환경설정의 `SteamOwnerID` 속성값에 선언되어 있습니다. `SteamUserPermissions` 속성값은 ASF 프로세스가 아니라 봇 인스턴스와 관련된 권한만 정의하므로 `소유자(Owner)` 권한을 여기에서 할당할 수 없습니다. 봇과 관련된 작업에서 `SteamOwnerID`는 `주인(Master)`과 동일하게 취급되므로 여기에서 `SteamOwnerID`를 설정하는 것은 꼭 필요하지는 않습니다.
 
@@ -868,7 +868,7 @@ In limited circumstances, ASF is also able to generate a valid Steam parental co
 
 ### `TradeCheckPeriod`
 
-`byte` 타입으로 기본값은 `60`입니다. Normally ASF handles incoming trade offers right after receiving notification about one, but sometimes because of Steam glitches it can't do it at that time, and such trade offers remain ignored until next trade notification or bot restart occurs, which may lead to trades being cancelled or items not available at that later time. If this parameter is set to a non-zero value, ASF will additionally check for such outstanding trades every `TradeCheckPeriod` minutes. Default value is selected with balance between additional requests to steam servers and losing incoming trades in mind. However, if you are just using ASF to farm cards, and don't plan to automatically process any incoming trades, you may set it to `0` to disable this feature completely. On the other hand, if your bot participates in public [ASF's STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting) or provides other automated services as a trade bot, you may want to decrease this parameter to `15` minutes or so, to process all trades in a timely manner.
+`byte` 타입으로 기본값은 `60`입니다. 일반적으로 ASF는 거래 제안 알림을 받은 직후 이를 처리하지만, 간혹 Steam 오류로 인해 그 시점에 처리하지 못하는 경우가 있습니다. 이 경우 다음 거래 알림이나 봇 재시작이 발생할 때까지 해당 거래 제안이 처리되지 않고 방치되며, 이로 인해 거래가 취소되거나 이후 시점에 아이템을 사용할 수 없게 될 수 있습니다. 이 매개변수를 0이 아닌 값으로 설정하면, ASF는 `TradeCheckPeriod`분마다 이러한 미처리 거래를 추가로 확인합니다. 기본값은 Steam 서버에 대한 추가 요청과 들어오는 거래를 놓칠 가능성 사이의 균형을 고려하여 선택되었습니다. 다만, ASF를 단순히 카드 파밍 용도로만 사용하고 들어오는 거래를 자동으로 처리할 계획이 없다면, 이 기능을 완전히 비활성화하기 위해 `0`으로 설정해도 됩니다. 반대로, 봇이 공개 [ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)에 참여하거나 거래 봇으로서 다른 자동화 서비스를 제공하는 경우, 모든 거래를 적시에 처리할 수 있도록 이 매개변수를 `15`분 정도로 낮추는 것이 좋을 수 있습니다.
 
 ---
 
@@ -876,16 +876,16 @@ In limited circumstances, ASF is also able to generate a valid Steam parental co
 
 `byte flags` 타입으로 기본값은 `0`입니다. 이 속성값은 거래에서 ASF 봇의 행동을 아래와 같이 정의합니다.
 
-| 값  | 이름                           | 설명                                                                                                                                                                                                    |
-| -- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0  | 없음(None)                     | No special trading preferences, default                                                                                                                                                               |
-| 1  | 기부 수락(AcceptDonations)       | 잃는 것이 없다면 거래를 수락합니다.                                                                                                                                                                                  |
-| 2  | SteamTradeMatcher            | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 수동적으로 참여합니다. 자세한 사항은 **[거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR#steamtradematcher)** 를 참고하십시오.                    |
-| 4  | 전부 매칭(MatchEverything)       | `SteamTradeMatcher` 가 설정되어 있어야 합니다. 좋음, 중립, 나쁨 거래를 수락합니다.                                                                                                                                             |
-| 8  | 봇거래수락안함(DontAcceptBotTrades) | 다른 봇의 `loot` 거래를 자동으로 수락하지 않습니다.                                                                                                                                                                      |
-| 16 | 능동적 매칭(MatchActively)        | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 능동적으로 참여합니다. Visit **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** for more info |
+| 값  | 이름                           | 설명                                                                                                                                                                                                |
+| -- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0  | 없음(None)                     | 특별한 거래 설정 없음, 기본값                                                                                                                                                                                 |
+| 1  | 기부 수락(AcceptDonations)       | 잃는 것이 없다면 거래를 수락합니다.                                                                                                                                                                              |
+| 2  | SteamTradeMatcher            | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 수동적으로 참여합니다. 자세한 사항은 **[거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR#steamtradematcher)** 를 참고하십시오.                |
+| 4  | 전부 매칭(MatchEverything)       | `SteamTradeMatcher` 가 설정되어 있어야 합니다. 좋음, 중립, 나쁨 거래를 수락합니다.                                                                                                                                         |
+| 8  | 봇거래수락안함(DontAcceptBotTrades) | 다른 봇의 `loot` 거래를 자동으로 수락하지 않습니다.                                                                                                                                                                  |
+| 16 | 능동적 매칭(MatchActively)        | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 능동적으로 참여합니다. 자세한 내용은 **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)**을 참고하세요. |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. Check out **[json mapping](#json-mapping)** if you'd like to learn more. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
 ASF의 거래 논리, 가능한 모든 플래그의 설명 등에 대한 자세한 내용은 **[거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR)** 항목에서 확인할 수 있습니다.
 
@@ -893,57 +893,57 @@ ASF의 거래 논리, 가능한 모든 플래그의 설명 등에 대한 자세�
 
 ### `TransferableTypes`
 
-`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. This property defines which Steam item types will be considered for transfering between bots, during `transfer` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. ASF는 `TransferableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신의 봇 중 하나에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
+`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 `transfer` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 실행 시 봇 간 전송 대상으로 고려할 Steam 아이템 타입을 정의합니다. ASF는 `TransferableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신의 봇 중 하나에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
 
-| 값  | 이름                          | 설명                                           |
-| -- | --------------------------- | -------------------------------------------- |
-| 0  | 알 수 없음(Unknown)             | 아래의 어느것에도 해당하지 않는 모든 타입                      |
-| 1  | 부스터 팩(BoosterPack)          | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩                  |
-| 2  | 이모티콘(Emoticon)              | Steam 대화에서 사용하는 이모티콘                         |
-| 3  | 은박 트레이딩 카드(FoilTradingCard) | `트레이딩 카드(TradingCard)`의 은박 버전                |
-| 4  | 프로필 배경(ProfileBackground)   | Steam 프로필에서 사용하는 프로필 배경                      |
-| 5  | 트레이딩 카드(TradingCard)        | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님              |
-| 6  | Steam 보석(SteamGems)         | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함            |
-| 7  | 판매 아이템(SaleItem)            | Steam 할인기간동안 획득하는 특별한 아이템                    |
-| 8  | 소모품(Consumable)             | 사용하면 사라지는 특별한 소모 아이템                         |
-| 9  | 프로필 수정(ProfileModifier)     | Steam 프로필 모양을 수정할 수 있는 특별한 아이템               |
-| 10 | Sticker                     | Special items that can be used on Steam chat |
-| 11 | ChatEffect                  | Special items that can be used on Steam chat |
-| 12 | MiniProfileBackground       | Special background for Steam profile         |
-| 13 | AvatarProfileFrame          | Special avatar frame for Steam profile       |
-| 14 | AnimatedAvatar              | Special animated avatar for Steam profile    |
-| 15 | KeyboardSkin                | Special keyboard skin for Steam deck         |
-| 16 | StartupVideo                | Special startup video for Steam deck         |
+| 값  | 이름                               | 설명                                |
+| -- | -------------------------------- | --------------------------------- |
+| 0  | 알 수 없음(Unknown)                  | 아래의 어느것에도 해당하지 않는 모든 타입           |
+| 1  | 부스터 팩(BoosterPack)               | 한 게임의 무작위 카드 3장이 들어있는 부스터 팩       |
+| 2  | 이모티콘(Emoticon)                   | Steam 대화에서 사용하는 이모티콘              |
+| 3  | 은박 트레이딩 카드(FoilTradingCard)      | `트레이딩 카드(TradingCard)`의 은박 버전     |
+| 4  | 프로필 배경(ProfileBackground)        | Steam 프로필에서 사용하는 프로필 배경           |
+| 5  | 트레이딩 카드(TradingCard)             | Steam 트레이딩 카드. 배지 제작에 사용. 은박 아님   |
+| 6  | Steam 보석(SteamGems)              | 부스터 팩 제작에 사용되는 Steam 보석. 보석 더미 포함 |
+| 7  | 판매 아이템(SaleItem)                 | Steam 할인기간동안 획득하는 특별한 아이템         |
+| 8  | 소모품(Consumable)                  | 사용하면 사라지는 특별한 소모 아이템              |
+| 9  | 프로필 수정(ProfileModifier)          | Steam 프로필 모양을 수정할 수 있는 특별한 아이템    |
+| 10 | 스티커(Sticker)                     | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 11 | 채팅방 효과(ChatEffect)               | Steam 채팅에서 사용할 수 있는 특수 아이템        |
+| 12 | 미니 프로필 배경(MiniProfileBackground) | Steam 프로필용 특수 배경                  |
+| 13 | 아바타 액자(AvatarProfileFrame)       | Steam 프로필용 특수 아바타 액자              |
+| 14 | 움직이는 아바타(AnimatedAvatar)         | Steam 프로필용 특수 움직이는 아바타            |
+| 15 | 키보드 스킨(KeyboardSkin)             | Steam Deck용 특수 키보드 스킨             |
+| 16 | 부팅 영상(StartupVideo)              | Steam Deck용 특수 부팅 영상              |
 
-Please note that regardless of the settings above, ASF will only ask for **[Steam community items](https://steamcommunity.com/my/inventory/#753_6)** (`appID` of 753, `contextID` of 6), so all game items, gifts and likewise, are excluded from the trade offer by definition.
+위 설정과 관계없이 ASF는 **[Steam 커뮤니티 아이템](https://steamcommunity.com/my/inventory/#753_6)**(`appID` 753, `contextID` 6)만 요청한다는 점에 유의하세요. 따라서 게임 아이템, 선물 등은 거래 제안 대상에서 원래부터 제외됩니다.
 
-Default ASF setting is based on the most common usage of the bot, with transfering only booster packs, and trading cards (including foils). 여기 정의된 속성값은 당신을 만족시킬수 있도록 어떻게든 행동을 변경할 수 있게 합니다. 위에 정의되지 않은 모든 타입은 `알 수 없음(Unknown)` 타입으로 표시됨을 명심하십시오. Valve가 새로운 Steam 아이템을 내놓았을때 특히 중요한데, 향후 릴리스에서 여기에 추가되기 전까지는 ASF에서 `알 수 없음(Unknown)` 으로 표시될 것입니다. 이것이 당신이 무엇을 하고 있는지를 알고 있고, 만약 Steam 네트워크가 깨져서 모든 아이템을 `알 수 없음(Unknown)`으로 표시한다면 ASF는 전체 보관함을 거래 제안으로 보낼것이라는 점도 이해하고 있지않는 한, 일반적으로 `알 수 없음(Unknown)` 타입을 `TransferableTypes`에 포함시키는 것을 권장하지 않는 이유입니다. 모든 것을 전송하고 싶더라도 `알 수 없음(Unknown)` 타입을 `TransferableTypes`에 포함하지 않는 것을 강력하게 권장합니다.
+ASF의 기본 설정은 봇의 가장 일반적인 사용 방식을 기준으로 하며, 부스터 팩과 (foil 포함) 트레이딩 카드만을 전송 대상으로 합니다. 여기 정의된 속성값은 당신을 만족시킬수 있도록 어떻게든 행동을 변경할 수 있게 합니다. 위에 정의되지 않은 모든 타입은 `알 수 없음(Unknown)` 타입으로 표시됨을 명심하십시오. Valve가 새로운 Steam 아이템을 내놓았을때 특히 중요한데, 향후 릴리스에서 여기에 추가되기 전까지는 ASF에서 `알 수 없음(Unknown)` 으로 표시될 것입니다. 이것이 당신이 무엇을 하고 있는지를 알고 있고, 만약 Steam 네트워크가 깨져서 모든 아이템을 `알 수 없음(Unknown)`으로 표시한다면 ASF는 전체 보관함을 거래 제안으로 보낼것이라는 점도 이해하고 있지않는 한, 일반적으로 `알 수 없음(Unknown)` 타입을 `TransferableTypes`에 포함시키는 것을 권장하지 않는 이유입니다. 모든 것을 전송하고 싶더라도 `알 수 없음(Unknown)` 타입을 `TransferableTypes`에 포함하지 않는 것을 강력하게 권장합니다.
 
 ---
 
 ### `UseLoginKeys`
 
-`bool` 타입으로 기본값은 `true`입니다. This property defines if ASF should use login keys mechanism for this Steam account. Login keys mechanism works very similar to official Steam client's "remember me" option, which makes it possible for ASF to store and use temporary one-time use login key for next logon attempt, effectively skipping a need of providing password, Steam Guard or 2FA code as long as our login key is valid. Login key is stored in `BotName.db` file and updated automatically. This is why you don't need to provide password/SteamGuard/2FA code after logging in successfully with ASF just once.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 해당 Steam 계정에 대해 ASF가 로그인 키(login key) 메커니즘을 사용할지 여부를 정의합니다. 로그인 키 메커니즘은 공식 Steam 클라이언트의 "로그인 정보 저장" 옵션과 매우 유사하게 작동합니다. 이를 통해 ASF는 다음 로그인 시도를 위해 일회용 임시 로그인 키를 저장하고 사용할 수 있으며, 해당 로그인 키가 유효한 동안에는 비밀번호, Steam Guard, 또는 2FA 코드를 입력할 필요가 사실상 없어집니다. 로그인 키는 `BotName.db` 파일에 저장되며 자동으로 업데이트됩니다. 이 때문에 ASF로 한 번만 성공적으로 로그인하면 그 이후에는 비밀번호/SteamGuard/2FA 코드를 다시 입력할 필요가 없습니다.
 
-Login keys are used by default for your convenience, so you don't need to input `SteamPassword`, SteamGuard or 2FA code (when not using **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**) on each login. It's also superior alternative since login key can be used only for a single time and does not reveal your original password in any way. Exactly the same method is being used by your original Steam client, which saves your account name and login key for your next logon attempt, effectively being the same as using `SteamLogin` with `UseLoginKeys` and empty `SteamPassword` in ASF.
+편의를 위해 로그인 키는 기본적으로 사용되며, 이를 통해 로그인할 때마다 `SteamPassword`, SteamGuard, 또는 (**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하지 않는 경우) 2FA 코드를 입력할 필요가 없습니다. 로그인 키는 단 한 번만 사용할 수 있고 원래 비밀번호를 어떤 방식으로도 노출하지 않기 때문에 더 우수한 대안이기도 합니다. 이는 원래 Steam 클라이언트가 사용하는 방식과 정확히 동일합니다. Steam 클라이언트는 다음 로그인 시도를 위해 계정 이름과 로그인 키를 저장하며, 이는 ASF에서 `UseLoginKeys`와 함께 `SteamLogin`을 사용하고 `SteamPassword`를 비워두는 것과 사실상 동일합니다.
 
-However, some people could be concerned even about this little detail, therefore this option is available here for you if you'd like to ensure that ASF won't store any kind of token that would allow resuming previous session after being closed, which will result in full authentication being mandatory on each login attempt. Disabling this option will work exactly the same as not checking "remember me" in official Steam client. Unless you know what you're doing, you should keep it with default value of `true`.
+다만, 이런 사소한 부분까지 우려하는 사용자도 있을 수 있어, 이전 세션 종료 후 재개를 허용하는 어떠한 종류의 토큰도 ASF가 저장하지 않도록 보장하고 싶은 경우를 위해 이 옵션을 제공합니다. 이 경우 로그인을 시도할 때마다 전체 인증 절차가 필수가 됩니다. 이 옵션을 비활성화하면 공식 Steam 클라이언트에서 "로그인 정보 저장"을 체크하지 않은 것과 정확히 동일하게 작동합니다. 정확히 무엇을 하는지 알고 있는 경우가 아니라면, 기본값인 `true`를 그대로 유지해야 합니다.
 
 ---
 
 ### `UserInterfaceMode`
 
-`byte` 타입으로 기본값은 `0`입니다. This property specifies user interface mode that the bot will be announced with after logging in to the Steam network. It might influence how the account is visible e.g. on the Steam chat, if your presence allows that through `OnlineStatus`. Currently you can choose one of below modes:
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 봇이 Steam 네트워크에 로그인한 후 알릴 사용자 인터페이스 모드를 지정합니다. `OnlineStatus`를 통해 접속 상태가 표시되도록 설정되어 있는 경우, 이 설정은 예를 들어 Steam 채팅에서 계정이 어떻게 표시되는지에 영향을 줄 수 있습니다. 현재 아래 모드 중 하나를 선택할 수 있습니다:
 
-| 값   | 이름         | 설명                        |
-| --- | ---------- | ------------------------- |
-| `0` | VGUI       | Default Steam client mode |
-| `1` | Tenfoot    | Big picture mode          |
-| `2` | Mobile     | Steam mobile app          |
-| `3` | Web        | Web browser session       |
-| `5` | MobileChat | Steam mobile chat app     |
+| 값   | 이름         | 설명                |
+| --- | ---------- | ----------------- |
+| `0` | VGUI       | 기본 Steam 클라이언트 모드 |
+| `1` | Tenfoot    | Big Picture 모드    |
+| `2` | Mobile     | Steam 모바일 앱       |
+| `3` | Web        | 웹 브라우저 세션         |
+| `5` | MobileChat | Steam 모바일 채팅 앱    |
 
-The underlying `EUIMode` type that this property is based on includes more available values, however, to the best of our knowledge they have absolutely no effect as of today, therefore they were cut for visibility. Also, you might be interested in checking `GamingDeviceType`, since some additional features are enabled there.
+이 속성이 기반으로 하는 `EUIMode` 타입에는 더 많은 값이 존재하지만, 저희가 아는 한 현재로서는 아무런 효과가 없는 값들이라 가독성을 위해 제외했습니다. 또한, 추가 기능들이 활성화되어 있는 `GamingDeviceType`도 함께 확인해보시는 것을 추천드립니다.
 
 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
 
@@ -951,15 +951,15 @@ The underlying `EUIMode` type that this property is based on includes more avail
 
 ### `WebProxy`
 
-`string` 타입으로 기본값은 `null`입니다. This property defines a web proxy address that will be used for bot-specific internal http-related communication, especially to services such as `api.steampowered.com`, `steamcommunity.com` and `store.steampowered.com`. If not set, ASF will use global `WebProxy` setting specified above instead. Proxying ASF requests could be exceptionally useful for bypassing various kinds of firewalls, especially the great firewall in China.
+`string` 타입으로 기본값은 `null`입니다. 이 속성은 봇별 내부 http 관련 통신, 특히 `api.steampowered.com`, `steamcommunity.com`, `store.steampowered.com`과 같은 서비스에 사용될 웹 프록시 주소를 정의합니다. 설정하지 않으면, ASF는 위에서 지정한 전역 `WebProxy` 설정을 대신 사용합니다. ASF 요청을 프록시로 우회시키는 것은 다양한 종류의 방화벽, 특히 중국의 만리방화벽을 우회하는 데 매우 유용할 수 있습니다.
 
 이 속성값은 아래와 같은 uri 문자열로 정의됩니다.
 
-> A URI string is composed of a scheme (supported: http/https/socks4/socks4a/socks5), a host, and an optional port. 다음은 완전한 uri 문자열의 예시입니다. `"http://contoso.com:8080"`.
+> URI 문자열은 스킴(프로토콜)(지원 형식: http/https/socks4/socks4a/socks5), 호스트, 그리고 선택 사항인 포트로 구성됩니다. 다음은 완전한 uri 문자열의 예시입니다. `"http://contoso.com:8080"`.
 
 프록시가 인증을 필요로 하면, `WebProxyUsername`과 `WebProxyPassword`를 설정해야 합니다. 그럴 필요가 없다면 이 속성값을 설정하는 것만으로 충분합니다.
 
-If you require proxying internal Steam network communication (CMs) as well, then you should ensure to configure **[`SteamProtocols`](#steamprotocols)** bot's property to a value that allows only websocket transport, i.e. a value of `4`, as only websockets are supported for proxying.
+내부 Steam 네트워크 통신(CM)도 프록시로 우회시키고자 한다면, 봇의 **[`SteamProtocols`](#steamprotocols)** 속성을 오직 websocket 전송만 허용하는 값, 즉 `4`로 설정해야 합니다. 프록시로는 websocket만 지원되기 때문입니다.
 
 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
@@ -1001,7 +1001,7 @@ ASF는 꽤 간단한 파일구조를 사용합니다.
 
 ASF를 다른 PC 등 새로운 위치로 옮기려면 `config` 디렉토리 하나만을 이동/복사하는 것으로 충분합니다. 그리고 이것이 "ASF 백업"으로 권장되는 방법입니다. 잘못된 백업 등으로 ASF 내부파일을 오염시킬 위험을 감수하지 않고 프로그램 등 다른 부분은 GitHub에서 항상 다운받을 수 있기 때문입니다.
 
-`log.txt` 파일은 마지막 ASF 실행으로 생성된 로그를 담고 있습니다. 이 파일은 어떠한 민감한 정보도 포함하고 있지 않으며, 이슈나 충돌, 혹은 지난번 ASF 실행에서 무슨일이 있었는지 정보로써도 굉장히 가치가 있습니다. 이슈나 버그가 발생하면 우리는 이 파일을 자주 요청하게 될 것입니다. ASF automatically manages this file for you, but you can further tweak ASF **[logging](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** module if you're advanced user.
+`log.txt` 파일은 마지막 ASF 실행으로 생성된 로그를 담고 있습니다. 이 파일은 어떠한 민감한 정보도 포함하고 있지 않으며, 이슈나 충돌, 혹은 지난번 ASF 실행에서 무슨일이 있었는지 정보로써도 굉장히 가치가 있습니다. 이슈나 버그가 발생하면 우리는 이 파일을 자주 요청하게 될 것입니다. ASF는 이 파일을 자동으로 관리해주지만, 고급 사용자라면 ASF **[로깅](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** 모듈을 추가로 조정할 수 있습니다.
 
 `config` 디렉토리는 ASF와 모든 봇의 환경설정을 담고있는 곳입니다.
 
@@ -1015,9 +1015,9 @@ ASF를 다른 PC 등 새로운 위치로 옮기려면 `config` 디렉토리 하�
 
 `봇이름.db`는 봇 인스턴스의 데이터베이스입니다. 이 파일은 봇 인스턴스와 관련된 로그인 키나 ASF 2단계 인증과 같은 영구 저장소의 중요한 데이터를 저장하는데 사용됩니다. **이 파일을 수정해서는 안됩니다**.
 
-`BotName.keys` is a special file that can be used for importing keys into **[background games redeemer](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**. 이 파일은 필수사항도 아니고 생성되지도 않지만 ASF가 인식은 합니다. 이 파일은 키를 성공적으로 불러온 다음 자동으로 삭제됩니다.
+`BotName.keys`는 **[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**에 키를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 않지만 ASF가 인식은 합니다. 이 파일은 키를 성공적으로 불러온 다음 자동으로 삭제됩니다.
 
-`BotName.maFile` is a special file that can be used for importing **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**. 이 파일은 필수사항도 아니고 생성되지도 안지만 `봇이름`이 ASF 2단계 인증을 사용하지 않는경우 ASF가 인식합니다. 이 파일은 ASF 2단계 인증을 성공적으로 불러온 다음 자동으로 삭제됩니다.
+`BotName.maFile`은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 안지만 `봇이름`이 ASF 2단계 인증을 사용하지 않는경우 ASF가 인식합니다. 이 파일은 ASF 2단계 인증을 성공적으로 불러온 다음 자동으로 삭제됩니다.
 
 ---
 
@@ -1059,31 +1059,31 @@ ASF가 사용하는 타입은 네이티브 C# 타입으로, 아래에 설명되�
 
 ---
 
-`string` - `""`의 빈 문자열과 `null` 값을 포함하는 어떠한 일련의 문자를 받는 문자열 타입입니다. Empty sequence and `null` value are treated the same by ASF, so it's up to your preference which one you want to use (we stick with `null`).
+`string` - `""`의 빈 문자열과 `null` 값을 포함하는 어떠한 일련의 문자를 받는 문자열 타입입니다. 빈 시퀀스와 `null` 값은 ASF에서 동일하게 처리되므로, 둘 중 어느 것을 사용할지는 개인 취향에 달려 있습니다 (저희는 `null`을 사용합니다).
 
 예: `"SteamLogin": null`, `"SteamLogin": ""`, `"SteamLogin": "MyAccountName"`
 
 ---
 
-`Guid?` - Nullable UUID type, in JSON encoded as string. UUID is made out of 32 hexadecimal characters, in range from `0` to `9` and `a` to `f`. ASF accepts variety of valid formats - lowercase, uppercase, with and without dashes. In addition to valid UUID, since this property is nullable, a special value of `null` is accepted to indicate lack of UUID to provide.
+`Guid?` - null을 허용하는(nullable) UUID 타입이며, JSON에서는 문자열로 인코딩됩니다. UUID는 `0`부터 `9`까지, 그리고 `a`부터 `f`까지의 32개 16진수 문자로 구성됩니다. ASF는 소문자, 대문자, 대시(-) 포함 여부 등 다양한 유효 형식을 허용합니다. 유효한 UUID 외에도, 이 속성은 nullable이므로 제공할 UUID가 없음을 나타내는 특수 값인 `null`도 허용됩니다.
 
-Examples: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
-
----
-
-`ImmutableList<valueType>` - Immutable collection (list) of values in given `valueType`. JSON에서는 주어진 `valueType`을 요소로 하는 배열의 형태로 정의됩니다. ASF uses `List` to indicate that given property supports multiple values and that their order might be relevant.
-
-Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
+예시: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"`
 
 ---
 
-`ImmutableHashSet<valueType>` - Immutable collection (set) of unique values in given `valueType`. JSON에서는 주어진 `valueType`을 요소로 하는 배열의 형태로 정의됩니다. ASF uses `HashSet` to indicate that given property makes sense only for unique values and that their order doesn't matter, therefore it'll intentionally ignore any potential duplicates during parsing (if you happened to supply them anyway).
+`ImmutableList<valueType>` - 지정된 `valueType`의 값들로 이루어진 불변(immutable) 컬렉션(리스트)입니다. JSON에서는 주어진 `valueType`을 요소로 하는 배열의 형태로 정의됩니다. ASF는 해당 속성이 여러 값을 지원하며 순서가 의미를 가질 수 있음을 나타내기 위해 `List`를 사용합니다.
+
+`ImmutableList<byte>`의 예시: `"FarmingOrders": [15, 11, 7]`
+
+---
+
+`ImmutableHashSet<valueType>` - 지정된 `valueType`의 고유한(중복되지 않는) 값들로 이루어진 불변(immutable) 컬렉션(집합)입니다. JSON에서는 주어진 `valueType`을 요소로 하는 배열의 형태로 정의됩니다. ASF는 해당 속성이 고유한(중복되지 않는) 값에만 의미가 있으며 순서가 중요하지 않다는 것을 나타내기 위해 `HashSet`을 사용합니다. 따라서 (혹시라도 중복된 값을 입력했다면) 파싱 과정에서 이를 의도적으로 무시합니다.
 
 `ImmutableHashSet<uint>`의 예: `"Blacklist": [267420, 303700, 335590]`
 
 ---
 
-`ImmutableDictionary<keyType, valueType>` - Immutable dictionary (map) that maps a unique key specified in its `keyType`, to value specified in its `valueType`. JSON에서는 키-값 쌍으로 된 오브젝트로 정의됩니다. 이 경우 `keyType`는 심지어 `ulong`같은 타입이더라도 항상 따옴표로 표시함을 명심하십시오. There is also a strict requirement of the key being unique across the map, this time enforced by JSON as well.
+`ImmutableDictionary<keyType, valueType>` - `keyType`으로 지정된 고유 키와 `valueType`으로 지정된 값을 매핑하는 불변 딕셔너리(맵)입니다. JSON에서는 키-값 쌍으로 된 오브젝트로 정의됩니다. 이 경우 `keyType`는 심지어 `ulong`같은 타입이더라도 항상 따옴표로 표시함을 명심하십시오. 맵 전체에서 키가 고유해야 한다는 엄격한 요구 사항이 있으며, 이번에는 JSON에 의해서도 강제됩니다.
 
 `ImmutableDictionary<ulong, byte>`의 예: `"SteamUserPermissions": { "76561198174813138": 3, "76561198174813137": 1 }`
 
@@ -1091,7 +1091,7 @@ Example for `ImmutableList<byte>`: `"FarmingOrders": [15, 11, 7]`
 
 `flags` - 플래그는 여러 다른 속성값을 비트 연산을 통해 하나의 최종값으로 조합합니다. 이렇게 해서 동시에 허용된 여러 다른 값을 가능한 어느 조합이라도 선택할 수 있습니다. 최종값은 모든 활성화된 옵션 값의 합계로 만들어집니다.
 
-For example, given following definition:
+예를 들어, 다음과 같은 정의가 있다고 가정해봅시다:
 
 | 값 | 이름       |
 | - | -------- |
@@ -1100,46 +1100,46 @@ For example, given following definition:
 | 2 | B        |
 | 4 | C        |
 
-There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`), and therefore `8` possible valid combinations overall:
+켜고 끌 수 있는 유효한 플래그는 정확히 3개(`A`, `B`, `C`)이며, 따라서 전체적으로 `8`가지의 유효한 조합이 가능합니다:
 
-| Final value | Enabled flags   |
-| ----------- | --------------- |
-| 0           | `없음(None)`      |
-| 1           | `A`             |
-| 2           | `B`             |
-| 3           | `A` + `B`       |
-| 4           | `C`             |
-| 5           | `A` + `C`       |
-| 6           | `B` + `C`       |
-| 7           | `A` + `B` + `C` |
+| 최종 값 | 활성화된 플래그        |
+| ---- | --------------- |
+| 0    | `없음(None)`      |
+| 1    | `A`             |
+| 2    | `B`             |
+| 3    | `A` + `B`       |
+| 4    | `C`             |
+| 5    | `A` + `C`       |
+| 6    | `B` + `C`       |
+| 7    | `A` + `B` + `C` |
 
-By definition, in order to make the above possible, each standalone flag must therefore be the power of two. This is why additional flag in above example, `D`, would need to carry value of `8` or greater.
+위 내용이 성립하려면, 정의상 각 개별 플래그는 반드시 2의 거듭제곱 값이어야 합니다. 이런 이유로 위 예시에서 추가되는 플래그인 `D`는 `8` 이상의 값을 가져야 합니다.
 
-Usually, graphical tools will do the calculation for you. If you're editing configs manually, you can always use calculator and simply add together underlying values of all the flags you want to enable - like in example above.
+보통 그래픽 도구가 이 계산을 대신 해줍니다. config를 수동으로 편집하는 경우, 위 예시처럼 계산기를 사용해 활성화하려는 모든 플래그의 값을 단순히 더하면 됩니다.
 
-Example: `"SteamProtocols": 7` (which enables flags with value of `1`, `2` and `4`, as explained above)
+예시: `"SteamProtocols": 7` (위에서 설명한 대로 값이 `1`, `2`, `4`인 플래그를 활성화합니다)
 
 ---
 
 ## 호환성 매핑
 
-Due to JavaScript limitations of being unable to properly serialize simple `ulong` fields in JSON when using web-based ConfigGenerator, `ulong` fields will be rendered as strings with `s_` prefix in the resulting config. This includes for example `"SteamOwnerID": 76561198006963719` that will be written by our ConfigGenerator as `"s_SteamOwnerID": "76561198006963719"`. ASF는 이 문자열 매핑을 자동으로 처리할 수 있는 적절한 논리구조를 가지고 있으며, 환경설정의 `s_` 항목은 실제로 유효하고 정확하게 생성된 것입니다. 만약 환경설정을 스스로 생성한다면, 가능하면 원래의 `ulong` 항목을 사용하기를 권장하지만 그럴수 없다면 이름에 `s_` 접두사를 붙여서 문자열로 인코딩하는 방식을 사용할 수도 있습니다. 이 자바 스크립트 한계가 해결되기를 바랍니다.
+웹 기반 ConfigGenerator 사용 시 JavaScript가 단순 `ulong` 필드를 JSON으로 제대로 직렬화하지 못하는 한계로 인해, `ulong` 필드는 결과 config에서 `s_` 접두사가 붙은 문자열로 표시됩니다. 예를 들어 `"SteamOwnerID": 76561198006963719`는 저희 ConfigGenerator에 의해 `"s_SteamOwnerID": "76561198006963719"`로 작성됩니다. ASF는 이 문자열 매핑을 자동으로 처리할 수 있는 적절한 논리구조를 가지고 있으며, 환경설정의 `s_` 항목은 실제로 유효하고 정확하게 생성된 것입니다. 만약 환경설정을 스스로 생성한다면, 가능하면 원래의 `ulong` 항목을 사용하기를 권장하지만 그럴수 없다면 이름에 `s_` 접두사를 붙여서 문자열로 인코딩하는 방식을 사용할 수도 있습니다. 이 자바 스크립트 한계가 해결되기를 바랍니다.
 
 ---
 
 ## 환경설정 호환성
 
-It's top priority for ASF to remain compatible with older configs. As you should already know, missing config properties are treated the same as they would be defined with their **default values**. 따라서 새 환경설정 속성값이 ASF 새버전에 도입되면, 당신의 모든 환경설정은 새 버전과 **호환됩니다**. ASF는 새로운 환경설정 속성값을 **기본값**으로 정의된 것으로 처리합니다. 언제나 필요에 따라 환경설정 속성값을 추가하고, 제거하고, 변경할 수 있습니다.
+기존 config와의 호환성을 유지하는 것은 ASF의 최우선 과제입니다. 이미 알고 계시겠지만, config에 없는 속성은 **기본값**으로 정의된 것과 동일하게 처리됩니다. 따라서 새 환경설정 속성값이 ASF 새버전에 도입되면, 당신의 모든 환경설정은 새 버전과 **호환됩니다**. ASF는 새로운 환경설정 속성값을 **기본값**으로 정의된 것으로 처리합니다. 언제나 필요에 따라 환경설정 속성값을 추가하고, 제거하고, 변경할 수 있습니다.
 
 정의된 환경설정 속성값을 변경하기를 원하는 것으로만 제한하는 것을 권장합니다. 이렇게 해서 자동으로 다른 모든 속성값을 기본값으로 상속받을 수 있고, 환경설정을 깨끗하게 유지하고 당신이 스스로 명시적으로 설정하고 싶지 않은 속성값을 우리가 기본값으로 변경하길 원하는 경우에 호환성을 증가시킬 수 있습니다(예: `WebLimiterDelay`).
 
-Due to above, ASF will automatically migrate/optimize your configs by reformatting them and removing fields that hold default value. You can disable this behaviour with `--no-config-migrate` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you're providing read-only config files and you don't want ASF to modify them.
+이로 인해 ASF는 config를 다시 포맷하고 기본값을 가진 필드를 제거함으로써 자동으로 마이그레이션/최적화합니다. 특정한 이유가 있는 경우, 예를 들어 읽기 전용 config 파일을 사용 중이라 ASF가 이를 수정하지 않기를 원하는 경우, `--no-config-migrate` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**로 이 동작을 비활성화할 수 있습니다.
 
 ---
 
 ## 자동 재시작
 
-ASF is aware of configs being modified "on-the-fly" - thanks to that, ASF will automatically:
+ASF는 config가 "실시간으로(on-the-fly)" 수정되는 것을 감지할 수 있으며, 이 덕분에 ASF는 자동으로 다음을 수행합니다:
 - 새로운 봇 환경설정을 만드는 경우 그 봇 인스턴스의 생성 및 시작(필요한 경우)
 - 예전 봇 환경설정을 삭제하는 경우 그 봇 인스턴스의 중지(필요한 경우) 및 제거
 - 봇 환경설정을 수정하는 경우 그 봇 인스턴스의 중지 및 시작(필요한 경우)
@@ -1147,6 +1147,6 @@ ASF is aware of configs being modified "on-the-fly" - thanks to that, ASF will a
 
 위의 모든 것은 투명하고 프로그램의 재시작이나 다른 영향이 없는 봇 인스턴스의 중지 없이 자동으로 수행됩니다.
 
-In addition to that, ASF will also restart itself (if `AutoRestart` permits) if you modify core ASF `ASF.json` config. Likewise, program will quit if you delete or rename it.
+또한, ASF의 핵심 config인 `ASF.json`을 수정하면 (`AutoRestart`가 허용하는 경우) ASF가 자동으로 재시작됩니다. 마찬가지로, 파일을 삭제하거나 이름을 변경하면 프로그램이 종료됩니다.
 
-You can disable this behaviour with `--no-config-watch` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** if you have a specific reason, for example you don't want from ASF to react to file changes in `config` folder.
+특정한 이유가 있는 경우, 예를 들어 `config` 폴더 내 파일 변경에 ASF가 반응하지 않기를 원하는 경우, `--no-config-watch` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**로 이 동작을 비활성화할 수 있습니다.
