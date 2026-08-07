@@ -1,85 +1,85 @@
 # 성능
 
-The primary objective of ASF is to farm as effectively as possible, based on two types of data it can operate on - small set of user-provided data that is impossible for ASF to guess/check on its own, and larger set of data which can be automatically checked by ASF.
+ASF의 주된 목표는 가능한 한 효율적으로 파밍하는 것이며, 이는 두 종류의 데이터를 기반으로 동작합니다 - ASF가 스스로 추측하거나 확인할 수 없는 소량의 사용자 제공 데이터, 그리고 ASF가 자동으로 확인할 수 있는 더 많은 양의 데이터입니다.
 
-In automatic mode, ASF does not allow you to choose the games that should be farmed, neither allows you to change cards farming algorithm. **ASF knows better than you what it should do and what decisions it should make in order to farm as fast as possible**. Your objective is to set config properties properly, as ASF can't guess them on its own, everything else is covered.
-
----
-
-Some time ago Valve changed the algorithm for card drops. From that point onwards, we can categorize steam accounts by two categories: those **with** card drops restricted, and those **without**. The only difference between those two types is the fact that accounts with restricted card drops can't get any card from given game until they play given game for at least `X` hours. It seems that older accounts that never asked for refund have **unrestricted card drops**, while new accounts and those who did ask for refund have **restricted card drops**. 하지만 이것은 단지 이론일 뿐이고 규칙으로 받아들여서는 안됩니다. That's why there is **no obvious answer**, and ASF relies on **you** telling it which case is appropriate for your account.
+자동 모드에서는 파밍할 게임을 직접 선택하거나, 카드 파밍 알고리즘을 변경할 수 없습니다. **ASF는 가능한 한 빠르게 파밍하기 위해 무엇을 해야 하는지, 어떤 결정을 내려야 하는지 여러분보다 더 잘 알고 있습니다**. 여러분의 역할은 설정 속성을 올바르게 지정하는 것입니다. ASF가 스스로 추측할 수 없는 부분은 이것뿐이며, 나머지는 모두 ASF가 처리합니다.
 
 ---
 
-ASF currently includes two farming algorithms:
-
-**`Simple`** algorithm works best for accounts that have unrestricted card drops. This is primary algorithm used by ASF. Bot finds games to farm, and farms them one-by-one until all cards are dropped. This is because card drops rate when farming more than one game is close to zero and totally ineffective.
-
-**`Complex`** is new algorithm that has been implemented to help restricted accounts to maximize their profits as well. ASF will firstly use standard **`Simple`** algorithm on all games that passed `HoursUntilCardDrops` hours of playtime, then, if no games with >= `HoursUntilCardDrops` hours are left, it will farm all games (up to `32` limit) with < `HoursUntilCardDrops` hours left simultaneously, until any of them hits `HoursUntilCardDrops` hours mark, then ASF will continue the loop from beginning (use **`Simple`** on that game, return to simultaneous on < `HoursUntilCardDrops` and so on). We can use multiple games farming in this case for bumping hours of the games we need to farm to appropriate value firstly. Keep in mind that during farming hours, ASF **does not** farm cards, so it also won't check for any card drops during that period (for reasons stated above).
-
-Currently, ASF chooses cards farming algorithm based purely on `HoursUntilCardDrops` config property (which is  set by **you**). If `HoursUntilCardDrops` is set to `0`, **`Simple`** algorithm will be used, otherwise, **`Complex`** algorithm will be used instead - configured to bump playtime in all games to given amount of hours before farming them for card drops.
+얼마 전 Valve가 카드 드롭 알고리즘을 변경했습니다. 그 이후로, Steam 계정을 카드 드롭이 제한**된(with)** 계정과 제한**되지 않은(without)** 계정, 두 가지 유형으로 분류할 수 있게 되었습니다. 이 두 유형의 유일한 차이는, 카드 드롭이 제한된 계정은 해당 게임을 최소 `X`시간 플레이하기 전까지는 그 게임에서 카드를 전혀 받을 수 없다는 점입니다. 환불을 요청한 적이 없는 오래된 계정은 **제한되지 않은 카드 드롭**을 갖는 것으로 보이는 반면, 새 계정이나 환불을 요청한 적이 있는 계정은 **제한된 카드 드롭**을 갖는 것으로 보입니다. 하지만 이것은 단지 이론일 뿐이고 규칙으로 받아들여서는 안됩니다. 그렇기 때문에 **명확한 답이 없으며**, ASF는 여러분의 계정에 어느 쪽이 해당하는지 **사용자가** 알려주는 것에 의존합니다.
 
 ---
 
-### **There is no obvious answer which algorithm is better for you**.
+ASF는 현재 두 가지 파밍 알고리즘을 포함하고 있습니다:
 
-This is one of the reasons why you do not choose cards farming algorithm, instead, you tell ASF if account has restricted drops or not. If account has non-restricted drops, **`Simple`** algorithm will **work better** on that account, as we won't be wasting time on bringing all games to `X` hours - cards drop ratio is close to 0% when farming multiple games. On the other hand, if your account has card drops restricted, **`Complex`** algorithm will be better for you, as there's no point in farming solo if game didn't reach `HoursUntilCardDrops` hours yet - so we'll farm **playtime** first, **then** cards in solo mode.
+**`단순(Simple)`** 알고리즘은 카드 드롭이 제한되지 않은 계정에 가장 적합합니다. 이는 ASF가 사용하는 기본 알고리즘입니다. 봇이 파밍할 게임을 찾은 뒤, 모든 카드가 드롭될 때까지 한 게임씩 순서대로 파밍합니다. 이는 여러 게임을 동시에 파밍할 경우 카드 드롭률이 거의 0에 가까워져 완전히 비효율적이기 때문입니다.
 
-Don't blindly set `HoursUntilCardDrops` only because somebody told you to - do tests, compare results, and based on data you get, decide which option should be better for you. If you put some minimal effort into that, you'll ensure that ASF is working with maximum possible efficiency for your account, which is probably what you want, considering that you're reading this wiki page right now. If there was a solution that works for everybody, you'd not be given a choice - ASF would decide itself.
+**`복합(Complex)`** 알고리즘은 제한된 계정도 최대한 수익을 낼 수 있도록 돕기 위해 새로 도입된 알고리즘입니다. ASF는 먼저 `HoursUntilCardDrops` 시간을 이미 넘긴 모든 게임에 대해 표준 **`단순(Simple)`** 알고리즘을 사용합니다. 그런 다음, >= `HoursUntilCardDrops` 시간을 넘긴 게임이 더 이상 없다면, < `HoursUntilCardDrops` 시간이 남은 모든 게임을(최대 `32`개 한도까지) 동시에 파밍하다가, 그중 하나가 `HoursUntilCardDrops` 시간에 도달하면, ASF는 다시 처음부터 루프를 이어갑니다(해당 게임에는 **`단순(Simple)`**을 적용하고, < `HoursUntilCardDrops`인 게임들은 계속 동시 파밍하는 식으로 반복합니다). 이 경우 여러 게임을 동시에 파밍함으로써, 파밍해야 할 게임들의 플레이 시간을 적절한 값까지 먼저 끌어올릴 수 있습니다. 이렇게 시간을 끌어올리는 동안에는 ASF가 카드를 **파밍하지 않으므로**, 그 기간 동안에는 카드 드롭 여부도 확인하지 않는다는 점을 유념하세요(위에서 설명한 이유 때문입니다).
 
----
-
-### What is the best way to find out if your account is restricted?
-
-Make sure you have some games with **no playtime recorded** to farm, preferably 5+, and run ASF with `HoursUntilCardDrops` of `0`. It would be a good idea if you didn't play anything during farming period for more accurate results (best to run ASF during the night). Let ASF farm those 5 games, and after that check out the log for results.
-
-ASF clearly states when a card for given game was dropped. You're interested in fastest card drop achieved by ASF. For example, if your account is unrestricted then a first card drop should happen after around 30 minutes since you started farming. If you notice **at least one** game that did drop card in those initial 30 minutes, then this is an indicator that your account is **not** restricted and should use `HoursUntilCardDrops` of `0`.
-
-On the other hand, if you notice that **every** game is taking at least `X` amount of hours before it drops its first card, then this is an indicator to you what you should set `HoursUntilCardDrops` to. Majority (if not all) of restricted users require at least `3` hours of playtime for cards to drop, and this is also the default value for `HoursUntilCardDrops` setting.
-
-Remember that games can have different drop rate, this is why you should test if your theory is right with **at least** 3 games, preferably 5+ to ensure that you're not running into false results by a coincidence. A card drop of one game in less than an hour is a confirmation that your account **is not** restricted and can use `HoursUntilCardDrops` of `0`, but for confirming that your account **is** restricted, you need at least several games that are not dropping cards until you hit a fixed mark.
-
-It's important to note that in the past `HoursUntilCardDrops` was only `0` or `2`, and this is why ASF had a single `CardDropsRestricted` property that allowed to switch between those two values. With recent changes we noticed that not only majority of users require `3` hours in place of previous `2` now, but also that `HoursUntilCardDrops` is now dynamic and can hit any value on per-account basis.
-
-In the end, of course, decision is up to you.
-
-And to make it even worse - I experienced cases when people switched from restricted to unrestricted state and vice versa - either because of Steam bug (oh yeah, we have many of those), or because of some logic adjustments by Valve. So even if you confirmed that your account is restricted (or not), do not believe that it'll stay like that - in order to switch from unrestricted to restricted it's enough to ask for a refund. If you feel like previously set value is no longer appropriate, you can always do a re-test and update it accordingly.
+현재 ASF는 순전히 `HoursUntilCardDrops` 설정 속성(**사용자가** 설정하는 값)만을 기준으로 카드 파밍 알고리즘을 선택합니다. `HoursUntilCardDrops`가 `0`으로 설정되어 있으면 **`단순(Simple)`** 알고리즘이 사용되고, 그렇지 않으면 **`복합(Complex)`** 알고리즘이 대신 사용됩니다 - 이 경우 카드를 드롭하기 전에 모든 게임의 플레이 시간을 지정된 시간만큼 먼저 끌어올리도록 구성됩니다.
 
 ---
 
-By default, ASF assumes that `HoursUntilCardDrops` is `3`, as the negative effect of setting this to `3` when it should be less is smaller than done the other way. This is because, in the worst possible case, we'll waste `3` hours of farming per `32` games, compared to wasting `3` hours of farming per every single game if `HoursUntilCardDrops` was set to `0` by default. However, you should still tune this variable to match your account for maximum efficiency, as this is only a blind guess based on potential drawbacks and majority of users (so we're trying to choose "lesser evil" by default).
+### **어떤 알고리즘이 더 나은지에 대한 명확한 답은 없습니다**.
 
-At the moment two above algorithms are enough for all currently possible account scenarios, in order to farm as effectively as possible, therefore it's not planned to add any other ones.
+이것이 바로 여러분이 카드 파밍 알고리즘을 직접 선택하는 대신, 계정의 드롭 제한 여부를 ASF에게 알려주는 이유 중 하나입니다. 계정에 제한이 없다면(non-restricted), **`단순(Simple)`** 알고리즘이 해당 계정에서 **더 잘 작동합니다**. 여러 게임을 파밍할 때 카드 드롭률이 거의 0%에 가까워지므로, 모든 게임을 `X`시간까지 끌어올리는 데 시간을 낭비하지 않아도 되기 때문입니다. 반면 계정에 카드 드롭 제한이 있다면, **`복합(Complex)`** 알고리즘이 더 나을 것입니다. 게임이 아직 `HoursUntilCardDrops` 시간에 도달하지 않았다면 혼자 파밍하는 것은 의미가 없기 때문입니다 - 따라서 먼저 **플레이 시간**을 채운 **다음** 솔로 모드로 카드를 파밍합니다.
 
-It's nice to note that ASF also includes manual farming mode that can be activated by `play` command. You can read more about it in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**.
+누군가 그렇게 하라고 했다고 해서 무작정 `HoursUntilCardDrops`를 설정하지 마세요 - 직접 테스트하고, 결과를 비교한 뒤, 얻은 데이터를 근거로 여러분에게 더 나은 옵션을 결정하세요. 최소한의 노력만 들이면, 여러분의 계정에 대해 ASF가 최대한의 효율로 동작하도록 보장할 수 있습니다. 지금 이 위키 문서를 읽고 계신다는 것 자체가 아마 이를 원하신다는 뜻일 겁니다. 만약 모두에게 통하는 하나의 정답이 있었다면, 애초에 선택권 자체가 주어지지 않았을 것입니다 - ASF가 알아서 결정했을 테니까요.
 
 ---
 
-## Steam glitches
+### 여러분의 계정이 제한되어 있는지 알아내는 가장 좋은 방법은 무엇일까요?
 
-Cards drop algorithm does not always work the way it should, and it's entirely possible for various Steam glitches to happen, such as cards being dropped on restricted accounts, cards being dropped on closing/switching the game, cards not dropping at all when game is being played, and likewise.
+**플레이 기록이 없는** 게임을 몇 개(가급적 5개 이상) 준비해서, `HoursUntilCardDrops`를 `0`으로 설정한 채로 ASF를 실행하세요. 더 정확한 결과를 위해서는 파밍 기간 동안 아무것도 플레이하지 않는 것이 좋습니다(가급적 야간에 ASF를 실행하는 것이 좋습니다). ASF가 해당 5개 게임을 파밍하도록 두고, 이후 로그에서 결과를 확인하세요.
 
-This section is mainly for people that are wondering why ASF doesn't do **X**, such as rapidly switching games to farm cards faster.
+특정 게임에서 카드가 드롭되면 ASF는 이를 명확하게 표시합니다. 여기서 확인해야 할 것은 ASF가 가장 빠르게 드롭시킨 카드입니다. 예를 들어, 계정에 제한이 없다면 파밍을 시작한 지 약 30분 이내에 첫 카드 드롭이 발생해야 합니다. 초기 30분 이내에 카드를 드롭한 게임이 **하나라도** 있다면, 이는 여러분의 계정이 제한되어 있**지 않다는** 신호이며, `HoursUntilCardDrops`를 `0`으로 설정해야 합니다.
 
-What is a **Steam glitch** - a specific action triggering **undefined** behaviour, which is **not intended, undocumented, and considered as a logic flaw**. It's **unreliable by definition**, which means that it can't be reproduced reliably with clean testing environment, and therefore, coded without resorting to hacks that are supposed to guess when glitch is happening and how to fight with it / abuse it. Typically it's temporary until developers fix the logic flaw, although some misc glitches can go unnoticed for a very long period of time.
+반대로, **모든** 게임이 첫 카드를 드롭하기까지 최소 `X`시간이 걸린다면, 이는 `HoursUntilCardDrops`를 어떤 값으로 설정해야 하는지에 대한 신호입니다. 제한된 사용자의 대다수(전부는 아니지만)는 카드가 드롭되기까지 최소 `3`시간의 플레이 시간을 필요로 하며, 이것이 `HoursUntilCardDrops` 설정의 기본값이기도 합니다.
 
-A good example of what is considered as a **Steam glitch** is not that uncommon situation of dropping a card when game is being closed, which can be abused to some degree with idle master's game skip function.
+게임마다 드롭률이 다를 수 있다는 점을 기억하세요. 그렇기 때문에 우연히 잘못된 결과가 나오지 않도록, **최소** 3개, 가급적 5개 이상의 게임으로 여러분의 가설을 테스트해봐야 합니다. 한 게임에서 1시간 이내에 카드가 드롭되면, 이는 여러분의 계정이 제한되지** 않았음을** 확인해주는 것이며 `HoursUntilCardDrops`를 `0`으로 사용할 수 있습니다. 하지만 계정이 제한되어 **있다는** 것을 확인하려면, 정해진 기준 시간에 도달할 때까지 카드가 드롭되지 않는 게임이 여러 개 있어야 합니다.
 
-- **Undefined behaviour** - you can't say if there will be 0 or 1 cards being dropped when you trigger the glitch.
-- **Not intended** - based on past experience and behaviour of Steam network that doesn't result in same behaviour when sending a single request.
-- **Undocumented** - it's clearly documented on Steam website how cards are being obtained, and **in every single place** it's clearly stated that it's obtained through **playing**, NOT closing games, getting achievements, games switching or launching 32 games concurrently.
-- **Considered as a logic flaw** - closing game(s) or switching them should have no outcome on cards being dropped which are clearly stated to be obtained through **gaining playtime**.
-- **Unreliable by definition, can't be reproduced reliably** - it doesn't work for everybody, and even if it did work for you once, it could no longer work for the second time.
+과거에는 `HoursUntilCardDrops`가 오직 `0` 또는 `2`만 가능했으며, 이 때문에 ASF에는 이 두 값을 전환할 수 있는 단일 `CardDropsRestricted` 속성이 있었다는 점도 참고하시기 바랍니다. 최근 변경으로, 대다수 사용자가 기존의 `2`시간이 아닌 `3`시간을 필요로 한다는 것이 확인되었을 뿐만 아니라, `HoursUntilCardDrops`도 이제 동적으로 계정별로 어떤 값이든 가질 수 있게 되었습니다.
 
-Now once we realized what Steam glitch is, and the fact that cards being dropped when game gets closed **is** one, we can move on to the second point - **ASF is not abusing Steam network in any way by definition, and it's doing its best to comply with Steam ToS, its protocols and what is generally accepted**. Spamming Steam network with constant game opening/closing requests can be considered a **[DoS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)** and **directly violates [Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**.
+결국, 결정은 여러분의 몫입니다.
 
-> As a Steam subscriber you agree to abide by the following conduct rules.
+게다가 상황을 더 복잡하게 만드는 것은, 사용자들이 제한 상태에서 비제한 상태로, 혹은 그 반대로 바뀌는 경우를 실제로 목격했다는 점입니다 - Steam 버그 때문이거나(네, 이런 버그가 꽤 있습니다), Valve의 로직 조정 때문일 수도 있습니다. 따라서 계정이 제한되어 있는지(또는 아닌지) 확인했다 하더라도, 그 상태가 계속 유지될 것이라고 믿지 마세요 - 제한 상태에서 비제한 상태로 바뀌려면 환불만 요청하면 충분합니다. 이전에 설정한 값이 더 이상 적절하지 않다고 느껴진다면, 언제든 다시 테스트하여 그에 맞게 업데이트할 수 있습니다.
+
+---
+
+기본적으로 ASF는 `HoursUntilCardDrops`를 `3`으로 가정합니다. 이 값을 `3`보다 낮게 설정했을 때 발생하는 부정적 영향이, 반대 방향으로 설정했을 때보다 더 크기 때문입니다. 이는 최악의 경우, `HoursUntilCardDrops`를 기본값 `0`으로 설정했을 때 매 게임마다 `3`시간의 파밍 시간을 낭비하는 것보다, `32`개 게임당 `3`시간의 파밍 시간을 낭비하는 쪽이 낫기 때문입니다. 다만 이는 잠재적인 단점과 대다수 사용자를 기준으로 한 추측에 불과하므로(즉 기본적으로 "차악"을 선택하려는 것이므로), 최대 효율을 위해서는 여러분의 계정에 맞게 이 값을 직접 조정하는 것이 좋습니다.
+
+현재로서는 위의 두 가지 알고리즘만으로도 가능한 모든 계정 시나리오를 최대한 효율적으로 파밍하는 데 충분하므로, 추가 알고리즘을 도입할 계획은 없습니다.
+
+참고로, ASF에는 `play` 명령어로 활성화할 수 있는 수동 파밍 모드도 포함되어 있습니다. 이에 대해서는 **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**에서 더 자세히 알아볼 수 있습니다.
+
+---
+
+## Steam 글리치
+
+카드 드롭 알고리즘이 항상 의도대로 동작하는 것은 아니며, 제한된 계정에서 카드가 드롭되거나, 게임을 종료/전환하는 순간 카드가 드롭되거나, 게임을 플레이 중인데도 카드가 전혀 드롭되지 않는 등 다양한 Steam 글리치가 발생할 가능성은 충분히 있습니다.
+
+이 섹션은 주로 "ASF는 왜 **X**를 하지 않는가"(예: 카드를 더 빨리 파밍하기 위해 게임을 빠르게 전환하는 것 등)를 궁금해하시는 분들을 위한 것입니다.
+
+**Steam 글리치**란 무엇일까요 - 이는 **의도되지 않았고, 문서화되지 않았으며, 로직 결함으로 간주되는**, **정의되지 않은** 동작을 유발하는 특정 행위입니다. 이는 정의상 **신뢰할 수 없으며**, 이는 깨끗한 테스트 환경에서 안정적으로 재현될 수 없다는 뜻이고, 따라서 글리치가 언제 발생하는지, 그리고 이를 어떻게 대응하거나 악용할지를 추측하는 편법(hack)에 의존하지 않고는 코드로 구현할 수 없습니다. 일반적으로는 개발자가 로직 결함을 수정할 때까지 일시적으로만 존재하지만, 일부 자잘한 글리치는 매우 오랫동안 발견되지 않은 채 남아있을 수도 있습니다.
+
+**Steam 글리치**로 간주되는 좋은 예시는, 게임을 종료할 때 카드가 드롭되는 그리 드물지 않은 상황입니다. 이는 idle master의 게임 스킵 기능을 이용해 어느 정도 악용될 수 있습니다.
+
+- **정의되지 않은 동작** - 이 글리치를 유발했을 때 카드가 0장 드롭될지 1장 드롭될지 알 수 없습니다.
+- **의도되지 않음** - 동일한 요청을 보내더라도 매번 같은 동작으로 이어지지 않는, Steam 네트워크의 과거 경험과 동작 방식을 근거로 판단한 것입니다.
+- **문서화되지 않음** - Steam 웹사이트에는 카드를 얻는 방법이 명확히 문서화되어 있으며, **어디를 봐도** 카드는 **플레이**를 통해서만 얻을 수 있고, 게임 종료, 업적 달성, 게임 전환, 32개 게임 동시 실행 등을 통해서는 얻을 수 없다고 명확히 명시되어 있습니다.
+- **로직 결함으로 간주됨** - 게임을 종료하거나 전환하는 행위는, 명확히 **플레이 시간 누적**을 통해서만 얻도록 명시된 카드 드롭에 아무런 영향을 미치지 않아야 합니다.
+- **정의상 신뢰할 수 없으며, 안정적으로 재현될 수 없음** - 모든 사람에게 동일하게 작동하지 않으며, 설령 한 번은 성공했다 하더라도 두 번째에는 더 이상 작동하지 않을 수 있습니다.
+
+이제 Steam 글리치가 무엇인지, 그리고 게임을 종료**할 때** 카드가 드롭되는 현상도 그 중 하나라는 사실을 이해했으니, 두 번째 요점으로 넘어가겠습니다 - **ASF는 정의상 그 어떤 방식으로도 Steam 네트워크를 악용하지 않으며, Steam 이용약관(ToS), 프로토콜, 그리고 일반적으로 통용되는 규범을 준수하기 위해 최선을 다하고 있습니다**. 게임 열기/닫기 요청을 끊임없이 반복해 Steam 네트워크에 스팸을 보내는 행위는 **[DoS 공격](https://en.wikipedia.org/wiki/Denial-of-service_attack)**으로 간주될 수 있으며, **[Steam Online Conduct](https://store.steampowered.com/online_conduct/?l=english)**를 직접적으로 위반합니다.
+
+> Steam 구독자로서 여러분은 다음의 행위 규범을 준수하는 데 동의합니다.
 > 
-> You will not:
+> 다음 행위를 해서는 안 됩니다:
 > 
-> Institute attacks upon a Steam server or otherwise disrupt Steam.
+> Steam 서버에 대한 공격을 시도하거나 그 외 방식으로 Steam 서비스를 방해하는 행위.
 
-It doesn't matter whether you're able to trigger Steam glitch with other programs (such as IM), and it also doesn't matter if you agree with us and consider such behaviour as DoS attack, or not - it's up to Valve to judge this, but if we consider it as exploiting/abusing non-intended behaviour through excessive Steam network requests, then you can be pretty sure that Valve will have similar view on this.
+(IM 등) 다른 프로그램으로 Steam 글리치를 유발할 수 있는지, 그리고 여러분이 이를 DoS 공격으로 간주하는 저희 의견에 동의하는지 여부는 중요하지 않습니다 - 이를 판단하는 것은 Valve의 몫입니다. 다만 과도한 Steam 네트워크 요청을 통해 의도되지 않은 동작을 악용/남용하는 것으로 간주한다면, Valve도 이와 비슷한 견해를 가질 것이라고 충분히 예상할 수 있습니다.
 
-ASF is **never** going to take advantage of Steam exploits, abuses, hacks or any other activity that we see as **illegal or unwanted** according to Steam ToS, Steam Online Conduct or any other trusted source that could indicate that ASF activity is unwanted by Steam network, as stated in **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** section.
+ASF는 Steam ToS, Steam Online Conduct, 혹은 ASF의 활동이 Steam 네트워크에서 원치 않는 행위로 간주될 수 있음을 나타내는 그 밖의 신뢰할 수 있는 출처에 따라, 저희가 **불법적이거나 원치 않는** 행위로 간주하는 Steam 익스플로잇, 남용, 해킹, 그 밖의 어떤 활동도 **절대** 이용하지 않을 것입니다. 이는 **[contributing](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)** 섹션에서도 명시하고 있습니다.
 
-If you want at all cost to risk your Steam account for farming a few cent cards faster than usual, then sadly ASF will never offer something like this in automatic mode, although you still have `play` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** that can be used as a tool for doing whatever you want in terms of Steam network interaction. We do not recommend taking advantage of Steam glitches and exploiting them for your own gain - not only with ASF, but with any other tool as well. In the end however, it's your account, and your choice what you want to do with it - just keep in mind that we warned you.
+몇 센트 어치 카드를 평소보다 조금 더 빨리 파밍하기 위해 무슨 수를 써서라도 Steam 계정을 위험에 빠뜨리고 싶으시다면, 안타깝지만 ASF는 자동 모드에서 그런 기능을 절대 제공하지 않을 것입니다. 다만 Steam 네트워크와의 상호작용과 관련해 원하는 작업을 수행하는 도구로 사용할 수 있는 `play` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**는 여전히 사용하실 수 있습니다. 저희는 Steam 글리치를 여러분의 이익을 위해 악용하는 것을 권장하지 않습니다 - ASF뿐만 아니라 다른 어떤 도구를 사용하더라도 마찬가지입니다. 다만 결국 그것은 여러분의 계정이며, 이를 어떻게 사용할지는 여러분의 선택입니다 - 다만 저희가 미리 경고했다는 점만 기억해 주세요.

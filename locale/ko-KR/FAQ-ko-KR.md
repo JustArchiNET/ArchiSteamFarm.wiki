@@ -120,41 +120,41 @@ ASF의 모든 요구사항이 충족되면(혹은 충족될 경우), 공식 안�
 
 두 프로그램의 유일한 공통점은 카드 드롭을 받기 위해 Steam 게임을 파밍한다는 일반적인 목적뿐입니다. 실제 파밍 방식, 프로그램 구조, 기능, 호환성, 사용된 알고리즘, 특히 소스 코드 자체를 포함한 그 외 모든 것은 완전히 다르며, 두 프로그램은 핵심 기반조차 서로 공통점이 전혀 없습니다 - IM은 .NET Framework에서 실행되고, ASF는 .NET (Core)에서 실행됩니다. ASF는 단순한 코드 수정으로는 해결할 수 없었던 IM의 문제들을 해결하기 위해 만들어졌습니다 - 이 때문에 ASF는 IM의 코드 한 줄, 심지어 일반적인 아이디어조차 사용하지 않고 처음부터 새로 작성되었습니다. 그 코드와 아이디어들은 애초에 근본적으로 결함이 있었기 때문입니다. IM과 ASF는 Windows와 Linux 같은 관계입니다 - 둘 다 운영체제이고 PC에 설치할 수 있지만, 비슷한 목적을 수행한다는 것 외에는 서로 거의 공통점이 없습니다.
 
-이런 이유로 IM에 대한 기대치를 기준으로 ASF를 IM과 비교해서는 안 됩니다. You should treat ASF and IM as entirely independent programs with their own exclusive sets of features. Some of them indeed overlap and you can find a particular feature in both of them, but very rarely, as ASF is serving its purpose with entirely different approach compared to IM.
+이런 이유로 IM에 대한 기대치를 기준으로 ASF를 IM과 비교해서는 안 됩니다. ASF와 IM은 각각 고유한 기능 집합을 가진 완전히 독립적인 프로그램으로 취급해야 합니다. 일부 기능은 실제로 겹치며 두 프로그램에서 동일한 기능을 찾을 수도 있지만, ASF는 IM과 완전히 다른 접근 방식으로 목적을 수행하기 때문에 이런 경우는 매우 드뭅니다.
 
 ---
 
-### Is it worth it to use ASF, if I'm currently using Idle Master and it works fine for me?
+### 현재 Idle Master를 사용하고 있고 문제없이 잘 작동한다면, ASF를 사용할 가치가 있을까요?
 
-**예**. ASF is much more reliable and includes many built-in functions that are **crucial** regardless of the way how you farm, that IM simply doesn't offer.
+**예**. ASF는 훨씬 더 안정적이며, 파밍 방식과 관계없이 **필수적인** 다양한 내장 기능을 제공하는데, 이는 IM에는 아예 존재하지 않는 기능들입니다.
 
-ASF has proper logic for **unreleased games** - IM will attempt to farm games that have cards added already, even if they weren't released yet. Of course, it's not possible to farm those games until release date, so your farming process will be stuck. This will require you to either add it to the blacklist, wait for release, or skip manually. Neither of those solutions is good, and all of them require your attention - ASF automatically skips farming of unreleased games (temporarily), and returns back to them later when they are, completely avoiding the problem and dealing with it efficiently.
+ASF는 **아직 출시되지 않은 게임**에 대한 적절한 처리 로직을 갖추고 있습니다 - 반면 IM은 카드가 이미 등록되어 있다면 아직 출시되지 않은 게임이라도 파밍을 시도합니다. 물론 출시일이 되기 전까지는 해당 게임을 파밍할 수 없으므로, 파밍 프로세스가 멈춰버리게 됩니다. 이 경우 해당 게임을 블랙리스트에 추가하거나, 출시될 때까지 기다리거나, 수동으로 건너뛰어야 합니다. 이 중 어느 방법도 좋은 해결책이 아니며, 모두 사용자의 직접적인 개입이 필요합니다 - ASF는 아직 출시되지 않은 게임의 파밍을 (일시적으로) 자동으로 건너뛰고, 출시된 이후에 다시 돌아가므로 이 문제를 완전히 회피하면서 효율적으로 처리합니다.
 
-ASF also has proper logic of **series** videos. There are many videos on Steam that have cards, yet are announced with wrong `appID` on the badges page, such as **[Double Fine Adventure](https://store.steampowered.com/app/402590)** - IM will falsely farm wrong `appID`, which will yield no drops and process being stuck. Once again, you'll need to either blacklist it or skip manually, both requiring your attention. ASF automatically discovers proper `appID` for farming which does result in card drops.
+ASF는 또한 **시리즈** 영상에 대한 적절한 로직도 갖추고 있습니다. Steam에는 카드가 있지만 배지 페이지에 잘못된 `appID`로 등록된 영상들이 많이 있습니다. 예를 들어 **[Double Fine Adventure](https://store.steampowered.com/app/402590)**가 그러한 경우인데, IM은 이런 잘못된 `appID`를 그대로 파밍하려 시도하며, 결과적으로 카드 드롭이 발생하지 않고 프로세스가 멈추게 됩니다. 이 경우에도 마찬가지로 블랙리스트에 추가하거나 수동으로 건너뛰어야 하며, 두 방법 모두 사용자의 직접적인 개입이 필요합니다. ASF는 카드 드롭으로 이어지는 올바른 `appID`를 자동으로 찾아내어 파밍합니다.
 
-In addition to that, ASF is **much more stable and reliable** when it comes to network problems and Steam quirks - it works most of the time and doesn't require your attention at all once configured, while IM often breaks for many people, requires extra fixes or simply doesn't work regardless. It's also fully dependent on your Steam client, which means that it can't work when your Steam client is experiencing any serious issues. ASF is working properly as long as it can connect to Steam network, and doesn't require Steam client running or even being installed.
+이 외에도 ASF는 네트워크 문제나 Steam 특유의 오류 상황에서 **훨씬 더 안정적이고 신뢰할 수 있습니다** - 한 번 설정해두면 대부분의 경우 정상적으로 작동하며 사용자의 개입이 전혀 필요하지 않은 반면, IM은 많은 사용자들에게서 자주 오류가 발생하며 추가적인 수정이 필요하거나 아예 작동하지 않는 경우도 있습니다. 또한 IM은 Steam 클라이언트에 완전히 의존하기 때문에, Steam 클라이언트에 심각한 문제가 발생하면 전혀 작동할 수 없습니다. 반면 ASF는 Steam 네트워크에 연결만 가능하면 정상적으로 작동하며, Steam 클라이언트가 실행 중이거나 설치되어 있을 필요조차 없습니다.
 
-Those are 3 **very important** points why you should consider using ASF, as they directly affect everybody farming Steam cards and there is no way to say "this doesn't consider me", since Steam maintenances and quirks are happening to everybody. There are dozen of extra less and more important reasons which you may learn about in the rest of the FAQ. So shortly speaking, **yes**, you should use ASF even when you don't need any extra ASF feature that is available when compared to IM.
+이는 ASF 사용을 고려해야 할 3가지 **매우 중요한** 이유입니다. Steam 카드를 파밍하는 모든 사람에게 직접적인 영향을 미치는 부분이며, Steam의 점검이나 오류는 누구에게나 발생할 수 있으므로 "나는 해당 사항이 없다"라고 말할 수 있는 사람은 없습니다. 이 외에도 크고 작은 다양한 이유들이 더 있으며, 이는 FAQ의 나머지 부분에서 확인하실 수 있습니다. 간단히 말해, **네**, IM 대비 ASF가 제공하는 추가 기능이 전혀 필요하지 않더라도 ASF를 사용하는 것이 좋습니다.
 
-In addition to that, IM is officially discontinued and can break completely in the future, without anybody bothering to fix it, considering existence of much more powerful solutions (not only ASF). IM already doesn't work for a lot of people, and that number is only going up, not down. You should avoid using obsolete software in the first place, not only IM but all other deprecated programs as well. No active maintainer means that nobody cares whether it works or not and **nobody is responsible for its functionality**, which is a crucial matter in terms of security. It's enough that there will be a critical bug causing actual problems to Steam infrastructure - with nobody fixing it, Steam can issue another ban wave in which you'll get hit without even being aware of this being an issue, as already happened to people using, guess what, obsolete version of ASF.
+게다가 IM은 공식적으로 개발이 중단된 상태이며, (ASF뿐 아니라) 훨씬 더 강력한 대체 솔루션들이 이미 존재하는 상황에서 아무도 수정을 신경 쓰지 않을 것이므로, 향후 완전히 작동을 멈출 수도 있습니다. 이미 많은 사용자들에게 IM이 작동하지 않고 있으며, 그 수는 줄어들기는커녕 계속 늘어나고 있습니다. 애초에 IM뿐만 아니라 다른 모든 지원 종료된 프로그램과 마찬가지로, 오래되어 더 이상 관리되지 않는 소프트웨어의 사용은 피하는 것이 좋습니다. 활발히 관리하는 개발자가 없다는 것은 작동 여부에 신경 쓰는 사람이 없고 **기능에 대해 책임지는 사람도 없다**는 뜻이며, 이는 보안 측면에서 매우 중요한 문제입니다. Steam 인프라에 실제 문제를 일으키는 심각한 버그가 하나만 발생해도, 아무도 수정하지 않는다면 Steam이 또 다른 대규모 밴 조치를 취할 수 있으며, 이 경우 문제가 있다는 사실조차 인지하지 못한 채 제재를 당할 수 있습니다. 실제로 다름 아닌 오래된 버전의 ASF를 사용하던 사용자들에게 이미 이런 일이 발생한 적이 있습니다.
 
 ---
 
-### What interesting features ASF offers that Idle Master does not?
+### ASF가 Idle Master에는 없는 흥미로운 기능으로는 어떤 것들이 있나요?
 
-It depends what you consider "interesting" for you. If you plan to farm more accounts than one then the answer is already obvious since ASF allows you to farm all of them with one superior solution, saving resources, hassle, and compatibility issues. However, if you're asking that question then most likely you don't have this particular need, so let's evaluate other benefits that apply to one single account used in ASF.
+이는 어떤 것을 "흥미롭다"고 생각하는지에 따라 다릅니다. 두 개 이상의 계정을 파밍할 계획이라면 답은 이미 명확합니다. ASF는 하나의 우수한 솔루션으로 모든 계정을 파밍할 수 있게 해주며, 리소스와 번거로움, 호환성 문제를 줄여줍니다. 다만 이런 질문을 하고 있다면 아마도 이런 특정 필요는 없을 가능성이 높으므로, ASF를 단일 계정에서 사용할 때 적용되는 다른 장점들을 살펴보겠습니다.
 
-First and foremost, you have some built-in features mentioned **[above](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** that are core for farming regardless of your end-goal, and very often that alone is already enough to consider using ASF. But you already know that, so let's move onto some more interesting features:
+가장 먼저, **[위에서](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** 언급한 내장 기능들은 최종 목표와 관계없이 파밍의 핵심이 되는 기능들이며, 종종 이것만으로도 ASF 사용을 고려하기에 충분합니다. 하지만 이는 이미 알고 계실 테니, 좀 더 흥미로운 기능들로 넘어가 보겠습니다:
 
-- **You can farm offline** (`OnlineStatus` in `Offline` setting). Farming offline makes it possible for you to skip your Steam in-game status entirely, which allows you to farm with ASF while showing "Online" on Steam at the same time, without your friends even noticing that ASF is playing a game on your behalf. This is superior feature, since it allows you to remain online in your Steam client, while not annoying your friends with constant game changes, or misleading them into thinking that you're playing a game while in reality you're not. This point alone makes it worthwhile to use ASF if you respect your own friends, but it's only the beginning. It's also nice to note that this feature has nothing to do with Steam privacy settings - if you launch the game yourself, then you'll properly show as in-game to your friends, making only ASF part invisible and not affecting your account at all.
+- **오프라인 상태로 파밍할 수 있습니다** (`OnlineStatus`를 `Offline`으로 설정). 오프라인 파밍을 사용하면 Steam의 인게임 상태 표시를 완전히 건너뛸 수 있으며, 이를 통해 Steam에서는 "온라인" 상태로 표시되면서 동시에 ASF로 파밍할 수 있어, 친구들이 ASF가 대신 게임을 실행 중이라는 사실을 전혀 눈치채지 못하게 됩니다. 이는 매우 유용한 기능인데, Steam 클라이언트에서 온라인 상태를 유지하면서도 계속 바뀌는 게임 목록으로 친구들을 성가시게 하거나, 실제로는 플레이하고 있지 않은데 게임을 하고 있다고 오해하게 만드는 일이 없기 때문입니다. 이 점 하나만으로도 친구들을 배려한다면 ASF를 사용할 가치가 있지만, 이는 시작에 불과합니다. 참고로 이 기능은 Steam 개인정보 설정과는 전혀 관계가 없습니다 - 직접 게임을 실행하면 친구들에게 정상적으로 인게임 상태가 표시되며, ASF로 파밍하는 부분만 보이지 않을 뿐 계정 자체에는 아무런 영향을 주지 않습니다.
 
-- **You can skip refundable games** (`SkipRefundableGames` in bot's `FarmingPreferences` feature). ASF has proper built-in logic for refundable games and you can configure ASF to not farm refundable games automatically. This allows you to evaluate yourself if your newly-bought game from Steam store was worth your money, without ASF trying to drop cards from it as soon as possible. If you play it for 2+ hours, or 2 weeks pass since your purchase, then ASF will proceed with that game as it's not refundable anymore. Until then you have full control whether you enjoy it or not and you can easily refund it if needed, without having to manually blacklist that game or not use ASF for entire duration.
+- **환불 가능한 게임을 건너뛸 수 있습니다** (봇의 `FarmingPreferences` 기능에 있는 `SkipRefundableGames`). ASF는 환불 가능한 게임에 대한 적절한 내장 로직을 갖추고 있어, 환불 가능한 게임을 자동으로 파밍하지 않도록 설정할 수 있습니다. 이를 통해 ASF가 최대한 빨리 카드를 드롭시키려 하지 않고, Steam 상점에서 새로 구매한 게임이 그만한 가치가 있었는지 직접 판단할 수 있습니다. 해당 게임을 2시간 이상 플레이하거나 구매 후 2주가 지나면, 더 이상 환불이 불가능한 상태가 되므로 ASF가 그 게임을 파밍하기 시작합니다. 그 전까지는 게임이 마음에 드는지 여부를 온전히 직접 판단할 수 있으며, 필요하다면 손쉽게 환불할 수 있습니다. 그동안 해당 게임을 수동으로 블랙리스트에 추가하거나 ASF 사용 자체를 중단할 필요가 없습니다.
 
-- **You can skip unplayed games** (`SkipUnplayedGames` in bot's `FarmingPreferences` feature). ASF has proper built-in logic for hours in games and you can configure ASF to not farm unplayed games automatically. This allows you to control yourself the games you play and farm, without having to manually blacklist all of them or skip using ASF entirely.
+- **플레이하지 않은 게임을 건너뛸 수 있습니다** (봇의 `FarmingPreferences` 기능에 있는 `SkipUnplayedGames`). ASF는 게임 플레이 시간에 대한 적절한 내장 로직을 갖추고 있어, 플레이하지 않은 게임을 자동으로 파밍하지 않도록 설정할 수 있습니다. 이를 통해 모든 게임을 일일이 수동으로 블랙리스트에 추가하거나 ASF 사용 자체를 건너뛸 필요 없이, 플레이하고 파밍할 게임을 직접 관리할 수 있습니다.
 
-- **You can automatically mark new items as received** (`BotBehaviour` of `DismissInventoryNotifications` feature). Farming with ASF will result in your account receiving new card drops. You already know that this is going to happen, so let ASF clear that useless notification for you, ensuring that only important things will raise your attention. Of course, only if you want to.
+- **새로 받은 아이템을 자동으로 확인 처리할 수 있습니다** (`BotBehaviour`의 `DismissInventoryNotifications` 기능). ASF로 파밍하면 계정에 새로운 카드 드롭이 발생합니다. 이미 이런 일이 일어날 것을 알고 있으니, 굳이 신경 쓸 필요 없는 이 알림은 ASF가 대신 정리하게 하여 정말 중요한 것에만 집중할 수 있도록 해줍니다. 물론 원할 경우에만 해당됩니다.
 
-- **You can customize preferred farming order with more available options** (`FarmingOrders` feature). Perhaps you want to farm your newly bought games first? Or your oldest ones? According to number of card drops? 이미 제작한 배지 레벨 순서로? 플레이 시간 순서로? 알파벳순으로? AppID 순서로? 아니면 완전 무작위로? 이는 전적으로 사용자가 결정할 문제입니다.
+- **더 다양한 옵션으로 원하는 파밍 순서를 설정할 수 있습니다** (`FarmingOrders` 기능). 새로 구매한 게임을 먼저 파밍하고 싶으신가요? 또는 가장 오래된 게임부터? 아니면 카드 드롭 수에 따라? 이미 제작한 배지 레벨 순서로? 플레이 시간 순서로? 알파벳순으로? AppID 순서로? 아니면 완전 무작위로? 이는 전적으로 사용자가 결정할 문제입니다.
 
 - **ASF는 세트 완성을 도와줄 수 있습니다** (`SteamTradeMatcher` 기능이 포함된 `TradingPreferences`). 조금 더 고급 설정을 활용하면, ASF를 **[STM](https://www.steamtradematcher.com)** 제안을 자동으로 수락하는 완전한 기능의 사용자 봇으로 만들 수 있으며, 사용자의 개입 없이도 매일 세트 매칭을 도와줍니다. ASF에는 자체 ASF 2FA 모듈까지 포함되어 있어, Steam 모바일 인증기를 가져와서 확인(confirmation) 수락 과정까지 전체를 완전히 자동화할 수 있습니다. 아니면, 직접 수동으로 수락하고 ASF는 그 거래를 준비만 해주기를 원하시나요? 이 역시 전적으로 사용자가 결정할 문제입니다.
 
@@ -168,23 +168,23 @@ First and foremost, you have some built-in features mentioned **[above](#is-it-w
 
 **예**, 비록 설명은 좀 복잡합니다만.
 
-On each new process spawned and terminated on your system, steam client automatically sends a request containing all of your games that you're currently playing - this way steam network can calculate hours and make cards drop. However, steam network counts your time played in 1-second intervals, and sending new request resets the current status. In other words, if you did spawn/kill new process every 0.5 second, you'd never drop any card because every 0.5 second steam client would send a new request and steam network would never count even 1 second of play time. Moreover, because of how operating system works, it's actually quite common to see new processes being spawned/terminated without you even doing anything, so even if you're doing nothing on your PC - there are many processes still working in the background, spawning/terminating other processes all the time. Idle master is based on steam client, so this mechanism affects you if you're using it.
+시스템에서 새로운 프로세스가 생성되고 종료될 때마다, Steam 클라이언트는 현재 플레이 중인 모든 게임 목록을 담은 요청을 자동으로 전송합니다 - 이런 방식으로 Steam 네트워크가 플레이 시간을 계산하고 카드를 드롭시킵니다. 하지만 Steam 네트워크는 플레이 시간을 1초 단위로 집계하며, 새로운 요청을 전송하면 현재 상태가 초기화됩니다. 다시 말해, 만약 0.5초마다 새로운 프로세스를 생성/종료했다면, 카드는 절대 드롭되지 않습니다. 왜냐하면 0.5초마다 Steam 클라이언트가 새 요청을 보내면서 Steam 네트워크가 단 1초의 플레이 시간도 인정하지 못하기 때문입니다. 게다가 운영체제의 작동 방식 특성상, 사용자가 아무것도 하지 않아도 새로운 프로세스가 생성/종료되는 것은 실제로 매우 흔한 일입니다 - PC에서 아무것도 하지 않고 있어도, 백그라운드에서는 수많은 프로세스가 계속 다른 프로세스를 생성하고 종료하고 있습니다. Idle Master는 Steam 클라이언트를 기반으로 하기 때문에, 이 메커니즘이 사용 중이라면 영향을 받게 됩니다.
 
-ASF is not based on steam client, it has its own steam client implementation. Thanks to that, what ASF is doing, is not spawning any process, but actually sending one, real request to steam network that we started playing a game. This is the same request that would be sent by steam client, but because we have actual control over the ASF steam client, we don't need to spawn new processes, and we're not mimicking steam client regarding send request on every process change, so the mechanism explained above doesn't affect us. Thanks to that, we never interrupt that 1 second interval on steam web side, and that enhances our farming speed.
+ASF는 Steam 클라이언트를 기반으로 하지 않으며, 자체적인 클라이언트 구현을 가지고 있습니다. 그 덕분에 ASF가 하는 일은 프로세스를 생성하는 것이 아니라, 우리가 게임을 플레이하기 시작했다는 실제 요청 하나를 Steam 네트워크로 직접 전송하는 것입니다. 이는 Steam 클라이언트가 보내는 것과 동일한 요청이지만, ASF의 Steam 클라이언트는 저희가 직접 통제할 수 있기 때문에 새로운 프로세스를 생성할 필요가 없으며, 프로세스가 변경될 때마다 요청을 보내는 Steam 클라이언트의 동작을 그대로 흉내 내지도 않으므로, 위에서 설명한 메커니즘에 영향을 받지 않습니다. 그 덕분에 저희는 Steam 웹 측의 1초 간격을 절대 중단시키지 않으며, 이는 저희의 파밍 속도를 향상시킵니다.
 
 ---
 
 ### 그 차이가 인식할만한가요?
 
-아니오. The interrupts that are happening with normal steam client and idle master have negligible effect on the card drops, so it's not any noticeable difference that would make ASF superior.
+아니오. 일반 Steam 클라이언트와 Idle Master에서 발생하는 이 중단 현상은 카드 드롭에 미치는 영향이 미미하므로, ASF가 이 부분에서 우월하다고 할 만큼 눈에 띄는 차이는 아닙니다.
 
-However, there **is** a difference, and you can clearly notice that, as depending on how busy your OS is, cards **will** drop faster, from a few seconds to even a few minutes, if you're extremely unlucky. Although I wouldn't consider using ASF only because it drops cards faster, as both ASF and Idle Master are affected by how steam web works, ASF just interacts with steam web more effectively, while Idle Master can't control what steam client is actually doing (so it's not Idle Master's fault, but steam client's itself).
+하지만 실제로 **차이가 존재하며**, OS가 얼마나 바쁜 상태인지에 따라 카드가 **더 빠르게** 드롭되는 것을 명확히 확인할 수 있습니다. 몇 초에서, 운이 매우 나쁜 경우 몇 분까지 차이가 날 수 있습니다. 다만 단순히 카드가 더 빨리 드롭된다는 이유만으로 ASF를 사용해야 한다고 생각하지는 않습니다. ASF와 Idle Master 모두 Steam 웹이 작동하는 방식에 영향을 받기 때문입니다 - ASF는 Steam 웹과 더 효과적으로 상호작용할 뿐이며, Idle Master는 Steam 클라이언트가 실제로 무엇을 하고 있는지 제어할 수 없습니다(따라서 이는 Idle Master의 잘못이 아니라 Steam 클라이언트 자체의 문제입니다).
 
 ---
 
-### Can ASF farm multiple games at once?
+### ASF는 여러 게임을 동시에 파밍할 수 있나요?
 
-**예**, ASF는 선택된 **[카드 농사 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)** 에 기초해서 해당 기능을 언제 사용할지를 더 잘 압니다. Card drops rate when farming multiple games is close to zero, this is why ASF is using multiple games farming exclusively for hours in order to overcome `HoursUntilCardDrops` faster, for up to `32` games at once. This is also why you should focus on configuration part of the ASF, and let algorithms decide what is the best way to achieve the goal - what you think is right, is not necessarily right in reality, farming multiple games at once will not provide you with any card drops.
+**예**, ASF는 선택된 **[카드 농사 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)** 에 기초해서 해당 기능을 언제 사용할지를 더 잘 압니다. 여러 게임을 동시에 파밍할 때의 카드 드롭 확률은 거의 0에 가깝습니다. 이러한 이유로 ASF는 `HoursUntilCardDrops`를 더 빨리 넘기기 위해 최대 `32`개 게임까지 여러 게임을 동시에 파밍하는 방식을 사용하는 것입니다. 바로 이런 이유로 ASF의 설정 부분에 집중하고 알고리즘이 목표 달성을 위한 최선의 방법을 결정하도록 맡겨야 합니다 - 본인이 옳다고 생각하는 방식이 실제로는 반드시 옳은 것은 아니며, 여러 게임을 동시에 파밍한다고 해서 카드 드롭이 이루어지는 것은 아닙니다.
 
 ---
 
@@ -194,17 +194,17 @@ However, there **is** a difference, and you can clearly notice that, as dependin
 
 ---
 
-### Can ASF automatically play each game for X hours before cards are added?
+### ASF가 카드가 추가되기 전 X시간 동안 각 게임을 자동으로 플레이할 수 있나요?
 
-**아니오**, 스팀 카드 시스템의 전체적 변화점은 가짜 통계와 유령 플레이어와 싸우도록 되어있는 것입니다. ASF는 필요한 것보다 더 기여하지는 않을 것이며, 그러한 기능을 추가하는 것은 계획되어있지 않고 일어나지 않을 것입니다. If your game receives card drops in usual way, ASF will farm them as soon as possible.
+**아니오**, 스팀 카드 시스템의 전체적 변화점은 가짜 통계와 유령 플레이어와 싸우도록 되어있는 것입니다. ASF는 필요한 것보다 더 기여하지는 않을 것이며, 그러한 기능을 추가하는 것은 계획되어있지 않고 일어나지 않을 것입니다. 게임이 일반적인 방식으로 카드 드롭을 받는다면, ASF는 가능한 한 빨리 해당 게임을 파밍할 것입니다.
 
 ---
 
 ### ASF가 농사짓는 동안 게임을 플레이할 수 있나요?
 
-**아니오**. ASF, unlike some other tools that integrate with your Steam client, has its independent implementation of that client included, and Steam network allows only **one Steam client at a time** to play a game. You can however disconnect ASF any time you like by starting a game (and clicking "OK" when asked if Steam network should disconnect other client) - ASF will then patiently wait till you're done playing, and resume the process afterwards. Alternatively, you can still play in offline mode anytime you like, if that is satisfying for you.
+**아니오**. ASF는 Steam 클라이언트와 연동되는 다른 일부 도구들과 달리, 해당 클라이언트의 독립적인 자체 구현을 포함하고 있으며, Steam 네트워크는 **한 번에 하나의 Steam 클라이언트**만 게임을 플레이하도록 허용합니다. 다만 언제든지 원하는 게임을 직접 실행하면 ASF의 연결을 끊을 수 있습니다("Steam이 다른 클라이언트의 연결을 끊도록 하시겠습니까"라는 메시지가 뜨면 "확인"을 클릭). 이후 ASF는 사용자가 플레이를 마칠 때까지 얌전히 기다렸다가 이후 다시 프로세스를 재개합니다. 그게 만족스럽다면, 대신 언제든지 오프라인 모드로 플레이할 수도 있습니다.
 
-Keep in mind that cards drop rate when playing multiple games is close to zero anyway, therefore there are no direct benefits from being able to do that with some other tools, while there are strong benefits of no interfering with other games launched with ASF, which is crucial e.g. VAC-wise.
+어차피 여러 게임을 동시에 플레이할 때 카드 드롭률이 거의 0에 가깝다는 점을 감안하면, 다른 도구들처럼 그렇게 할 수 있다고 해서 얻는 직접적인 이점은 없는 반면, ASF와 함께 실행 중인 다른 게임에 전혀 간섭하지 않는다는 점에는 강력한 이점이 있습니다. 이는 예를 들어 VAC 측면에서 매우 중요합니다.
 
 ---
 
@@ -214,105 +214,103 @@ Keep in mind that cards drop rate when playing multiple games is close to zero a
 
 ### ASF를 사용하면 VAC 차단을 받나요?
 
-No, it's not possible because ASF (unlike some other tools, such as Idle Master, SGI or SAM) does not interfere in any way with steam client nor its processes. It's physically impossible to get VAC ban for using ASF, even during playing on secured servers while ASF is running - this is because **ASF doesn't even require Steam Client being installed at all** in order to work properly. ASF is one of the only few farming programs that can currently guarantee being VAC-free.
+아니요, 불가능합니다. ASF는 (Idle Master, SGI, SAM 같은 일부 다른 도구들과 달리) Steam 클라이언트나 그 프로세스에 어떠한 방식으로도 간섭하지 않기 때문입니다. ASF를 사용하는 것만으로는 물리적으로 VAC 밴을 받을 수 없습니다. 보안 서버에서 플레이하는 동안 ASF가 실행 중이더라도 마찬가지입니다 - 이는 **ASF가 정상적으로 작동하기 위해 Steam 클라이언트가 설치되어 있을 필요조차 없기 때문**입니다. ASF는 현재 VAC로부터 안전함을 보장할 수 있는 몇 안 되는 파밍 프로그램 중 하나입니다.
 
 ---
 
-### Can using ASF prevent me from playing on VAC-secured servers, as stated **[here](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**?
+### **[여기](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 것처럼, ASF를 사용하면 VAC 보안 서버에서 플레이하지 못하게 되나요?
 
-ASF does not require Steam client being running or even installed at all. According to this concept, it should **not** cause any VAC-related issues, because ASF guarantees lack of interfering with Steam client and all its processes - this is the main point when talking about VAC-free guarantee that ASF offers.
+ASF는 Steam 클라이언트가 실행 중이거나 심지어 설치되어 있을 필요조차 없습니다. 이 개념에 따르면, ASF는 VAC 관련 문제를 **절대** 일으키지 않아야 합니다. 왜냐하면 ASF는 Steam 클라이언트 및 그 모든 프로세스에 전혀 간섭하지 않음을 보장하기 때문이며, 이것이 ASF가 제공하는 VAC-free 보장의 핵심입니다.
 
-According to users and best of my knowledge, this is the case right now, as nobody reported any issues like stated in the link above while using ASF. We couldn't reproduce the issue above with ASF as well, while clearly reproducing it with Idle Master.
+사용자들의 의견과 저희가 아는 한, 현재까지는 실제로 그렇습니다. ASF를 사용하면서 위 링크에서 언급된 것과 같은 문제를 보고한 사람이 아무도 없기 때문입니다. 저희 역시 ASF로는 위 문제를 재현할 수 없었지만, Idle Master로는 명확하게 재현할 수 있었습니다.
 
-However, keep in mind that Valve could still add ASF to the blacklist at some point, but it's a complete nonsense as even if they do that, you could still play VAC-secured games from your PC, and use ASF at the same time e.g. on your server, so I'm pretty sure that they know very well that ASF should not be a suspect VAC-wise, and they won't make our lifes harder by blacklisting ASF for no reason. Still, in the worst case you'll be unable to play, like stated above, because VAC-free guarantee of ASF is still here regardless if Steam blacklists ASF binary, or not (and you can still launch ASF on any other machine without Steam client being installed at all). Right now there is no need to do any of that, and let's hope it stays like this.
+다만 Valve가 언젠가 ASF를 블랙리스트에 추가할 가능성도 있다는 점은 유념하세요. 하지만 이는 완전히 무의미한 조치일 것입니다. 그렇게 하더라도 사용자는 여전히 본인의 PC에서 VAC 보안 게임을 플레이하면서 동시에 예를 들어 서버에서 ASF를 사용할 수 있기 때문입니다. 따라서 저희는 Valve도 ASF가 VAC 측면에서 의심스러운 대상이 아니라는 것을 잘 알고 있으며, 아무 이유 없이 ASF를 블랙리스트에 올려 저희를 힘들게 만들지 않을 것이라고 확신합니다. 그래도 최악의 경우 플레이가 불가능해질 수는 있습니다. 위에서 언급했듯이, Steam이 ASF 바이너리를 블랙리스트에 올리든 안 올리든 ASF의 VAC-free 보장 자체는 여전히 유효하기 때문입니다(그리고 Steam 클라이언트가 아예 설치되지 않은 다른 컴퓨터에서도 여전히 ASF를 실행할 수 있습니다). 현재로서는 그렇게 할 필요가 전혀 없으며, 앞으로도 계속 이런 상태가 유지되기를 바랍니다.
 
 ---
 
 ### 안전한가요?
 
-If you ask if ASF is safe as a software, which means that it won't cause any damage to your computer, won't steal your private data, install viruses or any other stuff like that - it is safe. ASF is free of malware, data stealing, cryptocurrency miners and any (and all) other doubtful behaviour that can be considered malicious or unwanted by the user. In addition to that we have a dedicated **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section which covers our privacy policy and ASF behaviour that goes beyond what you configured the program to do yourself.
+ASF가 소프트웨어로서 안전한지, 즉 컴퓨터에 손상을 주지 않고, 개인정보를 훔치지 않으며, 바이러스나 그와 유사한 것을 설치하지 않는지 물으신다면 - 안전합니다. ASF에는 악성코드, 데이터 탈취, 암호화폐 채굴기, 그리고 사용자가 악의적이거나 원치 않는다고 여길 만한 다른 모든 종류의 의심스러운 동작이 전혀 없습니다. 이에 더해, 저희가 직접 설정한 것 이상으로 프로그램이 수행하는 개인정보 처리방침 및 ASF의 동작을 다루는 전용 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션도 마련되어 있습니다.
 
-Our code is open-source, and distributed binaries are always compiled from **[publicly available sources](https://en.wikipedia.org/wiki/Open-source_software)** by **[automated and trusted continuous integration systems](https://en.wikipedia.org/wiki/Build_automation)**, and not even developers themselves. Each build is reproducible by following our build script and will result in exactly the same, **[deterministic](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binary) code. If you for whatever reason don't trust our builds, you can always compile and use ASF from source, including all libraries that ASF is using (such as SteamKit2), which are open-source too.
+저희 코드는 오픈소스이며, 배포되는 바이너리는 항상 **[공개적으로 이용 가능한 소스코드](https://en.wikipedia.org/wiki/Open-source_software)**로부터 **[자동화되고 신뢰할 수 있는 지속적 통합(CI) 시스템](https://en.wikipedia.org/wiki/Build_automation)**을 통해 빌드되며, 개발자가 직접 빌드하지 않습니다. 각 빌드는 저희의 빌드 스크립트를 그대로 따라 하면 재현 가능하며, 매번 정확히 동일한 **[결정론적(deterministic)](https://en.wikipedia.org/wiki/Deterministic_system)** IL(바이너리) 코드가 생성됩니다. 혹시 어떤 이유로든 저희의 빌드를 신뢰하지 못하신다면, ASF가 사용하는 모든 라이브러리(예: SteamKit2, 이 역시 오픈소스입니다)를 포함하여 소스코드로부터 직접 컴파일하여 사용하실 수도 있습니다.
 
-In the end however, it's always a matter of trust to the developer(s) of your application, so you should decide yourself if you consider ASF safe or not, potentially supporting your decision with technical arguments specified above. Do not blindly believe something only because we said so - check yourself, as that's the only way to make sure.
+그렇지만 결국 이는 언제나 사용 중인 애플리케이션의 개발자를 신뢰하느냐의 문제이므로, ASF가 안전한지 여부는 위에서 제시된 기술적 근거를 참고하여 본인이 직접 판단하셔야 합니다. 저희가 그렇다고 말했다는 이유만으로 무조건 믿지 마시고, 반드시 직접 확인해 보세요. 그것이 확신할 수 있는 유일한 방법입니다.
 
 ---
 
-### Can I get banned for this?
+### 이 때문에 밴을 당할 수 있나요?
 
-In order to answer that question, we should take a closer look at **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam doesn't prohibit using of multiple accounts, in fact, **[it allows it](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** implying that you can use same mobile authenticator on more than one account. What it however doesn't allow is sharing accounts with other people, but we're not doing that here.
+이 질문에 답하려면 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**을 좀 더 자세히 살펴봐야 합니다. Steam은 다중 계정 사용을 금지하지 않으며, 오히려 **[이를 허용하고 있습니다](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)**. 이는 동일한 모바일 인증 앱을 두 개 이상의 계정에 사용할 수 있다는 것을 의미합니다. 다만 Steam이 허용하지 않는 것은 계정을 다른 사람과 공유하는 것인데, 저희는 여기서 그런 행위를 하지 않습니다.
 
-The only real point that considers ASF is the following:
-> You may not use Cheats, automation software (bots), mods, hacks, or any other unauthorized third-party software, to modify or automate any Subscription Marketplace process.
+ASF와 관련하여 실제로 고려해야 할 유일한 조항은 다음과 같습니다:
+> 귀하는 어떠한 구독 마켓플레이스(Subscription Marketplace) 프로세스를 수정하거나 자동화하기 위해 치트, 자동화 소프트웨어(봇), 모드, 핵, 또는 승인되지 않은 기타 제3자 소프트웨어를 사용해서는 안 됩니다.
 
-The question is what in fact is Subscription Marketplace process. As we can read:
+문제는 여기서 말하는 구독 마켓플레이스 프로세스가 실제로 무엇을 의미하는가입니다. 다음 내용을 확인해 보겠습니다:
 
-> An example of a Subscription Marketplace is the Steam Community Market
+> 구독 마켓플레이스의 한 예로는 Steam 장터가 있습니다
 
-We're not modifying or automating subscription marketplace process, if by subscription marketplace we understand steam community market or steam store. However...
+저희가 말하는 구독 마켓플레이스를 Steam 장터나 Steam 상점으로 이해한다면, 저희는 구독 마켓플레이스 프로세스를 수정하거나 자동화하고 있지 않습니다. 하지만...
 
-> Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).
+> Valve는 (a) Valve가 유사한 상황의 구독자들에게 해당 구독을 전반적으로 제공하지 않게 되거나, (b) 귀하가 본 계약(구독 약관 또는 이용 규칙 포함)의 조항을 위반한 경우, 언제든지 귀하의 계정 또는 특정 구독을 취소할 수 있습니다.
 
-Therefore, as with every Steam software, ASF is not authorized by Valve and I cannot guarantee that you won't be suspended if Valve suddenly decides that they're banning accounts using ASF now. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, since its first release that happened over 10 years ago - but still a possibility, regardless of actual probability.
+따라서 모든 Steam 소프트웨어와 마찬가지로, ASF 또한 Valve의 공식 승인을 받은 것이 아니며, 만약 Valve가 갑자기 ASF를 사용하는 계정을 밴하기로 결정하더라도 이를 막을 수 있다고 보장할 수 없습니다. 다만 ASF는 최초 출시된 지 10년이 넘는 기간 동안 수백만 개의 Steam 계정에서 사용되어 왔다는 점을 고려하면, 실제로 그런 일이 발생할 가능성은 매우 낮습니다 - 그러나 실제 확률과 관계없이 가능성 자체는 존재합니다.
 
-Especially because:
-> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.
+특히 다음과 같은 이유 때문입니다:
+> Valve가 승인하지 않은 모든 구독, 콘텐츠 및 서비스와 관련하여, Valve는 Steam 또는 다른 경로를 통해 제공되는 이러한 제3자 콘텐츠를 심사하지 않습니다. Valve는 이러한 제3자 콘텐츠에 대해 어떠한 책임이나 배상 의무도 지지 않습니다. 일부 제3자 애플리케이션 소프트웨어는 비즈니스 목적으로 사용될 수 있지만, Steam을 통해서는 개인적인 용도로만 그러한 소프트웨어를 취득할 수 있습니다.
 
-However, Valve clearly acknowledges "Steam idlers" existing, as stated **[here](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, so if you asked me, I'm pretty sure that if they weren't fine with them, they'd already do something instead of pointing out that they could cause problems VAC-wise. The key word here is **Steam** idlers, for example ASF, and not **game** idlers.
+하지만 Valve는 **[여기](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 바와 같이 "Steam idler(스팀 유휴 프로그램)"의 존재를 명확히 인정하고 있으며, 만약 이러한 프로그램이 문제가 되었다면 이미 VAC 관련 문제를 언급하는 대신 다른 조치를 취했을 것이라고 생각합니다. 여기서 핵심 단어는 **Steam** idler입니다. 예를 들면 ASF와 같은 프로그램이며, **게임** idler를 의미하는 것이 아닙니다.
 
-Please note that above is only our interpretation of **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** and various points - ASF is licensed under Apache 2.0 License, which clearly states:
+위 내용은 어디까지나 **[Steam 이용약관(ToS)](https://store.steampowered.com/subscriber_agreement)** 및 관련 조항들에 대한 저희의 해석일 뿐이라는 점을 참고해 주세요 - ASF는 Apache 2.0 라이선스 하에 배포되며, 다음과 같이 명시되어 있습니다:
 
 ```
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+관련 법률에서 요구하거나 서면으로 합의하지 않는 한, 본 라이선스에 따라 배포되는 소프트웨어는 명시적이든 묵시적이든 어떠한 종류의 보증이나 조건 없이 "있는 그대로" 배포됩니다.
 ```
 
-You're using this software at your own risk. It's extremely unlikely that you can get banned for that, but if you do, you can blame only yourself for that.
+즉, 이 소프트웨어는 본인의 책임 하에 사용하는 것입니다. 이로 인해 밴을 당할 가능성은 극히 낮지만, 만약 그런 일이 발생하더라도 이는 오직 본인 책임입니다.
 
 ---
 
-### Did anybody get banned for it?
+### 실제로 이 때문에 밴을 당한 사례가 있나요?
 
-**Yes**, we had at least a few incidents so far that resulted in some kind of Steam suspension. Whether ASF itself was the root cause or not is entirely different story that we'll probably never get to know.
+**네**, 지금까지 Steam 정지로 이어진 사례가 최소 몇 건 있었습니다. ASF 자체가 근본 원인이었는지 여부는 완전히 별개의 문제이며, 아마 앞으로도 확실히 알 수 없을 것입니다.
 
-First case involved a guy with over 1000+ bots getting trade banned (together with all bots), most likely due to excessive usage of `loot ASF` executed on all bots at once, or other suspicious one-side amount of trades in a very short time.
+첫 번째 사례는 1000개 이상의 봇을 운영하던 사용자가 (모든 봇과 함께) 거래 밴을 당한 경우로, 아마도 모든 봇에서 동시에 실행한 `loot ASF`의 과도한 사용, 또는 짧은 시간 내에 발생한 의심스러운 일방적 거래 패턴이 원인이었을 가능성이 높습니다.
 
-> Hello XXX, Thank you for contacting Steam Support. It looks like this account was used to manage a network of bot accounts. Botting is a violation of the Steam Subscriber Agreement.
+> 안녕하세요 XXX님,  Steam 지원팀에 문의해 주셔서 감사합니다. 확인 결과 이 계정은 봇 계정 네트워크를 관리하는 데 사용된 것으로 보입니다. 봇 운영은 Steam 구독자 계약 위반에 해당합니다.
 
-Please, use some common sense and don't assume that you can do such crazy things only because ASF allows you to do that. Doing `loot ASF` on over 1k of bots can be easily considered a **[DDoS](https://en.wikipedia.org/wiki/DDoS)** attack, and personally I'm not shocked that somebody got banned for such a thing. Keep minimum of fair use in regards to Steam service, and **most likely** you'll be fine.
+ASF가 이러한 작업을 허용한다고 해서 무작정 실행해도 된다고 생각하지 마시고, 상식적인 선에서 이용해 주시기 바랍니다. 1000개 이상의 봇에서 `loot ASF`를 실행하는 행위는 사실상 **[DDoS](https://en.wikipedia.org/wiki/DDoS)** 공격으로 간주될 수 있으며, 개인적으로는 이런 이유로 밴을 당한 것이 그리 놀랍지 않습니다. Steam 서비스를 이용할 때는 최소한의 공정 이용 수준을 지켜주시면, **대부분의 경우** 문제없이 사용하실 수 있을 것입니다.
 
-Second case involved a guy with 170+ bots getting banned during Steam's 2017 Winter Sale.
+두 번째 사례는 170개 이상의 봇을 운영하던 사용자가 2017년 Steam 겨울 세일 기간 중 밴을 당한 경우입니다.
 
-> Your account was blocked for violation of the agreement of the subscriber Steam. Judging by the exchanges and other factors, this account was used to illegally collect collectible cards on Steam, as well as related and not only commercial activities. The account has been permanently blocked and Steam Support can not provide additional support on this issue.
+> 귀하의 계정은 Steam 구독자 계약 위반으로 차단되었습니다. 거래 내역 및 기타 요인들을 종합해 볼 때, 이 계정은 Steam에서 수집 카드를 불법적으로 수집하는 용도, 그리고 상업적 활동을 포함한 관련 목적으로 사용된 것으로 판단됩니다. 해당 계정은 영구 차단되었으며, Steam 지원팀은 이 문제에 대해 추가적인 지원을 제공할 수 없습니다.
 
-This case is once again very hard to analyze, because of vague response from Steam support that barely offers any details. Based on my personal thoughts, this user probably exchanged Steam cards for some kind of money (level up bot?) or in some other way tried to cash out on Steam. In case you were unaware, this is also illegal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. We're not in position to tell you what you can do with the trading cards obtained through ASF - but the user in question definitely didn't just craft badges with them.
+이 사례 역시 Steam 지원팀의 답변이 모호하여 세부 정보가 거의 없기 때문에 분석하기가 매우 어렵습니다. 개인적인 판단으로는, 이 사용자는 아마도 Steam 카드를 일종의 금전(레벨업 봇?)으로 교환했거나, 다른 방식으로 Steam에서 현금화를 시도했을 가능성이 높습니다. 혹시 모르셨을 수도 있지만, 이 역시 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**에 따라 불법 행위에 해당합니다. 저희는 ASF를 통해 획득한 거래 카드를 어떻게 사용해야 하는지 지시할 입장은 아니지만, 해당 사용자가 단순히 배지 제작만 한 것이 아닌 것은 확실해 보입니다.
 
-Third case involved user with 120+ bots being banned for breach of **[Steam online conduct](https://store.steampowered.com/online_conduct?l=english)**.
+세 번째 사례는 **[Steam 온라인 행동 강령](https://store.steampowered.com/online_conduct?l=english)** 위반으로 120개 이상의 봇을 운영하던 사용자가 밴을 당한 경우입니다.
 
-> Hello XXX, Thank you for contacting Steam Support. This and other accounts were used for flooding our network infrastructure, which is a violation of Steam online conduct. The account has been permanently blocked and Steam Support can not provide additional support on this issue.
+> 안녕하세요 XXX님,  Steam 지원팀에 문의해 주셔서 감사합니다. 이 계정을 포함한 다른 계정들이 저희 네트워크 인프라에 플러딩(flooding) 공격을 가하는 데 사용되었으며, 이는 Steam 온라인 행동 강령 위반에 해당합니다. 해당 계정은 영구 차단되었으며, Steam 지원팀은 이 문제에 대해 추가적인 지원을 제공할 수 없습니다.
 
-This case is a bit easier to analyze because of extra details provided by the user. Apparently the user was using **a very outdated ASF version** that included a bug causing ASF to send excessive number of requests to Steam servers. The bug itself did not exist at first but was activated due to Steam breaking change that was fixed in future version. **ASF is supported only in [latest stable version](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest) released on GitHub**.
+이 사례는 사용자가 제공한 추가 정보 덕분에 비교적 분석하기 쉬운 편입니다. 확인 결과 해당 사용자는 **매우 오래된 ASF 버전**을 사용하고 있었으며, 이 버전에는 ASF가 Steam 서버로 과도한 요청을 보내는 버그가 포함되어 있었습니다. 이 버그 자체는 원래 존재하지 않았으나, Steam 측의 사양 변경(breaking change)으로 인해 활성화된 것이며, 이후 버전에서 이미 수정되었습니다. **ASF는 GitHub에 공개된 [최신 안정 버전](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**만을 지원합니다.
 
-You can't assume that some outdated ASF version will work the same as it used to work forever, especially because Steam is constantly changing regardless whether you like it or not. If such thing happens globally, it's quickly being patched up and released to all users as a bugfix. Valve won't suddenly ban over a million of ASF users due to our or their mistake, for obvious reasons. However, if you intentionally resign from using up-to-date ASF, then by definition you're in a very small minority of users that are **exposed to incidents like these** due to **no support**, as there is nobody watching over your outdated version of ASF, nobody fixing it and nobody ensuring that you won't get outright banned by just launching it. **Please use up-to-date software**, not only ASF, but all other applications as well.
+오래된 ASF 버전이 예전과 똑같이 계속 작동할 것이라고 가정해서는 안 되며, 특히 Steam은 사용자의 의사와 관계없이 지속적으로 변경되고 있다는 점을 유념해야 합니다. 이런 문제가 전역적으로 발생하면, 신속하게 패치되어 모든 사용자에게 버그 수정 사항으로 배포됩니다. Valve는 저희나 사용자 측의 실수로 인해 100만 명이 넘는 ASF 사용자를 갑자기 밴하지는 않을 것입니다. 이는 당연한 이유 때문입니다. 하지만 만약 사용자가 의도적으로 최신 버전의 ASF를 사용하지 않기로 결정한다면, 정의상 **지원을 받을 수 없는** 매우 소수의 사용자 그룹에 속하게 되며, 이러한 사례처럼 **문제에 노출될** 위험이 있습니다. 왜냐하면 오래된 ASF 버전을 관리해주는 사람도, 문제를 수정해주는 사람도, 밴을 당하지 않도록 보장해주는 사람도 아무도 없기 때문입니다. ASF뿐만 아니라 다른 모든 애플리케이션도 **항상 최신 버전을 사용해 주시기 바랍니다**.
 
-The most recent case happened around June of 2021, according to the user:
+가장 최근 사례는 2021년 6월경 발생했으며, 해당 사용자에 따르면 다음과 같습니다:
 
-> Using your program, I have been making booster packages with 28 accounts for 3 years and with 128 accounts for the last 6 months. I was online with maximum 15 accounts simultaneously to make booster packs and send them to the main account. Last month, I increased the number of online accounts simultaneously to 20, and 1 week after that, all of my accounts were banned. This email is not to blame you, on the contrary, I was always aware of the consequences. I wanted you to know what types of behavior result in a permanent ban.
+> 저는 귀하의 프로그램을 사용하여 3년 동안 28개 계정으로, 그리고 최근 6개월 동안은 128개 계정으로 부스터 팩을 만들어왔습니다. 저는 최대 15개 계정을 동시에 온라인 상태로 두고 부스터 팩을 만들어 메인 계정으로 전송했습니다. 지난달에 동시 온라인 계정 수를 20개로 늘렸고, 그로부터 일주일 후 제 모든 계정이 밴당했습니다. 이 이메일은 귀하를 탓하려는 것이 아닙니다. 오히려 저는 항상 이런 결과가 있을 수 있다는 것을 인지하고 있었습니다. 정확히 어떤 유형의 행동이 영구 밴으로 이어지는지 알고 싶습니다.
 
-It's hard to say whether increase in concurrent accounts online was the direct reason for the ban, I wouldn't count on that, instead I believe that the number of accounts alone was the main culprit, increased concurrency of online accounts probably just drew attention to the user in question, as he clearly had far more bots than our recommendation.
-
----
-
-All of the incidents above have one thing in common - ASF is just a tool and it's **your** decision how you're going to make use of it. You do not get banned for using ASF directly, but for **how** you're using it. It can be a helper tool farming just one single account, or a massive farming network made from thousands of bots. In any case, I'm not offering legal advice, and you should decide yourself about your ASF usage in the first place. I'm not hiding any information that could help you, e.g. the fact that ASF got some people banned (and in what context), as I have no reason to - it's your choice what you want to do with that information.
-
-If you ask me - use some common sense, avoid owning more bots than our recommendation, do not send hundreds of trades at the same time, always use up-to-date ASF version and you _should_ be fine. Every single incident of this nature for **some reason** always happened to people that have disregarded our recommendations, best practices and suggestions, believing that they know better than us e.g. how many bots they can run. Whether it's just a coincidence or some actual factor, that's up to you to decide. We're not offering any legal advice, only giving you our thoughts that you can find useful, or disregard them entirely and operate only on facts linked above.
+동시 접속 계정 수 증가가 밴의 직접적인 원인이었는지는 단정하기 어렵습니다. 저는 그 부분에 의존하지 않을 것 같습니다. 오히려 계정 수 자체가 주된 원인이었을 것이라고 생각하며, 동시 접속 계정 수 증가는 아마 단순히 해당 사용자에게 관심이 쏠리게 만든 요인일 뿐이었을 것입니다. 저희 권장치보다 명백히 훨씬 더 많은 봇을 운영하고 있었기 때문입니다.
 
 ---
 
-### What privacy information ASF discloses?
+위의 모든 사례들에는 한 가지 공통점이 있습니다 - ASF는 단지 도구일 뿐이며, 이를 어떻게 활용할지는 **본인의** 선택입니다. ASF를 사용한다고 해서 직접적으로 밴을 당하는 것이 아니라, **어떻게** 사용하느냐에 따라 밴을 당하는 것입니다. 단 하나의 계정만 파밍하는 보조 도구로 사용할 수도 있고, 수천 개의 봇으로 이루어진 거대한 파밍 네트워크로 사용할 수도 있습니다. 어떤 경우든, 저는 법률적인 조언을 드리는 것이 아니며, ASF를 어떻게 사용할지는 애초에 본인이 직접 결정하셔야 합니다. 저는 도움이 될 만한 어떠한 정보도 숨기지 않습니다. 예를 들어 ASF로 인해 일부 사용자가 밴을 당한 사실(그리고 어떤 상황에서 그랬는지)도 마찬가지입니다. 굳이 숨길 이유가 없기 때문이며, 그 정보를 어떻게 활용할지는 본인의 선택입니다.
 
-You can find detailed explanation in **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** section. You should review it if you care about your privacy, e.g. if you're wondering why accounts being used in ASF are joining our Steam group. ASF doesn't collect any sensitive information, and doesn't share it with any third-parties.
+제 의견을 말씀드리자면 - 상식적으로 행동하시고, 저희 권장치보다 많은 봇을 소유하지 마시고, 동시에 수백 건의 거래를 보내지 마시고, 항상 최신 ASF 버전을 사용하신다면 _대체로_ 문제없으실 것입니다. 이런 유형의 사건들은 **이상하게도** 저희의 권장 사항, 모범 사례, 제안 등을 무시하고 자신이 몇 개의 봇까지 운영할 수 있는지 더 잘 안다고 믿었던 사용자들에게 항상 발생했습니다. 이것이 단순한 우연인지, 아니면 실제로 어떤 요인이 작용하는 것인지는 본인이 직접 판단하실 문제입니다. 저희는 법률적인 조언을 제공하는 것이 아니라, 단지 참고하실 만한 저희의 생각을 전달해 드리는 것뿐입니다. 이를 유용하게 활용하셔도 되고, 완전히 무시하고 위에 링크된 사실들만 근거로 판단하셔도 됩니다.
+
+---
+
+### ASF는 어떤 개인정보를 공개하나요?
+
+자세한 설명은 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션에서 확인하실 수 있습니다. 개인정보가 신경 쓰이신다면 이 섹션을 꼭 확인해 보시기 바랍니다. 예를 들어 ASF에서 사용 중인 계정들이 왜 저희 Steam 그룹에 가입되는지 궁금하시다면 말입니다. ASF는 어떠한 민감한 정보도 수집하지 않으며, 제3자와 공유하지도 않습니다.
 
 ---
 
@@ -320,91 +318,91 @@ You can find detailed explanation in **[remote communication](https://github.com
 
 ---
 
-### I'm using unsupported OS such as 32-bit Windows, can I still use the latest version of ASF?
+### 32비트 Windows처럼 지원되지 않는 OS를 사용 중인데, 최신 버전의 ASF를 계속 사용할 수 있나요?
 
-Yes, and that version is not unsupported in any way, just not officially built. Check out **[compatibility](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** section for generic variant. ASF doesn't have any strong dependency upon the OS, and it can work anywhere where you can get a working .NET runtime, which includes 32-bit Windows, even if there is no `win-x86` OS-specific package from us.
+네, 그리고 해당 버전이 지원되지 않는 것이 아니라, 단지 공식적으로 빌드되지 않을 뿐입니다. 범용(generic) 버전에 대해서는 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** 섹션을 확인해 보세요. ASF는 OS에 대한 강한 종속성이 없으며, 저희가 제공하는 `win-x86` OS 전용 패키지가 없더라도, 작동하는 .NET 런타임을 구할 수 있는 환경이라면(32비트 Windows 포함) 어디서든 작동할 수 있습니다.
 
 ---
 
 ### ASF는 대단합니다! 기부를 할 수 있나요?
 
-Yes, and we're very happy to hear that you're enjoying our project! You can find various donation possibilities under every **[release](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** and also **[on the main page](https://github.com/JustArchiNET/ArchiSteamFarm)**. It's nice to note that in addition to generic money donations we also accept Steam items, so nothing is stopping you from donating skins, keys or a small part of the cards that you've farmed with ASF if you'd like to. Thank you in advance for your generosity!
+네, 그리고 저희 프로젝트를 즐겁게 사용하고 계신다니 정말 기쁩니다! 다양한 후원 방법은 모든 **[릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 페이지와 **[메인 페이지](https://github.com/JustArchiNET/ArchiSteamFarm)**에서 확인하실 수 있습니다. 일반적인 금전 후원 외에도 Steam 아이템으로 후원하는 것도 받고 있다는 점 참고해 주세요. 스킨, 키, 또는 ASF로 파밍하신 카드의 일부를 후원하셔도 좋습니다. 미리 감사드립니다!
 
 ---
 
-### I'm using Steam parental PIN to protect my account, do I need to input it somewhere?
+### 계정을 보호하기 위해 Steam 자녀 보호 PIN을 사용 중인데, 이걸 어딘가에 입력해야 하나요?
 
-Yes, you must set it in `SteamParentalCode` bot config property. This is mainly because ASF does access many protected parts of your Steam account and it's impossible for ASF to operate without it.
-
----
-
-### I don't want ASF to farm any games by default, yet I want to use extra ASF features. Is this possible?
-
-Yes, if you just want to start ASF with paused cards farming module, you can set `FarmingPausedByDefault` in `FarmingPreferences` bot config property in order to achieve that. This will allow you to `resume` it during runtime.
-
-If you want to completely disable cards farming module and ensure that it'll never run without you explicitly telling it otherwise, then we recommend to set `FarmPriorityQueueOnly` in bot's `FarmingPreferences`, which instead of just pausing it, will disable the farming completely until you add the games to idle priority queue yourself.
-
-With cards farming module paused/disabled, you can make use of extra ASF features, such as `GamesPlayedWhileIdle`.
+네, `SteamParentalCode` 봇 설정 속성에 반드시 입력하셔야 합니다. 이는 주로 ASF가 Steam 계정의 여러 보호된 부분에 접근해야 하며, 이것 없이는 ASF가 작동할 수 없기 때문입니다.
 
 ---
 
-### Can ASF minimize to tray?
+### ASF가 기본적으로 어떤 게임도 파밍하지 않았으면 하는데, 그러면서도 ASF의 추가 기능들은 사용하고 싶습니다. 이게 가능한가요?
 
-ASF is a console app, there is no window to be minimized, because window is created for you by your OS. You can however use any third-party tool capable of doing so, such as **[RBTray](https://github.com/benbuck/rbtray)** for Windows, or **[screen](https://linux.die.net/man/1/screen)** for Linux/macOS. Those are only examples, there are many other apps with similar functionality.
+네, 만약 단순히 카드 파밍 모듈이 일시 중지된 상태로 ASF를 시작하고 싶으시다면, 봇 설정 속성의 `FarmingPreferences`에서 `FarmingPausedByDefault`를 설정하시면 됩니다. 이렇게 하면 실행 중에 원할 때 `resume`으로 재개하실 수 있습니다.
 
----
+만약 카드 파밍 모듈을 완전히 비활성화하여, 명시적으로 지시하지 않는 한 절대 실행되지 않도록 하고 싶으시다면, 봇의 `FarmingPreferences`에서 `FarmPriorityQueueOnly`를 설정하는 것을 권장합니다. 이는 단순히 일시 중지하는 것과 달리, 사용자가 직접 게임을 유휴 우선순위 큐에 추가하기 전까지는 파밍 자체를 완전히 비활성화합니다.
 
-### Does using ASF preserve eligibility for receiving booster packs?
-
-**Yes**. ASF is using the same method to log in to Steam network as the official client, therefore it also preserves ability to receive booster packs for accounts that are being used in ASF. Moreover, preserving that ability doesn't even require logging in into Steam community, so you can safely use `OnlineStatus` in `Offline` setting if you'd like to.
+카드 파밍 모듈이 일시 중지/비활성화된 상태에서도, `GamesPlayedWhileIdle`과 같은 ASF의 추가 기능들은 계속 활용하실 수 있습니다.
 
 ---
 
-### Is there any way to communicate with ASF?
+### ASF를 트레이로 최소화할 수 있나요?
 
-Yes, through several different ways. Check out **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** section for more info.
-
----
-
-### I'd like to help with ASF translation, what do I need to do?
-
-Thank you for your interest! You can find all details in our **[localization](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** section.
+ASF는 콘솔 애플리케이션이므로, 최소화할 창 자체가 없습니다. 창은 사용 중인 OS가 만들어주는 것이기 때문입니다. 다만 Windows용 **[RBTray](https://github.com/benbuck/rbtray)**나 Linux/macOS용 **[screen](https://linux.die.net/man/1/screen)**과 같이, 이런 기능을 제공하는 제3자 도구를 활용하실 수 있습니다. 이는 단지 예시일 뿐이며, 비슷한 기능을 제공하는 다른 프로그램들도 많이 있습니다.
 
 ---
 
-### I have only one (main) account added to ASF, can I still issue commands through steam chat?
+### ASF를 사용해도 부스터 팩을 받을 수 있는 자격이 유지되나요?
 
-**Yes**, it's explained in **[commands](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** section. You can do so through Steam group chat, although using **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** could be easier for you.
-
----
-
-### ASF seems to be working, but I'm not receiving any card drops!
-
-Cards farming rate differs from game to game, as you can read in **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**. It takes a while, usually **several hours per game**, and you shouldn't expect cards to drop in a few minutes since launching a program. If you can see that ASF actively checks cards status, and switches the game after current one is fully farmed, then everything works fine. It's possible that you've enabled an option such as `DismissInventoryNotifications` of `BotBehaviour` which automatically dismisses inventory notifications. Check out **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for details.
+**네**. ASF는 공식 클라이언트와 동일한 방식으로 Steam 네트워크에 로그인하므로, ASF에서 사용 중인 계정도 부스터 팩을 받을 수 있는 자격을 그대로 유지합니다. 게다가 이 자격을 유지하기 위해 Steam 커뮤니티에 로그인할 필요조차 없으므로, 원하신다면 `OnlineStatus`를 `Offline`으로 설정한 상태로도 안전하게 사용하실 수 있습니다.
 
 ---
 
-### How to completely stop ASF process for my account?
+### ASF와 소통할 수 있는 방법이 있나요?
 
-Simply shutdown the ASF process, for example by clicking [X] on Windows. If instead you want to stop a particular bot of your choice but keep other ones running, then take a look at `Enabled` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**, or `stop` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. If you instead want to stop automatic farming process, yet keep ASF running for your account, then that's what `FarmingPausedByDefault` option of `FarmingPreferences` in **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** is for.
-
----
-
-### How many bots can I run with ASF?
-
-ASF as a program doesn't have any hard upper limit of bot instances, so you can run as much as you have memory on your machine, however, you're still being limited by the Steam network and other Steam services. Currently you can run up to 100-200 bots with a single IP and a single ASF instance. It's possible to run more bots with more IPs and more ASF instances, by working around IP limitations. Keep in mind that if you're using that big amount of bots, you should control their number yourself, such as making sure that all of them in fact are logging in and working at the same time. ASF was not tweaked for that huge number of bots, and the general rule applies that **the more bots you have, the more issues you'll encounter**. Also notice that the limit above in general depends on many internal factors, it's approximation rather than a strict limit - you will most likely be able to run more/less bots than specified above.
-
-ASF team suggests **owning** up to **10 Steam accounts in total**, and therefore also running up to **10 bots in total**. Anything above is not supported and done at your own risk, against our suggestion made here. This recommendation is based on internal Valve guidelines, as well as our own suggestions. Whether you're going to comply with this rule or not is your choice, ASF as a tool will not go against your own will, even if it'll result in your Steam accounts being suspended for doing so. Therefore, ASF will display you a warning if you'll go above what we recommend, but still allow you to run anything you want at your own risk and lack of our support.
+네, 여러 가지 방법이 있습니다. 자세한 내용은 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 섹션을 확인해 보세요.
 
 ---
 
-### Can I run more ASF instances then?
+### ASF 번역 작업을 돕고 싶은데, 무엇을 해야 하나요?
 
-You can run as many ASF instances on one machine as you like, assuming every instance has its own directory and its own configs, and account used in one instance is not used in another one. However, ask yourself why you want to do that. ASF is optimized to handle more than a hundred of accounts at the same time, and launching that hundred of bots in their own ASF instances degrades performance, takes more OS resources (such as CPU and memory), and causes a potential synchronization issues between standalone ASF instances, as ASF is forced to share its limiters with other instances.
+관심 가져주셔서 감사합니다! 자세한 내용은 저희의 **[현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** 섹션에서 모두 확인하실 수 있습니다.
 
-Therefore, my **strong suggestion** is, always run maximum of one ASF instance per one IP/interface. If you have more IPs/interfaces, by all means you can run more ASF instances, with every instance using its own IP/interface or unique `WebProxy` setting. If you don't, launching more ASF instances is totally pointless, as you won't gain anything from launching more than 1 instance per a single IP/interface. Steam will not magically allow you to run more bots just because you've launched them in another ASF instance, and ASF doesn't limit you to begin with.
+---
 
-Of course, there are still valid use cases for multiple ASF instances on the same network interface, such as hosting ASF service for your friends with each friend having its own unique ASF instance in order to guarantee isolation between bots and even the ASF processes themselves, however, you're not circumventing any Steam limitations this way, that's entirely different purpose.
+### ASF에 메인 계정 하나만 추가되어 있는데, 그래도 Steam 채팅을 통해 명령어를 실행할 수 있나요?
+
+**네**, 이는 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** 섹션에 설명되어 있습니다. Steam 그룹 채팅을 통해서도 가능하지만, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**를 사용하시는 것이 더 편하실 수 있습니다.
+
+---
+
+### ASF가 정상적으로 작동하는 것 같은데, 카드 드롭을 전혀 받지 못하고 있어요!
+
+드 파밍 속도는 게임마다 다르며, 이에 대해서는 **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**에서 확인하실 수 있습니다. 시간이 어느 정도 소요되며, 보통 **게임당 몇 시간** 정도 걸리므로, 프로그램을 실행하자마자 몇 분 만에 카드가 드롭될 것으로 기대해서는 안 됩니다. ASF가 카드 상태를 실시간으로 확인하고, 현재 게임의 파밍이 완료되면 다음 게임으로 전환하는 것이 확인된다면 정상적으로 작동하고 있는 것입니다. 인벤토리 알림을 자동으로 닫아주는 `BotBehaviour`의 `DismissInventoryNotifications` 옵션을 활성화했을 가능성도 있습니다. 자세한 내용은 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 확인해 주세요.
+
+---
+
+### 제 계정에 대해 ASF 프로세스를 완전히 중지하려면 어떻게 하나요?
+
+간단히 ASF 프로세스를 종료하면 됩니다. 예를 들어 Windows에서는 [X] 버튼을 클릭하면 됩니다. 만약 특정 봇 하나만 중지하고 나머지는 계속 실행하고 싶다면, `Enabled` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** 또는 `stop` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 확인해 보세요. 만약 자동 파밍 프로세스만 중지하되 해당 계정의 ASF는 계속 실행 상태로 두고 싶다면, **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**의 `FarmingPreferences`에 있는 `FarmingPausedByDefault` 옵션과 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**의 `pause`를 사용하시면 됩니다.
+
+---
+
+### ASF로 봇을 몇 개까지 운영할 수 있나요?
+
+ASF 프로그램 자체는 봇 인스턴스 개수에 엄격한 상한선이 없으므로, 사용 중인 컴퓨터의 메모리가 허용하는 한 원하는 만큼 실행할 수 있습니다. 다만 Steam 네트워크 및 기타 Steam 서비스의 제한을 받게 됩니다. 현재 기준으로는 단일 IP, 단일 ASF 인스턴스에서 최대 100~200개의 봇을 운영할 수 있습니다. IP 제한을 우회하는 방식으로 더 많은 IP와 더 많은 ASF 인스턴스를 사용하면 더 많은 봇을 운영하는 것도 가능합니다. 이렇게 많은 수의 봇을 운영할 경우, 모든 봇이 실제로 정상적으로 로그인되어 동시에 작동하고 있는지 직접 확인하고 관리해야 한다는 점을 유념하세요. ASF는 이렇게 방대한 수의 봇을 위해 최적화된 것이 아니며, **봇이 많아질수록 더 많은 문제를 겪게 된다**는 일반적인 원칙이 적용됩니다. 또한 위에서 언급한 제한은 다양한 내부 요인에 따라 달라지는 대략적인 수치이며, 엄격한 한계가 아니라는 점에 유의하세요 - 실제로는 위에 명시된 것보다 많거나 적은 수의 봇을 운영할 수 있습니다.
+
+ASF 팀은 최대 **10개의 Steam 계정**을 보유하고, 그에 따라 최대 **10개의 봇**을 운영할 것을 권장합니다. 이를 초과하는 경우는 지원 대상이 아니며, 본인의 책임 하에 진행하셔야 합니다. 이 권장 사항은 Valve의 내부 가이드라인과 저희 자체적인 제안을 바탕으로 한 것입니다. 이 규칙을 따를지 여부는 전적으로 사용자의 선택이며, ASF는 도구로서 설령 그로 인해 Steam 계정이 정지되는 결과가 발생하더라도 사용자의 의사에 반해 강제로 막지는 않습니다. 따라서 권장 수치를 초과하는 경우 ASF는 경고 메시지를 표시하지만, 본인의 책임과 지원 범위 밖이라는 전제 하에 원하는 대로 계속 실행할 수 있도록 허용합니다.
+
+---
+
+### 그러면 ASF 인스턴스를 여러 개 실행할 수는 있나요?
+
+각 인스턴스가 자신만의 고유한 디렉토리와 설정을 가지고 있고, 한 인스턴스에서 사용하는 계정을 다른 인스턴스에서 사용하지 않는다면, 하나의 컴퓨터에서 원하는 만큼 여러 개의 ASF 인스턴스를 실행할 수 있습니다. 하지만 왜 그렇게 하고 싶은지 스스로에게 물어보시기 바랍니다. ASF는 수백 개의 계정을 동시에 처리할 수 있도록 최적화되어 있으며, 그 수백 개의 봇을 각각 별도의 ASF 인스턴스로 실행하는 것은 오히려 성능을 저하시키고, 더 많은 OS 자원(CPU 및 메모리 등)을 소모하며, 각 독립된 ASF 인스턴스가 서로 제한 장치(limiter)를 공유해야 하기 때문에 동기화 문제가 발생할 가능성이 있습니다.
+
+따라서 저의 **강력한 권장 사항**은 하나의 IP/인터페이스당 최대 하나의 ASF 인스턴스만 실행하라는 것입니다. 만약 IP/인터페이스가 여러 개 있다면, 각 인스턴스가 고유한 IP/인터페이스 또는 고유한 `WebProxy` 설정을 사용하는 조건 하에 얼마든지 더 많은 인스턴스를 실행하셔도 됩니다. 그렇지 않다면, 단일 IP/인터페이스에서 여러 인스턴스를 실행하는 것은 완전히 무의미한데, 얻을 수 있는 이점이 전혀 없기 때문입니다. 단순히 다른 ASF 인스턴스에서 실행했다고 해서 Steam이 마법처럼 더 많은 봇을 허용해주지는 않으며, ASF 역시 애초에 사용자에게 제한을 두는 것이 아닙니다.
+
+물론 동일한 네트워크 인터페이스에서 여러 ASF 인스턴스를 운영하는 것이 타당한 경우도 있습니다. 예를 들어, 친구들에게 각각 고유한 ASF 인스턴스를 제공하여 봇 및 ASF 프로세스 간의 격리를 보장하는 형태로 ASF 서비스를 호스팅해주는 경우가 있는데, 이는 Steam의 제한을 우회하려는 목적이 아니라 완전히 다른 목적을 가진 것입니다.
 
 ---
 
@@ -425,19 +423,19 @@ Of course, there are still valid use cases for multiple ASF instances on the sam
 
 ---
 
-### Are you affiliated with any cards farming/idling service?
+### ASF가 카드 파밍/유휴(idling) 서비스와 제휴되어 있나요?
 
-**No**. ASF is not affiliated with any service and all such claims are false. Your Steam account is your property and you can use your account in whatever way you wish, but Valve clearly stated in **[official ToS](https://store.steampowered.com/subscriber_agreement)** that:
+**아니요**. ASF는 어떠한 서비스와도 제휴되어 있지 않으며, 그런 주장은 모두 사실이 아닙니다. 귀하의 Steam 계정은 귀하의 재산이며 원하는 방식으로 자유롭게 사용할 수 있지만, Valve는 **[공식 이용약관](https://store.steampowered.com/subscriber_agreement)**에서 다음과 같이 명확히 밝히고 있습니다:
 
-> You are responsible for the confidentiality of your login and password and for the security of your computer system. Valve is not responsible for the use of your password and Account or for all of the communication and activity on Steam that results from use of your login name and password by you, or by any person to whom you may have intentionally or by negligence disclosed your login and/or password in violation of this confidentiality provision.
+> 귀하는 로그인 정보 및 비밀번호의 기밀성, 그리고 컴퓨터 시스템의 보안에 대한 책임을 집니다. Valve는 귀하의 비밀번호와 계정 사용, 또는 귀하가 고의로 혹은 과실로 본 기밀 유지 조항을 위반하여 로그인 정보 및/또는 비밀번호를 공개한 사람을 포함하여, 귀하 또는 그러한 사람이 로그인 이름 및 비밀번호를 사용함으로써 발생하는 Steam 상의 모든 통신 및 활동에 대해 책임을 지지 않습니다.
 
-ASF is licensed on liberal Apache 2.0 License, which allows other developers to further integrate ASF with their own projects and services legally. However, such third-party projects utilizing ASF are not guaranteed to be secure, reviewed, appropriate or legal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. If you want to know our opinion, **we strongly encourage you to NOT share ANY of your account details with third-party services**. If such service turns out to be a **typical scam**, you'll be left alone with the problem, most likely without your Steam account and ASF won't take any responsibility for third-party services claiming to be safe and secure, because ASF team did not authorize neither reviewed any of those. In other words, **you're using them at your own risk, against our suggestion made above**.
+ASF는 자유로운 Apache 2.0 라이선스로 배포되며, 이를 통해 다른 개발자들이 자신의 프로젝트나 서비스에 ASF를 합법적으로 추가 통합할 수 있습니다. 다만 ASF를 활용하는 이러한 제3자 프로젝트들이 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**에 따라 안전하고, 검토를 거쳤으며, 적절하거나 합법적이라는 보장은 없습니다. 저희의 개인적인 의견을 원하신다면, **어떠한 계정 정보도 제3자 서비스와 절대 공유하지 마시라고** 강력히 권장드립니다. 만약 그러한 서비스가 **전형적인 사기**로 밝혀질 경우, 대부분의 경우 Steam 계정을 잃은 채로 혼자 문제를 떠안게 될 것이며, ASF는 안전하고 신뢰할 수 있다고 주장하는 제3자 서비스에 대해 어떠한 책임도 지지 않습니다. 왜냐하면 ASF 팀은 그러한 서비스를 승인하거나 검토한 적이 없기 때문입니다. 다시 말해, **이러한 서비스는 위에서 언급한 저희의 권고에 반하여 전적으로 본인 책임 하에 사용하는 것입니다**.
 
-In addition to that, official **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** clearly states that:
+이에 더해, 공식 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**에는 다음과 같이 명확히 명시되어 있습니다:
 
-> You may not reveal, share or otherwise allow others to use your password or Account except as otherwise specifically authorized by Valve.
+> 귀하는 Valve로부터 별도의 명시적인 승인을 받지 않는 한, 비밀번호나 계정을 공개하거나 공유하거나 다른 사람이 사용하도록 허용해서는 안 됩니다.
 
-It's your account and your choice. Just don't say that nobody warned you. ASF as a program meets all rules mentioned above, as you're not sharing your account details with anyone, and you're using the program for your own personal use, but any other "cards farming service" does require from you your account credentials, so it also violates the rule above (actually several of them). Like with **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** evaluation, we're not offering any legal advice, and you should decide yourself if you want to use those services, or not - according to us **it directly violates [Steam ToS](https://store.steampowered.com/subscriber_agreement)** and may result in suspension if Valve finds out. Like pointed out above, **we strongly recommend to NOT use any of such services**.
+이는 귀하의 계정이며, 귀하의 선택입니다. 다만 나중에 경고받지 않았다고는 말씀하지 마시기 바랍니다. ASF 프로그램 자체는 위에서 언급한 모든 규칙을 준수합니다. 계정 정보를 그 누구와도 공유하지 않고, 순수하게 개인적인 용도로만 프로그램을 사용하기 때문입니다. 반면 그 어떤 다른 "카드 파밍 서비스"라도 이용하려면 계정 자격 증명을 요구하게 되므로, 이는 위 규칙(실제로는 여러 규칙)을 위반하게 됩니다. **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**에 대한 저희의 해석과 마찬가지로, 저희는 어떠한 법률적 조언도 제공하고 있지 않으며, 이러한 서비스를 이용할지 말지는 본인이 직접 판단하셔야 합니다 - 다만 저희 판단으로는 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)을 명백히 위반**하는 행위이며, Valve가 이를 발견할 경우 계정 정지로 이어질 수 있습니다. 위에서 언급한 대로, **이러한 서비스는 절대 이용하지 않으실 것을 강력히 권장드립니다**.
 
 ---
 
@@ -445,219 +443,219 @@ It's your account and your choice. Just don't say that nobody warned you. ASF as
 
 ---
 
-### One of my games is being farmed for more than 10 hours now, but I still didn't get any cards from it!
+### 제 게임 중 하나가 10시간 넘게 파밍되고 있는데 아직 카드를 하나도 받지 못했어요!
 
-The reason for that could be related to known issue of Steam, which happens when you have two licenses for the same game, one of which has card drops limited. This usually happens when you activate game for free during a mass giveaway on Steam, and then activate a key for the same game (but without limitations), e.g. from a paid bundle. If such situation happens, Steam reports on badge page that game still has cards to drop, but no matter how much you play the game - cards will never drop due to free license on your account. Since it's not an ASF issue, but a Steam one, we can't somehow circumvent it on ASF's side, and you need to solve it yourself.
+이는 Steam에서 잘 알려진 문제와 관련이 있을 수 있습니다. 동일한 게임에 대해 두 개의 라이선스를 보유하고 있을 때 발생하는 문제로, 그중 하나는 카드 드롭이 제한되어 있는 경우입니다. 이 문제는 보통 Steam에서 대규모 무료 배포(mass giveaway) 기간 중 게임을 무료로 활성화한 후, 동일한 게임의 (제한이 없는) 키를 예를 들어 유료 번들에서 활성화하는 경우에 발생합니다. 이런 상황이 발생하면, Steam은 배지 페이지에서 여전히 카드 드롭이 남아있다고 표시하지만, 계정에 걸려있는 무료 라이선스 때문에 게임을 아무리 플레이해도 카드는 절대 드롭되지 않습니다. 이는 ASF의 문제가 아니라 Steam 자체의 문제이므로, ASF 측에서는 이를 우회할 방법이 없으며 직접 해결하셔야 합니다.
 
-There are two ways to solve the issue. Firstly, you can blacklist this game in ASF, either with `fbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. This will prevent ASF from trying to farm cards from this game, but will not solve the underlying issue which prevents you from obtaining card drops from the affected game. Secondly, you can use Steam support self-service tool to remove free license from your account, leaving only full license that includes the card drops. In order to do so, firstly visit your **[licenses and product key activations](https://store.steampowered.com/account/licenses)** page and locate both free and paid license for the affected game. Usually it's fairly easy - both have similar name, but free one has "limited free promotional package" or other "promo" in the license name, plus "complimentary" in "acquisition method" field. Sometimes it might be more tricky, for example if free package was in some bundle and has a different name. If you have found two licenses like that - then it's indeed the issue described here, and you can safely remove free license without losing the game.
+이 문제를 해결하는 방법은 두 가지가 있습니다. 첫째, `fbadd` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**나 `Blacklist` **[설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 사용하여 ASF에서 해당 게임을 블랙리스트에 추가할 수 있습니다. 이렇게 하면 ASF가 해당 게임에서 카드를 파밍하려는 시도를 막을 수 있지만, 해당 게임에서 카드 드롭을 받을 수 없게 만드는 근본적인 문제 자체는 해결되지 않습니다. 둘째, Steam 지원팀의 셀프서비스 도구를 이용하여 계정에서 무료 라이선스를 제거하고, 카드 드롭이 포함된 정식 라이선스만 남겨둘 수 있습니다. 이를 위해서는 먼저 **[라이선스 및 제품 키 활성화](https://store.steampowered.com/account/licenses)** 페이지를 방문하여 해당 게임의 무료 라이선스와 유료 라이선스를 모두 찾아야 합니다. 보통은 비교적 쉽게 구분할 수 있습니다 - 둘 다 이름이 비슷하지만, 무료 라이선스 쪽에는 "제한된 무료 프로모션 패키지" 또는 "취득 방법(acquisition method)" 필드에 "프로모" 혹은 "무료 제공(complimentary)"이라는 표시가 있습니다. 다만 무료 패키지가 어떤 번들에 포함되어 이름이 다르게 표시되는 경우처럼, 더 헷갈리는 경우도 있을 수 있습니다. 만약 이렇게 두 개의 라이선스를 찾으셨다면, 이는 정확히 여기서 설명하는 문제에 해당하며, 게임을 잃지 않고도 안전하게 무료 라이선스를 제거하실 수 있습니다.
 
-In order to remove the free license from your account, visit **[Steam support page](https://help.steampowered.com/wizard/HelpWithGame)** and put the affected game name into the search field, the game should be available in "products" section, click on it. Alternatively, you can just use `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` link and replace `<appID>` with appID of the game that causes troubles. Afterwards, click on "I want to permanently remove this game from my account" and then select the faulty free license that you've found above, usually the one with "limited free promotional package" in the name (or similar). After removal of the free license, ASF should be able to drop cards from the affected game without issues, you should restart the farming operation after the removal just to be sure that Steam picks up the right license this time.
-
----
-
-### ASF doesn't detect game `X` as available for farming, yet I know it includes Steam trading cards!
-
-There are two main reasons here. First and most obvious reason is the fact that you're referring to **Steam store** where given game is announced as card drops enabled game. This is **wrong** assumption, as it simply states that the game **has** card drops included, but not necessarily this function for that game is **enabled** right away. You can read more about this in **[official announcement](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
-
-In short, card drops icon in Steam store doesn't mean anything, check your **[badge pages](https://steamcommunity.com/my/badges)** for confirmation whether a game has card drops enabled or not - this is also what ASF is doing. If your game doesn't appear on the list as a game with cards possible to drop, then this game is **not** possible to farm, regardless of reason.
-
-Second issue is less obvious, and it's the situation when you can see that your game indeed is available with card drops on your badge page, yet it's not being farmed by ASF right away. Unless you're hitting some other bug, such as ASF being unable to check badge pages (described below), it's simply a cache effect and on ASF side Steam is still reporting outdated badges page. This issue should solve itself sooner or later, when cache gets invalidated. There is also no way to fix this on our side.
-
-Of course, all of that assumes that you're running ASF with default untouched settings, since you could also add this game to farming blacklist, use selected `FarmingPreferences` such as `FarmPriorityQueueOnly` or `SkipRefundableGames`, and so on.
+계정에서 무료 라이선스를 제거하려면, **[Steam 지원 페이지](https://help.steampowered.com/wizard/HelpWithGame)**를 방문하여 검색창에 해당 게임 이름을 입력하면 "제품" 섹션에 게임이 표시될 것이며, 이를 클릭하시면 됩니다. 또는 간단히 `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` 링크를 사용하고 `<appID>` 부분을 문제가 되는 게임의 appID로 바꾸어 접속하실 수도 있습니다. 이후 "이 게임을 계정에서 영구적으로 제거하고 싶습니다"를 클릭한 다음, 앞서 찾은 문제의 무료 라이선스를 선택하시면 됩니다. 보통 이름에 "제한된 무료 프로모션 패키지"(또는 유사한 표현)가 포함되어 있는 쪽입니다. 무료 라이선스를 제거한 후에는 ASF가 문제없이 해당 게임에서 카드를 파밍할 수 있어야 합니다. 다만 제거 후에는 Steam이 이번에는 올바른 라이선스를 인식하도록 파밍 작업을 재시작하는 것이 좋습니다.
 
 ---
 
-### Why playtime of games farmed through ASF doesn't increase?
+### ASF가 `X` 게임을 파밍 가능한 게임으로 인식하지 못하는데, 저는 그 게임에 Steam 거래 카드가 있다는 걸 알고 있어요!
 
-It does, but **not in real-time**. Steam records your playtime in fixed intervals and schedules update for it, but you're not guaranteed to have it updated immediately the moment you quit the session, let alone during such. Just because the playtime isn't updated in real-time doesn't mean that it's not recorded, it's usually updated every 30 minutes or so.
+여기에는 두 가지 주요 원인이 있습니다. 가장 흔하고 명백한 첫 번째 원인은, 사용자가 언급하는 근거가 **Steam 상점**에서 해당 게임이 카드 드롭이 가능한 게임으로 표시되어 있다는 점이라는 것입니다. 이는 **잘못된** 가정입니다. 이는 단순히 해당 게임에 카드 드롭 기능이 **포함되어 있다**는 것만을 의미할 뿐, 반드시 해당 게임에서 이 기능이 즉시 **활성화**되어 있다는 뜻은 아니기 때문입니다. 이에 대한 자세한 내용은 **[공식 발표](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**에서 확인하실 수 있습니다.
 
----
+요약하자면, Steam 상점의 카드 드롭 아이콘은 아무런 의미도 없으며, 해당 게임이 실제로 카드 드롭이 활성화되어 있는지 여부는 **[배지 페이지](https://steamcommunity.com/my/badges)**에서 확인해야 합니다 - ASF도 바로 이 방식으로 판단합니다. 만약 해당 게임이 카드 드롭 가능 목록에 나타나지 않는다면, 이유와 상관없이 해당 게임은 **파밍이 불가능**합니다.
 
-### What is the difference between a warning and an error in the log?
+두 번째 문제는 좀 더 미묘한 경우로, 배지 페이지에서는 분명히 카드 드롭이 가능한 게임으로 표시되는데도 ASF가 즉시 해당 게임을 파밍하지 않는 상황입니다. (아래에서 설명하는) ASF가 배지 페이지를 확인하지 못하는 다른 버그에 걸린 경우가 아니라면, 이는 단순히 캐시 효과로 인해 ASF 쪽에서 Steam이 여전히 오래된 배지 페이지 정보를 보고하고 있는 것뿐입니다. 이 문제는 캐시가 무효화되면 조만간 저절로 해결될 것입니다. 저희 측에서는 이를 고칠 방법이 없습니다.
 
-ASF writes to its log a bunch of information on various logging levels. Our objective is to explain **precisely** what ASF is doing, including what Steam issues it has to deal with, or other problems to overcome. Most of the time not everything is relevant, this is why we have two major levels being used in ASF in terms of problems - a warning level, and error level.
-
-General ASF rule is that warnings are **not** errors, therefore they should **not** be reported. A warning is an indicator to you that something potentially unwanted happen. Whether it was Steam not reacting, API throwing errors or your network connection being down - it's a warning, and it means we expected it to happen, so don't bother ASF development with it. Of course you're free to ask about them or get help by using our support, but you shouldn't assume that those are ASF errors worth reporting (unless we confirm otherwise).
-
-Errors on the other hand indicate a situation that should not happen, therefore they're worth reporting as long as you made sure that it's not you who is causing them. If it's a common situation that we expect to happen, then it'll be converted to a warning instead. Otherwise, it's possibly a bug that should be corrected, not silently ignored, assuming it's not a result of your own technical issue. For example, putting invalid content in `ASF.json` file will throw an error, as ASF won't be able to parse it, but it was you who put it there, so you should not report that error to us (unless you confirmed that ASF is wrong and your structure is in fact absolutely correct).
-
-In one TL;DR sentence - report errors, don't report warnings. You can still ask about warnings and receive help in our support sections.
+물론 이 모든 설명은 사용자가 기본 설정을 그대로 사용하여 ASF를 실행하고 있다는 전제 하에서입니다. 만약 해당 게임을 파밍 블랙리스트에 추가했거나, `FarmPriorityQueueOnly`나 `SkipRefundableGames` 같은 `FarmingPreferences` 옵션을 선택하여 사용 중이라면 이야기가 달라질 수 있습니다.
 
 ---
 
-### ASF doesn't start, the program window closes immediately!
+### ASF로 파밍한 게임의 플레이 시간이 늘어나지 않는 이유는 무엇인가요?
 
-In normal conditions, any ASF crash or exit will generate a `log.txt` in the program's directory for you to view, which can be used for finding the cause of that. In addition to that, a few last log files are also archived in `logs` directory, since the main `log.txt` file is overwritten with each ASF run.
-
-However, if even .NET runtime isn't able to boot on your machine, then `log.txt` will not be generated. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. Other common problems include trying to launch wrong ASF variant for your OS, or in other way missing native .NET runtime dependencies. If the console window closes too soon for you to read the message, then open independent console and launch ASF binary from there. For example on Windows, open ASF directory, hold `Shift`, right click inside the folder and choose "*open command window here*" (or *powershell*), then type into the console `.\ArchiSteamFarm.exe` and confirm with enter. This way you'll get precise message why ASF is not starting properly.
-
-If there's no output, and you're on Windows, the usual cause for that is not having all available Windows updates installed - ensure you're using up-to-date OS, as we don't support running ASF on Windows without meeting that condition either way.
+실제로는 늘어나지만, **실시간으로** 반영되지는 않습니다. Steam은 플레이 시간을 일정한 간격으로 기록하고 업데이트를 예약하는 방식이기 때문에, 세션을 종료하는 즉시(심지어 종료 중에도) 바로 업데이트된다는 보장은 없습니다. 플레이 시간이 실시간으로 업데이트되지 않는다고 해서 기록이 되지 않는다는 뜻은 아니며, 보통 약 30분마다 업데이트됩니다.
 
 ---
 
-### ASF is kicking my Steam Client session while I'm playing! / *This account is logged on another PC*
+### 로그에 나오는 경고(warning)와 오류(error)의 차이는 무엇인가요?
 
-This shows up as a message in Steam overlay that the account is being used somewhere else while you're playing. This issue can have two different reasons.
+ASF는 다양한 로깅 레벨에서 로그에 여러 정보를 기록합니다. 저희의 목표는 ASF가 어떤 Steam 관련 문제를 처리해야 했는지, 또는 어떤 다른 문제를 극복해야 했는지를 **정확하게** 설명하는 것입니다. 하지만 항상 모든 내용이 다 중요한 것은 아니므로, ASF에서는 문제와 관련하여 크게 두 가지 주요 레벨, 즉 경고(warning) 레벨과 오류(error) 레벨을 사용합니다.
 
-One reason is caused by broken packages (games) that specifically don't hold a playing lock properly, yet expect that lock to be possesed by the client. An example of such package would be Skyrim SE. Your Steam client launches the game properly, but that game doesn't register itself as being used. Because of that, ASF sees that it's free to resume the process, which it does, and that kicks you out of Steam network, as Steam suddenly detects that the account is being used in another place.
+ASF의 일반적인 규칙은, 경고는 오류가 **아니므로** 신고할 **필요가 없다**는 것입니다. 경고는 잠재적으로 원치 않는 일이 발생했음을 알리는 지표입니다. Steam이 반응하지 않았든, API에서 오류가 발생했든, 네트워크 연결이 끊겼든 - 이는 모두 경고에 해당하며, 저희가 이미 예상하고 있던 상황이라는 뜻이므로 이것 때문에 ASF 개발팀을 번거롭게 하지 않으셔도 됩니다. 물론 이런 경고에 대해 질문하시거나 저희 지원 채널을 통해 도움을 요청하시는 것은 언제든 환영이지만, 저희가 별도로 확인해드리지 않는 한 이를 ASF의 오류로 단정하고 신고하지는 마세요.
 
-Second reason could come up if you're playing on your PC while ASF is waiting (especially on another machine) and you lose your network connection. In this case, Steam network marks you as offline and releases playing lock (like above), which triggers ASF (e.g. on another machine) into resuming farming. When your PC comes back online, Steam can't acquire playing lock anymore (that is now held by ASF, also similar to above) and shows the same message.
+반면 오류는 발생해서는 안 되는 상황을 나타내므로, 본인이 원인 제공자가 아니라는 것을 확인했다면 신고할 가치가 있습니다. 만약 저희가 예상하고 있는 흔한 상황이라면, 이는 경고로 전환될 것입니다. 그렇지 않다면, 이는 본인의 기술적인 문제로 인한 것이 아닌 이상 무시하지 말고 수정해야 할 버그일 가능성이 있습니다. 예를 들어, `ASF.json` 파일에 잘못된 내용을 입력하면 ASF가 이를 파싱하지 못해 오류가 발생하는데, 이는 사용자가 직접 그렇게 입력한 것이므로 ASF가 잘못되었고 본인의 설정 구조가 확실히 옳다고 (저희가) 확인해주지 않는 한 이 오류를 저희에게 신고하시면 안 됩니다.
 
-Both causes on the ASF side are actually very hard to workaround, as ASF simply resumes farming once Steam network informs it that account is free to be used again. This is what is happening normally when you close the game, but with broken packages this can happen immediately, even if your game is still running. ASF has no way to know whether you got disconnected, stopped playing a game or that you're still playing a game that doesn't hold playing lock appropriately.
-
-The only proper solution to this problem is manually pausing your bot with `pause` before you start playing, and resuming it with `resume` once you're done. Alternatively you can just ignore the problem and act the same as if you played with offline Steam client.
+한 문장으로 요약하면 - 오류는 신고하고, 경고는 신고하지 마세요. 경고에 대해서는 여전히 질문하시거나 저희 지원 섹션을 통해 도움을 받으실 수 있습니다.
 
 ---
 
-### `Disconnected from Steam!` - I can't establish connection with Steam servers.
+### ASF가 시작되지 않고 프로그램 창이 즉시 닫힙니다!
 
-ASF can only **try** to establish connection with Steam servers, and it can fail due to many reasons, including lack of internet connection, Steam being down, your firewall blocking connection, third-party tools, incorrectly configured routes or temporary failures. You can enable `Debug` mode to check out more verbose log stating exact failure reasons, although usually it's simply caused by your own actions, such as using "CS:GO MM Server Picker" that blacklists a lot of Steam IPs, making it very hard for you to actually reach Steam network.
+정상적인 상황에서는 ASF가 크래시하거나 종료될 때 프로그램 디렉토리에 `log.txt` 파일이 생성되며, 이를 통해 원인을 확인하실 수 있습니다. 이에 더해, 메인 `log.txt` 파일은 ASF가 실행될 때마다 덮어써지기 때문에, 최근 몇 개의 로그 파일은 `logs` 디렉토리에 별도로 보관됩니다.
 
-ASF will do its best to establish connection, which includes not only asking about updated list of servers but also trying another IP when last one fails, so if it's truly a temporary problem with some specific server or route, ASF will connect sooner or later. However, if you're behind firewall or in some other way unable to reach Steam servers, then obviously you need to fix it yourself, with potential help of `Debug` mode.
+다만 만약 .NET 런타임 자체가 사용 중인 기기에서 부팅되지 못하는 상황이라면, `log.txt` 파일이 아예 생성되지 않습니다. 이런 상황을 겪고 계시다면, **[설치 가이드](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**에 명시된 .NET 필수 구성 요소를 설치하지 않으셨을 가능성이 높습니다. 그 외 흔히 발생하는 문제로는 본인의 OS에 맞지 않는 잘못된 ASF 버전을 실행하려고 시도하거나, 필요한 네이티브 .NET 런타임 종속성이 누락된 경우가 있습니다. 만약 콘솔 창이 너무 빨리 닫혀서 메시지를 확인할 수 없다면, 별도의 독립적인 콘솔을 열어 그곳에서 ASF 실행 파일을 실행해 보세요. 예를 들어 Windows에서는 ASF 디렉토리를 열고 `Shift` 키를 누른 상태로 폴더 내부에서 마우스 우클릭하여 "*여기서 명령 창 열기*"(또는 *PowerShell*)를 선택한 다음, 콘솔에 `.\ArchiSteamFarm.exe`를 입력하고 엔터를 눌러 실행하세요. 이렇게 하면 ASF가 제대로 시작되지 않는 정확한 이유를 확인할 수 있습니다.
 
-It's also possible that your machine is not able to establish connection with Steam servers using default protocol in ASF. You can alter protocols that ASF is permitted to use by modifying `SteamProtocols` global configuration property. For example, if you have problems reaching Steam with `UDP` protocol (e.g. due to firewalls), perhaps you'll have more luck with `TCP` or `WebSocket`.
-
-In a very unlikely situation of having incorrect servers being cached, for example because of moving ASF `config` folder from one machine to another machine located in entirely different country, deleting `ASF.db` in order to refresh Steam servers on the next launch may help. Very often it's not needed and doesn't have to be done, as that list is automatically refreshed on first launch, as well as when the connection is established - we're just mentioning it as a way to purge anything related to list of Steam servers cached by ASF.
+만약 아무런 출력도 나타나지 않고 Windows를 사용 중이라면, 일반적인 원인은 모든 Windows 업데이트가 설치되어 있지 않기 때문입니다 - ASF는 해당 조건을 충족하지 않은 상태에서 Windows에서 실행되는 것을 지원하지 않습니다.
 
 ---
 
-### `Unable to login to Steam: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
+### 플레이 중인데 ASF가 제 Steam 클라이언트 세션을 강제로 종료시켜요! / *이 계정은 다른 PC에서 로그인되어 있습니다*
 
-As per above, but this time the server you've connected with is explicitly unavailable. Usually happens during Steam maintenance window, there is nothing you can do about this, ASF will automatically retry with a different server until one happens to accept its request. It should not last longer than an hour maximum.
+이는 게임을 플레이하는 도중 계정이 다른 곳에서 사용되고 있다는 메시지가 Steam 오버레이에 표시되는 경우입니다. 이 문제는 두 가지 원인이 있을 수 있습니다.
+
+첫 번째 원인은 플레이 잠금(playing lock)을 제대로 유지하지 않으면서도 클라이언트가 그 잠금을 소유하고 있다고 가정하는, 오류가 있는 패키지(게임)로 인해 발생합니다. 이러한 패키지의 예로는 Skyrim SE가 있습니다. Steam 클라이언트가 게임을 정상적으로 실행하지만, 해당 게임이 사용 중임을 제대로 등록하지 않는 경우입니다. 그로 인해 ASF는 해당 계정이 다시 자유롭게 사용 가능한 상태라고 판단하여 파밍을 재개하며, 이때 Steam이 갑자기 해당 계정이 다른 곳에서 사용되고 있다고 감지하게 되어 귀하가 Steam 네트워크에서 튕겨나가게 됩니다.
+
+두 번째 원인은 (특히 다른 PC에서) ASF가 대기 중인 동안 본인의 PC로 플레이하다가 네트워크 연결이 끊어지는 경우에 발생할 수 있습니다. 이 경우 Steam 네트워크는 해당 계정을 오프라인 상태로 표시하고 플레이 잠금을 해제하는데(위와 유사하게), 이로 인해 (예를 들어 다른 PC에 있는) ASF가 파밍을 재개하게 됩니다. 이후 본인의 PC가 다시 온라인 상태가 되면, Steam은 더 이상 플레이 잠금을 획득할 수 없게 됩니다(이제는 ASF가 잠금을 소유하고 있으므로, 위와 마찬가지로), 그래서 동일한 메시지가 표시됩니다.
+
+ASF 쪽에서 발생하는 두 원인 모두 실질적으로 우회하기 매우 어려운데, 이는 ASF가 Steam 네트워크로부터 해당 계정이 다시 자유롭게 사용 가능하다는 정보를 받으면 단순히 파밍을 재개하기 때문입니다. 이는 일반적으로 게임을 종료할 때 발생하는 정상적인 현상이지만, 오류가 있는 패키지의 경우 게임이 여전히 실행 중인 상태에서도 즉시 발생할 수 있습니다. ASF는 사용자의 연결이 끊어졌는지, 게임 플레이를 중단했는지, 아니면 플레이 잠금을 제대로 유지하지 않는 게임을 여전히 플레이 중인지 알 수 있는 방법이 없습니다.
+
+이 문제에 대한 유일한 올바른 해결책은 플레이를 시작하기 전에 `pause` 명령으로 봇을 수동으로 일시 중지하고, 플레이를 마친 후 `resume` 명령으로 재개하는 것입니다. 또는 이 문제를 그냥 무시하고 마치 오프라인 상태의 Steam 클라이언트로 플레이하는 것처럼 취급할 수도 있습니다.
 
 ---
 
-### `Could not get badges information, will try again later!`
+### `Steam 연결이 끊어졌습니다!` - Steam 서버와 연결을 설정할 수 없습니다.
 
-Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
+ASF는 Steam 서버와의 연결을 **시도**할 수만 있으며, 인터넷 연결 부족, Steam 서버 다운, 방화벽에 의한 연결 차단, 제3자 도구, 잘못 설정된 라우팅 경로, 일시적인 장애 등 다양한 이유로 실패할 수 있습니다. 좀 더 자세한 실패 원인을 확인하려면 `Debug` 모드를 활성화할 수 있는데, 대부분의 경우 이는 본인의 설정으로 인한 문제입니다. 예를 들어 다수의 Steam IP를 블랙리스트로 등록하는 "CS:GO MM Server Picker"와 같은 도구를 사용하면 Steam 네트워크에 접속하기가 매우 어려워질 수 있습니다.
 
-Other reasons include temporary Steam problem, network issue or likewise. If issue won't solve itself after several hours and you're sure that you configured ASF appropriately, feel free to let us know about that.
+ASF는 업데이트된 서버 목록을 요청하는 것뿐만 아니라, 마지막으로 시도한 IP가 실패할 경우 다른 IP로 시도하는 등 연결 수립을 위해 최선을 다합니다. 따라서 특정 서버나 경로에 발생한 일시적인 문제라면, ASF가 조만간 연결에 성공할 것입니다. 그러나 방화벽 뒤에 있거나 어떤 방식으로든 Steam 서버에 접근할 수 없는 상황이라면, 당연히 직접 이를 해결해야 하며, 이때 `Debug` 모드가 도움이 될 수 있습니다.
+
+또한 사용 중인 기기가 ASF의 기본 프로토콜로는 Steam 서버와 연결을 수립하지 못하는 경우일 수도 있습니다. `SteamProtocols` 전역 설정 속성을 수정하여 ASF가 사용할 수 있는 프로토콜을 변경할 수 있습니다. 예를 들어 방화벽 등의 이유로 `UDP` 프로토콜로 Steam에 접속하는 데 문제가 있다면, `TCP`나 `WebSocket`을 사용하는 것이 더 나을 수 있습니다.
+
+매우 드문 경우지만, 예를 들어 ASF의 `config` 폴더를 완전히 다른 국가에 위치한 다른 컴퓨터로 옮기는 등의 이유로 잘못된 서버 정보가 캐시되어 있다면, `ASF.db`를 삭제하여 다음 실행 시 Steam 서버 목록을 새로고침하도록 하는 것이 도움이 될 수 있습니다. 대부분의 경우 이 작업은 필요하지 않으며, 해당 목록은 최초 실행 시와 연결이 수립될 때 자동으로 갱신되므로, 여기서는 단지 ASF가 캐시한 Steam 서버 관련 정보를 완전히 삭제하는 방법으로 언급하는 것입니다.
 
 ---
 
-### ASF is failing with `Request failed after 5 tries` errors!
+### `Steam에 로그인할 수 없습니다: TryAnotherCM/Invalid`, `ServiceUnavailable/Invalid`
 
-Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
+위와 유사한 경우지만, 이번에는 연결을 시도한 서버가 명시적으로 사용 불가능한 상태인 경우입니다. 보통 Steam 점검 시간대에 발생하며, 이에 대해 사용자가 할 수 있는 일은 없습니다. ASF가 자동으로 다른 서버로 재시도하여 요청을 수락하는 서버를 찾을 때까지 계속 시도합니다. 최대 한 시간 이상 지속되지는 않을 것입니다.
 
-If parental PIN is not the reason, then this is a most common error, and you should get used to that, it simply means that ASF sent a request to Steam Network, and didn't get a valid response, 5 times in a row. Usually it means that Steam is either down or is having some difficulties or maintenance - ASF is aware of such issues and you should not worry about them, unless they're happening constantly for longer than several hours, and other users do not have such problems.
+---
 
-How to check if Steam is being down? **[Steam Status](https://steamstat.us)** is an excellent source of checking if Steam **should be** up, if you notice errors, especially related to Community or Web API, then Steam is having difficulties. You may want to leave ASF alone and let it do its job after a short while of downtime, or quit it and wait yourself.
+### `배지 정보를 가져올 수 없습니다. 나중에 다시 시도합니다!`
 
-That's however not always the case, as in some situations Steam issues may not be detected by Steam Status, for example such case happened when Valve broke HTTPS support for Steam Community 7th June 2016 - accessing **[SteamCommunity](https://steamcommunity.com)** through HTTPS was throwing an error. Therefore, do not blindly trust Steam Status either, it's best to check yourself if everything works as supposed to.
+보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 참고하세요.
 
-In addition to that, Steam includes various rate-limiting measures which will temporarily ban your IP if you make excessive number of requests at once. ASF is aware of that and offers you several different limiters in the config, which you should make use of. Default settings were tweaked based on **sane** amount of bots, if you're using so huge amount that even Steam is telling you to go away, then you either tweak them until it no longer tells you to, or you do as you're told. I assume second way is not an option to you, so go read on that topic and pay special attention to `WebLimiterDelay` which is a general limiter that applies to all web requests.
+그 외의 원인으로는 일시적인 Steam 문제, 네트워크 이슈 등이 있을 수 있습니다. 만약 몇 시간이 지나도 문제가 해결되지 않고, ASF 설정을 올바르게 구성했다고 확신한다면, 저희에게 알려주시기 바랍니다.
 
-There is no "golden rule" that works for everybody, because blocks are heavily influenced by third-party factors, that's why you have to experiment yourself and find a value that works for you. You can also ignore what I say and use something like `10000` which is guaranteed to work correctly, but then don't complain how your ASF reacts to everything in 10 seconds and how badge parsing takes 5 minutes. In addition to that, it's entirely possible that no limiter will do anything because you have so huge amount of bots that you're hitting **[hard limit](#how-many-bots-can-i-run-with-asf)** that was mentioned above. Yes, it's entirely possible that you'll be able to log in without issues into Steam network (client), but Steam web (website) will refuse to listen to you if you have 100 sessions established at once. ASF requires both Steam network and Steam web to be cooperative, it takes just one down to make you issues you won't recover from.
+---
 
-If nothing helps and you have no clue what is broken, you can always enable `Debug` mode and see yourself in ASF log why exactly requests are failing. 예를 들면 다음과 같습니다:
+### ASF가 `5번 시도 후 요청 실패` 오류를 보이며 작동하지 않습니다!
+
+보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 참고하세요.
+
+자녀 보호 PIN이 원인이 아니라면, 이는 가장 흔한 오류이며 익숙해지셔야 합니다. 이는 단순히 ASF가 Steam 네트워크에 요청을 보냈지만 5번 연속으로 유효한 응답을 받지 못했다는 것을 의미합니다. 보통 Steam이 다운되었거나 일시적인 문제나 점검 중임을 의미합니다 - ASF는 이러한 문제를 인지하고 있으므로, 계속해서 여러 시간 동안 반복되지 않는 이상, 그리고 다른 사용자들에게는 이런 문제가 발생하지 않는 이상 걱정하실 필요는 없습니다.
+
+Steam이 다운되었는지 확인하려면 어떻게 하나요? **[Steam Status](https://steamstat.us)**는 Steam이 정상적으로 작동 **중이어야 하는지** 확인할 수 있는 훌륭한 자료이며, 특히 Community나 Web API 관련 오류가 보인다면 Steam에 문제가 발생하고 있는 것입니다. 잠시 동안 ASF가 알아서 처리하도록 두거나, 짧은 다운타임이 지나면 정상적으로 돌아올 때까지 기다리시거나, 아니면 직접 종료하고 기다리셔도 됩니다.
+
+하지만 항상 그런 것은 아니며, 경우에 따라 Steam의 문제가 Steam Status에서 감지되지 않을 수도 있습니다. 예를 들어 2016년 6월 7일 Valve가 Steam Community의 HTTPS 지원을 망가뜨렸을 때, HTTPS를 통해 **[SteamCommunity](https://steamcommunity.com)**에 접속하면 오류가 발생하는 사례가 있었습니다. 따라서 Steam Status를 무조건 맹신하지 마시고, 모든 것이 정상적으로 작동하는지는 직접 확인해보시는 것이 가장 좋습니다.
+
+이에 더해, Steam은 짧은 시간 내 과도한 요청을 보내면 IP를 일시적으로 밴하는 다양한 속도 제한(rate-limiting) 조치를 포함하고 있습니다. ASF는 이 점을 인지하고 있으며, 설정 파일에서 활용할 수 있는 다양한 제한 장치(limiter)를 제공합니다. 기본 설정값은 **합리적인** 봇 수를 기준으로 조정된 값입니다. 만약 Steam조차 그만하라고 신호를 보낼 만큼 엄청나게 많은 봇을 운영하고 계시다면, Steam이 더 이상 경고를 보내지 않을 때까지 직접 값을 조정하거나, 아니면 안내받은 대로 따르셔야 합니다. 후자는 선택지가 아니라고 가정하고, 관련 내용을 읽어보시고 특히 모든 웹 요청에 적용되는 일반 제한 장치인 `WebLimiterDelay`에 주목하시기 바랍니다.
+
+모두에게 통하는 "황금률"은 존재하지 않습니다. 제한(block)은 제3자 요인의 영향을 많이 받기 때문에, 직접 실험을 통해 본인에게 맞는 값을 찾아야 합니다. 는 값을 찾아야 합니다. 제 말을 무시하고 정상 작동이 보장되는 `10000`과 같은 값을 그냥 사용하셔도 되지만, 그럴 경우 ASF가 모든 것에 10초 만에 반응하고 배지 파싱에 5분이 걸리는 것에 대해 불평하지는 마세요. 이에 더해, 봇 수가 워낙 엄청나게 많아서 위에서 언급한 **[하드 리밋(hard limit)](#how-many-bots-can-i-run-with-asf)**에 걸리는 상황이라면, 어떤 제한 장치를 조정해도 전혀 효과가 없을 가능성도 충분히 있습니다. 네, Steam 네트워크(클라이언트)에는 문제없이 로그인할 수 있지만, 동시에 100개의 세션을 연결한다면 Steam 웹(웹사이트)이 응답을 거부하는 상황도 충분히 발생할 수 있습니다. ASF는 Steam 네트워크와 Steam 웹이 모두 정상적으로 협조해야 하며, 둘 중 하나만 다운되어도 복구할 수 없는 문제가 발생할 수 있습니다.
+
+아무것도 도움이 되지 않고 무엇이 문제인지 전혀 감이 잡히지 않는다면, 언제든지 `Debug` 모드를 활성화하여 ASF 로그에서 정확히 어떤 요청이 왜 실패하고 있는지 직접 확인하실 수 있습니다. 예를 들면 다음과 같습니다:
 
 ```text
 InternalRequest() HEAD https://steamcommunity.com/my/edit/settings
 InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 ```
 
-See that `Forbidden` code? This means that you got temporarily banned for excessive amount of requests, because you didn't tweak `WebLimiterDelay` properly yet (assuming you get the same error code for all other requests as well). There could be other reasons listed there, such as `InternalServerError`, `ServiceUnavailable` and timeouts that indicate Steam maintenance/issues. You can always try to visit the link mentioned by ASF yourself and check if it works - if it doesn't, then you know why ASF can't access that either. If it does, and the same error doesn't go away after a day or two, it may be worth investigating and reporting.
+저 `Forbidden` 코드가 보이시나요? 이는 과도한 요청으로 인해 일시적으로 밴을 당했다는 의미입니다. 아직 `WebLimiterDelay`를 제대로 조정하지 않으셨기 때문입니다(다른 모든 요청에서도 동일한 오류 코드가 발생한다는 전제 하에). 그 외에도 `InternalServerError`, `ServiceUnavailable`, 그리고 Steam의 점검/문제 상황을 나타내는 타임아웃 등 다른 원인이 있을 수 있습니다. ASF가 언급한 링크에 직접 접속하여 정상적으로 작동하는지 확인해보실 수도 있습니다 - 만약 작동하지 않는다면, 왜 ASF도 그 링크에 접근할 수 없는지 알 수 있을 것입니다. 만약 정상 작동하는데도 하루 이틀이 지나도 동일한 오류가 계속된다면, 조사하고 신고할 가치가 있을 수 있습니다.
 
-Before doing that you should **make sure that the error is worth reporting in the first place**. If it's mentioned in this FAQ, such as trading-related issue, then that's out. If it's temporary issue that happened once or twice, especially when your network was unstable or Steam was down - that's out. However, if you were able to reproduce your issue several times in a row, across 2 days, restarted ASF as well as your machine in the process and made sure that there is no FAQ entry here to help resolve it, then this may be worth asking about.
-
----
-
-### ASF seems to freeze and doesn't print anything on the console until I press a key!
-
-You're most likely using Windows and your console has QuickEdit mode enabled. Refer to **[this](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** question on StackOverflow for technical explanation. You should disable QuickEdit mode by right clicking your ASF console window, opening properties, and unchecking appropriate checkbox.
+다만 그렇게 하시기 전에 **해당 오류가 애초에 신고할 가치가 있는지 먼저 확인**하셔야 합니다. 만약 이 FAQ에서 이미 언급된 내용이라면(예: 거래 관련 문제), 신고 대상이 아닙니다. 네트워크가 불안정했거나 Steam이 다운되었을 때처럼, 한두 번 발생한 일시적인 문제였다면 역시 신고 대상이 아닙니다. 다만 만약 2일에 걸쳐 문제를 여러 번 재현하는 데 성공했고, 그 과정에서 ASF와 본인의 기기를 재시작했으며, 이 FAQ에도 해결책이 될 만한 항목이 없다는 것을 확인하셨다면, 문의해보실 가치가 있을 수 있습니다.
 
 ---
 
-### ASF can't accept or send trades!
+### ASF가 멈춘 것처럼 보이고, 제가 키를 누르기 전까지는 콘솔에 아무것도 출력되지 않아요!
 
-Obvious thing first - new accounts start as limited. Until you unlock account by loading its wallet or spending $5 in the store, ASF can't accept neither send trades using this account. In this case, ASF will state that inventory seems empty, because every card that is in it is non-tradable.
-
-Next, if you do not use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, it's possible that ASF in fact accepted/sent trade, but you need to confirm it via your e-mail. Likewise, if you use classic 2FA, you need to confirm the trade via your authenticator. Confirmations are **mandatory** now, so if you don't want to accept them by yourself, consider importing your authenticator into ASF 2FA.
-
-Also notice that you can trade only with your friends, and people with known trade link. If you're trying to initiate *Bot -> Master* trade, such as `loot`, then you need to either have your bot on your friendlist, or your `SteamTradeToken` declared in Bot's config. Make sure that the token is valid - otherwise, you won't be able to send a trade.
-
-Lastly, remember that new devices have 7-days trade lock, so if you've just added your account to ASF, wait at least 7 days - everything should work after that period. That limitation includes **both** accepting **and** sending trades. It does not always trigger, and there are people who can send and accept trades instantly. Majority of the people are affected though, and the lock **will** happen, even if you can send and accept trades through your steam client on the same machine. Just wait patiently, there's nothing you can do to make it faster. Likewise, you may get similar lock for removing/changing various Steam security-related settings, such as 2FA, SteamGuard, password, e-mail and likewise. In general, check if you can send a trade from that account yourself, if yes, very likely it's classic 7-days lock from new device.
-
-And finally, keep in mind that one account can have only 5 pending trades to another one, so ASF will fail to send trades if you have 5 (or more) pending ones from that one bot to accept already. This is rarely a problem, but it's also worth mentioning, especially if you set ASF to auto-send trades, yet you're not using ASF 2FA and forgot to actually confirm them.
-
-If nothing helped, you can always enable `Debug` mode and check yourself why requests are failing. Please note that Steam talks nonsense most of the time, and provided reason may not make any logical sense, or can be even entirely incorrect - if you decide to interpret that reason, make sure you have decent knowledge about Steam and its quirks. It's also quite common to see that issue with no logical reason, and the only suggested solution in this case is to re-add account to ASF (and wait 7 days again). Sometimes this issue also fixes itself *magically*, the same way it breaks. However, usually it's just either 7-days trade lock, temporary steam problem, or both. It's best to give it a few days before manually checking what is wrong, unless you have some urge to debug the real cause (and usually you'll be forced to wait anyway, because error message won't make any sense, neither help you in the slightest).
-
-In any case, ASF can only **try** to send a proper request to Steam in order to accept/send trade. Whether Steam accepts that request, or not, is out of the scope of ASF, and ASF will not magically make it work. There's no bug related to that feature, and there is also nothing to improve, because logic is happening outside of ASF. Therefore, do not ask for fixing stuff that is not broken, and also do not ask why ASF can't accept or send trades - **I don't know, and ASF doesn't know either**. Either deal with it, or fix yourself, if you know better.
+Windows를 사용 중이며 ASF 콘솔에 QuickEdit 모드가 활성화되어 있을 가능성이 매우 높습니다. 기술적인 설명은 StackOverflow의 **[이 질문](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)**을 참고해 보세요. ASF 콘솔 창에서 마우스 우클릭 후 속성을 열어 해당 체크박스를 해제하면 QuickEdit 모드를 비활성화하실 수 있습니다.
 
 ---
 
-### Why do I have to put 2FA/SteamGuard code on each login? / *Removed expired login key*
+### ASF가 거래를 수락하거나 전송하지 못해요!
 
-ASF uses login keys (if you kept `UseLoginKeys` enabled) for keeping credentials valid, the same mechanism that Steam uses - 2FA/SteamGuard token is required only once. However, due to Steam network issues and quirks, it's entirely possible that login key is not saved in the network, we've already seen such issues not only with ASF, but with regular steam client as well (a need to input login + password on each run, regardless of "remember me" option).
+가장 먼저 확인할 명백한 사항 - 새로 생성된 계정은 제한(limited) 상태로 시작합니다. 지갑에 금액을 충전하거나 상점에서 5달러 이상 지출하여 계정 제한을 해제하기 전까지는, 해당 계정으로 ASF가 거래를 수락하거나 전송할 수 없습니다. 이 경우, 인벤토리에 있는 모든 카드가 거래 불가능(non-tradable) 상태이기 때문에 ASF는 인벤토리가 비어있는 것처럼 보인다고 표시할 것입니다.
 
-You could remove `BotName.db` and `BotName.bin` (if available) of affected account and try to link ASF to your account once again, but that likely won't do anything. Some users have reported that **[deauthorizing all devices](https://store.steampowered.com/twofactor/manage)** on Steam side should help, changing password will do the same. However, those are only workarounds that are not even guaranteed to work, the real ASF-based solution is to import your authenticator as **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** - this way ASF can generate tokens automatically when they're needed, and you don't have to input them manually. Usually the issue magically solves itself after some time, so you can simply wait for that to happen. Of course you can also ask Valve for solution, because I can't force Steam network to accept our login keys.
+다음으로, **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하지 않는 경우, ASF가 실제로는 거래를 수락/전송했지만 이메일을 통해 확인이 필요한 상태일 수 있습니다. 마찬가지로, 클래식 2FA를 사용 중이시라면 인증 앱을 통해 거래를 확인해야 합니다. 이제 거래 승인(confirmation)은 **필수** 사항이므로, 직접 일일이 승인하고 싶지 않으시다면 인증 앱을 ASF 2FA로 가져오는 것을 고려해보세요.
 
-As a side note, you can also turn off login keys with `UseLoginKeys` config property set to `false`, but this will not solve the problem, only skip the initial login key failure. ASF is already aware of the issue explained here and will try its best to not use login keys if it can guarantee itself all login credentials, so there is no need to tweak `UseLoginKeys` manually if you can provide all login details together with using ASF 2FA.
+또한 친구로 등록된 사람, 그리고 알려진 거래 링크를 가진 사람과만 거래할 수 있다는 점도 참고하세요. 만약 *봇 -> 마스터* 방향의 거래(예: `loot`)를 시작하려는 경우라면, 봇을 본인의 친구 목록에 추가해두거나, 봇의 설정에 `SteamTradeToken`을 등록해두어야 합니다. 토큰이 유효한지 반드시 확인하세요 - 그렇지 않으면 거래를 전송할 수 없습니다.
 
----
+마지막으로, 새 기기에는 7일간의 거래 제한(trade lock)이 걸린다는 점을 기억하세요. 방금 ASF에 계정을 추가하셨다면, 최소 7일을 기다려야 합니다 - 그 기간이 지나면 모든 것이 정상적으로 작동할 것입니다. 이 제한은 거래 수락과 전송 **모두**에 **동일하게** 적용됩니다. 항상 발동하는 것은 아니며, 즉시 거래를 보내고 받을 수 있는 사람들도 있습니다. 다만 대다수의 사람들에게는 이 제한이 적용되며, 동일한 기기에서 Steam 클라이언트로는 거래를 정상적으로 보내고 받을 수 있다 해도 이 잠금은 **여전히** 발생합니다. 그냥 참을성 있게 기다리세요. 더 빠르게 만들 수 있는 방법은 없습니다. 마찬가지로, 2FA, SteamGuard, 비밀번호, 이메일 등 다양한 Steam 보안 관련 설정을 제거하거나 변경할 때도 유사한 잠금이 걸릴 수 있습니다. 일반적으로는, 해당 계정에서 직접 거래를 보낼 수 있는지 확인해보세요. 만약 가능하다면, 이는 새 기기로 인한 전형적인 7일 잠금일 가능성이 매우 높습니다.
 
-### I'm getting error: *Unable to login to Steam: `InvalidPassword` or `RateLimitExceeded`*
+마지막으로, 한 계정은 다른 계정에게 최대 5건의 대기 중인(pending) 거래만 보낼 수 있다는 점을 기억하세요. 만약 특정 봇으로부터 이미 5건(또는 그 이상)의 대기 중인 거래가 수락을 기다리고 있다면, ASF는 거래 전송에 실패할 것입니다. 이는 드문 문제이긴 하지만, 특히 ASF를 거래 자동 전송으로 설정해두고 ASF 2FA를 사용하지 않아 실제로는 승인을 깜빡한 경우에 발생할 수 있으므로 언급할 가치가 있습니다.
 
-This error can mean a lot of things, some of them include:
+아무것도 도움이 되지 않는다면, 언제든지 `Debug` 모드를 활성화하여 어떤 요청이 왜 실패하고 있는지 직접 확인하실 수 있습니다. Steam은 대부분의 경우 말이 안 되는 이유를 제시하며, 제공되는 사유가 전혀 논리적이지 않거나 완전히 잘못된 경우도 있다는 점을 유념하세요 - 만약 그 이유를 직접 해석하려 하신다면, Steam과 그 특이 현상에 대한 어느 정도의 지식을 갖추고 계셔야 합니다. 이렇다 할 논리적인 이유 없이 이런 문제가 발생하는 경우도 상당히 흔하며, 이 경우 유일하게 권장되는 해결책은 ASF에 계정을 다시 추가하는 것입니다(그리고 다시 7일을 기다리는 것입니다). 때로는 이 문제가 발생했을 때와 마찬가지로 *마법처럼* 저절로 해결되기도 합니다. 하지만 보통은 7일간의 거래 제한(trade lock), 일시적인 Steam 문제, 또는 둘 다인 경우가 대부분입니다. 실제 원인을 직접 디버깅하고 싶은 강한 충동이 있는 게 아니라면, 며칠 정도 기다린 후 수동으로 확인해보는 것이 좋습니다(어차피 기다려야 하는 경우가 대부분이며, 오류 메시지가 전혀 도움이 되지 않기 때문입니다).
 
-- Invalid Login/Password combination (obviously)
-- Expired login key used by ASF for logging in
-- Too many failed login attempts in short period of time (anti-bruteforce)
-- Too many login attempts in short period of time (rate-limiting)
-- Requirement of captcha to log in (very likely to be caused by two reasons above)
-- Any other reason Steam Network may have preventing you from logging in
-
-In case of anti-bruteforce and rate-limiting, problem will disappear after some time, so just wait and don't attempt to log in in the meantime. If you hit that issue frequently, perhaps it's wise to increase `LoginLimiterDelay` config property of ASF. Excessive program restarts and other intentional/non-intentional login requests definitely won't help with that issue, so try to avoid it if possible.
-
-In case of expired login key - ASF will remove old one and ask for new one on next login (which will require from you putting 2FA token if your account is 2FA-protected. If your account is using ASF 2FA, token will be generated and used automatically). This can naturally happen over time, but if you get this issue on each login, it's possible that Steam for some reason decided to ignore our login key save requests, as mentioned in the issue **[above](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**. You can of course disable `UseLoginKeys` entirely, but that won't solve the issue, only avoid a need of removing expired login keys each time. The real solution, as per the issue above, is to use ASF 2FA.
-
-And lastly, if you used wrong login + password combination, obviously you need to correct this, or disable bot that is attempting to connect using those credentials. ASF can't guess on its own whether `InvalidPassword` means invalid credentials, or any of the reasons listed above, therefore it'll keep trying until it succeeds.
-
-Keep in mind that ASF has its own built-in system to react accordingly to steam quirks, eventually it will connect and resume its job, therefore it's not required to do anything if the issue is temporary. Restarting ASF in order to magically fix problems will only make things worse (as new ASF won't know previous ASF state of not being able to log in, and try to connect instead of waiting), so avoid doing that unless you know what you're doing.
-
-Finally, as with every Steam request - ASF can only **try** to log in, using your provided credentials. Whether that request will succeed or not is out of the scope and logic of ASF - there is no bug, and nothing can be fixed neither improved in this regard.
+어떤 경우든 ASF는 거래를 수락/전송하기 위해 Steam에 적절한 요청을 **시도**할 수 있을 뿐입니다. 해당 요청을 Steam이 수락할지 여부는 ASF의 범위 밖의 일이며, ASF가 마법처럼 작동하게 만들 수는 없습니다. 이 기능과 관련된 버그는 없으며, 개선할 부분도 없습니다. 왜냐하면 관련 로직이 ASF 외부에서 처리되기 때문입니다. 따라서 고장 나지 않은 것을 고쳐달라고 요청하지 마시고, ASF가 왜 거래를 수락하거나 전송하지 못하는지도 묻지 마세요 - **저희도 모르고, ASF도 모릅니다**. 직접 해결하시거나, 더 잘 아신다면 스스로 고쳐 쓰시기 바랍니다.
 
 ---
 
-### I can't input login details that ASF is asking for
-### `System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected`
-### `System.IO.IOException: Input/output error`
-### `RequestInput() input is invalid!`
+### 왜 로그인할 때마다 2FA/SteamGuard 코드를 입력해야 하나요? / *만료된 로그인 키가 제거되었습니다*
 
-If this error happened during ASF input (e.g. you can see `GetUserInput()` in the stacktrace) then it's caused by your environment which prohibits ASF from reading standard input of your console. That can occur due to a lot of reasons, but the most common one is you running ASF in the wrong environment (e.g. in `systemd`, `nohup` or `&` background instead of e.g. `screen` on Linux). If ASF can't access its standard input, then you'll see this error logged and ASF's inability to use your details during runtime.
+ASF는 (만약 `UseLoginKeys`를 활성화한 상태로 두었다면) 로그인 키를 사용하여 자격 증명을 유효하게 유지합니다. 이는 Steam이 사용하는 것과 동일한 방식으로, 2FA/SteamGuard 토큰은 한 번만 필요합니다. 하지만 Steam 네트워크의 문제나 특이 현상으로 인해, 로그인 키가 네트워크에 저장되지 않는 경우가 충분히 있을 수 있습니다. 이런 문제는 ASF뿐만 아니라 일반 Steam 클라이언트에서도 이미 확인된 바 있습니다("로그인 정보 저장" 옵션 여부와 관계없이 실행할 때마다 로그인/비밀번호를 입력해야 하는 경우).
 
-Normally you should correct the above issue, i.e. allow ASF to access standard input so you can supply the details. However, if you **expect** this to happen, so you **intend** to run ASF in input-less environment, then you should explicitly tell ASF that it's the case, by setting **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** mode appropriately. This will tell ASF to never ask for user input under any circumstance, allowing you to run ASF in input-less environments safely. You can answer selected input prompts through other means in this mode, e.g. in ASF-ui.
+해당 계정의 `BotName.db`와 (있다면) `BotName.bin`을 삭제한 후 ASF를 계정에 다시 연결해볼 수 있지만, 대체로 별다른 효과는 없을 것입니다. 일부 사용자들은 Steam 측에서 **[모든 기기의 인증 해제](https://store.steampowered.com/twofactor/manage)**를 하면 도움이 되었다고 보고했으며, 비밀번호 변경도 동일한 효과가 있습니다. 다만 이는 효과가 보장되지 않는 임시방편일 뿐이며, ASF 기반의 진짜 해결책은 인증 앱(authenticator)을 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**로 가져오는 것입니다 - 이렇게 하면 ASF가 필요할 때 자동으로 토큰을 생성하므로, 수동으로 입력할 필요가 없어집니다. 보통 이 문제는 시간이 지나면 저절로 해결되므로, 그냥 기다리시면 됩니다. 물론 Valve에 해결책을 문의하실 수도 있습니다. 저희는 Steam 네트워크가 저희의 로그인 키를 받아들이도록 강제할 수 없기 때문입니다.
 
----
-
-### `System.Net.Http.WinHttpException: A security error occurred`
-
-This error happens when ASF can't establish secure connection with given server, almost exclusively because of SSL certificate mistrust.
-
-In almost all cases this error is caused by **wrong date/time on your machine**. Every SSL certificate has issued date and expiry date. If your date is invalid and out of those two bounds then the certificate can't be trusted due to a potential **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** attack and ASF refuses to make a connection.
-
-Obvious solution is to set the date on your machine appropriately. It's highly recommended to use automatic date synchronization, such as native synchronization available on Windows, or `ntpd` on Linux.
-
-If you made sure that the date on your machine is appropriate and the error doesn't want to go away, SSL certificates that your system trusts could be out-of-date or invalid. In this case you should ensure that your machine can establish secure connections, for example by checking if you can access `https://github.com` with any browser of your choice, or CLI tool such as `curl`. If you confirmed that this works properly, feel free to ask us for support.
+참고로 `UseLoginKeys` 설정 속성을 `false`로 설정하여 로그인 키 기능 자체를 끌 수도 있지만, 이는 문제를 해결하는 것이 아니라 초기 로그인 키 실패 과정만 건너뛰는 것입니다. ASF는 이미 여기서 설명한 문제를 인지하고 있으며, 모든 로그인 정보를 확실히 보장할 수 있다면 로그인 키를 사용하지 않도록 최선을 다합니다. 따라서 ASF 2FA와 함께 모든 로그인 정보를 제공한다면 `UseLoginKeys`를 수동으로 조정할 필요가 없습니다.
 
 ---
 
-### `System.Threading.Tasks.TaskCanceledException: A task was canceled`
+### *Steam에 로그인할 수 없습니다: `InvalidPassword` 또는 `RateLimitExceeded`* 오류가 발생합니다
 
-This warning means that Steam did not answer to ASF request in given time. Usually it's caused by Steam networking hiccups and does not affect ASF in any way. In other cases it's the same as request failing after 5 tries. Reporting this issue makes no sense most of the time, as we can't force Steam to respond to our requests.
+이 오류는 여러 가지 의미를 가질 수 있으며, 그중 일부는 다음과 같습니다:
+
+- 잘못된 로그인/비밀번호 조합(당연한 경우)
+- ASF 로그인에 사용된 만료된 로그인 키
+- 짧은 시간 내 과도한 로그인 실패 시도(무차별 대입 공격 방지)
+- 짧은 시간 내 과도한 로그인 시도(속도 제한)
+- 로그인 시 캡차 요구(위 두 가지 원인으로 인해 발생했을 가능성이 매우 높음)
+- Steam 네트워크가 로그인을 막을 수 있는 그 외의 이유들
+
+무차별 대입 공격 방지 및 속도 제한으로 인한 경우, 시간이 지나면 문제가 자연히 사라지므로 그동안은 기다리시고 로그인을 시도하지 마세요. 이 문제를 자주 겪는다면, ASF의 `LoginLimiterDelay` 설정 속성 값을 늘리는 것이 현명할 수 있습니다. 과도한 프로그램 재시작 및 기타 의도적/비의도적인 로그인 요청은 이 문제 해결에 전혀 도움이 되지 않으니, 가능하면 피하시기 바랍니다.
+
+로그인 키가 만료된 경우 - ASF는 기존 키를 제거하고 다음 로그인 시 새 키를 요청합니다(계정이 2FA로 보호되어 있다면 2FA 토큰 입력이 필요합니다. ASF 2FA를 사용 중이라면, 토큰이 자동으로 생성되어 사용됩니다). 이는 시간이 지나면서 자연스럽게 발생할 수 있는 현상이지만, 만약 로그인할 때마다 이 문제가 발생한다면, **[위에서](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)** 언급한 것처럼 Steam이 어떤 이유로든 저희의 로그인 키 저장 요청을 무시하고 있을 가능성이 있습니다. 물론 `UseLoginKeys`를 완전히 비활성화할 수도 있지만, 이는 문제 자체를 해결하는 것이 아니라 매번 만료된 로그인 키를 제거해야 하는 번거로움을 피하는 것일 뿐입니다. 위 문제에 대한 진짜 해결책은 ASF 2FA를 사용하는 것입니다.
+
+마지막으로, 잘못된 로그인/비밀번호 조합을 사용했다면, 당연히 이를 수정하거나 해당 자격 증명으로 연결을 시도 중인 봇을 비활성화해야 합니다. ASF는 `InvalidPassword`가 실제로 잘못된 자격 증명을 의미하는 것인지, 위에서 언급한 다른 원인들 중 하나인지 스스로 판단할 수 없으므로, 성공할 때까지 계속 재시도합니다.
+
+ASF는 Steam의 특이 현상에 적절히 대응하는 자체 내장 시스템을 갖추고 있으므로, 결국에는 연결에 성공하여 작업을 재개하게 됩니다. 따라서 문제가 일시적인 것이라면 별도로 아무것도 할 필요가 없습니다. 문제를 마법처럼 해결하기 위해 ASF를 재시작하는 것은 오히려 상황을 악화시킬 뿐입니다(새로 시작된 ASF는 이전 ASF가 로그인하지 못했던 상태를 알지 못하므로, 대기하는 대신 다시 연결을 시도하게 됩니다). 따라서 정확히 무엇을 하는지 알지 못한다면 이런 행동은 피하세요.
+
+마지막으로, 다른 모든 Steam 요청과 마찬가지로 ASF는 제공된 자격 증명을 사용하여 로그인을 **시도**할 수 있을 뿐입니다. 해당 요청이 성공할지 여부는 ASF의 범위와 로직 밖의 일이며, 이 부분에 대해서는 고칠 수 있는 버그도, 개선할 수 있는 점도 없습니다.
 
 ---
 
-### `The type initializer for 'System.Security.Cryptography.CngKeyLite' threw an exception`
+### ASF가 요구하는 로그인 정보를 입력할 수 없습니다
+### `System.InvalidOperationException: 애플리케이션에 콘솔이 없거나 콘솔 입력이 리디렉션된 경우 키를 읽을 수 없습니다`
+### `System.IO.IOException: 입출력 오류`
+### `RequestInput() 입력이 유효하지 않습니다!`
 
-This problem is almost exclusively caused by disabled/stopped `CNG Key Isolation` Windows service, which provides core cryptography functionality for ASF, without which the program isn't able to run. You can fix this issue by launching `services.msc` and ensuring that `CNG Key Isolation` Windows service doesn't have disabled startup and is currently running.
+이 오류가 ASF 입력 과정에서 발생했다면(예: 스택 트레이스에서 `GetUserInput()`이 보이는 경우), 이는 사용 중인 환경이 ASF가 콘솔의 표준 입력을 읽는 것을 막고 있기 때문입니다. 이는 여러 이유로 발생할 수 있지만, 가장 흔한 원인은 잘못된 환경에서 ASF를 실행하고 있는 경우입니다(예: Linux에서 `screen` 대신 `systemd`, `nohup`, 또는 `&` 백그라운드 방식으로 실행하는 경우). ASF가 표준 입력에 접근할 수 없으면, 이 오류가 로그에 기록되고 런타임 중 세부 정보를 입력할 수 없는 상태가 됩니다.
+
+일반적으로는 위 문제를 수정해야 합니다. 즉, ASF가 표준 입력에 접근할 수 있도록 허용하여 세부 정보를 직접 입력할 수 있게 해야 합니다. 하지만 만약 이런 상황이 발생할 것을 **예상**하고 있고, 입력이 불가능한 환경에서 ASF를 실행할 **의도**라면, **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** 모드를 적절히 설정하여 명시적으로 그 사실을 ASF에 알려주어야 합니다. 이렇게 설정하면 ASF는 어떤 상황에서도 사용자 입력을 요청하지 않게 되며, 이를 통해 입력이 불가능한 환경에서도 안전하게 ASF를 실행할 수 있습니다. 이 모드에서도 ASF-ui와 같은 다른 수단을 통해 선택된 입력 프롬프트에 답변하실 수 있습니다.
+
+---
+
+### `System.Net.Http.WinHttpException: 보안 오류가 발생했습니다`
+
+이 오류는 ASF가 지정된 서버와 안전한 연결을 수립하지 못할 때 발생하며, 거의 대부분 SSL 인증서 신뢰 문제로 인한 것입니다.
+
+거의 모든 경우, 이 오류는 **사용자 기기의 잘못된 날짜/시간**으로 인해 발생합니다. 모든 SSL 인증서에는 발급일과 만료일이 있습니다. 만약 기기의 날짜가 유효하지 않아 이 두 기준 범위를 벗어난다면, 잠재적인 **[중간자 공격(MITM)](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** 가능성으로 인해 해당 인증서를 신뢰할 수 없게 되며, ASF는 연결을 거부합니다.
+
+명확한 해결 방법은 기기의 날짜를 올바르게 설정하는 것입니다. Windows의 기본 제공 동기화 기능이나 Linux의 `ntpd`와 같은 자동 날짜 동기화 기능을 사용하는 것을 강력히 권장합니다.
+
+기기의 날짜가 올바르게 설정되어 있는데도 오류가 계속 사라지지 않는다면, 시스템이 신뢰하는 SSL 인증서 목록 자체가 오래되었거나 유효하지 않을 수 있습니다. 이 경우, 원하는 브라우저나 `curl`과 같은 CLI 도구로 `https://github.com`에 접속이 되는지 확인하는 등의 방법으로 기기가 정상적으로 안전한 연결을 수립할 수 있는지 확인해 보세요. 이 부분이 정상적으로 작동하는 것을 확인하셨다면, 언제든지 저희에게 지원을 요청해 주세요.
+
+---
+
+### `System.Threading.Tasks.TaskCanceledException: 작업이 취소되었습니다`
+
+이 경고는 Steam이 지정된 시간 내에 ASF의 요청에 응답하지 않았음을 의미합니다. 보통 Steam 네트워크의 일시적인 문제로 인해 발생하며, ASF에는 어떠한 영향도 주지 않습니다. 다른 경우에는 5번 시도 후 요청이 실패하는 것과 동일한 상황입니다. 저희는 Steam이 요청에 응답하도록 강제할 수 없으므로, 대부분의 경우 이 문제를 신고하는 것은 의미가 없습니다.
+
+---
+
+### `'System.Security.Cryptography.CngKeyLite'의 형식 이니셜라이저에서 예외가 발생했습니다`
+
+이 문제는 거의 대부분 Windows의 `CNG Key Isolation` 서비스가 비활성화되었거나 중지된 경우에 발생합니다. 이 서비스는 ASF가 실행되기 위해 필요한 핵심 암호화 기능을 제공하는 서비스이며, 이것 없이는 프로그램이 실행될 수 없습니다. `services.msc`를 실행하여 `CNG Key Isolation` Windows 서비스가 비활성화되어 있지 않고 현재 실행 중인지 확인하면 이 문제를 해결할 수 있습니다.
 
 ---
 
 ### 내 백신 프로그램이 ASF를 악성프로그램으로 탐지했습니다! 이게 무슨 일인가요?
 
-**Ensure that you downloaded ASF from trusted source**. The only official and trusted source is **[ASF releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** page on GitHub (and this is also the source for ASF auto-updates) - **any other source is untrusted by definition and can contain malware added by other people** - you should not trust any other download location, ensure that your ASF always comes from us.
+**ASF를 신뢰할 수 있는 출처에서 다운로드했는지 확인하세요**. 유일한 공식적이고 신뢰할 수 있는 출처는 GitHub의 **[ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 페이지입니다(이곳은 ASF 자동 업데이트의 출처이기도 합니다) - **그 외의 다른 출처는 정의상 신뢰할 수 없으며, 다른 사람이 추가한 악성코드가 포함되어 있을 수 있습니다** - 다른 어떤 다운로드 경로도 신뢰하지 마시고, 항상 저희로부터 직접 ASF를 받으시기 바랍니다.
 
-If you confirmed that ASF is downloaded from trusted source, then very likely it's simply a false positive. This **happened in the past**, **is happening right now**, and **will happen in the future**. If you're worried about actual safety when using ASF, then I suggest scanning ASF with many different AVs for actual detection ratio, for example through **[VirusTotal](https://www.virustotal.com)** (or any other web service of your choice like this).
+ASF를 신뢰할 수 있는 출처에서 다운로드했다는 것을 확인하셨다면, 이는 십중팔구 오탐(false positive)일 가능성이 매우 높습니다. 이런 일은 **과거에도 있었고**, **지금도 일어나고 있으며**, **앞으로도 계속 일어날 것입니다**. ASF를 사용할 때 실제 안전성이 걱정되신다면, **[VirusTotal](https://www.virustotal.com)**(또는 이와 유사한 다른 웹 서비스)을 통해 여러 다양한 백신 프로그램으로 ASF를 스캔하여 실제 탐지 비율을 확인해 보시길 권장합니다.
 
-If the AV that you're using falsely detects ASF as a malware, then **it's a good idea to send this file sample back to developers of your AV, so they can analyze it and improve their detection engine**, as clearly it's not working as good as you think it does. There is no issue in ASF code, and there is also nothing to fix for us, since we're not distributing malware in the first place, therefore it doesn't make any sense to report those false-positives to us. We highly recommend to send ASF sample for further analysis like stated above, but if you don't want to bother with it, then you can always add ASF to some kind of AV exceptions, disable your AV or simply use another one. Sadly, we're used to AVs being stupid, as every once in a while some AV detects ASF as a virus, which usually lasts very short and is being patched up quickly by the devs, but like we pointed out above - **it happened**, **happens** and **will happen** all the time. ASF doesn't include any malicious code, you can review ASF code and even compile from source yourself. We're not hackers to obfuscate ASF code in order to hide from AV heuristics and false positives, so do not expect from us to fix what is not broken - there is no "virus" for us to fix.
+사용 중인 백신이 ASF를 악성코드로 잘못 탐지한다면, **해당 백신 개발사에게 이 파일 샘플을 보내어 분석과 탐지 엔진 개선에 활용하도록 하는 것**이 좋은 방법입니다. 현재 그 탐지 엔진이 제대로 작동하고 있지 않다는 것이 명백하기 때문입니다. ASF 코드 자체에는 아무런 문제가 없으며, 저희 쪽에서 고칠 것도 없습니다. 애초에 저희는 악성코드를 배포하고 있지 않기 때문에, 이런 오탐 사례를 저희에게 신고하는 것은 아무런 의미가 없습니다. 위에서 언급한 대로 추가 분석을 위해 ASF 샘플을 보내주실 것을 강력히 권장드리지만, 굳이 그렇게까지 하고 싶지 않으시다면 언제든 ASF를 백신 예외 목록에 추가하시거나, 백신을 비활성화하시거나, 그냥 다른 백신을 사용하셔도 됩니다. 안타깝지만 저희는 백신 프로그램들이 종종 엉뚱한 판단을 내리는 것에 이미 익숙합니다. 가끔 어떤 백신이 ASF를 바이러스로 탐지하는 경우가 있는데, 보통 매우 짧은 기간 내에 해당 백신 개발사가 빠르게 패치하여 해결됩니다. 다만 위에서 말씀드렸듯이 - **이런 일은 일어났었고**, **지금도 일어나고 있으며**, **앞으로도 계속 일어날 것입니다**. ASF에는 어떠한 악성코드도 포함되어 있지 않으며, 직접 ASF 코드를 검토하거나 소스코드로부터 직접 컴파일해 보실 수도 있습니다. 저희는 백신의 휴리스틱 탐지나 오탐을 피하기 위해 ASF 코드를 난독화하는 해커가 아니므로, 고장 나지 않은 것을 고쳐달라고 저희에게 기대하지 마세요 - 저희가 고칠 "바이러스" 자체가 존재하지 않습니다.

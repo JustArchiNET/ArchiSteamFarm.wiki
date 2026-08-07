@@ -1,12 +1,12 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin` is official ASF **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** developed by us, which allows you to contribute to **[SteamDB](https://steamdb.info)** project by sharing package tokens, app tokens and depot keys that your Steam account has access to. The extended info on collected data and why SteamDB needs it can be found on SteamDB's **[Token Dumper](https://steamdb.info/tokendumper)** page. The submitted data doesn't include any potentially-sensitive information, and posseses no security/privacy risk, as stated in above description.
+`SteamTokenDumperPlugin`은 저희가 개발한 공식 ASF **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**으로, 여러분의 Steam 계정이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키를 공유함으로써 **[SteamDB](https://steamdb.info)** 프로젝트에 기여할 수 있게 해줍니다. 수집된 데이터에 대한 자세한 정보와 SteamDB가 이를 필요로 하는 이유는 SteamDB의 **[Token Dumper](https://steamdb.info/tokendumper)** 페이지에서 확인하실 수 있습니다. 제출되는 데이터에는 잠재적으로 민감한 정보가 포함되지 않으며, 위 설명에 명시된 대로 보안/개인정보 위험이 전혀 없습니다.
 
 ---
 
-## Enabling the plugin
+## 플러그인 활성화하기
 
-ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but the plugin itself is disabled by default. You can enable the plugin by setting `SteamTokenDumperPluginEnabled` ASF global config property to `true`, in JSON syntax:
+ASF는 릴리스에 `SteamTokenDumperPlugin`을 함께 번들로 제공하지만, 이 플러그인 자체는 기본적으로 비활성화되어 있습니다. `SteamTokenDumperPluginEnabled` ASF 전역 설정 속성을 JSON 문법으로 `true`로 설정하여 플러그인을 활성화할 수 있습니다:
 
 ```json
 {
@@ -14,41 +14,41 @@ ASF comes with `SteamTokenDumperPlugin` bundled together with the release, but t
 }
 ```
 
-On the launch of the ASF program, the plugin will let you know whether it was enabled successfully through standard ASF logging mechanism. You can also enable the plugin through our web-based config generator.
+ASF 프로그램이 실행되면, 표준 ASF 로깅 메커니즘을 통해 플러그인이 성공적으로 활성화되었는지 알려줍니다. 웹 기반 설정 생성기를 통해서도 플러그인을 활성화할 수 있습니다.
 
 ---
 
-## Technical details
+## 기술적 세부 사항
 
-Upon enabling, the plugin will use the bots that you're running in ASF for data gathering in form of package tokens, app tokens and depot keys that your bots have access to. Data gathering module includes passive and active routines that are supposed to minimize the additional overhead caused by collecting data.
+활성화되면, 이 플러그인은 여러분이 ASF에서 실행 중인 봇들을 활용해 해당 봇들이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키 형태로 데이터를 수집합니다. 데이터 수집 모듈에는 데이터 수집으로 인해 발생하는 추가 부하를 최소화하기 위한 수동(passive) 및 능동(active) 루틴이 포함되어 있습니다.
 
-In order to fulfill the planned use case, in addition to data gathering routine explained above, submission routine is initialized as being responsible for determining what data needs to be submitted to SteamDB on periodic basis. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin will collect will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
+위에서 설명한 데이터 수집 루틴에 더해, 계획된 사용 사례를 완수하기 위해 주기적으로 어떤 데이터를 SteamDB에 제출해야 하는지 결정하는 역할을 담당하는 제출 루틴도 초기화됩니다. 이 루틴은 ASF 시작 후 최대 `1`시간 이내에 실행되며, 이후 `24`시간마다 반복됩니다. 이 플러그인은 전송해야 할 데이터의 양을 최소화하기 위해 최선을 다합니다. 따라서 일부 수집된 데이터가 제출할 필요가 없는 것으로 판단되어 건너뛰어질 수 있습니다(예: 접근 토큰을 변경하지 않는 앱 업데이트).
 
-The plugin uses a persistent cache database saved in `config/SteamTokenDumper.cache` location, which serves a similar purpose to `config/ASF.db` for ASF. The file is used in order to record the gathered and submitted data and minimize the amount of work that has to be done across different ASF runs. Removing the file causes the process to be restarted from scratch, which should be avoided if possible.
+이 플러그인은 `config/SteamTokenDumper.cache` 위치에 저장되는 영속적인 캐시 데이터베이스를 사용하며, 이는 ASF에서 `config/ASF.db`가 하는 것과 유사한 역할을 합니다. 이 파일은 수집 및 제출된 데이터를 기록하고, 서로 다른 ASF 실행 간에 수행해야 할 작업량을 최소화하기 위해 사용됩니다. 이 파일을 삭제하면 프로세스가 처음부터 다시 시작되므로, 가능하다면 삭제를 피하는 것이 좋습니다.
 
 ---
 
-## Data
+## 데이터
 
-ASF includes the contributor `steamID` in the request, which is determined as `SteamOwnerID` that you set in ASF, or in case you didn't, the Steam ID of the bot which owns the most licenses. The announced contributor might receive some additional perks from SteamDB for continuous help (e.g. donator rank on the website), but that is entirely up to SteamDB's discretion.
+ASF는 요청에 기여자(contributor)의 `steamID`를 포함시키며, 이는 여러분이 ASF에서 설정한 `SteamOwnerID` 값이나, 설정하지 않았다면 가장 많은 라이선스를 보유한 봇의 Steam ID로 결정됩니다. 등록된 기여자는 지속적인 도움에 대한 보상으로 SteamDB로부터 추가 혜택(예: 웹사이트 후원자 등급)을 받을 수도 있지만, 이는 전적으로 SteamDB의 재량에 달려 있습니다.
 
-In any case, SteamDB staff would like to thank you in advance for your help. The submitted data allows SteamDB to operate, in particular to track info about packages, apps and depots, which would no longer be possible without your help.
+어떤 경우든, SteamDB 스태프는 여러분의 도움에 미리 감사를 전하고 싶어합니다. 제출된 데이터는 SteamDB가 패키지, 앱, 디포에 대한 정보를 추적할 수 있게 해주며, 여러분의 도움 없이는 불가능한 일입니다.
 
 ---
 
 ## 명령어
 
-STD plugin comes with an extra ASF command, `std [Bots]`, which allows you to trigger refresh and submission for selected bots on demand. Using the command doesn't require enabled config, which allows you to skip automatic gathering and submission, and control the process yourself manually. Naturally it can also be executed with enabled config, which will simply trigger the usual gathering and submission procedures earlier than expected.
+STD 플러그인은 추가 ASF 명령어인 `std [Bots]`를 제공하며, 이를 통해 선택한 봇에 대해 원하는 시점에 갱신 및 제출을 실행할 수 있습니다. 이 명령어를 사용하기 위해 설정을 활성화할 필요는 없으며, 이를 통해 자동 수집 및 제출을 건너뛰고 프로세스를 직접 수동으로 제어할 수 있습니다. 물론 설정이 활성화된 상태에서도 실행할 수 있으며, 이 경우 단순히 평소보다 일찍 일반적인 수집 및 제출 절차가 실행됩니다.
 
-We recommend `!std ASF` in order to trigger refresh for all available bots. However, you can also trigger it for selected ones if you'd like to.
+사용 가능한 모든 봇에 대해 갱신을 실행하려면 `!std ASF`를 사용하는 것을 권장합니다. 다만 원하신다면 선택한 봇들에 대해서만 실행할 수도 있습니다.
 
 ---
 
-## Advanced config
+## 고급 설정
 
-Our plugin supports advanced config which might come useful for people that would like to tweak the internals to their preference.
+저희 플러그인은 내부 동작을 원하는 대로 조정하고 싶은 분들을 위한 고급 설정을 지원합니다.
 
-The advanced config has the following structure located within `ASF.json`:
+고급 설정은 `ASF.json` 내에 다음과 같은 구조로 위치합니다:
 
 ```json
 {
@@ -66,37 +66,37 @@ The advanced config has the following structure located within `ASF.json`:
 
 ### `Enabled`
 
-`bool` 타입으로 기본값은 `false`입니다. This property acts the same as `SteamTokenDumperPluginEnabled` root-level property explained above, and can be used instead, dedicated to people that would prefer to have entire plugin-related config in its own structure (so most likely those already using other advanced properties explained below).
+`bool` 타입으로 기본값은 `false`입니다. 이 속성은 위에서 설명한 최상위 수준의 `SteamTokenDumperPluginEnabled` 속성과 동일하게 동작하며, 그 대신 사용할 수 있습니다. 플러그인 관련 설정 전체를 자체 구조 안에 두고 싶은 사람들을 위한 것입니다(따라서 아래에 설명된 다른 고급 속성을 이미 사용 중인 경우일 가능성이 높습니다).
 
 ---
 
 ### `SecretAppIDs`
 
-`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. This property specifies `appIDs` that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. 이 속성은 플러그인이 확인하지 않을, 그리고 이미 확인된 경우에는 토큰을 제출하지 않을 `appIDs`를 지정합니다. 이 속성은 미공개 항목에 대한 잠재적으로 민감한 정보에 접근할 수 있는 사람들, 특히 개발자, 퍼블리셔 또는 비공개 베타 테스터에게 유용할 수 있습니다.
 
 ---
 
 ### `SecretDepotIDs`
 
-`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. This property specifies `depotIDs` that the plugin won't resolve, and if they're already resolved, won't submit the key for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. 이 속성은 플러그인이 확인하지 않을, 그리고 이미 확인된 경우에는 키를 제출하지 않을 `depotIDs`를 지정합니다. 이 속성은 미공개 항목에 대한 잠재적으로 민감한 정보에 접근할 수 있는 사람들, 특히 개발자, 퍼블리셔 또는 비공개 베타 테스터에게 유용할 수 있습니다.
 
 ---
 
 ### `SecretPackageIDs`
 
-`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. This property specifies `packageIDs` (also known as `subIDs`) that the plugin won't resolve, and if they're already resolved, won't submit the token for. This property can be useful for people with access to potentially-sensitive information about unpublished items, especially the developers, publishers or closed beta testers.
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. 이 속성은 플러그인이 확인하지 않을, 그리고 이미 확인된 경우에는 토큰을 제출하지 않을 `packageIDs`(`subIDs`라고도 함)를 지정합니다. 이 속성은 미공개 항목에 대한 잠재적으로 민감한 정보에 접근할 수 있는 사람들, 특히 개발자, 퍼블리셔 또는 비공개 베타 테스터에게 유용할 수 있습니다.
 
 ---
 
 ### `SkipAutoGrantPackages`
 
-`bool` 타입으로 기본값은 `true`입니다. This property acts very similar to `SecretPackageIDs` and when enabled, will cause packages with `EPaymentMethod` of `AutoGrant` to be skipped during resolve routine explained below. `AutoGrant` payment method is used by **[Steamworks](https://partner.steamgames.com)** to automatically grant packages on developer accounts. While this is not as explicit as other `Secret` options, and therefore doesn't guarantee anything (since you might have other packages than `AutoGrant` that you still don't want to submit), it should be good enough for skipping majority, if not all, of the secret packages. This option is enabled by default, as people that actually have access to `AutoGrant` packages will almost never want to leak those to general public, and therefore using value of `false` is very situational.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 `SecretPackageIDs`와 매우 유사하게 동작하며, 활성화하면 `EPaymentMethod`가 `AutoGrant`인 패키지를 아래에 설명된 확인 루틴에서 건너뛰게 합니다. `AutoGrant` 결제 수단은 **[Steamworks](https://partner.steamgames.com)**가 개발자 계정에 패키지를 자동으로 부여할 때 사용됩니다. 이 옵션은 다른 `Secret` 옵션만큼 명시적이지 않아 무언가를 보장하지는 않지만(`AutoGrant` 외에도 제출하고 싶지 않은 패키지가 있을 수 있으므로), 비밀 패키지의 전부는 아니더라도 대부분을 건너뛰기에는 충분합니다. 이 옵션은 기본적으로 활성화되어 있습니다. 실제로 `AutoGrant` 패키지에 접근할 수 있는 사람이라면 그 정보를 일반 대중에게 유출하고 싶어 하는 경우가 거의 없기 때문이며, 따라서 `false` 값을 사용하는 것은 매우 상황에 따른 선택입니다.
 
 ---
 
-## Further explanation
+## 추가 설명
 
-At the root level, every Steam account owns a set of packages (licenses, subscriptions), which are classified by their `packageID` (also known as `subID`). Every package may contain several apps classified by their `appID`. Every app may then include several depots classified by their `depotID`.
+최상위 수준에서 모든 Steam 계정은 `packageID`(`subID`라고도 함)로 분류되는 패키지(라이선스, 구독)의 집합을 소유합니다. 모든 패키지는 `appID`로 분류되는 여러 앱을 포함할 수 있습니다. 그리고 모든 앱은 `depotID`로 분류되는 여러 디포를 포함할 수 있습니다.
 
 ```text
 ├── sub/124923
@@ -109,10 +109,10 @@ At the root level, every Steam account owns a set of packages (licenses, subscri
 └── ...
 ```
 
-Our plugin includes two routines which take into account skipped items - the resolve routine and submission routine.
+이 플러그인에는 건너뛴 항목을 고려하는 두 가지 루틴, 즉 확인 루틴과 제출 루틴이 있습니다.
 
-The resolve routine is responsible for resolving the tree you can see above. By blacklisting the packages/apps/depots in advance, you'll effectively cut the tree in the place of blacklisted branch/leaf without additional need of specifying the remaining parts of it. In our example above, if `124923` package was ignored, whether by `SecretPackageIDs` or `SkipAutoGrantPackages`, and it was the only package you own which linked to the `292030` appID, then appID `292030` wouldn't get resolved either, and by definition, if there were no other resolved apps which linked to the `292031` and `378648` depots, then they wouldn't get resolved either. However, keep in mind that if the plugin has already resolved the tree, then effectively this will only stop given item from being updated (e.g. new apps added), it will not make the plugin "forget" about the existing items that were already resolved (e.g. apps found in that package before you decided to blacklist it). If you've just enabled some skipping options, and would like to ensure that ASF doesn't traverse the already-resolved tree, you may consider one-time removing `config/SteamTokenDumper.cache` file where the plugin keeps its cache.
+확인 루틴은 위에서 볼 수 있는 트리를 확인하는 역할을 합니다. 패키지/앱/디포를 미리 차단 목록에 추가하면, 나머지 부분을 별도로 지정할 필요 없이 차단된 가지/잎 지점에서 트리를 효과적으로 잘라낼 수 있습니다. 위의 예시에서 `124923` 패키지가 `SecretPackageIDs` 또는 `SkipAutoGrantPackages`에 의해 무시되었고, 그 패키지가 `292030` appID에 연결된 유일한 소유 패키지였다면 `292030` appID 역시 확인되지 않으며, 같은 원리로 `292031` 및 `378648` 디포에 연결된 다른 확인된 앱이 없었다면 해당 디포들도 확인되지 않습니다. 다만 플러그인이 이미 트리를 확인한 상태라면, 이는 사실상 해당 항목이 더 이상 업데이트되지 않도록 막을 뿐이며(예: 새 앱 추가), 이미 확인된 기존 항목(예: 차단하기로 결정하기 전에 해당 패키지에서 발견된 앱)을 플러그인이 "잊게" 만들지는 않는다는 점을 유의하세요. 방금 건너뛰기 옵션을 활성화했고 ASF가 이미 확인된 트리를 순회하지 않도록 하고 싶다면, 플러그인이 캐시를 보관하는 `config/SteamTokenDumper.cache` 파일을 한 번 삭제하는 것을 고려할 수 있습니다.
 
-The submission routine is responsible for submitting package tokens, app tokens and depot keys of already resolved items (by the resolve routine above). Here your blacklist has immediate effect, as even if the plugin has already resolved the info, the submission routine will not actually submit it over to SteamDB if you have it blacklisted, regardless if it has been resolved or not. Keep in mind however that we're not talking about the tree anymore at this point, the submission routine does not know whether the information about the app comes from this or that package, so it only skips information about particular, blacklisted items, regardless of the relation they're in with other.
+제출 루틴은 (위의 확인 루틴에 의해) 이미 확인된 항목의 패키지 토큰, 앱 토큰, 디포 키를 제출하는 역할을 합니다. 여기서는 차단 목록이 즉시 효력을 가집니다. 플러그인이 이미 정보를 확인했더라도, 차단 목록에 등록해 두었다면 확인 여부와 관계없이 제출 루틴이 해당 정보를 SteamDB로 제출하지 않기 때문입니다. 다만 이 시점에서는 더 이상 트리에 대해 이야기하는 것이 아니라는 점을 유의하세요. 제출 루틴은 앱에 대한 정보가 어느 패키지에서 온 것인지 알지 못하므로, 항목들이 서로 어떤 관계에 있든 상관없이 차단 목록에 있는 특정 항목의 정보만 건너뜁니다.
 
-For majority of the developers and publishers, it should be enough to keep `SkipAutoGrantPackages` enabled, potentially empowered with `SecretPackageIDs` only, as it effectively cuts the tree at the beginning branch and guarantees that the apps and depots included further will not get submitted as long as there is no other package linking to the same app. If you want to be double sure, in addition to that you can also use `SecretAppIDs`, which will skip the resolve of the app even if there are some other licenses you didn't blacklist linking to it. Using `SecretDepotIDs` should not be needed, unless you have a particular, specific need (such as skipping only a particular depot while still submitting info about packages and apps), or if you want to add yet another layer to be triple safe.
+대부분의 개발자와 퍼블리셔에게는 `SkipAutoGrantPackages`를 활성화한 상태로 두고, 필요하다면 `SecretPackageIDs`만 추가로 사용하는 것으로 충분합니다. 이는 트리를 시작 가지에서 효과적으로 잘라내어, 동일한 앱에 연결된 다른 패키지가 없는 한 그 아래에 포함된 앱과 디포가 제출되지 않도록 보장하기 때문입니다. 더욱 확실히 하고 싶다면 여기에 더해 `SecretAppIDs`도 사용할 수 있습니다. 이 옵션은 차단하지 않은 다른 라이선스가 해당 앱에 연결되어 있더라도 앱의 확인을 건너뜁니다. `SecretDepotIDs`는 특별하고 구체적인 필요(예: 패키지와 앱 정보는 계속 제출하면서 특정 디포만 건너뛰기)가 있거나, 삼중으로 안전하게 하기 위해 한 겹을 더 추가하고 싶은 경우가 아니라면 사용할 필요가 없습니다.
