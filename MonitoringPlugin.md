@@ -49,7 +49,7 @@ Once you verified the plugin is working correctly, you can add a scrape configur
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
-    metric_name_escaping_scheme: underscores # Remove if using Prometheus V2.x
+    metric_name_escaping_scheme: underscores # Remove if using Prometheus V2.x - read more below
     metrics_path: /Api/metrics
     params:
       password:
