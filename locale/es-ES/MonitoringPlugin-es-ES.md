@@ -48,13 +48,14 @@ Una vez que hayas verificado que el plugin funciona correctamente, puedes añadi
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: guión bajo # Eliminar si se utiliza Prometheus V2. - leer más abajo
     metrics_path: /Api/metrics
     params:
       password:
-        - YourIPCPassword
+        - Su contraseña
     static_configs:
       - targets:
-          - 127.0.0.1:1242
+          - 127. .0.1:1242
 ```
 
 Naturalmente, necesitas asegurarte de que tu instancia de **[Prometheus](https://prometheus.io)** es capaz de conectarse con la interfaz IPC de ASF, adapta `password` y `targets` de acuerdo a tu uso. Si no tienes establecida una contraseña para IPC (lo cual no se recomienda), puedes omitir la adición de la sección `params`. En caso de que ejecutes múltiples instancias de ASF con diferentes contraseñas para IPC, puedes añadir configuraciones adicionales, una por instancia, ya que los parámetros de consulta no pueden establecerse por cada objetivo. De lo contrario, puedes declarar varios `targets` si comparten la misma contraseña.
@@ -64,3 +65,22 @@ Naturalmente, necesitas asegurarte de que tu instancia de **[Prometheus](https:/
 ## Grafana dashboard
 
 Una vez que tus métricas sean recolectadas por Prometheus, es posible usar **[Grafana](https://grafana.com)** para su visualización. El plugin viene con el archivo `/grafana-dashboard.json` servido por mecanismos estándar de IPC, asumiendo que estás ejecutando tu instancia de ASF con los ajustes predeterminados, puedes descargarlo **[aquí](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternativamente, también puedes tomar el archivo JSON de nuestro **[repositorio](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)**.
+
+---
+
+## Prometheus, tablero de Grafana y esquema de escape de métricas
+
+ASF soporta varios esquemas de escape de métricas desde `V6.3.8.4`, con solución completa unificada a partir de `V6.3.9.4` (como parte de **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+Por desgracia, esto causa un ligero problema con respecto a nuestro tablero de Grafana, ya que para que funcione necesitas nombres métricos precisos como son analizados por Prometheus, y que el software se comporte de dos maneras diferentes por defecto dependiendo de si usas las versiones `V2.x` o `V3.x`. Revisa **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** para más información.
+
+Mientras esperamos que Prometheus `V3.x` sea ampliamente adoptado (con Debian estable como pauta actual), recomendamos el enfoque de legado, que es:
+
+- Nuestro tablero de Grafana por defecto viene con nombres con guion bajo, que son reconocidos por Prometheus `V2.x`
+- Usa `metric_name_escaping_scheme: underscores` como parte de la configuración de raspado de ASF (como en el ejemplo anterior), si usas Prometheus `V3.x`
+
+Esto es porque mientras que Prometheus `V3.x` puede configurarse fácilmente para usar el enfoque de legado, Prometheus `V2. ` no tiene una opción específica para forzar que se use el nuevo.
+
+En el futuro, probablemente refactorizaremos nuestro tablero de Grafana para usar los nuevos valores predeterminados recomendados, y la configuración ya no será requerida. Hoy hacer eso causaría problemas a los usuarios antiguos de Prometheus, lo que no está garantizado.
+
+Por supuesto, el plugin en ASF soporta todas las diferentes opciones de formato, para que puedas elegir la que prefieras y adaptar el tablero de Grafana - solo lo estamos haciendo más fácil al ofrecer una recomendación que se puede cambiar con una sola línea.

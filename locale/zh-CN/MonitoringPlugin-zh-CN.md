@@ -49,10 +49,11 @@ asf_runtime_info{framework=".NET 8.0.4",operating_system="Debian GNU/Linux trixi
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: underscores # 如果使用 Prometheus V2.x 则删除 - 阅读下文了解详情
     metrics_path: /Api/metrics
     params:
       password:
-        - YourIPCPassword
+        - 您的 IPC 密码
     static_configs:
       - targets:
           - 127.0.0.1:1242
@@ -65,3 +66,22 @@ scrape_configs:
 ## Grafana 仪表盘
 
 Prometheus 收集到您的统计指标后，您就可以使用 **[Grafana](https://grafana.com)** 来显示数据。 此插件自带 `/grafana-dashboard.json` 文件，并通过标准 IPC 机制托管，所以假设您正以默认设置运行 ASF 实例，则可以在[**这里**](http://127.0.0.1:1242/grafana-dashboard.json)下载。 或者，您也可以从我们的[**代码仓库**](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)获取。
+
+---
+
+## Prometheus、Grafana 仪表盘和指标转义方案
+
+自版本 `V6.3.8.4` 以来，ASF 支持了各种指标转义方案，从 `V6.3.9.4` 版本开始采用统一、完整的解决方案（作为 **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)** 的一部分）。
+
+遗憾的是，这会给我们的 Grafana 仪表盘带来一个小问题，因为要让仪表盘正常工作，就必须使用 Prometheus 解析后的精确指标名称，而 Prometheus 默认会采用两种不同的处理方式，具体取决于您使用的是 `V2.x` 还是 `V3.x` 版本。 阅读 [**UTF-8 Prometheus 文档**](https://prometheus.io/docs/guides/utf8)了解更多。
+
+在 Prometheus `V3.x` 尚未得到广泛采用之前（目前以 Debian Stable 所使用的版本作为参考标准），我们建议继续采用旧版兼容方案，也就是：
+
+- 我们提供的 Grafana 仪表盘默认使用下划线形式的指标名称，这些名称可以被 Prometheus `V2.x` 正确识别。
+- 如果使用 Prometheus `V3.x`，请在 ASF 的抓取配置中加入 `metric_name_escaping_scheme: underscores`（如上面的示例所示）。
+
+这是因为，虽然 Prometheus `V3.x` 可以很方便地配置为旧版兼容方案，但 Prometheus `V2.x` 并没有强制抓取任务采用新方案的选项。
+
+未来，我们可能会重构 Grafana 仪表盘，使其改用新的推荐默认设置，到那时，将不再需要额外配置。 但如果现在就这么做，会给仍在使用旧版 Prometheus 的用户带来兼容性问题，这是没有必要的。
+
+当然，ASF 插件本身支持所有不同的格式化方式，因此您始终可以选择自己喜欢的方案，并自行调整 Grafana 仪表盘以与之匹配，我们只是为您提供了一行简单的配置修改建议。

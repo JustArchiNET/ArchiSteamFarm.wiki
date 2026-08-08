@@ -49,13 +49,14 @@ Jakmile ověříte, že zásuvný modul funguje správně, můžete přidat konf
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: podtržítka # Odebrat pokud používáte Prometheus V2. - přečtěte si více níže
     metrics_path: /Api/metrics
     params:
-      password:
+      heslo:
         - YourIPCPassword
     static_configs:
       - Cíly:
-          - 127.0.0.1:1242
+          - 127. .0.1:1242
 ```
 
 Přirozeně se musíte ujistit, že vaše hostovaná instance **[Prometheus](https://prometheus.io)** je schopna dosáhnout rozhraní IPC ASF, odpovídajícím způsobem přizpůsobte `heslo` a `cíle` Vašemu používání. Pokud nemáte nastavenou IPC heslo (což není doporučeno), můžete přeskočit přidání sekce `params`. V případě, že používáte více instancí ASF s různými IPC hesly, můžete přidat další nastavení scrape jeden na jednu instanci, protože parametry dotazu nelze nastavit na základě jednotlivých cílů. V opačném případě můžete vyhlásit několik `cílů`, pokud sdílejí stejné heslo.
@@ -65,3 +66,22 @@ Přirozeně se musíte ujistit, že vaše hostovaná instance **[Prometheus](htt
 ## Nástěnka Grafany
 
 Jakmile jsou vaše metriky shromážděny Prometheusem, je možné použít **[Grafana](https://grafana.com)** pro vizualizaci. Plugin přichází s `/grafana-dashboard. son` soubor obsluhovaný standardními mechanismy IPC, takže za předpokladu, že používáte instanci ASF s výchozím nastavením, můžete si jej stáhnout **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Případně můžete také uchytit soubor JSON z našich **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)**.
+
+---
+
+## Prometheus, Grafana dashboard a metrika unikající schéma
+
+ASF podporuje různá metrická schémata od `V6.3.8.4`, s jednotným a kompletním řešením začínajícím od `V6.3.9.4` (jako součást **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+To naneštěstí způsobuje lehký problém našemu řídícímu panelu Grafany, pro to potřebujete přesné metrické názvy podle Prometheus, a tento software se ve výchozím nastavení chová dvěma různými způsoby v závislosti na tom, zda používáte `V2. " nebo `V3.x\` jeho verze. Více informací viz **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)**.
+
+Zatímco čekáme na široce přijaté Prometheus `V3.x` (s debianovou stabilitou jako aktuální příručka), doporučujeme starší přístup, tj.:
+
+- Náš nástěnka Grafany má ve výchozím nastavení podtržítka, která jsou rozpoznána Prometheus `V2.x`
+- Používejte `metric_name_escaping_scheme: underscores` jako součást ASF scrape config (jako například výše), pokud používáte Prometheus `V3.x`
+
+Je tomu tak proto, že zatímco Prometheus `V3.x` může být snadno nakonfigurován tak, aby používal starší přístup, Prometheus `V2. ` nemá žádnou takovou možnost pro konkrétní zaměstnání, která by nutila použít novou.
+
+V budoucnu pravděpodobně revalvujeme náš nástěnku Grafana a použijeme nová doporučená výchozí nastavení a nastavení již nebude vyžadováno. Dnes by to způsobilo problémy starším Prometheusovým uživatelům, což není oprávněné.
+
+Samozřejmě, zásuvný modul v aplikaci ASF podporuje všechny různé možnosti formátování, Vždy si můžete vybrat ten, který se vám líbí a přizpůsobit Grafanově nástěnce - jen vám to usnadňujeme s jednoduchým jednořádkovým doporučením pro změnu konfigurace.

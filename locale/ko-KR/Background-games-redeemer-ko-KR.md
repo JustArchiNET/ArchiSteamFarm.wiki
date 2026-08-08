@@ -2,7 +2,7 @@
 
 백그라운드 게임 등록기는 ASF의 특별한 내장기능으로, 주어진 Steam 키(와 이름)의 집합을 불러오고 백그라운드에서 등록할 수 있게 합니다. 이 기능은 특히 등록할 키가 많아서 전체 키 등록완료 전에 `RateLimited` **[상태](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-KR#키를-등록할때-나오는-상태의-의미가-뭔가요)** 가 될 것이 확실한 경우 유용합니다.
 
-백그라운드 게임 등록기는 한개의 봇 범위를 갖도록 만들어졌으며, `RedeemingPreferences`를 이용하지 않습니다. 이 기능은 필요하다면 `redeem` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 와 함께 혹은 대신해서 사용할 수 있습니다.
+백그라운드 게임 등록기는 한개의 봇 범위를 갖도록 만들어졌으며, `RedeemingPreferences`를 이용하지 않습니다. 이 기능은 필요하다면 `redeem` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 와 함께 혹은 대신해서 사용할 수 있습니다.
 
 ---
 

@@ -47,8 +47,9 @@ ASFとボットに関するメトリックには専用のプレフィックス�
 プラグインが正しく動作していることを確認したら、以下のように **[Prometheus](https://prometheus.io)** インスタンスにスクラップ設定を追加できます。
 
 ```yaml
-scripe_configs:
+scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: underscores # Prometheus V2.x を使用している場合は削除 - 詳細は以下を参照
     metrics_path: /Api/metrics
     params:
       password:
@@ -65,3 +66,22 @@ scripe_configs:
 ## Grafana ダッシュボード
 
 プロメテウスによってメトリックが収集されると、**[Grafana](https://grafana.com)** を視覚化することができます。 プラグインには `/grafana-ダッシュボードが付属しています。 標準的なIPCメカニズムによって提供されるson`ファイルなので、デフォルト設定でASFインスタンスを実行していると仮定します。 **[here](http://127.0.0.1:1242/grafana-dashboard.json)** をダウンロードできます。 あるいは、**[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** から JSON ファイルを取得することもできます。
+
+---
+
+## Prometheus、Grafanaダッシュボードとメトリックエスケープスキーム
+
+ASFは、`V6.3.8.4`以降のさまざまなメトリックエスケープスキームをサポートし、\*\*[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)\*\*の一部として、`V6.3.9.4`から始まる完全なソリューションを備えています。
+
+残念ながら、Grafana ダッシュボードに関しては問題が発生します。 プロメテウスが解析するように正確なメトリック名が必要だからです ソフトウェアは`V2を使うかどうかに応じてデフォルトで2つの方法で動作します ` または `V3.x` バージョン。 詳細は **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** を参照してください。
+
+Prometheus `V3.x`が広く採用されるのを待っている間(現在のガイドラインとしてdebian stable があります)、レガシーアプローチをお勧めします。
+
+- Grafana ダッシュボードにはデフォルトでアンダースコア名が付いており、Prometheus `V2.x`で認識されています。
+- Prometheus `V3.x`を使用する場合は、ASFスクレイプ設定の一部として`metric_name_escaping_scheme: underscores`を使用してください
+
+なぜなら、Prometheus `V3.x`は従来のアプローチを使うように簡単に設定できますが、Prometheus \`V2。 ' は、新しいものを強制的に使用するジョブ固有のオプションがありません。
+
+将来的には、Grafana ダッシュボードをリファクタリングして、新しい推奨されるデフォルトを使用するようにし、設定は不要になります。 今日、それを行うことは、保証されていない古いPrometheusユーザーにとって問題を引き起こすでしょう。
+
+もちろん、ASF自体のプラグインは、すべての異なるフォーマットオプションをサポートしています。 好きなものをいつでも選んで、Grafanaダッシュボードを自分で調整することができます。シンプルなワンライン設定変更のおすすめで簡単になります。

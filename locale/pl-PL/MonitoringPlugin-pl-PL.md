@@ -49,13 +49,14 @@ Po zweryfikowaniu poprawności wtyczki możesz dodać konfigurację złomowania 
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: podkreślenia # Usuń jeśli używasz Prometheus V2. - czytaj więcej poniżej
     metrics_path: /Api/metrics
     parametry:
       hasło:
         - YourIPCPassword
     static_configs:
-      - cely:
-          - 127.0.0.1:1242
+      - targets:
+          - 127. .0.1:1242
 ```
 
 Oczywiście musisz upewnić się, że instancja **[Prometheus](https://prometheus.io)** jest w stanie dotrzeć do interfejsu ASF IPC, dostosować odpowiednio `password` i `targets` do swojego użycia. Jeśli nie masz ustawionego hasła IPC (co nie jest zalecane), możesz pominąć dodanie sekcji `params`. Jeśli używasz wielu instancji ASF z różnymi hasłami IPC, możesz dodać dodatkowe konfiguracje złomu, jeden na przykład, ponieważ parametry zapytania nie mogą być ustawione dla każdego celu. W przeciwnym razie możesz zadeklarować kilka `targets` jeśli używają tego samego hasła.
@@ -65,3 +66,22 @@ Oczywiście musisz upewnić się, że instancja **[Prometheus](https://prometheu
 ## Panel Grafany
 
 Gdy Twoje metryki są zbierane przez Prometheus, możliwe jest użycie **[Grafana](https://grafana.com)** do wizualizacji. Wtyczka zawiera `/grafana-dashboard. plik son` obsługiwany przez standardowe mechanizmy IPC, więc zakładając, że używasz instancji ASF z domyślnymi ustawieniami, możesz pobrać **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternatywnie, możesz również pobrać plik JSON z naszego **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)**.
+
+---
+
+## Schemat unikania wskaźników Prometheus, Grafana
+
+ASF obsługuje różne systemy ucieczki metryk od `V6.3.8.4`, z uniwersalnym, kompletnym rozwiązaniem zaczynającym się od `V6.3.9.4` (jako część **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+Niestety, powoduje to nieznaczny problem w odniesieniu do naszej tablicy rozdzielczej Grafany, ponieważ aby to zadziałało, potrzebujesz dokładnych nazw metrycznych, które zostały przeanalizowane przez Prometheus, i to oprogramowanie zachowuje się domyślnie na dwa różne sposoby, w zależności od tego, czy używasz `V2. ` lub `V3.x` w jego wersji. Zobacz **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)**, aby uzyskać więcej informacji.
+
+Czekając na to, aby Prometheus `V3.x` został szeroko przyjęty (przy stabilnym debianie jako aktualna wytyczna), zalecamy podejście dotychczasowe, a mianowicie:
+
+- Nasz panel Grafany ma domyślnie nazwy podkreśleń, które są rozpoznawane przez plik Prometheus `V2.x`
+- Użyj `metric_name_escaping_scheme: underscores` jako części konfiguracji złomu ASF (jak w przykładzie powyżej), jeśli używasz pliku Prometheus `V3.x`
+
+Dzieje się tak dlatego, że podczas gdy plik `V3.x` Prometheus można łatwo skonfigurować do stosowania dotychczasowego podejścia, Prometheus `V2. ` nie ma takiej opcji specyficznej dla danej pracy, aby zmusić do zastosowania nowego.
+
+W przyszłości będziemy prawdopodobnie refakturować naszą tablicę rozdzielczą Grafany, aby użyć nowych zalecanych domyślnych ustawień i ustawienia nie będą już wymagane. Dziś takie działanie spowodowałoby problemy dla starszych użytkowników Prometheus, co jest nieuzasadnione.
+
+Oczywiście wtyczka w ASF obsługuje wszystkie różne opcje formatowania, więc zawsze możesz wybrać ten sam, który lubisz i dostosować do niego panel Grafany - po prostu ułatwiamy Ci to dzięki prostej, jednoliniowej zmianie konfiguracji.

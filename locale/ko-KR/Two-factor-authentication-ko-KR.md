@@ -1,6 +1,6 @@
 # 2단계 인증
 
-Steam에는 계정 관련 여러 활동에 추가 정보를 요구하는 2단계 인증 시스템(2FA)이 있습니다. 자세한 내용은 **[여기](https://help.steampowered.com/faqs/view/2E6E-A02C-5581-8904)** 와 **[여기](https://help.steampowered.com/faqs/view/34A1-EA3F-83ED-54AB)** 에 있습니다. 이 페이지에서는 그 2FA 시스템과, 여기에 연동되는 ASF의 솔루션인 ASF 2FA를 다룹니다.
+Steam에는 계정 관련 여러 활동에 추가 정보를 요구하는 2단계 인증 시스템(2FA)이 있습니다. 자세한 내용은 **[여기](https://help.steampowered.com/ko/faqs/view/2E6E-A02C-5581-8904)** 와 **[여기](https://help.steampowered.com/ko/faqs/view/34A1-EA3F-83ED-54AB)** 에 있습니다. 이 페이지에서는 그 2FA 시스템과, 여기에 연동되는 ASF의 솔루션인 ASF 2FA를 다룹니다.
 
 ---
 
@@ -33,7 +33,7 @@ ASF 2FA를 작동시키는 방법은 매우 다양하며, 여기서는 현재 �
 
 ## 생성
 
-ASF는 공식 `MobileAuthenticator` **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**을 함께 제공하며, 이는 ASF 2FA를 확장하여 완전히 새로운 2FA authenticator를 연동할 수 있게 해줍니다. 이 방법은 다른 도구를 사용할 수 없거나 사용하고 싶지 않고, ASF 2FA가 주 인증기(그리고 아마도 유일한 인증기)가 되어도 괜찮은 경우에 유용합니다. 생성 과정은 결합형 인증기 방식에서도 사용됩니다. 이 경우 당연히 인증기가 두 곳에 동시에 존재할 수 있으며, 양쪽 모두 동일한 코드를 생성하고 동일한 확인 요청을 승인할 수 있습니다.
+ASF는 공식 `MobileAuthenticator` **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)**을 함께 제공하며, 이는 ASF 2FA를 확장하여 완전히 새로운 2FA authenticator를 연동할 수 있게 해줍니다. 이 방법은 다른 도구를 사용할 수 없거나 사용하고 싶지 않고, ASF 2FA가 주 인증기(그리고 아마도 유일한 인증기)가 되어도 괜찮은 경우에 유용합니다. 생성 과정은 결합형 인증기 방식에서도 사용됩니다. 이 경우 당연히 인증기가 두 곳에 동시에 존재할 수 있으며, 양쪽 모두 동일한 코드를 생성하고 동일한 확인 요청을 승인할 수 있습니다.
 
 ### 두 시나리오의 공통 단계
 

@@ -15,10 +15,10 @@ ASF 바이너리 파일을 받고 나면, 프로그램은 ASF가 정확히 무�
 ## 특정 OS에 설치하기
 
 일반적으로 다음 몇분동안 할 일의 목록입니다:
-- **[.NET 사전 요구 사항](#net-prerequisites)**을 설치합니다.
-- 그런 다음 사용 중인 OS에 맞는 변형으로 **[최신 ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**를 내려받습니다.
+- **[.NET 사전 요구 사항](#net-prerequisites)** 을 설치합니다.
+- 그런 다음 사용 중인 OS에 맞는 변형으로 **[최신 ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 내려받습니다.
 - 다음으로 압축 파일을 새 위치에 풉니다.
-- 그런 다음 **[ASF를 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**합니다.
+- 그런 다음 **[ASF를 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 합니다.
 - 마지막으로 ASF를 실행해 그 진가를 확인해 봅니다.
 
 일부 단계는 설명이 필요 없을 만큼 간단하지만, 어떤 단계는 좀 더 주의가 필요합니다. 걱정하지 마세요, 저희가 잘 안내해 드리겠습니다.

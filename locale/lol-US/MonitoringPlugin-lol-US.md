@@ -49,6 +49,7 @@ ONCE U VERIFID TEH PLUGIN IZ WERKIN RITE, U CAN ADD SCRAPE CONFIGURASHUN 2 UR **
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: underscores # Remove if using Prometheus V2.x - read more below
     metrics_path: /Api/metrics
     params:
       password:
@@ -65,3 +66,22 @@ NATURALLY, U NED 2 ENSURE DAT UR HOSTD **[PROMETHEUS](https://prometheus.io)** I
 ## GRAFANA DASHBORD
 
 ONCE UR METRICS R GATHERD BY PROMETHEUS, IZ POSIBLE 2 USE **[GRAFANA](https://grafana.com)** 4 VISUALIZASHUN. TEH PLUGIN COMEZ WIF `/grafana-dashboard.json` FILE SERVD BY STANDARD IPC MECHANISMS, SO ASSUMIN URE RUNNIN UR ASF INSTANCE WIF DEFAULT SETTINGS, U CAN DOWNLOAD IT **[HER](http://127.0.0.1:1242/grafana-dashboard.json)**. ALTERNATIVELY, U CAN ALSO GRAB TEH JSON FILE FRUM R **[REPOSITORY](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** AS WELL.
+
+---
+
+## Prometheus, Grafana dashboard and metrics escaping scheme
+
+ASF supports various metrics escaping schemes since `V6.3.8.4`, with unified, complete solution starting from `V6.3.9.4` (as part of **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+This unfortunately causes a slight issue in regards to our Grafana dashboard, since for that to work you need precise metric names as parsed by Prometheus, and that software behaves in two different ways by default depending on whether you use `V2.x` or `V3.x` version of it. See **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** for more info.
+
+While waiting for Prometheus `V3.x` to get widely adopted (with debian stable as current guideline), we recommend legacy approach, that is:
+
+- Our Grafana dashboard comes with underscore names by default, that are recognized by Prometheus `V2.x`
+- Use `metric_name_escaping_scheme: underscores` as part of ASF scrape config (as in example above), if using Prometheus `V3.x`
+
+This is because, while Prometheus `V3.x` can be easily configured to use the legacy approach, Prometheus `V2.x` has no such job-specific option to force the new one to be used.
+
+In the future, we'll likely refactor our Grafana dashboard to use the new recommended defaults, and the setting will no longer be required. Today doing that would cause issues for older Prometheus users, which is not warranted.
+
+Of course, the plugin in ASF itself supports all different formatting options, so you can always pick the one you like and adapt the Grafana dashboard to it yourself - we're just making it easier for you with a simple one-line config change recommendation.

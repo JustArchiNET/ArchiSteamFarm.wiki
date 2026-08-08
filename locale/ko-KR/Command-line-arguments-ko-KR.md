@@ -26,7 +26,7 @@ Linux/macOS:
 ./ArchiSteamFarm --인자1 --인자2
 ```
 
-명령줄 인자는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#environment-variables)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker#command-line-arguments)** 섹션에서 설명한 바와 같습니다.
+명령줄 인자는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-kr#%EB%AA%85%EB%A0%B9%EC%A4%84-%EC%9D%B8%EC%9E%90)** 섹션에서 설명한 바와 같습니다.
 
 인자에 공백이 들어간다면 따옴표로 표시하는 것을 잊지마십시오.  아래 두개는 잘못되었습니다:
 
@@ -72,7 +72,7 @@ Linux/macOS:
 
 ---
 
-`--network-group <group>` 또는 `--network-group=<group>` - ASF가 `<group>` 값으로 설정된 사용자 지정 네트워크 그룹으로 제한기(limiter)를 초기화합니다. 이 옵션은 ASF를 **[다중 인스턴스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)**로 실행할 때 영향을 미치며, 해당 인스턴스가 동일한 네트워크 그룹을 공유하는 인스턴스에만 종속되고 나머지와는 독립적임을 나타냅니다. 일반적으로 이 속성은 사용자 지정 방식(예: 서로 다른 IP 주소)으로 ASF 요청을 라우팅하면서, ASF가 자동으로 처리하는 방식(현재는 `WebProxy`만 고려함)에 의존하지 않고 직접 네트워크 그룹을 설정하고 싶을 때 사용합니다. 사용자 지정 네트워크 그룹을 사용할 경우, 이는 로컬 머신 내에서 고유 식별자이며 ASF는 `WebProxy` 값 등 다른 세부 정보는 고려하지 않는다는 점을 유의하세요. 예를 들어 서로 다른 `WebProxy` 값을 가진 두 인스턴스를 실행하더라도 여전히 서로 종속된 상태로 시작할 수 있습니다.
+`--network-group <group>` 또는 `--network-group=<group>` - ASF가 `<group>` 값으로 설정된 사용자 지정 네트워크 그룹으로 제한기(limiter)를 초기화합니다. 이 옵션은 ASF를 **[다중 인스턴스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)**로 실행할 때 영향을 미치며, 해당 인스턴스가 동일한 네트워크 그룹을 공유하는 인스턴스에만 종속되고 나머지와는 독립적임을 나타냅니다. 일반적으로 이 속성은 사용자 지정 방식(예: 서로 다른 IP 주소)으로 ASF 요청을 라우팅하면서, ASF가 자동으로 처리하는 방식(현재는 `WebProxy`만 고려함)에 의존하지 않고 직접 네트워크 그룹을 설정하고 싶을 때 사용합니다. 사용자 지정 네트워크 그룹을 사용할 경우, 이는 로컬 머신 내에서 고유 식별자이며 ASF는 `WebProxy` 값 등 다른 세부 정보는 고려하지 않는다는 점을 유의하세요. 예를 들어 서로 다른 `WebProxy` 값을 가진 두 인스턴스를 실행하더라도 여전히 서로 종속된 상태로 시작할 수 있습니다.
 
 이 속성의 특성상, `ASF_NETWORK_GROUP` 환경 변수를 선언하여 값을 설정할 수도 있습니다. 이는 프로세스 인수에 민감한 정보를 노출하고 싶지 않은 사용자에게 더 적합할 수 있습니다.
 
@@ -82,11 +82,11 @@ Linux/macOS:
 
 ---
 
-`--no-config-watch` - 기본적으로 ASF는 파일 변경 이벤트를 감지하여 즉시 대응할 수 있도록 `config` 디렉터리에 대해 `FileSystemWatcher`를 설정합니다. 예를 들어, 설정 파일이 삭제되면 봇을 중지하거나, 설정이 변경되면 봇을 재시작하거나, `config` 디렉터리에 파일을 넣으면 **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**로 키를 불러오는 등의 동작이 여기 포함됩니다. 이 스위치는 이러한 동작을 비활성화합니다. 이 경우 ASF는 `config` 디렉터리의 모든 변경 사항을 완전히 무시하며, 필요하다고 판단되는 작업(대체로 프로세스 재시작)을 직접 수동으로 수행해야 합니다. 일반적으로는 설정 파일 이벤트 감지 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
+`--no-config-watch` - 기본적으로 ASF는 파일 변경 이벤트를 감지하여 즉시 대응할 수 있도록 `config` 디렉터리에 대해 `FileSystemWatcher`를 설정합니다. 예를 들어, 설정 파일이 삭제되면 봇을 중지하거나, 설정이 변경되면 봇을 재시작하거나, `config` 디렉터리에 파일을 넣으면 **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-kr)**로 키를 불러오는 등의 동작이 여기 포함됩니다. 이 스위치는 이러한 동작을 비활성화합니다. 이 경우 ASF는 `config` 디렉터리의 모든 변경 사항을 완전히 무시하며, 필요하다고 판단되는 작업(대체로 프로세스 재시작)을 직접 수동으로 수행해야 합니다. 일반적으로는 설정 파일 이벤트 감지 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
 
 ---
 
-`--no-restart` - 기본적으로 ASF는 **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#autorestart)** 설정 속성을 따르며, 이를 사용해 필요할 때 재시작을 허용할지 여부를 지정할 수 있습니다. 저희가 제공하는 일부 솔루션은 프로세스 관리를 자체적으로 담당하며 ASF의 자동 재시작 기능과 명시적으로 호환되지 않습니다. 예를 들어 `docker`나 `systemd`에서 ASF를 실행하는 경우, 이들 시스템은 프로세스가 단순히 종료되기만을 요구하며, 필요하다고 판단될 경우 이후 재시작하는 것은 해당 시스템의 책임이기 때문입니다. 사용자 경험상 임의로 설정 파일을 수정하는 것은 바람직하지 않으므로, 이 스위치는 설정 파일에 다르게 지정되어 있더라도 `AutoRestart` 속성을 명시적으로 `false`로 초기화하여 단순히 재정의(override)합니다. 이를 통해 호환되는 `AutoRestart: false` 설정 파일을 따로 제공하지 않아도, ASF가 이러한 환경에서 실행 중임을 사전에 인지할 수 있습니다.
+`--no-restart` - 기본적으로 ASF는 **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#autorestart)** 설정 속성을 따르며, 이를 사용해 필요할 때 재시작을 허용할지 여부를 지정할 수 있습니다. 저희가 제공하는 일부 솔루션은 프로세스 관리를 자체적으로 담당하며 ASF의 자동 재시작 기능과 명시적으로 호환되지 않습니다. 예를 들어 `docker`나 `systemd`에서 ASF를 실행하는 경우, 이들 시스템은 프로세스가 단순히 종료되기만을 요구하며, 필요하다고 판단될 경우 이후 재시작하는 것은 해당 시스템의 책임이기 때문입니다. 사용자 경험상 임의로 설정 파일을 수정하는 것은 바람직하지 않으므로, 이 스위치는 설정 파일에 다르게 지정되어 있더라도 `AutoRestart` 속성을 명시적으로 `false`로 초기화하여 단순히 재정의(override)합니다. 이를 통해 호환되는 `AutoRestart: false` 설정 파일을 따로 제공하지 않아도, ASF가 이러한 환경에서 실행 중임을 사전에 인지할 수 있습니다.
 
 또한 `--no-restart`는 `AutoRestart: false`와 달리 `restart` 명령을 사용하거나 다른 방식으로 ASF 프로세스 재시작을 요청하는 것도 금지합니다. 이 스위치는 그러한 설정과 명시적으로 호환되지 않는다고 선언하는 반면, `AutoRestart` 속성은 단지 기본 동작만을 지정하기 때문입니다.
 
@@ -94,7 +94,7 @@ Linux/macOS:
 
 ---
 
-`--no-steam-parental-generation` - 기본적으로 ASF는 **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#steamparentalcode)** 설정 속성에 설명된 대로 Steam 자녀 보호 PIN을 자동으로 생성하려고 시도합니다. 다만, 이 과정이 과도한 시스템 자원을 요구할 수 있으므로, 이 스위치를 사용하면 해당 동작을 비활성화할 수 있습니다. 이 경우 ASF는 자동 생성 과정을 건너뛰고 곧바로 사용자에게 PIN을 요청하는데, 이는 원래 자동 생성이 실패했을 때만 일어나는 동작입니다. 일반적으로는 이 자동 생성 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
+`--no-steam-parental-generation` - 기본적으로 ASF는 **[`SteamParentalCode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#steamparentalcode)** 설정 속성에 설명된 대로 Steam 자녀 보호 PIN을 자동으로 생성하려고 시도합니다. 다만, 이 과정이 과도한 시스템 자원을 요구할 수 있으므로, 이 스위치를 사용하면 해당 동작을 비활성화할 수 있습니다. 이 경우 ASF는 자동 생성 과정을 건너뛰고 곧바로 사용자에게 PIN을 요청하는데, 이는 원래 자동 생성이 실패했을 때만 일어나는 동작입니다. 일반적으로는 이 자동 생성 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
 
 ---
 
@@ -102,7 +102,7 @@ Linux/macOS:
 
 이 속성값의 특성때문에 `ASF_PATH` 환경 변수를 선언하여 예상 경로를 설정하는 것도 가능합니다. 프로세스 인자 중 민감한 정보를 피하고 싶은 사람들에게 더 적절합니다.
 
-이 명령줄 인수를 사용해 여러 ASF 인스턴스를 실행하려고 하신다면, 관련 내용을 저희 **[관리 페이지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#multiple-instances)**에서 확인해 보시길 권장합니다.
+이 명령줄 인수를 사용해 여러 ASF 인스턴스를 실행하려고 하신다면, 관련 내용을 저희 **[관리 페이지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)**에서 확인해 보시길 권장합니다.
 
 예제:
 

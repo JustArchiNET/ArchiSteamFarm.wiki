@@ -49,13 +49,14 @@ När du har verifierat att insticksprogrammet fungerar korrekt, kan du lägga ti
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: understreck # Ta bort om du använder Prometheus V2. - läs mer nedan
     metrics_path: /Api/metrics
-    params:
+    parametrar:
       lösenord:
         - YourIPCPassword
     static_configs:
       - targets:
-          - 127.0.0.1:1242
+          - 127. .0.1:1242
 ```
 
 Naturligtvis måste du se till att din värd **[Prometheus](https://prometheus.io)** instans kan nå ASFs IPC-gränssnitt, anpassa `password` och `targets` i enlighet med din användning. Om du inte har IPC-lösenord (vilket inte rekommenderas) kan du hoppa över tillägget av `params`-sektionen. Om du kör flera ASF-instanser med olika IPC-lösenord kan du lägga till ytterligare skrapkonfigurationer, en per exempel, eftersom frågeparametrar inte kan ställas in per mål-basis. Annars kan du deklarera flera `mål` om de delar samma lösenord.
@@ -65,3 +66,22 @@ Naturligtvis måste du se till att din värd **[Prometheus](https://prometheus.i
 ## Grafana instrumentpanel
 
 När dina mätvärden är samlade av Prometheus är det möjligt att använda **[Grafana](https://grafana.com)** för visualisering. Pluginen levereras med `/grafana-instrumentbrädan. son`-fil som betjänas av standard IPC-mekanismer, så förutsatt att du kör din ASF-instans med standardinställningar, du kan ladda ner den **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternativt kan du också ta JSON-filen från vår **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** också.
+
+---
+
+## Prometheus, Grafana instrumentbräda och mätvärden flyr systemet
+
+ASF stöder olika mätsystem sedan `V6.3.8.4`, med enhetlig, komplett lösning med start från `V6.3.9.4` (som del av **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+Detta orsakar tyvärr en liten fråga när det gäller vår Grafana instrumentbräda, sedan för att det ska fungera behöver du exakta metriska namn som tolkas av Prometheus, och att programvaran beter sig på två olika sätt som standard beroende på om du använder `V2. ` eller `V3.x` version av den. Se **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** för mer info.
+
+I väntan på att Prometheus `V3.x` ska bli allmänt antagen (med debian stable som nuvarande riktlinjer) rekommenderar vi ett äldre tillvägagångssätt, det vill säga
+
+- Vår Grafana instrumentpanel kommer med understreck namn som standard, som känns igen av Prometheus `V2.x`
+- Använd `metric_name_escaping_scheme: underscores` som en del av ASF-skrapkonfiguration (som i exempel ovan), om Prometheus `V3.x`
+
+Detta beror på att, medan Prometheus `V3.x` lätt kan konfigureras för att använda äldre tillvägagångssätt, Prometheus `V2. ` har inget sådant jobbspecifikt alternativ för att tvinga den nya att användas.
+
+I framtiden kommer vi sannolikt att refaktorisera vår Grafana instrumentpanel för att använda de nya rekommenderade standardinställningarna, och inställningen kommer inte längre att krävas. I dag skulle detta orsaka problem för äldre Prometheus-användare, vilket inte är motiverat.
+
+Naturligtvis stöder plugin i ASF själv alla olika formateringsalternativ, så att du alltid kan välja den du gillar och anpassa Grafana instrumentpanelen till den själv - vi gör det bara enklare för dig med en enkel en-line config change rekommendation.

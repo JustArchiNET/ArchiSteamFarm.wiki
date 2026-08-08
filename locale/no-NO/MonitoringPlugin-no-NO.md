@@ -49,13 +49,14 @@ Once you verified the plugin is working correctly, you can add a scrape configur
 ```yaml
 scrape_configs:
   - job_name: ArchiSteamFarm
+    metric_name_escaping_scheme: understreker # Remove om du bruker Prometheus V2. - les mer under
     metrics_path: /Api/metrics
     params:
-      passord:
+      password:
         - YourIPCPassword
     static_configs:
       - mål:
-          - 127.0.0.1:1242
+          - 127. .0.1:1242
 ```
 
 Du må selvsagt forsikre deg om at vertene dine **[Prometheus](https://prometheus.io)** forekomsten er i stand til å nå ASFs IPC-grensesnitt. tilpasser derfor "passord" og "mål" til bruken din. Hvis du ikke har angitt IPC-passord (som ikke er anbefalt), kan du hoppe over adgangen i `params`-avsnittet. Dersom du kjører flere ASF-forekomster med forskjellige IPC-passord, kan du legge til flere scrape-konfigurasjoner, én for eksempel, siden parameteren for spørring ikke kan settes for hvert mål. Ellers kan du erklære flere `mål` hvis de deler det samme passordet.
@@ -65,3 +66,22 @@ Du må selvsagt forsikre deg om at vertene dine **[Prometheus](https://prometheu
 ## Grafana dashboard
 
 Når måltallene er samlet inn av Prometheus, er det mulig å bruke **[Grafana](https://grafana.com)** for visualisering. Plugin kommer med `/grafana-dashboard. son`-filen er servert av standard IPC-mekanismer, så forutsatt at du kjører ASF-forekomsten din med standardinnstillinger, du kan laste den ned **[here](http://127.0.0.1:1242/grafana-dashboard.json)**. Alternativt kan du også velge JSON-filen fra vår **[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** også.
+
+---
+
+## Prometeus, Grafana dashbord og rømming av måltall
+
+ASF støtter ulike måltall som slipper ut etter `V6.3.8.4`, med enhetlig, komplett løsning som starter `V6.3.9.4` (som en del av **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+
+Det har dessverre vært en svak problemstilling når det gjelder vårt Grafana-dashbord. siden du trenger presise måltallsnavn som analysert av Prometeus, og at programvare fungerer på to forskjellige måter som standard, avhengig av om du bruker `V2. ` eller `V3.x` versjon av det. Se **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** for mer info.
+
+Mens du venter på Prometeus `V3.x` for å bli bredt brukt (med debian stable som gjeldende retningslinjer), anbefaler vi her en eldre tilnærming som er:
+
+- Vår Grafana dashbord kommer med understrekingsnavn som standard, som er gjenkjent av Prometheus `V2.x`
+- Bruk `metric_name_escaping_scheme: underscores` som en del av ASF-scrape config (som i eksempelet ovenfor), hvis du bruker Prometheus `V3.x`
+
+Dette er fordi, mens Prometheus `V3.x` kan konfigureres enkelt til å bruke arven tilnærming, Prometheus `V2. ` har ingen slik jobb-spesifikk opsjon for å tvinge den nye til å brukes.
+
+I fremtiden vil vi sannsynligvis refaktorere vår Grafana dashbord til å bruke de nye anbefalte standardene, og innstillingen vil ikke være nødvendig lenger. Det er i dag grunn grunn til å gjøre noe for eldre brukere av Prometheus som ikke er berettiget.
+
+Pluginen i ASF støtter selvfølgelig alle forskjellige formateringsalternativer, Derfor kan du alltid velge det du liker og tilpasse Grafana dashbordet selv - vi gjør det enklere for deg med en enkel endosebeholder konfigurasjon.

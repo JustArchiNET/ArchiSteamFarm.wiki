@@ -42,7 +42,7 @@ ASF는 환경설정 파일을 저장하기 위하여 **[JSON](https://ko.wikiped
 
 저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC 인터페이스로도 ASF를 설정할 수 있으며, 초기 설정을 생성한 이후 ASF를 다시 설정하려는 경우에는 더 우수한 방법입니다. Web 기반 ConfigGenerator가 설정을 정적으로 생성하는 것과 달리, 이 방식은 설정을 그 자리에서(in-place) 바로 수정할 수 있기 때문입니다.
 
-ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** 인터페이스가 활성화되어 있어야 합니다. `IPC`는 기본적으로 활성화되어 있으므로, 직접 비활성화하지 않는 한 바로 접근할 수 있습니다.
+ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr)** 인터페이스가 활성화되어 있어야 합니다. `IPC`는 기본적으로 활성화되어 있으므로, 직접 비활성화하지 않는 한 바로 접근할 수 있습니다.
 
 프로그램을 실행한 후, ASF의 **[IPC 주소](http://localhost:1242)**로 이동하기만 하면 됩니다. 모든 것이 정상적으로 작동했다면, 그곳에서 ASF 설정도 변경할 수 있습니다.
 
@@ -116,7 +116,7 @@ ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSt
 
 ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코드에 하드코딩되어 있어 수정이 불가능한 `SalesBlacklist`, 그리고 여기서 정의되는 일반 `Blacklist`입니다. `SalesBlacklist`는 ASF 버전과 함께 업데이트되며, 일반적으로 릴리스 시점 기준의 모든 "문제 있는(bad)" appID를 포함합니다. 따라서 최신 ASF를 사용 중이라면 여기서 정의하는 `Blacklist`를 별도로 직접 관리할 필요가 없습니다. 이 속성값의 주 목적은 ASF 릴리스 시점에 알려지지 않은 새로운 농사짓지 말아야 할 appID를 당신이 관리할 수 있게하는 것입니다. 하드코딩된 `SalesBlacklist`는 최대한 빠르게 업데이트되므로, 최신 ASF 버전을 사용 중이라면 직접 `Blacklist`를 업데이트할 필요는 없습니다. 하지만 `Blacklist`가 없다면, Valve가 새로운 세일 배지를 출시할 때 "계속 작동하도록" 하려면 ASF를 업데이트할 수밖에 없게 됩니다 – 저는 여러분이 항상 최신 ASF 코드를 사용하도록 강제하고 싶지 않으며, 그래서 어떤 이유로든 새 ASF 릴리스의 새로운 하드코딩된 `SalesBlacklist`로 업데이트하고 싶지 않거나 업데이트할 수 없는 상황에서도 기존 ASF를 계속 실행하고 싶을 때, 직접 ASF를 "고칠" 수 있도록 이 속성이 존재하는 것입니다. 이 속성값을 변경해야 할 **명확한** 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
-봇 단위(bot-based) 블랙리스트를 찾고 계시다면, `fb`, `fbadd`, `fbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 확인해보세요.
+봇 단위(bot-based) 블랙리스트를 찾고 계시다면, `fb`, `fbadd`, `fbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 확인해보세요.
 
 ---
 
@@ -180,7 +180,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `GiftsLimiterDelay`
 
-`byte` 타입으로 기본값은 `1`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 선물/키/라이센스 처리(등록) 요청 사이에 적어도 `GiftsLimiterDelay`초의 간격을 둡니다. 그 외에도, `owns` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**에서 발생하는 것과 같은 게임 목록 요청에 대한 전역(global) 제한 장치로도 사용됩니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
+`byte` 타입으로 기본값은 `1`입니다. ASF는 등록제한이 걸리는 것을 피하기 위해 두개의 연속된 선물/키/라이센스 처리(등록) 요청 사이에 적어도 `GiftsLimiterDelay`초의 간격을 둡니다. 그 외에도, `owns` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**에서 발생하는 것과 같은 게임 목록 요청에 대한 전역(global) 제한 장치로도 사용됩니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
 
 ---
 
@@ -188,7 +188,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 `bool` 타입으로 기본값은 `false`입니다. 이 속성값은 프로세스를 headless 모드에서 실행해야 하는 지를 정의합니다. headless 모드일 때, ASF는 자신이 서버나 다른 비대화형(non-interactive) 환경에서 실행 중이라고 간주하며, 따라서 콘솔 입력을 통해 어떠한 정보도 읽으려고 시도하지 않습니다. 여기에는 필요 시 요청되는 세부정보(2FA 코드, SteamGuard 코드, 비밀번호 등 ASF 작동에 필요한 계정 자격 증명 및 기타 변수)뿐만 아니라, 인터랙티브 명령 콘솔과 같은 그 외 모든 콘솔 입력도 포함됩니다. 다시 말해, `Headless` 모드는 ASF 콘솔을 읽기 전용(read-only)으로 만드는 것과 동일합니다. 이 설정은 주로 서버에서 ASF를 운영하는 사용자에게 유용합니다. 예를 들어 2FA 코드를 요청하는 대신, ASF는 해당 계정을 정지시켜 작업을 조용히 중단하기 때문입니다. 서버에서 ASF를 운영 중이며 ASF가 non-headless 모드에서도 정상적으로 작동한다는 것을 사전에 확인한 경우가 아니라면, 이 속성은 비활성화된 상태로 유지하셔야 합니다. headless 모드에서는 모든 사용자 상호작용이 거부되며, 계정이 시작 중에 **어떠한** 콘솔 입력이라도 필요로 한다면 실행되지 않습니다. 이는 서버에 유용한데, 사용자가 자격 증명을 제공할 때까지 (무한정) 기다리는 대신, 자격 증명을 요구받았을 때 ASF가 계정 로그인 시도를 중단할 수 있기 때문입니다.
 
-이 모드를 활성화하면 필요한 콘솔 입력을 다른 방법을 통해 제공할 수 있습니다. 예를 들면: ASF-ui(ASF API)를 통하거나, **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#input-command)** 명령어를 통해서입니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `false`로 두십시오.
+이 모드를 활성화하면 필요한 콘솔 입력을 다른 방법을 통해 제공할 수 있습니다. 예를 들면: ASF-ui(ASF API)를 통하거나, **[`input`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr#input-%EB%AA%85%EB%A0%B9%EC%96%B4)** 명령어를 통해서입니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `false`로 두십시오.
 
 ---
 

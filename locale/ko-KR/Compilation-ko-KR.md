@@ -68,7 +68,7 @@ ASF 코드를 편집하고 싶다면 .NET과 호환되는 IDE를 사용할 수 �
 
 ## 태그
 
-`main` 브랜치는 저희 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**에서 언급했듯 개발 브랜치이기 때문에, 애초에 성공적인 컴파일이나 완벽한 ASF 실행이 가능한 상태라고 보장되지 않습니다. ASF를 소스에서 컴파일하거나 참조하려면 목적에 맞는 적절한 **[태그](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** 를 사용해야 합니다. 이는 최소한 성공적인 컴파일을 보장하고, 안정 릴리스로 표시된 빌드는 거의 흠없는 실행도 가능합니다. 트리의 현재 "상태(health)"를 확인하려면, 저희 CI인 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**를 활용하실 수 있습니다.
+`main` 브랜치는 저희 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-kr)**에서 언급했듯 개발 브랜치이기 때문에, 애초에 성공적인 컴파일이나 완벽한 ASF 실행이 가능한 상태라고 보장되지 않습니다. ASF를 소스에서 컴파일하거나 참조하려면 목적에 맞는 적절한 **[태그](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** 를 사용해야 합니다. 이는 최소한 성공적인 컴파일을 보장하고, 안정 릴리스로 표시된 빌드는 거의 흠없는 실행도 가능합니다. 트리의 현재 "상태(health)"를 확인하려면, 저희 CI인 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**를 활용하실 수 있습니다.
 
 ---
 
