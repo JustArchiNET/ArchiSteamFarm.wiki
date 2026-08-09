@@ -41,7 +41,7 @@
 ## 통합
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ASF와 통합되는 python으로 작성한 텔레그램 봇입니다.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF가 제공하는 `MatchActively` 기능을 사용하지 않고, 웹 브라우저를 통해 저희 **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**의 봇들에게 자동으로 거래 제안을 보내고 싶은 분들을 위한 것입니다.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF가 제공하는 `MatchActively` 기능을 사용하지 않고, 웹 브라우저를 통해 저희 **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)**의 봇들에게 자동으로 거래 제안을 보내고 싶은 분들을 위한 것입니다.
 - **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ASF 연동 기능을 갖춘 또 다른 (경량화된) python 기반 telegram 봇입니다.
 
 ---

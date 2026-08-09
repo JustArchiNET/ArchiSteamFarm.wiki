@@ -16,7 +16,7 @@ ASF는 현재 `ECryptoMethod`의 정의로서 다음과 같은 암호화 방식�
 
 ### 설치
 
-예를 들어 `SteamPassword`용 암호화된 비밀번호를 생성하려면, 선택한 암호화 방식과 원래의 평문 비밀번호를 사용해 `encrypt` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 실행해야 합니다. 이후, 얻은 암호화된 문자열을 `SteamPassword` 봇 설정 속성 값으로 입력하고, 마지막으로 `PasswordFormat`을 선택한 암호화 방식에 맞는 값으로 변경하세요. 일부 형식은 `encrypt` 명령어가 필요하지 않습니다. 예를 들어 `EnvironmentVariable`이나 `File`은 적절한 경로만 입력하면 됩니다.
+예를 들어 `SteamPassword`용 암호화된 비밀번호를 생성하려면, 선택한 암호화 방식과 원래의 평문 비밀번호를 사용해 `encrypt` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 실행해야 합니다. 이후, 얻은 암호화된 문자열을 `SteamPassword` 봇 설정 속성 값으로 입력하고, 마지막으로 `PasswordFormat`을 선택한 암호화 방식에 맞는 값으로 변경하세요. 일부 형식은 `encrypt` 명령어가 필요하지 않습니다. 예를 들어 `EnvironmentVariable`이나 `File`은 적절한 경로만 입력하면 됩니다.
 
 ---
 
@@ -56,7 +56,7 @@ ASF 프로세스의 환경 변수가 권한 없는 사용자에게 노출되지 
 
 ### `파일`
 
-(ASF 설정 디렉터리 외부일 수도 있는) 파일 기반 저장 방식은 `ECryptoMethod`의 `4`로 정의됩니다. ASF는 비밀번호 필드에 지정된 파일 경로(예: `SteamPassword`)에서 비밀번호를 읽어옵니다. 지정된 경로는 절대 경로일 수도 있고, ASF의 "홈" 위치(`config` 디렉터리가 있는 폴더) 기준의 상대 경로일 수도 있습니다. 이때 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**를 고려합니다. 이 방식은 예를 들어 이런 파일을 사용할 수 있도록 생성해주는 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**와 함께 사용할 수 있지만, Docker 외부에서도 사용자가 직접 적절한 파일을 생성하기만 하면 사용할 수 있습니다. 예를 들어, `SteamPassword`를 `/etc/secrets/MyAccount.pass`로, `PasswordFormat`을 `4`로 설정하면, ASF는 `/etc/secrets/MyAccount.pass` 파일에 기록된 내용을 읽어 계정 비밀번호로 사용하게 됩니다.
+(ASF 설정 디렉터리 외부일 수도 있는) 파일 기반 저장 방식은 `ECryptoMethod`의 `4`로 정의됩니다. ASF는 비밀번호 필드에 지정된 파일 경로(예: `SteamPassword`)에서 비밀번호를 읽어옵니다. 지정된 경로는 절대 경로일 수도 있고, ASF의 "홈" 위치(`config` 디렉터리가 있는 폴더) 기준의 상대 경로일 수도 있습니다. 이때 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)**를 고려합니다. 이 방식은 예를 들어 이런 파일을 사용할 수 있도록 생성해주는 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**와 함께 사용할 수 있지만, Docker 외부에서도 사용자가 직접 적절한 파일을 생성하기만 하면 사용할 수 있습니다. 예를 들어, `SteamPassword`를 `/etc/secrets/MyAccount.pass`로, `PasswordFormat`을 `4`로 설정하면, ASF는 `/etc/secrets/MyAccount.pass` 파일에 기록된 내용을 읽어 계정 비밀번호로 사용하게 됩니다.
 
 비밀번호가 담긴 파일이 권한 없는 사용자에게 읽히지 않도록 반드시 확인하세요. 그렇지 않으면 이 방식을 사용하는 목적 자체가 무의미해집니다.
 
@@ -64,7 +64,7 @@ ASF 프로세스의 환경 변수가 권한 없는 사용자에게 노출되지 
 
 ## 암호화 권장 사항
 
-호환성이 문제가 되지 않고, `ProtectedDataForCurrentUser` 방식의 동작 방식이 여러분에게 문제없다면, 이것이 ASF에서 비밀번호를 저장하는 **권장** 방식입니다. 최고의 보안성과 편의성을 제공합니다. `AES` 방법은 원하는 어느 기기에서나 환경설정을 사용하길 원하는 사람들에게 좋은 선택입니다. 그리고 `평문`은 누구나 JSON 환경설정 파일을 들여다 볼 수 있다는 것을 개의치 않는다면 가장 단순한 암호 저장방식입니다.
+호환성이 문제가 되지 않고, `ProtectedDataForCurrentUser` 방식의 동작 방식이 여러분에게 문제없다면, 이것이 ASF에서 비밀번호를 저장하는 **권장** 방식입니다. 최고의 보안성과 편의성을 제공합니다. `AES` 방법은 원하는 어느 기기에서나 환경설정을 사용하길 원하는 사람들에게 좋은 선택입니다. 그리고 `PlainText`은 누구나 JSON 환경설정 파일을 들여다 볼 수 있다는 것을 개의치 않는다면 가장 단순한 암호 저장방식입니다.
 
 다만, 공격자가 여러분의 PC에 접근할 수 있다면 모든 암호화 방식은 **안전하지 않은 것**으로 간주된다는 점을 유의하시기 바랍니다. ASF는 암호화된 비밀번호를 복호화할 수 있어야 하며, 만약 여러분의 기기에서 실행 중인 프로그램이 이를 수행할 수 있다면, 같은 기기에서 실행되는 다른 어떤 프로그램도 마찬가지로 이를 수행할 수 있습니다. `ProtectedDataForCurrentUser`는 **심지어 같은 PC를 이용하는 다른 사용자도 복호화를 할 수 없을만큼** 가장 안전하지만, 누군가가 로그인 자격과 기기정보, ASF 환경설정 파일을 숨친다면 여전히 복호화는 가능합니다.
 
@@ -94,7 +94,7 @@ ASF는 현재 `EHashingMethod`의 정의로서 다음과 같은 해싱 방식을
 
 ### 설치
 
-예를 들어 `IPCPassword`용 해시를 생성하려면, 선택한 해싱 방식과 원래의 평문 비밀번호를 사용해 `hash` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 실행해야 합니다. 이후, 얻은 해시 문자열을 `IPCPassword` ASF 설정 속성 값으로 입력하고, 마지막으로 `IPCPasswordFormat`을 선택한 해싱 방식에 맞는 값으로 변경하세요.
+예를 들어 `IPCPassword`용 해시를 생성하려면, 선택한 해싱 방식과 원래의 평문 비밀번호를 사용해 `hash` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 실행해야 합니다. 이후, 얻은 해시 문자열을 `IPCPassword` ASF 설정 속성 값으로 입력하고, 마지막으로 `IPCPasswordFormat`을 선택한 해싱 방식에 맞는 값으로 변경하세요.
 
 ---
 
@@ -108,7 +108,7 @@ ASF는 현재 `EHashingMethod`의 정의로서 다음과 같은 해싱 방식을
 
 오늘날 기준으로 안전하다고 간주되는 **[SCrypt](https://en.wikipedia.org/wiki/Scrypt)** 방식의 비밀번호 해싱은 `EHashingMethod`의 `1`로 정의됩니다. ASF는 `SCrypt` 구현을 사용하며, `8` 블록, `8192` 반복(iteration), `32` 해시 길이를 사용하고 암호화 키를 솔트(salt)로 사용해 바이트 배열을 생성합니다. 이렇게 생성된 바이트는 이후 **[base64](https://en.wikipedia.org/wiki/Base64)** 문자열로 인코딩됩니다.
 
-ASF는 이 방식을 위한 솔트를 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**를 통해 지정할 수 있게 해주며, 최대한의 보안을 위해서는 이를 사용하는 것을 권장합니다. 이를 생략하기로 하면, ASF는 애플리케이션에 **알려져 있고** 하드코딩된 자체 키를 사용하게 되며, 이는 해싱의 보안성을 떨어뜨립니다.
+ASF는 이 방식을 위한 솔트를 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-ko-kr)**를 통해 지정할 수 있게 해주며, 최대한의 보안을 위해서는 이를 사용하는 것을 권장합니다. 이를 생략하기로 하면, ASF는 애플리케이션에 **알려져 있고** 하드코딩된 자체 키를 사용하게 되며, 이는 해싱의 보안성을 떨어뜨립니다.
 
 제대로 사용하면(사용자 지정 솔트, 긴 비밀번호), 안전한 저장을 위한 매우 높은 수준의 보안을 보장합니다.
 
@@ -118,7 +118,7 @@ ASF는 이 방식을 위한 솔트를 `--cryptkey` **[명령줄 인수](https://
 
 오늘날 기준으로는 약하다고 간주되는 **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** 방식의 비밀번호 해싱은 `EHashingMethod`의 `2`로 정의됩니다. ASF는 `Pbkdf2` 구현을 사용하며, `10000` 반복(iteration), `32` 해시 길이, 암호화 키를 솔트로 사용하고, HMAC 알고리즘으로는 `SHA-256`을 사용합니다. 이렇게 생성된 바이트는 이후 **[base64](https://en.wikipedia.org/wiki/Base64)** 문자열로 인코딩됩니다.
 
-ASF는 이 방식을 위한 솔트를 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**를 통해 지정할 수 있게 해주며, 최대한의 보안을 위해서는 이를 사용하는 것을 권장합니다. 이를 생략하기로 하면, ASF는 애플리케이션에 **알려져 있고** 하드코딩된 자체 키를 사용하게 되며, 이는 해싱의 보안성을 떨어뜨립니다.
+ASF는 이 방식을 위한 솔트를 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-ko-kr)**를 통해 지정할 수 있게 해주며, 최대한의 보안을 위해서는 이를 사용하는 것을 권장합니다. 이를 생략하기로 하면, ASF는 애플리케이션에 **알려져 있고** 하드코딩된 자체 키를 사용하게 되며, 이는 해싱의 보안성을 떨어뜨립니다.
 
 ---
 

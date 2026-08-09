@@ -17,13 +17,13 @@
 
 ## 요구사항
 
-\*\*[기술적 제약](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr#%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%A2%85%EC%86%8D%EC%84%B1)\*\*으로 인해, 이 플러그인은 ASF의 `generic` 버전을 필요로 합니다.
+**[기술적 제약](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr#%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%A2%85%EC%86%8D%EC%84%B1)** 으로 인해, 이 플러그인은 ASF의 `generic` 버전을 필요로 합니다.
 
 ---
 
 ## 플러그인 활성화하기
 
-ASF는 기본적으로 `MonitoringPlugin` 을 함께 제공하지 **않지만**, 모든 ASF 릴리스에 선택적 추가 요소로 포함되어 있습니다. 사용 중인 ASF 버전과 일치하는 공식 **[릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 에서 플러그인을 다운로드한 다음, 해당 플러그인을 위한 전용 `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` 디렉터리를 생성하고, 마지막으로 그곳에 압축 파일을 풀면 됩니다.
+ASF는 기본적으로 `MonitoringPlugin` 을 함께 제공하지 **않지만** , 모든 ASF 릴리스에 선택적 추가 요소로 포함되어 있습니다. 사용 중인 ASF 버전과 일치하는 공식 **[릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 에서 플러그인을 다운로드한 다음, 해당 플러그인을 위한 전용 `plugins/ArchiSteamFarm.OfficialPlugins.Monitoring` 디렉터리를 생성하고, 마지막으로 그곳에 압축 파일을 풀면 됩니다.
 
 다음 ASF 실행 시, 표준 ASF 로깅 메커니즘을 통해 로그에서 플러그인이 성공적으로 로드되었음을 확인할 수 있습니다. IPC 인터페이스에서 `/Api/metrics` URL로 이동하여 이를 확인할 수도 있습니다. IPC 비밀번호를 사용 중이라면 적절한 인증이 필요하며, 예를 들어 /Api/metrics URL에 `?password=<YourIPCPassword>` 을 추가하면 됩니다. 표시되는 내용은 아래와 유사한 형태여야 합니다:
 

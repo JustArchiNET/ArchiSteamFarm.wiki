@@ -8,7 +8,7 @@ IPC는 우리의 필요와 능력에 따라 수많은 다른 것들로 사용될
 
 # 사용법
 
-`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**을 통해 수동으로 비활성화하지 않는 한, IPC는 기본적으로 활성화되어 있습니다. ASF는 IPC의 실행을 로그에서 표시하여 IPC 인터페이스가 제대로 시작되었는지 확인할 수 있습니다.
+`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**을 통해 수동으로 비활성화하지 않는 한, IPC는 기본적으로 활성화되어 있습니다. ASF는 IPC의 실행을 로그에서 표시하여 IPC 인터페이스가 제대로 시작되었는지 확인할 수 있습니다.
 
 ```text
 INFO|ASF|Start() Starting IPC server...
@@ -21,7 +21,7 @@ ASF의 IPC 인터페이스는 사용계획에 따라 세가지의 다른 접근�
 
 가장 낮은 단계로 IPC 인터페이스의 핵심이며 다른 모든 것이 동작하도록 하는 **[ASF API](#asf-api)** 가 있습니다. 자신만의 도구나 유틸리티, 프로젝트에서 ASF와 직접적으로 통신하기 위해 이를 사용해야 합니다.
 
-중간 단계로 ASF API의 프론트엔드 역할을 하는 **[Swagger documentation](#swagger-documentation)** 이 있습니다. 이것은 ASF API의 완전한 문서를 제공하고 더 쉽게 접근할 수 있게 해줍니다. 만약 API를 통해 ASF와 통신하려는 도구, 유틸리티 혹은 다른 프로젝트를 작성하려면 Swagger 문서를 확인해보는 것이 좋습니다.
+중간 단계로 ASF API의 프론트엔드 역할을 하는 **[Swagger documentation](#swagger-%EB%AC%B8%EC%84%9C)** 이 있습니다. 이것은 ASF API의 완전한 문서를 제공하고 더 쉽게 접근할 수 있게 해줍니다. 만약 API를 통해 ASF와 통신하려는 도구, 유틸리티 혹은 다른 프로젝트를 작성하려면 Swagger 문서를 확인해보는 것이 좋습니다.
 
 가장 높은 단계로 ASF API에 기반한 **[ASF-ui](#asf-ui)** 가 있으며, ASF 작업을 수행가능한 사용자 친화적인 방법을 제공합니다. 이것은 최종사용자를 위한 기본 IPC 인터페이스이며, ASF API로 만들수 있는 완벽한 예제입니다. 원한다면 `--path` **[명령줄 인자](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-KR#인자)** 를 지정하고, 그곳에 위치한 사용자 지정 `www` 디렉토리를 사용하여 자신만의 사용자 지정 웹 UI를 사용할 수도 있습니다.
 
@@ -45,7 +45,7 @@ ASF API는 기본 데이터 형식인 JSON에 기반한 전형적인 **[REST 원
 
 ASF API는 적절한 `/Api` 단말에 적절한 요청을 보내서 접근이 가능합니다. 이 API 단말을 사용해서 자신만의 도우미 스크립트, 도구, GUI 등등을 만들수 있습니다. 이것이 바로 ASF-ui의 비결이고, 다른 모든 도구도 동일합니다. ASF API는 공식적으로 지원되며 ASF 핵심 팀이 유지관리합니다.
 
-이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는**[swagger 문서](#swagger-documentation)**를 참고하시기 바랍니다.
+이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는**[swagger 문서](#swagger-%EB%AC%B8%EC%84%9C)**를 참고하시기 바랍니다.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 
@@ -162,7 +162,7 @@ IPC 인터페이스는 추가 환경설정 파일을 지원합니다.`IPC.config
 
 ### TCP 대신 유닉스 소켓 사용
 
-유닉스 소켓은 Windows가 아닌 플랫폼에서 지원됩니다. `asf` 사용자로 저희 **[systemd 서비스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)**를 사용 중이라면 아래 내용이 별도 설정 없이 바로 작동합니다. 그렇지 않다면, 필요에 맞게 경로를 조정하세요.
+유닉스 소켓은 Windows가 아닌 플랫폼에서 지원됩니다. `asf` 사용자로 저희 **[systemd 서비스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)**를 사용 중이라면 아래 내용이 별도 설정 없이 바로 작동합니다. 그렇지 않다면, 필요에 맞게 경로를 조정하세요.
 
 ```json
 {
@@ -176,9 +176,9 @@ IPC 인터페이스는 추가 환경설정 파일을 지원합니다.`IPC.config
 }
 ```
 
-ASF에는 유닉스 소켓 생성 시 권한을 `chmod`를 통해 `0666`으로 자동 변경하는 커스텀 로직이 포함되어 있습니다. 혹시 이것이 원치 않는 경우라면, 대신 소켓의 하위 폴더 권한을 수정할 것을 권장합니다. 예를 들어 `[Service]` 아래 **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)**에서 `RuntimeDirectoryMode=0700`을 사용하면 됩니다.
+ASF에는 유닉스 소켓 생성 시 권한을 `chmod`를 통해 `0666`으로 자동 변경하는 커스텀 로직이 포함되어 있습니다. 혹시 이것이 원치 않는 경우라면, 대신 소켓의 하위 폴더 권한을 수정할 것을 권장합니다. 예를 들어 `[Service]` 아래 **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9C%A0%EB%8B%9B-%EC%9D%BC%EB%B6%80-%EC%98%A4%EB%B2%84%EB%9D%BC%EC%9D%B4%EB%94%A9)**에서 `RuntimeDirectoryMode=0700`을 사용하면 됩니다.
 
-유닉스 소켓은 이러한 유형의 통신을 지원하는 특정 소프트웨어에서 표준 TCP 소켓의 대안으로 사용할 수 있으며, 예를 들어 다양한 **[리버스 프록시](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** 메커니즘의 업스트림 서버로 활용될 수 있습니다.
+유닉스 소켓은 이러한 유형의 통신을 지원하는 특정 소프트웨어에서 표준 TCP 소켓의 대안으로 사용할 수 있으며, 예를 들어 다양한 **[리버스 프록시](#asf-ipc%EB%A5%BC-apache%EB%82%98-nginx-%EA%B0%99%EC%9D%80-%EC%97%AD%EB%B0%A9%ED%96%A5-%ED%94%84%EB%A1%9D%EC%8B%9C-%EB%92%A4%EC%97%90%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EC%8A%B5%EB%8B%88%EA%B9%8C)** 메커니즘의 업스트림 서버로 활용될 수 있습니다.
 
 ---
 
@@ -227,7 +227,7 @@ ASF는 기본적으로 `localhost` 주소를 수신합니다. 즉 당신 자신�
 
 ### 다른 기기 등에서 원격으로 ASF IPC에 접근할 수 있습니까?
 
-네, 이를 위해 리버스 프록시를 사용할 것을 권장합니다. 이렇게 해서 웹서버에 전형적인 방법으로 접근할 수 있고 ASF IPC를 동일한 기기에서 접근할 수 있습니다. 다른 방법으로, 리버스 프록시 없이 운영하고 싶다면 적절한 URL로 **[커스텀 설정](#enabling-access-from-all-ips)**을 사용할 수 있습니다. 예를 들어, 기기가 `10.8.0.1` 주소를 가진 VPN 내에 있다면, IPC config에서 수신 대기 URL을 `http://10.8.0.1:1242`로 설정할 수 있으며, 이 경우 개인 VPN 내에서만 IPC 접근이 가능해지고 그 외의 곳에서는 접근할 수 없게 됩니다.
+네, 이를 위해 리버스 프록시를 사용할 것을 권장합니다. 이렇게 해서 웹서버에 전형적인 방법으로 접근할 수 있고 ASF IPC를 동일한 기기에서 접근할 수 있습니다. 다른 방법으로, 리버스 프록시 없이 운영하고 싶다면 적절한 URL로 **[커스텀 설정](#%EB%AA%A8%EB%93%A0-ip%EC%97%90%EC%84%9C%EC%9D%98-%EC%A0%91%EA%B7%BC-%ED%97%88%EC%9A%A9)**을 사용할 수 있습니다. 예를 들어, 기기가 `10.8.0.1` 주소를 가진 VPN 내에 있다면, IPC config에서 수신 대기 URL을 `http://10.8.0.1:1242`로 설정할 수 있으며, 이 경우 개인 VPN 내에서만 IPC 접근이 가능해지고 그 외의 곳에서는 접근할 수 없게 됩니다.
 
 ### ASF IPC를 Apache나 Nginx 같은 역방향 프록시 뒤에서 사용할 수 있습니까?
 
@@ -316,7 +316,7 @@ server {
 
 **네**, 두 가지 방법으로 이를 구현할 수 있습니다. 권장하는 방법은 리버스 프록시를 사용하는 것입니다. 이 경우 평소처럼 https로 웹 서버에 접근하고, 이를 통해 같은 기기의 ASF IPC 인터페이스와 연결할 수 있습니다. 이 방법은 트래픽이 완전히 암호화되므로 이런 설치를 위해 IPC를 어떤 방식으로든 수정할 필요가 없습니다.
 
-두 번째 방법은 ASF의 IPC 인터페이스에 **[커스텀 config](#custom-configuration)**를 지정하여, https 엔드포인트를 활성화하고 저희 Kestrel http 서버에 적절한 인증서를 직접 제공하는 것입니다. 이 방법은 다른 웹서버를 실행하지 않고 있으며 오직 ASF를 위해서 웹서버를 추가로 실행하고 싶지 않은 경우 추천합니다. 그렇지 않으면 역방향 프록시 구조를 사용하는 것이 설치하는데 훨씬 쉬울 것입니다.
+두 번째 방법은 ASF의 IPC 인터페이스에 **[커스텀 config](#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A7%80%EC%A0%95-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**를 지정하여, https 엔드포인트를 활성화하고 저희 Kestrel http 서버에 적절한 인증서를 직접 제공하는 것입니다. 이 방법은 다른 웹서버를 실행하지 않고 있으며 오직 ASF를 위해서 웹서버를 추가로 실행하고 싶지 않은 경우 추천합니다. 그렇지 않으면 역방향 프록시 구조를 사용하는 것이 설치하는데 훨씬 쉬울 것입니다.
 
 ---
 

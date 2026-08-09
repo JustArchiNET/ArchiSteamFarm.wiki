@@ -247,7 +247,7 @@ HTML이 없는 경우(두 번째 경우)라면, `Hidden texts` -> `Link addresse
 
 ## 명예의 전당
 
-더 나은 ASF 현지화를 위해 자신의 소중한 시간을 할애해준 사람들에게 영원한 감사를 전하고 싶습니다. 그들의 노력은 믿을 수 없는 것이고, 당신은 그들 덕에 위키를 포함한 완벽한 번역을 즐길 수 있습니다. 감사의 표시로, 여기 명단에 있는 모든 분들께는 **[요청](https://crowdin.com/messages/create/13177432/240376)** 시 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** 기능을 무료로 이용하실 수 있도록 제공합니다.
+더 나은 ASF 현지화를 위해 자신의 소중한 시간을 할애해준 사람들에게 영원한 감사를 전하고 싶습니다. 그들의 노력은 믿을 수 없는 것이고, 당신은 그들 덕에 위키를 포함한 완벽한 번역을 즐길 수 있습니다. 감사의 표시로, 여기 명단에 있는 모든 분들께는 **[요청](https://crowdin.com/messages/create/13177432/240376)** 시 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#%EB%8A%A5%EB%8F%99%EC%A0%81-%EB%A7%A4%EC%B9%ADmatchactively)** 기능을 무료로 이용하실 수 있도록 제공합니다.
 
 | 기여자                                                        | 언어           |
 | ---------------------------------------------------------- | ------------ |

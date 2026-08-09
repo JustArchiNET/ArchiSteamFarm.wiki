@@ -346,7 +346,7 @@ ASF 프로세스에 참여 중인 `steamID`와 함께 `SteamTarget`에서 `Debug
 
 ### HistoryTarget
 
-이 대상은 **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-api)**의 `/Api/NLog` 엔드포인트에서 고정 크기의 로깅 기록(history)을 제공하기 위해 ASF 내부적으로 사용되며, 이후 ASF-ui 및 기타 도구에서 이를 활용할 수 있습니다. 일반적으로 이 대상은 다른 사용자 지정을 위해 이미 커스텀 NLog config를 사용 중이고, ASF API(예: ASF-ui)에 로그를 노출하고자 할 때만 정의하면 됩니다. 저장된 메시지의 기본 레이아웃이나 `maxCount`를 수정하고 싶을 때도 선언할 수 있습니다.
+이 대상은 **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-api)**의 `/Api/NLog` 엔드포인트에서 고정 크기의 로깅 기록(history)을 제공하기 위해 ASF 내부적으로 사용되며, 이후 ASF-ui 및 기타 도구에서 이를 활용할 수 있습니다. 일반적으로 이 대상은 다른 사용자 지정을 위해 이미 커스텀 NLog config를 사용 중이고, ASF API(예: ASF-ui)에 로그를 노출하고자 할 때만 정의하면 됩니다. 저장된 메시지의 기본 레이아웃이나 `maxCount`를 수정하고 싶을 때도 선언할 수 있습니다.
 
 ASF에서 사용되는 모든 환경에서 지원됩니다.
 

@@ -18,29 +18,29 @@
 
 ## 소개
 
-ASF 환경설정은 두개의 주요 부분으로 나누어집니다. 일반(프로세스) 환경설정과 모든 봇의 환경설정입니다. 모든 봇은 각각 `봇이름.json`이라는 이름의 봇 환경설정 파일을 가집니다. `봇이름`은 봇의 이름입니다. ASF 일반(프로세스) 설정은 `ASF.json`이라는 단일 파일입니다.
+ASF 환경설정은 두개의 주요 부분으로 나누어집니다. 일반(프로세스) 환경설정과 모든 봇의 환경설정입니다. 모든 봇은 각각 `BotName.json`이라는 이름의 봇 환경설정 파일을 가집니다. `BotName`은 봇의 이름입니다. ASF 일반(프로세스) 설정은 `ASF.json`이라는 단일 파일입니다.
 
 봇은 ASF 프로세스에 참여하는 단일 스팀 계정입니다. 정상적으로 작동하기 위해서 ASF는 최소한 **하나** 이상의 정의된 봇 인스턴스가 필요합니다. 프로세스가 강제하는 봇 인스턴스의 개수제한은 없습니다. 원하는 만큼 봇(스팀 계정)을 사용할 수 있습니다.
 
 ASF는 환경설정 파일을 저장하기 위하여 **[JSON](https://ko.wikipedia.org/wiki/JSON)** 형식을 사용합니다. 사람에게 친숙하고, 읽을 수 있으며 프로그램을 설정할 수 있는 가장 보편적인 형식입니다. 걱정하지 마십시오. ASF를 설정하기 위해 JSON을 알 필요는 없습니다. 어떤 종류의 bash 스크립트로 ASF 환경설정을 대량생성하길 원하는 경우가 있어서 언급했을 뿐입니다.
 
-설정은 여러 방법으로 진행할 수 있습니다. 저희의 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**를 사용할 수 있으며, 이는 ASF와 독립적으로 실행되는 로컬 앱입니다. ASF 내에서 직접 설정을 진행할 수 있는 저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC 프론트엔드를 사용할 수도 있습니다. 마지막으로, 아래에 명시된 고정된 JSON 구조를 따르기만 하면 언제든지 설정 파일을 직접 수동으로 생성할 수도 있습니다. 사용 가능한 옵션들은 곧이어 설명드리겠습니다.
+설정은 여러 방법으로 진행할 수 있습니다. 저희의 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**를 사용할 수 있으며, 이는 ASF와 독립적으로 실행되는 로컬 앱입니다. ASF 내에서 직접 설정을 진행할 수 있는 저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-ui)** IPC 프론트엔드를 사용할 수도 있습니다. 마지막으로, 아래에 명시된 고정된 JSON 구조를 따르기만 하면 언제든지 설정 파일을 직접 수동으로 생성할 수도 있습니다. 사용 가능한 옵션들은 곧이어 설명드리겠습니다.
 
 ---
 
 ## 웹 기반 환경설정 생성기(ConfigGenerator)
 
-저희 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)**의 목적은 ASF 설정 파일 생성에 사용할 수 있는 사용자 친화적인 프론트엔드를 제공하는 것입니다. 웹 기반 환경설정 생성기는 100% 클라이언트 기반입니다. 즉 입력한 세부내용은 다른 어디로도 보내지지 않고 로컬에서만 처리된다는 뜻입니다. 이렇게 해서 보안성과 신뢰성을 보장할 수 있습니다. 모든 파일을 다운로드 받고 `index.html` 파일을 당신의 웹 브라우저에서 실행하면 **[오프라인](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** 으로 작동할 수도 있습니다.
+저희 **[Web 기반 ConfigGenerator](https://justarchinet.github.io/ASF-WebConfigGenerator)** 의 목적은 ASF 설정 파일 생성에 사용할 수 있는 사용자 친화적인 프론트엔드를 제공하는 것입니다. 웹 기반 환경설정 생성기는 100% 클라이언트 기반입니다. 즉 입력한 세부내용은 다른 어디로도 보내지지 않고 로컬에서만 처리된다는 뜻입니다. 이렇게 해서 보안성과 신뢰성을 보장할 수 있습니다. 모든 파일을 다운로드 받고 `index.html` 파일을 당신의 웹 브라우저에서 실행하면 **[오프라인](https://github.com/JustArchiNET/ASF-WebConfigGenerator/tree/main/docs)** 으로 작동할 수도 있습니다.
 
 웹 기반 환경설정 생성기는 크롬과 파이어폭스에서 정상작동됨을 검증하였습니다. 또한 자바스크립트가 가능한 대부분의 유명한 웹 브라우저에서도 정상적으로 작동할 것입니다.
 
-사용법은 매우 간단합니다. 적절한 탭을 선택해서 생성을 원하는 `ASF` 또는 `봇` 환경설정을 선택합니다. ASF 버전과 환경설정 파일의 버전이 맞는지 다시한번 확인 후, 모든 세부내용을 입력하고 "다운로드" 버튼을 누릅니다. 이 파일을 ASF의 `config` 디렉토리로 옮깁니다. 필요하다면 기존의 파일에 덮어쓰기 합니다. 매 최종수정마다 이를 반복합니다. 환경설정에서 가능한 옵션에 대한 설명은 이 섹션의 나머지 부분을 참고하십시오.
+사용법은 매우 간단합니다. 적절한 탭을 선택해서 생성을 원하는 `ASF` 또는 `Bot` 환경설정을 선택합니다. ASF 버전과 환경설정 파일의 버전이 맞는지 다시한번 확인 후, 모든 세부내용을 입력하고 "다운로드" 버튼을 누릅니다. 이 파일을 ASF의 `config` 디렉토리로 옮깁니다. 필요하다면 기존의 파일에 덮어쓰기 합니다. 매 최종수정마다 이를 반복합니다. 환경설정에서 가능한 옵션에 대한 설명은 이 섹션의 나머지 부분을 참고하십시오.
 
 ---
 
 ## ASF-ui 설정
 
-저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** IPC 인터페이스로도 ASF를 설정할 수 있으며, 초기 설정을 생성한 이후 ASF를 다시 설정하려는 경우에는 더 우수한 방법입니다. Web 기반 ConfigGenerator가 설정을 정적으로 생성하는 것과 달리, 이 방식은 설정을 그 자리에서(in-place) 바로 수정할 수 있기 때문입니다.
+저희의 **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-ui)** IPC 인터페이스로도 ASF를 설정할 수 있으며, 초기 설정을 생성한 이후 ASF를 다시 설정하려는 경우에는 더 우수한 방법입니다. Web 기반 ConfigGenerator가 설정을 정적으로 생성하는 것과 달리, 이 방식은 설정을 그 자리에서(in-place) 바로 수정할 수 있기 때문입니다.
 
 ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr)** 인터페이스가 활성화되어 있어야 합니다. `IPC`는 기본적으로 활성화되어 있으므로, 직접 비활성화하지 않는 한 바로 접근할 수 있습니다.
 
@@ -50,7 +50,7 @@ ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSt
 
 ## 수동 환경설정
 
-일반적으로 저희 ConfigGenerator나 ASF-ui 중 하나를 사용하시길 강력히 권장합니다. 이 방법이 훨씬 쉽고 JSON 구조에서 실수하지 않도록 보장해주기 때문입니다. 하지만 어떤 이유로든 이를 원하지 않으신다면, 직접 수동으로 올바른 설정을 작성하실 수도 있습니다. 올바른 구조로 시작하려면 아래의 JSON 예시를 확인하세요. 해당 내용을 파일에 복사하여 설정의 기본 틀로 사용할 수 있습니다. 저희 프론트엔드를 전혀 사용하지 않으시는 경우, 설정 파일이 **[유효한지(valid)](https://jsonlint.com)** 확인하세요. ASF는 파싱할 수 없는 파일은 로드를 거부합니다. 유효한 JSON이라 하더라도, ASF가 요구하는 대로 모든 속성이 올바른 타입을 가지고 있는지도 반드시 확인해야 합니다. 모든 사용 가능한 필드의 올바른 JSON 구조에 대해서는, **[JSON 매핑](#json-mapping)** 섹션과 아래의 문서를 참고하세요.
+일반적으로 저희 ConfigGenerator나 ASF-ui 중 하나를 사용하시길 강력히 권장합니다. 이 방법이 훨씬 쉽고 JSON 구조에서 실수하지 않도록 보장해주기 때문입니다. 하지만 어떤 이유로든 이를 원하지 않으신다면, 직접 수동으로 올바른 설정을 작성하실 수도 있습니다. 올바른 구조로 시작하려면 아래의 JSON 예시를 확인하세요. 해당 내용을 파일에 복사하여 설정의 기본 틀로 사용할 수 있습니다. 저희 프론트엔드를 전혀 사용하지 않으시는 경우, 설정 파일이 **[유효한지(valid)](https://jsonlint.com)** 확인하세요. ASF는 파싱할 수 없는 파일은 로드를 거부합니다. 유효한 JSON이라 하더라도, ASF가 요구하는 대로 모든 속성이 올바른 타입을 가지고 있는지도 반드시 확인해야 합니다. 모든 사용 가능한 필드의 올바른 JSON 구조에 대해서는, **[JSON 매핑](#json-%EB%A7%A4%ED%95%91)** 섹션과 아래의 문서를 참고하세요.
 
 ---
 
@@ -174,7 +174,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `FilterBadBots`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성은 알려져 있고 악의적인 것으로 표시된 사용자(bad actor)로부터 받은 거래 제안을 ASF가 자동으로 거부할지 여부를 정의합니다. 이를 위해, ASF는 필요할 때마다 저희 서버와 통신하여 블랙리스트에 등록된 Steam 식별자 목록을 가져옵니다. 목록에 있는 봇들은 저희가 ASF 이니셔티브에 유해하다고 분류한 사람들이 운영하는 것으로, 저희의 **[행동 강령](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**을 위반하거나, **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)**과 같이 저희가 제공하는 기능 및 리소스를 악용하여 다른 사람을 착취하거나, 서버에 DDoS 공격을 가하는 등 노골적인 범죄 행위를 저지르는 경우 등이 포함됩니다. ASF는 전체 커뮤니티가 번창할 수 있도록 사용자 간의 전반적인 공정성, 정직성, 협력을 매우 중요하게 여기기 때문에, 이 속성은 기본적으로 활성화되어 있으며, 이에 따라 저희가 유해하다고 분류한 봇들은 제공되는 서비스에서 필터링됩니다. 저희의 입장에 동의하지 않아 의도적으로 이러한 봇들이 활동하도록(계정을 악용당하는 것까지 포함하여) 허용하려는 경우와 같이 **강력한** 이유가 없다면, 이 속성은 기본값으로 유지하셔야 합니다.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 알려져 있고 악의적인 것으로 표시된 사용자(bad actor)로부터 받은 거래 제안을 ASF가 자동으로 거부할지 여부를 정의합니다. 이를 위해, ASF는 필요할 때마다 저희 서버와 통신하여 블랙리스트에 등록된 Steam 식별자 목록을 가져옵니다. 목록에 있는 봇들은 저희가 ASF 이니셔티브에 유해하다고 분류한 사람들이 운영하는 것으로, 저희의 **[행동 강령](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CODE_OF_CONDUCT.md)**을 위반하거나, **[`PublicListing`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)**과 같이 저희가 제공하는 기능 및 리소스를 악용하여 다른 사람을 착취하거나, 서버에 DDoS 공격을 가하는 등 노골적인 범죄 행위를 저지르는 경우 등이 포함됩니다. ASF는 전체 커뮤니티가 번창할 수 있도록 사용자 간의 전반적인 공정성, 정직성, 협력을 매우 중요하게 여기기 때문에, 이 속성은 기본적으로 활성화되어 있으며, 이에 따라 저희가 유해하다고 분류한 봇들은 제공되는 서비스에서 필터링됩니다. 저희의 입장에 동의하지 않아 의도적으로 이러한 봇들이 활동하도록(계정을 악용당하는 것까지 포함하여) 허용하려는 경우와 같이 **강력한** 이유가 없다면, 이 속성은 기본값으로 유지하셔야 합니다.
 
 ---
 
@@ -206,7 +206,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `IPC`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 ASF 프로세스와 함께 시작되는 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR)** 서버를 정의합니다. IPC는 로컬 HTTP 서버를 구동함으로써, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)** 사용을 포함한 프로세스 간 통신(inter-process communication)을 가능하게 합니다. 저희 ASF-ui를 포함하여 ASF와 연동되는 서드파티 IPC를 사용할 계획이 없다면, 이 옵션을 안전하게 비활성화할 수 있습니다. 그렇지 않다면, 활성화된 상태(기본 옵션)로 유지하는 것이 좋습니다.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성값은 ASF 프로세스와 함께 시작되는 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR)** 서버를 정의합니다. IPC는 로컬 HTTP 서버를 구동함으로써, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-ui)** 사용을 포함한 프로세스 간 통신(inter-process communication)을 가능하게 합니다. 저희 ASF-ui를 포함하여 ASF와 연동되는 서드파티 IPC를 사용할 계획이 없다면, 이 옵션을 안전하게 비활성화할 수 있습니다. 그렇지 않다면, 활성화된 상태(기본 옵션)로 유지하는 것이 좋습니다.
 
 ---
 
@@ -218,13 +218,13 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `IPCPasswordFormat`
 
-`byte` 타입으로 기본값은 `0`입니다. 이 속성은 `IPCPassword` 속성의 형식(format)을 정의하며, 내부적으로 `EHashingMethod` 타입을 사용합니다. 더 알아보고 싶으시다면 **[보안(Security)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** 섹션을 참고하세요. `IPCPassword` 속성이 실제로 일치하는 `IPCPasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하기 때문입니다. 다시 말해, `IPCPasswordFormat`을 변경하면 `IPCPassword`는 목표로만 삼는 것이 아니라 **이미** 해당 형식이어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 `IPCPassword` 속성의 형식(format)을 정의하며, 내부적으로 `EHashingMethod` 타입을 사용합니다. 더 알아보고 싶으시다면 **[보안(Security)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-kr)** 섹션을 참고하세요. `IPCPassword` 속성이 실제로 일치하는 `IPCPasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하기 때문입니다. 다시 말해, `IPCPasswordFormat`을 변경하면 `IPCPassword`는 목표로만 삼는 것이 아니라 **이미** 해당 형식이어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
 
 ---
 
 ### `LicenseID`
 
-기본값이 `null`인 `Guid?` 타입입니다. 이 속성은 저희 **[스폰서(sponsor)](https://github.com/sponsors/JustArchi)**가 유료 리소스가 필요한 선택적 기능으로 ASF를 강화할 수 있게 해줍니다. 현재로서는, 이를 통해 `ItemsMatcher` 플러그인의 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** 기능을 사용할 수 있습니다.
+기본값이 `null`인 `Guid?` 타입입니다. 이 속성은 저희 **[스폰서(sponsor)](https://github.com/sponsors/JustArchi)**가 유료 리소스가 필요한 선택적 기능으로 ASF를 강화할 수 있게 해줍니다. 현재로서는, 이를 통해 `ItemsMatcher` 플러그인의 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#%EB%8A%A5%EB%8F%99%EC%A0%81-%EB%A7%A4%EC%B9%ADmatchactively)** 기능을 사용할 수 있습니다.
 
 월간 및 일회성 등급을 제공하고, 완전 자동화와 즉시 접근이 가능한 GitHub 이용을 권장드리지만, 현재 이용 가능한 다른 모든 **[후원 방법](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)****도** 지원합니다. 다른 방법으로 후원하여 특정 기간 동안 유효한 수동 라이선스를 받는 방법은 **[이 게시물](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)**을 참고하세요.
 
@@ -252,7 +252,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `MaxTradeHoldDuration`
 
-`byte` 타입으로 기본값은 `15`입니다. 이 속성은 저희가 수용할 수 있는 거래 보류(trade hold)의 최대 기간(일 단위)을 정의합니다 – ASF는 **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** 섹션에 정의된 대로 `MaxTradeHoldDuration`일을 초과하여 보류 중인 거래를 거부합니다. 이 옵션은 `TradingPreferences`가 `SteamTradeMatcher`로 설정된 봇에만 의미가 있으며, `Master`/`SteamOwnerID` 거래나 기부(donation)에는 영향을 미치지 않습니다. 거래 보류는 모두에게 성가신 존재이며, 누구도 이를 굳이 상대하고 싶어하지 않습니다. ASF는 관대한 규칙에 따라 작동하며 거래 보류 여부와 관계없이 모두를 돕는 것을 지향합니다 – 그래서 이 옵션은 기본적으로 `15`로 설정되어 있습니다. 하지만 거래 보류의 영향을 받는 모든 거래를 거부하고 싶으시다면, 여기에 `0`을 지정하시면 됩니다. **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)** 섹션에서 설명한 것처럼, 수명이 짧은 카드는 이 옵션의 영향을 받지 않으며 거래 보류 중인 사용자에 대해 자동으로 거부되므로, 그것 때문에 모든 사용자를 전체적으로 거부할 필요는 없다는 점을 참고하세요. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+`byte` 타입으로 기본값은 `15`입니다. 이 속성은 저희가 수용할 수 있는 거래 보류(trade hold)의 최대 기간(일 단위)을 정의합니다 – ASF는 **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-kr)** 섹션에 정의된 대로 `MaxTradeHoldDuration`일을 초과하여 보류 중인 거래를 거부합니다. 이 옵션은 `TradingPreferences`가 `SteamTradeMatcher`로 설정된 봇에만 의미가 있으며, `Master`/`SteamOwnerID` 거래나 기부(donation)에는 영향을 미치지 않습니다. 거래 보류는 모두에게 성가신 존재이며, 누구도 이를 굳이 상대하고 싶어하지 않습니다. ASF는 관대한 규칙에 따라 작동하며 거래 보류 여부와 관계없이 모두를 돕는 것을 지향합니다 – 그래서 이 옵션은 기본적으로 `15`로 설정되어 있습니다. 하지만 거래 보류의 영향을 받는 모든 거래를 거부하고 싶으시다면, 여기에 `0`을 지정하시면 됩니다. **[거래(trading)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-kr)** 섹션에서 설명한 것처럼, 수명이 짧은 카드는 이 옵션의 영향을 받지 않으며 거래 보류 중인 사용자에 대해 자동으로 거부되므로, 그것 때문에 모든 사용자를 전체적으로 거부할 필요는 없다는 점을 참고하세요. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 
 ---
@@ -265,7 +265,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `OptimizationMode`
 
-`byte` 타입으로 기본값은 `0`입니다. 이 속성은 런타임 중 ASF가 선호할 최적화 모드를 정의합니다. 현재 ASF는 두 가지 모드를 지원합니다 – `MaxPerformance`라고 불리는 `0`, 그리고 `MinMemoryUsage`라고 불리는 `1`입니다. 기본적으로 ASF는 가능한 한 많은 작업을 병렬(동시에)로 실행하는 것을 선호하며, 이는 모든 CPU 코어, 다중 CPU 스레드, 다중 소켓, 다중 스레드풀 작업에 걸쳐 작업을 부하 분산함으로써 성능을 향상시킵니다. 예를 들어, ASF는 파밍할 게임을 확인할 때 첫 번째 배지 페이지를 요청하고, 요청이 도착하면 실제로 몇 개의 배지 페이지가 있는지 읽어들인 다음, 나머지 페이지들을 동시에 요청합니다. 대부분의 경우 오버헤드가 미미하고, ASF의 비동기(asynchronous) 코드로 인한 이점은 CPU 코어가 하나뿐이고 성능이 크게 제한된 매우 오래된 하드웨어에서도 확인할 수 있으므로, **거의 항상** 이 방식을 원하시게 될 것입니다. 하지만 많은 작업이 병렬로 처리되는 동안, ASF 런타임은 소켓을 열린 상태로 유지하고 스레드를 살아있게 하며 작업이 처리되도록 하는 등 이를 유지 관리해야 하며, 이로 인해 때때로 메모리 사용량이 증가할 수 있습니다. 사용 가능한 메모리가 극도로 제한되어 있다면, 이 속성을 `1`(`MinMemoryUsage`)로 전환하여 ASF가 최대한 적은 작업만 사용하도록 강제하고, 병렬로 처리 가능한 비동기 코드를 일반적으로 동기(synchronous) 방식으로 실행하게 할 수 있습니다. 이 속성은 **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**을 사전에 읽어보셨고, 매우 적은 메모리 오버헤드 감소를 위해 의도적으로 큰 성능 향상을 포기하고자 하는 경우에만 전환을 고려하셔야 합니다. 일반적으로 이 옵션은 **훨씬 더 나쁜** 결과를 보이는데, **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**에서 설명한 것처럼 ASF 사용량을 제한하거나 런타임의 가비지 컬렉터를 튜닝하는 등의 다른 방법으로 달성할 수 있는 결과에 비해 그렇습니다. 따라서 `MinMemoryUsage`는 다른 (훨씬 더 나은) 옵션들로 만족스러운 결과를 얻지 못했을 때, 런타임을 다시 컴파일하기 직전의 **최후의 수단**으로만 사용하셔야 합니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
+`byte` 타입으로 기본값은 `0`입니다. 이 속성은 런타임 중 ASF가 선호할 최적화 모드를 정의합니다. 현재 ASF는 두 가지 모드를 지원합니다 – `MaxPerformance`라고 불리는 `0`, 그리고 `MinMemoryUsage`라고 불리는 `1`입니다. 기본적으로 ASF는 가능한 한 많은 작업을 병렬(동시에)로 실행하는 것을 선호하며, 이는 모든 CPU 코어, 다중 CPU 스레드, 다중 소켓, 다중 스레드풀 작업에 걸쳐 작업을 부하 분산함으로써 성능을 향상시킵니다. 예를 들어, ASF는 파밍할 게임을 확인할 때 첫 번째 배지 페이지를 요청하고, 요청이 도착하면 실제로 몇 개의 배지 페이지가 있는지 읽어들인 다음, 나머지 페이지들을 동시에 요청합니다. 대부분의 경우 오버헤드가 미미하고, ASF의 비동기(asynchronous) 코드로 인한 이점은 CPU 코어가 하나뿐이고 성능이 크게 제한된 매우 오래된 하드웨어에서도 확인할 수 있으므로, **거의 항상** 이 방식을 원하시게 될 것입니다. 하지만 많은 작업이 병렬로 처리되는 동안, ASF 런타임은 소켓을 열린 상태로 유지하고 스레드를 살아있게 하며 작업이 처리되도록 하는 등 이를 유지 관리해야 하며, 이로 인해 때때로 메모리 사용량이 증가할 수 있습니다. 사용 가능한 메모리가 극도로 제한되어 있다면, 이 속성을 `1`(`MinMemoryUsage`)로 전환하여 ASF가 최대한 적은 작업만 사용하도록 강제하고, 병렬로 처리 가능한 비동기 코드를 일반적으로 동기(synchronous) 방식으로 실행하게 할 수 있습니다. 이 속성은 **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-ko-kr)**을 사전에 읽어보셨고, 매우 적은 메모리 오버헤드 감소를 위해 의도적으로 큰 성능 향상을 포기하고자 하는 경우에만 전환을 고려하셔야 합니다. 일반적으로 이 옵션은 **훨씬 더 나쁜** 결과를 보이는데, **[저메모리 설정(low-memory setup)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-ko-kr)**에서 설명한 것처럼 ASF 사용량을 제한하거나 런타임의 가비지 컬렉터를 튜닝하는 등의 다른 방법으로 달성할 수 있는 결과에 비해 그렇습니다. 따라서 `MinMemoryUsage`는 다른 (훨씬 더 나은) 옵션들로 만족스러운 결과를 얻지 못했을 때, 런타임을 다시 컴파일하기 직전의 **최후의 수단**으로만 사용하셔야 합니다. 이 속성을 변경할 **강력한** 이유가 없다면, 기본값으로 유지하시는 것이 좋습니다.
 
 ---
 
@@ -308,7 +308,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `SteamOwnerID`
 
-`ulong` 타입으로 기본값은 `0`입니다. 이 속성값은 ASF 프로세스 소유자의 64비트 형태로 된 Steam ID를 정의합니다. 봇 인스턴스(일반 환경설정이 아닙니다)의 `주인(Master)` 권한과 매유 유사합니다. 이 속성값은 당신 자신의 메인 Steam 계정의 ID로 설정합니다. `주인(Master)` 권한은 봇 인스턴스에 대한 전체 제어를 갖지만, `exit`, `restart` 또는 `update` 같은 일반 환경의 명령어는 `SteamOwnerID` 전용입니다. 이는 예를 들어 친구들을 위해 봇을 실행하면서도, `exit` 명령어로 프로세스를 종료하는 등 ASF 프로세스를 직접 제어하지는 못하게 하고 싶을 때 편리합니다. 기본값인 `0`은 ASF 프로세스의 소유자가 없다는 것으로, 일반 ASF 명령을 누구도 실행할 수 없다는 뜻입니다. 이 속성은 Steam 채팅에만 적용된다는 점을 유의하세요. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**와 인터랙티브 콘솔에서는 이 속성이 설정되어 있지 않더라도 여전히 `Owner` 명령어를 실행할 수 있습니다.
+`ulong` 타입으로 기본값은 `0`입니다. 이 속성값은 ASF 프로세스 소유자의 64비트 형태로 된 Steam ID를 정의합니다. 봇 인스턴스(일반 환경설정이 아닙니다)의 `주인(Master)` 권한과 매유 유사합니다. 이 속성값은 당신 자신의 메인 Steam 계정의 ID로 설정합니다. `주인(Master)` 권한은 봇 인스턴스에 대한 전체 제어를 갖지만, `exit`, `restart` 또는 `update` 같은 일반 환경의 명령어는 `SteamOwnerID` 전용입니다. 이는 예를 들어 친구들을 위해 봇을 실행하면서도, `exit` 명령어로 프로세스를 종료하는 등 ASF 프로세스를 직접 제어하지는 못하게 하고 싶을 때 편리합니다. 기본값인 `0`은 ASF 프로세스의 소유자가 없다는 것으로, 일반 ASF 명령을 누구도 실행할 수 없다는 뜻입니다. 이 속성은 Steam 채팅에만 적용된다는 점을 유의하세요. **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr)**와 인터랙티브 콘솔에서는 이 속성이 설정되어 있지 않더라도 여전히 `Owner` 명령어를 실행할 수 있습니다.
 
 ---
 
@@ -323,7 +323,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 | 2 | UDP       | **[User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol)**               |
 | 4 | WebSocket | **[WebSocket](https://en.wikipedia.org/wiki/WebSocket)**                                         |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-mapping)**을 확인해보세요. 어떤 플래그도 활성화하지 않으면 `없음(None)` 옵션과 동일하며, 이는 유효하지 않은 값입니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-%EB%A7%A4%ED%95%91)**을 확인해보세요. 어떤 플래그도 활성화하지 않으면 `없음(None)` 옵션과 동일하며, 이는 유효하지 않은 값입니다.
 
 기본적으로 ASF는 다운타임(downtime) 및 이와 유사한 Steam 문제에 대응하기 위한 수단으로 사용 가능한 모든 Steam 프로토콜을 사용합니다. 일반적으로 ASF가 하나 또는 두 개의 특정 프로토콜만 사용하도록 제한하고 싶을 때 이 속성을 변경하게 됩니다. 이러한 조치는 다양한 상황에서 필요할 수 있습니다. 예를 들어 방화벽에서 UDP 트래픽을 차단하고 TCP 트래픽만 통과하도록 하고 싶은 경우, 혹은 `WebProxy`를 사용 중이며 이를 Steam 클라이언트 연결에도 사용하고 싶은 경우입니다(이는 `WebSocket` 프로토콜에서만 지원됩니다).
 
@@ -467,7 +467,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 | 32 | 봇 메시지 읽은상태로 표시 (MarkBotMessagesAsRead)         | ASF가 (같은 인스턴스에서 실행 중인) 다른 ASF 봇으로부터 온 메시지를 자동으로 읽음 처리하도록 합니다. |
 | 64 | 들어오는 거래 파싱 비활성화 (DisableIncomingTradesParsing) | ASF가 들어오는 거래 제안(trade offer)을 절대 처리하지 않도록 합니다.                |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-%EB%A7%A4%ED%95%91)**을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
 일반적으로 봇 활동과 관련된 다양한 자동화 설정을 변경하고자 할 때 이 속성을 수정하게 됩니다. 기본 설정은 ASF가 비침해적(non-invasive) 모드로 실행되도록 되어 있으며, 이는 사용자의 의사에 반하지 않는 유익한 자동화만을 허용합니다.
 
@@ -555,7 +555,7 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 위의 설명에 있는 "시도"라는 단어에 유의하십시오. 실제 ASF의 순서는 선택한 **[카드 농사 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)**에 심하게 영향을 받고 정렬방식은 동일한 성능측면을 고려한 경우에만 영향을 줍니다. 예를 들어, `Simple` 알고리즘에서는 (모든 게임이 동일한 성능 값을 가지므로) 선택한 `FarmingOrders`가 현재 파밍 세션에서 완전히 존중됩니다. 반면 `Complex` 알고리즘에서는 실제 순서가 먼저 시간(hours)의 영향을 받은 다음, 선택한 `FarmingOrders`에 따라 정렬됩니다. 이는 서로 다른 결과로 이어지는데, 기존에 플레이타임이 있는 게임이 다른 게임보다 우선순위를 갖기 때문입니다. 따라서 실질적으로 ASF는 필요한 `HoursUntilCardDrops`를 이미 충족한 게임을 우선적으로 선호하며, 그 다음에야 선택한 `FarmingOrders`에 따라 해당 게임들을 추가로 정렬합니다. 마찬가지로, 이미 bump된 게임들이 소진되면 ASF는 남은 대기열을 시간(hours) 기준으로 먼저 정렬합니다(이렇게 하면 남은 타이틀들을 `HoursUntilCardDrops`까지 끌어올리는 데 필요한 시간이 줄어들기 때문입니다). 따라서 이 설정 속성은 어디까지나 ASF가 존중하려고 시도하는 **제안(suggestion)**일 뿐이며, 이는 성능에 부정적인 영향을 주지 않는 한에서만 적용됩니다(이 경우 ASF는 항상 `FarmingOrders`보다 파밍 성능을 우선시합니다).
 
-또한 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 통해 접근할 수 있는 파밍 우선순위 대기열(farming priority queue)도 있습니다. 이것이 사용되는 경우, 실제 파밍 순서는 먼저 성능(performance)으로, 그 다음 파밍 대기열(farming queue)로, 마지막으로 여러분이 설정한 `FarmingOrders`로 정렬됩니다.
+또한 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 통해 접근할 수 있는 파밍 우선순위 대기열(farming priority queue)도 있습니다. 이것이 사용되는 경우, 실제 파밍 순서는 먼저 성능(performance)으로, 그 다음 파밍 대기열(farming queue)로, 마지막으로 여러분이 설정한 `FarmingOrders`로 정렬됩니다.
 
 ---
 
@@ -575,19 +575,19 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 | 64  | EnableRiskyCardsDiscovery |
 | 256 | AutoUnpackBoosterPacks    |
 
-이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-mapping)**을 확인해보세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
+이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 알아보고 싶으시다면 **[JSON 매핑](#json-%EB%A7%A4%ED%95%91)**을 확인해보세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
 모든 옵션은 아래에서 설명합니다.
 
-`FarmingPausedByDefault`는 `CardsFarmer` 모듈의 초기 상태를 정의합니다. 일반적으로 봇은 `Enabled` 설정이나 `start` 명령어로 인해 시작될 때 자동으로 파밍을 시작합니다. `FarmingPausedByDefault`는 자동 파밍 프로세스를 수동으로 `resume`하고 싶을 때 사용할 수 있습니다. 예를 들어 항상 `play`만 사용하고 자동 `CardsFarmer` 모듈은 전혀 사용하고 싶지 않은 경우입니다 – 이는 `pause` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**와 정확히 동일하게 작동합니다.
+`FarmingPausedByDefault`는 `CardsFarmer` 모듈의 초기 상태를 정의합니다. 일반적으로 봇은 `Enabled` 설정이나 `start` 명령어로 인해 시작될 때 자동으로 파밍을 시작합니다. `FarmingPausedByDefault`는 자동 파밍 프로세스를 수동으로 `resume`하고 싶을 때 사용할 수 있습니다. 예를 들어 항상 `play`만 사용하고 자동 `CardsFarmer` 모듈은 전혀 사용하고 싶지 않은 경우입니다 – 이는 `pause` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**와 정확히 동일하게 작동합니다.
 
 `ShutdownOnFarmingFinished`를 사용하면 파밍이 끝났을 때 봇을 종료할 수 있습니다. 일반적으로 ASF는 프로세스가 활성화되어 있는 동안 계속해서 계정을 "점유"합니다. 해당 계정의 농사가 끝났다면, ASF는 주기적으로 매 `IdleFarmingPeriod` 시간마다 Steam 카드가 있는 새로운 게임이 그 사이에 추가되었는지를 확인하여 프로세스를 재시작할 필요없이 농사를 계속할 수 있도록 합니다. 이는 대부분의 사람들에게 유용한데, ASF는 필요하면 자동으로 농사를 이어서할 수 있기 때문입니다. 하지만 해당 계정의 파밍이 모두 끝났을 때 프로세스를 중지시키고 싶으실 수 있는데, 이 플래그를 사용하면 그렇게 할 수 있습니다. 활성화되면 ASF는 계정의 농사가 완전히 끝나면 로그오프하여 더이상 주기적으로 체크하거나 점유하지 않게 합니다. ASF가 모든 시간을 봇 인스턴스에 사용하도록 하거나, 혹은 농사 프로세스가 끝나면 멈추게 할지를 스스로 정해야 합니다.
 
 이 옵션은 `ShutdownIfPossible`과 함께 사용할 때 가장 의미가 있습니다. 이렇게 하면 모든 계정이 정지되었을 때 ASF도 함께 종료되어 기기를 유휴 상태로 전환할 수 있고, 마지막 카드가 드롭되는 시점에 맞춰 절전 모드나 종료와 같은 다른 작업을 예약할 수도 있습니다.
 
-`SendOnFarmingFinished`를 사용하면, 그 시점까지 파밍한 모든 것을 담은 Steam 거래를 `Master` 권한을 가진 사용자에게 자동으로 전송할 수 있어, 직접 거래를 신경 쓰고 싶지 않을 때 매우 편리합니다. 이 옵션은 `loot` 명령어와 동일하게 작동하므로, `Master` 권한이 설정된 사용자가 필요하다는 점을 유의하세요. 또한 유효한 `SteamTradeToken`이 필요할 수 있으며, 애초에 거래가 가능한 계정을 사용하고 있어야 합니다. 이 옵션이 켜져있다면 농사 후 `루팅`을 시작하는 것과 함께, ASF는 거래로 생기는 새로운 아이템의 알림도 `루팅`을 시작합니다. 이것은 다른 사람이 우리 계정에 보낸 아이템을 "전달"하는데 매우 유용합니다. 일반적으로 이 기능과 함께 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하는 것이 좋지만, 2FA 확인을 제때 직접 처리할 계획이라면 필수는 아닙니다.
+`SendOnFarmingFinished`를 사용하면, 그 시점까지 파밍한 모든 것을 담은 Steam 거래를 `Master` 권한을 가진 사용자에게 자동으로 전송할 수 있어, 직접 거래를 신경 쓰고 싶지 않을 때 매우 편리합니다. 이 옵션은 `loot` 명령어와 동일하게 작동하므로, `Master` 권한이 설정된 사용자가 필요하다는 점을 유의하세요. 또한 유효한 `SteamTradeToken`이 필요할 수 있으며, 애초에 거래가 가능한 계정을 사용하고 있어야 합니다. 이 옵션이 켜져있다면 농사 후 `루팅`을 시작하는 것과 함께, ASF는 거래로 생기는 새로운 아이템의 알림도 `루팅`을 시작합니다. 이것은 다른 사람이 우리 계정에 보낸 아이템을 "전달"하는데 매우 유용합니다. 일반적으로 이 기능과 함께 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)**를 사용하는 것이 좋지만, 2FA 확인을 제때 직접 처리할 계획이라면 필수는 아닙니다.
 
-`FarmPriorityQueueOnly`는 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 사용할 수 있는 우선순위 파밍 대기열에 직접 추가한 앱만 자동 파밍 대상으로 고려할지 여부를 정의합니다. 이 옵션을 활성화하면, ASF는 목록에 없는 모든 `appIDs`를 건너뛰며, 이를 통해 자동 ASF 파밍 대상 게임을 직접 선별(cherry-pick)할 수 있게 됩니다. 대기열에 게임을 하나도 추가하지 않았다면, ASF는 해당 계정에 파밍할 것이 아무것도 없는 것처럼 동작한다는 점을 유의하세요.
+`FarmPriorityQueueOnly`는 `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**로 사용할 수 있는 우선순위 파밍 대기열에 직접 추가한 앱만 자동 파밍 대상으로 고려할지 여부를 정의합니다. 이 옵션을 활성화하면, ASF는 목록에 없는 모든 `appIDs`를 건너뛰며, 이를 통해 자동 ASF 파밍 대상 게임을 직접 선별(cherry-pick)할 수 있게 됩니다. 대기열에 게임을 하나도 추가하지 않았다면, ASF는 해당 계정에 파밍할 것이 아무것도 없는 것처럼 동작한다는 점을 유의하세요.
 
 `SkipRefundableGames`는 아직 환불 가능한 게임을 자동 파밍에서 건너뛸지 여부를 정의합니다. 환불 가능한 게임은 **[Steam 환불](https://store.steampowered.com/steam_refunds)** 페이지에 게시된 것 처럼 Steam 상점에서 구매한지 2주 이내이고 2시간을 넘지않게 플레이한 게임입니다. 기본적으로 ASF는 Steam 환불 정책을 완전히 무시하고 모든 것을 파밍하며, 이는 대부분의 사용자가 기대하는 방식입니다. 하지만 환불 가능한 게임을 ASF가 너무 빨리 파밍하지 않도록 하고 싶다면 이 플래그를 사용할 수 있습니다. 이렇게 하면 ASF가 플레이타임에 부정적인 영향을 줄까 걱정하지 않고, 직접 해당 게임들을 평가한 뒤 필요하다면 환불할 수 있습니다. 이 옵션을 활성화하면, Steam 스토어에서 구매한 게임은 redeem(구매 등록) 날짜로부터 최대 14일 동안 ASF에 의해 파밍되지 않는다는 점을 유의하세요. 계정에 다른 게임이 없다면 이는 파밍할 것이 없는 것처럼 표시됩니다.
 
@@ -630,7 +630,7 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 ### `LootableTypes`
 
-`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 loot할 때의 ASF 동작을 정의합니다 – **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 사용한 수동 loot와, 하나 이상의 설정 속성을 통한 자동 loot 모두에 해당됩니다. ASF는 `LootableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
+`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 loot할 때의 ASF 동작을 정의합니다 – **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 사용한 수동 loot와, 하나 이상의 설정 속성을 통한 자동 loot 모두에 해당됩니다. ASF는 `LootableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
 
 | 값  | 이름                          | 설명                                |
 | -- | --------------------------- | --------------------------------- |

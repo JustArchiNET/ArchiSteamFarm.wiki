@@ -8,7 +8,7 @@
 
 `generic`과 `linux` 버전에서, ASF는 **[`systemd`](https://systemd.io)**의 서비스 구성 파일인 `ArchiSteamFarm@.service` 파일과 함께 제공됩니다. ASF를 서비스로 실행하고 싶다면, 예를 들어 시스템 부팅 시 자동으로 실행되도록 하고 싶다면, 제대로 된 `systemd` 서비스를 사용하는 것이 가장 좋은 방법입니다. 따라서 `nohup`, `screen` 등을 이용해 직접 관리하는 대신 이 방법을 강력히 권장합니다.
 
-먼저, ASF를 실행할 사용자 계정을 생성하세요(아직 없다고 가정합니다). 이 예시에서는 `asf` 사용자를 사용하겠습니다. 다른 사용자를 사용하기로 하셨다면, 아래 모든 예시에서 `asf` 사용자를 선택하신 사용자로 대체해야 합니다. 저희 서비스는 ASF를 `root`로 실행하는 것을 허용하지 않습니다. 이는 **[나쁜 습관(bad practice)](#never-run-asf-as-administrator)**으로 간주되기 때문입니다.
+먼저, ASF를 실행할 사용자 계정을 생성하세요(아직 없다고 가정합니다). 이 예시에서는 `asf` 사용자를 사용하겠습니다. 다른 사용자를 사용하기로 하셨다면, 아래 모든 예시에서 `asf` 사용자를 선택하신 사용자로 대체해야 합니다. 저희 서비스는 ASF를 `root`로 실행하는 것을 허용하지 않습니다. 이는 **[나쁜 습관(bad practice)](#%EC%A0%88%EB%8C%80%EB%A1%9C-asf%EB%A5%BC-%EA%B4%80%EB%A6%AC%EC%9E%90-%EA%B6%8C%ED%95%9C%EC%9C%BC%EB%A1%9C-%EC%8B%A4%ED%96%89%ED%95%98%EC%A7%80-%EB%A7%88%EC%84%B8%EC%9A%94)**으로 간주되기 때문입니다.
 
 ```sh
 su # Or sudo -i, to get into root shell
@@ -55,11 +55,11 @@ systemctl status ArchiSteamFarm@asf
 
 혹시 프로세스를 중지하고 싶다면, 간단히 `systemctl stop ArchiSteamFarm@asf`를 실행하면 됩니다. 마찬가지로, ASF가 부팅 시 자동으로 시작되지 않도록 비활성화하고 싶다면, `systemctl disable ArchiSteamFarm@asf`로 매우 간단하게 처리할 수 있습니다.
 
-저희 `systemd` 서비스에는 표준 입력(standard input)이 활성화되어 있지 않으므로, 평소처럼 콘솔을 통해 세부 정보를 입력할 수 없다는 점을 유의하세요. `systemd`를 통해 실행하는 것은 **[`Headless: true`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** 설정을 지정하는 것과 동일하며, 이에 따른 모든 영향을 그대로 갖습니다. 다행히도, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**를 통해 ASF를 매우 쉽게 관리할 수 있으며, 로그인 시 추가 정보를 입력해야 하거나 ASF 프로세스를 더 세밀하게 관리해야 하는 경우 이 방법을 권장합니다.
+저희 `systemd` 서비스에는 표준 입력(standard input)이 활성화되어 있지 않으므로, 평소처럼 콘솔을 통해 세부 정보를 입력할 수 없다는 점을 유의하세요. `systemd`를 통해 실행하는 것은 **[`Headless: true`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#headless)** 설정을 지정하는 것과 동일하며, 이에 따른 모든 영향을 그대로 갖습니다. 다행히도, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-ui)**를 통해 ASF를 매우 쉽게 관리할 수 있으며, 로그인 시 추가 정보를 입력해야 하거나 ASF 프로세스를 더 세밀하게 관리해야 하는 경우 이 방법을 권장합니다.
 
 ### 환경 변수
 
-저희 `systemd` 서비스에 추가 환경 변수를 제공할 수 있습니다. 예를 들어 사용자 지정 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**를 사용하고 싶은 경우, 즉 `ASF_CRYPTKEY` 환경 변수를 지정하고 싶은 경우 유용합니다.
+저희 `systemd` 서비스에 추가 환경 변수를 제공할 수 있습니다. 예를 들어 사용자 지정 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)**를 사용하고 싶은 경우, 즉 `ASF_CRYPTKEY` 환경 변수를 지정하고 싶은 경우 유용합니다.
 
 사용자 지정 환경 변수를 제공하려면, `/etc/asf` 폴더를 생성하세요(없는 경우), `mkdir -p /etc/asf`. `ASF_CRYPTKEY`와 같은 민감한 속성이 포함될 수 있으므로, `root` 사용자만 해당 파일을 읽을 수 있도록 `chown -hR root:root /etc/asf && chmod 700 /etc/asf`를 실행하는 것을 권장합니다. 이후, `/etc/asf/<user>` 파일을 작성하세요. 여기서 `<user>`은 서비스를 실행 중인 사용자입니다(위 예시에서는 `asf`이므로 `/etc/asf/asf`가 됩니다).
 
@@ -140,14 +140,14 @@ ASF는 강제로 막지는 않지만, 짧은 경고 메시지를 표시합니다
 
 ## 다중 인스턴스
 
-ASF는 같은 기기에서 여러 개의 프로세스 인스턴스를 동시에 실행하는 것을 지원합니다. 이러한 인스턴스는 완전히 독립적으로 실행되거나, 동일한 바이너리 위치에서 파생될 수 있습니다(이 경우, 서로 다른 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**로 실행해야 합니다).
+ASF는 같은 기기에서 여러 개의 프로세스 인스턴스를 동시에 실행하는 것을 지원합니다. 이러한 인스턴스는 완전히 독립적으로 실행되거나, 동일한 바이너리 위치에서 파생될 수 있습니다(이 경우, 서로 다른 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr)**로 실행해야 합니다).
 
 동일한 바이너리에서 여러 인스턴스를 실행하는 경우, 각 설정 파일에서 자동 업데이트를 비활성화하는 것이 일반적으로 권장됩니다. 자동 업데이트에 관해서는 인스턴스 간 동기화가 이루어지지 않기 때문입니다. 자동 업데이트 기능을 계속 사용하고 싶다면, 독립적인(standalone) 인스턴스를 권장하지만, 다른 모든 ASF 인스턴스가 종료되어 있는 상태를 보장할 수 있다면 업데이트가 정상 작동하도록 만들 수도 있습니다.
 
-ASF는 다른 ASF 인스턴스와의 OS 전역 프로세스 간 통신을 최소한으로 유지하기 위해 최선을 다합니다. 여기에는 ASF가 다른 인스턴스와 설정 디렉터리를 확인하는 것뿐만 아니라, `*LimiterDelay` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#global-config)**으로 구성된 핵심 프로세스 전반의 제한 장치(limiter)를 공유하는 것도 포함되며, 이를 통해 여러 ASF 인스턴스를 실행하더라도 속도 제한(rate-limiting) 문제가 발생하지 않도록 보장합니다. 기술적인 측면에서, 모든 플랫폼은 임시 디렉터리에 생성되는 ASF 전용 파일 기반 잠금(lock) 메커니즘을 사용합니다. 이 디렉터리는 Windows에서는 `C:\Users<YourUser>\AppData\Local\Temp\ASF`, Unix에서는 `/tmp/ASF`입니다.
+ASF는 다른 ASF 인스턴스와의 OS 전역 프로세스 간 통신을 최소한으로 유지하기 위해 최선을 다합니다. 여기에는 ASF가 다른 인스턴스와 설정 디렉터리를 확인하는 것뿐만 아니라, `*LimiterDelay` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**으로 구성된 핵심 프로세스 전반의 제한 장치(limiter)를 공유하는 것도 포함되며, 이를 통해 여러 ASF 인스턴스를 실행하더라도 속도 제한(rate-limiting) 문제가 발생하지 않도록 보장합니다. 기술적인 측면에서, 모든 플랫폼은 임시 디렉터리에 생성되는 ASF 전용 파일 기반 잠금(lock) 메커니즘을 사용합니다. 이 디렉터리는 Windows에서는 `C:\Users<YourUser>\AppData\Local\Temp\ASF`, Unix에서는 `/tmp/ASF`입니다.
 
 실행 중인 ASF 인스턴스들이 반드시 동일한 `*LimiterDelay` 속성 값을 가져야 하는 것은 아닙니다. 각 ASF는 잠금을 획득한 뒤 해제 시점까지 자신에게 구성된 지연 시간을 추가하므로, 서로 다른 값을 사용해도 됩니다. 구성된 `*LimiterDelay`가 `0`으로 설정되어 있다면, 해당 ASF 인스턴스는 다른 인스턴스와 공유되는 리소스에 대한 잠금 대기를 완전히 건너뜁니다(다만 서로 간에 공유 잠금 자체는 여전히 유지될 수 있습니다). 그 외 값으로 설정된 경우, ASF는 다른 ASF 인스턴스와 제대로 동기화하여 자신의 차례를 기다린 뒤, 구성된 지연 시간이 지나면 잠금을 해제하여 다른 인스턴스가 계속 진행할 수 있도록 합니다.
 
-ASF는 공유 범위를 결정할 때 `WebProxy` 설정도 고려합니다. 즉, 서로 다른 `WebProxy` 설정을 사용하는 두 ASF 인스턴스는 제한 장치(limiter)를 서로 공유하지 않습니다. 이는 서로 다른 네트워크 인터페이스에서 예상되는 대로, `WebProxy` 설정이 과도한 지연 없이 동작할 수 있도록 하기 위함입니다. 이는 대부분의 사용 사례에는 충분하지만, 예를 들어 요청을 직접 다른 방식으로 라우팅하는 등 특정한 사용자 지정 설정을 사용 중이라면, `--network-group` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**를 통해 네트워크 그룹을 직접 지정할 수 있습니다. 이를 통해 해당 인스턴스와 동기화될 ASF 그룹을 직접 선언할 수 있습니다. 사용자 지정 네트워크 그룹은 배타적으로 사용된다는 점을 유의하세요. 즉, 이 경우 ASF는 더 이상 올바른 그룹을 판별하기 위해 `WebProxy`를 사용하지 않으며, 그룹 지정은 전적으로 사용자의 몫이 됩니다.
+ASF는 공유 범위를 결정할 때 `WebProxy` 설정도 고려합니다. 즉, 서로 다른 `WebProxy` 설정을 사용하는 두 ASF 인스턴스는 제한 장치(limiter)를 서로 공유하지 않습니다. 이는 서로 다른 네트워크 인터페이스에서 예상되는 대로, `WebProxy` 설정이 과도한 지연 없이 동작할 수 있도록 하기 위함입니다. 이는 대부분의 사용 사례에는 충분하지만, 예를 들어 요청을 직접 다른 방식으로 라우팅하는 등 특정한 사용자 지정 설정을 사용 중이라면, `--network-group` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr)**를 통해 네트워크 그룹을 직접 지정할 수 있습니다. 이를 통해 해당 인스턴스와 동기화될 ASF 그룹을 직접 선언할 수 있습니다. 사용자 지정 네트워크 그룹은 배타적으로 사용된다는 점을 유의하세요. 즉, 이 경우 ASF는 더 이상 올바른 그룹을 판별하기 위해 `WebProxy`를 사용하지 않으며, 그룹 지정은 전적으로 사용자의 몫이 됩니다.
 
-위에서 설명한 **[`systemd` 서비스](#systemd-service-for-linux)**를 여러 ASF 인스턴스에 활용하고 싶다면 매우 간단합니다. 그저 `ArchiSteamFarm@` 서비스 선언에 다른 사용자를 지정하고, 나머지 단계를 그대로 따르면 됩니다. 이는 서로 다른 바이너리로 여러 ASF 인스턴스를 실행하는 것과 동일한 효과를 가지므로, 각각 독립적으로 자동 업데이트되고 동작할 수 있습니다.
+위에서 설명한 **[`systemd` 서비스](#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)**를 여러 ASF 인스턴스에 활용하고 싶다면 매우 간단합니다. 그저 `ArchiSteamFarm@` 서비스 선언에 다른 사용자를 지정하고, 나머지 단계를 그대로 따르면 됩니다. 이는 서로 다른 바이너리로 여러 ASF 인스턴스를 실행하는 것과 동일한 효과를 가지므로, 각각 독립적으로 자동 업데이트되고 동작할 수 있습니다.

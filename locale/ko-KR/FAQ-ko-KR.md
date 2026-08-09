@@ -26,19 +26,19 @@ ASF가 무엇인지 이해하기에 앞서, Steam 카드가 무엇이고 어떻�
 핵심 사항을 여기서 다시 한번 언급합니다. 사람들이 일반적으로 이를 받아들이지 않고 없는 것처럼 취급하는 경우가 많기 때문입니다:
 
 - **게임에서 카드를 받을 자격을 얻으려면 해당 게임을 본인의 Steam 계정에서 보유하고 있어야 합니다. 가족 공유(family sharing)는 소유가 아니며 인정되지 않습니다.**
-- **게임이 [비공개(private)](https://help.steampowered.com/faqs/view/1150-C06F-4D62-4966)로 설정되어 있으면 안 됩니다. ASF는 파밍 중 그런 게임을 자동으로 건너뜁니다.**
+- **게임이 [비공개(private)](https://help.steampowered.com/ko/faqs/view/1150-C06F-4D62-4966)로 설정되어 있으면 안 됩니다. ASF는 파밍 중 그런 게임을 자동으로 건너뜁니다.**
 - **게임을 무한정 파밍할 수는 없으며, 모든 게임에는 고정된 카드 드롭 개수가 있습니다. 카드를 모두 드롭받고 나면(보통 전체 세트의 절반 정도), 그 게임은 더 이상 파밍 대상이 아닙니다. 이미 받은 카드를 팔았든, 거래했든, 배지로 제작했든, 혹은 어떻게 됐는지 잊어버렸든 상관없이, 카드 드롭이 소진되면 그 게임은 종료된 것입니다.**
 - **무료(F2P) 게임에서는 돈을 쓰지 않으면 카드를 드롭받을 수 없습니다. 이는 Team Fortress 2나 Dota 2처럼 완전히 무료(F2P)인 게임을 의미합니다. F2P 게임을 보유하고 있다고 해서 카드 드롭이 부여되지는 않습니다.**
-- **보유한 게임이나 그 활성화 방식과 관계없이, [제한된(limited) 계정](https://help.steampowered.com/faqs/view/71D3-35C2-AD96-AA3A)에서는 카드를 드롭받을 수 없습니다.**
+- **보유한 게임이나 그 활성화 방식과 관계없이, [제한된(limited) 계정](https://help.steampowered.com/ko/faqs/view/71D3-35C2-AD96-AA3A)에서는 카드를 드롭받을 수 없습니다.**
 - **프로모션을 통해 무료로 얻은 유료 게임은, 스토어 페이지에 표시되는 내용과 관계없이 카드 드롭을 위해 파밍할 수 없습니다.**
 
 보시다시피, Steam 카드는 구매한 게임을 플레이하거나, 돈을 쓴 F2P 게임을 플레이할 때 지급됩니다. 그런 게임을 충분히 오래 플레이하면 결국 해당 게임의 모든 카드가 인벤토리로 드롭되며, (나머지 절반의 세트를 얻은 후) 배지를 완성하거나, 카드를 판매하거나, 원하는 다른 무엇이든 할 수 있게 됩니다.
 
 이제 Steam의 기본 개념을 설명했으니, ASF에 대해 설명할 수 있습니다. 프로그램 자체는 완전히 이해하기에는 상당히 복잡하므로, 모든 기술적 세부사항을 다루는 대신 아래에서 매우 단순화된 설명을 제공하겠습니다.
 
-ASF는 제공받은 계정 정보를 사용하여, 자체 내장된 커스텀 Steam 클라이언트 구현을 통해 Steam 계정에 로그인합니다. 로그인에 성공하면, **[배지](https://steamcommunity.com/my/badges)** 페이지를 파싱하여 파밍 가능한 게임(카드 드롭이 `X`개 남은 게임)을 찾습니다. 모든 페이지를 분석하고 파밍 가능한 게임의 최종 목록을 구성한 뒤, ASF는 가장 효율적인 파밍 알고리즘을 선택하여 프로세스를 시작합니다. 이 과정은 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**에 따라 달라지지만, 일반적으로는 대상 게임을 플레이하면서 주기적으로(그리고 아이템 드롭 시마다) 해당 게임이 이미 완전히 파밍되었는지 확인하는 방식입니다 - 완료되었다면, ASF는 동일한 절차로 다음 게임으로 넘어가며, 모든 게임이 완전히 파밍될 때까지 이를 반복합니다.
+ASF는 제공받은 계정 정보를 사용하여, 자체 내장된 커스텀 Steam 클라이언트 구현을 통해 Steam 계정에 로그인합니다. 로그인에 성공하면, **[배지](https://steamcommunity.com/my/badges)** 페이지를 파싱하여 파밍 가능한 게임(카드 드롭이 `X`개 남은 게임)을 찾습니다. 모든 페이지를 분석하고 파밍 가능한 게임의 최종 목록을 구성한 뒤, ASF는 가장 효율적인 파밍 알고리즘을 선택하여 프로세스를 시작합니다. 이 과정은 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)**에 따라 달라지지만, 일반적으로는 대상 게임을 플레이하면서 주기적으로(그리고 아이템 드롭 시마다) 해당 게임이 이미 완전히 파밍되었는지 확인하는 방식입니다 - 완료되었다면, ASF는 동일한 절차로 다음 게임으로 넘어가며, 모든 게임이 완전히 파밍될 때까지 이를 반복합니다.
 
-위 설명은 단순화된 것이며, ASF가 제공하는 수많은 추가 기능은 다루지 않는다는 점에 유의하세요. ASF의 모든 세부사항을 알고 싶다면 **[저희 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki)**의 나머지 부분을 확인해보세요. 기술적인 세부사항을 다루지 않고, 누구나 이해할 수 있을 만큼 단순하게 설명하려고 노력했습니다 - 고급 사용자라면 더 깊이 파고들어 보시는 것을 권장합니다.
+위 설명은 단순화된 것이며, ASF가 제공하는 수많은 추가 기능은 다루지 않는다는 점에 유의하세요. ASF의 모든 세부사항을 알고 싶다면 **[저희 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)**의 나머지 부분을 확인해보세요. 기술적인 세부사항을 다루지 않고, 누구나 이해할 수 있을 만큼 단순하게 설명하려고 노력했습니다 - 고급 사용자라면 더 깊이 파고들어 보시는 것을 권장합니다.
 
 이제 프로그램으로서의 ASF는 몇 가지 마법 같은 기능을 제공합니다. 첫째, 게임 파일을 전혀 다운로드할 필요 없이 게임을 바로 "플레이"할 수 있습니다. 둘째, 일반 Steam 클라이언트와 완전히 독립적으로 작동합니다 - Steam 클라이언트가 실행 중일 필요도, 심지어 설치되어 있을 필요도 없습니다. 셋째, 자동화된 솔루션입니다 - 즉, ASF는 특별히 무엇을 하라고 지시할 필요 없이 뒤에서 모든 것을 자동으로 처리해주므로 번거로움과 시간을 절약해줍니다. 마지막으로, (예를 들어 Idle Master가 사용하는 방식인) 프로세스 에뮬레이션으로 Steam 네트워크를 속일 필요 없이, Steam 네트워크와 직접 통신할 수 있습니다. 또한 매우 빠르고 가벼워서, 큰 번거로움 없이 손쉽게 카드를 얻고 싶은 모든 사람에게 훌륭한 해결책입니다 - 다른 작업을 하는 동안 백그라운드에서 실행해두거나, 심지어 오프라인 모드로 게임을 플레이하는 동안에도 특히 유용합니다.
 
@@ -50,7 +50,7 @@ ASF는 제공받은 계정 정보를 사용하여, 자체 내장된 커스텀 St
 
 ### 내 계정 비밀번호를 넣어야 하나요?
 
-**예**. ASF는 Steam 네트워크와의 상호작용에 동일한 방식을 사용하기 때문에, 공식 Steam 클라이언트와 마찬가지로 계정 정보를 필요로 합니다. 다만 이것이 반드시 계정 정보를 ASF config에 저장해야 한다는 의미는 아닙니다. `SteamLogin`과 `SteamPassword`를 비워둔 채 ASF를 계속 사용하면서, 필요할 때마다 ASF를 실행할 때마다 해당 정보를 입력할 수도 있습니다 (그 외 여러 로그인 정보도 마찬가지이며, 자세한 내용은 설정 문서를 참고하세요). 이 방식으로는 정보가 어디에도 저장되지 않지만, 물론 이 경우 ASF는 사용자의 도움 없이 자동으로 시작될 수 없습니다. ASF는 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**을 강화할 수 있는 여러 다른 방법도 제공하므로, 고급 사용자라면 위키의 해당 부분을 자유롭게 읽어보시기 바랍니다. 고급 사용자가 아니고 계정 정보를 ASF config에 저장하고 싶지 않다면, 그렇게 하지 말고 ASF가 요청할 때마다 필요에 따라 직접 입력하면 됩니다.
+**예**. ASF는 Steam 네트워크와의 상호작용에 동일한 방식을 사용하기 때문에, 공식 Steam 클라이언트와 마찬가지로 계정 정보를 필요로 합니다. 다만 이것이 반드시 계정 정보를 ASF config에 저장해야 한다는 의미는 아닙니다. `SteamLogin`과 `SteamPassword`를 비워둔 채 ASF를 계속 사용하면서, 필요할 때마다 ASF를 실행할 때마다 해당 정보를 입력할 수도 있습니다 (그 외 여러 로그인 정보도 마찬가지이며, 자세한 내용은 설정 문서를 참고하세요). 이 방식으로는 정보가 어디에도 저장되지 않지만, 물론 이 경우 ASF는 사용자의 도움 없이 자동으로 시작될 수 없습니다. ASF는 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-kr)**을 강화할 수 있는 여러 다른 방법도 제공하므로, 고급 사용자라면 위키의 해당 부분을 자유롭게 읽어보시기 바랍니다. 고급 사용자가 아니고 계정 정보를 ASF config에 저장하고 싶지 않다면, 그렇게 하지 말고 ASF가 요청할 때마다 필요에 따라 직접 입력하면 됩니다.
 
 ASF 도구는 개인적인 사용을 위한 것이며, 사용자의 계정 정보는 절대 본인 컴퓨터 밖으로 전송되지 않는다는 점을 유의하세요. 또한 그 정보를 누구와도 공유하지 않으므로, 많은 사람이 종종 잊는 매우 중요한 사항인 **[Steam 이용약관(ToS)](https://store.steampowered.com/subscriber_agreement)**을 준수하게 됩니다. 본인의 정보를 저희 서버나 어떤 제3자에게도 전송하지 않으며, 오직 Valve가 운영하는 Steam 서버로만 직접 전송됩니다. 저희는 사용자의 계정 정보를 알지 못하며, config에 저장했든 안 했든 이를 복구해드릴 수도 없습니다.
 
@@ -58,13 +58,13 @@ ASF 도구는 개인적인 사용을 위한 것이며, 사용자의 계정 정�
 
 ### 카드가 나올때까지 얼마나 오래 기다려야 하나요?
 
-**걸리는 시간만큼 기다려야 합니다** - 정말입니다. 각 게임의 파밍 난이도는 개발사/퍼블리셔가 설정하며, 카드가 얼마나 빠르게 드롭되는지는 전적으로 그들에게 달려 있습니다. 대부분의 게임은 30분 플레이당 1개의 드롭을 지급하지만, 카드 하나가 드롭되기까지 몇 시간을 플레이해야 하는 게임도 있습니다. 이에 더해, **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** 섹션에서 언급한 대로, 아직 충분히 플레이하지 않은 게임에서는 카드 드롭을 받지 못하도록 계정이 제한될 수도 있습니다. ASF가 특정 게임을 얼마나 오래 파밍해야 하는지 추측하려 하지 마세요 - 이는 사용자도, ASF도 결정할 수 있는 부분이 아닙니다. 이를 더 빠르게 만들기 위해 할 수 있는 것은 아무것도 없으며, 카드가 제때 드롭되지 않는 것과 관련된 "버그"도 존재하지 않습니다 - 카드 드롭 과정은 사용자도, ASF도 제어할 수 없습니다. 가장 좋은 경우, 평균 30분당 1개의 드롭을 받게 됩니다. 가장 나쁜 경우, ASF를 시작한 지 4시간이 지나도 카드를 하나도 받지 못할 수 있습니다. 이 두 상황 모두 정상적인 것이며, 저희 **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)** 섹션에서 다루고 있습니다.
+**걸리는 시간만큼 기다려야 합니다** - 정말입니다. 각 게임의 파밍 난이도는 개발사/퍼블리셔가 설정하며, 카드가 얼마나 빠르게 드롭되는지는 전적으로 그들에게 달려 있습니다. 대부분의 게임은 30분 플레이당 1개의 드롭을 지급하지만, 카드 하나가 드롭되기까지 몇 시간을 플레이해야 하는 게임도 있습니다. 이에 더해, **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)** 섹션에서 언급한 대로, 아직 충분히 플레이하지 않은 게임에서는 카드 드롭을 받지 못하도록 계정이 제한될 수도 있습니다. ASF가 특정 게임을 얼마나 오래 파밍해야 하는지 추측하려 하지 마세요 - 이는 사용자도, ASF도 결정할 수 있는 부분이 아닙니다. 이를 더 빠르게 만들기 위해 할 수 있는 것은 아무것도 없으며, 카드가 제때 드롭되지 않는 것과 관련된 "버그"도 존재하지 않습니다 - 카드 드롭 과정은 사용자도, ASF도 제어할 수 없습니다. 가장 좋은 경우, 평균 30분당 1개의 드롭을 받게 됩니다. 가장 나쁜 경우, ASF를 시작한 지 4시간이 지나도 카드를 하나도 받지 못할 수 있습니다. 이 두 상황 모두 정상적인 것이며, 저희 **[성능(performance)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)** 섹션에서 다루고 있습니다.
 
 ---
 
 ### 농사가 너무 오래 걸립니다. 어떻게든 속도를 높일 수 있나요?
 
-파밍 속도에 큰 영향을 미치는 유일한 요소는 봇 인스턴스에서 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**입니다. 그 외의 모든 것은 영향이 미미하며 파밍을 더 빠르게 만들지 않습니다. 오히려 ASF 프로세스를 여러 번 실행하는 것과 같은 일부 행동은 **오히려 상황을 더 악화**시킬 수 있습니다. 파밍 과정의 매 순간까지 최대한 활용하고 싶다는 강한 욕구가 있다면, ASF는 `FarmingDelay`와 같은 핵심 파밍 변수를 미세 조정할 수 있게 해줍니다 - 이 모든 변수는 **[설정 문서](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**에 설명되어 있습니다. 다만 말씀드린 것처럼 그 효과는 미미하며, 해당 계정에 맞는 적절한 카드 파밍 알고리즘을 선택하는 것만이 파밍 속도에 크게 영향을 줄 수 있는 유일한 핵심 선택이고, 그 외의 것들은 순전히 부수적인 요소일 뿐입니다. 파밍 속도를 걱정하는 대신, 그냥 ASF를 실행하고 맡겨두세요 - 제가 생각해낼 수 있는 가장 효과적인 방식으로 작동하고 있음을 장담할 수 있습니다. 덜 신경 쓸수록 더 만족하실 겁니다.
+파밍 속도에 큰 영향을 미치는 유일한 요소는 봇 인스턴스에서 선택한 **[카드 파밍 알고리즘](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)**입니다. 그 외의 모든 것은 영향이 미미하며 파밍을 더 빠르게 만들지 않습니다. 오히려 ASF 프로세스를 여러 번 실행하는 것과 같은 일부 행동은 **오히려 상황을 더 악화**시킬 수 있습니다. 파밍 과정의 매 순간까지 최대한 활용하고 싶다는 강한 욕구가 있다면, ASF는 `FarmingDelay`와 같은 핵심 파밍 변수를 미세 조정할 수 있게 해줍니다 - 이 모든 변수는 **[설정 문서](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**에 설명되어 있습니다. 다만 말씀드린 것처럼 그 효과는 미미하며, 해당 계정에 맞는 적절한 카드 파밍 알고리즘을 선택하는 것만이 파밍 속도에 크게 영향을 줄 수 있는 유일한 핵심 선택이고, 그 외의 것들은 순전히 부수적인 요소일 뿐입니다. 파밍 속도를 걱정하는 대신, 그냥 ASF를 실행하고 맡겨두세요 - 제가 생각해낼 수 있는 가장 효과적인 방식으로 작동하고 있음을 장담할 수 있습니다. 덜 신경 쓸수록 더 만족하실 겁니다.
 
 ---
 
@@ -90,9 +90,9 @@ ASF의 모든 요구사항이 충족되면(혹은 충족될 경우), 공식 안�
 
 ### 어떤 게임을 파밍할지 직접 선택할 수 있나요?
 
-**네**, 여러 가지 방법으로 가능합니다. 기본 파밍 대기열 순서를 변경하고 싶다면, `FarmingOrders` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**을 사용하면 됩니다. 특정 게임을 자동 파밍 대상에서 수동으로 블랙리스트 처리하고 싶다면, `fb` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 제공되는 idle 블랙리스트를 사용할 수 있습니다. 모든 것을 파밍하되 일부 앱에 다른 것보다 우선순위를 주고 싶다면, `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 제공되는 idle 우선순위 대기열을 사용하면 됩니다. 마지막으로, 원하는 특정 게임만 파밍하고 싶다면 봇의 **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**에서 `FarmPriorityQueueOnly`를 지정하고, 선택한 앱을 idle 우선순위 대기열에 추가하면 됩니다.
+**네**, 여러 가지 방법으로 가능합니다. 기본 파밍 대기열 순서를 변경하고 싶다면, `FarmingOrders` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EB%B4%87-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**을 사용하면 됩니다. 특정 게임을 자동 파밍 대상에서 수동으로 블랙리스트 처리하고 싶다면, `fb` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**로 제공되는 idle 블랙리스트를 사용할 수 있습니다. 모든 것을 파밍하되 일부 앱에 다른 것보다 우선순위를 주고 싶다면, `fq` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**로 제공되는 idle 우선순위 대기열을 사용하면 됩니다. 마지막으로, 원하는 특정 게임만 파밍하고 싶다면 봇의 **[`FarmingPreferences`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#farmingpreferences)**에서 `FarmPriorityQueueOnly`를 지정하고, 선택한 앱을 idle 우선순위 대기열에 추가하면 됩니다.
 
-위에서 설명한 자동 카드 파밍 모듈을 관리하는 것 외에도, `play` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**로 ASF를 수동 파밍 모드로 전환하거나, `GamesPlayedWhileIdle` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**과 같은 다른 여러 외부 설정을 사용할 수도 있습니다.
+위에서 설명한 자동 카드 파밍 모듈을 관리하는 것 외에도, `play` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**로 ASF를 수동 파밍 모드로 전환하거나, `GamesPlayedWhileIdle` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EB%B4%87-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**과 같은 다른 여러 외부 설정을 사용할 수도 있습니다.
 
 ---
 
@@ -100,9 +100,9 @@ ASF의 모든 요구사항이 충족되면(혹은 충족될 경우), 공식 안�
 
 네, ASF는 여러 가지 방법으로 이를 가능하게 해줍니다.
 
-이를 위한 가장 좋은 방법은 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)** 설정 속성을 활용하는 것입니다. 이 속성은 ASF가 파밍할 카드가 없을 때 지정한 appID를 플레이합니다. 다른 게임에서 카드 드롭이 있더라도 지정한 게임을 항상 플레이하고 싶다면, **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**와 함께 사용하여 명시적으로 지정한 게임만 카드 드롭을 위해 파밍하도록 하거나, 또는 **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)**를 사용하여 직접 재개하기 전까지 카드 파밍 모듈이 일시 정지 상태로 유지되도록 할 수 있습니다.
+이를 위한 가장 좋은 방법은 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#gamesplayedwhileidle)** 설정 속성을 활용하는 것입니다. 이 속성은 ASF가 파밍할 카드가 없을 때 지정한 appID를 플레이합니다. 다른 게임에서 카드 드롭이 있더라도 지정한 게임을 항상 플레이하고 싶다면, **[`FarmPriorityQueueOnly`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#farmingpreferences)**와 함께 사용하여 명시적으로 지정한 게임만 카드 드롭을 위해 파밍하도록 하거나, 또는 **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#farmingpreferences)**를 사용하여 직접 재개하기 전까지 카드 파밍 모듈이 일시 정지 상태로 유지되도록 할 수 있습니다.
 
-**[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#commands-1)** 명령어를 사용하여 선택한 게임을 ASF가 플레이하도록 할 수도 있습니다. 다만, `play`는 지속적인 상태가 아니므로 일시적으로 플레이하고 싶은 게임에만 사용해야 한다는 점에 유의하세요. 예를 들어 Steam 네트워크 연결이 끊기면 ASF는 기본 상태로 되돌아갑니다. 따라서, 선택한 게임을 정말로 짧은 시간 동안만 실행한 후 일반적인 흐름으로 되돌아가고자 하는 경우가 아니라면 `GamesPlayedWhileIdle`을 사용하는 것을 권장합니다.
+**[`play`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr#%EB%AA%85%EB%A0%B9%EC%96%B4-1)** 명령어를 사용하여 선택한 게임을 ASF가 플레이하도록 할 수도 있습니다. 다만, `play`는 지속적인 상태가 아니므로 일시적으로 플레이하고 싶은 게임에만 사용해야 한다는 점에 유의하세요. 예를 들어 Steam 네트워크 연결이 끊기면 ASF는 기본 상태로 되돌아갑니다. 따라서, 선택한 게임을 정말로 짧은 시간 동안만 실행한 후 일반적인 흐름으로 되돌아가고자 하는 경우가 아니라면 `GamesPlayedWhileIdle`을 사용하는 것을 권장합니다.
 
 ---
 
@@ -144,7 +144,7 @@ ASF는 또한 **시리즈** 영상에 대한 적절한 로직도 갖추고 있�
 
 이는 어떤 것을 "흥미롭다"고 생각하는지에 따라 다릅니다. 두 개 이상의 계정을 파밍할 계획이라면 답은 이미 명확합니다. ASF는 하나의 우수한 솔루션으로 모든 계정을 파밍할 수 있게 해주며, 리소스와 번거로움, 호환성 문제를 줄여줍니다. 다만 이런 질문을 하고 있다면 아마도 이런 특정 필요는 없을 가능성이 높으므로, ASF를 단일 계정에서 사용할 때 적용되는 다른 장점들을 살펴보겠습니다.
 
-가장 먼저, **[위에서](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** 언급한 내장 기능들은 최종 목표와 관계없이 파밍의 핵심이 되는 기능들이며, 종종 이것만으로도 ASF 사용을 고려하기에 충분합니다. 하지만 이는 이미 알고 계실 테니, 좀 더 흥미로운 기능들로 넘어가 보겠습니다:
+가장 먼저, **[위에서](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr/#%ED%98%84%EC%9E%AC-idle-master%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B3%A0-%EC%9E%88%EA%B3%A0-%EB%AC%B8%EC%A0%9C%EC%97%86%EC%9D%B4-%EC%9E%98-%EC%9E%91%EB%8F%99%ED%95%9C%EB%8B%A4%EB%A9%B4-asf%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%A0-%EA%B0%80%EC%B9%98%EA%B0%80-%EC%9E%88%EC%9D%84%EA%B9%8C%EC%9A%94)** 언급한 내장 기능들은 최종 목표와 관계없이 파밍의 핵심이 되는 기능들이며, 종종 이것만으로도 ASF 사용을 고려하기에 충분합니다. 하지만 이는 이미 알고 계실 테니, 좀 더 흥미로운 기능들로 넘어가 보겠습니다:
 
 - **오프라인 상태로 파밍할 수 있습니다** (`OnlineStatus`를 `Offline`으로 설정). 오프라인 파밍을 사용하면 Steam의 인게임 상태 표시를 완전히 건너뛸 수 있으며, 이를 통해 Steam에서는 "온라인" 상태로 표시되면서 동시에 ASF로 파밍할 수 있어, 친구들이 ASF가 대신 게임을 실행 중이라는 사실을 전혀 눈치채지 못하게 됩니다. 이는 매우 유용한 기능인데, Steam 클라이언트에서 온라인 상태를 유지하면서도 계속 바뀌는 게임 목록으로 친구들을 성가시게 하거나, 실제로는 플레이하고 있지 않은데 게임을 하고 있다고 오해하게 만드는 일이 없기 때문입니다. 이 점 하나만으로도 친구들을 배려한다면 ASF를 사용할 가치가 있지만, 이는 시작에 불과합니다. 참고로 이 기능은 Steam 개인정보 설정과는 전혀 관계가 없습니다 - 직접 게임을 실행하면 친구들에게 정상적으로 인게임 상태가 표시되며, ASF로 파밍하는 부분만 보이지 않을 뿐 계정 자체에는 아무런 영향을 주지 않습니다.
 
@@ -158,9 +158,9 @@ ASF는 또한 **시리즈** 영상에 대한 적절한 로직도 갖추고 있�
 
 - **ASF는 세트 완성을 도와줄 수 있습니다** (`SteamTradeMatcher` 기능이 포함된 `TradingPreferences`). 조금 더 고급 설정을 활용하면, ASF를 **[STM](https://www.steamtradematcher.com)** 제안을 자동으로 수락하는 완전한 기능의 사용자 봇으로 만들 수 있으며, 사용자의 개입 없이도 매일 세트 매칭을 도와줍니다. ASF에는 자체 ASF 2FA 모듈까지 포함되어 있어, Steam 모바일 인증기를 가져와서 확인(confirmation) 수락 과정까지 전체를 완전히 자동화할 수 있습니다. 아니면, 직접 수동으로 수락하고 ASF는 그 거래를 준비만 해주기를 원하시나요? 이 역시 전적으로 사용자가 결정할 문제입니다.
 
-- **ASF는 백그라운드에서 키를 대신 등록해줄 수 있습니다** (**[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** 기능). 여러 번들에서 나온 수백 개의 키를 가지고 있지만, 여러 창을 계속 넘나들며 매번 Steam 이용약관에 동의하면서 직접 등록하기 귀찮으실 수 있습니다. 키 목록을 ASF에 복사해서 붙여넣고 알아서 처리하도록 맡기는 건 어떨까요? ASF는 백그라운드에서 해당 키들을 자동으로 등록하며, 각 등록 시도가 어떻게 진행되었는지 알려주는 적절한 출력을 제공합니다. 게다가, 수백 개의 키를 등록하다 보면 언젠가는 반드시 Steam으로부터 rate limit(속도 제한)에 걸리게 되는데, ASF는 이를 알고 있어 rate limit이 풀릴 때까지 인내심 있게 기다렸다가 중단된 지점부터 다시 이어서 처리합니다.
+- **ASF는 백그라운드에서 키를 대신 등록해줄 수 있습니다** (**[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-kr)** 기능). 여러 번들에서 나온 수백 개의 키를 가지고 있지만, 여러 창을 계속 넘나들며 매번 Steam 이용약관에 동의하면서 직접 등록하기 귀찮으실 수 있습니다. 키 목록을 ASF에 복사해서 붙여넣고 알아서 처리하도록 맡기는 건 어떨까요? ASF는 백그라운드에서 해당 키들을 자동으로 등록하며, 각 등록 시도가 어떻게 진행되었는지 알려주는 적절한 출력을 제공합니다. 게다가, 수백 개의 키를 등록하다 보면 언젠가는 반드시 Steam으로부터 rate limit(속도 제한)에 걸리게 되는데, ASF는 이를 알고 있어 rate limit이 풀릴 때까지 인내심 있게 기다렸다가 중단된 지점부터 다시 이어서 처리합니다.
 
-이런 식으로 **[ASF 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)** 전체를 통해 프로그램의 모든 기능을 하나하나 짚어드릴 수도 있지만, 어딘가에서는 선을 그어야겠지요. 이상이 ASF 사용자로서 누리실 수 있는 기능 목록입니다. 이 중 단 하나만으로도 다시는 돌아보지 않을 만한 확실한 이유가 될 수 있으며, 저희는 실제로 **많은** 기능을 소개해드렸고, 저희 위키의 나머지 부분에서 훨씬 더 많은 내용을 알아보실 수 있습니다. 아, 그리고 간단하게 설명하고자 ASF의 API를 통해 직접 명령어를 스크립트로 작성할 수 있는 기능이나 훌륭한 봇 관리 기능 같은 것은 자세히 다루지도 않았습니다.
+이런 식으로 **[ASF 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)** 전체를 통해 프로그램의 모든 기능을 하나하나 짚어드릴 수도 있지만, 어딘가에서는 선을 그어야겠지요. 이상이 ASF 사용자로서 누리실 수 있는 기능 목록입니다. 이 중 단 하나만으로도 다시는 돌아보지 않을 만한 확실한 이유가 될 수 있으며, 저희는 실제로 **많은** 기능을 소개해드렸고, 저희 위키의 나머지 부분에서 훨씬 더 많은 내용을 알아보실 수 있습니다. 아, 그리고 간단하게 설명하고자 ASF의 API를 통해 직접 명령어를 스크립트로 작성할 수 있는 기능이나 훌륭한 봇 관리 기능 같은 것은 자세히 다루지도 않았습니다.
 
 ---
 
@@ -190,7 +190,7 @@ ASF는 Steam 클라이언트를 기반으로 하지 않으며, 자체적인 클�
 
 ### ASF가 게임을 빠르게 넘길 수 있나요?
 
-**아니오**, ASF는 **[Steam glitches](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR#steam-glitches)** 의 사용을 지원하지도, 권장하지도 않습니다..
+**아니오**, ASF는 **[Steam glitches](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR#steam-%EA%B8%80%EB%A6%AC%EC%B9%98)** 의 사용을 지원하지도, 권장하지도 않습니다..
 
 ---
 
@@ -218,7 +218,7 @@ ASF는 Steam 클라이언트를 기반으로 하지 않으며, 자체적인 클�
 
 ---
 
-### **[여기](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 것처럼, ASF를 사용하면 VAC 보안 서버에서 플레이하지 못하게 되나요?
+### **[여기](https://help.steampowered.com/ko/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 것처럼, ASF를 사용하면 VAC 보안 서버에서 플레이하지 못하게 되나요?
 
 ASF는 Steam 클라이언트가 실행 중이거나 심지어 설치되어 있을 필요조차 없습니다. 이 개념에 따르면, ASF는 VAC 관련 문제를 **절대** 일으키지 않아야 합니다. 왜냐하면 ASF는 Steam 클라이언트 및 그 모든 프로세스에 전혀 간섭하지 않음을 보장하기 때문이며, 이것이 ASF가 제공하는 VAC-free 보장의 핵심입니다.
 
@@ -230,7 +230,7 @@ ASF는 Steam 클라이언트가 실행 중이거나 심지어 설치되어 있�
 
 ### 안전한가요?
 
-ASF가 소프트웨어로서 안전한지, 즉 컴퓨터에 손상을 주지 않고, 개인정보를 훔치지 않으며, 바이러스나 그와 유사한 것을 설치하지 않는지 물으신다면 - 안전합니다. ASF에는 악성코드, 데이터 탈취, 암호화폐 채굴기, 그리고 사용자가 악의적이거나 원치 않는다고 여길 만한 다른 모든 종류의 의심스러운 동작이 전혀 없습니다. 이에 더해, 저희가 직접 설정한 것 이상으로 프로그램이 수행하는 개인정보 처리방침 및 ASF의 동작을 다루는 전용 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션도 마련되어 있습니다.
+ASF가 소프트웨어로서 안전한지, 즉 컴퓨터에 손상을 주지 않고, 개인정보를 훔치지 않으며, 바이러스나 그와 유사한 것을 설치하지 않는지 물으신다면 - 안전합니다. ASF에는 악성코드, 데이터 탈취, 암호화폐 채굴기, 그리고 사용자가 악의적이거나 원치 않는다고 여길 만한 다른 모든 종류의 의심스러운 동작이 전혀 없습니다. 이에 더해, 저희가 직접 설정한 것 이상으로 프로그램이 수행하는 개인정보 처리방침 및 ASF의 동작을 다루는 전용 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ko-kr)** 섹션도 마련되어 있습니다.
 
 저희 코드는 오픈소스이며, 배포되는 바이너리는 항상 **[공개적으로 이용 가능한 소스코드](https://en.wikipedia.org/wiki/Open-source_software)**로부터 **[자동화되고 신뢰할 수 있는 지속적 통합(CI) 시스템](https://en.wikipedia.org/wiki/Build_automation)**을 통해 빌드되며, 개발자가 직접 빌드하지 않습니다. 각 빌드는 저희의 빌드 스크립트를 그대로 따라 하면 재현 가능하며, 매번 정확히 동일한 **[결정론적(deterministic)](https://en.wikipedia.org/wiki/Deterministic_system)** IL(바이너리) 코드가 생성됩니다. 혹시 어떤 이유로든 저희의 빌드를 신뢰하지 못하신다면, ASF가 사용하는 모든 라이브러리(예: SteamKit2, 이 역시 오픈소스입니다)를 포함하여 소스코드로부터 직접 컴파일하여 사용하실 수도 있습니다.
 
@@ -240,7 +240,7 @@ ASF가 소프트웨어로서 안전한지, 즉 컴퓨터에 손상을 주지 않
 
 ### 이 때문에 밴을 당할 수 있나요?
 
-이 질문에 답하려면 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**을 좀 더 자세히 살펴봐야 합니다. Steam은 다중 계정 사용을 금지하지 않으며, 오히려 **[이를 허용하고 있습니다](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)**. 이는 동일한 모바일 인증 앱을 두 개 이상의 계정에 사용할 수 있다는 것을 의미합니다. 다만 Steam이 허용하지 않는 것은 계정을 다른 사람과 공유하는 것인데, 저희는 여기서 그런 행위를 하지 않습니다.
+이 질문에 답하려면 **[Steam 이용약관](https://store.steampowered.com/subscriber_agreement)**을 좀 더 자세히 살펴봐야 합니다. Steam은 다중 계정 사용을 금지하지 않으며, 오히려 **[이를 허용하고 있습니다](https://help.steampowered.com/ko/faqs/view/7EFD-3CAE-64D3-1C31#share)**. 이는 동일한 모바일 인증 앱을 두 개 이상의 계정에 사용할 수 있다는 것을 의미합니다. 다만 Steam이 허용하지 않는 것은 계정을 다른 사람과 공유하는 것인데, 저희는 여기서 그런 행위를 하지 않습니다.
 
 ASF와 관련하여 실제로 고려해야 할 유일한 조항은 다음과 같습니다:
 > 귀하는 어떠한 구독 마켓플레이스(Subscription Marketplace) 프로세스를 수정하거나 자동화하기 위해 치트, 자동화 소프트웨어(봇), 모드, 핵, 또는 승인되지 않은 기타 제3자 소프트웨어를 사용해서는 안 됩니다.
@@ -258,7 +258,7 @@ ASF와 관련하여 실제로 고려해야 할 유일한 조항은 다음과 같
 특히 다음과 같은 이유 때문입니다:
 > Valve가 승인하지 않은 모든 구독, 콘텐츠 및 서비스와 관련하여, Valve는 Steam 또는 다른 경로를 통해 제공되는 이러한 제3자 콘텐츠를 심사하지 않습니다. Valve는 이러한 제3자 콘텐츠에 대해 어떠한 책임이나 배상 의무도 지지 않습니다. 일부 제3자 애플리케이션 소프트웨어는 비즈니스 목적으로 사용될 수 있지만, Steam을 통해서는 개인적인 용도로만 그러한 소프트웨어를 취득할 수 있습니다.
 
-하지만 Valve는 **[여기](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 바와 같이 "Steam idler(스팀 유휴 프로그램)"의 존재를 명확히 인정하고 있으며, 만약 이러한 프로그램이 문제가 되었다면 이미 VAC 관련 문제를 언급하는 대신 다른 조치를 취했을 것이라고 생각합니다. 여기서 핵심 단어는 **Steam** idler입니다. 예를 들면 ASF와 같은 프로그램이며, **게임** idler를 의미하는 것이 아닙니다.
+하지만 Valve는 **[여기](https://help.steampowered.com/ko/faqs/view/22C0-03D0-AE4B-04E8)**에 명시된 바와 같이 "Steam idler(스팀 유휴 프로그램)"의 존재를 명확히 인정하고 있으며, 만약 이러한 프로그램이 문제가 되었다면 이미 VAC 관련 문제를 언급하는 대신 다른 조치를 취했을 것이라고 생각합니다. 여기서 핵심 단어는 **Steam** idler입니다. 예를 들면 ASF와 같은 프로그램이며, **게임** idler를 의미하는 것이 아닙니다.
 
 위 내용은 어디까지나 **[Steam 이용약관(ToS)](https://store.steampowered.com/subscriber_agreement)** 및 관련 조항들에 대한 저희의 해석일 뿐이라는 점을 참고해 주세요 - ASF는 Apache 2.0 라이선스 하에 배포되며, 다음과 같이 명시되어 있습니다:
 
@@ -310,7 +310,7 @@ ASF가 이러한 작업을 허용한다고 해서 무작정 실행해도 된다�
 
 ### ASF는 어떤 개인정보를 공개하나요?
 
-자세한 설명은 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션에서 확인하실 수 있습니다. 개인정보가 신경 쓰이신다면 이 섹션을 꼭 확인해 보시기 바랍니다. 예를 들어 ASF에서 사용 중인 계정들이 왜 저희 Steam 그룹에 가입되는지 궁금하시다면 말입니다. ASF는 어떠한 민감한 정보도 수집하지 않으며, 제3자와 공유하지도 않습니다.
+자세한 설명은 **[원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ko-kr)** 섹션에서 확인하실 수 있습니다. 개인정보가 신경 쓰이신다면 이 섹션을 꼭 확인해 보시기 바랍니다. 예를 들어 ASF에서 사용 중인 계정들이 왜 저희 Steam 그룹에 가입되는지 궁금하시다면 말입니다. ASF는 어떠한 민감한 정보도 수집하지 않으며, 제3자와 공유하지도 않습니다.
 
 ---
 
@@ -320,7 +320,7 @@ ASF가 이러한 작업을 허용한다고 해서 무작정 실행해도 된다�
 
 ### 32비트 Windows처럼 지원되지 않는 OS를 사용 중인데, 최신 버전의 ASF를 계속 사용할 수 있나요?
 
-네, 그리고 해당 버전이 지원되지 않는 것이 아니라, 단지 공식적으로 빌드되지 않을 뿐입니다. 범용(generic) 버전에 대해서는 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)** 섹션을 확인해 보세요. ASF는 OS에 대한 강한 종속성이 없으며, 저희가 제공하는 `win-x86` OS 전용 패키지가 없더라도, 작동하는 .NET 런타임을 구할 수 있는 환경이라면(32비트 Windows 포함) 어디서든 작동할 수 있습니다.
+네, 그리고 해당 버전이 지원되지 않는 것이 아니라, 단지 공식적으로 빌드되지 않을 뿐입니다. 범용(generic) 버전에 대해서는 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr)** 섹션을 확인해 보세요. ASF는 OS에 대한 강한 종속성이 없으며, 저희가 제공하는 `win-x86` OS 전용 패키지가 없더라도, 작동하는 .NET 런타임을 구할 수 있는 환경이라면(32비트 Windows 포함) 어디서든 작동할 수 있습니다.
 
 ---
 
@@ -360,31 +360,31 @@ ASF는 콘솔 애플리케이션이므로, 최소화할 창 자체가 없습니�
 
 ### ASF와 소통할 수 있는 방법이 있나요?
 
-네, 여러 가지 방법이 있습니다. 자세한 내용은 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 섹션을 확인해 보세요.
+네, 여러 가지 방법이 있습니다. 자세한 내용은 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 섹션을 확인해 보세요.
 
 ---
 
 ### ASF 번역 작업을 돕고 싶은데, 무엇을 해야 하나요?
 
-관심 가져주셔서 감사합니다! 자세한 내용은 저희의 **[현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)** 섹션에서 모두 확인하실 수 있습니다.
+관심 가져주셔서 감사합니다! 자세한 내용은 저희의 **[현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-ko-kr)** 섹션에서 모두 확인하실 수 있습니다.
 
 ---
 
 ### ASF에 메인 계정 하나만 추가되어 있는데, 그래도 Steam 채팅을 통해 명령어를 실행할 수 있나요?
 
-**네**, 이는 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#notes)** 섹션에 설명되어 있습니다. Steam 그룹 채팅을 통해서도 가능하지만, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC#asf-ui)**를 사용하시는 것이 더 편하실 수 있습니다.
+**네**, 이는 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr#%EC%A3%BC%EC%9D%98)** 섹션에 설명되어 있습니다. Steam 그룹 채팅을 통해서도 가능하지만, **[ASF-ui](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-ui)**를 사용하시는 것이 더 편하실 수 있습니다.
 
 ---
 
 ### ASF가 정상적으로 작동하는 것 같은데, 카드 드롭을 전혀 받지 못하고 있어요!
 
-드 파밍 속도는 게임마다 다르며, 이에 대해서는 **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**에서 확인하실 수 있습니다. 시간이 어느 정도 소요되며, 보통 **게임당 몇 시간** 정도 걸리므로, 프로그램을 실행하자마자 몇 분 만에 카드가 드롭될 것으로 기대해서는 안 됩니다. ASF가 카드 상태를 실시간으로 확인하고, 현재 게임의 파밍이 완료되면 다음 게임으로 전환하는 것이 확인된다면 정상적으로 작동하고 있는 것입니다. 인벤토리 알림을 자동으로 닫아주는 `BotBehaviour`의 `DismissInventoryNotifications` 옵션을 활성화했을 가능성도 있습니다. 자세한 내용은 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 확인해 주세요.
+드 파밍 속도는 게임마다 다르며, 이에 대해서는 **[performance](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)**에서 확인하실 수 있습니다. 시간이 어느 정도 소요되며, 보통 **게임당 몇 시간** 정도 걸리므로, 프로그램을 실행하자마자 몇 분 만에 카드가 드롭될 것으로 기대해서는 안 됩니다. ASF가 카드 상태를 실시간으로 확인하고, 현재 게임의 파밍이 완료되면 다음 게임으로 전환하는 것이 확인된다면 정상적으로 작동하고 있는 것입니다. 인벤토리 알림을 자동으로 닫아주는 `BotBehaviour`의 `DismissInventoryNotifications` 옵션을 활성화했을 가능성도 있습니다. 자세한 내용은 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**을 확인해 주세요.
 
 ---
 
 ### 제 계정에 대해 ASF 프로세스를 완전히 중지하려면 어떻게 하나요?
 
-간단히 ASF 프로세스를 종료하면 됩니다. 예를 들어 Windows에서는 [X] 버튼을 클릭하면 됩니다. 만약 특정 봇 하나만 중지하고 나머지는 계속 실행하고 싶다면, `Enabled` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)** 또는 `stop` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**를 확인해 보세요. 만약 자동 파밍 프로세스만 중지하되 해당 계정의 ASF는 계속 실행 상태로 두고 싶다면, **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**의 `FarmingPreferences`에 있는 `FarmingPausedByDefault` 옵션과 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**의 `pause`를 사용하시면 됩니다.
+간단히 ASF 프로세스를 종료하면 됩니다. 예를 들어 Windows에서는 [X] 버튼을 클릭하면 됩니다. 만약 특정 봇 하나만 중지하고 나머지는 계속 실행하고 싶다면, `Enabled` **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EB%B4%87-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 또는 `stop` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 확인해 보세요. 만약 자동 파밍 프로세스만 중지하되 해당 계정의 ASF는 계속 실행 상태로 두고 싶다면, **[봇 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EB%B4%87-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**의 `FarmingPreferences`에 있는 `FarmingPausedByDefault` 옵션과 **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**의 `pause`를 사용하시면 됩니다.
 
 ---
 
@@ -447,7 +447,7 @@ ASF는 자유로운 Apache 2.0 라이선스로 배포되며, 이를 통해 다�
 
 이는 Steam에서 잘 알려진 문제와 관련이 있을 수 있습니다. 동일한 게임에 대해 두 개의 라이선스를 보유하고 있을 때 발생하는 문제로, 그중 하나는 카드 드롭이 제한되어 있는 경우입니다. 이 문제는 보통 Steam에서 대규모 무료 배포(mass giveaway) 기간 중 게임을 무료로 활성화한 후, 동일한 게임의 (제한이 없는) 키를 예를 들어 유료 번들에서 활성화하는 경우에 발생합니다. 이런 상황이 발생하면, Steam은 배지 페이지에서 여전히 카드 드롭이 남아있다고 표시하지만, 계정에 걸려있는 무료 라이선스 때문에 게임을 아무리 플레이해도 카드는 절대 드롭되지 않습니다. 이는 ASF의 문제가 아니라 Steam 자체의 문제이므로, ASF 측에서는 이를 우회할 방법이 없으며 직접 해결하셔야 합니다.
 
-이 문제를 해결하는 방법은 두 가지가 있습니다. 첫째, `fbadd` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**나 `Blacklist` **[설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 사용하여 ASF에서 해당 게임을 블랙리스트에 추가할 수 있습니다. 이렇게 하면 ASF가 해당 게임에서 카드를 파밍하려는 시도를 막을 수 있지만, 해당 게임에서 카드 드롭을 받을 수 없게 만드는 근본적인 문제 자체는 해결되지 않습니다. 둘째, Steam 지원팀의 셀프서비스 도구를 이용하여 계정에서 무료 라이선스를 제거하고, 카드 드롭이 포함된 정식 라이선스만 남겨둘 수 있습니다. 이를 위해서는 먼저 **[라이선스 및 제품 키 활성화](https://store.steampowered.com/account/licenses)** 페이지를 방문하여 해당 게임의 무료 라이선스와 유료 라이선스를 모두 찾아야 합니다. 보통은 비교적 쉽게 구분할 수 있습니다 - 둘 다 이름이 비슷하지만, 무료 라이선스 쪽에는 "제한된 무료 프로모션 패키지" 또는 "취득 방법(acquisition method)" 필드에 "프로모" 혹은 "무료 제공(complimentary)"이라는 표시가 있습니다. 다만 무료 패키지가 어떤 번들에 포함되어 이름이 다르게 표시되는 경우처럼, 더 헷갈리는 경우도 있을 수 있습니다. 만약 이렇게 두 개의 라이선스를 찾으셨다면, 이는 정확히 여기서 설명하는 문제에 해당하며, 게임을 잃지 않고도 안전하게 무료 라이선스를 제거하실 수 있습니다.
+이 문제를 해결하는 방법은 두 가지가 있습니다. 첫째, `fbadd` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**나 `Blacklist` **[설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**을 사용하여 ASF에서 해당 게임을 블랙리스트에 추가할 수 있습니다. 이렇게 하면 ASF가 해당 게임에서 카드를 파밍하려는 시도를 막을 수 있지만, 해당 게임에서 카드 드롭을 받을 수 없게 만드는 근본적인 문제 자체는 해결되지 않습니다. 둘째, Steam 지원팀의 셀프서비스 도구를 이용하여 계정에서 무료 라이선스를 제거하고, 카드 드롭이 포함된 정식 라이선스만 남겨둘 수 있습니다. 이를 위해서는 먼저 **[라이선스 및 제품 키 활성화](https://store.steampowered.com/account/licenses)** 페이지를 방문하여 해당 게임의 무료 라이선스와 유료 라이선스를 모두 찾아야 합니다. 보통은 비교적 쉽게 구분할 수 있습니다 - 둘 다 이름이 비슷하지만, 무료 라이선스 쪽에는 "제한된 무료 프로모션 패키지" 또는 "취득 방법(acquisition method)" 필드에 "프로모" 혹은 "무료 제공(complimentary)"이라는 표시가 있습니다. 다만 무료 패키지가 어떤 번들에 포함되어 이름이 다르게 표시되는 경우처럼, 더 헷갈리는 경우도 있을 수 있습니다. 만약 이렇게 두 개의 라이선스를 찾으셨다면, 이는 정확히 여기서 설명하는 문제에 해당하며, 게임을 잃지 않고도 안전하게 무료 라이선스를 제거하실 수 있습니다.
 
 계정에서 무료 라이선스를 제거하려면, **[Steam 지원 페이지](https://help.steampowered.com/wizard/HelpWithGame)**를 방문하여 검색창에 해당 게임 이름을 입력하면 "제품" 섹션에 게임이 표시될 것이며, 이를 클릭하시면 됩니다. 또는 간단히 `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` 링크를 사용하고 `<appID>` 부분을 문제가 되는 게임의 appID로 바꾸어 접속하실 수도 있습니다. 이후 "이 게임을 계정에서 영구적으로 제거하고 싶습니다"를 클릭한 다음, 앞서 찾은 문제의 무료 라이선스를 선택하시면 됩니다. 보통 이름에 "제한된 무료 프로모션 패키지"(또는 유사한 표현)가 포함되어 있는 쪽입니다. 무료 라이선스를 제거한 후에는 ASF가 문제없이 해당 게임에서 카드를 파밍할 수 있어야 합니다. 다만 제거 후에는 Steam이 이번에는 올바른 라이선스를 인식하도록 파밍 작업을 재시작하는 것이 좋습니다.
 
@@ -487,7 +487,7 @@ ASF의 일반적인 규칙은, 경고는 오류가 **아니므로** 신고할 **
 
 정상적인 상황에서는 ASF가 크래시하거나 종료될 때 프로그램 디렉토리에 `log.txt` 파일이 생성되며, 이를 통해 원인을 확인하실 수 있습니다. 이에 더해, 메인 `log.txt` 파일은 ASF가 실행될 때마다 덮어써지기 때문에, 최근 몇 개의 로그 파일은 `logs` 디렉토리에 별도로 보관됩니다.
 
-다만 만약 .NET 런타임 자체가 사용 중인 기기에서 부팅되지 못하는 상황이라면, `log.txt` 파일이 아예 생성되지 않습니다. 이런 상황을 겪고 계시다면, **[설치 가이드](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**에 명시된 .NET 필수 구성 요소를 설치하지 않으셨을 가능성이 높습니다. 그 외 흔히 발생하는 문제로는 본인의 OS에 맞지 않는 잘못된 ASF 버전을 실행하려고 시도하거나, 필요한 네이티브 .NET 런타임 종속성이 누락된 경우가 있습니다. 만약 콘솔 창이 너무 빨리 닫혀서 메시지를 확인할 수 없다면, 별도의 독립적인 콘솔을 열어 그곳에서 ASF 실행 파일을 실행해 보세요. 예를 들어 Windows에서는 ASF 디렉토리를 열고 `Shift` 키를 누른 상태로 폴더 내부에서 마우스 우클릭하여 "*여기서 명령 창 열기*"(또는 *PowerShell*)를 선택한 다음, 콘솔에 `.\ArchiSteamFarm.exe`를 입력하고 엔터를 눌러 실행하세요. 이렇게 하면 ASF가 제대로 시작되지 않는 정확한 이유를 확인할 수 있습니다.
+다만 만약 .NET 런타임 자체가 사용 중인 기기에서 부팅되지 못하는 상황이라면, `log.txt` 파일이 아예 생성되지 않습니다. 이런 상황을 겪고 계시다면, **[설치 가이드](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr#%ED%8A%B9%EC%A0%95-os%EC%97%90-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)**에 명시된 .NET 필수 구성 요소를 설치하지 않으셨을 가능성이 높습니다. 그 외 흔히 발생하는 문제로는 본인의 OS에 맞지 않는 잘못된 ASF 버전을 실행하려고 시도하거나, 필요한 네이티브 .NET 런타임 종속성이 누락된 경우가 있습니다. 만약 콘솔 창이 너무 빨리 닫혀서 메시지를 확인할 수 없다면, 별도의 독립적인 콘솔을 열어 그곳에서 ASF 실행 파일을 실행해 보세요. 예를 들어 Windows에서는 ASF 디렉토리를 열고 `Shift` 키를 누른 상태로 폴더 내부에서 마우스 우클릭하여 "*여기서 명령 창 열기*"(또는 *PowerShell*)를 선택한 다음, 콘솔에 `.\ArchiSteamFarm.exe`를 입력하고 엔터를 눌러 실행하세요. 이렇게 하면 ASF가 제대로 시작되지 않는 정확한 이유를 확인할 수 있습니다.
 
 만약 아무런 출력도 나타나지 않고 Windows를 사용 중이라면, 일반적인 원인은 모든 Windows 업데이트가 설치되어 있지 않기 때문입니다 - ASF는 해당 조건을 충족하지 않은 상태에서 Windows에서 실행되는 것을 지원하지 않습니다.
 
@@ -527,7 +527,7 @@ ASF는 업데이트된 서버 목록을 요청하는 것뿐만 아니라, 마지
 
 ### `배지 정보를 가져올 수 없습니다. 나중에 다시 시도합니다!`
 
-보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 참고하세요.
+보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**을 참고하세요.
 
 그 외의 원인으로는 일시적인 Steam 문제, 네트워크 이슈 등이 있을 수 있습니다. 만약 몇 시간이 지나도 문제가 해결되지 않고, ASF 설정을 올바르게 구성했다고 확신한다면, 저희에게 알려주시기 바랍니다.
 
@@ -535,7 +535,7 @@ ASF는 업데이트된 서버 목록을 요청하는 것뿐만 아니라, 마지
 
 ### ASF가 `5번 시도 후 요청 실패` 오류를 보이며 작동하지 않습니다!
 
-보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**을 참고하세요.
+보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**을 참고하세요.
 
 자녀 보호 PIN이 원인이 아니라면, 이는 가장 흔한 오류이며 익숙해지셔야 합니다. 이는 단순히 ASF가 Steam 네트워크에 요청을 보냈지만 5번 연속으로 유효한 응답을 받지 못했다는 것을 의미합니다. 보통 Steam이 다운되었거나 일시적인 문제나 점검 중임을 의미합니다 - ASF는 이러한 문제를 인지하고 있으므로, 계속해서 여러 시간 동안 반복되지 않는 이상, 그리고 다른 사용자들에게는 이런 문제가 발생하지 않는 이상 걱정하실 필요는 없습니다.
 
@@ -545,7 +545,7 @@ Steam이 다운되었는지 확인하려면 어떻게 하나요? **[Steam Status
 
 이에 더해, Steam은 짧은 시간 내 과도한 요청을 보내면 IP를 일시적으로 밴하는 다양한 속도 제한(rate-limiting) 조치를 포함하고 있습니다. ASF는 이 점을 인지하고 있으며, 설정 파일에서 활용할 수 있는 다양한 제한 장치(limiter)를 제공합니다. 기본 설정값은 **합리적인** 봇 수를 기준으로 조정된 값입니다. 만약 Steam조차 그만하라고 신호를 보낼 만큼 엄청나게 많은 봇을 운영하고 계시다면, Steam이 더 이상 경고를 보내지 않을 때까지 직접 값을 조정하거나, 아니면 안내받은 대로 따르셔야 합니다. 후자는 선택지가 아니라고 가정하고, 관련 내용을 읽어보시고 특히 모든 웹 요청에 적용되는 일반 제한 장치인 `WebLimiterDelay`에 주목하시기 바랍니다.
 
-모두에게 통하는 "황금률"은 존재하지 않습니다. 제한(block)은 제3자 요인의 영향을 많이 받기 때문에, 직접 실험을 통해 본인에게 맞는 값을 찾아야 합니다. 는 값을 찾아야 합니다. 제 말을 무시하고 정상 작동이 보장되는 `10000`과 같은 값을 그냥 사용하셔도 되지만, 그럴 경우 ASF가 모든 것에 10초 만에 반응하고 배지 파싱에 5분이 걸리는 것에 대해 불평하지는 마세요. 이에 더해, 봇 수가 워낙 엄청나게 많아서 위에서 언급한 **[하드 리밋(hard limit)](#how-many-bots-can-i-run-with-asf)**에 걸리는 상황이라면, 어떤 제한 장치를 조정해도 전혀 효과가 없을 가능성도 충분히 있습니다. 네, Steam 네트워크(클라이언트)에는 문제없이 로그인할 수 있지만, 동시에 100개의 세션을 연결한다면 Steam 웹(웹사이트)이 응답을 거부하는 상황도 충분히 발생할 수 있습니다. ASF는 Steam 네트워크와 Steam 웹이 모두 정상적으로 협조해야 하며, 둘 중 하나만 다운되어도 복구할 수 없는 문제가 발생할 수 있습니다.
+모두에게 통하는 "황금률"은 존재하지 않습니다. 제한(block)은 제3자 요인의 영향을 많이 받기 때문에, 직접 실험을 통해 본인에게 맞는 값을 찾아야 합니다. 는 값을 찾아야 합니다. 제 말을 무시하고 정상 작동이 보장되는 `10000`과 같은 값을 그냥 사용하셔도 되지만, 그럴 경우 ASF가 모든 것에 10초 만에 반응하고 배지 파싱에 5분이 걸리는 것에 대해 불평하지는 마세요. 이에 더해, 봇 수가 워낙 엄청나게 많아서 위에서 언급한 **[하드 리밋(hard limit)](#asf%EB%A1%9C-%EB%B4%87%EC%9D%84-%EB%AA%87-%EA%B0%9C%EA%B9%8C%EC%A7%80-%EC%9A%B4%EC%98%81%ED%95%A0-%EC%88%98-%EC%9E%88%EB%82%98%EC%9A%94)**에 걸리는 상황이라면, 어떤 제한 장치를 조정해도 전혀 효과가 없을 가능성도 충분히 있습니다. 네, Steam 네트워크(클라이언트)에는 문제없이 로그인할 수 있지만, 동시에 100개의 세션을 연결한다면 Steam 웹(웹사이트)이 응답을 거부하는 상황도 충분히 발생할 수 있습니다. ASF는 Steam 네트워크와 Steam 웹이 모두 정상적으로 협조해야 하며, 둘 중 하나만 다운되어도 복구할 수 없는 문제가 발생할 수 있습니다.
 
 아무것도 도움이 되지 않고 무엇이 문제인지 전혀 감이 잡히지 않는다면, 언제든지 `Debug` 모드를 활성화하여 ASF 로그에서 정확히 어떤 요청이 왜 실패하고 있는지 직접 확인하실 수 있습니다. 예를 들면 다음과 같습니다:
 
@@ -570,7 +570,7 @@ Windows를 사용 중이며 ASF 콘솔에 QuickEdit 모드가 활성화되어 �
 
 가장 먼저 확인할 명백한 사항 - 새로 생성된 계정은 제한(limited) 상태로 시작합니다. 지갑에 금액을 충전하거나 상점에서 5달러 이상 지출하여 계정 제한을 해제하기 전까지는, 해당 계정으로 ASF가 거래를 수락하거나 전송할 수 없습니다. 이 경우, 인벤토리에 있는 모든 카드가 거래 불가능(non-tradable) 상태이기 때문에 ASF는 인벤토리가 비어있는 것처럼 보인다고 표시할 것입니다.
 
-다음으로, **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**를 사용하지 않는 경우, ASF가 실제로는 거래를 수락/전송했지만 이메일을 통해 확인이 필요한 상태일 수 있습니다. 마찬가지로, 클래식 2FA를 사용 중이시라면 인증 앱을 통해 거래를 확인해야 합니다. 이제 거래 승인(confirmation)은 **필수** 사항이므로, 직접 일일이 승인하고 싶지 않으시다면 인증 앱을 ASF 2FA로 가져오는 것을 고려해보세요.
+다음으로, **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)**를 사용하지 않는 경우, ASF가 실제로는 거래를 수락/전송했지만 이메일을 통해 확인이 필요한 상태일 수 있습니다. 마찬가지로, 클래식 2FA를 사용 중이시라면 인증 앱을 통해 거래를 확인해야 합니다. 이제 거래 승인(confirmation)은 **필수** 사항이므로, 직접 일일이 승인하고 싶지 않으시다면 인증 앱을 ASF 2FA로 가져오는 것을 고려해보세요.
 
 또한 친구로 등록된 사람, 그리고 알려진 거래 링크를 가진 사람과만 거래할 수 있다는 점도 참고하세요. 만약 *봇 -> 마스터* 방향의 거래(예: `loot`)를 시작하려는 경우라면, 봇을 본인의 친구 목록에 추가해두거나, 봇의 설정에 `SteamTradeToken`을 등록해두어야 합니다. 토큰이 유효한지 반드시 확인하세요 - 그렇지 않으면 거래를 전송할 수 없습니다.
 
@@ -588,7 +588,7 @@ Windows를 사용 중이며 ASF 콘솔에 QuickEdit 모드가 활성화되어 �
 
 ASF는 (만약 `UseLoginKeys`를 활성화한 상태로 두었다면) 로그인 키를 사용하여 자격 증명을 유효하게 유지합니다. 이는 Steam이 사용하는 것과 동일한 방식으로, 2FA/SteamGuard 토큰은 한 번만 필요합니다. 하지만 Steam 네트워크의 문제나 특이 현상으로 인해, 로그인 키가 네트워크에 저장되지 않는 경우가 충분히 있을 수 있습니다. 이런 문제는 ASF뿐만 아니라 일반 Steam 클라이언트에서도 이미 확인된 바 있습니다("로그인 정보 저장" 옵션 여부와 관계없이 실행할 때마다 로그인/비밀번호를 입력해야 하는 경우).
 
-해당 계정의 `BotName.db`와 (있다면) `BotName.bin`을 삭제한 후 ASF를 계정에 다시 연결해볼 수 있지만, 대체로 별다른 효과는 없을 것입니다. 일부 사용자들은 Steam 측에서 **[모든 기기의 인증 해제](https://store.steampowered.com/twofactor/manage)**를 하면 도움이 되었다고 보고했으며, 비밀번호 변경도 동일한 효과가 있습니다. 다만 이는 효과가 보장되지 않는 임시방편일 뿐이며, ASF 기반의 진짜 해결책은 인증 앱(authenticator)을 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**로 가져오는 것입니다 - 이렇게 하면 ASF가 필요할 때 자동으로 토큰을 생성하므로, 수동으로 입력할 필요가 없어집니다. 보통 이 문제는 시간이 지나면 저절로 해결되므로, 그냥 기다리시면 됩니다. 물론 Valve에 해결책을 문의하실 수도 있습니다. 저희는 Steam 네트워크가 저희의 로그인 키를 받아들이도록 강제할 수 없기 때문입니다.
+해당 계정의 `BotName.db`와 (있다면) `BotName.bin`을 삭제한 후 ASF를 계정에 다시 연결해볼 수 있지만, 대체로 별다른 효과는 없을 것입니다. 일부 사용자들은 Steam 측에서 **[모든 기기의 인증 해제](https://store.steampowered.com/twofactor/manage)**를 하면 도움이 되었다고 보고했으며, 비밀번호 변경도 동일한 효과가 있습니다. 다만 이는 효과가 보장되지 않는 임시방편일 뿐이며, ASF 기반의 진짜 해결책은 인증 앱(authenticator)을 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)**로 가져오는 것입니다 - 이렇게 하면 ASF가 필요할 때 자동으로 토큰을 생성하므로, 수동으로 입력할 필요가 없어집니다. 보통 이 문제는 시간이 지나면 저절로 해결되므로, 그냥 기다리시면 됩니다. 물론 Valve에 해결책을 문의하실 수도 있습니다. 저희는 Steam 네트워크가 저희의 로그인 키를 받아들이도록 강제할 수 없기 때문입니다.
 
 참고로 `UseLoginKeys` 설정 속성을 `false`로 설정하여 로그인 키 기능 자체를 끌 수도 있지만, 이는 문제를 해결하는 것이 아니라 초기 로그인 키 실패 과정만 건너뛰는 것입니다. ASF는 이미 여기서 설명한 문제를 인지하고 있으며, 모든 로그인 정보를 확실히 보장할 수 있다면 로그인 키를 사용하지 않도록 최선을 다합니다. 따라서 ASF 2FA와 함께 모든 로그인 정보를 제공한다면 `UseLoginKeys`를 수동으로 조정할 필요가 없습니다.
 
@@ -607,7 +607,7 @@ ASF는 (만약 `UseLoginKeys`를 활성화한 상태로 두었다면) 로그인 
 
 무차별 대입 공격 방지 및 속도 제한으로 인한 경우, 시간이 지나면 문제가 자연히 사라지므로 그동안은 기다리시고 로그인을 시도하지 마세요. 이 문제를 자주 겪는다면, ASF의 `LoginLimiterDelay` 설정 속성 값을 늘리는 것이 현명할 수 있습니다. 과도한 프로그램 재시작 및 기타 의도적/비의도적인 로그인 요청은 이 문제 해결에 전혀 도움이 되지 않으니, 가능하면 피하시기 바랍니다.
 
-로그인 키가 만료된 경우 - ASF는 기존 키를 제거하고 다음 로그인 시 새 키를 요청합니다(계정이 2FA로 보호되어 있다면 2FA 토큰 입력이 필요합니다. ASF 2FA를 사용 중이라면, 토큰이 자동으로 생성되어 사용됩니다). 이는 시간이 지나면서 자연스럽게 발생할 수 있는 현상이지만, 만약 로그인할 때마다 이 문제가 발생한다면, **[위에서](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)** 언급한 것처럼 Steam이 어떤 이유로든 저희의 로그인 키 저장 요청을 무시하고 있을 가능성이 있습니다. 물론 `UseLoginKeys`를 완전히 비활성화할 수도 있지만, 이는 문제 자체를 해결하는 것이 아니라 매번 만료된 로그인 키를 제거해야 하는 번거로움을 피하는 것일 뿐입니다. 위 문제에 대한 진짜 해결책은 ASF 2FA를 사용하는 것입니다.
+로그인 키가 만료된 경우 - ASF는 기존 키를 제거하고 다음 로그인 시 새 키를 요청합니다(계정이 2FA로 보호되어 있다면 2FA 토큰 입력이 필요합니다. ASF 2FA를 사용 중이라면, 토큰이 자동으로 생성되어 사용됩니다). 이는 시간이 지나면서 자연스럽게 발생할 수 있는 현상이지만, 만약 로그인할 때마다 이 문제가 발생한다면, **[위에서](#%EC%99%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8%ED%95%A0-%EB%95%8C%EB%A7%88%EB%8B%A4-2fasteamguard-%EC%BD%94%EB%93%9C%EB%A5%BC-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%95%BC-%ED%95%98%EB%82%98%EC%9A%94--%EB%A7%8C%EB%A3%8C%EB%90%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%ED%82%A4%EA%B0%80-%EC%A0%9C%EA%B1%B0%EB%90%98%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4)** 언급한 것처럼 Steam이 어떤 이유로든 저희의 로그인 키 저장 요청을 무시하고 있을 가능성이 있습니다. 물론 `UseLoginKeys`를 완전히 비활성화할 수도 있지만, 이는 문제 자체를 해결하는 것이 아니라 매번 만료된 로그인 키를 제거해야 하는 번거로움을 피하는 것일 뿐입니다. 위 문제에 대한 진짜 해결책은 ASF 2FA를 사용하는 것입니다.
 
 마지막으로, 잘못된 로그인/비밀번호 조합을 사용했다면, 당연히 이를 수정하거나 해당 자격 증명으로 연결을 시도 중인 봇을 비활성화해야 합니다. ASF는 `InvalidPassword`가 실제로 잘못된 자격 증명을 의미하는 것인지, 위에서 언급한 다른 원인들 중 하나인지 스스로 판단할 수 없으므로, 성공할 때까지 계속 재시도합니다.
 
@@ -624,7 +624,7 @@ ASF는 Steam의 특이 현상에 적절히 대응하는 자체 내장 시스템�
 
 이 오류가 ASF 입력 과정에서 발생했다면(예: 스택 트레이스에서 `GetUserInput()`이 보이는 경우), 이는 사용 중인 환경이 ASF가 콘솔의 표준 입력을 읽는 것을 막고 있기 때문입니다. 이는 여러 이유로 발생할 수 있지만, 가장 흔한 원인은 잘못된 환경에서 ASF를 실행하고 있는 경우입니다(예: Linux에서 `screen` 대신 `systemd`, `nohup`, 또는 `&` 백그라운드 방식으로 실행하는 경우). ASF가 표준 입력에 접근할 수 없으면, 이 오류가 로그에 기록되고 런타임 중 세부 정보를 입력할 수 없는 상태가 됩니다.
 
-일반적으로는 위 문제를 수정해야 합니다. 즉, ASF가 표준 입력에 접근할 수 있도록 허용하여 세부 정보를 직접 입력할 수 있게 해야 합니다. 하지만 만약 이런 상황이 발생할 것을 **예상**하고 있고, 입력이 불가능한 환경에서 ASF를 실행할 **의도**라면, **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#headless)** 모드를 적절히 설정하여 명시적으로 그 사실을 ASF에 알려주어야 합니다. 이렇게 설정하면 ASF는 어떤 상황에서도 사용자 입력을 요청하지 않게 되며, 이를 통해 입력이 불가능한 환경에서도 안전하게 ASF를 실행할 수 있습니다. 이 모드에서도 ASF-ui와 같은 다른 수단을 통해 선택된 입력 프롬프트에 답변하실 수 있습니다.
+일반적으로는 위 문제를 수정해야 합니다. 즉, ASF가 표준 입력에 접근할 수 있도록 허용하여 세부 정보를 직접 입력할 수 있게 해야 합니다. 하지만 만약 이런 상황이 발생할 것을 **예상**하고 있고, 입력이 불가능한 환경에서 ASF를 실행할 **의도**라면, **[`Headless`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#headless)** 모드를 적절히 설정하여 명시적으로 그 사실을 ASF에 알려주어야 합니다. 이렇게 설정하면 ASF는 어떤 상황에서도 사용자 입력을 요청하지 않게 되며, 이를 통해 입력이 불가능한 환경에서도 안전하게 ASF를 실행할 수 있습니다. 이 모드에서도 ASF-ui와 같은 다른 수단을 통해 선택된 입력 프롬프트에 답변하실 수 있습니다.
 
 ---
 

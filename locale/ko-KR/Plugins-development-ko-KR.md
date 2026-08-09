@@ -2,19 +2,19 @@
 
 ASF는 런타임 중 로드할 수 있는 사용자 지정 플러그인을 지원합니다. 플러그인을 사용하면 사용자 지정 명령어 추가, 사용자 지정 거래 로직, 혹은 서드파티 서비스 및 API와의 전체 통합 등을 통해 ASF의 동작을 커스터마이징할 수 있습니다.
 
-이 페이지에서는 개발자 관점에서 ASF 플러그인에 대해 설명합니다 - 생성, 유지 관리, 배포 등을 다룹니다. 사용자 관점에서 보고 싶으시다면 \*\*[여기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)\*\*로 이동하세요.
+이 페이지에서는 개발자 관점에서 ASF 플러그인에 대해 설명합니다 - 생성, 유지 관리, 배포 등을 다룹니다. 사용자 관점에서 보고 싶으시다면 **[여기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** 로 이동하세요.
 
 ---
 
 ## 코어
 
-플러그인은 ASF에 선언된 공통 IPlugin 인터페이스를 상속받는 클래스를 정의하는 표준 .NET 라이브러리입니다. 내부 ASF API가 호환되는 한, 메인라인 ASF와 완전히 독립적으로 플러그인을 개발하고 현재 및 향후 ASF 버전에서 재사용할 수 있습니다. ASF에서 사용하는 플러그인 시스템은 `System.Composition`을 기반으로 하며, 이는 예전에 \*\*[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)\*\*로 알려졌던 것으로, ASF가 런타임 중 사용자의 라이브러리를 검색하고 로드할 수 있게 해줍니다.
+플러그인은 ASF에 선언된 공통 IPlugin 인터페이스를 상속받는 클래스를 정의하는 표준 .NET 라이브러리입니다. 내부 ASF API가 호환되는 한, 메인라인 ASF와 완전히 독립적으로 플러그인을 개발하고 현재 및 향후 ASF 버전에서 재사용할 수 있습니다. ASF에서 사용하는 플러그인 시스템은 `System.Composition`을 기반으로 하며, 이는 예전에 **[Managed Extensibility Framework](https://docs.microsoft.com/dotnet/framework/mef)** 로 알려졌던 것으로, ASF가 런타임 중 사용자의 라이브러리를 검색하고 로드할 수 있게 해줍니다.
 
 ---
 
 ### 시작하기
 
-여러분을 위해 \*\*[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)\*\*를 준비해두었으며, 플러그인 프로젝트의 베이스로 사용(하시는 것을 권장)할 수 있습니다. 템플릿 사용은 **필수는 아니며**(처음부터 직접 만드셔도 됩니다), 다만 올바르게 구성하는 데 걸리는 시간을 크게 단축하고 개발을 빠르게 시작할 수 있으므로 사용을 적극 권장합니다. 템플릿의 \*\*[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)\*\*를 확인하시면 이후 과정을 안내해줄 것입니다. 그럼에도 불구하고, 처음부터 직접 시작하고 싶으신 분들이나 플러그인 템플릿에서 사용된 개념을 더 깊이 이해하고 싶으신 분들을 위해 아래에서 기본 사항을 다루겠습니다 - 저희 플러그인 템플릿을 사용하기로 하셨다면 일반적으로 이 내용을 굳이 알 필요는 없습니다.
+여러분을 위해 **[ASF-PluginTemplate](https://github.com/JustArchiNET/ASF-PluginTemplate)** 를 준비해두었으며, 플러그인 프로젝트의 베이스로 사용(하시는 것을 권장)할 수 있습니다. 템플릿 사용은 **필수는 아니며** (처음부터 직접 만드셔도 됩니다), 다만 올바르게 구성하는 데 걸리는 시간을 크게 단축하고 개발을 빠르게 시작할 수 있으므로 사용을 적극 권장합니다. 템플릿의 **[README](https://github.com/JustArchiNET/ASF-PluginTemplate/blob/main/README.md)** 를 확인하시면 이후 과정을 안내해줄 것입니다. 그럼에도 불구하고, 처음부터 직접 시작하고 싶으신 분들이나 플러그인 템플릿에서 사용된 개념을 더 깊이 이해하고 싶으신 분들을 위해 아래에서 기본 사항을 다루겠습니다 - 저희 플러그인 템플릿을 사용하기로 하셨다면 일반적으로 이 내용을 굳이 알 필요는 없습니다.
 
 프로젝트는 **[compilation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)** 섹션에 명시된 대로, 대상 ASF 버전에 맞는 적절한 프레임워크를 타겟팅하는 표준 .NET 라이브러리여야 합니다.
 
@@ -81,7 +81,7 @@ dotnet publish YourPluginName -c "Release" -o "out"
 
 이는 시작하기 위한 가장 기본적인 시나리오일 뿐입니다. 저희는 여러분 자신의 플러그인 내에서 수행할 수 있는 예시 인터페이스와 동작들을 유용한 주석과 함께 보여주는 **[`ExamplePlugin`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.CustomPlugins.ExamplePlugin)** 프로젝트를 제공하고 있습니다. 동작하는 코드를 통해 배우고 싶으시거나, `ArchiSteamFarm.Plugins` 네임스페이스를 직접 살펴보고 포함된 문서를 참고해 사용 가능한 모든 옵션을 확인하고 싶으시다면 자유롭게 살펴보세요. 아래에서 몇 가지 핵심 개념도 더 자세히 설명드리겠습니다.
 
-예시 플러그인 대신 실제 프로젝트를 통해 배우고 싶으시다면, 저희가 개발한 여러 공식 플러그인들이 있습니다. 예를 들어 **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)**, **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)**, **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)** 가 있습니다. 이 외에도, 저희 **[서드파티](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** 섹션에는 다른 개발자들이 개발한 플러그인들도 있습니다.
+예시 플러그인 대신 실제 프로젝트를 통해 배우고 싶으시다면, 저희가 개발한 여러 공식 플러그인들이 있습니다. 예를 들어 **[`ItemsMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.ItemsMatcher)** , **[`MobileAuthenticator`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.MobileAuthenticator)** , **[`SteamTokenDumper`](https://github.com/JustArchiNET/ArchiSteamFarm/tree/main/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper)** 가 있습니다. 이 외에도, 저희 **[서드파티](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party#asf-plugins)** 섹션에는 다른 개발자들이 개발한 플러그인들도 있습니다.
 
 ---
 
@@ -121,7 +121,7 @@ ASF는 소비자용 애플리케이션이지, 무조건적으로 의존할 수 �
 
 네이티브 종속성은 OS별(OS-specific) 빌드의 일환으로 생성됩니다. 호스트에는 .NET 런타임이 존재하지 않으며, ASF는 OS별 빌드에 함께 번들된 자체 .NET 런타임을 통해 실행되기 때문입니다. 빌드 크기를 최소화하기 위해, ASF는 네이티브 종속성을 다듬어(trim) 프로그램 내에서 실제로 도달 가능한 코드만 포함시키며, 이를 통해 런타임에서 사용되지 않는 부분을 효과적으로 제거합니다. 이는 여러분의 플러그인에 잠재적인 문제를 일으킬 수 있습니다. 만약 여러분의 플러그인이 ASF에서 사용되지 않는 .NET 기능에 의존하고 있다는 사실을 갑자기 발견하게 된다면, OS별 빌드에서는 이를 제대로 실행할 수 없으며 보통 `System.MissingMethodException` 또는 `System.Reflection.ReflectionTypeLoadException`이 발생하게 됩니다. 여러분의 플러그인이 커지고 점점 더 복잡해질수록, 결국 저희 OS별 빌드가 다루지 않는 영역에 부딪히게 될 가능성이 높습니다.
 
-이는 제네릭(generic) 빌드에서는 절대 문제가 되지 않습니다. 제네릭 빌드는 애초에 네이티브 종속성을 다루지 않기 때문입니다(호스트에 완전한 작동 런타임이 있어 ASF를 실행합니다). 이것이 바로 **플러그인을 오직 제네릭 빌드에서만 사용하는 것**이 권장되는 이유입니다. 다만 이 경우 OS별 빌드의 ASF를 사용하는 사용자에게는 여러분의 플러그인이 제외된다는 단점이 있습니다. 문제가 네이티브 종속성과 관련된 것인지 궁금하다면, ASF 제네릭 빌드에 플러그인을 로드해서 정상 작동하는지 확인하는 방법으로도 검증할 수 있습니다. 만약 정상 작동한다면, 플러그인 종속성 자체는 문제가 없는 것이며, 네이티브 종속성이 문제의 원인입니다.
+이는 제네릭(generic) 빌드에서는 절대 문제가 되지 않습니다. 제네릭 빌드는 애초에 네이티브 종속성을 다루지 않기 때문입니다(호스트에 완전한 작동 런타임이 있어 ASF를 실행합니다). 이것이 바로 **플러그인을 오직 제네릭 빌드에서만 사용하는 것** 이 권장되는 이유입니다. 다만 이 경우 OS별 빌드의 ASF를 사용하는 사용자에게는 여러분의 플러그인이 제외된다는 단점이 있습니다. 문제가 네이티브 종속성과 관련된 것인지 궁금하다면, ASF 제네릭 빌드에 플러그인을 로드해서 정상 작동하는지 확인하는 방법으로도 검증할 수 있습니다. 만약 정상 작동한다면, 플러그인 종속성 자체는 문제가 없는 것이며, 네이티브 종속성이 문제의 원인입니다.
 
 안타깝게도, 저희는 OS별 빌드에서 전체 런타임을 함께 배포할 것인지, 아니면 사용하지 않는 기능을 제외할 것인지 사이에서 어려운 선택을 해야 했습니다. 후자를 선택하면 전체 빌드 대비 크기가 80MB 이상 작아집니다. 저희는 후자를 선택했으며, 안타깝게도 여러분이 부족한 런타임 기능을 플러그인과 함께 직접 포함시킬 방법은 없습니다. 만약 여러분의 프로젝트가 (OS별 빌드에서) 제외된 런타임 기능에 접근해야 한다면, 의존하는 전체 .NET 런타임을 포함해야 하며, 이는 곧 여러분의 플러그인을 `generic` ASF 버전에서 실행해야 한다는 의미입니다. OS별 빌드에서는 여러분의 플러그인을 실행할 수 없습니다. 이러한 빌드에는 여러분이 필요로 하는 런타임 기능이 아예 빠져 있기 때문이며, 현재 .NET 런타임은 저희가 제공한 것과 여러분이 제공할 수 있는 네이티브 종속성을 "병합"할 수 있는 능력이 없습니다. 언젠가 미래에는 개선될 수도 있지만, 현재로서는 단순히 불가능합니다.
 

@@ -1,6 +1,6 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin`은 저희가 개발한 공식 ASF **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**으로, 여러분의 Steam 계정이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키를 공유함으로써 **[SteamDB](https://steamdb.info)** 프로젝트에 기여할 수 있게 해줍니다. 수집된 데이터에 대한 자세한 정보와 SteamDB가 이를 필요로 하는 이유는 SteamDB의 **[Token Dumper](https://steamdb.info/tokendumper)** 페이지에서 확인하실 수 있습니다. 제출되는 데이터에는 잠재적으로 민감한 정보가 포함되지 않으며, 위 설명에 명시된 대로 보안/개인정보 위험이 전혀 없습니다.
+`SteamTokenDumperPlugin`은 저희가 개발한 공식 ASF **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)**으로, 여러분의 Steam 계정이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키를 공유함으로써 **[SteamDB](https://steamdb.info)** 프로젝트에 기여할 수 있게 해줍니다. 수집된 데이터에 대한 자세한 정보와 SteamDB가 이를 필요로 하는 이유는 SteamDB의 **[Token Dumper](https://steamdb.info/tokendumper)** 페이지에서 확인하실 수 있습니다. 제출되는 데이터에는 잠재적으로 민감한 정보가 포함되지 않으며, 위 설명에 명시된 대로 보안/개인정보 위험이 전혀 없습니다.
 
 ---
 
