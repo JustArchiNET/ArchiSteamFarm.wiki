@@ -49,7 +49,7 @@ Package names depend on the Linux distribution that you're using, we've listed t
 - `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, in version `5.0` or higher)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 At least a majority of those should be already natively available on your system. For example, the minimal installation of Debian stable usually requires only `libicu76`.
 
