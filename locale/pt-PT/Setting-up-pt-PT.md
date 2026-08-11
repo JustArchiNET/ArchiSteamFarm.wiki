@@ -36,7 +36,7 @@ Dependendo do uso de Windows, Linux ou macOS, você terá requisitos diferentes.
 Tenha em mente que você não precisa fazer mais nada para as compilações específicas de SO, especialmente instalar. ET SDK ou mesmo tempo de execução, já que pacote específico para SO já inclui tudo isso. Você precisa apenas de pré-requisitos .NET (dependências) para rodar . ET o tempo de execução incluído no ASF - então apenas as coisas que especificamos abaixo, sem quaisquer outras adições.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Atualização Redistributável do Microsoft Visual C ++](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** para 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** para 32-bit ou **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** para 64 bits de ARM)
+- **[Atualização Redistributável do Microsoft Visual C ++](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** para 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** para 32-bit ou **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** para 64 bits de ARM)
 - É altamente recomendável garantir que todas as atualizações do Windows já estejam instaladas. Se você não os tiver habilitados, então ao menos você precisa de **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** e **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**mas mais atualizações podem ser necessárias. Você não precisa se preocupar com isso se o seu Windows está atualizado ou pelo menos recente o suficiente.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Os nomes dos pacotes dependem da distribuição do Linux que você está usando,
 - `ca-certificates` (certificados SSL padrão confiáveis para fazer conexões HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, versão mais recente para a sua distribuição, por exemplo, `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, versão mais recente para a sua distribuição, por exemplo, `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, versão mais recente para a sua distribuição, pelo menos `1.1.X`)
 - `libstdc++6` (`libstdc++`, na versão `5.0` ou superior)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Pelo menos a maioria deles já deve estar disponível nativamente no seu sistema. Por exemplo, a instalação mínima do Debian estável geralmente requer apenas `libicu76`.
 

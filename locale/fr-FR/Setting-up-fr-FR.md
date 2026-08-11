@@ -36,7 +36,7 @@ Il est parfaitement normal que quelques (ou mêmes tous) les prérequis soient d
 Gardez à l'esprit que vous n'avez pas besoin de faire autre chose pour les versions spécifiques au système d'exploitation, en particulier pour l'installation . ET SDK ou même runtime, puisque les paquets spécifiques à un système d'exploitation incluent déjà tout cela. Vous n'avez besoin que des prérequis .NET (dépendances) pour exécuter . ET runtime inclus dans ASF - donc seulement les choses que nous spécifions ci-dessous, sans aucun autre ajout.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pour 64 bits, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pour 32 bits ou **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pour ARM 64 bits
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** pour 64 bits, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** pour 32 bits ou **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** pour ARM 64 bits
 - Il est fortement recommandé de s'assurer que toutes les mises à jour de Windows sont déjà installées. Si vous ne les avez pas activés, alors au moins vous avez besoin de **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** et **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, mais d'autres mises à jour peuvent être nécessaires. Vous n'avez pas besoin de vous inquiéter si votre Windows est à jour, ou au moins assez récent.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Les noms de paquets dépendent de la distribution Linux que vous utilisez, nous 
 - `ca-certificats` (certificats SSL de confiance standard pour établir des connexions HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, dernière version pour votre distribution, par exemple `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, dernière version pour votre distribution, par exemple `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, dernière version pour votre distribution, au moins `1.1.X`)
 - `libstdc++6` (`libstdc++`, en version `5.0` ou supérieure)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Au moins une majorité d'entre elles devraient être déjà disponibles nativement sur votre système. Par exemple, l'installation minimale de Debian stable ne nécessite généralement que `libicu76`.
 

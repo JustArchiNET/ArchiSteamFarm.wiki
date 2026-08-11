@@ -36,7 +36,7 @@
 Λάβετε υπόψη ότι δεν χρειάζεται να κάνετε τίποτα άλλο για OS-ειδικά κτίρια, ειδικά την εγκατάσταση. ET SDK ή ακόμη και runtime, δεδομένου ότι το συγκεκριμένο πακέτο περιλαμβάνει όλα αυτά. Χρειάζεστε μόνο προαπαιτούμενα .NET (εξαρτήσεις) για να εκτελέσετε . ET runtime περιλαμβάνονται στο ASF - έτσι μόνο τα πράγματα που καθορίζουμε παρακάτω, χωρίς άλλες προσθήκες.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ επανεισφερόμενη ενημέρωση](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** για 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** για 32-bit ή **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** για 64-bit ARM)
+- **[Microsoft Visual C++ επανεισφερόμενη ενημέρωση](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** για 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** για 32-bit ή **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** για 64-bit ARM)
 - Συνιστάται ιδιαίτερα να διασφαλίσετε ότι όλες οι ενημερώσεις των Windows είναι ήδη εγκατεστημένες. Αν δεν τα έχετε ενεργοποιηθεί, τότε τουλάχιστον χρειάζεστε **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** και **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, αλλά ενδέχεται να χρειαστούν περισσότερες ενημερώσεις. Δεν χρειάζεται να ανησυχείτε για αυτό αν τα Windows σας είναι ενημερωμένα, ή τουλάχιστον αρκετά πρόσφατα.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@
 - `ca-certificates` (τυπικά αξιόπιστα SSL πιστοποιητικά για τη δημιουργία συνδέσεων HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, τελευταία έκδοση για τη διανομή σας, για παράδειγμα `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, τελευταία έκδοση για τη διανομή σας, για παράδειγμα `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, τελευταία έκδοση για τη διανομή σας, τουλάχιστον `1.1.X`)
 - `libstdc++6` (`libstdc++`, στην έκδοση `5.0` ή νεότερη)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Τουλάχιστον μια πλειοψηφία αυτών πρέπει να είναι ήδη διαθέσιμα εγγενώς στο σύστημά σας. Για παράδειγμα, η ελάχιστη εγκατάσταση του Debian stable απαιτεί συνήθως μόνο `libicu76`.
 

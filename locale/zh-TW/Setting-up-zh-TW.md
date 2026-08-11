@@ -36,7 +36,7 @@
 請注意，您不需要特地為特定作業系統的組建版本做其他任何事情，特別是.NET SDK的安裝或執行環境，因為它們已包含於作業系統套件中。 您只需要安裝.NET需求套件（相依套件），使ASF自帶的.NET執行環境能執行即可⸺僅需安裝下列指定的內容，不需安裝其他東西。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**&#8203;：
-- **[&#8203;Microsoft Visual C++可轉散發套件更新](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)**&#8203;（64位元組使用&#8203;**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**&#8203;、32位元組使用&#8203;**[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**&#8203;、64位元組ARM使用&#8203;**[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**&#8203;）
+- **[&#8203;Microsoft Visual C++可轉散發套件更新](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)**&#8203;（64位元組使用&#8203;**[x64](https://aka.ms/vc14/vc_redist.x64.exe)**&#8203;、32位元組使用&#8203;**[x86](https://aka.ms/vc14/vc_redist.x86.exe)**&#8203;、64位元組ARM使用&#8203;**[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)**&#8203;）
 - 強烈建議您，務必確保已安裝所有的Windows更新。 若您尚未啟用自動更新，您最少需要安裝&#8203;**[KB2533623](https://support.microsoft.com/zh-tw/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**&#8203;及&#8203;**[KB2999226](https://support.microsoft.com/zh-tw/help/2999226/update-for-universal-c-runtime-in-windows)**&#8203;，但有可能還需要安裝更多更新。 若您的Windows已是最新版本，或足夠新版，則可跳過這項說明。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**&#8203;：
@@ -45,11 +45,11 @@
 - `ca-certificates`&#8203;（用於建立HTTPS連線的標準可信賴的SSL憑證）
 - `libc6`&#8203;（&#8203;`libc`&#8203;）
 - `libgcc-s1`&#8203;（&#8203;`libgcc1`&#8203;、&#8203;`libgcc`&#8203;）
-- `libicu`&#8203;（&#8203;`icu-libs`&#8203;，您的發行版本的最新版，例如&#8203;`libicu76`&#8203;）
 - `libgssapi-krb5-2`&#8203;（&#8203;`libkrb5-3`&#8203;、&#8203;`krb5-libs`&#8203;）
+- `libicu`&#8203;（&#8203;`icu-libs`&#8203;，您的發行版本的最新版，例如&#8203;`libicu76`&#8203;）
 - `libssl3`&#8203;（&#8203;`libssl`&#8203;、&#8203;`openssl-libs`&#8203;，您的發行版本的最新版，且至少為&#8203;`1.1.X`&#8203;版本）
 - `libstdc++6`&#8203;（&#8203;`libstdc++`&#8203;，&#8203;`5.0`&#8203;版本或更高）
-- `zlib1g`&#8203;（&#8203;`zlib`&#8203;）
+- `tzdata` (`timezone`)
 
 上述大多數套件應早已安裝於您的系統中。 舉例來說，Debian穩定版的最小安裝通常也只需再安裝&#8203;`libicu76`&#8203;即可。
 

@@ -36,7 +36,7 @@ Je naprosto běžné, že některé (nebo dokonce všechny) závislosti na vaše
 Mějte na paměti, že nemusíte dělat nic jiného pro konkrétní operační systémy, zejména pro instalaci . ET SDK nebo dokonce runtime, protože balíček specifický pro OS, již všechny obsahuje. Potřebujete pouze .NET předpoklady (závislosti) ke spuštění . ET runtime zahrnuto do ASF - takže pouze věci, které specifikujeme níže, bez jakýchkoli dalších dodatků.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** na 64 bitů, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pro 32 bitové nebo **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pro 64 bitových ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** na 64 bitů, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** pro 32 bitové nebo **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** pro 64 bitových ARM)
 - Je velmi doporučeno zajistit, aby všechny aktualizace systému Windows byly již nainstalovány. Pokud je nemáte povoleno, pak alespoň potřebujete **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** a **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**ale může být potřeba více aktualizací. Nemusíte se toho obávat, pokud jsou vaše Windows aktuální, nebo alespoň nové.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Názvy balíčků závisí na distribuci Linuxu, kterou používáte, jsme vyjme
 - `ca-certifikáty` (standardní důvěryhodné SSL certifikáty pro připojení HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, nejnovější verze pro vaši distribuci, například `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, nejnovější verze pro vaši distribuci, například `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, nejnovější verze pro vaši distribuci, alespoň `1.1.X`)
 - `libstdc++6` (`libstdc++`, ve verzi `5.0` nebo vyšší)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Alespoň většina z nich by měla být již ve vašem systému k dispozici. Například minimální instalace Debian stable obvykle vyžaduje pouze `libicu76`.
 

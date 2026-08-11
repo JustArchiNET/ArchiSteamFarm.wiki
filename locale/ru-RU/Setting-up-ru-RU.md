@@ -36,7 +36,7 @@
 Имейте в виду, что для установки варианта под конкретную ОС вам больше ничего не надо делать, особенно устанавливать .NET SDK или даже среду исполнения, поскольку пакеты для конкретных ОС уже включают всё это в себя. Для запуска нужно только .NET предпосылки (зависимости) . ET runtime входит в ASF - так что только то, что мы указываем ниже, без каких-либо других добавлений.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** для 64-бит, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** для 32-бит или **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** для 64-бит ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** для 64-бит, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** для 32-бит или **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** для 64-бит ARM)
 - Настоятельно рекомендуется убедиться, что у вас уже установлены все обновления Windows. Если они у вас не включены, то вам нужны как минимум **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** и **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, но может понадобиться больше обновлений. Вам не нужно беспокоиться об этом, если ваша Windows актуальна, или хотя бы достаточно недавно.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@
 - `ca-сертификатов` (стандартные надежные SSL-сертификаты для создания HTTPS соединений)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, последняя версия вашего дистрибутива, например `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, последняя версия вашего дистрибутива, например `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, последняя версия для вашего дистрибутива, по крайней мере `1.1.X`)
 - `libstdc++6` (`libstdc++`, версии `5.0` или выше)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Если не все, то большинство этих пакетов должны изначально присутствовать в вашей системе. Например, минимальная установка стабильной версии Debian обычно требует только `libicu76`.
 

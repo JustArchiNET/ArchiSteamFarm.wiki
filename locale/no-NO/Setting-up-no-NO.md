@@ -36,7 +36,7 @@ Det er helt normalt at noen (eller til og med alle) avhengigheter allerede eksis
 Husk at du ikke trenger å gjøre noe annet for OS-spesifikke bygg, og da spesielt installere . ET SDK eller til og med kjøretid, siden OS-spesifikk pakke inneholder alt dette allerede. Dere trenger bare .NET forutsetninger (avhengigheter) for å kjøre . ET kjøretid som er inkludert i ASF - så det er kun tingene vi angir nedenfor, uten andre tillegg.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributerbar oppdatering](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit eller **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
+- **[Microsoft Visual C++ Redistributerbar oppdatering](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** for 32-bit eller **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** for 64-bit ARM)
 - Det er sterkt anbefalt å sikre at alle Windows-oppdateringer er allerede installert. Hvis du ikke har dem aktivert, deretter den minste du trenger **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** og **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, Det kan være behov for flere oppdateringer. Du trenger ikke bekymre deg for at hvis Windows er oppdatert, eller i det minste nylig nok.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Pakkenavnene avhenger av Linux distribusjonen du bruker, vi har listet de vanlig
 - `ca-certificates` (standard klarerte SSL-sertifikater for å gjøre HTTPS-tilkoblinger)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, siste versjon for din distribusjon, for eksempel `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, siste versjon for din distribusjon, for eksempel `libicu76`)
 - `libssl3` (`libsl`, `openssl-libs`, nyeste versjon for distribusjon, minst `1.1.X`)
 - `libstdc+6` (`libstdc++`, i versjon `5.0` eller høyere)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Minst et flertall av disse skal allerede være naturlig tilgjengelig på systemet ditt. For eksempel krever den minimale installasjonen av Debian stabil, vanligvis bare `libicu76`.
 

@@ -36,7 +36,7 @@ Es ist vollkommen normal, dass manche (oder sogar alle) Abhängigkeiten bereits 
 Denken Sie daran, dass Sie für betriebssystemspezifische ASF-Versionen nichts Weiteres machen müssen. Insbesondere betrifft dies die Installation des .NET SDK oder der Runtime, da die betriebssystemspezifische Versionen das alles bereits beinhalten. Sie benötigen nur .NET Voraussetzungen (Abhängigkeiten) zum Ausführen . ET Laufzeit in ASF enthalten - also nur die Dinge, die wir unten angeben, ohne weitere Ergänzungen.
 
 #### **[Windows](https://docs.microsoft.com/de-de/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** für 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** für 32-bit oder **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** für 64-bit ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** für 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** für 32-bit oder **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** für 64-bit ARM)
 - Es wird dringend empfohlen sicherzustellen, dass alle Windows-Updates bereits installiert sind. Wenn Sie es nicht aktiviert haben, dann brauchen Sie mindestens die Updates **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** und **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**. Weitere Updates könnten notwendig sein. Sie müssen sich keine Sorgen darüber machen, wenn Ihr Windows aktuell oder zumindest aktuell genug ist.
 
 #### **[Linux](https://docs.microsoft.com/de-de/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Paketnamen hängen von der Linux-Distribution, die Sie verwenden, ab. Wir listen
 - `ca-certificates` (Standard SSL Zertifikate für HTTPS Verbindungen)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, neueste Version für Ihre Distribution, zum Beispiel `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, neueste Version für Ihre Distribution, zum Beispiel `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, die neuste Version für ihre Distribution, mindestens `1.1.X`)
 - `libstdc++6` (`libstdc++`, Version `5.0` oder höher)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Zumindest ein Großteil davon sollte bereits nativ auf Ihrem System verfügbar sein. Zum Beispiel benötigt die minimale Installation von Debian Stable normalerweise nur `libicu76`.
 

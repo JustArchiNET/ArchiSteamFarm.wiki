@@ -36,7 +36,7 @@
 请注意，您不需要为特定操作系统包进行其他准备工作，特别是安装 .NET SDK 或者运行时环境，因为操作系统包中已包含了它们。 您只需要安装 .NET 依赖项，使 ASF 自带的 .NET 运行时环境能够运行——如下文所述，不需要其他任何额外步骤。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**：
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)**（64 位为 **[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**，32 位为 **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**，64 位 ARM 为 **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**）
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)**（64 位为 **[x64](https://aka.ms/vc14/vc_redist.x64.exe)**，32 位为 **[x86](https://aka.ms/vc14/vc_redist.x86.exe)**，64 位 ARM 为 **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)**）
 - 强烈建议您确保已安装所有 Windows 更新。 如果您未启用自动更新，则至少需要安装 **[KB2533623](https://support.microsoft.com/zh-cn/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** 和 **[KB2999226](https://support.microsoft.com/zh-cn/help/2999226/update-for-universal-c-runtime-in-windows)**，但有可能还需要更多。 如果您的 Windows 已更新到最新，或者至少足够新，则无需关注这一条。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**：
@@ -45,11 +45,11 @@
 - `ca-certificates`（标准可信 SSL 证书，用于 HTTPS 连接）
 - `libc6`（`libc`）
 - `libgcc-s1`（`libgcc1`、`libgcc`）
-- `libicu`（`icu-libs`，您的发行版上的最新版，例如 `libicu76`）
 - `libgssapi-krb5-2`（`libkrb5-3`、`krb5-libs`）
+- `libicu`（`icu-libs`，您的发行版上的最新版，例如 `libicu76`）
 - `libssl3`（`libssl`、`openssl-libs`，您的发行版上的最新版本，并最低为 `1.1.X`）
 - `libstdc++6`（`libstdc++`，`5.0` 或更高版本）
-- `zlib1g`（`zlib`）
+- `tzdata`（`timezone`）
 
 其中的大多数项目应该已经安装在您的系统中了。 例如，Debian 稳定版的最小化安装流程通常仅需要您再手动安装 `libicu76`。
 

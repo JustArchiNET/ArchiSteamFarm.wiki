@@ -36,7 +36,7 @@ ASF が依存するソフトが、他のソフトによってすでに一部ま�
 OS固有ビルドの場合、.NET SDKやランタイムのインストールなど、他に何もする必要がないことを覚えておいてください。OS固有パッケージにはそれらがすべて含まれているからです。 実行するには .NET 前提条件 (依存関係) のみが必要です。 ASFに含まれるETランタイムは、他の追加なしに、以下で指定したもののみです。
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)**（64 ビットの場合は **[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**、32 ビットの場合は **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**、64 ビット ARM の場合は **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**）
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)**（64 ビットの場合は **[x64](https://aka.ms/vc14/vc_redist.x64.exe)**、32 ビットの場合は **[x86](https://aka.ms/vc14/vc_redist.x86.exe)**、64 ビット ARM の場合は **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)**）
 - すべてのWindowsアップデートがすでにインストールされていることを確認することを強くお勧めします。 有効にしていない場合は、少なくとも**[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**と**[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**が必要ですが、さらに多くのアップデートが必要な場合があります。 Windowsが最新の状態であるか、少なくとも最新の状態であるかどうかを心配する必要はありません。
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**
@@ -45,11 +45,11 @@ OS固有ビルドの場合、.NET SDKやランタイムのインストールな�
 - `ca-certificates`（HTTPS接続を行うための標準的な信頼できるSSL証明書）
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, あなたのディストリビューションの最新バージョン, 例えば `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, あなたのディストリビューションの最新バージョン, 例えば `libicu76`)
 - `libssl3`（`libssl`、`openssl-libs`、ディストリビューション用の最新バージョン、少なくとも`1.1.X`）
 - `libstdc++6`（`libstdc++`、バージョン`5.0`以上）
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 これらの大部分は、すでにシステム上でネイティブに利用可能であるはずです。 例えば、Debian stable の最小インストールは通常、 `libicu76` のみを必要とします。
 

@@ -36,7 +36,7 @@ Det er helt normalt, at nogle (eller endda alle) afhængigheder allerede findes 
 Husk, at du ikke behøver at gøre noget andet for OS-specifikke bygninger, især installation . ET SDK eller endda driftstid, da OS-specifik pakke indeholder alle disse allerede. Du behøver kun .NET forudsætninger (afhængigheder) for at køre . ET runtime inkluderet i ASF - så kun de ting, vi angiver nedenfor, uden andre tilføjelser.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** for 32-bit eller **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** for 64-bit ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** for 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** for 32-bit eller **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** for 64-bit ARM)
 - Det anbefales stærkt at sikre, at alle Windows-opdateringer allerede er installeret. Hvis du ikke har dem aktiveret, så i det mindste du har brug for **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** og **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, men der kan være behov for flere opdateringer. Du behøver ikke at bekymre dig om det, hvis din Windows er up-to-date, eller i det mindste nyere nok.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Pakkenavne afhænger af Linux-distributionen, som du bruger, vi har listet de me
 - `ca-certificates` (standard betroede SSL-certifikater til at oprette HTTPS-forbindelser)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, seneste version til din distribution, for eksempel `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, seneste version til din distribution, for eksempel `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, seneste version til din distribution, mindst `1.1.X`)
 - `libstdc++6` (`libstdc++`, i version `5.0` eller højere)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Mindst et flertal af dem bør allerede indbygget tilgængelig på dit system. For eksempel kræver den minimale installation af Debians stabil normalt kun `libicu76`.
 

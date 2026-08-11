@@ -36,7 +36,7 @@ Este perfect normal ca unele (sau chiar toate) dependențe să existe deja în s
 Țineți cont de faptul că nu trebuie să faceți nimic altceva pentru construcțiile specifice OS, în special instalând . ET, SDK sau chiar perioada de execuție, deoarece pachetul specific privind OS, include deja toate acestea. Aveți nevoie doar de .NET condiții (dependență) pentru a rula . Intervalul de timp al ET inclus în ASF - deci numai lucrurile pe care le specificăm mai jos, fără alte completări.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Actualizare de redistribuire Microsoft C++](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** pentru 64 biți, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** pentru 32-bit sau **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** pentru 64-bit ARM)
+- **[Actualizare de redistribuire Microsoft C++](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** pentru 64 biți, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** pentru 32-bit sau **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** pentru 64-bit ARM)
 - Este foarte recomandat să te asiguri că toate actualizările Windows sunt deja instalate. Dacă nu le aveți activate, apoi cel puţin ai nevoie de **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** şi **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**dar este posibil să fie necesare mai multe actualizări. Nu trebuie să vă faceţi griji pentru asta dacă Windows este actualizat sau cel puţin recent suficient.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Numele pachetelor depind de distributia Linux pe care o folositi, am listat cele
 - `ca-certificate` (certificate SSL standard de încredere pentru a face conexiuni HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgc1`, `libgcc`)
-- `libicu` (`icu-libs`, ultima versiune pentru distribuția dvs., de exemplu `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, ultima versiune pentru distribuția dvs., de exemplu `libicu76`)
 - `libssl3` (`libssl`, `openssl-lib-libs`, cea mai recentă versiune pentru distribuția dvs., cel puțin `1.1.X`)
 - `libstdc+6` (`libstdc++`, în versiunea `5.0` sau mai mare)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Cel puţin majoritatea acestora ar trebui să fie deja disponibile pe sistemul dumneavoastră. De exemplu, instalarea minimă a Debian stable necesită de obicei doar `libicu76`.
 

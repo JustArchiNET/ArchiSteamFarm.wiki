@@ -36,7 +36,7 @@ On täysin normaalia, että järjestelmässäsi on jo olemassa joitakin (tai jop
 Muista, että sinun ei tarvitse tehdä mitään muuta OS-erityisiä rakennuksia, erityisesti asentaminen. ET SDK tai jopa ajoaika, koska OS-erityinen paketti sisältää kaikki tämä jo. Tarvitset vain .NET Edellytykset (riippuvuudet) ajaa . ET ajoaika sisältyy ASF - niin vain asioita, jotka määrittelemme alla, ilman muita lisäyksiä.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** 64-bitille, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** 32-bittiselle tai **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** 64-bit ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** 64-bitille, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** 32-bittiselle tai **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** 64-bit ARM)
 - On erittäin suositeltavaa varmistaa, että kaikki Windows-päivitykset on jo asennettu. Jos niitä ei ole käytössä, sitten ainakin tarvitset **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** ja **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, mutta lisää päivityksiä saattaa olla tarpeen. Sinun ei tarvitse huolehtia siitä, että jos Windows on ajan tasalla, tai ainakin viimeisin tarpeeksi.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Paketin nimet riippuvat käyttämästäsi Linux-jakelusta, olemme lisänneet kai
 - `ca-sertifikaatit` (vakio luotettu SSL-sertifikaatti HTTPS-yhteyksien luomiseksi)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, uusin versio jakelustasi, esimerkiksi `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, uusin versio jakelustasi, esimerkiksi `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, uusin versio jakelustasi, vähintään `1.1.X`)
 - `libstdc++6` (`libstdc++`, versiossa `5.0` tai uudempi)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Ainakin suurimman osan näistä pitäisi olla jo syntyperäisesti saatavilla järjestelmässäsi. Esimerkiksi, minimaalinen asennus Debian-stabiili vaatii yleensä vain `libicu76`.
 

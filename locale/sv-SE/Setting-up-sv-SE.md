@@ -36,7 +36,7 @@ Det är helt normalt att vissa (eller till och med alla) beroenden redan finns p
 Tänk på att du inte behöver göra något annat för OS-specifika byggen, särskilt att installera . ET SDK eller till och med runtime, eftersom OS-specifika paket redan innehåller allt detta. Du behöver endast .NET-förutsättningar (beroenden) för att köras. ET runtime ingår i ASF - så bara de saker som vi anger nedan, utan några andra tillägg.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** för 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** för 32-bit eller **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** för 64-bitars ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** för 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** för 32-bit eller **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** för 64-bitars ARM)
 - Det rekommenderas starkt att se till att alla Windows-uppdateringar redan är installerade. Om du inte har dem aktiverade, då åtminstone behöver du **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** och **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, men fler uppdateringar kan behövas. Du behöver inte oroa dig för att om ditt Windows är uppdaterat, eller åtminstone nyligen nog.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Paketnamn beror på den Linuxdistribution som du använder, vi har listat de van
 - `ca-certificates` (standard betrodda SSL-certifikat för att göra HTTPS-anslutningar)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, senaste versionen för din distribution, till exempel `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, senaste versionen för din distribution, till exempel `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, senaste versionen för din distribution, åtminstone `1.1.X`)
 - `libstdc++6` (`libstdc++`, i version `5.0` eller högre)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Åtminstone en majoritet av dessa bör redan vara direkt tillgängliga på ditt system. Till exempel kräver den minimala installationen av Debians stabila stabila utgåva endast `libicu76`.
 

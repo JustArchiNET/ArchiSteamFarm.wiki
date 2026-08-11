@@ -36,7 +36,7 @@ To zupełnie normalne, że niektóre (lub nawet wszystkie) zależności już ist
 Pamiętaj, że nie musisz robić nic innego dla specyficznych dla OS, zwłaszcza instalacji. ET SDK lub nawet czas uruchomienia, ponieważ pakiet specyficzny dla OSS obejmuje już wszystkie te elementy. Do uruchomienia potrzebne są tylko warunki wstępne .NET (zależności). Czas pracy ET zawarty w ASF - tylko te rzeczy, które wyszczególnimy, bez żadnych innych uzupełnień.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** dla 64-bitów, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** dla 32-bitowych lub **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** dla 64-bitowych ARM)
+- **[Microsoft Visual C++ Redistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** dla 64-bitów, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** dla 32-bitowych lub **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** dla 64-bitowych ARM)
 - Jest wysoce zalecane, aby upewnić się, że wszystkie aktualizacje systemu Windows są już zainstalowane. Jeśli nie masz ich włączonych, następnie co najmniej potrzebujesz **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** i **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, ale może być potrzebne więcej aktualizacji. Nie musisz się o to martwić, jeśli Twój system Windows jest aktualny lub przynajmniej aktualny.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Nazwy pakietów zależą od dystrybucji, której używasz, wyszczególniliśmy n
 - `ca-certificates` (standardowe zaufane certyfikaty SSL do tworzenia połączeń HTTPS)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, najnowsza wersja Twojej dystrybucji, na przykład `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, najnowsza wersja Twojej dystrybucji, na przykład `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, najnowsza wersja Twojej dystrybucji, co najmniej `1.1.X`)
 - `libstdc++6` (`libstdc++`, w wersji `5.0` lub wyższej)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Przynajmniej większość z nich powinna być już dostępna w Twoim systemie. Na przykład minimalna instalacja Debian stabilna wymaga zwykle tylko `libicu76`.
 

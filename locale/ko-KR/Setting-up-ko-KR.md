@@ -36,7 +36,7 @@ Windows, Linux, macOS 중 무엇을 사용하느냐에 따라 요구 사항이 �
 OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점을 유의하세요. 특히 .NET SDK나 런타임조차 설치할 필요가 없습니다. OS별 패키지에 이미 모두 포함되어 있기 때문입니다. ASF에 포함된 .NET 런타임을 실행하는 데 필요한 것은 .NET 사전 요구 사항(종속성)뿐입니다. 즉, 아래에 명시한 항목들만 있으면 되며 그 외에 추가로 필요한 것은 없습니다.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ 재배포 가능 패키지 업데이트](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (64비트는 **[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)**, 32비트는 **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)**, 64비트 ARM은 **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)**)
+- **[Microsoft Visual C++ 재배포 가능 패키지 업데이트](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (64비트는 **[x64](https://aka.ms/vc14/vc_redist.x64.exe)**, 32비트는 **[x86](https://aka.ms/vc14/vc_redist.x86.exe)**, 64비트 ARM은 **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)**)
 - 모든 윈도우 업데이트를 미리 설치해 놓는 것을 매우 권장합니다. 이를 활성화하지 않은 경우 최소한 **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**과 **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**이 필요하며, 더 많은 업데이트가 필요할 수도 있습니다. Windows가 최신 상태이거나 적어도 충분히 최근 버전이라면 이 부분은 신경 쓰지 않으셔도 됩니다.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 - `ca-certificates` (HTTPS 연결을 위한 표준 신뢰 SSL 인증서)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, 사용 중인 배포판의 최신 버전, 예: `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, 사용 중인 배포판의 최신 버전, 예: `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, 사용 중인 배포판의 최신 버전, 최소 `1.1.X`)
 - `libstdc++6` (`libstdc++`, `5.0` 이상 버전)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 적어도 이들 중 대부분은 시스템에 이미 기본으로 제공되고 있을 것입니다. 예를 들어 Debian stable의 최소 설치 환경에서는 보통 `libicu76`만 필요합니다.
 

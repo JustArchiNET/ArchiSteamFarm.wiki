@@ -36,7 +36,7 @@ Het is heel normaal dat sommige (of zelfs alle) afhankelijkheden al bestaan op j
 Houd er rekening mee dat je niets anders hoeft te doen voor OS-specifieke versies, vooral het installeren . ET SDK of zelfs runtime omdat het OS-specifieke pakket dat alles al bevat. Je hebt alleen .NET voorwaarden (afhankelijkheden) nodig om uit te voeren. ET runtime opgenomen in ASF - dus alleen de dingen die we hieronder specificeren, zonder enige andere toevoeging.
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
-- **[Microsoft Visual C++ Herdistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)** (**[x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)** voor 64-bit, **[x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)** voor 32-bit of **[arm64](https://aka.ms/vs/17/release/vc_redist.arm64.exe)** voor 64-bit ARM)
+- **[Microsoft Visual C++ Herdistributable Update](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (**[x64](https://aka.ms/vc14/vc_redist.x64.exe)** voor 64-bit, **[x86](https://aka.ms/vc14/vc_redist.x86.exe)** voor 32-bit of **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)** voor 64-bit ARM)
 - Het wordt sterk aanbevolen om ervoor te zorgen dat alle Windows updates al geïnstalleerd zijn. Als je ze niet hebt ingeschakeld dan op zijn minst heb je **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** en **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, maar er zijn misschien meer updates nodig. U hoeft zich daar geen zorgen over te maken als uw Windows up-to-date is, of ten minste recent genoeg.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
@@ -45,11 +45,11 @@ Pakket namen hangen af van de Linux distributie die u gebruikt, we hebben de mee
 - `ca-certificaten` (standaard vertrouwde SSL-certificaten om HTTPS-verbindingen te maken)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
-- `libicu` (`icu-libs`, nieuwste versie voor je distributie, bijvoorbeeld `libicu76`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libicu` (`icu-libs`, nieuwste versie voor je distributie, bijvoorbeeld `libicu76`)
 - `libssl3` (`libssl`, `openssl-libs`, laatste versie voor jouw distributie, minstens `1.1.X`)
 - `libstdc++6` (`libstdc++`, in versie `5.0` of hoger)
-- `zlib1g` (`zlib`)
+- `tzdata` (`timezone`)
 
 Ten minste een meerderheid daarvan zou al beschikbaar moeten zijn op uw systeem. Bijvoorbeeld, de minimale installatie van Debian stal vereist meestal alleen `libicu76`.
 
