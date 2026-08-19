@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 `--system-required` - ASF가 전체 생애주기동안 시스템이 살아있어야 한다는 신호를 운영체제에 보내도록 합니다. 밤 시간 동안 PC나 노트북에서 파밍할 때 특히 유용할 수 있습니다. ASF가 실행되는 동안 시스템이 절전 모드로 전환되지 않도록 유지할 수 있기 때문입니다. 이 기능은 현재 Linux와 Windows에서 지원됩니다.
 
-Linux에서는 **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 함수를 지원하는 로그인 데몬과 함께 정상적으로 작동하는 **[dbus](https://en.wikipedia.org/wiki/D-Bus)** 가 필요합니다. 가장 널리 쓰이는 두 데몬인 `systemd`와 `elogind`가 이를 지원하는 것으로 확인되었습니다. ASF가 시작 후 절전 방지(inhibit) 잠금을 제대로 유지하고 있는지 확인하려면 `systemd-inhibit --list` 또는 `elogind-inhibit --list` 같은 명령어를 사용할 수 있습니다. 대부분의 데스크톱 환경(Gnome, KDE 등)은 이미 이 기능에 자체적으로 의존하고 있으므로 별도 설정 없이 바로 작동합니다. 다른 데스크톱 환경(DE)에서는 `dbus`가 아직 설치되어 있지 않을 경우 별도로 설치가 필요할 수 있습니다.
+Linux에서는 **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 함수를 지원하는 로그인 데몬과 함께 정상적으로 작동하는 **[dbus](https://en.wikipedia.org/wiki/D-Bus)** 가 필요합니다. 가장 널리 쓰이는 두 데몬인 `systemd`와 `elogind`가 이를 지원하는 것으로 확인되었습니다. ASF가 시작 후 절전 방지(inhibit) 잠금을 제대로 유지하고 있는지 확인하려면 `systemd-inhibit --list` 또는 `elogind-inhibit --list` 같은 명령어를 사용할 수 있습니다. Vast majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs - other DEs may require installation of `dbus`, if for some reason it's not on your machine yet.
 
 Windows에서는 별도 요구 사항 없이 바로 작동합니다.

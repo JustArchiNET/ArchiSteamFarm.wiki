@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 `--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。 當您在晚上使用PC或筆電掛卡時，這將會特別有用，因為ASF會在執行時維持系統在甦醒狀態。 Linux與Windows系統目前支援這項功能。
 
-在Linux上，您需要正確運作的&#8203;**[dbus](https://zh.wikipedia.org/zh-tw/D-Bus)**&#8203;，以及支援&#8203;**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)**&#8203;函數的登入常駐程式。 最常被使用的兩種常駐程式，&#8203;`systemd`&#8203;與&#8203;`elogind`&#8203;，都已被確認有支援。 You can use commands such as `systemd-inhibit --list` or `elogind-inhibit --list` for confirmation whether ASF is properly holding the inhibit lock after starting. Majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs - other DEs may require installation of `dbus`, if for some reason it's not on your machine yet.
+在Linux上，您需要正確運作的&#8203;**[dbus](https://zh.wikipedia.org/zh-tw/D-Bus)**&#8203;，以及支援&#8203;**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)**&#8203;函數的登入常駐程式。 最常被使用的兩種常駐程式，&#8203;`systemd`&#8203;與&#8203;`elogind`&#8203;，都已被確認有支援。 You can use commands such as `systemd-inhibit --list` or `elogind-inhibit --list` for confirmation whether ASF is properly holding the inhibit lock after starting. Vast majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs - other DEs may require installation of `dbus`, if for some reason it's not on your machine yet.
 
 在Windows無特殊需求，應該直接可以使用。

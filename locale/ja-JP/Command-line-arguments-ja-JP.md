@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # env 変数と
 
 `--system-required` - このスイッチを宣言すると、ASFはプロセスがシステムを起動し、その寿命全体にわたって実行する必要があるというOSをシグナルしようとします。 これは、夜間にPCやラップトップでファーミングをするときに特に有用であることが証明できます ASFは起動中にシステムをスリープ状態に保つことができます。 この機能は現在 Linux と Windows でサポートされています。
 
-Linux では、**[dbus](https://en.wikipedia.org/wiki/D-Bus)** が正しく動作しており、**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数をサポートするログインデーモンが必要です。 2つの最も人気のあるデーモン、 `systemd` と `elogind`がそれをサポートすることを確認しています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASFが開始後に阻害ロックを正しく保持しているかどうかを確認することができます。 デスクトップ環境(GnomeやKDEなど)の大部分は、このボックスからうまくいくはずです。 すでにこの機能に依存しているため、他のDEは `dbus`をインストールする必要があります。 何らかの理由でマシンにはまだ搭載されていません
+Linux では、**[dbus](https://en.wikipedia.org/wiki/D-Bus)** が正しく動作しており、**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数をサポートするログインデーモンが必要です。 2つの最も人気のあるデーモン、 `systemd` と `elogind`がそれをサポートすることを確認しています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASFが開始後に阻害ロックを正しく保持しているかどうかを確認することができます。 デスクトップ環境(GnomeやKDEなど)の大部分は、ボックス外で動作するはずです。 すでにこの機能に依存しているため、他のDEは `dbus`をインストールする必要があります。 何らかの理由でマシンにはまだ搭載されていません。
 
 Windows上で特別な要件はありません、それは箱の外で動作するはずです。
