@@ -119,11 +119,11 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 │     │     └── ...
 │     └── 📁 TargetDirectory
 │           ├── 📁 config
-│           ├── 📁 logs (generado)
-│           ├── 📁 plugins (opcional)
-│           ├── 📁 www (opcional)
-│           ├── 📄 log.txt (generado)
-│           └── 📄 NLog.config (opcional)
+│           ├── 📁 logs (generated)
+│           ├── 📁 plugins (optional)
+│           ├── 📁 www (optional)
+│           ├── 📄 log.txt (generated)
+│           └── 📄 NLog.config (optional)
 └── ...
 ```
 
@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # Same as env v
 
 `--system-required` - DECLARIN DIS SWITCH WILL CAUSE ASF 2 TRY SIGNALIZIN TEH OS DAT TEH PROCES REQUIREZ SISTEM 2 BE UP AN RUNNIN 4 ITZ ENTIRE LIFETIME. DIS CAN BE PROVEN ESPECIALLY USEFUL WHEN FARMIN ON UR PC OR LAPTOP DURIN NITE, AS ASF WILL BE ABLE 2 KEEP UR SISTEM AWAEK WHILE IZ RUNNIN. DIS FEACHUR IZ CURRENTLY SUPPORTD ON LINUX AN WINDOWS.
 
-ON LINUX, ULL NED PROPERLY WERKIN **[DBUS](https://en.wikipedia.org/wiki/D-Bus)** WIF LOGIN DAEMON DAT SUPPORTS **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** FUNCSHUN. 2 MOST POPULAR DAEMONS, `systemd` AS WELL AS `elogind`, R CONFIRMD 2 SUPPORT DAT. U CAN USE COMMANDZ SUCH AS `systemd-inhibit --list` OR `elogind-inhibit --list` 4 CONFIRMASHUN WHETHR ASF IZ PROPERLY HOLDIN TEH INHIBIT LOCK AFTR STARTIN. Vast majority of desktop environments (such as Gnome or KDE) should work out of the box, as they already depend on this functionality for their own needs - other DEs may require installation of `dbus`, if for some reason it's not on your machine yet.
+ON LINUX, ULL NED PROPERLY WERKIN **[DBUS](https://en.wikipedia.org/wiki/D-Bus)** WIF LOGIN DAEMON DAT SUPPORTS **[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** FUNCSHUN. 2 MOST POPULAR DAEMONS, `systemd` AS WELL AS `elogind`, R CONFIRMD 2 SUPPORT DAT. U CAN USE COMMANDZ SUCH AS `systemd-inhibit --list` OR `elogind-inhibit --list` 4 CONFIRMASHUN WHETHR ASF IZ PROPERLY HOLDIN TEH INHIBIT LOCK AFTR STARTIN. VAST MAJORITY OV DESKTOP ENVIRONMENTS (SUCH AS GNOME OR KDE) SHUD WERK OUT OV TEH BOX, AS THEY ALREADY DEPEND ON DIS FUNCSHUNALITY 4 THEIR OWN NEEDZ - OTHR DEZ CUD REQUIRE INSTALLASHUN OV `dbus`, IF 4 SUM REASON IZ NOT ON UR MACHINE YET.
 
 NO SPESHUL REQUIREMENTS ON WINDOWS, IT SHUD WERK OUT OV TEH BOX.
