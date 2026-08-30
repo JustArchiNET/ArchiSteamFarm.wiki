@@ -1,112 +1,112 @@
-# Dviejų lygių autentifikavimas
+# Dviejų veiksnių autentifikavimas
 
-Steam includes two-factor authentication system that requires extra details for various account-related activity. Daugiau apie tai skaitykite **[ čia ](https://help.steampowered.com/faqs/view/2E6E-A02C-5581-8904)** ir **[ čia ](https://help.steampowered.com/faqs/view/34A1-EA3F-83ED-54AB)**. Šiame puslapyje skaitoma, kad 2FA sistema ir su ja sujungtas mūsų sprendimas vadinamas ASF 2FA.
+Steam turi dviejų faktorių autentifikavimo sistemą, kuri reikalauja papildomos informacijos įvairioms su paskyra susijusioms veikloms. Plačiau apie tai skaitykite **[čia](https://help.steampowered.com/faqs/view/2E6E-A02C-5581-8904)** ir **[čia](https://help.steampowered.com/faqs/view/34A1-EA3F-83ED-54AB)**. Šiame puslapyje aptariama 2FA sistema bei mūsų sprendimas, kuris su ja integruojasi, vadinamas ASF 2FA.
 
 ---
 
 # ASF logika
 
-Regardless if you use ASF 2FA or not, ASF includes proper logic and is fully aware of accounts protected by 2FA on Steam. Ji paprašys pateikti reikiamą informaciją, kai jos reikės (pvz., registruojantis). While you can manually provide that information, certain ASF functionalities (such as `MatchActively`) require ASF 2FA to be operative on your bot account, which can automatically respond to 2FA prompts, automatically, whenever required by ASF.
+Nesvarbu, ar naudojate ASF 2FA, ar ne, ASF apima tinkamą logiką ir yra visiškai informuotas apie paskyras, apsaugotas 2FA Steam. Kai reikės, jis paprašys jūsų reikiamos informacijos (pvz., jungiantis). Nors šią informaciją galite pateikti rankiniu būdu, tam tikroms ASF funkcijoms (pvz., `MatchActively`) reikia, kad jūsų roboto paskyroje veiktų ASF 2FA, kuri gali automatiškai reaguoti į 2FA raginimus, automatiškai, kai to reikalauja ASF.
 
 ---
 
 # ASF 2FA
 
-ASF 2FA yra įtaisytasis modulis, atsakingas už 2FA funkcijų teikimą ASF procesui, pvz., atpažinimo ženklų generavimą ir patvirtinimų priėmimą. It can work either in standalone mode, or by duplicating your existing authenticator details (so that you can use your current authenticator and ASF 2FA at the same time).
+ASF 2FA yra įdiegtas modulis, atsakingas už 2FA funkcijų teikimą ASF procesui, pvz., žetonų generavimą ir patvirtinimų priėmimą. Jis gali veikti tiek savarankiškai, tiek dubliuojant esamus autentifikavimo duomenis (taip, kad galėtumėte naudoti esamą autentifikatorių ir ASF 2FA tuo pačiu metu).
 
-Galite patikrinti, ar jūsų boto paskyra jau naudoja ASF 2FA, vykdydami `2fa`**[ komandas ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Without setting up ASF 2FA, all standard `2fa` commands will be non-operative, which means that your bot is unavailable for advanced ASF features that require the module to be operative.
+Galite patikrinti, ar jūsų boto paskyra jau naudoja ASF 2FA, vykdydami `2fa` **[komandas](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**. Nenustatę ASF 2FA, visos standartinės `2fa` komandos bus neveiklios, o tai reiškia, kad jūsų robotas negalės naudotis pažangiomis ASF funkcijomis, kurioms reikia, kad modulis būtų veikiantis.
 
 ---
 
 # Rekomendacijos
 
-Yra daug būdų, kaip nustatyti ASF 2FA, čia pateikiame rekomendacijas, pagrįstas jūsų dabartine padėtimi:
+Yra daug būdų, kaip padaryti, kad ASF 2FA veiktų, čia pateikiame savo rekomendacijas, pagrįstas jūsų dabartine situacija:
 
-- If you're already using unofficial third-party app that allows you to extract 2FA details with ease, just **[import](#import)** those to ASF.
-- Jei naudojate oficialią programą ir jūs neprieštaraujate iš naujo nustatyti 2FA kredencialus, geriausia išjungti 2FA, tada **[ sukurti ](#creation)** naujus 2FA kredencialus naudojant **[ jungtinį autentifikatorių ](#joint-authenticator)**, kuris leis naudoti oficialią programą ir ASF 2FA. This method **doesn't require root**, jailbreaking or any advanced knowledge, barely following instructions written here, and is arguably superior for this scenario.
-- Jei naudojate oficialią programėlę ir nenorite iš naujo sukurti 2FA kredencialų, pasirinkimai yra labai riboti, dažniausiai jums reikia gauti aukščiausias teises sistemoje ir atlikti papildomus žingsius kad **[importuoti](#import)** informaciją, net ir tuo atveju tai gali būti neįmanoma.
-- If you're not using 2FA yet and don't care, we recommend you to use ASF 2FA with **[standalone authenticator](#standalone-authenticator)** or **[joint authenticator](#joint-authenticator)** with official app (same as above).
+- Jei jau naudojate neoficialią trečiosios šalies programą, kuri leidžia lengvai išgauti 2FA duomenis, tiesiog **[importuokite](#import)** juos į ASF.
+- Jei naudojate oficialią programėlę ir jums nesvarbu atstatyti 2FA kredencialus, geriausias būdas yra išjungti 2FA, tada **[sukurti](#creation)** naujus 2FA kredencialus naudojant **[bendrą autentifikatorių](#joint-authenticator)**, kuris leis jums naudoti oficialią programėlę ir ASF 2FA. Šis metodas **nereikalauja root** teisių, jailbreak'o ar kokių nors pažengusių žinių, vos sekant čia parašytas instrukcijas, ir yra pranašesnis šiam scenarijui.
+- Jei naudojate oficialią programėlę ir nenorite iš naujo sukurti savo 2FA kredencialų, jūsų galimybės yra labai ribotos, paprastai jums reikės root ir papildomo krapštymo, kad **[importuotumėte](#import)** tuos duomenis, ir net su tuo tai gali būti neįmanoma.
+- Jei dar nenaudojate 2FA ir jums nerūpi, rekomenduojame naudoti ASF 2FA su **[atskira autentifikavimo priemone](#standalone-authenticator)** arba **[bendra autentifikavimo priemone](#joint-authenticator)** su oficialia programėle (taip pat kaip ir aukščiau).
 
-Toliau aptarsime visas galimas galimybes ir mums žinomus metodus.
+Žemiau aptarsime visas įmanomas opcijas ir mums žinomus metodus.
 
 ---
 
 ## Sukūrimas
 
-ASF comes with an official `MobileAuthenticator` **[plugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** that further extends ASF 2FA, allowing you to link a completely new 2FA authenticator. This can be useful in case you're unable or unwilling to use other tools and do not mind ASF 2FA becoming your main (and maybe only) authenticator. Creation process is also used in joint-authenticator method, naturally in this scenario your authenticator can co-exist in two places at once - both will generate the same codes and both will be able to confirm the same confirmations.
+ASF ateina su oficialiu `MobileAuthenticator` **[įskiepiu](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)** kuris dar labiau praplečia ASF 2FA, leisdamas susieti visiškai naują 2FA autentifikatorių. Tai gali būti naudinga, jei negalite arba nenorite naudoti kitų įrankių ir neprieštaraujate, kad ASF 2FA taptų jūsų pagrindiniu (ir galbūt vieninteliu) autentifikatoriumi. Kūrimo procesas taip pat naudojamas bendrame autentifikavimo metode, natūralu, kad šiuo atveju jūsų autentifikatorius gali egzistuoti dviejose vietose vienu metu - abu generuos tuos pačius kodus ir abu galės patvirtinti tuos pačius patvirtinimus.
 
-### Common steps for both scenarios
+### Abiem atvejais taikomi bendri veiksmai
 
-No matter if you plan to use ASF as the standalone or joint authenticator, you need to do those initialization steps:
+Nesvarbu, ar planuojate naudoti ASF kaip atskirą ar bendrą autentifikatorių, turite atlikti šiuos inicijavimo veiksmus:
 
-1. Create an ASF bot for the target account, start it, and log in, which you probably already did.
-2. Assign a working and operational phone number to the account **[here](https://store.steampowered.com/phone/manage)** to be used by the bot. This will allow you to receive SMS code and allow recovery if needed. This step is not mandatory in all scenarios, however, we recommend it unless you know what you're doing.
-3. Ensure you're not using 2FA yet for your account, if you do, disable it first. This **will** put your account on temporary trade-hold, there is no way around it, only **[import](#import)** process can skip it.
-4. Execute the `2fainit [Bot]` command, replacing `[Bot]` with your bot's name.
+1. Sukurkite ASF botą tikslinei paskyrai, paleiskite jį ir prisijunkite, ką tikriausiai jau padarėte.
+2. **[Čia](https://store.steampowered.com/phone/manage)** paskyrai priskirkite darbinį ir veikiantį telefono numerį, kurį naudos botas. Tai leis jums gauti SMS kodą ir leis atkurti, jei reikia. Šis žingsnis nėra privalomas visuose scenarijuose, tačiau mes rekomenduojame jį, nebent žinote, ką darote.
+3. Įsitikinkite, kad nenaudojate 2FA savo paskyroje, jei taip, pirmiausia išjunkite ją. Tai **sulaikys** jūsų sąskaitą laikinam prekybos sulaikymui, nėra jokio būdo to išvengti, tik **[importo](#import)** procesas gali tai apeiti.
+4. Vykdykite `2fainit [Bot]` komandą, pakeisdami `[Bot]` savo roboto pavadinimu.
 
-Assuming you got a successful reply, the following two things have happened:
+Jei atsakymas buvo sėkmingas, įvyko du dalykai:
 
-- A new `<Bot>.maFile.PENDING` file was generated by ASF in your `config` directory.
-- SMS was sent from Steam to the phone number you have assigned for the account above. If you didn't set a phone number, then an email was sent instead to the account e-mail address.
+- Naujas `<Bot>.maFile.PENDING` failas buvo sugeneruotas ASF jūsų `konfigūracijos` kataloge.
+- SMS žinutė buvo išsiųsta iš Steam į telefono numerį, kurį priskyrėte aukščiau nurodytai paskyrai. Jei nenustatėte telefono numerio, vietoj to buvo išsiųstas el. laiškas į paskyros el. pašto adresą.
 
-The authenticator details are not operational yet, however, you can review the generated file if you'd like to. If you want to be double safe, you can, for example, already write down the revocation code. The next steps will depend on your selected scenario.
+Autentifikavimo priemonės duomenys dar neveikia, tačiau, jei norite, galite peržiūrėti sugeneruotą failą. Jei norite būti dvigubai saugūs, galite, pavyzdžiui, jau dabar užsirašyti atšaukimo kodą. Kiti veiksmai priklausys nuo jūsų pasirinkto scenarijaus.
 
-### Standalone authenticator
+### Autentifikatorius, veikiantis atskirai
 
-If you want to use ASF as your main (or even only) authenticator, now you need to do the final finalization step:
+Jei norite naudoti ASF kaip pagrindinį (ar net vienintelį) autentifikatorių, dabar reikia atlikti galutinį užbaigimo žingsnį:
 
-5. Execute the `2fafinalize [Bot] <ActivationCode>` command, replacing `[Bot]` with your bot's name and `<ActivationCode>` with the code you've received through SMS or e-mail in the previous step.
+5. Vykdykite `2fafinalize [Bot] <ActivationCode>` komandą, pakeisdami `[Bot]` savo roboto pavadinimu ir `<ActivationCode>` kodu, kurį gavote SMS arba el. paštu ankstesniame žingsnyje.
 
-### Joint authenticator
+### Bendras autentifikatorius
 
-If you want to have the same authenticator in both ASF and the official Steam mobile app, now you need to do the next, more tricky steps:
+Jei norite turėti tą patį autentifikatorių tiek ASF, tiek oficialioje Steam mobiliojoje programėlėje, dabar reikia atlikti sekančius, kiek sudėtingesnius žingsnius:
 
-5. **Ignore** the SMS or e-mail code that you've received in the previous step.
-6. Install the Steam mobile app if it's not installed yet, and open it. Navigate to the Steam Guard tab and add a new authenticator by following the app's instructions.
-7. After your authenticator in the mobile app is added and working, return to ASF. Now, instead of finalization, we only need to inform ASF that mobile app already activated our previously-generated details:
- - Wait until the next 2FA code is shown in the Steam mobile app, and use the command `2fafinalized [Bot] <2FACodeFromApp>` replacing `[Bot]` with your bot's name and `<2FACodeFromApp>` with the code you currently see in the Steam mobile app - the same one you'd use for logging in to Steam (**NOT** the one you've already used for activation). If the code generated by ASF and the code you provided are equal, ASF will assume that an authenticator was added correctly and proceed with importing your newly created authenticator.
- - We strongly recommend to do the above in order to ensure that your credentials are valid. However, if you don't want to (or can't) check if codes are the same and you know what you're doing, you can instead use the command `2fafinalizedforce [Bot]`, replacing `[Bot]` with your bot's name. ASF will assume that the authenticator was added correctly and proceed with importing your newly created authenticator. Be aware that in this mode ASF is unable to verify if the codes match, which means that you can potentially import invalid (not activated) credentials.
+5. **Ignoruokite** SMS arba el. paštu gautą kodą, kurį gavote ankstesniame žingsnyje.
+6. Įdiekite Steam mobiliąją programėlę, jei ji dar neįdiegta, ir atidarykite ją. Eikite į „Steam Guard“ skirtuką ir pridėkite naują autentifikatorių, vadovaudamiesi programos instrukcijomis.
+7. Kai autentifikavimo priemonė mobiliojoje programėlėje bus pridėta ir veiks, grįžkite į ASF. Dabar, vietoj finalization, mums tereikia informuoti ASF, kad mobilioji programėlė jau aktyvavo mūsų anksčiau sugeneruotus duomenis:
+ - Palaukite, kol kitas 2FA kodas bus rodomas Steam mobiliojoje programėlėje, ir naudokite komandą `2fafinalized [Bot] <2FACodeFromApp>` pakeisdami `[Bot]` savo boto vardu ir `<2FACodeFromApp>` kodu, kurį šiuo metu matote Steam mobiliojoje programėlėje - tas pats, kurį naudotumėte prisijungdami prie Steam (**NE** tas, kurį jau naudojote aktyvavimui). Jei ASF sugeneruotas kodas ir jūsų pateiktas kodas sutampa, ASF laikys, kad autentifikatorius buvo pridėtas teisingai, ir tęs naujai sukurto autentifikatoriaus importavimą.
+ - Primygtinai rekomenduojame atlikti aukščiau nurodytus veiksmus, kad užtikrintumėte savo kredencialų galiojimą. Tačiau, jei nenorite (ar negalite) patikrinti, ar kodai yra vienodi ir žinote, ką darote, galite vietoj to naudoti komandą `2fafinalizedforce [Bot]` pakeisdami `[Bot]` savo boto vardu. ASF manys, kad autentifikatorius buvo pridėtas teisingai, ir tęs naujai sukurto autentifikatoriaus importavimą. Atkreipkite dėmesį, kad šiuo režimu ASF negali patikrinti, ar kodai sutampa, o tai reiškia, kad galite importuoti negaliojančius (neaktyvuotus) kredencialus.
 
-### After finalization
+### Po galutinio patvirtinimo
 
-Assuming everything worked properly, the previously generated `<Bot>.maFile.PENDING` file was renamed to `<Bot>.maFile.NEW`. This indicates that your 2FA credentials are now valid and active. We recommend that you move that file outside of `config` directory and **store it in a secure location**. In addition to that, if you've decided to use standalone authenticator, then we recommend you to open the file in your editor of choice and write down the `revocation_code`, which will allow you to, as the name implies, revoke the authenticator in case you lose it. In joint-authenticator method, you should've already done that in Steam mobile app, but feel free to do the same in case you need to.
+Darant prielaidą, kad viskas veikė tinkamai, anksčiau sugeneruotas `<Bot>.maFile.PENDING` failas buvo pervadintas į `<Bot>.maFile.NEW`. Tai rodo, kad jūsų 2FA kredencialai dabar galioja ir yra aktyvūs. Rekomenduojame perkelti šį failą iš `konfigūracijos` katalogo ir **saugoti jį saugioje vietoje**. Be to, jei nusprendėte naudoti atskirą autentifikatorių, rekomenduojame atidaryti failą pasirinktame redaktoriuje ir užrašyti `revocation_code`, kuris leis jums, kaip rodo pavadinimas, panaikinti autentifikatorių, jei jį prarasite. Naudojant bendrą autentifikavimo metodą, tai jau turėjote padaryti Steam mobiliojoje programėlėje, tačiau galite tai padaryti ir čia, jei to reikia.
 
-In regards to technical details, the generated `maFile` includes all details that we've received from the Steam server during linking the authenticator, and in addition to that, the `device_id` field, which may be needed for other (third-party) authenticators, if you ever decide to import that `maFile` into them.
+Kalbant apie technines detales, sugeneruotas `maFailas` apima visas detales, kurias gavome iš Steam serverio autentifikatoriaus susiejimo metu, ir be to, `device_id` laukelį, kuris gali būti reikalingas kitiems (trečiųjų šalių) autentifikatoriams, jei kada nors nuspręsite importuoti tą `maFailą` į juos.
 
-ASF automatically imports your authenticator once the procedure is done, and therefore `2fa` and other related commands should now be operational for the bot account you linked the authenticator to. We recommend you to verify that.
+ASF automatiškai importuoja jūsų autentifikatorių, kai tik procedūra bus baigta, todėl `2fa` ir kitos susijusios komandos dabar turėtų veikti boto paskyroje, prie kurios susiejote autentifikatorių. Rekomenduojame tai patikrinti.
 
 ---
 
-## Įkėlimas
+## Importavimas
 
-Import process requires already linked and operational authenticator that is supported by ASF. We have instructions for a few different official and unofficial sources of 2FA, on top of manual method which allows you to provide required credentials yourself. Please note that those instructions should be used **only** if you're already using given solution - since process here involves third-party apps and tools, **we do not recommend using them**, and we're mentioning it exclusively for people that already decided to use them and would like to import generated details into ASF 2FA.
+Importo procesui reikalingas jau susietas ir veikiantis autentifikatorius, kurį palaiko ASF. Mes turime instrukcijas keliems skirtingiems oficialiems ir neoficialiems 2FA šaltiniams, be to, yra ir rankinis metodas, kuris leidžia jums patiems pateikti reikiamus duomenis. Atkreipkite dėmesį, kad šios instrukcijos turėtų būti naudojamos **tik** jei jau naudojate duotą sprendimą - kadangi procesas čia apima trečiųjų šalių programėles ir įrankius, **mes nerekomenduojame jų** naudoti, ir minime tai išskirtinai žmonėms, kurie jau nusprendė juos naudoti ir norėtų importuoti sugeneruotus duomenis į ASF 2FA.
 
-In general, import process involves dropping `maFile` in appropriate format to ASF's `config` directory, upon which ASF will pick up that file and automatically remove it for security reasons.
+Apskritai, importavimo procesas apima `maFile` numetimą į atitinkamą ASF `konfigūracijos` katalogą, po kurio ASF paims tą failą ir automatiškai pašalins jį saugumo sumetimais.
 
-All following guides require from you to already have **working and operational** authenticator being used with given tool/application. ASF 2FA will not operate properly if you import invalid data, therefore make sure that your authenticator works properly before attempting to import it. This does include testing and verifying that following authenticator functions work properly:
-- You can generate tokens and those tokens are accepted by Steam network (you can log in with them)
-- You can fetch confirmations, and they are arriving on your mobile authenticator
-- You can react to those confirmations, and they're properly recognized by Steam network as confirmed/rejected
+Visiems sekantiems gidams reikia, kad jau turėtumėte **veikiantį ir operatyvų** autentifikatorių, kuris naudojamas su duotu įrankiu/programėle. Jei importuosite netinkamus duomenis, ASF 2FA neveiks tinkamai, todėl prieš bandydami importuoti įsitikinkite, kad jūsų autentifikatorius veikia tinkamai. Tai apima bandymus ir patikrinimą, ar tinkamai veikia šios autentifikavimo priemonės funkcijos:
+- Galite generuoti žetonus ir tuos žetonus priima Steam tinklas (galite su jais prisijungti)
+- Galite gauti patvirtinimus, ir jie atkeliauja į jūsų mobilųjį autentifikatorių
+- Galite reaguoti į tuos patvirtinimus, ir jie yra tinkamai pripažįstami Steam tinklo kaip patvirtinti/atmesti
 
-Ensure that your authenticator works by checking if above actions work - if they don't, then they won't work in ASF either.
+Užtikrinkite, kad jūsų autentifikatorius veikia, patikrindami, ar aukščiau išvardinti veiksmai veikia - jei neveikia, tai neveiks ir ASF.
 
 ### Android telefonas
 
-In general for importing authenticator from your Android phone you will need **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** access. The below instructions require from you fairly decent knowledge in Android modding world, we're definitely not going to explain every step here, visit **[XDA](https://xdaforums.com)** and other resources for additional information/help with below.
+Apskritai autentifikavimo priemonės importavimui iš jūsų Android telefono jums reikės **[root](https://en.wikipedia.org/wiki/Rooting_(Android_OS))** prieigos. Žemiau esančios instrukcijos reikalauja iš jūsų pakankamai neblogų žinių Android modifikavimo pasaulyje, tikrai neaiškinsime kiekvieno žingsnio čia, apsilankykite **[XDA](https://xdaforums.com)** ir kituose resursuose dėl papildomos informacijos/pagalbos su žemiau esančiais dalykais.
 
-**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
+**Iki šiol nėra žinomo, patvirtinto išgavimo metodo, kuris veiktų. Visgi galite pabandyti atlikti žemiau nurodytus žingsnius, pvz. su pasenusia programėlės versija, tačiau negarantuojame, kad ji veiks tinkamai. Vietoj to naudokite bendrą autentifikavimo metodą.**
 
 <details>
-  <summary>Archival instructions</summary>
+  <summary>Archyvavimo instrukcijos</summary>
 
-Assuming you have official **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** working and operational (below requires rooting your device):
+Darant prielaidą, kad turite oficialią **[Steam app](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)** veikiančią ir veikiančią (toliau reikia įsišaknyti savo įrenginį):
 
-- Install **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** and enable Zygisk in the settings.
-- Install **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (for Zygisk) and ensure it works.
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, steam guard details should now be available for copying to clipboard.
+- Įdiekite **[Magisk](https://topjohnwu.github.io/Magisk/install.html)** ir nustatymuose įjunkite Zygisk.
+- Įdiekite **[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)** (Zygisk) ir įsitikinkite, kad jis veikia.
+- Įdiekite **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** arba **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed modulį ir įgalinkite jį LSPosed nustatymuose.
+- Priverstinai uždarykite Steam applikaciją, tada atidarykite ją, steam guard informacija dabar turėtų būti prieinamos kopijavimui į clipboard.
 
-Now that you've successfully extracted required details, disable the module to prevent the auto-copy each time, then copy value of `shared_secret` and `identity_secret` of the account that you intend to add to ASF 2FA, into a new text file with below structure:
+Dabar, kai sėkmingai ištraukėte reikiamą informaciją, išjunkite modulį, kad kiekvieną kartą nebūtų automatiškai kopijuojama, tada nukopijuokite `shared_secret` ir `identity_secret` vertę paskyros, kurią ketinate pridėti prie ASF 2FA, į naują teksto failą su žemiau esančia struktūra:
 
 ```json
 {
@@ -115,31 +115,31 @@ Now that you've successfully extracted required details, disable the module to p
 }
 ```
 
-Replace each `STRING` value with appropriate private key from extracted details. Once you do that, rename the file to `BotName.maFile`, where `BotName` is the name of your bot you're adding ASF 2FA to, and put it in ASF's `config` directory if you haven't yet.
+Kiekvieną `STRING` reikšmę pakeiskite atitinkamu privačiu raktu iš išgautų duomenų. Kai tai padarysite, pervadinkite failą į `BotName.maFile` kur `BotName` yra jūsų boto, kuriam pridedate ASF 2FA, pavadinimas ir įdėkite jį į ASF `config` katalogą, jei to dar nepadarėte.
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Paleiskite ASF, kuris turėtų pastebėti jūsų bylą ir ją importuoti. Darant prielaidą, kad importavote teisingą failą su galiojančiais slaptais raktais, viskas turėtų veikti tinkamai, ką galite patikrinti naudodami `2fa` komandas. Jei padarėte klaidą, visada galite pašalinti `Bot.db` ir pradėti iš naujo, jei reikia.
 
 </details>
 
 ### SteamDesktopAuthenticator
 
-If you have your authenticator running in SDA already, you should notice that there is `steamID.maFile` file available in `maFiles` folder. Make sure that `maFile` is in unencrypted form, as ASF can't decrypt SDA files - unencrypted file content should start with `{` and end with `}` character. If needed, you can remove the encryption from SDA settings first, and enable it again when you're done. Once the file is in unencrypted form, copy it to `config` directory of ASF.
+Jei jau naudojate autentifikatorių SDA, turėtumėte pastebėti, kad yra`steamID.maFile`failas prieinamas`maFiles`aplankas. Įsitikinkite, kad `maFile` yra nešifruotoje formoje, nes ASF negali iššifruoti SDA failų - nešifruoto failo turinys turėtų prasidėti `{` ir baigtis `}` simboliu. Jei reikia, galite pašalinti šifravimą iš SDA nustatymų pirmiausia, ir įjungti jį dar kartą, kai baigsite. Kai failas yra ne užšifruotas, nukopijuokite jį į `config` katalogą ASF.
 
-You can now rename `steamID.maFile` to `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. Alternatively you can leave it as it is, ASF will then pick it automatically after logging in. Renaming the file helps ASF by making it possible to use ASF 2FA before logging in, if you don't do that, then the file can be picked only after ASF successfully logs in (as ASF doesn't know `steamID` of your account before in fact logging in).
+Dabar galite pervadinti `steamID.maFile` į `BotName.maFile` ASF konfigūracijos kataloge, kur `BotName` yra jūsų boto, kuriam pridedate ASF 2FA, pavadinimas. Arba galite palikti taip, kaip yra, tada ASF jį automatiškai paims prisijungus. Failo pervadinimas padeda ASF, nes leidžia naudoti ASF 2FA prieš prisijungimą, jei to nepadarote, tada failą galima paimti tik po to, kai ASF sėkmingai prisijungia (nes ASF nežino jūsų paskyros `steamID` prieš faktiškai prisijungdamas).
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Paleiskite ASF, kuris turėtų pastebėti jūsų bylą ir ją importuoti. Darant prielaidą, kad importavote teisingą failą su galiojančiais slaptažodžiais, viskas turėtų veikti tinkamai, ką galite patikrinti naudodami `2fa` komandas. Jei padarėte klaidą, visada galite pašalinti `Bot.db` ir pradėti iš naujo, jei reikia.
 
 ### WinAuth
 
-Firstly create new empty `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. If you provide incorrect name, it won't be picked by ASF.
+Pirmiausia sukurkite naują tuščią `BotName.maFile` failą ASF konfigūracijos kataloge, kur `BotName` yra jūsų boto, kuriam pridedate ASF 2FA, pavadinimas. Jei nurodysite neteisingą vardą, jo neatpažins ASF.
 
-Now launch WinAuth as usual. Right click on Steam icon and select "Show SteamGuard and Recovery Code". Then check "Allow copy". You should notice familiar to you JSON structure on the bottom of the window, starting with `{`. Copy whole text into a `BotName.maFile` file created by you in previous step.
+Dabar paleiskite WinAuth kaip įprasta. Dešiniuoju pelės mygtuku spustelėkite "Steam" piktogramą ir pasirinkite "Rodyti "SteamGuard" ir atkūrimo kodą". Tada pažymėkite "Leisti kopijuoti". Turėtumėte pastebėti jums pažįstamą JSON struktūrą lango apačioje, prasidedančią `{`. Nukopijuokite visą tekstą į `BotName.maFile` failą, kurį sukūrėte ankstesniame žingsnyje.
 
-Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
+Paleiskite ASF, kuris turėtų pastebėti jūsų bylą ir ją importuoti. Darant prielaidą, kad importavote teisingą failą su galiojančiais slaptažodžiais, viskas turėtų veikti tinkamai, ką galite patikrinti naudodami `2fa` komandas. Jei padarėte klaidą, visada galite pašalinti `Bot.db` ir pradėti iš naujo, jei reikia.
 
-### Manual
+### Rankinis būdas
 
-If you're advanced user, you can also generate maFile manually. This can be used in case you'd want to import authenticator from other sources than the ones we've described above. It should have a **[valid JSON structure](https://jsonlint.com)** of:
+Jei esate pažengęs vartotojas, taip pat galite generuoti maFile rankiniu būdu. Tai gali būti naudojama, jei norėtumėte importuoti autentifikatorių iš kitų šaltinių nei tie, kuriuos aprašėme aukščiau. Ji turėtų turėti **[galiojančią JSON struktūrą](https://jsonlint.com)** tokią:
 
 ```json
 {
@@ -148,38 +148,38 @@ If you're advanced user, you can also generate maFile manually. This can be used
 }
 ```
 
-Standard authenticator data has more fields - they're entirely ignored by ASF during import, as they're not needed. You don't need to remove them - ASF only requires valid JSON with 2 mandatory fields described above, and will ignore additional fields (if any). Of course, you need to replace `STRING` placeholder in the example above with valid values for your account. Each `STRING` should be base64-encoded representation of bytes the appropriate private key is made of.
+Standartiniai autentifikatoriaus duomenys turi daugiau laukų - jie visiškai ignoruojami ASF importo metu, nes nėra reikalingi. Jums nereikia jų pašalinti - ASF reikalauja tik galiojančio JSON su 2 privalomais laukais, aprašytais aukščiau, ir ignoruos papildomus laukus (jei tokių yra). Žinoma, aukščiau pateiktame pavyzdyje `STRING` vietos rezervavimo ženklą reikia pakeisti galiojančiomis jūsų paskyros reikšmėmis. Kiekviena `STRING` reikšmė turi būti base64 užkoduotas atitinkamo privataus rakto baitų atvaizdavimas.
 
 ---
 
 ## D.U.K
 
-### How is ASF making use of 2FA module?
+### Kaip ASF naudoja 2FA modulį?
 
-If ASF 2FA is available, ASF will use it for automatic confirmation of trades that are being sent/accepted by ASF. It will also be capable of automatically generating 2FA tokens on as-needed basis, for example in order to log in. In addition to that, having ASF 2FA also enables `2fa` commands for you to use.
+Jei yra galimybė naudoti ASF 2FA, ASF ją naudos automatiniam sandorių, kuriuos siunčia/priima ASF, patvirtinimui. Ji taip pat galės automatiškai generuoti 2FA žetonus pagal poreikį, pavyzdžiui, norint prisijungti. Be to, turint ASF 2FA taip pat įgalinamos `2fa` komandos, kurias galite naudoti.
 
-### How can I obtain 2FA token?
+### Kaip gauti 2FA žetoną?
 
-You will need 2FA token to access 2FA-protected account, that includes every account with ASF 2FA as well. If you've decided to use standalone authenticator, then you should use `2fa <BotNames>` command to generate temporary token for given bot instances. In all other scenarios, we recommend to use original authenticator that you've used, although you can use the command as well if it's more convenient to you.
+Jums reikės 2FA žetono, kad galėtumėte pasiekti 2FA apsaugotą paskyrą, tai apima ir visas paskyras su ASF 2FA. Jei nusprendėte naudoti atskirą autentifikatorių, tuomet turėtumėte naudoti `2fa <BotNames>` komandą, kad sugeneruotumėte laikinąjį žetoną nurodytiems botų egzemplioriams. Visais kitais atvejais rekomenduojame naudoti originalų autentifikatorių, kurį naudojote, nors galite naudoti ir komandą, jei jums tai patogiau.
 
-### Can I use my original authenticator after importing it as ASF 2FA?
+### Ar galiu naudoti savo originalų autentifikatorių po to, kai jį importavau kaip ASF 2FA?
 
-Yes, your original authenticator remains functional and you can use it together with using ASF 2FA. Keep in mind however that if you invalidate it through any method, then linked ASF 2FA credentials will also no longer be valid.
+Taip, jūsų originalus autentifikatorius išlieka funkcionalus ir galite jį naudoti kartu su ASF 2FA naudojimu. Tačiau atminkite, kad jei jį panaikinsite bet kokiu būdu, susieti ASF 2FA kredencialai taip pat nebebus galiojantys.
 
 ### Kaip pašalinti ASF 2FA?
 
-Simply stop ASF and remove associated `BotName.db` of the bot with linked ASF 2FA you want to remove. This option will remove associated imported 2FA with ASF, but will NOT invalidate (unlink) your authenticator. If you instead want to invalidate your authenticator, apart from removing it from ASF (firstly), you should unlink it in original authenticator of your choice. If you can't do that for some reason, for example because you're using ASF 2FA in standalone mode, then use revocation code that you've received during setup, on the Steam website. It's not possible to invalidate your authenticator through ASF.
+Tiesiog sustabdykite ASF ir pašalinkite susijusį `BotName.db` boto su susietu ASF 2FA, kurį norite pašalinti. Pasirinkus šią parinktį bus pašalintas su ASF susijęs importuotas 2FA, tačiau JŪSŲ autentifikavimo priemonė NEBUS negaliojanti (nebus susieta). Jei vietoj to norite anuliuoti savo autentifikavimo priemonę, be to, kad pašalintumėte ją iš ASF (pirmiausia), turėtumėte ją atsieti originaliame autentifikatoriuje savo nuožiūra. Jei dėl kažkokių priežasčių to padaryti negalite, pavyzdžiui, naudojate ASF 2FA atskirame režime, tuomet naudokite atšaukimo kodą, kurį gavote nustatymo metu, Steam svetainėje. Negalima anuliuoti jūsų autentifikatoriaus per ASF.
 
-### I linked authenticator in third-party app, then imported to ASF. Can I now link it again on my phone?
+### Susiejau autentifikatorių su trečiųjų šalių programėle, tada importavau į ASF. Ar dabar galiu vėl susieti su savo telefonu?
 
-**No**. Doing so will invalidate the previously imported credentials and your ASF 2FA will stop functioning (by generating codes no longer being accepted by Steam). Firstly decide where you want to have your original or third-party authenticator located, then import it as ASF 2FA.
+**Ne**. Tai padarę, panaikinsite anksčiau importuotus kredencialus ir jūsų ASF 2FA nustos veikti (generuojami kodai nebebus priimami Steam). Pirmiausia nuspręskite, kur norite turėti savo originalų arba trečiosios šalies autentifikatorių, tada importuokite jį kaip ASF 2FA.
 
-### I'm using joint authenticator, can I move my app to another phone?
+### Naudoju bendrą autentifikatorių, ar galiu perkelti savo programėlę į kitą telefoną?
 
-**No**. What steam states as "moving" or "transfering" authenticator, is actually equal to invalidating the old one and assigning a new one, in one step. This allows you to skip e.g. some excessive cooldown compared to doing those two steps independently, however, as far as ASF is concerned, this actually invalidates the credentials you've previously generated in ASF, making the whole ASF 2FA module non-operative.
+**Ne**. Kas garo būsenoje yra "judantis" arba "perduodantis" autentifikatorius, iš tikrųjų yra lygus senojo panaikinimui ir naujo priskyrimui, vienu žingsniu. Tai leidžia praleisti, pvz., kai kuriuos pernelyg didelius atvėsimus, palyginti su tų dviejų žingsnių atlikimu atskirai, tačiau, kalbant apie ASF, tai iš tikrųjų panaikina jūsų anksčiau sugeneruotus kredencialus ASF, todėl visas ASF 2FA modulis neveikia.
 
-The recommended way is to remove your authenticator entirely on the old phone and use the joint authenticator method again on the new phone. If you've already moved your authenticator, then old ASF 2FA credentials are already invalidated, so the only thing left now is removing your "moved" authenticator, and linking a new one using the joint authenticator method again.
+Rekomenduojamas būdas – visiškai pašalinti autentifikatorių senajame telefone ir vėl naudoti bendrą autentifikavimo būdą naujajame telefone. Jei jau perkėlėte savo autentifikatorių, tuomet seni ASF 2FA prisijungimo duomenys jau nebegalioja, tad dabar beliko tik pašalinti savo "perkeltą" autentifikatorių, ir vėl susieti naują naudojant bendrą autentifikavimo metodą.
 
-### Is using ASF 2FA better than third-party authenticator set to accept all confirmations?
+### Ar naudoti ASF 2FA geriau nei trečiosios šalies autentifikatorių, nustatytą priimti visus patvirtinimus?
 
-**Yes**, in several ways. First and most important one - using ASF 2FA **significantly** increases your security, as ASF 2FA module ensures that ASF will only accept automatically its own confirmations, so even if attacker does request a trade that is harmful, ASF 2FA will **not** accept such trade, as it was not generated by ASF. In addition to security part, using ASF 2FA also brings performance/optimization benefits, as ASF 2FA fetches and accepts confirmations immediately after they're generated, and only then, as opposed to inefficient polling for confirmations each X minutes which is achieved by other solutions. There is no reason to use third-party authenticator over ASF 2FA, if you plan on automating confirmations generated by ASF - that's exactly what ASF 2FA is for, and using it does not conflict with you confirming everything else in authenticator of your choice. We strongly recommend to use ASF 2FA for entire ASF activity.
+**Taip**, keliais būdais. Pirmas ir svarbiausias - naudojant ASF 2FA **žymiai** padidėja jūsų saugumas, nes ASF 2FA modulis užtikrina, kad ASF automatiškai priims tik savo paties patvirtinimus, todėl net jei užpuolikas ir pareikalaus atlikti žalingą sandorį, ASF 2FA tokio sandorio **ne**priims, nes jis nebuvo sugeneruotas ASF. Be saugumo dalies, naudojant ASF 2FA taip pat gaunama našumo/optimizavimo nauda, nes ASF 2FA ištraukia ir priima patvirtinimus iš karto po jų sugeneravimo, ir tik tada, skirtingai nei neefektyvus patvirtinimų tikrinimas kas X minučių, kuris pasiekiamas naudojant kitus sprendimus. Nėra jokios priežasties naudoti trečiųjų šalių autentifikatorių virš ASF 2FA, jei planuojate automatizuoti patvirtinimus, kuriuos generuoja ASF - būtent tam ir skirtas ASF 2FA, o jo naudojimas neprieštarauja tam, kad viską kitą patvirtintumėte savo pasirinkto autentifikatoriaus pagalba. Primygtinai rekomenduojame naudoti ASF 2FA visai ASF veiklai.
