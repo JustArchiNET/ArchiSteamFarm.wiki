@@ -228,7 +228,7 @@ Typ `Guid?` mit dem Standardwert `null`. Diese Variable ermöglicht unseren **[S
 
 Während wir Ihnen empfehlen, GitHub zu verwenden, da es monatliche und einmalige Bezahloptionen bietet, sowie volle Automatisierung ermöglicht und Ihnen sofortigen Zugriff gewährt; unterstützen wir **auch** alle derzeit verfügbaren **[Spendenoptionen](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Weitere Informationen gibt es in **[in diesem Beitrag](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** (für Anweisungen, wie man mit anderen Methoden spenden kann, um eine manuelle Lizenz für einen bestimmten Zeitraum zu erhalten).
 
-Unabhängig von der verwendeten Methode, können Sie als ASF Sponsor Ihre Lizenz **[hier](https://asf.justarchi.net/User/Status)** erwerben. Sie müssen sich bei GitHub anmelden, um Ihre Identität zu bestätigen. Wir fragen nur nach öffentlichen einsehbaren Informationen, also Ihrem Benutzernamen. `LicenseID` besteht aus 32 Hexadezimalzeichen, z. B. `f6a0529813f74d119982eb4fe43a9a24`.
+Unabhängig von der verwendeten Methode, wenn Sie ASF Sponsoren sind, können Sie Ihre Lizenz **[hier](https://asf.justarchi.net/User)** erwerben. Sie müssen sich bei GitHub anmelden, um Ihre Identität zu bestätigen. Wir fragen nur nach öffentlichen einsehbaren Informationen, also Ihrem Benutzernamen. `LicenseID` besteht aus 32 Hexadezimalzeichen, z. B. `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Stellen Sie sicher, dass Sie Ihre `LicenseID` nicht an andere Personen** teilen. Da es auf persönlicher Basis ausgegeben wird, könnte es widerrufen werden, wenn dieses durchgesickert. Wenn Ihnen dies zufällig passiert ist, können Sie eine neue von demselben Ort aus generieren.
 

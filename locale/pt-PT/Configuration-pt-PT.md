@@ -228,7 +228,7 @@ Tipo `byte` com valor padrão de `0`. Esta propriedade define o formato `proprie
 
 Apesar de recomendarmos que você utilize o GitHub, pois ele oferece níveis mensais e únicos, bem como permite a automação completa e permite acesso imediato **também** suporte todas as outras disponíveis atualmente **[opções de doação](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Consulte **[este post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** para obter instruções sobre como doar usando outros métodos a fim de obter uma licença manual válida para determinado período.
 
-Independentemente do método usado, se você for patrocinador do ASF, você pode obter sua licença **[aqui](https://asf.justarchi.net/User/Status)**. Você precisará entrar com o GitHub para confirmar sua identidade, pedimos apenas informações públicas de somente leitura, que é o seu nome de usuário. `LicenseID` é composto por 32 caracteres hexadecimais, como `f6a0529813f74d119982eb4fe43a9a24`.
+Independentemente do método usado, se você for patrocinador do ASF, você pode obter sua licença **[aqui](https://asf.justarchi.net/User)**. Você precisará entrar com o GitHub para confirmar sua identidade, pedimos apenas informações públicas de somente leitura, que é o seu nome de usuário. `LicenseID` é composto por 32 caracteres hexadecimais, como `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Ensure that you do not share your `LicenseID` with other people**. Como é emitido com base pessoal, pode ser revogado se for vazado. Se por acaso isto aconteceu com você acidentalmente, você pode gerar um novo no mesmo lugar.
 

@@ -228,7 +228,7 @@ Tipo `Guid?` com o valor padrão `null`. Essa propriedade permite que nossos **[
 
 Apesar de recomendarmos que você utilize o GitHubuma vez que ele oferece tanto opções mensais quanto únicas, bem como permite uma automação completa e acesso imediato nós **também** aceitamos todas as outras **[opções de doação](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)** atualmente disponíveis. Veja **[esta postagem](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** para instruções de como doar usando outros métodos e conseguir uma licença manual válida por um determinado período.
 
-Independente do método escolhido, se você é um patrocinador do ASF, você pode obter sua licença **[aqui](https://asf.justarchi.net/User/Status)**. Você precisará entrar com o GitHub para confirmar sua identidade, pedimos apenas informações públicas que são somente leitura, que é o seu nome de usuário. `A licença` é composta por 32 caracteres hexadecimais, como `f6a0529813f74d119982eb4fe43a9a24`.
+Independentemente do método usado, se você for patrocinador do ASF, você pode obter sua licença **[aqui](https://asf.justarchi.net/User)**. Você precisará entrar com o GitHub para confirmar sua identidade, pedimos apenas informações públicas que são somente leitura, que é o seu nome de usuário. `A licença` é composta por 32 caracteres hexadecimais, como `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Certifique-se de não compartilhar sua `LicenseID` com outras pessoas**. Como ela é emitida individualmente ela pode ser revogada se for compartilhada. Se por acaso isto aconteceu com você acidentalmente, você pode gerar uma nova no mesmo lugar.
 

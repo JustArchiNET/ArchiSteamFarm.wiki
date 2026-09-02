@@ -228,7 +228,7 @@ Tämän tilan käyttöönotto sallii sinun syöttää vaaditun konsolin muilla t
 
 Vaikka suosittelemme käyttämään GitHub koska se tarjoaa kuukausittain ja kertaluonteisia tasoja, sekä mahdollistaa täyden automaation ja antaa sinulle välittömän käytön, me **** myös tukevat kaikkia muita tällä hetkellä saatavilla olevia **[lahjoitusvaihtoehtoja](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Katso **[tämä viesti](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** ohjeet siitä, miten lahjoittaa käyttämällä muita menetelmiä, jotta manuaalinen lisenssi on voimassa tietyn ajan.
 
-Käytetystä menetelmästä riippumatta, jos olet ASF sponsori, voit saada lisenssin **[tässä](https://asf.justarchi.net/User/Status)**. Sinun täytyy kirjautua sisään GitHubilla vahvistaaksesi henkilöllisyytesi, pyydämme vain vain luettavaa julkista tietoa, joka on käyttäjänimesi. `Lisenssitunnus` on tehty 32 heksadesimaalista, kuten `f6a0529813f74d119982eb4fe43a9a24`.
+Käytetystä menetelmästä riippumatta, jos olet ASF sponsori, voit saada lisenssin **[tässä](https://asf.justarchi.net/User)**. Sinun täytyy kirjautua sisään GitHubilla vahvistaaksesi henkilöllisyytesi, pyydämme vain vain luettavaa julkista tietoa, joka on käyttäjänimesi. `Lisenssitunnus` on tehty 32 heksadesimaalista, kuten `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Varmista, että et jaa `lisenssiä` muiden ihmisten kanssa**. Koska se on annettu henkilökohtaisesti, se voi perua, jos se vuotaa. Jos sattumalta näin sattui sinulle vahingossa, voit luoda uuden saman paikan.
 

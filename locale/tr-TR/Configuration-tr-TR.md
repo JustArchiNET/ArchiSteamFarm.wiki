@@ -228,7 +228,7 @@ Varsayılan değeri `null` olan `Guid?` türü. Bu özellik, **[sponsorlarımız
 
 Aylık ve tek seferlik katmanlar sunması, tam otomasyona izin vermesi ve anında erişim sağlaması nedeniyle GitHub'ı kullanmanızı tavsiye etsek de, mevcut diğer tüm **[bağış seçeneklerini](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)** de **destekliyoruz**. Belirli bir süre için geçerli manuel bir lisans almak amacıyla diğer yöntemleri kullanarak nasıl bağış yapılacağına ilişkin talimatlar için **[bu gönderiye](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** bakın.
 
-Kullanılan yöntemden bağımsız olarak, eğer bir ASF sponsoruysanız lisansınızı **[buradan](https://asf.justarchi.net/User/Status)** alabilirsiniz. Kimliğinizi doğrulamak için GitHub ile oturum açmanız gerekecektir. Yalnızca salt okunur herkese açık bilginiz olan kullanıcı adınızı istiyoruz. `LicenseID`, `f6a0529813f74d119982eb4fe43a9a24` gibi 32 onaltılık karakterden oluşur.
+Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User)**. Kimliğinizi doğrulamak için GitHub ile oturum açmanız gerekecektir. Yalnızca salt okunur herkese açık bilginiz olan kullanıcı adınızı istiyoruz. `LicenseID`, `f6a0529813f74d119982eb4fe43a9a24` gibi 32 onaltılık karakterden oluşur.
 
 **`LicenseID`'nizi başkalarıyla paylaşmadığınızdan emin olun**. Kişisel olarak verildiği için, sızdırılması durumunda iptal edilebilir. Eğer bu durum yanlışlıkla başınıza geldiyse, aynı yerden yeni bir tane oluşturabilirsiniz.
 

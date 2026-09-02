@@ -228,7 +228,7 @@ Włączenie tego trybu pozwoli na dostarczenie wymaganych danych wejściowych ko
 
 While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. See **[this post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** for instructions on how to donate using other methods in order to get a manual license valid for given period.
 
-Niezależnie od zastosowanej metody, jeśli jesteś ASF sponsorem, możesz uzyskać licencję **[tutaj](https://asf.justarchi.net/User/Status)**. Będziesz musiał zalogować się za pomocą GitHub w celu potwierdzenia swojej tożsamości, prosimy tylko o publiczne informacje tylko do odczytu, które są Twoją nazwą użytkownika. `LicenseID` składa się z 32 znaków szesnastkowych, takich jak `f6a0529813f74d119982eb4fe43a9a24`.
+Niezależnie od zastosowanej metody, jeśli jesteś ASF sponsorem, możesz uzyskać licencję **[tutaj](https://asf.justarchi.net/User)**. Będziesz musiał zalogować się za pomocą GitHub w celu potwierdzenia swojej tożsamości, prosimy tylko o publiczne informacje tylko do odczytu, które są Twoją nazwą użytkownika. `LicenseID` składa się z 32 znaków szesnastkowych, takich jak `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Upewnij się, że nie udostępniasz swojego `LicenseID` innym osobom**. Ponieważ jest wydawany na zasadach osobistych, może zostać odwołany w razie jego wycieku. Jeśli z jakiegoś powodu zdarzy się to przypadkowo, możesz wygenerować nowy z tego samego miejsca.
 

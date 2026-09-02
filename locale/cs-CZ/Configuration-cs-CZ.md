@@ -228,7 +228,7 @@ Typ `string` s výchozí hodnotou `null`. Tato vlastnost definuje povinné heslo
 
 Zatímco doporučujeme používat GitHub, protože nabízí měsíční i jednorázové úrovně, stejně jako umožňuje plnou automatizaci a poskytuje vám okamžitý přístup, **také** podporujeme všechny další aktuálně dostupné možnosti daru **[](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Podívejte se na **[tento příspěvek](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** pro pokyny, jak darovat pomocí jiných metod, abyste získali manuální licenci platnou pro dané období.
 
-Bez ohledu na použitou metodu, pokud jste sponzor ASF, můžete získat licenci **[zde](https://asf.justarchi.net/User/Status)**. Budete se muset přihlásit pomocí GitHub pro potvrzení Vaší totožnosti. Žádáme pouze o veřejné informace pouze pro čtení, což je vaše uživatelské jméno. `LicenseID` je vyroben z 32 hexadecimálních znaků, jako je `f6a0529813f74d119982eb4fe43a9a24`.
+Bez ohledu na použitou metodu, pokud jste sponzor ASF, můžete získat licenci **[zde](https://asf.justarchi.net/User)**. Budete se muset přihlásit pomocí GitHub pro potvrzení Vaší totožnosti. Žádáme pouze o veřejné informace pouze pro čtení, což je vaše uživatelské jméno. `LicenseID` je vyroben z 32 hexadecimálních znaků, jako je `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Zajistěte, že nesdílíte `LicenseID` s ostatními lidmi**. Vzhledem k tomu, že je vydán na osobním základě, může být odvolán, pokud unikne. Pokud se vám to náhodou stane, můžete vytvořit nový z téhož místa.
 

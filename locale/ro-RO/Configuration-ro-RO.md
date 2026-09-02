@@ -228,7 +228,7 @@ Activarea acestui mod vă va permite să furnizați intrarea necesară a console
 
 În timp ce vă recomandăm să utilizați GitHub deoarece acesta oferă un nivel lunar și unic, precum și permite automatizarea completă și vă oferă acces imediat, noi **deasemenea** acceptăm toate celelalte opțiuni de donație **[disponibile în prezent](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Vezi **[acest post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** pentru instrucțiuni despre cum să donezi folosind alte metode pentru a obține o licență manuală valabilă pentru o anumită perioadă.
 
-Indiferent de metoda folosită, dacă ești sponsor ASF, poți obține licența **[aici](https://asf.justarchi.net/User/Status)**. Va trebui să te conectezi cu GitHub pentru a-ți confirma identitatea, noi cerem doar informații publice cu citire, care sunt numele tău de utilizator. `LicenseID` este compus din 32 de caractere hexadecimale, cum ar fi `f6a0529813f74d119982eb4fe43a9a24`.
+Indiferent de metoda folosită, dacă ești sponsor ASF, poți obține licența **[aici](https://asf.justarchi.net/User)**. Va trebui să te conectezi cu GitHub pentru a-ți confirma identitatea, noi cerem doar informații publice cu citire, care sunt numele tău de utilizator. `LicenseID` este compus din 32 de caractere hexadecimale, cum ar fi `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Asigurați-vă că nu partajați licența `` cu alte persoane**. Din moment ce este emis pe baze personale, ar putea fi revocat în caz de scurgere. Dacă din întâmplare vi s-a întâmplat acest lucru din greșeală, puteți genera unul nou din același loc.
 

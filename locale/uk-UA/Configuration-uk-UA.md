@@ -228,7 +228,7 @@ ASF includes two blacklists by default - `SalesBlacklist`, which is hardcoded in
 
 While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. See **[this post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** for instructions on how to donate using other methods in order to get a manual license valid for given period.
 
-Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User/Status)**. Вам потрібно буде увійти з GitHub, щоб підтвердити вашу особу, ми просимо тільки для читання публічної інформації, якою є ваше ім'я користувача. `Ліцензія` потрібна із 32 шістнадцяткових символів, наприклад `f6a0529813f74d119982eb43a9a24`.
+Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User)**. Вам потрібно буде увійти з GitHub, щоб підтвердити вашу особу, ми просимо тільки для читання публічної інформації, якою є ваше ім'я користувача. `Ліцензія` потрібна із 32 шістнадцяткових символів, наприклад `f6a0529813f74d119982eb43a9a24`.
 
 **Ensure that you do not share your `LicenseID` with other people**. Оскільки її видано особистим шляхом, вона може бути відкликана, якщо вона просочувалася. Якщо випадково це сталося з вами випадково, ви можете створити новий з того ж місця.
 

@@ -228,7 +228,7 @@ Door deze modus in te schakelen kunt u de vereiste console-invoer via andere mid
 
 Hoewel we je aanbevelen om gebruik te maken van GitHub omdat het maandelijkse en eenmalige niveaus biedt, volledige automatisering toestaat en je directe toegang geeft we **ondersteunen ook** alle andere momenteel beschikbare **[donatieopties](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Zie **[deze post](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** voor instructies over hoe doneren met andere methodes om een handmatige licentie te krijgen die geldig is voor een bepaalde periode.
 
-Ongeacht de gebruikte methode, als je ASF sponsor, kun je een licentie krijgen **[hier](https://asf.justarchi.net/User/Status)**. Je moet je aanmelden met GitHub om je identiteit te bevestigen, wij vragen alleen om openbare informatie voor alleen-lezen, wat je gebruikersnaam is. `LicenseID` is gemaakt van 32 hexadecimale tekens, zoals `f6a0529813f74d119982eb4fe43a9a24`.
+Ongeacht de gebruikte methode, als je ASF sponsor, kun je een licentie krijgen **[hier](https://asf.justarchi.net/User)**. Je moet je aanmelden met GitHub om je identiteit te bevestigen, wij vragen alleen om openbare informatie voor alleen-lezen, wat je gebruikersnaam is. `LicenseID` is gemaakt van 32 hexadecimale tekens, zoals `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Zorg ervoor dat je je `LicenseID` niet deelt met andere mensen**. Aangezien het op persoonlijke basis wordt uitgegeven, kan het worden ingetrokken als het wordt uitgelekt. Als u dat per ongeluk hebt meegemaakt, kunt u vanaf dezelfde plaats een nieuwe creëren.
 

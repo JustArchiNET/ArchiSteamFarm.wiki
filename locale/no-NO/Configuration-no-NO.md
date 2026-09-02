@@ -228,7 +228,7 @@ Aktivering av denne modusen lar deg levere nødvendige konsollinndata via andre 
 
 While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Se **[denne posten](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** for instruksjoner om hvordan du donerer ved hjelp av andre metoder for å få en manuell lisens gyldig i den aktuelle perioden.
 
-Uansett metode som brukes, hvis du er ASF-sponsor, kan du få din lisens **[her](https://asf.justarchi.net/User/Status)**. Du må logge på med GitHub for å bekrefte identiteten din. Vi ber bare om informasjon om lese, som er ditt brukernavn. `LicenseID` er laget av 32 heksadesimale tegn, slik som `f6a0529813f74d119982eb4fe43a9a24`.
+Uansett metode som brukes, hvis du er ASF-sponsor, kan du få din lisens **[her](https://asf.justarchi.net/User)**. Du må logge på med GitHub for å bekrefte identiteten din. Vi ber bare om informasjon om lese, som er ditt brukernavn. `LicenseID` er laget av 32 heksadesimale tegn, slik som `f6a0529813f74d119982eb4fe43a9a24`.
 
 **bør du forsikre deg om at du ikke deler din `LicenseID` med andre personer**. Siden det er utstedt på personlig basis, kan det bli trukket tilbake hvis det er lekket ut. Hvis det skjer en sjanse til deg ved et uhell, kan du generere en ny fra samme sted.
 
