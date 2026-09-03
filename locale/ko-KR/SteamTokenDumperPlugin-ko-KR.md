@@ -1,6 +1,6 @@
 # SteamTokenDumperPlugin
 
-`SteamTokenDumperPlugin`은 저희가 개발한 공식 ASF **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)**으로, 여러분의 Steam 계정이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키를 공유함으로써 **[SteamDB](https://steamdb.info)** 프로젝트에 기여할 수 있게 해줍니다. 수집된 데이터에 대한 자세한 정보와 SteamDB가 이를 필요로 하는 이유는 SteamDB의 **[Token Dumper](https://steamdb.info/tokendumper)** 페이지에서 확인하실 수 있습니다. 제출되는 데이터에는 잠재적으로 민감한 정보가 포함되지 않으며, 위 설명에 명시된 대로 보안/개인정보 위험이 전혀 없습니다.
+`SteamTokenDumperPlugin`은 저희가 개발한 공식 ASF **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)** 으로, 여러분의 Steam 계정이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키를 공유함으로써 **[SteamDB](https://steamdb.info)** 프로젝트에 기여할 수 있게 해줍니다. 수집된 데이터에 대한 자세한 정보와 SteamDB가 이를 필요로 하는 이유는 SteamDB의 **[Token Dumper](https://steamdb.info/tokendumper)** 페이지에서 확인하실 수 있습니다. 제출되는 데이터에는 잠재적으로 민감한 정보가 포함되지 않으며, 위 설명에 명시된 대로 보안/개인정보 위험이 전혀 없습니다.
 
 ---
 
@@ -90,7 +90,7 @@ STD 플러그인은 추가 ASF 명령어인 `std [Bots]`를 제공하며, 이를
 
 ### `SkipAutoGrantPackages`
 
-`bool` 타입으로 기본값은 `true`입니다. 이 속성은 `SecretPackageIDs`와 매우 유사하게 동작하며, 활성화하면 `EPaymentMethod`가 `AutoGrant`인 패키지를 아래에 설명된 확인 루틴에서 건너뛰게 합니다. `AutoGrant` 결제 수단은 **[Steamworks](https://partner.steamgames.com)**가 개발자 계정에 패키지를 자동으로 부여할 때 사용됩니다. 이 옵션은 다른 `Secret` 옵션만큼 명시적이지 않아 무언가를 보장하지는 않지만(`AutoGrant` 외에도 제출하고 싶지 않은 패키지가 있을 수 있으므로), 비밀 패키지의 전부는 아니더라도 대부분을 건너뛰기에는 충분합니다. 이 옵션은 기본적으로 활성화되어 있습니다. 실제로 `AutoGrant` 패키지에 접근할 수 있는 사람이라면 그 정보를 일반 대중에게 유출하고 싶어 하는 경우가 거의 없기 때문이며, 따라서 `false` 값을 사용하는 것은 매우 상황에 따른 선택입니다.
+`bool` 타입으로 기본값은 `true`입니다. 이 속성은 `SecretPackageIDs`와 매우 유사하게 동작하며, 활성화하면 `EPaymentMethod`가 `AutoGrant`인 패키지를 아래에 설명된 확인 루틴에서 건너뛰게 합니다. `AutoGrant` 결제 수단은 **[Steamworks](https://partner.steamgames.com)** 가 개발자 계정에 패키지를 자동으로 부여할 때 사용됩니다. 이 옵션은 다른 `Secret` 옵션만큼 명시적이지 않아 무언가를 보장하지는 않지만(`AutoGrant` 외에도 제출하고 싶지 않은 패키지가 있을 수 있으므로), 비밀 패키지의 전부는 아니더라도 대부분을 건너뛰기에는 충분합니다. 이 옵션은 기본적으로 활성화되어 있습니다. 실제로 `AutoGrant` 패키지에 접근할 수 있는 사람이라면 그 정보를 일반 대중에게 유출하고 싶어 하는 경우가 거의 없기 때문이며, 따라서 `false` 값을 사용하는 것은 매우 상황에 따른 선택입니다.
 
 ---
 

@@ -12,7 +12,7 @@ ASF는 Steam 비-대화형(오프라인) 거래를 지원합니다. 거래를 �
 
 ASF는 `Master` 혹은 그 이상의 봇 접근권한을 가진 사용자가 보낸 모든 거래를 항목에 상관없이 수락합니다. 이를 통해 봇 인스턴스가 파밍한 Steam 카드를 손쉽게 loot할 수 있을 뿐만 아니라, 봇이 인벤토리에 보관 중인 Steam 아이템도(CS:GO와 같은 다른 게임의 아이템 포함) 손쉽게 관리할 수 있습니다.
 
-ASF는 거래 모듈의 블랙리스트에 오른 주인이 아닌 모든 사용자로부터의 거래 제안을 내용과 상관없이 거절합니다. Blacklist는 표준 `BotName.db` 데이터베이스에 저장되며, `tb`, `tbadd`, `tbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 통해 관리할 수 있습니다. 이는 Steam이 제공하는 표준 사용자 차단의 대안으로써 작동하므로 사용에 주의하시기 바랍니다.
+ASF는 거래 모듈의 블랙리스트에 오른 주인이 아닌 모든 사용자로부터의 거래 제안을 내용과 상관없이 거절합니다. Blacklist는 표준 `BotName.db` 데이터베이스에 저장되며, `tb`, `tbadd`, `tbrm` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 를 통해 관리할 수 있습니다. 이는 Steam이 제공하는 표준 사용자 차단의 대안으로써 작동하므로 사용에 주의하시기 바랍니다.
 
 ASF는 `TradingPreferences`에 `DontAcceptBotTrades`이 명시되어있지 않는 한 봇 간의 모든 `loot` 같은 거래를 수락합니다. 즉, `TradingPreferences`의 기본값인 `None`은 위에서 설명한대로 봇의 `Master` 권한을 가진 사용자로부터의 거래를 자동으로 수락하도록 합니다. 또한 ASF 프로세스로 일어나는 다른 봇의 기부 거래도 자동으로 수락합니다.
 
@@ -49,4 +49,4 @@ STM은 좋음 거래만 수행합니다. 즉, 중복 매칭을 위해 STM을 사
 
 선택한 `TradingPreferences`와 관계없이, ASF가 거래를 거부했다고 해서 직접 수락할 수 없다는 의미는 아닙니다. `RejectInvalidTrades`가 포함되지 않은 `BotBehaviour` 기본값을 유지하고 있다면, ASF는 해당 거래들을 그냥 무시하며, 관심이 있는지 여부는 직접 판단하여 결정할 수 있습니다. `MatchableTypes` 범위 밖의 아이템이 포함된 거래나 그 외의 모든 경우도 마찬가지입니다 – 이 모듈은 STM 거래를 자동화하는 데 도움을 주기 위한 것이지, 어떤 거래가 좋고 나쁜지를 판단하기 위한 것이 아닙니다. 이 규칙의 유일한 예외는 `tbadd` 명령어를 사용하여 거래 모듈에서 blacklist 처리한 사용자와 관련된 경우입니다 – 이러한 사용자로부터의 거래는 `BotBehaviour` 설정과 관계없이 즉시 거부됩니다.
 
-이 옵션을 활성화할 때는 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)**를 사용하는 것을 강력히 권장합니다. 모든 거래를 수동으로 확인(confirm)하기로 하면 이 기능의 잠재력을 완전히 잃게 되기 때문입니다. `SteamTradeMatcher`는 거래를 확인(confirm)할 수 없는 상태에서도 정상적으로 작동하지만, 제때 수락하지 않으면 확인(confirmation) 대기열이 쌓일 수 있습니다.
+이 옵션을 활성화할 때는 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)** 를 사용하는 것을 강력히 권장합니다. 모든 거래를 수동으로 확인(confirm)하기로 하면 이 기능의 잠재력을 완전히 잃게 되기 때문입니다. `SteamTradeMatcher`는 거래를 확인(confirm)할 수 없는 상태에서도 정상적으로 작동하지만, 제때 수락하지 않으면 확인(confirmation) 대기열이 쌓일 수 있습니다.

@@ -21,7 +21,7 @@
 ### **[Citrinate](https://github.com/Citrinate)**
 
 - **[BoosterManager](https://github.com/Citrinate/BoosterManager)**, 보석(gem)을 부스터 팩으로 전환할 수 있는 사용하기 쉬운 인터페이스와 함께, 인벤토리 및 마켓 등록을 관리하는 다양한 기능을 제공하는 ASF용 플러그인입니다.
-- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**를 사용하여 Counter-Strike 2와 상호작용할 수 있게 해주는 ASF용 플러그인입니다.
+- **[CS2Interface](https://github.com/Citrinate/CS2Interface)**, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** 를 사용하여 Counter-Strike 2와 상호작용할 수 있게 해주는 ASF용 플러그인입니다.
 - **[FreePackages](https://github.com/Citrinate/FreePackages)**, Steam에서 무료 패키지를 찾아 계정에 추가해주는 ASF용 플러그인입니다.
 
 ### **[Vita](https://github.com/ezhevita)**
@@ -41,7 +41,7 @@
 ## 통합
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ASF와 통합되는 python으로 작성한 텔레그램 봇입니다.
-- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF가 제공하는 `MatchActively` 기능을 사용하지 않고, 웹 브라우저를 통해 저희 **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)**의 봇들에게 자동으로 거래 제안을 보내고 싶은 분들을 위한 것입니다.
+- **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF가 제공하는 `MatchActively` 기능을 사용하지 않고, 웹 브라우저를 통해 저희 **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)** 의 봇들에게 자동으로 거래 제안을 보내고 싶은 분들을 위한 것입니다.
 - **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ASF 연동 기능을 갖춘 또 다른 (경량화된) python 기반 telegram 봇입니다.
 
 ---

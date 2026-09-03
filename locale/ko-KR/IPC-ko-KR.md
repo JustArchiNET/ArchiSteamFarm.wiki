@@ -1,6 +1,6 @@
 # IPC
 
-ASF는 유일한 자체 IPC 인터페이스를 가지고 있으며, 이로 인해 프로세스와 더 상호작용할 수 있습니다. IPC는 **[프로세스 간 통신(inter-process communication)](https://en.wikipedia.org/wiki/Inter-process_communication)**의 약자이며, 가장 단순하게 정의하면 **[Kestrel HTTP 서버](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** 기반의 "ASF 웹 인터페이스"로, 최종 사용자를 위한 프런트엔드(ASF-ui)와 제3자 연동을 위한 백엔드(ASF API) 양쪽 모두로 프로세스와 추가로 연동하는 데 사용될 수 있습니다.
+ASF는 유일한 자체 IPC 인터페이스를 가지고 있으며, 이로 인해 프로세스와 더 상호작용할 수 있습니다. IPC는 **[프로세스 간 통신(inter-process communication)](https://en.wikipedia.org/wiki/Inter-process_communication)** 의 약자이며, 가장 단순하게 정의하면 **[Kestrel HTTP 서버](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** 기반의 "ASF 웹 인터페이스"로, 최종 사용자를 위한 프런트엔드(ASF-ui)와 제3자 연동을 위한 백엔드(ASF API) 양쪽 모두로 프로세스와 추가로 연동하는 데 사용될 수 있습니다.
 
 IPC는 우리의 필요와 능력에 따라 수많은 다른 것들로 사용될 수 있습니다. 예를 들어, ASF와 모든 봇의 상태를 가져오고, ASF에 명령어를 보내고, 일반/봇 환경설정을 가져와서 수정하고, 새로운 봇을 추가하고, 기존의 봇을 삭제하고, **[백그라운드 게임 등록기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-KR)** 에 키를 보내고, ASF의 로그파일에 접근할 수 있습니다. 이 모든 작업은 API로 제공됩니다. 즉, 당신이 자신의 도구와 스크립트를 짜서 ASF 실행중에 ASF와 통신하고 영향을 미칠수 있다는 뜻입니다. 추가로, 명령어 전송같은 선택된 작업은 ASF-ui에 구현되어 있으며 친숙한 웹 인터페이스로 쉽게 접근할 수 있습니다.
 
@@ -8,14 +8,14 @@ IPC는 우리의 필요와 능력에 따라 수많은 다른 것들로 사용될
 
 # 사용법
 
-`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**을 통해 수동으로 비활성화하지 않는 한, IPC는 기본적으로 활성화되어 있습니다. ASF는 IPC의 실행을 로그에서 표시하여 IPC 인터페이스가 제대로 시작되었는지 확인할 수 있습니다.
+`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 을 통해 수동으로 비활성화하지 않는 한, IPC는 기본적으로 활성화되어 있습니다. ASF는 IPC의 실행을 로그에서 표시하여 IPC 인터페이스가 제대로 시작되었는지 확인할 수 있습니다.
 
 ```text
 INFO|ASF|Start() Starting IPC server...
 INFO|ASF|Start() IPC server ready!
 ```
 
-ASF의 http 서버가 이제 선택한 단말에서 수신중입니다. IPC용 커스텀 설정 파일을 제공하지 않은 경우, 기본 `1242` 포트에서 IPv4 기반 **[127.0.0.1](http://127.0.0.1:1242)**과 IPv6 기반 **[[::1]](http://[::1]:1242)** 모두를 포함하는 `localhost`가 사용됩니다. 위 링크를 통해 IPC 인터페이스에 접근할 수 있지만, ASF 프로세스가 실행 중인 기기에서만 가능합니다.
+ASF의 http 서버가 이제 선택한 단말에서 수신중입니다. IPC용 커스텀 설정 파일을 제공하지 않은 경우, 기본 `1242` 포트에서 IPv4 기반 **[127.0.0.1](http://127.0.0.1:1242)** 과 IPv6 기반 **[[::1]](http://[::1]:1242)** 모두를 포함하는 `localhost`가 사용됩니다. 위 링크를 통해 IPC 인터페이스에 접근할 수 있지만, ASF 프로세스가 실행 중인 기기에서만 가능합니다.
 
 ASF의 IPC 인터페이스는 사용계획에 따라 세가지의 다른 접근방법을 제공합니다.
 
@@ -45,7 +45,7 @@ ASF API는 기본 데이터 형식인 JSON에 기반한 전형적인 **[REST 원
 
 ASF API는 적절한 `/Api` 단말에 적절한 요청을 보내서 접근이 가능합니다. 이 API 단말을 사용해서 자신만의 도우미 스크립트, 도구, GUI 등등을 만들수 있습니다. 이것이 바로 ASF-ui의 비결이고, 다른 모든 도구도 동일합니다. ASF API는 공식적으로 지원되며 ASF 핵심 팀이 유지관리합니다.
 
-이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는**[swagger 문서](#swagger-%EB%AC%B8%EC%84%9C)**를 참고하시기 바랍니다.
+이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는**[swagger 문서](#swagger-%EB%AC%B8%EC%84%9C)** 를 참고하시기 바랍니다.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 
@@ -162,7 +162,7 @@ IPC 인터페이스는 추가 환경설정 파일을 지원합니다.`IPC.config
 
 ### TCP 대신 유닉스 소켓 사용
 
-유닉스 소켓은 Windows가 아닌 플랫폼에서 지원됩니다. `asf` 사용자로 저희 **[systemd 서비스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)**를 사용 중이라면 아래 내용이 별도 설정 없이 바로 작동합니다. 그렇지 않다면, 필요에 맞게 경로를 조정하세요.
+유닉스 소켓은 Windows가 아닌 플랫폼에서 지원됩니다. `asf` 사용자로 저희 **[systemd 서비스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)** 를 사용 중이라면 아래 내용이 별도 설정 없이 바로 작동합니다. 그렇지 않다면, 필요에 맞게 경로를 조정하세요.
 
 ```json
 {
@@ -176,7 +176,7 @@ IPC 인터페이스는 추가 환경설정 파일을 지원합니다.`IPC.config
 }
 ```
 
-ASF에는 유닉스 소켓 생성 시 권한을 `chmod`를 통해 `0666`으로 자동 변경하는 커스텀 로직이 포함되어 있습니다. 혹시 이것이 원치 않는 경우라면, 대신 소켓의 하위 폴더 권한을 수정할 것을 권장합니다. 예를 들어 `[Service]` 아래 **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9C%A0%EB%8B%9B-%EC%9D%BC%EB%B6%80-%EC%98%A4%EB%B2%84%EB%9D%BC%EC%9D%B4%EB%94%A9)**에서 `RuntimeDirectoryMode=0700`을 사용하면 됩니다.
+ASF에는 유닉스 소켓 생성 시 권한을 `chmod`를 통해 `0666`으로 자동 변경하는 커스텀 로직이 포함되어 있습니다. 혹시 이것이 원치 않는 경우라면, 대신 소켓의 하위 폴더 권한을 수정할 것을 권장합니다. 예를 들어 `[Service]` 아래 **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9C%A0%EB%8B%9B-%EC%9D%BC%EB%B6%80-%EC%98%A4%EB%B2%84%EB%9D%BC%EC%9D%B4%EB%94%A9)** 에서 `RuntimeDirectoryMode=0700`을 사용하면 됩니다.
 
 유닉스 소켓은 이러한 유형의 통신을 지원하는 특정 소프트웨어에서 표준 TCP 소켓의 대안으로 사용할 수 있으며, 예를 들어 다양한 **[리버스 프록시](#asf-ipc%EB%A5%BC-apache%EB%82%98-nginx-%EA%B0%99%EC%9D%80-%EC%97%AD%EB%B0%A9%ED%96%A5-%ED%94%84%EB%A1%9D%EC%8B%9C-%EB%92%A4%EC%97%90%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EC%8A%B5%EB%8B%88%EA%B9%8C)** 메커니즘의 업스트림 서버로 활용될 수 있습니다.
 
@@ -190,7 +190,7 @@ ASF IPC 인터페이스는 기본적으로 `IPCPassword`가 `null`로 설정되�
 
 ## `Authentication` 헤더
 
-일반적으로 `Authentication` 필드에 비밀번호를 값으로 설정하여 **[HTTP 요청 헤더](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)**를 사용해야 합니다. 이 방법은 ASF IPC 인터페이스에 접근하는 실제 도구에 따라 다릅니다. 예를 들어 `curl`을 사용한다면 `-H 'Authentication: MyPassword'` 를 인자로 넣어야 합니다. 이 방법으로 실제 인증이 일어나야 하는 요청의 헤더 부분에서 인증이 통과됩니다.
+일반적으로 `Authentication` 필드에 비밀번호를 값으로 설정하여 **[HTTP 요청 헤더](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)** 를 사용해야 합니다. 이 방법은 ASF IPC 인터페이스에 접근하는 실제 도구에 따라 다릅니다. 예를 들어 `curl`을 사용한다면 `-H 'Authentication: MyPassword'` 를 인자로 넣어야 합니다. 이 방법으로 실제 인증이 일어나야 하는 요청의 헤더 부분에서 인증이 통과됩니다.
 
 ## 쿼리문 내의 `password` 매개변수
 
@@ -227,7 +227,7 @@ ASF는 기본적으로 `localhost` 주소를 수신합니다. 즉 당신 자신�
 
 ### 다른 기기 등에서 원격으로 ASF IPC에 접근할 수 있습니까?
 
-네, 이를 위해 리버스 프록시를 사용할 것을 권장합니다. 이렇게 해서 웹서버에 전형적인 방법으로 접근할 수 있고 ASF IPC를 동일한 기기에서 접근할 수 있습니다. 다른 방법으로, 리버스 프록시 없이 운영하고 싶다면 적절한 URL로 **[커스텀 설정](#%EB%AA%A8%EB%93%A0-ip%EC%97%90%EC%84%9C%EC%9D%98-%EC%A0%91%EA%B7%BC-%ED%97%88%EC%9A%A9)**을 사용할 수 있습니다. 예를 들어, 기기가 `10.8.0.1` 주소를 가진 VPN 내에 있다면, IPC config에서 수신 대기 URL을 `http://10.8.0.1:1242`로 설정할 수 있으며, 이 경우 개인 VPN 내에서만 IPC 접근이 가능해지고 그 외의 곳에서는 접근할 수 없게 됩니다.
+네, 이를 위해 리버스 프록시를 사용할 것을 권장합니다. 이렇게 해서 웹서버에 전형적인 방법으로 접근할 수 있고 ASF IPC를 동일한 기기에서 접근할 수 있습니다. 다른 방법으로, 리버스 프록시 없이 운영하고 싶다면 적절한 URL로 **[커스텀 설정](#%EB%AA%A8%EB%93%A0-ip%EC%97%90%EC%84%9C%EC%9D%98-%EC%A0%91%EA%B7%BC-%ED%97%88%EC%9A%A9)** 을 사용할 수 있습니다. 예를 들어, 기기가 `10.8.0.1` 주소를 가진 VPN 내에 있다면, IPC config에서 수신 대기 URL을 `http://10.8.0.1:1242`로 설정할 수 있으며, 이 경우 개인 VPN 내에서만 IPC 접근이 가능해지고 그 외의 곳에서는 접근할 수 없게 됩니다.
 
 ### ASF IPC를 Apache나 Nginx 같은 역방향 프록시 뒤에서 사용할 수 있습니까?
 
@@ -290,7 +290,7 @@ server {
 }
 ```
 
-다음은 아파치 환경설정의 예시입니다. 더 자세한 설명이 필요하다면 **[Apache 문서](https://httpd.apache.org/docs)**를 참고하세요.
+다음은 아파치 환경설정의 예시입니다. 더 자세한 설명이 필요하다면 **[Apache 문서](https://httpd.apache.org/docs)** 를 참고하세요.
 
 ```apache
 <IfModule mod_ssl.c>
@@ -316,13 +316,13 @@ server {
 
 **네**, 두 가지 방법으로 이를 구현할 수 있습니다. 권장하는 방법은 리버스 프록시를 사용하는 것입니다. 이 경우 평소처럼 https로 웹 서버에 접근하고, 이를 통해 같은 기기의 ASF IPC 인터페이스와 연결할 수 있습니다. 이 방법은 트래픽이 완전히 암호화되므로 이런 설치를 위해 IPC를 어떤 방식으로든 수정할 필요가 없습니다.
 
-두 번째 방법은 ASF의 IPC 인터페이스에 **[커스텀 config](#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A7%80%EC%A0%95-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**를 지정하여, https 엔드포인트를 활성화하고 저희 Kestrel http 서버에 적절한 인증서를 직접 제공하는 것입니다. 이 방법은 다른 웹서버를 실행하지 않고 있으며 오직 ASF를 위해서 웹서버를 추가로 실행하고 싶지 않은 경우 추천합니다. 그렇지 않으면 역방향 프록시 구조를 사용하는 것이 설치하는데 훨씬 쉬울 것입니다.
+두 번째 방법은 ASF의 IPC 인터페이스에 **[커스텀 config](#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A7%80%EC%A0%95-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 를 지정하여, https 엔드포인트를 활성화하고 저희 Kestrel http 서버에 적절한 인증서를 직접 제공하는 것입니다. 이 방법은 다른 웹서버를 실행하지 않고 있으며 오직 ASF를 위해서 웹서버를 추가로 실행하고 싶지 않은 경우 추천합니다. 그렇지 않으면 역방향 프록시 구조를 사용하는 것이 설치하는데 훨씬 쉬울 것입니다.
 
 ---
 
 ### IPC 시작 중에 다음과 같은 오류가 발생합니다: `System.IO.IOException: Failed to bind to address, An attempt was made to access a socket in a way forbidden by its access permissions`
 
-이 오류는 기기의 다른 무언가가 이미 해당 포트를 사용 중이거나, 향후 사용을 위해 예약해둔 상태임을 나타냅니다. 같은 기기에서 두 번째 ASF 인스턴스를 실행하려는 경우 본인이 원인일 수도 있지만, 가장 흔한 경우는 Windows가 `1242` 포트를 사용하지 못하도록 제외해둔 것이므로, 이 경우 ASF를 다른 포트로 옮겨야 합니다. 이를 위해 위의 **[예시 config](#changing-default-port)**를 따라, `12420`과 같은 다른 포트를 간단히 선택해보세요.
+이 오류는 기기의 다른 무언가가 이미 해당 포트를 사용 중이거나, 향후 사용을 위해 예약해둔 상태임을 나타냅니다. 같은 기기에서 두 번째 ASF 인스턴스를 실행하려는 경우 본인이 원인일 수도 있지만, 가장 흔한 경우는 Windows가 `1242` 포트를 사용하지 못하도록 제외해둔 것이므로, 이 경우 ASF를 다른 포트로 옮겨야 합니다. 이를 위해 위의 **[예시 config](#%EA%B8%B0%EB%B3%B8-%ED%8F%AC%ED%8A%B8-%EB%B3%80%EA%B2%BD)** 를 따라, `12420`과 같은 다른 포트를 간단히 선택해보세요.
 
 물론 무엇이 ASF의 `1242` 포트 사용을 막고 있는지 찾아내어 제거하는 방법도 시도해볼 수 있지만, 이는 대체로 ASF에 다른 포트를 사용하도록 지시하는 것보다 훨씬 번거로우므로 여기서는 더 자세히 다루지 않겠습니다.
 

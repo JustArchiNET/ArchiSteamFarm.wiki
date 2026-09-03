@@ -2,7 +2,7 @@
 
 ASF는 런타임 중 로드할 수 있는 사용자 지정 플러그인을 지원합니다. 플러그인을 사용하면 사용자 지정 명령어 추가, 사용자 지정 거래 로직, 혹은 서드파티 서비스 및 API와의 전체 통합 등을 통해 ASF의 동작을 커스터마이징할 수 있습니다.
 
-이 페이지에서는 사용자 관점에서 ASF 플러그인에 대해 설명합니다 - 설명, 사용법 등을 다룹니다. 개발자 관점에서 보고 싶으시다면 대신 **[여기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr)**로 이동하세요.
+이 페이지에서는 사용자 관점에서 ASF 플러그인에 대해 설명합니다 - 설명, 사용법 등을 다룹니다. 개발자 관점에서 보고 싶으시다면 대신 **[여기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr)** 로 이동하세요.
 
 ---
 
@@ -31,8 +31,8 @@ ASF는 ASF 폴더 내의 `plugins` 디렉터리에서 플러그인을 로드합�
 
 ## 자동 업데이트
 
-ASF에는 플러그인 자동 업데이트를 위한 내장 메커니즘이 있습니다. 이 기능이 동작하려면, 먼저 사용 중인 플러그인이 해당 메커니즘을 **[지원](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr#%EC%9E%90%EB%8F%99-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8)**해야 합니다. 자동 업데이트를 지원하는 플러그인을 로드한 경우, ASF는 플러그인 초기화 과정에서 이를 로그에 적절히 표시합니다. 예를 들어 "plugin has been disabled from automatic updates"(플러그인이 자동 업데이트에서 비활성화되었습니다) 또는 "plugin has been registered and enabled for automatic updates"(플러그인이 등록되어 자동 업데이트가 활성화되었습니다)와 같이 표시됩니다.
+ASF에는 플러그인 자동 업데이트를 위한 내장 메커니즘이 있습니다. 이 기능이 동작하려면, 먼저 사용 중인 플러그인이 해당 메커니즘을 **[지원](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-kr#%EC%9E%90%EB%8F%99-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8)** 해야 합니다. 자동 업데이트를 지원하는 플러그인을 로드한 경우, ASF는 플러그인 초기화 과정에서 이를 로그에 적절히 표시합니다. 예를 들어 "plugin has been disabled from automatic updates"(플러그인이 자동 업데이트에서 비활성화되었습니다) 또는 "plugin has been registered and enabled for automatic updates"(플러그인이 등록되어 자동 업데이트가 활성화되었습니다)와 같이 표시됩니다.
 
-기본적으로 사용자 지정 플러그인의 자동 업데이트는 보안상의 이유로 **비활성화**되어 있습니다. **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#pluginsupdatelist)** 및/또는 **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#pluginsupdatemode)**를 사용해 자동 업데이트를 설정에서 구성할 수 있으며, 자세한 내용은 해당 설정 속성의 설명을 참고하시기 바랍니다. 또한 ASF 업데이트와 마찬가지로, 자동 업데이트를 비활성화해둔 채 `updateplugins` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**를 사용해 필요할 때마다 수동으로 업데이트하는 방식도 선택할 수 있습니다.
+기본적으로 사용자 지정 플러그인의 자동 업데이트는 보안상의 이유로 **비활성화** 되어 있습니다. **[`PluginsUpdateList`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#pluginsupdatelist)** 및/또는 **[`PluginsUpdateMode`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#pluginsupdatemode)** 를 사용해 자동 업데이트를 설정에서 구성할 수 있으며, 자세한 내용은 해당 설정 속성의 설명을 참고하시기 바랍니다. 또한 ASF 업데이트와 마찬가지로, 자동 업데이트를 비활성화해둔 채 `updateplugins` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 를 사용해 필요할 때마다 수동으로 업데이트하는 방식도 선택할 수 있습니다.
 
 두 방식 모두 프로세스에 로드한 사용자 지정 플러그인을 전부, 일부, 또는 전혀 업데이트하지 않도록 선택할 수 있게 해줍니다.

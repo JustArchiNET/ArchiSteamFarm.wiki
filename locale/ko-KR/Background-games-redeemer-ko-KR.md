@@ -34,7 +34,7 @@ ZXCVB-ASDFG-QWERT
 
 ### IPC
 
-위에서 언급한 키 파일을 이용하는 방법과 함께, ASF는 ASF-ui를 포함한 어떠한 IPC 도구에서도 실행가능한 `GamesToRedeemInBackground` **[ASF API 끝점](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR#asf-api)**을 제공합니다. IPC를 사용하면 탭 문자 대신 사용자 지정 구분기호를 사용하여 적절한 구문분석을 직접 할 수 있거나, 완전히 사용자화된 자신만의 키 구조를 사용할 수 있는 등 더 강력합니다.
+위에서 언급한 키 파일을 이용하는 방법과 함께, ASF는 ASF-ui를 포함한 어떠한 IPC 도구에서도 실행가능한 `GamesToRedeemInBackground` **[ASF API 끝점](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR#asf-api)** 을 제공합니다. IPC를 사용하면 탭 문자 대신 사용자 지정 구분기호를 사용하여 적절한 구문분석을 직접 할 수 있거나, 완전히 사용자화된 자신만의 키 구조를 사용할 수 있는 등 더 강력합니다.
 
 ---
 

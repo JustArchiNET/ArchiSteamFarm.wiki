@@ -1,6 +1,6 @@
 # 낮은 메모리 설치
 
-이는 **[고성능(high-performance) 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-ko-kr)**과 정확히 반대되는 내용이며, 전반적인 성능을 낮추더라도 ASF의 메모리 사용량을 줄이고 싶다면 이 팁들을 따르는 것이 일반적입니다.
+이는 **[고성능(high-performance) 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-ko-kr)** 과 정확히 반대되는 내용이며, 전반적인 성능을 낮추더라도 ASF의 메모리 사용량을 줄이고 싶다면 이 팁들을 따르는 것이 일반적입니다.
 
 ---
 
@@ -12,7 +12,7 @@ ASF는 매우 잘 최적화되어 있으며, 가용 리소스를 최대한 활�
 
 ASF에서 사용하는 **[가비지 컬렉션](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science))** 프로세스는 매우 정교한 메커니즘으로, ASF 자체뿐만 아니라 OS 및 다른 프로세스까지 고려할 만큼 스마트합니다. 여유 메모리가 많을 때, ASF는 성능 향상을 위해 필요한 만큼 메모리를 요청합니다. (서버 GC를 사용하는 경우) 이는 최대 1GB에 달할 수도 있습니다. OS 메모리가 거의 가득 차면, ASF는 상황을 안정시키기 위해 자동으로 일부 메모리를 OS에 반환하며, 이로 인해 전체 ASF 메모리 사용량이 최소 50MB까지 낮아질 수 있습니다. 50MB와 1GB의 차이는 크지만, 작은 512MB VPS와 거대한 32GB 전용 서버의 차이 역시 그만큼 큽니다. ASF가 이 메모리가 유용하게 쓰일 것이라 확신하면서 동시에 다른 어떤 것도 지금 당장 그 메모리를 필요로 하지 않는다면, ASF는 그 메모리를 계속 보유하면서 과거에 실행된 루틴을 기반으로 자동으로 스스로를 최적화하는 것을 선호합니다. ASF에서 사용되는 GC는 자체 튜닝(self-tuning) 방식이며, 프로세스가 오래 실행될수록 더 나은 결과를 얻습니다.
 
-이것이 바로 ASF 프로세스의 메모리 사용량이 설정마다 다르게 나타나는 이유이기도 합니다. ASF는 Windows XP 시절처럼 고정된 방식이 아니라 **가능한 한 효율적인 방식**으로 가용 리소스를 사용하려 하기 때문입니다. ASF가 실제로 사용 중인 (실질적인) 메모리 사용량은 `stats` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**로 확인할 수 있으며, 봇이 몇 개 안 될 때는 보통 약 4MB 정도이고, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr)** 등 고급 기능을 사용하는 경우 최대 30MB까지 늘어날 수 있습니다. `stats` 명령어로 반환되는 메모리에는 가비지 컬렉터가 아직 회수하지 않은 여유 메모리도 포함된다는 점을 유의하세요. 그 외 나머지는 공유 런타임 메모리(약 40~50MB)와 실행을 위한 여유 공간(사용량은 상황에 따라 다름)입니다. 이것이 바로 동일한 ASF가 저메모리 VPS 환경에서는 최소 50MB만 사용하면서도, 데스크톱에서는 최대 1GB까지 사용할 수 있는 이유입니다. ASF는 사용자의 환경에 능동적으로 적응하며, OS에 부담을 주지 않으면서도 사용하지 않는 여유 메모리가 많을 때는 자체 성능을 제한하지 않는 최적의 균형점을 찾으려 합니다.
+이것이 바로 ASF 프로세스의 메모리 사용량이 설정마다 다르게 나타나는 이유이기도 합니다. ASF는 Windows XP 시절처럼 고정된 방식이 아니라 **가능한 한 효율적인 방식**으로 가용 리소스를 사용하려 하기 때문입니다. ASF가 실제로 사용 중인 (실질적인) 메모리 사용량은 `stats` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 로 확인할 수 있으며, 봇이 몇 개 안 될 때는 보통 약 4MB 정도이고, **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr)** 등 고급 기능을 사용하는 경우 최대 30MB까지 늘어날 수 있습니다. `stats` 명령어로 반환되는 메모리에는 가비지 컬렉터가 아직 회수하지 않은 여유 메모리도 포함된다는 점을 유의하세요. 그 외 나머지는 공유 런타임 메모리(약 40~50MB)와 실행을 위한 여유 공간(사용량은 상황에 따라 다름)입니다. 이것이 바로 동일한 ASF가 저메모리 VPS 환경에서는 최소 50MB만 사용하면서도, 데스크톱에서는 최대 1GB까지 사용할 수 있는 이유입니다. ASF는 사용자의 환경에 능동적으로 적응하며, OS에 부담을 주지 않으면서도 사용하지 않는 여유 메모리가 많을 때는 자체 성능을 제한하지 않는 최적의 균형점을 찾으려 합니다.
 
 ---
 
@@ -26,7 +26,7 @@ ASF에서 사용하는 **[가비지 컬렉션](https://en.wikipedia.org/wiki/Gar
 
 아래 방법들은 성능에 **부정적인 영향을 주지 않으며**, 모든 설정에 안전하게 적용할 수 있습니다.
 
-- 가능하다면 ASF의 **[일반(generic) 버전](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr#%EC%9D%BC%EB%B0%98-%EC%84%A4%EC%B9%98)**을 실행하세요. 제네릭 버전 ASF는 내부에 런타임을 포함하지 않고, 단일 파일 형태도 아니며, 실행 시 자체 압축 해제 과정도 필요 없기 때문에 더 작고 메모리 사용량이 적습니다. OS별 패키지는 사용하기 편리하지만, ASF 실행에 필요한 모든 것이 함께 번들로 포함되어 있습니다. 이는 사용자가 직접 관리할 수 있는 부분이므로, 대신 제네릭 ASF 버전을 사용하는 것이 좋습니다.
+- 가능하다면 ASF의 **[일반(generic) 버전](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr#%EC%9D%BC%EB%B0%98-%EC%84%A4%EC%B9%98)** 을 실행하세요. 제네릭 버전 ASF는 내부에 런타임을 포함하지 않고, 단일 파일 형태도 아니며, 실행 시 자체 압축 해제 과정도 필요 없기 때문에 더 작고 메모리 사용량이 적습니다. OS별 패키지는 사용하기 편리하지만, ASF 실행에 필요한 모든 것이 함께 번들로 포함되어 있습니다. 이는 사용자가 직접 관리할 수 있는 부분이므로, 대신 제네릭 ASF 버전을 사용하는 것이 좋습니다.
 - ASF 인스턴스는 절대 2개 이상 동시에 실행하지 마세요. ASF는 원래 무제한의 봇을 한꺼번에 처리하도록 설계되었으므로, 각 ASF 인스턴스를 서로 다른 인터페이스/IP 주소에 바인딩하는 것이 아니라면, (필요하다면 여러 봇을 포함한) 정확히 **하나**의 ASF 프로세스만 실행해야 합니다.
 - 봇의 `FarmingPreferences`에서 `ShutdownOnFarmingFinished`를 활용하세요. 활성 상태인 봇은 비활성화된 봇보다 더 많은 리소스를 사용합니다. 이는 큰 절약은 아닙니다. 봇의 상태는 여전히 유지되어야 하기 때문이지만, TCP 소켓 등 네트워킹과 관련된 리소스는 어느 정도 절약할 수 있습니다. 필요하면 언제든 다른 봇을 다시 활성화할 수 있습니다.
 - 봇의 수를 적게 유지하세요. `Enabled`되지 않은 봇 인스턴스는 ASF가 굳이 시작시키지 않으므로 리소스를 덜 사용합니다. 또한 ASF는 각 설정 파일마다 봇을 생성해야 한다는 점을 유의하세요. 따라서 특정 봇을 `시작`할 필요가 없고 추가 메모리를 절약하고 싶다면, 해당 `Bot.json`을 예를 들어 `Bot.json.bak`과 같이 임시로 이름을 바꿔서 ASF가 비활성화된 봇 인스턴스의 상태를 생성하지 않도록 할 수 있습니다. 이렇게 하면 이름을 다시 되돌리기 전까지는 해당 봇을 `시작`할 수 없게 되지만, ASF도 이 봇의 상태를 메모리에 유지하지 않아 다른 작업을 위한 여유 공간을 확보할 수 있습니다(다만 매우 작은 절약이므로, 99.9%의 경우에는 굳이 이렇게 하지 않고 그냥 봇의 `Enabled`를 `false`로 두는 것으로 충분합니다).
@@ -48,7 +48,7 @@ ASF에서 사용하는 **[가비지 컬렉션](https://en.wikipedia.org/wiki/Gar
 
 이러한 설정을 적용하는 권장 방법은 `DOTNET_` 환경 속성을 통하는 것입니다. 물론 `runtimeconfig.json`과 같은 다른 방법도 사용할 수 있지만, 일부 설정은 이 방식으로는 지정이 불가능하며, 게다가 ASF는 다음 업데이트 시 사용자 지정 `runtimeconfig.json`을 자체 파일로 덮어쓰기 때문에, 프로세스를 시작하기 전에 손쉽게 설정할 수 있는 환경 속성을 사용하는 것을 권장합니다.
 
-.NET 런타임은 다양한 방식으로 **[가비지 컬렉터를 조정](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)**할 수 있게 해주어, 필요에 따라 GC 프로세스를 세밀하게 튜닝할 수 있습니다. 아래에는 저희가 특히 중요하다고 생각하는 속성들을 문서화해두었습니다.
+.NET 런타임은 다양한 방식으로 **[가비지 컬렉터를 조정](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** 할 수 있게 해주어, 필요에 따라 GC 프로세스를 세밀하게 튜닝할 수 있습니다. 아래에는 저희가 특히 중요하다고 생각하는 속성들을 문서화해두었습니다.
 
 ### [`GCHeapHardLimitPercent`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#heap-limit-percent)
 
@@ -122,13 +122,13 @@ $Env:DOTNET_gcTrimCommitOnLowMemory=1
 
 아래 방법들은 **심각한 성능 저하를 동반하므로** 주의해서 사용해야 합니다.
 
-- 최후의 수단으로, **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**인 `OptimizationMode`를 통해 ASF를 `MinMemoryUsage`로 튜닝할 수 있습니다. 이는 메모리 절약 효과는 거의 없으면서 성능은 심각하게 저하되는 설정이므로, 그 목적을 신중히 읽어보시기 바랍니다. 이는 일반적으로 정말 **어쩔 수 없을 때 마지막으로 시도해야 할 방법**이며, **[런타임 튜닝](#%EB%9F%B0%ED%83%80%EC%9E%84-%ED%8A%9C%EB%8B%9D-%EA%B3%A0%EA%B8%89)**을 충분히 거친 후에도 어쩔 수 없이 이 방법을 써야 하는 상황이어야 합니다. 설정상 반드시 필요한 경우가 아니라면, 메모리가 제한된 환경에서도 `MinMemoryUsage` 사용은 권장하지 않습니다.
+- 최후의 수단으로, **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 인 `OptimizationMode`를 통해 ASF를 `MinMemoryUsage`로 튜닝할 수 있습니다. 이는 메모리 절약 효과는 거의 없으면서 성능은 심각하게 저하되는 설정이므로, 그 목적을 신중히 읽어보시기 바랍니다. 이는 일반적으로 정말 **어쩔 수 없을 때 마지막으로 시도해야 할 방법** 이며, **[런타임 튜닝](#%EB%9F%B0%ED%83%80%EC%9E%84-%ED%8A%9C%EB%8B%9D-%EA%B3%A0%EA%B8%89)** 을 충분히 거친 후에도 어쩔 수 없이 이 방법을 써야 하는 상황이어야 합니다. 설정상 반드시 필요한 경우가 아니라면, 메모리가 제한된 환경에서도 `MinMemoryUsage` 사용은 권장하지 않습니다.
 
 ---
 
 ## 추천 최적화
 
-- 먼저 **[일반(generic) ASF 버전](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr#%EC%9D%BC%EB%B0%98-%EC%84%A4%EC%B9%98)**과 같은 간단한 ASF 설정 팁부터 시작해서, 혹시 모든 봇에 대해 프로세스를 여러 번 실행하거나, 자동 시작이 필요한 봇이 한두 개뿐인데도 전부 활성 상태로 두는 등 ASF를 잘못된 방식으로 사용하고 있지는 않은지 확인하세요.
+- 먼저 **[일반(generic) ASF 버전](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr#%EC%9D%BC%EB%B0%98-%EC%84%A4%EC%B9%98)** 과 같은 간단한 ASF 설정 팁부터 시작해서, 혹시 모든 봇에 대해 프로세스를 여러 번 실행하거나, 자동 시작이 필요한 봇이 한두 개뿐인데도 전부 활성 상태로 두는 등 ASF를 잘못된 방식으로 사용하고 있지는 않은지 확인하세요.
 - 그래도 부족하다면, 위에서 설명한 적절한 `DOTNET_` 환경 변수를 설정해서 모든 구성 속성을 활성화하세요. 특히 `GCLatencyLevel`은 성능 손실은 크지 않으면서도 상당한 런타임 개선 효과를 제공합니다.
 - 그래도 도움이 되지 않는다면, 최후의 수단으로 `MinMemoryUsage` `OptimizationMode`를 활성화하세요. 이 설정은 ASF가 거의 모든 작업을 동기적으로 실행하도록 강제하여, 동작 속도는 훨씬 느려지지만 병렬 실행 시 스레드 풀에 의존하지 않게 되어 부하를 분산시키는 데는 도움이 됩니다.
 

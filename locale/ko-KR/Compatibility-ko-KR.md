@@ -1,12 +1,12 @@
 # 호환성
 
-ASF는 .NET 플랫폼에서 실행되는 C# 애플리케이션입니다. 즉, ASF는 CPU에서 실행되는 **[기계어(machine code)](https://en.wikipedia.org/wiki/Machine_code)**로 직접 컴파일되는 것이 아니라, 실행을 위해 CIL 호환 런타임이 필요한 **[CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)**로 컴파일됩니다.
+ASF는 .NET 플랫폼에서 실행되는 C# 애플리케이션입니다. 즉, ASF는 CPU에서 실행되는 **[기계어(machine code)](https://en.wikipedia.org/wiki/Machine_code)** 로 직접 컴파일되는 것이 아니라, 실행을 위해 CIL 호환 런타임이 필요한 **[CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)** 로 컴파일됩니다.
 
 이 방식은 엄청난 장점을 가지고 있는데, CIL이 플랫폼에 독립적이기 때문에 ASF가 Windows, Linux, macOS를 비롯한 다양한 OS에서 네이티브로 실행될 수 있습니다. 에뮬레이션이 필요 없을 뿐만 아니라, CPU SSE 명령어와 같은 플랫폼 및 하드웨어 관련 최적화도 모두 지원됩니다. 이 덕분에 ASF는 완벽한 호환성과 신뢰성을 유지하면서도 뛰어난 성능과 최적화를 달성할 수 있습니다.
 
-즉, ASF는 **특정 OS를 요구하지 않습니다**. 필요한 것은 해당 OS 자체가 아니라 정상 작동하는 **런타임**이기 때문입니다. 해당 런타임이 ASF 코드를 제대로 실행하기만 한다면, 기반 OS가 Windows, Linux, macOS, BSD, 소니 플레이스테이션 4, 닌텐도 Wii, 심지어 여러분의 토스터이든 상관없습니다 – **[.NET이 존재하는 한](https://dotnet.microsoft.com/download/dotnet)**, 그에 대응하는 **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**도 존재합니다(`generic` 버전으로).
+즉, ASF는 **특정 OS를 요구하지 않습니다**. 필요한 것은 해당 OS 자체가 아니라 정상 작동하는 **런타임**이기 때문입니다. 해당 런타임이 ASF 코드를 제대로 실행하기만 한다면, 기반 OS가 Windows, Linux, macOS, BSD, 소니 플레이스테이션 4, 닌텐도 Wii, 심지어 여러분의 토스터이든 상관없습니다 – **[.NET이 존재하는 한](https://dotnet.microsoft.com/download/dotnet)**, 그에 대응하는 **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 도 존재합니다(`generic` 버전으로).
 
-다만, ASF를 어디서 실행하든 관계없이, 대상 플랫폼에 **[.NET 필수 구성 요소](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)**가 설치되어 있는지 반드시 확인해야 합니다. 이는 런타임이 제대로 동작하는 데 필요한 저수준(low-level) 라이브러리이며, ASF가 애초에 작동하기 위한 핵심 요소입니다. 아마 그 중 일부(혹은 전부)는 이미 설치되어 있을 가능성이 높습니다.
+다만, ASF를 어디서 실행하든 관계없이, 대상 플랫폼에 **[.NET 필수 구성 요소](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** 가 설치되어 있는지 반드시 확인해야 합니다. 이는 런타임이 제대로 동작하는 데 필요한 저수준(low-level) 라이브러리이며, ASF가 애초에 작동하기 위한 핵심 요소입니다. 아마 그 중 일부(혹은 전부)는 이미 설치되어 있을 가능성이 높습니다.
 
 ---
 
@@ -40,13 +40,13 @@ OS별(OS-specific) 패키지는 generic 패키지에 포함된 managed 코드 �
 
 물론, 사용 중인 OS-아키텍처 조합에 맞는 OS별 패키지가 없더라도, 직접 적절한 .NET 런타임을 설치하고 generic ASF 버전을 실행하실 수 있습니다. 이것이 바로 generic 버전이 존재하는 주된 이유이기도 합니다. Generic ASF 빌드는 플랫폼에 구애받지 않으며, 정상 작동하는 .NET 런타임이 있는 모든 플랫폼에서 실행됩니다. 여기서 중요한 점은, ASF가 필요로 하는 것은 특정 OS나 아키텍처가 아니라 .NET 런타임이라는 것입니다. 예를 들어 32비트 Windows를 사용 중이라면, 전용 `win-x86` ASF 버전이 없더라도 `win-x86` 버전의 .NET SDK를 설치하고 generic ASF를 문제없이 실행할 수 있습니다. 존재하는 모든 OS-아키텍처 조합을 전부 지원할 수는 없기 때문에, 어딘가에는 선을 그을 수밖에 없습니다. x86이 바로 그 대표적인 예시로, 최소 2004년부터 이미 구식(obsolete) 아키텍처가 되었습니다.
 
-.NET 10.0이 지원하는 전체 플랫폼 및 OS 목록은 **[릴리스 노트](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**를 참고하세요.
+.NET 10.0이 지원하는 전체 플랫폼 및 OS 목록은 **[릴리스 노트](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)** 를 참고하세요.
 
 ---
 
 ## 런타임 요구사항
 
-OS별(OS-specific) 패키지를 사용 중이라면 런타임 요구사항을 걱정할 필요가 없습니다. ASF는 항상 필요한 최신 런타임을 함께 제공하며, **[.NET 필수 구성 요소](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)**가 설치되어 있고 최신 상태이기만 하면 정상적으로 작동합니다. 다시 말해, **.NET 런타임이나 SDK를 별도로 설치할 필요가 없습니다**. OS별 빌드는 오직 네이티브 OS 의존성(필수 구성 요소)만을 필요로 할 뿐, 그 외에는 아무것도 필요하지 않기 때문입니다.
+OS별(OS-specific) 패키지를 사용 중이라면 런타임 요구사항을 걱정할 필요가 없습니다. ASF는 항상 필요한 최신 런타임을 함께 제공하며, **[.NET 필수 구성 요소](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** 가 설치되어 있고 최신 상태이기만 하면 정상적으로 작동합니다. 다시 말해, **.NET 런타임이나 SDK를 별도로 설치할 필요가 없습니다**. OS별 빌드는 오직 네이티브 OS 의존성(필수 구성 요소)만을 필요로 할 뿐, 그 외에는 아무것도 필요하지 않기 때문입니다.
 
 하지만 **generic** ASF 패키지를 실행하려는 경우에는, 사용 중인 .NET 런타임이 ASF가 요구하는 플랫폼을 지원하는지 반드시 확인해야 합니다.
 

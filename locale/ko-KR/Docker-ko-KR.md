@@ -1,16 +1,16 @@
 # 도커
 
-ASF는 **[docker 컨테이너](https://www.docker.com/what-container)** 형태로도 제공됩니다. 저희의 docker 패키지는 현재 **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)**와 **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)**에서 이용 가능합니다.
+ASF는 **[docker 컨테이너](https://www.docker.com/what-container)** 형태로도 제공됩니다. 저희의 docker 패키지는 현재 **[ghcr.io](https://github.com/JustArchiNET/ArchiSteamFarm/pkgs/container/archisteamfarm)** 와 **[Docker Hub](https://hub.docker.com/r/justarchi/archisteamfarm)** 에서 이용 가능합니다.
 
-ASF를 Docker 컨테이너에서 실행하는 것은 **고급 설정(advanced setup)**으로 간주되며, 대다수의 사용자에게는 **필요하지 않고**, 일반적으로 컨테이너를 사용하지 않는 설정에 비해 **별다른 이점이 없다는** 점을 유의해야 합니다. ASF를 서비스로 실행하기 위한 방법으로(예: OS와 함께 자동 시작되도록 하기 위해) Docker를 고려하고 계시다면, 대신 **[관리(management)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)** 섹션을 읽어보시고 적절한 `systemd` 서비스를 설정하시는 것을 고려해보세요. 이는 Docker 컨테이너에서 ASF를 실행하는 것보다 **거의 항상** 더 나은 방법입니다.
+ASF를 Docker 컨테이너에서 실행하는 것은 **고급 설정(advanced setup)** 으로 간주되며, 대다수의 사용자에게는 **필요하지 않고**, 일반적으로 컨테이너를 사용하지 않는 설정에 비해 **별다른 이점이 없다는** 점을 유의해야 합니다. ASF를 서비스로 실행하기 위한 방법으로(예: OS와 함께 자동 시작되도록 하기 위해) Docker를 고려하고 계시다면, 대신 **[관리(management)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)** 섹션을 읽어보시고 적절한 `systemd` 서비스를 설정하시는 것을 고려해보세요. 이는 Docker 컨테이너에서 ASF를 실행하는 것보다 **거의 항상** 더 나은 방법입니다.
 
-Docker 컨테이너에서 ASF를 실행하면 보통 직접 마주하고 해결해야 하는 **여러 새로운 문제와 이슈**가 발생합니다. 이러한 이유로, 이미 Docker에 대한 지식이 있고 내부 동작 방식을 이해하는 데 별도의 도움이 필요하지 않은 경우가 아니라면 이를 피하시길 **강력히** 권장드립니다. Docker 내부 동작에 대해서는 ASF 위키에서 자세히 다루지 않습니다. 이 섹션은 매우 복잡한 구성의 정당한 사용 사례를 위한 것으로, 예를 들어 ASF가 `systemd` 서비스에서 기본 제공하는 표준 샌드박싱(이미 매우 고급 보안 메커니즘을 통해 우수한 프로세스 격리를 보장함)을 넘어서는 고급 네트워킹이나 보안이 필요한 경우입니다. 이런 소수의 사용자를 위해, 여기서는 ASF의 Docker 호환성에 관한 개념을 좀 더 자세히 설명합니다. 다만 이 부분에 한해서이며, ASF와 함께 Docker를 사용하기로 결정했다면 사용자 스스로 충분한 Docker 지식을 갖추고 있다고 가정합니다.
+Docker 컨테이너에서 ASF를 실행하면 보통 직접 마주하고 해결해야 하는 **여러 새로운 문제와 이슈** 가 발생합니다. 이러한 이유로, 이미 Docker에 대한 지식이 있고 내부 동작 방식을 이해하는 데 별도의 도움이 필요하지 않은 경우가 아니라면 이를 피하시길 **강력히** 권장드립니다. Docker 내부 동작에 대해서는 ASF 위키에서 자세히 다루지 않습니다. 이 섹션은 매우 복잡한 구성의 정당한 사용 사례를 위한 것으로, 예를 들어 ASF가 `systemd` 서비스에서 기본 제공하는 표준 샌드박싱(이미 매우 고급 보안 메커니즘을 통해 우수한 프로세스 격리를 보장함)을 넘어서는 고급 네트워킹이나 보안이 필요한 경우입니다. 이런 소수의 사용자를 위해, 여기서는 ASF의 Docker 호환성에 관한 개념을 좀 더 자세히 설명합니다. 다만 이 부분에 한해서이며, ASF와 함께 Docker를 사용하기로 결정했다면 사용자 스스로 충분한 Docker 지식을 갖추고 있다고 가정합니다.
 
 ---
 
 ## 태그
 
-ASF는 여러 종류의 **[태그(tags)](https://hub.docker.com/r/justarchi/archisteamfarm/tags)**를 통해 제공됩니다:
+ASF는 여러 종류의 **[태그(tags)](https://hub.docker.com/r/justarchi/archisteamfarm/tags)** 를 통해 제공됩니다:
 
 
 ### `main`
@@ -20,7 +20,7 @@ ASF는 여러 종류의 **[태그(tags)](https://hub.docker.com/r/justarchi/arch
 
 ### `released`
 
-pre-release를 포함하여 항상 최신 **[릴리스된](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF 버전을 가리키는 ASF의 범용 빌드입니다. `main` 태그와 달리, 이 이미지는 새로운 GitHub 태그가 푸시될 때마다 업데이트됩니다. 안정적이면서도 새로운, 최첨단에 있기를 좋아하는 고급 사용자를 위한 것입니다. 실제로는 pull 시점에서 가장 최신의 `A.B.C.D` 릴리스를 가리키는 롤링 태그와 동일하게 동작합니다. 이 태그를 사용하는 것은 저희 **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-kr)**를 사용하는 것과 동일하다는 점에 유의하세요.
+pre-release를 포함하여 항상 최신 **[릴리스된](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF 버전을 가리키는 ASF의 범용 빌드입니다. `main` 태그와 달리, 이 이미지는 새로운 GitHub 태그가 푸시될 때마다 업데이트됩니다. 안정적이면서도 새로운, 최첨단에 있기를 좋아하는 고급 사용자를 위한 것입니다. 실제로는 pull 시점에서 가장 최신의 `A.B.C.D` 릴리스를 가리키는 롤링 태그와 동일하게 동작합니다. 이 태그를 사용하는 것은 저희 **[pre-release](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-kr)** 를 사용하는 것과 동일하다는 점에 유의하세요.
 
 ### `안정 버전`
 
@@ -52,13 +52,13 @@ pre-release를 포함하여 항상 최신 **[릴리스된](https://github.com/Ju
 
 ASF Docker 이미지는 현재 `linux` 플랫폼에서 `x64`, `arm`, `arm64` 3가지 아키텍처를 대상으로 빌드됩니다. 더 많은 정보는 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)** 항목을 참고하십시오.
 
-저희 태그는 멀티 플랫폼 매니페스트를 사용하므로, 이미지를 pull할 때 사용자의 기기에 설치된 Docker가 해당 플랫폼에 맞는 이미지를 자동으로 선택합니다. 혹시라도 현재 실행 중인 플랫폼과 다른 특정 플랫폼용 이미지를 pull하고 싶다면, `docker run`과 같은 적절한 docker 명령어에서 `--platform` 스위치를 사용하면 됩니다. 자세한 내용은 **[이미지 매니페스트(image manifest)](https://docs.docker.com/registry/spec/manifest-v2-2)**에 관한 docker 문서를 참고하세요.
+저희 태그는 멀티 플랫폼 매니페스트를 사용하므로, 이미지를 pull할 때 사용자의 기기에 설치된 Docker가 해당 플랫폼에 맞는 이미지를 자동으로 선택합니다. 혹시라도 현재 실행 중인 플랫폼과 다른 특정 플랫폼용 이미지를 pull하고 싶다면, `docker run`과 같은 적절한 docker 명령어에서 `--platform` 스위치를 사용하면 됩니다. 자세한 내용은 **[이미지 매니페스트(image manifest)](https://docs.docker.com/registry/spec/manifest-v2-2)** 에 관한 docker 문서를 참고하세요.
 
 ---
 
 ## 사용법
 
-완전한 참조는 **[도커 공식 문서](https://docs.docker.com/engine/reference/commandline/docker)**를 참고하시고, 이 가이드에서는 간단한 사용법만 다룹니다. 더 깊이 공부하는 것도 좋습니다.
+완전한 참조는 **[도커 공식 문서](https://docs.docker.com/engine/reference/commandline/docker)** 를 참고하시고, 이 가이드에서는 간단한 사용법만 다룹니다. 더 깊이 공부하는 것도 좋습니다.
 
 ### 안녕하세요 ASF!
 
@@ -98,7 +98,7 @@ docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always ju
 
 ASF 컨테이너는 기본적으로 `root` 사용자로 초기화되어 내부 권한 관련 작업을 처리할 수 있으며, 이후 메인 프로세스의 나머지 부분에서는 `asf`(UID `1000`) 사용자로 전환됩니다. 이는 대다수 사용자에게는 문제가 없지만, 공유 볼륨에는 영향을 미칩니다. 새로 생성되는 파일은 일반적으로 `asf` 사용자 소유가 되는데, 공유 볼륨에 다른 사용자를 지정하고 싶다면 원하지 않는 상황일 수 있습니다.
 
-ASF가 실행되는 사용자를 변경하는 방법에는 두 가지가 있습니다. 첫 번째, 권장되는 방법은 실행하고자 하는 대상 UID를 `ASF_UID` 환경 변수로 지정하는 것입니다. 두 번째, 대안적인 방법은 docker가 직접 지원하는 `--user` **[플래그](https://docs.docker.com/engine/reference/run/#user)**를 전달하는 것입니다.
+ASF가 실행되는 사용자를 변경하는 방법에는 두 가지가 있습니다. 첫 번째, 권장되는 방법은 실행하고자 하는 대상 UID를 `ASF_UID` 환경 변수로 지정하는 것입니다. 두 번째, 대안적인 방법은 docker가 직접 지원하는 `--user` **[플래그](https://docs.docker.com/engine/reference/run/#user)** 를 전달하는 것입니다.
 
 예를 들어 `id -u` 명령어로 본인의 `uid`를 확인한 뒤, 위에서 설명한 대로 지정하면 됩니다. 예를 들어, 대상 사용자의 `uid`가 1001인 경우:
 
@@ -169,9 +169,9 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --
 
 ## IPC
 
-`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)**의 기본값을 변경하지 않았다면, 이는 이미 활성화되어 있습니다. 다만, Docker 컨테이너에서 IPC가 작동하려면 두 가지를 추가로 해야 합니다. 첫째, `IPCPassword`를 사용하거나, 이를 사용하지 않고도 외부에서 연결할 수 있도록 커스텀 `IPC.config`에서 기본 `KnownNetworks`를 수정해야 합니다. 정말로 무엇을 하는지 정확히 알고 있는 경우가 아니라면, 그냥 `IPCPassword`를 사용하세요. 둘째, docker는 루프백 인터페이스로 외부 트래픽을 라우팅할 수 없으므로, 기본 수신 대기 주소인 `localhost`를 수정해야 합니다. 모든 인터페이스를 리슨하는 설정값의 예시입니다. `http://*:1242`. 물론 로컬 LAN이나 VPN 네트워크 같은 더 제한적인 바인딩을 사용할 수도 있지만, 외부에서 라우팅 가능해야 합니다. `localhost`는 게스트 기기안에서만 라우팅하므로 이것이 불가능합니다.
+`IPC` **[전역 설정 속성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 의 기본값을 변경하지 않았다면, 이는 이미 활성화되어 있습니다. 다만, Docker 컨테이너에서 IPC가 작동하려면 두 가지를 추가로 해야 합니다. 첫째, `IPCPassword`를 사용하거나, 이를 사용하지 않고도 외부에서 연결할 수 있도록 커스텀 `IPC.config`에서 기본 `KnownNetworks`를 수정해야 합니다. 정말로 무엇을 하는지 정확히 알고 있는 경우가 아니라면, 그냥 `IPCPassword`를 사용하세요. 둘째, docker는 루프백 인터페이스로 외부 트래픽을 라우팅할 수 없으므로, 기본 수신 대기 주소인 `localhost`를 수정해야 합니다. 모든 인터페이스를 리슨하는 설정값의 예시입니다. `http://*:1242`. 물론 로컬 LAN이나 VPN 네트워크 같은 더 제한적인 바인딩을 사용할 수도 있지만, 외부에서 라우팅 가능해야 합니다. `localhost`는 게스트 기기안에서만 라우팅하므로 이것이 불가능합니다.
 
-위와 같이 하려면, 아래와 같은 **[사용자 설정 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR#custom-configuration)**를 사용해야 합니다.
+위와 같이 하려면, 아래와 같은 **[사용자 설정 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR#custom-configuration)** 를 사용해야 합니다.
 
 ```json
 {

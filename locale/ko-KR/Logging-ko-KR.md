@@ -1,6 +1,6 @@
 # 로그
 
-ASF는 런타임 중 사용될 사용자 지정 커스텀 로깅 모듈을 설정할 수 있도록 해줍니다. 애플리케이션 디렉토리에 `NLog.config`라는 특수 파일을 배치하면 이 기능을 사용하실 수 있습니다. NLog의 전체 문서는 **[NLog 위키](https://github.com/NLog/NLog/wiki/Configuration-file)**에서 확인하실 수 있으며, 이에 더해 여기서도 유용한 예시들을 함께 제공해드립니다.
+ASF는 런타임 중 사용될 사용자 지정 커스텀 로깅 모듈을 설정할 수 있도록 해줍니다. 애플리케이션 디렉토리에 `NLog.config`라는 특수 파일을 배치하면 이 기능을 사용하실 수 있습니다. NLog의 전체 문서는 **[NLog 위키](https://github.com/NLog/NLog/wiki/Configuration-file)** 에서 확인하실 수 있으며, 이에 더해 여기서도 유용한 예시들을 함께 제공해드립니다.
 
 ---
 
@@ -63,7 +63,7 @@ ASF는 사용자/채팅 메시지와 같은 추가 정보를 `Trace` 로깅 레�
 
 일반적으로 ASF는 `grep`과 같은 제3자 도구로 사용자가 직접 수동으로 필터링하도록 강제하는 대신, 원하는 메시지만 로그로 남길 수 있도록 최대한 쉽고 편리하게 만들려고 노력합니다. 아래에 설명된 대로 NLog를 올바르게 설정하기만 하면, 전체 데이터베이스와 같은 커스텀 타겟을 포함하여 매우 복잡한 로깅 규칙까지도 지정하실 수 있습니다.
 
-버전 관리와 관련하여 - ASF는 ASF 릴리스 시점 기준으로 **[NuGet](https://www.nuget.org/packages/NLog)**에서 구할 수 있는 가장 최신 버전의 NLog를 항상 함께 배포하려고 노력합니다. NLog 위키에서 찾을 수 있는 어떤 기능이든 ASF에서 사용하는 데 문제가 없어야 합니다 - 다만 최신 버전의 ASF를 사용하고 계신지만 확인해 주세요.
+버전 관리와 관련하여 - ASF는 ASF 릴리스 시점 기준으로 **[NuGet](https://www.nuget.org/packages/NLog)** 에서 구할 수 있는 가장 최신 버전의 NLog를 항상 함께 배포하려고 노력합니다. NLog 위키에서 찾을 수 있는 어떤 기능이든 ASF에서 사용하는 데 문제가 없어야 합니다 - 다만 최신 버전의 ASF를 사용하고 계신지만 확인해 주세요.
 
 ASF 통합의 일환으로, ASF는 아래에서 설명할 추가적인 ASF 전용 NLog 로깅 타겟도 지원합니다.
 
@@ -109,7 +109,7 @@ ASF 통합의 일환으로, ASF는 아래에서 설명할 추가적인 ASF 전�
 
 이제 ASF를 실행하시면, 날짜, 레벨, 로거 이름이 사라지고 `Function() Message` 형식의 ASF 메시지만 남는 것을 확인하실 수 있습니다.
 
-또한 설정을 수정하여 두 개 이상의 타겟에 로그를 기록할 수도 있습니다. `ColoredConsole`과 **[`File`](https://github.com/nlog/nlog/wiki/File-target)**에 동시에 로그를 기록해봅시다.
+또한 설정을 수정하여 두 개 이상의 타겟에 로그를 기록할 수도 있습니다. `ColoredConsole`과 **[`File`](https://github.com/nlog/nlog/wiki/File-target)** 에 동시에 로그를 기록해봅시다.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -128,7 +128,7 @@ ASF 통합의 일환으로, ASF는 아래에서 설명할 추가적인 ASF 전�
 
 완료되었습니다. 이제 모든 것이 `ColoredConsole`과 `File`에 로그로 기록됩니다. 사용자 지정 `fileName`이나 추가 옵션도 설정할 수 있다는 것을 눈치채셨나요?
 
-마지막으로, ASF는 사용자가 현재 상황을 더 쉽게 이해할 수 있도록 다양한 로그 레벨을 사용합니다. 이 정보를 활용하여 로깅의 심각도(severity)를 수정할 수 있습니다. 모든 것을(`Trace`) `File`에 기록하되, `ColoredConsole`에는 `Warning` 이상의 **[로그 레벨](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)**만 기록하고 싶다고 가정해봅시다. `rules`를 수정하여 이를 달성할 수 있습니다:
+마지막으로, ASF는 사용자가 현재 상황을 더 쉽게 이해할 수 있도록 다양한 로그 레벨을 사용합니다. 이 정보를 활용하여 로깅의 심각도(severity)를 수정할 수 있습니다. 모든 것을(`Trace`) `File`에 기록하되, `ColoredConsole`에는 `Warning` 이상의 **[로그 레벨](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels)** 만 기록하고 싶다고 가정해봅시다. `rules`를 수정하여 이를 달성할 수 있습니다:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -170,7 +170,7 @@ ASF 통합의 일환으로, ASF는 아래에서 설명할 추가적인 ASF 전�
 
 ## 고급 사용법
 
-위의 예시들은 ASF와 함께 사용할 수 있는 나만의 로깅 규칙을 정의하는 것이 얼마나 쉬운지 보여드리기 위해 비교적 간단하게 만들어졌습니다. NLog는 다양한 용도로 활용하실 수 있습니다. 예를 들어 `Database`에 로그를 보관하는 것과 같은 복잡한 타겟, (오래된 `File` 로그를 제거하는 것과 같은) 로그 순환(rotation), 커스텀 `Layout` 사용, 자신만의 `<when>` 로깅 필터 선언 등 다양한 활용이 가능합니다. 원하시는 대로 ASF 로깅 모듈을 세밀하게 조정할 수 있도록, 이용 가능한 모든 옵션을 알아보기 위해 전체 **[NLog 문서](https://github.com/nlog/nlog/wiki/Configuration-file)**를 꼭 읽어보시길 권장드립니다. 이는 정말 강력한 도구이며, ASF 로깅을 커스터마이징하는 것이 이보다 더 쉬운 적은 없었습니다.
+위의 예시들은 ASF와 함께 사용할 수 있는 나만의 로깅 규칙을 정의하는 것이 얼마나 쉬운지 보여드리기 위해 비교적 간단하게 만들어졌습니다. NLog는 다양한 용도로 활용하실 수 있습니다. 예를 들어 `Database`에 로그를 보관하는 것과 같은 복잡한 타겟, (오래된 `File` 로그를 제거하는 것과 같은) 로그 순환(rotation), 커스텀 `Layout` 사용, 자신만의 `<when>` 로깅 필터 선언 등 다양한 활용이 가능합니다. 원하시는 대로 ASF 로깅 모듈을 세밀하게 조정할 수 있도록, 이용 가능한 모든 옵션을 알아보기 위해 전체 **[NLog 문서](https://github.com/nlog/nlog/wiki/Configuration-file)** 를 꼭 읽어보시길 권장드립니다. 이는 정말 강력한 도구이며, ASF 로깅을 커스터마이징하는 것이 이보다 더 쉬운 적은 없었습니다.
 
 ---
 
@@ -182,7 +182,7 @@ ASF는 사용자 입력을 기다릴 때, `ColoredConsole`이나 `Console` 타�
 
 ## 채팅 로그
 
-ASF는 채팅 로깅에 대한 확장 지원을 포함하고 있어, 수신/발신된 모든 메시지를 `Trace` 로깅 레벨에서 기록할 뿐만 아니라, 이와 관련된 추가 정보를 **[이벤트 속성(event properties)](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)**으로도 노출합니다. 이는 어차피 채팅 메시지를 명령어로 처리해야 하기 때문에, 이러한 이벤트를 로그로 기록하는 데 별도의 비용이 들지 않기 때문입니다. 이를 통해 사용자는 추가적인 로직을 구현할 수 있습니다(예: ASF를 본인만의 개인 Steam 채팅 아카이브로 만드는 것).
+ASF는 채팅 로깅에 대한 확장 지원을 포함하고 있어, 수신/발신된 모든 메시지를 `Trace` 로깅 레벨에서 기록할 뿐만 아니라, 이와 관련된 추가 정보를 **[이벤트 속성(event properties)](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer)** 으로도 노출합니다. 이는 어차피 채팅 메시지를 명령어로 처리해야 하기 때문에, 이러한 이벤트를 로그로 기록하는 데 별도의 비용이 들지 않기 때문입니다. 이를 통해 사용자는 추가적인 로직을 구현할 수 있습니다(예: ASF를 본인만의 개인 Steam 채팅 아카이브로 만드는 것).
 
 ### 이벤트 속성
 
@@ -196,7 +196,7 @@ ASF는 채팅 로깅에 대한 확장 지원을 포함하고 있어, 수신/발�
 
 ### 예시
 
-이 예시는 위에서 다룬 저희의 `ColoredConsole` 기본 예시를 기반으로 합니다. 이해하시기 전에, 먼저 NLog 로깅의 기본 개념을 익히기 위해 **[위 내용](#examples)**을 먼저 확인해보시기를 강력히 권장드립니다.
+이 예시는 위에서 다룬 저희의 `ColoredConsole` 기본 예시를 기반으로 합니다. 이해하시기 전에, 먼저 NLog 로깅의 기본 개념을 익히기 위해 **[위 내용](#examples)** 을 먼저 확인해보시기를 강력히 권장드립니다.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -219,7 +219,7 @@ ASF는 채팅 로깅에 대한 확장 지원을 포함하고 있어, 수신/발�
 
 저희는 기본 `ColoredConsole` 예시에서부터 시작하여, 이를 한층 더 확장했습니다. 가장 먼저, 그룹 채널과 Steam 사용자별로 영구적인 채팅 로그 파일을 준비했습니다 - 이는 ASF가 저희에게 세련된 방식으로 제공하는 추가 속성 덕분에 가능한 일입니다. 또한 현재 날짜, 메시지 내용, 발신/수신 정보, 그리고 Steam 사용자 자체만을 기록하는 커스텀 레이아웃을 사용하기로 결정했습니다. 마지막으로, 저희의 채팅 로깅 규칙을 오직 `Trace` 레벨에서만, 오직 `MainAccount` 봇에서만, 그리고 채팅 로깅과 관련된 함수(메시지 수신 및 에코를 위한 `OnIncoming*`, ASF 메시지 발신을 위한 `SendMessage*`)에서만 활성화했습니다.
 
-위 예시는 **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)**과 대화할 때 `logs/chat/0-0-76561198069026042.txt` 파일을 생성합니다:
+위 예시는 **[ArchiBot](https://steamcommunity.com/profiles/76561198069026042)** 과 대화할 때 `logs/chat/0-0-76561198069026042.txt` 파일을 생성합니다:
 
 ```text
 2018-07-26 01:38:38 how are you doing? -> 76561198069026042
@@ -301,7 +301,7 @@ _chatGroupID_ - 64비트 long unsigned integer로 선언된 그룹 채팅의 ID�
 
 _steamID_ - 64비트 long unsigned integer로 선언된 대상 Steam 사용자의 SteamID(예: `SteamOwnerID`) 또는 `chatGroupID`가 설정된 경우 대상 `chatID`입니다. 필수 항목입니다. 기본값은 `0`이며, 이 경우 로깅 대상이 완전히 비활성화됩니다.
 
-_botName_ - 위에서 선언한 `steamID`로 메시지를 보낼 봇의 이름입니다(ASF가 인식하는 이름으로, 대소문자를 구분합니다). 필수 항목이 아닙니다. 기본값은 `null`이며, 이 경우 현재 연결된 봇 중 **임의의 봇(any)**이 자동으로 선택됩니다. `SteamTarget`은 대상의 `steamID`가 친구 목록에 있어야 한다는 등 여러 Steam 제한 사항을 고려하지 않으므로, 이 값을 적절히 설정하는 것이 좋습니다. 이 변수는 [layout](https://github.com/NLog/NLog/wiki/Layouts) 타입으로 정의되어 있으므로, 메시지를 생성한 봇을 사용하기 위한 `${logger}`와 같은 특수 구문을 사용할 수 있습니다.
+_botName_ - 위에서 선언한 `steamID`로 메시지를 보낼 봇의 이름입니다(ASF가 인식하는 이름으로, 대소문자를 구분합니다). 필수 항목이 아닙니다. 기본값은 `null`이며, 이 경우 현재 연결된 봇 중 **임의의 봇(any)** 이 자동으로 선택됩니다. `SteamTarget`은 대상의 `steamID`가 친구 목록에 있어야 한다는 등 여러 Steam 제한 사항을 고려하지 않으므로, 이 값을 적절히 설정하는 것이 좋습니다. 이 변수는 [layout](https://github.com/NLog/NLog/wiki/Layouts) 타입으로 정의되어 있으므로, 메시지를 생성한 봇을 사용하기 위한 `${logger}`와 같은 특수 구문을 사용할 수 있습니다.
 
 ---
 
@@ -346,7 +346,7 @@ ASF 프로세스에 참여 중인 `steamID`와 함께 `SteamTarget`에서 `Debug
 
 ### HistoryTarget
 
-이 대상은 **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-api)**의 `/Api/NLog` 엔드포인트에서 고정 크기의 로깅 기록(history)을 제공하기 위해 ASF 내부적으로 사용되며, 이후 ASF-ui 및 기타 도구에서 이를 활용할 수 있습니다. 일반적으로 이 대상은 다른 사용자 지정을 위해 이미 커스텀 NLog config를 사용 중이고, ASF API(예: ASF-ui)에 로그를 노출하고자 할 때만 정의하면 됩니다. 저장된 메시지의 기본 레이아웃이나 `maxCount`를 수정하고 싶을 때도 선언할 수 있습니다.
+이 대상은 **[ASF API](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-kr#asf-api)** 의 `/Api/NLog` 엔드포인트에서 고정 크기의 로깅 기록(history)을 제공하기 위해 ASF 내부적으로 사용되며, 이후 ASF-ui 및 기타 도구에서 이를 활용할 수 있습니다. 일반적으로 이 대상은 다른 사용자 지정을 위해 이미 커스텀 NLog config를 사용 중이고, ASF API(예: ASF-ui)에 로그를 노출하고자 할 때만 정의하면 됩니다. 저장된 메시지의 기본 레이아웃이나 `maxCount`를 수정하고 싶을 때도 선언할 수 있습니다.
 
 ASF에서 사용되는 모든 환경에서 지원됩니다.
 

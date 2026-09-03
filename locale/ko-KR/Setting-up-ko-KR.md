@@ -1,6 +1,6 @@
 # 설치하기
 
-여기 오신게 처음인가요? 환영합니다! 저희 프로젝트에 관심을 가진 또 한 분의 여행자를 만나게 되어 매우 기쁩니다. 다만 큰 힘에는 큰 책임이 따른다는 점을 유념해 주세요. ASF는 Steam과 관련된 다양한 작업을 수행할 수 있지만, 이는 어디까지나 여러분이 **사용법을 배울 만큼의 관심을 기울일 때**에 한합니다. 실제로 위키를 읽고, 저희 가이드라인을 따르며, 다양한 ASF 개념을 익히다 보면 결국 현존하는 가장 강력한 Steam 도구 중 하나를 다루는 독보적인 기술을 얻게 될 것입니다.
+여기 오신게 처음인가요? 환영합니다! 저희 프로젝트에 관심을 가진 또 한 분의 여행자를 만나게 되어 매우 기쁩니다. 다만 큰 힘에는 큰 책임이 따른다는 점을 유념해 주세요. ASF는 Steam과 관련된 다양한 작업을 수행할 수 있지만, 이는 어디까지나 여러분이 **사용법을 배울 만큼의 관심을 기울일 때** 에 한합니다. 실제로 위키를 읽고, 저희 가이드라인을 따르며, 다양한 ASF 개념을 익히다 보면 결국 현존하는 가장 강력한 Steam 도구 중 하나를 다루는 독보적인 기술을 얻게 될 것입니다.
 
 **한 번에 하나씩** 진행하실 것을 권장합니다. ASF는 매우 다양한 측면을 다루며, 그중 일부는 상당히 단순하지만 어떤 것들은 지나치게 복잡할 수 있습니다. 모든 것을 한 번에 이해하거나 읽을 필요는 없으며, 오히려 여유롭게 진행하시기를 권장합니다. 편안하게 마음먹고, 좋아하는 음료를 한 잔 준비한 뒤, 한 시간 정도 시간을 내어 저희 강의에 빠져 보세요. 그만한 가치가 있을 것이라고 약속드릴 수 있습니다.
 
@@ -29,7 +29,7 @@ ASF 바이너리 파일을 받고 나면, 프로그램은 ASF가 정확히 무�
 
 첫 번째 단계는 당신의 OS가 ASF를 제대로 실해할 수 있는지를 확인하는 것입니다. 굳이 아실 필요는 없지만, ASF는 .NET 플랫폼 기반의 C#으로 작성되었으며, 아직 여러분의 플랫폼에 없는 네이티브 라이브러리를 필요로 할 수 있습니다. 3D 게임의 DirectX나 자동차의 시동 엔진 같은 것이라고 생각하시면 됩니다.
 
-Windows, Linux, macOS 중 무엇을 사용하느냐에 따라 요구 사항이 달라집니다. 참고 문서는 **[.NET 사전 요구 사항](https://docs.microsoft.com/dotnet/core/install)**이지만, 편의를 위해 필요한 패키지를 아래에 모두 정리해 두었으므로, 문제가 발생하거나 추가로 궁금한 점이 생기지 않는 한 해당 문서를 읽으실 필요는 전혀 없습니다.
+Windows, Linux, macOS 중 무엇을 사용하느냐에 따라 요구 사항이 달라집니다. 참고 문서는 **[.NET 사전 요구 사항](https://docs.microsoft.com/dotnet/core/install)** 이지만, 편의를 위해 필요한 패키지를 아래에 모두 정리해 두었으므로, 문제가 발생하거나 추가로 궁금한 점이 생기지 않는 한 해당 문서를 읽으실 필요는 전혀 없습니다.
 
 당신의 시스템에 일부(혹은 전체) 종속성이 이미 존재하는 것은 사용하고 있는 제3자 소프트웨어가 설치했을 수 있으므로 완벽하게 정상입니다. 그렇더라도 반드시 그럴 필요는 없으니, 사용 중인 OS에 맞는 설치 프로그램을 실행해야 합니다. 이러한 종속성이 없으면 ASF는 아예 실행되지 않으며, 무엇이 잘못되었는지에 대한 유용한 정보도 거의 얻을 수 없습니다.
 
@@ -37,7 +37,7 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 
 #### **[Windows](https://docs.microsoft.com/dotnet/core/install/windows)**:
 - **[Microsoft Visual C++ 재배포 가능 패키지 업데이트](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version)** (64비트는 **[x64](https://aka.ms/vc14/vc_redist.x64.exe)**, 32비트는 **[x86](https://aka.ms/vc14/vc_redist.x86.exe)**, 64비트 ARM은 **[arm64](https://aka.ms/vc14/vc_redist.arm64.exe)**)
-- 모든 윈도우 업데이트를 미리 설치해 놓는 것을 매우 권장합니다. 이를 활성화하지 않은 경우 최소한 **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**과 **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**이 필요하며, 더 많은 업데이트가 필요할 수도 있습니다. Windows가 최신 상태이거나 적어도 충분히 최근 버전이라면 이 부분은 신경 쓰지 않으셔도 됩니다.
+- 모든 윈도우 업데이트를 미리 설치해 놓는 것을 매우 권장합니다. 이를 활성화하지 않은 경우 최소한 **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** 과 **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)** 이 필요하며, 더 많은 업데이트가 필요할 수도 있습니다. Windows가 최신 상태이거나 적어도 충분히 최근 버전이라면 이 부분은 신경 쓰지 않으셔도 됩니다.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
 리눅스 배포판에 따라 패키지 이름이 다릅니다. 아래에 공통적인 것들을 나열했습니다. 데비안에서는 `apt`, CentOS에서는 `yum` 등 OS에서 사용하는 자체 패키지 관리자를 통해 전부를 설치할 수 있습니다. 아래는 어떤 배포판을 사용하든 제공될 만한 상당히 표준적인 라이브러리들이며, 사용 중인 환경에서 어떤 이름으로 불리는지만 확인하면 됩니다.
@@ -60,22 +60,22 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 
 ### 다운로드
 
-모든 필요한 종속 프로그램을 다 가지고 있으므로, 다음 단계는 **[최신 ASF 릴리즈](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**를 다운로드 받는 것입니다. ASF는 다양한 변종이 있지만 당신은 OS와 아키텍쳐에 맞는 패키지를 원할 것입니다. 예를들어 `64`-비트 `윈도우`를 사용한다면, `ASF-win-x64` 패키지를 사용하면 됩니다. 사용가능한 변종에 대한 더 많은 정보를 원하시면 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)** 항목을 참고하십시오. ASF는 **32비트 Windows**처럼 저희가 OS별 패키지를 빌드하지 않는 환경에서도 실행할 수 있지만, 그러려면 **[범용(generic) 설정](#generic-setup)**이 필요합니다.
+모든 필요한 종속 프로그램을 다 가지고 있으므로, 다음 단계는 **[최신 ASF 릴리즈](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 다운로드 받는 것입니다. ASF는 다양한 변종이 있지만 당신은 OS와 아키텍쳐에 맞는 패키지를 원할 것입니다. 예를들어 `64`-비트 `윈도우`를 사용한다면, `ASF-win-x64` 패키지를 사용하면 됩니다. 사용가능한 변종에 대한 더 많은 정보를 원하시면 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)** 항목을 참고하십시오. ASF는 **32비트 Windows** 처럼 저희가 OS별 패키지를 빌드하지 않는 환경에서도 실행할 수 있지만, 그러려면 **[범용(generic) 설정](#generic-setup)** 이 필요합니다.
 
 ![에셋](https://i.imgur.com/Ym2xPE5.png)
 
-다운로드 후에 zip 파일의 압축을 폴더에 푸는 것부터 시작하십시오. 이를 위해 특정 도구가 필요하다면 **[7-zip](https://www.7-zip.org)**이면 충분하지만, Windows 내장 압축 해제 기능이나 Linux/macOS의 `unzip` 같은 모든 표준 유틸리티도 문제없이 작동합니다.
+다운로드 후에 zip 파일의 압축을 폴더에 푸는 것부터 시작하십시오. 이를 위해 특정 도구가 필요하다면 **[7-zip](https://www.7-zip.org)** 이면 충분하지만, Windows 내장 압축 해제 기능이나 Linux/macOS의 `unzip` 같은 모든 표준 유틸리티도 문제없이 작동합니다.
 
-ASF는 **자체 디렉터리**에 풀어야 하며, 이미 다른 용도로 사용 중인 기존 디렉터리에 풀어서는 안 된다는 점에 유의하세요. 이는 중요한 사항입니다. ASF에는 자체 파일을 교체하는 자동 업데이트 기능이 포함되어 있으며, 업그레이드 시 오래되었거나 관련 없는 파일을 대개 모두 삭제합니다. 따라서 ASF 디렉터리에 넣어 둔 관련 없는 파일들을 잃을 수 있습니다. ASF와 함께 사용하려는 추가 스크립트나 파일이 있다면 문제될 것은 없습니다. 그런 파일들을 위한 전용 폴더를 만들고, ASF는 한 단계 더 안쪽 폴더에 두시면 됩니다.
+ASF는 **자체 디렉터리** 에 풀어야 하며, 이미 다른 용도로 사용 중인 기존 디렉터리에 풀어서는 안 된다는 점에 유의하세요. 이는 중요한 사항입니다. ASF에는 자체 파일을 교체하는 자동 업데이트 기능이 포함되어 있으며, 업그레이드 시 오래되었거나 관련 없는 파일을 대개 모두 삭제합니다. 따라서 ASF 디렉터리에 넣어 둔 관련 없는 파일들을 잃을 수 있습니다. ASF와 함께 사용하려는 추가 스크립트나 파일이 있다면 문제될 것은 없습니다. 그런 파일들을 위한 전용 폴더를 만들고, ASF는 한 단계 더 안쪽 폴더에 두시면 됩니다.
 
 예시 구조는 다음과 같을 수 있습니다:
 
 ```text
-C:\ASF (where you put your own things)
-    ├── MyNotes.txt (optional)
-    ├── AsfMakeMeCoffeeScript.bat (optional)
-    ├── (...) (any other files of your choice, optional)
-    └── Core (dedicated to ASF only, where you extract the archive)
+C:\ASF (여기에 원하는 파일을 넣으세요)
+    ├── MyNotes.txt (선택 사항)
+    ├── AsfMakeMeCoffeeScript.bat (선택 사항)
+    ├── (...) (원하는 다른 파일, 선택 사항)
+    └── Core (ASF 전용, 여기에 압축 파일을 풉니다)
          ├── ArchiSteamFarm(.exe)
          ├── config
          ├── logs
@@ -90,7 +90,7 @@ C:\ASF (where you put your own things)
 
 마지막 단계인 환경설정을 할 준비가 되었습니다. ASF는 "봇"이라는 개념으로 동작하며, 각 봇은 보통 ASF 안에서 사용하려는 하나의 Steam 계정입니다. 원하는 만큼 봇을 선언할 수 있지만, 처음에는 그중 하나에만 집중하겠습니다. 보통은 주 계정입니다. ASF에는 봇이 아닌 설정 파일들도 있으며, 그중 가장 중요한 것은 인스턴스의 모든 봇에 영향을 미치는 전역 설정 파일입니다.
 
-일반적인 원칙은, **잘 모르거나 어떤 설정이 이해되지 않는다면 아무것도 바꾸지 말고 기본값 그대로 두라**는 것입니다. ASF는 거의 모든 기능을 설정하고, 사용자화하고, 조정할 수 있는 무수한 방법을 제공합니다. 다만 위에서 말씀드린 대로, 처음부터 이를 전부 이해하려 드는 것은 토끼굴에 빠지는 일이며 심각한 혼란, 나아가 **[곧장 나락](https://www.youtube.com/watch?v=KK3KXAECte4)**으로 이어질 수 있습니다. 대신 먼저 작동하는 예시를 만들어 두고, 그다음에 위키의 **[설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 페이지를 참고하면서 **한 번에 하나씩** 바꿔 가며 추가 옵션을 파고들기 시작하시길 권장합니다.
+일반적인 원칙은, **잘 모르거나 어떤 설정이 이해되지 않는다면 아무것도 바꾸지 말고 기본값 그대로 두라** 는 것입니다. ASF는 거의 모든 기능을 설정하고, 사용자화하고, 조정할 수 있는 무수한 방법을 제공합니다. 다만 위에서 말씀드린 대로, 처음부터 이를 전부 이해하려 드는 것은 토끼굴에 빠지는 일이며 심각한 혼란, 나아가 **[곧장 나락](https://www.youtube.com/watch?v=KK3KXAECte4)** 으로 이어질 수 있습니다. 대신 먼저 작동하는 예시를 만들어 두고, 그다음에 위키의 **[설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 페이지를 참고하면서 **한 번에 하나씩** 바꿔 가며 추가 옵션을 파고들기 시작하시길 권장합니다.
 
 ASF 설정은 여러 방법으로 할 수 있습니다. 내장된 ASF-ui 프론트엔드를 이용하거나, 독립형 웹 설정 생성기를 이용하거나, 수동으로 하는 방법이 있습니다. 이에 대해 **[환경설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-KR)** 항목에서 깊게 설명하고 있으므로 더 자세한 정보를 원한다면 참고하십시오. 여기서는 독립형 웹 설정 생성기를 출발점으로 삼겠습니다. 어떤 이유로 ASF-ui가 시작되지 않거나 제대로 작동하지 않더라도 사용할 수 있기 때문입니다.
 
@@ -102,7 +102,7 @@ ASF 설정은 여러 방법으로 할 수 있습니다. 내장된 ASF-ui 프론�
 
 혹시라도 방금 다운로드한 ASF의 버전이 환경설정 생성기가 기본으로 사용하도록 설정된 버전보다 오래되었다면, 드롭다운 메뉴에서 사용중인 ASF 버전을 선택합니다. 이런 일은 (드물게) 발생할 수 있습니다. 설정 생성기는 아직 안정 버전으로 표시되지 않은 더 최신의 (사전 릴리스) ASF 버전용 설정을 생성하는 데에도 사용될 수 있기 때문입니다. 여러분은 안정적으로 작동하는 것이 검증된 최신 안정 릴리스를 내려받았으므로, 최첨단 버전보다 다소 오래되었을 수 있습니다. 최첨단 버전은 처음 사용하기에는 전혀 적합하지 않습니다.
 
-빨간색으로 강조 표시된 `Name` 필드에 **봇 이름을 입력**하는 것부터 시작하세요. 이것은 별명, 계정명, 숫자 등등 당신이 사용하고 싶은 어떤 이름이라도 가능합니다. 사용할 수 없는 단 하나의 단어가 있습니다. `ASF` 는 일반 환경설정 파일로 예약된 키워드입니다. 추가로, 봇 이름은 마침표로 시작할 수 없습니다.(ASF는 이 파일을 내부적으로 무시합니다.) 공백은 사용하지 않으실 것을 권장하며, 필요하다면 `_`를 단어 구분자로 사용할 수 있습니다. 엄격한 요구 사항은 아니지만, 그렇지 않으면 ASF 명령을 사용할 때 어려움을 겪게 됩니다.
+빨간색으로 강조 표시된 `Name` 필드에 **봇 이름을 입력** 하는 것부터 시작하세요. 이것은 별명, 계정명, 숫자 등등 당신이 사용하고 싶은 어떤 이름이라도 가능합니다. 사용할 수 없는 단 하나의 단어가 있습니다. `ASF` 는 일반 환경설정 파일로 예약된 키워드입니다. 추가로, 봇 이름은 마침표로 시작할 수 없습니다.(ASF는 이 파일을 내부적으로 무시합니다.) 공백은 사용하지 않으실 것을 권장하며, 필요하다면 `_`를 단어 구분자로 사용할 수 있습니다. 엄격한 요구 사항은 아니지만, 그렇지 않으면 ASF 명령을 사용할 때 어려움을 겪게 됩니다.
 
 봇 이름을 정하셨나요? 좋습니다. 다음 단계로 `Enabled` 스위치를 **켜 주세요**. 이 설정은 (프로그램) 실행 후 ASF가 봇을 자동으로 시작할지 여부를 결정합니다. 이렇게 하지 않으면 ASF는 설정 파일에서 봇이 비활성화되어 있다고 표시하고 봇을 시작하라는 입력을 기다리게 되는데, 이 예시에서 저희가 원하는 동작이 아닙니다.
 
@@ -114,7 +114,7 @@ ASF는 자체적인 Steam 클라이언트 구현을 포함하고 있어 여러�
 
 참고로 `SteamPassword`처럼 한 필드만 비워 두기로 하실 수도 있습니다. 그러면 ASF는 로그인 아이디는 자동으로 사용하되, 필요할 때 비밀번호를 요청합니다(Steam 클라이언트와 유사합니다). 혹시 4자리 자녀 보호 PIN으로 계정을 잠금 해제하고 계신다면 이를 `SteamParentalPin` 칸에 입력하시길 권장합니다. 다만 이 경우에도 그냥 비워 두고, 그 보호 수단이 얼마나 취약한지 확인해 보셔도 됩니다. ASF는 로그인 후 몇 초 만에 이를 직접 "크랙"할 수도 있기 때문입니다. 크흠...
 
-위의 모든 내용을 따라 하셨다면, 다시 말해 **봇 이름**, **enabled 스위치**, **로그인 자격 증명**까지 마치셨다면, 웹 페이지가 이제 아래와 비슷한 모습일 것입니다:
+위의 모든 내용을 따라 하셨다면, 다시 말해 **봇 이름**, **enabled 스위치**, **로그인 자격 증명** 까지 마치셨다면, 웹 페이지가 이제 아래와 비슷한 모습일 것입니다:
 
 ![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
 
@@ -140,7 +140,7 @@ ASF는 아마도 한 가지 정보를 더 요구할 것입니다. 계정에 접�
 
 #### ASF가 아예 시작되지 않고 콘솔 창도 뜨지 않음
 
-.NET 사전 요구 사항이 없거나, 사용 중인 장비에 맞지 않는 ASF 변형을 내려받으셨을 것입니다. 무엇이 잘못되었는지 모르겠다면 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr#asf%EA%B0%80-%EC%8B%9C%EC%9E%91%EB%90%98%EC%A7%80-%EC%95%8A%EA%B3%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%B0%BD%EC%9D%B4-%EC%A6%89%EC%8B%9C-%EB%8B%AB%ED%9E%99%EB%8B%88%EB%8B%A4)**에서 정확한 문제를 찾을 방법이 있는지 확인해 보시고, 그래도 해결되지 않으면 저희 **[지원](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**을 이용하세요.
+.NET 사전 요구 사항이 없거나, 사용 중인 장비에 맞지 않는 ASF 변형을 내려받으셨을 것입니다. 무엇이 잘못되었는지 모르겠다면 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr#asf%EA%B0%80-%EC%8B%9C%EC%9E%91%EB%90%98%EC%A7%80-%EC%95%8A%EA%B3%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%B0%BD%EC%9D%B4-%EC%A6%89%EC%8B%9C-%EB%8B%AB%ED%9E%99%EB%8B%88%EB%8B%A4)** 에서 정확한 문제를 찾을 방법이 있는지 확인해 보시고, 그래도 해결되지 않으면 저희 **[지원](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)** 을 이용하세요.
 
 #### 정의된 봇이 없음
 
@@ -162,7 +162,7 @@ ASF가 봇을 자동으로 시작하도록 하는 `Enabled` 스위치를 켜는 
 
 이는 ASF가 이제 여러분의 계정에서 성공적으로 작업을 수행하고 있다는 뜻이므로, 이제 프로그램을 최소화하고 다른 일을 하셔도 됩니다. 그렇게 하세요, 그럴 자격이 있으십니다. 적어도 좋아하는 음료를 다시 채워 오시는 건 어떨까요!
 
-카드 파밍은 이 글만큼이나 긴 별도의 문서에서 다룰 주제이지만, 원리상으로는 충분한 시간이 지나면(**[성능](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)**에 따라 다릅니다) Steam 트레이딩 카드가 조금씩 드롭되는 것을 보게 됩니다. 물론 그러려면 파밍할 유효한 게임이 있어야 하며, **[배지 페이지](https://steamcommunity.com/my/badges)**에 "이 게임을 플레이하여 카드 X장을 더 획득할 수 있습니다"라고 표시되어야 합니다. 파밍할 게임이 없으면 ASF는 할 일이 없다고 알립니다. 이는 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr#asf%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94)**에 설명되어 있으며, 이 시점에서 사람들이 가장 흔히 하는 질문, 즉 계정에 무려 14개나 되는 게임을 보유하고 있는데도 왜 ASF가 할 일이 없다고 하는지에 대한 답을 담고 있습니다 - 아니요, 버그가 아닙니다.
+카드 파밍은 이 글만큼이나 긴 별도의 문서에서 다룰 주제이지만, 원리상으로는 충분한 시간이 지나면(**[성능](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-kr)** 에 따라 다릅니다) Steam 트레이딩 카드가 조금씩 드롭되는 것을 보게 됩니다. 물론 그러려면 파밍할 유효한 게임이 있어야 하며, **[배지 페이지](https://steamcommunity.com/my/badges)** 에 "이 게임을 플레이하여 카드 X장을 더 획득할 수 있습니다"라고 표시되어야 합니다. 파밍할 게임이 없으면 ASF는 할 일이 없다고 알립니다. 이는 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr#asf%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94)** 에 설명되어 있으며, 이 시점에서 사람들이 가장 흔히 하는 질문, 즉 계정에 무려 14개나 되는 게임을 보유하고 있는데도 왜 ASF가 할 일이 없다고 하는지에 대한 답을 담고 있습니다 - 아니요, 버그가 아닙니다.
 
 이것으로 아주 기본적인 설정 가이드를 마칩니다. 모든 RPG 게임이 그렇듯 여러분은 튜토리얼을 끝냈고, 이제 ASF 세계 전체를 탐험하도록 남겨 드립니다. 예를 들어 이제 ASF를 더 세부적으로 설정할지, 아니면 기본 설정 그대로 두고 알아서 동작하게 할지 결정하실 수 있습니다. 조금 더 읽고 싶으신 분들을 위해 몇 가지 기본적인 내용을 더 다룬 뒤, 나머지 위키 전체는 직접 발견하시도록 남겨 두겠습니다.
 
@@ -213,7 +213,7 @@ ASF-ui를 사용하려면 `IPC`가 활성화되어 있어야 합니다. 이는 �
 
 ![IPC](https://i.imgur.com/ZmkO8pk.png)
 
-간단히 말해 IPC는 ASF에 내장된 웹 서버로, 로컬 머신에서 시작되어 즐겨 쓰는 웹 브라우저로 ASF와 상호작용할 수 있게 해 줍니다. 정상적으로 시작되었다면 ASF가 실행 중인 동안 같은 머신에서 **[이 링크](http://localhost:1242)**를 클릭해 ASF의 IPC 인터페이스에 접속할 수 있습니다. ASF-ui는 설정 파일을 직접 편집하거나 **[명령](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)**을 보내는 등 다양한 용도로 사용할 수 있습니다. ASF-ui의 모든 기능을 알아보실 수 있도록 자유롭게 둘러보세요.
+간단히 말해 IPC는 ASF에 내장된 웹 서버로, 로컬 머신에서 시작되어 즐겨 쓰는 웹 브라우저로 ASF와 상호작용할 수 있게 해 줍니다. 정상적으로 시작되었다면 ASF가 실행 중인 동안 같은 머신에서 **[이 링크](http://localhost:1242)** 를 클릭해 ASF의 IPC 인터페이스에 접속할 수 있습니다. ASF-ui는 설정 파일을 직접 편집하거나 **[명령](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 을 보내는 등 다양한 용도로 사용할 수 있습니다. ASF-ui의 모든 기능을 알아보실 수 있도록 자유롭게 둘러보세요.
 
 ![ASF-ui](https://raw.githubusercontent.com/JustArchiNET/ASF-ui/main/.github/previews/bots.png)
 
@@ -224,21 +224,21 @@ ASF-ui를 사용하려면 `IPC`가 활성화되어 있어야 합니다. 이는 �
 Steam 계정을 사용하도록 ASF를 성공적으로 설정하셨고, 취향에 맞게 어느 정도 사용자화도 마치셨습니다. 저희 가이드를 끝까지 따라오셨다면 ASF-ui 인터페이스를 통해 ASF를 조정하고 그 기능들을 탐색하기 시작하셨을 것입니다. 이것으로 튜토리얼을 마치지만, 관심 있으실 만한 내용에 대한 몇 가지 안내를 남겨 드립니다. 굳이 이름을 붙이자면 "사이드 퀘스트"라고 할 수 있겠네요:
 
 - 저희 **[설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 섹션에서는 여러분이 본 다양한 설정들이 실제로 **각각** 무슨 일을 하는지, 그리고 ASF가 그 밖에 무엇을 제공할 수 있는지 설명합니다. 읽는 동안 수분 보충 잘 하시는 것만 잊지 마세요, 미리 경고해 드렸습니다.
-- 문제가 발생했거나 일반적인 질문이 있으시다면 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr)**를 참고해 보세요. 여러분이 겪을 수 있는 질문과 문제의 전부, 적어도 대부분을 다루고 있습니다.
-- ASF에 관한 모든 것과 ASF가 어떻게 여러분의 삶을 편하게 해 줄 수 있는지 배우고 싶으시다면 **[저희 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)**의 나머지 부분으로 가 보세요. 오른쪽 사이드바를 이용해 관심 있는 주제를 선택하세요.
-- 마지막으로, 저희 프로그램이 유용하다고 느끼셨고 여기에 들어간 방대한 노력을 인정해 주신다면, 저희의 활동에 소액의 **[후원](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)**을 고려해 주실 수 있습니다. ASF는 애정으로 만든 결과물입니다. 저희는 지난 10년 넘게 여가 시간을 들여 이 경험을 여러분께 제공하기 위해 열심히 노력해 왔고, 이를 매우 자랑스럽게 생각합니다. 단 1달러라도 큰 힘이 되며, 여러분이 마음을 써 주신다는 표시가 됩니다. 아무쪼록 즐겁게 이용해 주세요!
+- 문제가 발생했거나 일반적인 질문이 있으시다면 저희 **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-kr)** 를 참고해 보세요. 여러분이 겪을 수 있는 질문과 문제의 전부, 적어도 대부분을 다루고 있습니다.
+- ASF에 관한 모든 것과 ASF가 어떻게 여러분의 삶을 편하게 해 줄 수 있는지 배우고 싶으시다면 **[저희 위키](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)** 의 나머지 부분으로 가 보세요. 오른쪽 사이드바를 이용해 관심 있는 주제를 선택하세요.
+- 마지막으로, 저희 프로그램이 유용하다고 느끼셨고 여기에 들어간 방대한 노력을 인정해 주신다면, 저희의 활동에 소액의 **[후원](https://github.com/JustArchiNET/ArchiSteamFarm?tab=readme-ov-file#donate)** 을 고려해 주실 수 있습니다. ASF는 애정으로 만든 결과물입니다. 저희는 지난 10년 넘게 여가 시간을 들여 이 경험을 여러분께 제공하기 위해 열심히 노력해 왔고, 이를 매우 자랑스럽게 생각합니다. 단 1달러라도 큰 힘이 되며, 여러분이 마음을 써 주신다는 표시가 됩니다. 아무쪼록 즐겁게 이용해 주세요!
 
 ---
 
 ## 일반 설치
 
-이 부록은 ASF를 **[일반(generic)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EC%9D%BC%EB%B0%98)** 변형으로 실행하도록 설정하려는 고급 사용자를 위한 것입니다. **[OS별 변형](#%ED%8A%B9%EC%A0%95-os%EC%97%90-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)**보다 사용하기 번거롭지만, 그만큼 추가적인 이점도 있습니다.
+이 부록은 ASF를 **[일반(generic)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EC%9D%BC%EB%B0%98)** 변형으로 실행하도록 설정하려는 고급 사용자를 위한 것입니다. **[OS별 변형](#%ED%8A%B9%EC%A0%95-os%EC%97%90-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)** 보다 사용하기 번거롭지만, 그만큼 추가적인 이점도 있습니다.
 
 `범용(generic)` 변형은 주로 다음과 같은 경우에 사용하는 것이 좋습니다:
 - 저희가 OS별 패키지를 빌드하지 않는 OS를 사용하는 경우(예: 32비트 Windows)
 - 이미 .NET 런타임/SDK를 보유하고 있거나, 이를 설치해 사용하고자 하는 경우
 - 런타임 요구 사항을 직접 처리하여 ASF의 구조 크기와 메모리 사용량을 최소화하려는 경우
-- **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)**을 직접 사용하려는 경우로, 해당 플러그인이 (네이티브 종속성 누락으로 인해) 제대로 실행되려면 ASF의 `generic` 설정을 필요로 하는 경우
+- **[플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-kr)** 을 직접 사용하려는 경우로, 해당 플러그인이 (네이티브 종속성 누락으로 인해) 제대로 실행되려면 ASF의 `generic` 설정을 필요로 하는 경우
 
 물론 원하는 다른 어떤 상황에서도 사용할 수 있지만, 위의 경우가 가장 합리적입니다.
 
@@ -247,11 +247,11 @@ Steam 계정을 사용하도록 ASF를 성공적으로 설정하셨고, 취향�
 `generic` 패키지의 경우 두 가지 사소한 변경 사항만 제외하면 OS별 가이드 전체를 그대로 따르시면 됩니다. .NET 사전 요구 사항을 설치하는 것에 더해 .NET SDK도 설치해야 하며, OS별 `ArchiSteamFarm(.exe)` 실행 파일을 내려받아 사용하는 대신 이제 범용(generic) `ArchiSteamFarm.dll` 바이너리만 내려받아 사용하게 됩니다. 그 외에는 모두 완전히 동일합니다.
 
 추가 단계는 다음과 같습니다:
-- **[.NET 사전 요구 사항](#net-%EC%82%AC%EC%A0%84-%EC%9A%94%EA%B5%AC-%EC%82%AC%ED%95%AD)**을 설치합니다.
-- 사용 중인 OS에 맞는 **[.NET SDK](https://www.microsoft.com/net/download)**(또는 최소한 ASP.NET Core와 .NET 런타임)를 설치합니다. 설치 프로그램을 사용하시는 편이 좋습니다. 어떤 버전을 설치해야 할지 확실하지 않다면 **[런타임 요구 사항](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EB%9F%B0%ED%83%80%EC%9E%84-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)**을 참고하세요.
-- `generic` 변형으로 **[최신 ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**를 내려받습니다.
+- **[.NET 사전 요구 사항](#net-%EC%82%AC%EC%A0%84-%EC%9A%94%EA%B5%AC-%EC%82%AC%ED%95%AD)** 을 설치합니다.
+- 사용 중인 OS에 맞는 **[.NET SDK](https://www.microsoft.com/net/download)** (또는 최소한 ASP.NET Core와 .NET 런타임)를 설치합니다. 설치 프로그램을 사용하시는 편이 좋습니다. 어떤 버전을 설치해야 할지 확실하지 않다면 **[런타임 요구 사항](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EB%9F%B0%ED%83%80%EC%9E%84-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)** 을 참고하세요.
+- `generic` 변형으로 **[최신 ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 내려받습니다.
 - 압축 파일을 새 위치에 풉니다.
-- 위에서 설명한 것과 완전히 동일한 방식으로 **[ASF를 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)**합니다.
+- 위에서 설명한 것과 완전히 동일한 방식으로 **[ASF를 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 합니다.
 - 헬퍼 스크립트를 사용하거나, 즐겨 쓰는 셸에서 `dotnet /path/to/ArchiSteamFarm.dll`을 직접 실행하여 ASF를 시작합니다.
 
 ASF의 일반적인(generic) 변형에는 머신별 바이너리가 없습니다. 괜히 `generic`이라고 불리는 것이 아니니까요. 어디서든 작동할 수 있는 플랫폼 독립적 빌드이므로, 거기서 `exe` 파일을 기대하지 마세요.

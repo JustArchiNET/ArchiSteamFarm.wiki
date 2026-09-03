@@ -228,7 +228,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 월간 및 일회성 등급을 제공하고, 완전 자동화와 즉시 접근이 가능한 GitHub 이용을 권장드리지만, 현재 이용 가능한 다른 모든 **[후원 방법](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)****도** 지원합니다. 다른 방법으로 후원하여 특정 기간 동안 유효한 수동 라이선스를 받는 방법은 **[이 게시물](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)**을 참고하세요.
 
-Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User)**. 신원 확인을 위해 GitHub으로 로그인해야 하며, 읽기 전용(read-only)의 공개 정보인 사용자 이름(username)만 요청합니다. `LicenseID`는 `f6a0529813f74d119982eb4fe43a9a24`와 같이 32자리의 16진수 문자로 구성됩니다.
+어떤 방법을 사용하든, ASF 후원자라면 **[여기](https://asf.justarchi.net/User)**에서 라이선스를 받으실 수 있습니다. 신원 확인을 위해 GitHub으로 로그인해야 하며, 읽기 전용(read-only)의 공개 정보인 사용자 이름(username)만 요청합니다. `LicenseID`는 `f6a0529813f74d119982eb4fe43a9a24`와 같이 32자리의 16진수 문자로 구성됩니다.
 
 **본인의 `LicenseID`를 다른 사람과 공유하지 않도록 주의하세요**. 이는 개인 단위로 발급되므로, 유출될 경우 취소될 수 있습니다. 혹시라도 실수로 이런 일이 발생했다면, 같은 곳에서 새로 발급받을 수 있습니다.
 

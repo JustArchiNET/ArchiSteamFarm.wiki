@@ -44,7 +44,7 @@ Linux/macOS:
 
 ## 인자
 
-`--cryptkey <key>` 혹은 `--cryptkey=<key>` - `<key>`값의 자체 암호화 키를 가지고 ASF를 시작합니다. 이 옵션은 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-KR)**에 영향을 주고 ASF가 실행파일에 하드코딩된 기본 키 대신 제공된 자체 `<key>`키를 사용하도록 합니다. 이 속성은 암호화용 기본 암호화 키뿐 아니라 해싱용 salt 값에도 영향을 미치므로, 이 키로 암호화 또는 해싱된 모든 항목은 ASF를 실행할 때마다 이 키를 다시 입력해야 한다는 점을 유의하세요.
+`--cryptkey <key>` 혹은 `--cryptkey=<key>` - `<key>`값의 자체 암호화 키를 가지고 ASF를 시작합니다. 이 옵션은 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-KR)** 에 영향을 주고 ASF가 실행파일에 하드코딩된 기본 키 대신 제공된 자체 `<key>`키를 사용하도록 합니다. 이 속성은 암호화용 기본 암호화 키뿐 아니라 해싱용 salt 값에도 영향을 미치므로, 이 키로 암호화 또는 해싱된 모든 항목은 ASF를 실행할 때마다 이 키를 다시 입력해야 한다는 점을 유의하세요.
 
 `<key>`의 길이나 문자 구성에는 특별한 제한이 없지만, 보안을 위해 예를 들어 무작위 32자처럼 충분히 긴 암호구를 사용하는 것을 권장합니다. Linux에서는 `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` 명령을 사용하는 방법이 있습니다.
 
@@ -72,7 +72,7 @@ Linux/macOS:
 
 ---
 
-`--network-group <group>` 또는 `--network-group=<group>` - ASF가 `<group>` 값으로 설정된 사용자 지정 네트워크 그룹으로 제한기(limiter)를 초기화합니다. 이 옵션은 ASF를 **[다중 인스턴스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)**로 실행할 때 영향을 미치며, 해당 인스턴스가 동일한 네트워크 그룹을 공유하는 인스턴스에만 종속되고 나머지와는 독립적임을 나타냅니다. 일반적으로 이 속성은 사용자 지정 방식(예: 서로 다른 IP 주소)으로 ASF 요청을 라우팅하면서, ASF가 자동으로 처리하는 방식(현재는 `WebProxy`만 고려함)에 의존하지 않고 직접 네트워크 그룹을 설정하고 싶을 때 사용합니다. 사용자 지정 네트워크 그룹을 사용할 경우, 이는 로컬 머신 내에서 고유 식별자이며 ASF는 `WebProxy` 값 등 다른 세부 정보는 고려하지 않는다는 점을 유의하세요. 예를 들어 서로 다른 `WebProxy` 값을 가진 두 인스턴스를 실행하더라도 여전히 서로 종속된 상태로 시작할 수 있습니다.
+`--network-group <group>` 또는 `--network-group=<group>` - ASF가 `<group>` 값으로 설정된 사용자 지정 네트워크 그룹으로 제한기(limiter)를 초기화합니다. 이 옵션은 ASF를 **[다중 인스턴스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)** 로 실행할 때 영향을 미치며, 해당 인스턴스가 동일한 네트워크 그룹을 공유하는 인스턴스에만 종속되고 나머지와는 독립적임을 나타냅니다. 일반적으로 이 속성은 사용자 지정 방식(예: 서로 다른 IP 주소)으로 ASF 요청을 라우팅하면서, ASF가 자동으로 처리하는 방식(현재는 `WebProxy`만 고려함)에 의존하지 않고 직접 네트워크 그룹을 설정하고 싶을 때 사용합니다. 사용자 지정 네트워크 그룹을 사용할 경우, 이는 로컬 머신 내에서 고유 식별자이며 ASF는 `WebProxy` 값 등 다른 세부 정보는 고려하지 않는다는 점을 유의하세요. 예를 들어 서로 다른 `WebProxy` 값을 가진 두 인스턴스를 실행하더라도 여전히 서로 종속된 상태로 시작할 수 있습니다.
 
 이 속성의 특성상, `ASF_NETWORK_GROUP` 환경 변수를 선언하여 값을 설정할 수도 있습니다. 이는 프로세스 인수에 민감한 정보를 노출하고 싶지 않은 사용자에게 더 적합할 수 있습니다.
 
@@ -82,7 +82,7 @@ Linux/macOS:
 
 ---
 
-`--no-config-watch` - 기본적으로 ASF는 파일 변경 이벤트를 감지하여 즉시 대응할 수 있도록 `config` 디렉터리에 대해 `FileSystemWatcher`를 설정합니다. 예를 들어, 설정 파일이 삭제되면 봇을 중지하거나, 설정이 변경되면 봇을 재시작하거나, `config` 디렉터리에 파일을 넣으면 **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-kr)**로 키를 불러오는 등의 동작이 여기 포함됩니다. 이 스위치는 이러한 동작을 비활성화합니다. 이 경우 ASF는 `config` 디렉터리의 모든 변경 사항을 완전히 무시하며, 필요하다고 판단되는 작업(대체로 프로세스 재시작)을 직접 수동으로 수행해야 합니다. 일반적으로는 설정 파일 이벤트 감지 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
+`--no-config-watch` - 기본적으로 ASF는 파일 변경 이벤트를 감지하여 즉시 대응할 수 있도록 `config` 디렉터리에 대해 `FileSystemWatcher`를 설정합니다. 예를 들어, 설정 파일이 삭제되면 봇을 중지하거나, 설정이 변경되면 봇을 재시작하거나, `config` 디렉터리에 파일을 넣으면 **[BGR](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-kr)** 로 키를 불러오는 등의 동작이 여기 포함됩니다. 이 스위치는 이러한 동작을 비활성화합니다. 이 경우 ASF는 `config` 디렉터리의 모든 변경 사항을 완전히 무시하며, 필요하다고 판단되는 작업(대체로 프로세스 재시작)을 직접 수동으로 수행해야 합니다. 일반적으로는 설정 파일 이벤트 감지 기능을 활성화된 상태로 두는 것을 권장하지만, 특정한 이유로 이를 비활성화하고 ASF가 그렇게 하지 않기를 원하신다면 이 스위치를 사용하여 그 목적을 달성할 수 있습니다.
 
 ---
 
@@ -102,7 +102,7 @@ Linux/macOS:
 
 이 속성값의 특성때문에 `ASF_PATH` 환경 변수를 선언하여 예상 경로를 설정하는 것도 가능합니다. 프로세스 인자 중 민감한 정보를 피하고 싶은 사람들에게 더 적절합니다.
 
-이 명령줄 인수를 사용해 여러 ASF 인스턴스를 실행하려고 하신다면, 관련 내용을 저희 **[관리 페이지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)**에서 확인해 보시길 권장합니다.
+이 명령줄 인수를 사용해 여러 ASF 인스턴스를 실행하려고 하신다면, 관련 내용을 저희 **[관리 페이지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)** 에서 확인해 보시길 권장합니다.
 
 예제:
 

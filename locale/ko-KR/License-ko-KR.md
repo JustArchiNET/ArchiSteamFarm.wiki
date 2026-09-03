@@ -1,6 +1,6 @@
 # 라이센스
 
-달리 명시하지 않는 한 ASF는 **[아파치 라이센스 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** 하에 라이센스되어 있습니다. 할 수 있는 것과 할 수 없는 것에 대한 간략한 개요는 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**을 참고하십시오.
+달리 명시하지 않는 한 ASF는 **[아파치 라이센스 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** 하에 라이센스되어 있습니다. 할 수 있는 것과 할 수 없는 것에 대한 간략한 개요는 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))** 을 참고하십시오.
 
 ASF 라이센스는 매우 관대하고 표준 GPL 라이센스보다 더 많은것이 허용됩니다. 코드를 오픈소스로 하는 요구사항없이 ASF를 상업 프로젝트에 포함할 수도 있습니다. 즉, tl;dr Legal에 명시된 대로,
 
@@ -21,7 +21,7 @@ ASF나 코드 일부를 기반으로 하여 자체 소프트웨어/서비스를 
 **허용**:
 - 자신의 소프트웨어/서비스가 ASF 또는 코드 일부에 **기반하고 있다**고 명시
 - 자신의 소프트웨어/서비스를 **ASF fork**로 언급
-- 소스코드를 전혀 변형하지 **않은 ** 경우 자신의 소프트웨어/서비스가 ASF로 돌아감을 명시
+- 소스코드를 전혀 변형하지 **않은** 경우 자신의 소프트웨어/서비스가 ASF로 돌아감을 명시
 - ASF를 다양한 참조 용도로 사용. 예를 들어 소프트웨어/서비스의 기원을 링크하거나 *작업물의 기원을 묘사하기 위해 합리적이고 관습적으로 필요*한 경우.
 
 **금지**:
