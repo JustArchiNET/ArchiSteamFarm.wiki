@@ -45,7 +45,7 @@ ASF API는 기본 데이터 형식인 JSON에 기반한 전형적인 **[REST 원
 
 ASF API는 적절한 `/Api` 단말에 적절한 요청을 보내서 접근이 가능합니다. 이 API 단말을 사용해서 자신만의 도우미 스크립트, 도구, GUI 등등을 만들수 있습니다. 이것이 바로 ASF-ui의 비결이고, 다른 모든 도구도 동일합니다. ASF API는 공식적으로 지원되며 ASF 핵심 팀이 유지관리합니다.
 
-이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는**[swagger 문서](#swagger-%EB%AC%B8%EC%84%9C)** 를 참고하시기 바랍니다.
+이용가능한 단말, 설명, 요청, 응답, http 상태코드와 ASF API에 대한 다른 모든 것에 대한 완전한 문서는 **[swagger 문서](#swagger-%EB%AC%B8%EC%84%9C)** 를 참고하시기 바랍니다.
 
 ![ASF API](https://github.com/user-attachments/assets/08c3d4ad-ea77-403d-a18a-b75c3d0a3097)
 

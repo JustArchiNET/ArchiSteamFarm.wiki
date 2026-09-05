@@ -68,12 +68,12 @@ ASF 코드를 편집하고 싶다면 .NET과 호환되는 IDE를 사용할 수 �
 
 ## 태그
 
-`main` 브랜치는 저희 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-kr)** 에서 언급했듯 개발 브랜치이기 때문에, 애초에 성공적인 컴파일이나 완벽한 ASF 실행이 가능한 상태라고 보장되지 않습니다. ASF를 소스에서 컴파일하거나 참조하려면 목적에 맞는 적절한 **[태그](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** 를 사용해야 합니다. 이는 최소한 성공적인 컴파일을 보장하고, 안정 릴리스로 표시된 빌드는 거의 흠없는 실행도 가능합니다. 트리의 현재 "상태(health)"를 확인하려면, 저희 CI인 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)**를 활용하실 수 있습니다.
+`main` 브랜치는 저희 **[릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-kr)** 에서 언급했듯 개발 브랜치이기 때문에, 애초에 성공적인 컴파일이나 완벽한 ASF 실행이 가능한 상태라고 보장되지 않습니다. ASF를 소스에서 컴파일하거나 참조하려면 목적에 맞는 적절한 **[태그](https://github.com/JustArchiNET/ArchiSteamFarm/tags)** 를 사용해야 합니다. 이는 최소한 성공적인 컴파일을 보장하고, 안정 릴리스로 표시된 빌드는 거의 흠없는 실행도 가능합니다. 트리의 현재 "상태(health)"를 확인하려면, 저희 CI인 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/ci.yml?query=branch%3Amain)** 를 활용하실 수 있습니다.
 
 ---
 
 ## 공식 릴리스
 
-공식 ASF 릴리스는 ASF **[런타임 요구사항](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EB%9F%B0%ED%83%80%EC%9E%84-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)**에 맞는 최신 .NET SDK를 사용하여 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** 에서 컴파일됩니다. 테스트를 통과하면, 모든 패키지는 GitHub에서도 릴리스로 배포됩니다. 이는 투명성도 보장하는데, GitHub는 모든 빌드에 항상 공식 공개 소스를 사용하기 때문이며, GitHub 아티팩트의 체크섬을 GitHub 릴리스 자산과 비교해볼 수도 있습니다. ASF 개발자는 개인 개발과정과 디버깅을 제외하고는 스스로 컴파일하거나 빌드를 게시하지 않습니다.
+공식 ASF 릴리스는 ASF **[런타임 요구사항](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-kr#%EB%9F%B0%ED%83%80%EC%9E%84-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)** 에 맞는 최신 .NET SDK를 사용하여 **[GitHub](https://github.com/JustArchiNET/ArchiSteamFarm/actions)** 에서 컴파일됩니다. 테스트를 통과하면, 모든 패키지는 GitHub에서도 릴리스로 배포됩니다. 이는 투명성도 보장하는데, GitHub는 모든 빌드에 항상 공식 공개 소스를 사용하기 때문이며, GitHub 아티팩트의 체크섬을 GitHub 릴리스 자산과 비교해볼 수도 있습니다. ASF 개발자는 개인 개발과정과 디버깅을 제외하고는 스스로 컴파일하거나 빌드를 게시하지 않습니다.
 
 위 사항에 더해, ASF 관리자들은 추가적인 보안 조치로서 GitHub와는 독립된 원격 ASF 서버에서 빌드 체크섬을 수동으로 검증하고 게시합니다. 이 단계는 기존 ASF가 자동 업데이트 기능의 유효한 후보로 해당 릴리스를 인식하기 위해 반드시 필요합니다.

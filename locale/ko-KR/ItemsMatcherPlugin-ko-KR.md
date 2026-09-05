@@ -6,7 +6,7 @@
 
 ## `PublicListing`
 
-Public listing은 이름 그대로, 현재 이용 가능한 ASF STM 봇들의 목록입니다. 이는 **[저희 웹사이트](https://asf.justarchi.net/STM)**에 위치해 있으며, 자동으로 관리되고, `MatchActively`를 사용하는 ASF 사용자뿐만 아니라 수동 매칭을 원하는 ASF/비ASF 사용자 모두를 위한 공개 서비스로 활용됩니다.
+Public listing은 이름 그대로, 현재 이용 가능한 ASF STM 봇들의 목록입니다. 이는 **[저희 웹사이트](https://asf.justarchi.net/STM)** 에 위치해 있으며, 자동으로 관리되고, `MatchActively`를 사용하는 ASF 사용자뿐만 아니라 수동 매칭을 원하는 ASF/비ASF 사용자 모두를 위한 공개 서비스로 활용됩니다.
 
 리스팅에 등록되려면, 충족해야 할 일련의 요구사항이 있습니다. 최소한, `RemoteCommunication`에서 `PublicListing`이 허용된 상태여야 하고(기본 설정값), `TradingPreferences`에서 `SteamTradeMatcher`가 활성화되어 있어야 하며, **[공개(public) 인벤토리](https://steamcommunity.com/my/edit/settings)** 개인정보 설정, **[제한 없는(unrestricted)](https://help.steampowered.com/ko/faqs/view/71D3-35C2-AD96-AA3A)** 계정, 그리고 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr#asf-2%EB%8B%A8%EA%B3%84-%EC%9D%B8%EC%A6%9D2fa)** 가 활성화되어 있어야 합니다. 추가 요구사항으로는 2FA가 활성화된 지 최소 15일이 지나야 하고, 마지막 비밀번호 변경이 5일 이상 지나야 하며, 계정 잠금(lockdown)이나 경제적 제재(economical ban), 거래 제재(trade ban)와 같은 계정 제한이 없어야 합니다. 당연하게도, 지정된 `MatchableTypes`(예: 거래 카드)에 해당하는 (거래 가능한) 아이템이 인벤토리에 최소 하나 이상 있어야 합니다. 이에 더해, 아이템이 `500000`개를 초과하는 봇은 과도한 오버헤드로 인해 등록이 허용되지 않으므로, 이런 경우에는 인벤토리를 여러 계정으로 분산시키는 것을 권장드립니다.
 
