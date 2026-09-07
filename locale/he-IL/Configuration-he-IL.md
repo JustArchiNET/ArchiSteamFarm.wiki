@@ -1104,7 +1104,7 @@ There are exactly 3 meaningful, available flags to switch on/off (`A`, `B`, `C`)
 
 | Final value | Enabled flags   |
 | ----------- | --------------- |
-| 0           | `None`          |
+| 0           | `ללא`           |
 | 1           | `A`             |
 | 2           | `B`             |
 | 3           | `A` + `B`       |

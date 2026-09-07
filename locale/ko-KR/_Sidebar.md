@@ -10,48 +10,48 @@
 
 ## 👨‍🏫 기본
 
-* **[🏡 홈](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[💬 자주 묻는 질문](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
+* **[🏡 홈](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)**
+* **[💬 자주 묻는 질문](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-KR)**
 * **[⚙️ 시작하기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr)** **(여기서부터)**
 
 
 ## 👨‍🎓️ 메인
 
-* **[👥 백그라운드 게임 등록기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🔧 환경설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ 성능](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Steam 가족 공유](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[👥 백그라운드 게임 등록기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-KR)**
+* **[📢 명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-KR)**
+* **[🛠️호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)**
+* **[🔧 환경설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-KR)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-KR)**
+* **[📋 관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-KR)**
+* **[⏱️ 성능](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ko-KR)**
+* **[📡 원격 통신](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ko-KR)**
+* **[👪 Steam 가족 공유](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-ko-KR)**
+* **[🔄 거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR)**
 
 
 ## 🧙 고급
 
-* **[⌨️ 명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
-* **[🚧 사용 중단](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
-* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 확장된 자주 묻는 질문](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
-* **[🚀 고성능 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
-* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 로깅](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 저사양 메모리 환경 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
-* **[🔌 플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 서드 파티](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 2단계 인증](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[⌨️ 명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-KR)**
+* **[🚧 사용 중단](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-ko-KR)**
+* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-KR)**
+* **[🤔 확장된 자주 묻는 질문](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-ko-KR)**
+* **[🚀 고성능 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-ko-KR)**
+* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ko-KR)**
+* **[🌐 현지화](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-ko-KR)**
+* **[📝 로깅](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-ko-KR)**
+* **[💾 저사양 메모리 환경 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-ko-KR)**
+* **[🕵🏼‍♂️ MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-ko-KR)**
+* **[🔌 플러그인](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ko-KR)**
+* **[🔐 보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-KR)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-ko-KR)**
+* **[📦 서드 파티](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-ko-KR)**
+* **[📵 2단계 인증](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-KR)**
 
 
 ## 👷 개발자
 
-* **[🏗️ 컴파일](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🏗️ 컴파일](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-ko-KR)**
 * **[🤝 기여 가이드라인](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ 라이선스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 플러그인 개발](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
-* **[🏭 릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
+* **[⚖️ 라이선스](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-ko-KR)**
+* **[🥷 플러그인 개발](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ko-KR)**
+* **[🏭 릴리스 주기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ko-KR)**
