@@ -240,23 +240,17 @@ Ostatecznie jednak zawsze jest to kwestia zaufania dla programistów Twojej apli
 
 ### Czy mogę za to dostać bana?
 
-Aby odpowiedzieć na to pytanie, powinniśmy przyjrzeć się bliżej **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam nie zakazuje korzystania z wielu kont w rzeczywistości **[pozwala na](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** , co oznacza, że możesz użyć tego samego uwierzytelniającego mobilnego na więcej niż jednym koncie. Jednak nie pozwala na dzielenie się kontami z innymi ludźmi, ale nie robimy tego tutaj.
+Aby odpowiedzieć na to pytanie, powinniśmy przyjrzeć się bliżej **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. W całej tej dziedzinie możemy znaleźć głównie jeden, zdecydowany argument przeciwko ASF:
 
-Jedyną realną kwestią, która uważa ASF, jest:
-> Nie możesz używać czeków, oprogramowania automatyzacyjnego (botów), modów, hakerów ani żadnego innego nieautoryzowanego oprogramowania firm trzecich, aby modyfikować lub zautomatyzować proces Subskrypcji Marketplace.
-
-Pytanie brzmi, co w rzeczywistości jest procesem Marketplace subskrypcji. Jak możemy czytać:
-
-> Przykładem rynku subskrypcji jest Rynek Społeczności Steam
-
-Nie modyfikujemy ani nie automatyzujemy procesu subskrypcji Marketplace jeśli przez subskrypcję rynek rynkowy rozumiemy rynek społecznościowy parowy lub sklep parowy. Jednak...
-
-> Głowica może anulować Twoje konto lub jakąkolwiek konkretną(-e) subskrypcję(-e) w dowolnym momencie, w przypadku gdy a) zawór przestanie dostarczać takie subskrypcje ogólnie dla podobnie usytuowanych subskrybentów, lub b) naruszają Państwo jakiekolwiek warunki niniejszej Umowy (w tym wszelkie warunki subskrypcji lub zasady użytkowania).
-
-Dlatego, tak jak w przypadku każdego oprogramowania Steam, ASF nie jest autoryzowany przez Głowicę i nie mogę zagwarantować, że nie zostaniesz zawieszony, jeśli Głowica nagle zdecyduje, że teraz zbanują konta używające ASF. Jest to bardzo mało prawdopodobne, biorąc pod uwagę fakt, że ASF jest wykorzystywane na ponad kilka milionów kont Steam, od czasu pierwszego uwolnienia, które miało miejsce ponad 10 lat temu - ale nadal istnieje możliwość, niezależnie od rzeczywistego prawdopodobieństwa.
+> Nie możesz używać żadnych skryptów, botów, makro, lub innych systemów niekontrolowanych przez człowieka (»automatyzacja«) mających na celu jakąkolwiek interakcję z treścią i usługami na parze wodnej.
 
 W szczególności ponieważ:
-> W odniesieniu do wszystkich subskrypcji, treści i usług, które nie są autorem zaworu, Zawór nie wyświetla takich treści stron trzecich dostępnych na Steam ani za pośrednictwem innych źródeł. Głowica nie ponosi odpowiedzialności ani odpowiedzialności za takie treści osoby trzeciej. Niektóre oprogramowanie zewnętrzne może być wykorzystywane przez przedsiębiorstwa do celów biznesowych – jednakże możesz nabyć takie oprogramowanie tylko za pośrednictwem Steam do osobistego użytku.
+
+> Zawór może ograniczyć lub anulować Twój rachunek lub jakąkolwiek konkretną subskrypcję w dowolnym momencie, w przypadku gdy a) zawór przestanie dostarczać takie subskrypcje ogólnie abonentom, lub b) naruszają Państwo jakiekolwiek warunki niniejszej Umowy (w tym wszelkie warunki subskrypcji lub zasady użytkowania).
+
+Dlatego, tak jak w przypadku każdego oprogramowania Steam, ASF nie jest autoryzowany przez Głowicę i nie mogę zagwarantować, że nie zostaniesz zawieszony, jeśli Głowica nagle zdecyduje, że teraz zbanują konta używające ASF. Jest to bardzo mało prawdopodobne, biorąc pod uwagę fakt, że ASF jest wykorzystywane na ponad kilka milionów kont Steam, od czasu pierwszego uwolnienia, które miało miejsce ponad 11 lat temu - ale nadal istnieje możliwość, niezależnie od rzeczywistego prawdopodobieństwa.
+
+> W odniesieniu do wszystkich subskrypcji, treści i usług, które nie są autorem zaworu, Zawór nie wyświetla takich treści stron trzecich dostępnych na Steam ani za pośrednictwem innych źródeł. Głowica nie ponosi odpowiedzialności ani odpowiedzialności za takie treści osoby trzeciej, chyba że jest to przewidziane w prawie obowiązkowym. Niektóre oprogramowanie zewnętrzne może być wykorzystywane przez przedsiębiorstwa do celów biznesowych – jednakże możesz nabyć takie oprogramowanie tylko za pośrednictwem Steam do osobistego użytku.
 
 Jednakże Głowica wyraźnie potwierdza istnienie "Steam iders", jak stwierdzono **[tutaj](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, więc jeśli mnie o to poprosiłeś, Jestem pewien, że jeśli nie byli w porządku, zrobiliby już coś zamiast wskazać, że mogą powodować problemy VAC-wise. Słowo kluczowe tutaj to **Steam** idler, na przykład ASF, a nie **gra**.
 

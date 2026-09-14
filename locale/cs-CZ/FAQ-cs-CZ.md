@@ -240,23 +240,17 @@ Nakonec je to však vždy otázka důvěry pro vývojáře vaší aplikace, tak�
 
 ### Mohu být na to zakázán?
 
-Abychom odpověděli na tuto otázku, měli bychom se blíže podívat na **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam ve skutečnosti nezakazuje používání více účtů, **[umožňuje](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** z toho vyplývá, že můžete použít stejný mobilní autentifikátor na více než jednom účtu. To, co však neumožňuje, je sdílení účtů s ostatními lidmi, ale my to zde neděláme.
+Abychom odpověděli na tuto otázku, měli bychom se blíže podívat na **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Na druhé straně najdeme především jeden, důrazný argument proti ASF:
 
-Jediným reálným bodem, který považuje ASF za tento:
-> Nemůžete používat Cheats, automatický software (bots), mody, hacky nebo žádný jiný neautorizovaný software třetích stran k úpravě nebo automatizaci jakéhokoliv procesu prodeje předplatného.
-
-Otázka zní, co je ve skutečnosti procesem Marketplace v rámci předplatného. Jak můžeme číst:
-
-> Příkladem trhu předplatného je trh komunity Steam
-
-Neupravujeme ani neautomatizujeme předplatné tržiště, pokud prostřednictvím předplatného tržiště rozumíme trhu s párou nebo parním obchodem. Nicméně, ...
-
-> ventil může kdykoli zrušit svůj účet nebo jakékoli konkrétní předplatné, pokud a) ventil přestane poskytovat podobné předplatitele obecně, nebo b) porušujete podmínky této dohody (včetně podmínek pro předplatné nebo pravidel použití).
-
-Proto jako u každého Steam softwaru, ASF není společností Valve autorizován a nemohu zaručit, že nebudete pozastaveni, pokud Valve náhle rozhodne, že zakazují účty pomocí ASF. To je velmi nepravděpodobné vzhledem ke skutečnosti, že ASF se používá na více než několika milionech Steam účtů, od svého prvního vydání, které se stalo před více než 10 lety - ale stále existuje možnost, bez ohledu na skutečnou pravděpodobnost.
+> Nesmíte použít žádnou formu skriptů, botů, maker, nebo jiných neovládaných systémů („automatizace“), které jakýmkoli způsobem komunikují s obsahem a službami na Steamu.
 
 Zejména protože:
-> Pokud jde o všechny předplatné, obsah a služby, které Valva neautorizuje, Ventil nezobrazuje obsah třetích stran dostupný na Steamu ani z jiných zdrojů. Ventil nepřevezme odpovědnost za tento obsah třetí strany. Některé aplikační software třetích stran může být používán podniky pro obchodní účely - nicméně Tento software můžete získat pouze přes Steam pro soukromé účely.
+
+> ventil může kdykoli omezit nebo zrušit váš účet nebo jakékoli konkrétní předplatné, pokud a) ventil přestane poskytovat podobné předplatitele obecně, nebo b) porušujete podmínky této dohody (včetně podmínek pro předplatné nebo pravidel použití).
+
+Proto jako u každého Steam softwaru, ASF není společností Valve autorizován a nemohu zaručit, že nebudete pozastaveni, pokud Valve náhle rozhodne, že zakazují účty pomocí ASF. To je velmi nepravděpodobné vzhledem ke skutečnosti, že ASF se používá na více než několika milionech Steam účtů, od svého prvního vydání, které se stalo před více než 11 lety - ale stále existuje možnost, bez ohledu na skutečnou pravděpodobnost.
+
+> Pokud jde o všechny předplatné, obsah a služby, které Valva neautorizuje, Ventil nezobrazuje obsah třetích stran dostupný na Steamu ani z jiných zdrojů. Valve nenese žádnou odpovědnost za tento obsah třetí strany, pokud to nestanoví závazné právní předpisy. Některé aplikační software třetích stran může být používán podniky pro obchodní účely - nicméně Tento software můžete získat pouze přes Steam pro soukromé účely.
 
 Hlava však jasně uznává existující "Steam idlers", jak je uvedeno **[zde](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, takže pokud jste se mě ptal/a Jsem si docela jistý, že pokud by s nimi nebyly v pořádku, udělali by už něco místo toho, aby poukázali na to, že by mohli způsobit problémy VAC. The key word here is **Steam** idlers, for example ASF, and not **game** idlers.
 

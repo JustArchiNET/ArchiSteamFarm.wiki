@@ -30,7 +30,7 @@ ASF는 현재 `ECryptoMethod`의 정의로서 다음과 같은 암호화 방식�
 
 오늘날 기준으로 안전하다고 간주되는 **[AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)** 방식의 비밀번호 저장은 `ECryptoMethod`의 `1`로 정의됩니다. ASF는 이 문자열이 **[base64로 인코딩된](https://en.wikipedia.org/wiki/Base64)** 문자열이며, 이를 변환하면 AES로 암호화된 바이트 배열이 되고, 이후 포함된 **[초기화 벡터(initialization vector)](https://en.wikipedia.org/wiki/Initialization_vector)** 와 ASF 암호화 키를 사용해 복호화되어야 한다고 기대합니다.
 
-위 방식은 공격자가 비밀번호의 암호화 및 복호화에 사용되는 ASF 암호화 키를 알지 못하는 한 보안을 보장합니다. ASF는 `--cryptkey` **[명령줄 인자](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-ko-KR)** 를 통해 최대한의 보안을 위해서 특정 키의 사용을 허락합니다. 이를 생략하기로 했다면 ASF는 **알려져있고** 어플리케이션에 하드코딩된 자체 키를 사용할 것입니다. 이는 누구나 ASF 암호화를 뒤집어서 복호화된 암호를 얻을 수 있다는 뜻힙니다. 여전히 약간 노력이 필요하고 하기 쉽지는 않지만, 가능한 일입니다. 이것이 `AES` 암호화는 비밀리에 보관하고 있는 자신만의 `--cryptkey`를 사용해야 하는 이유입니다. ASF에서 사용하는 AES 방법은 만족스러운 보안성을 제공하고 평문(`PlainText`)의 단순함과 `ProtectedDataForCurrentUser`의 복잡성 간의 균형점입니다. 하지만 사용자의 `--cryptkey`와 함께 사용하는 것을 강력하게 권장합니다.
+위 방식은 공격자가 비밀번호의 암호화 및 복호화에 사용되는 ASF 암호화 키를 알지 못하는 한 보안을 보장합니다. ASF는 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-ko-KR)** 를 통해 최대한의 보안을 위해서 특정 키의 사용을 허락합니다. 이를 생략하기로 했다면 ASF는 **알려져있고** 어플리케이션에 하드코딩된 자체 키를 사용할 것입니다. 이는 누구나 ASF 암호화를 뒤집어서 복호화된 암호를 얻을 수 있다는 뜻힙니다. 여전히 약간 노력이 필요하고 하기 쉽지는 않지만, 가능한 일입니다. 이것이 `AES` 암호화는 비밀리에 보관하고 있는 자신만의 `--cryptkey`를 사용해야 하는 이유입니다. ASF에서 사용하는 AES 방법은 만족스러운 보안성을 제공하고 평문(`PlainText`)의 단순함과 `ProtectedDataForCurrentUser`의 복잡성 간의 균형점입니다. 하지만 사용자의 `--cryptkey`와 함께 사용하는 것을 강력하게 권장합니다.
 
 (길고 사용자 지정된) `--cryptkey`를 제대로 사용하면, 매우 높은 수준의 안전한 저장 보안을 보장합니다.
 

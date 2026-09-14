@@ -240,23 +240,17 @@ Det er imidlertid hele tiden tillit til utvikler(ne) av søknaden din, så du b�
 
 ### Kan jeg bli utestengt for dette?
 
-For å svare på det spørsmålet, bør vi se nærmere på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam forbyr ikke ved bruk av flere kontoer, faktisk **[tillater det](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** , som innebærer at du kan bruke samme mobilautentisering på mer enn én konto. Det det det det derimot ikke tillater er, er å dele kontoer med andre personer, men det gjør vi ikke.
+For å svare på det spørsmålet, bør vi se nærmere på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. På tvers av landegrensene finner vi hovedsakelig én, sterk argument mot ASF:
 
-Det eneste virkelige punktet som behandler ASF er følgende:
-> Du kan ikke bruke Cheat, automatiseringsprogramvare (botter), mods, hacks eller andre uautoriserte tredjeparts programvare, for å modifisere eller automatisere noen prosess for "Subscription Marketplace".
-
-Spørsmålet er hva som faktisk skjer med Subscription Marketplace . Som vi leser:
-
-> Et eksempel på et abonnement på markedet er Steam Community Market
-
-Vi endrer ikke eller automatiserer markedsprosessen for abonnementsplassering, hvis vi etter abonnementsmarkedsplassen forstår vi damp eller damp butikken. Likevel...
-
-> Ventiler kan avbryte kontoen eller alle bestemte abonnement(er) når som helst i tilfelle (a) ventiler slutter å gi slike abonnementer til samme sted generelt, eller (b) du bryter alle vilkår for denne avtalen (inkludert eventuelle abonnementsvilkår eller regler for bruk).
-
-Som for hver Steam-programvare, ASF er ikke godkjent av Radiatortermostat og jeg kan ikke garantere at du ikke blir suspendert hvis Radiatortermostat plutselig bestemmer at de utestenger kontoer som bruker ASF nå. Det er svært usannsynlig å tenke på at ASF brukes på mer enn noen få millioner av Steam-kontoer. siden den første utgivelsen som skjedde for over 10 år siden - men likevel en mulighet, uansett hvilken sannsynlighet som faktisk var.
+> Du kan ikke bruke noen form for skript, bots, makroer, eller andre ikke-humanstyrte systemer ("Automatiser") for å interagere med innhold og tjenester på Steam på enhver måte.
 
 Spesielt fordi:
-> Når det gjelder alle abonnementer, innhold og tjenester som ikke er bestilt av Radiatortermostat, Radiatortermostaten viser ikke noe tilsvarende tredjeparts innhold som er tilgjengelig på Steam eller gjennom andre kilder. Ventiler påtar seg ikke ansvar eller ansvar for slikt tredjepartsinnhold. En programvare for anvendelse fra tredjeparter kan imidlertid brukes av bedrifter til forretningsformål. du kan kun få slik programvare via Steam til privat privat bruk.
+
+> Ventiler kan begrense eller avbryte din konto eller eventuelle bestemte abonnement(er) når som helst i tilfelle en Radiatortermostat avsluttes med slike abonnementer på samme sted, generelt eller (b) du bryter alle vilkår for denne avtalen (inkludert eventuelle abonnementsvilkår eller regler for bruk).
+
+Som for hver Steam-programvare, ASF er ikke godkjent av Radiatortermostat og jeg kan ikke garantere at du ikke blir suspendert hvis Radiatortermostat plutselig bestemmer at de utestenger kontoer som bruker ASF nå. Det er svært usannsynlig å tenke på at ASF brukes på mer enn noen få millioner av Steam-kontoer. siden den første utgivelsen som skjedde for over 11 år siden – men likevel en mulighet, uavhengig av faktisk sannsynlighet.
+
+> Når det gjelder alle abonnementer, innhold og tjenester som ikke er bestilt av Radiatortermostat, Radiatortermostaten viser ikke noe tilsvarende tredjeparts innhold som er tilgjengelig på Steam eller gjennom andre kilder. Ventiler påtar seg ikke ansvar eller ansvar for slik tredjepartsinnhold, med mindre det i den grad loven er oppgitt. En programvare for anvendelse fra tredjeparter kan imidlertid brukes av bedrifter til forretningsformål. du kan kun få slik programvare via Steam til privat privat bruk.
 
 Ventilen anerkjenner imidlertid tydelig "Steam idlers" og den er som nevnt i **[her](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, så hvis du spurte meg, Jeg er ganske sikker på at hvis de ikke var klare med dem, ville de allerede gjøre noe i stedet for å peke på at de kunne forårsake problemer VAC-vise. Hovedordet her er **Steam** idlers, for eksempel ASF og ikke **spill** -idlere.
 

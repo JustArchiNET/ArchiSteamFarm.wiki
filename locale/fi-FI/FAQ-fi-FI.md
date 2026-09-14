@@ -240,23 +240,17 @@ Loppujen lopuksi se on kuitenkin aina luottamuksellinen asia sovelluksesi kehitt
 
 ### Voinko saada kiellon tämän vuoksi?
 
-Vastataksemme tähän kysymykseen meidän pitäisi tarkastella lähemmin **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam ei estä käyttämästä useita tilejä, itse asiassa **[se sallii sen](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** olettaen, että voit käyttää samaa mobiilivarmentajaa useammalla kuin yhdellä tilillä. Mitä se kuitenkaan ei salli on jakaa tilejä muiden ihmisten kanssa, mutta emme tee sitä täällä.
+Vastataksemme tähän kysymykseen meidän pitäisi tarkastella lähemmin **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Kaikkialla voimme löytää lähinnä yksi, vahva argumentti ASF :
 
-Ainoa todellinen seikka, jossa ASF katsoo, on seuraava:
-> Et saa käyttää huijausta, automaatio-ohjelmistoa (bottia), modeja, hakkeroituja tai muita luvattomia kolmannen osapuolen ohjelmistoja, muokata tai automatisoida mitään tilausmarkkinaprosessia.
-
-Kysymys on, mitä itse asiassa on tilausmarkkina prosessi. Kuten voimme lukea:
-
-> Esimerkkinä tilausmarkkinasta on Steam-yhteisön markkinat (Steam Community Markets)
-
-Emme muokkaa tai automatisoi tilausmarkkinaprosessia, jos tilauksen markkinapaikan kautta ymmärrämme höyryyhteisön markkinoita tai höyrykauppaa. Silti...
-
-> Venttiili voi peruuttaa tilisi tai minkä tahansa tietyn tilauksen milloin tahansa siinä tapauksessa, että (a) Venttiili lakkaa tarjoamasta tällaisia tilauksia samalla tavalla sijaitseville Tilaajille yleensä, tai (b) rikkot tämän sopimuksen ehtoja (mukaan lukien kaikki tilausehdot tai Käyttösäännöt).
-
-Näin ollen, kuten jokainen Steam-ohjelmisto, ASF ei ole Valenttiili valtuuttama enkä voi taata, että et joudu keskeyttämään, jos Venttiili yhtäkkiä päättää kieltävänsä tilit ASF:llä nyt. Tämä on erittäin epätodennäköistä, kun otetaan huomioon, että ASF:ää käytetään yli muutamassa miljoonassa Steam-tilissä. koska sen ensimmäinen julkaisu, joka tapahtui yli 10 vuotta sitten - mutta silti mahdollisuus, riippumatta todellisesta todennäköisyydestä.
+> Et saa käyttää mitään skriptejä, botteja, makroja, tai muita ei-inhimillisesti ohjattavia järjestelmiä (”Automation”) vuorovaikutuksessa Steamissä olevan sisällön ja palveluiden kanssa.
 
 Erityisesti seuraavista syistä:
-> Kaikista tilauksista, sisällöstä ja palveluista, jotka eivät ole Valven valtuuttamia, Venttiili ei näytä tällaista kolmannen osapuolen sisältöä saatavilla Steamissä tai muiden lähteiden kautta. Venttiili ei vastaa tai vastaa tällaisesta kolmannen osapuolen sisällöstä. Jotkin kolmannen osapuolen sovellusohjelmistot ovat yritysten käytettävissä liiketoimintatarkoituksiin - kuitenkin, voit hankkia tällaisia ohjelmistoja vain Steamin kautta henkilökohtaiseen käyttöön.
+
+> Venttiili voi rajoittaa tai peruuttaa tilisi tai minkä tahansa tietyn tilauksen milloin tahansa siinä tapauksessa, että (a) Venttiili lakkaa tarjoamasta tällaisia tilauksia samalla tavalla sijaitseville Tilaajille yleensä, tai (b) rikkot tämän sopimuksen ehtoja (mukaan lukien kaikki tilausehdot tai Käyttösäännöt).
+
+Näin ollen, kuten jokainen Steam-ohjelmisto, ASF ei ole Valenttiili valtuuttama enkä voi taata, että et joudu keskeyttämään, jos Venttiili yhtäkkiä päättää kieltävänsä tilit ASF:llä nyt. Tämä on erittäin epätodennäköistä, kun otetaan huomioon, että ASF:ää käytetään yli muutamassa miljoonassa Steam-tilissä. koska sen ensimmäinen julkaisu, joka tapahtui yli 11 vuotta sitten - mutta silti mahdollisuus, riippumatta todellisesta todennäköisyydestä.
+
+> Kaikista tilauksista, sisällöstä ja palveluista, jotka eivät ole Valven valtuuttamia, Venttiili ei näytä tällaista kolmannen osapuolen sisältöä saatavilla Steamissä tai muiden lähteiden kautta. Venttiili ei ole vastuussa tällaisesta kolmannen osapuolen sisällöstä, ellei siitä ole säädetty pakollisessa lainsäädännössä. Jotkin kolmannen osapuolen sovellusohjelmistot ovat yritysten käytettävissä liiketoimintatarkoituksiin - kuitenkin, voit hankkia tällaisia ohjelmistoja vain Steamin kautta henkilökohtaiseen käyttöön.
 
 However, Valve clearly acknowledges "Steam idlers" existing, as stated **[here](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, so if you asked me, I'm pretty sure that if they weren't fine with them, they'd already do something instead of pointing out that they could cause problems VAC-wise. Avainsana tässä on **Steam** idlers, esimerkiksi ASF, eikä **peli** idlers.
 

@@ -274,31 +274,23 @@ Codul nostru este open-source, binarele distribuite sunt întotdeauna compilate 
 
 ### Pot fi interzis pentru asta?
 
-Pentru a răspunde la această întrebare, ar trebui să aruncăm o privire mai atentă la **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam doesn't prohibit using of multiple accounts, in fact, **[it allows it](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** implying that you can use same mobile authenticator on more than one account. Cu toate acestea, nu permite partajarea conturilor cu alți oameni, dar nu facem asta aici.
-
-Singurul punct real care ia în considerare ASF este următorul:
-
-
-> Nu puteți folosi Cheats, software de automatizare (bot-uri), mod-uri, hack-uri sau orice alt software de terță parte neautorizat, pentru a modifica sau automatiza orice proces de abonament Marketplace
-
-Întrebarea este care este de fapt procesul abonamentului pe piaţă. După cum putem citi:
+Pentru a răspunde la această întrebare, ar trebui să aruncăm o privire mai atentă la **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. În cadrul acesteia putem găsi în principal un argument puternic împotriva ASF:
 
 
 
-> Un exemplu de piață de abonamente este piața comunitară a aburului
-
-Nu modificăm sau automatizăm procesul de piaţă a abonamentelor, dacă prin abonament marketplace înţelegem piaţa comunitară a aburului sau magazinul de aburi. Totuşi...
-
-
-
-> Valva poate anula în orice moment contul sau orice abonament particular în cazul în care (a) Valva încetează să mai furnizeze astfel de abonamente abonaților situați în mod similar, în general, sau (b) încălcați orice termeni ai acestui acord (inclusiv orice termeni de abonament sau reguli de utilizare).
-
-Prin urmare, la fel ca în cazul fiecărui program Steam, ASF nu este autorizat de Valve și nu pot garanta că nu veți fi suspendat dacă Valve decide brusc că interzice conturile folosind ASF acum. Acest lucru este foarte puțin probabil, având în vedere faptul că ASF este utilizat în mai mult de câteva milioane de conturi de Steam; de la prima sa lansare, care a avut loc cu peste 10 ani în urmă - dar încă o posibilitate, indiferent de probabilitatea reală.
+> Nu poți folosi nici o formă de script-uri, boți, macrouri, sau alte sisteme necontrolate de om („automatizare”) să interacţioneze cu conţinutul şi serviciile pe abur în orice fel.
 
 Mai ales deoarece:
 
 
-> În ceea ce privește toate abonamentele, conținut și servicii care nu sunt create de Valve, Valve nu afișează un astfel de conținut terț, disponibil pe Steam sau prin alte surse. Valva nu își asumă nicio responsabilitate sau răspundere pentru conținutul acestor părți terțe. Unele programe informatice ale aplicațiilor terțe pot fi utilizate de întreprinderi în scopuri comerciale - cu toate acestea, puteți achiziționa astfel de programe numai prin intermediul Steam pentru uz personal personal.
+
+> Valva poate restricționa sau anula contul sau orice abonament aparte în orice moment în cazul în care (a) Valve încetează să mai furnizeze astfel de abonamente abonaților situați în mod similar, în general, sau (b) încălcați orice termeni ai acestui acord (inclusiv orice termeni de abonament sau reguli de utilizare).
+
+Prin urmare, la fel ca în cazul fiecărui program Steam, ASF nu este autorizat de Valve și nu pot garanta că nu veți fi suspendat dacă Valve decide brusc că interzice conturile folosind ASF acum. Acest lucru este foarte puțin probabil, având în vedere faptul că ASF este utilizat în mai mult de câteva milioane de conturi de Steam; de la prima sa lansare, care s-a întâmplat acum 11 ani - dar încă o posibilitate, indiferent de probabilitatea reală.
+
+
+
+> În ceea ce privește toate abonamentele, conținut și servicii care nu sunt create de Valve, Valve nu afișează un astfel de conținut terț, disponibil pe Steam sau prin alte surse. Valva nu își asumă nicio responsabilitate sau răspundere pentru conținutul acestor terți, cu excepția cazului în care acest lucru este prevăzut de legislația obligatorie. Unele programe informatice ale aplicațiilor terțe pot fi utilizate de întreprinderi în scopuri comerciale - cu toate acestea, puteți achiziționa astfel de programe numai prin intermediul Steam pentru uz personal personal.
 
 Cu toate acestea, Valve recunoaşte clar că "Steam idlers" există, aşa cum a declarat **[aici](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, deci dacă m-ai întrebat. Sunt destul de sigur că dacă nu ar fi fost în regulă cu ei, ar fi făcut deja ceva în loc să arate că ar putea cauza probleme VAC. Cuvântul cheie este **Steam** , de exemplu ASF, și nu **joc** idlers.
 

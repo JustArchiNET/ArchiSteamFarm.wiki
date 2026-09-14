@@ -240,23 +240,17 @@ En fin de compte, cependant, c'est toujours une question de confiance pour le(s)
 
 ### Puis-je être banni pour cela?
 
-Pour répondre à cette question, examinons de plus près **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam n’interdit pas l’utilisation de plusieurs comptes. En fait, **[elle le permet](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)**, ce qui implique que vous pouvez utiliser le même authentificateur de mobile sur plusieurs comptes. Cependant, cela ne permet pas de partager des comptes avec d'autres personnes, mais nous ne le faisons pas ici.
+Pour répondre à cette question, examinons de plus près **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. À travers cela, nous pouvons trouver un seul argument fort contre ASF:
 
-Le seul véritable point qui tient compte d’ASF est le suivant :
-> Vous n'êtes pas autorisé à utiliser des astuces, des logiciels d'automatisation (bots), des mods, des hacks ou tout autre logiciel tiers non autorisé pour modifier ou automatiser un processus du marché des abonnements.
-
-La question est de savoir en quoi consiste le processus du marché des abonnements. Comme on peut le lire:
-
-> Un exemple de marché d'abonnement est le marché communautaire Steam
-
-Nous ne modifions ni n'automatisons pas le processus du marché des abonnements si, par marché des abonnements, nous comprenons le marché communautaire de Steam ou le magasin Steam. Toutefois...
-
-> Valve peut annuler votre compte ou tout abonnement particulier à tout moment dans le cas où (a) Valve cesserait de fournir ces abonnements à des abonnés se trouvant dans la même situation, ou (b) vous enfreignez l'une des conditions du présent contrat (y compris les conditions d'abonnement ou les conditions d'utilisation et Règles d'utilisation).
-
-Par conséquent, comme avec tous les logiciels Steam, ASF n’est pas autorisé par Valve et je ne peux pas garantir que vous ne serez pas suspendu si Valve décidait soudainement qu’ils interdisaient désormais les comptes utilisant ASF. Ceci est extrêmement improbable, compte tenu du fait qu'ASF est utilisé sur plus de quelques millions de comptes Steam, depuis sa première publication qui s'est produite il y a plus de 10 ans - mais toujours une possibilité, indépendamment de la probabilité réelle.
+> Vous ne pouvez utiliser aucune forme de scripts, bots, macros, ou tout autre système non contrôlé par l’homme (« Automatisation ») pour interagir avec le Contenu et les Services sur Steam de quelque manière que ce soit.
 
 Spécialement parce que:
-> En ce qui concerne tous les abonnements, contenus et services qui ne sont pas rédigés par Valve, Valve ne surveille pas ce contenu tiers disponible sur Steam ou via d'autres sources. Valve n'assume aucune responsabilité pour ce contenu tiers. Certains logiciels d'application tiers peuvent être utilisés par les entreprises à des fins commerciales - cependant, vous ne pouvez acquérir de tels logiciels que via Steam pour un usage personnel privé.
+
+> La Vanne peut restreindre ou annuler votre compte ou tout abonnement particulier à tout moment dans le cas où (a) la Vanne cesse de fournir de tels abonnements à des abonnés situés de la même manière en général, ou (b) vous enfreignez les conditions du présent Contrat (y compris les Conditions d'Abonnement ou les Règles d'utilisation).
+
+Par conséquent, comme avec tous les logiciels Steam, ASF n’est pas autorisé par Valve et je ne peux pas garantir que vous ne serez pas suspendu si Valve décidait soudainement qu’ils interdisaient désormais les comptes utilisant ASF. Ceci est extrêmement improbable, compte tenu du fait qu'ASF est utilisé sur plus de quelques millions de comptes Steam, depuis sa première publication qui s'est produite il y a plus de 11 ans - mais toujours une possibilité, indépendamment de la probabilité réelle.
+
+> En ce qui concerne tous les abonnements, contenus et services qui ne sont pas rédigés par Valve, Valve ne surveille pas ce contenu tiers disponible sur Steam ou via d'autres sources. Valve n'assume aucune responsabilité à l'égard de ce contenu tiers, sauf dans la mesure prévue par la loi obligatoire. Certains logiciels d'application tiers peuvent être utilisés par les entreprises à des fins commerciales - cependant, vous ne pouvez acquérir de tels logiciels que via Steam pour un usage personnel privé.
 
 Cependant, Valve reconnaît clairement que "Steam idlers" existe, comme indiqué **[ici](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, donc si vous me le demandez, Je suis presque sûr que s'ils n'étaient pas bien avec eux, ils feraient déjà quelque chose au lieu de faire remarquer qu'ils pourraient causer des problèmes au niveau de la VAC. Le mot clé ici est **utilisateurs de Steam**, par exemple  de ASF, et non **utilisateurs de jeu**.
 

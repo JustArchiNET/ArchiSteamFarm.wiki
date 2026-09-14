@@ -240,23 +240,17 @@ Ancak sonuçta bu her zaman uygulamanızın geliştiricisi/geliştiricileri içi
 
 ### Banlanabilirmiyim?
 
-Bu soruyu cevaplamak için, [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement)'a kesintisiz bakmalıyız. Aslında Steam birden fazla hesabın kullanılmasını yasaklamıyor. [**buna izin veriyor**](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31\#share) bu, aynı mobil kimlik doğrulayıcıyı birden fazla hesapta kullanabileceğinizi ima eder. Ancak hesapların başkalarıyla paylaşılmasına izin vermiyor, ancak bunu burada yapmıyoruz.
+Bu soruyu cevaplamak için, [**Steam Hizmet Şartları**](https://store.steampowered.com/subscriber\_agreement)'a kesintisiz bakmalıyız. Across it we can find mainly one, strong argument against ASF:
 
-ASF'yi dikkate alan tek gerçek nokta şudur:
-> Herhangi bir Subscription Marketplace sürecini değiştirmek veya otomatikleştirmek için Hileleri, otomasyon yazılımlarını (botları), modları, hackleri veya başka herhangi bir yetkisiz üçüncü taraf yazılımını kullanamazsınız.
-
-Soru aslında Abonelik Pazaryeri sürecinin ne olduğudur. Okuyabildiğimiz gibi:
-
-> Abonelik Pazarına bir örnek Steam Topluluk Pazarıdır
-
-Abonelik pazaryerinden Steam topluluk pazarını veya buhar mağazasını anlıyorsak, abonelik pazarı sürecini değiştirmiyor veya otomatikleştirmiyoruz. Fakat...
-
-> Valve, (a) Valve'in bu tür Abonelikleri genel olarak benzer konumdaki Abonelere sağlamayı bırakması veya (b) bu ​​Sözleşmenin herhangi bir şartını (herhangi bir Abonelik Koşulları veya Kullanım Kuralları).
-
-Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, since its first release that happened over 10 years ago - but still a possibility, regardless of actual probability.
+> You may not use any form of scripts, bots, macros, or other non-human-controlled systems (“Automation”) to interact with Content and Services on Steam in any manner.
 
 Özellikle Çünkü:
-> Valve tarafından yazılmayan tüm Abonelikler, İçerikler ve Hizmetler ile ilgili olarak Valve, Steam'de veya diğer kaynaklarda mevcut olan bu tür üçüncü taraf içeriklerini taramaz. Valve bu tür üçüncü taraf içeriklerine ilişkin hiçbir sorumluluk veya yükümlülük kabul etmez. Bazı üçüncü taraf uygulama yazılımları işletmeler tarafından ticari amaçlarla kullanılabilir; ancak bu tür yazılımları yalnızca özel kişisel kullanım için Steam aracılığıyla edinebilirsiniz.
+
+> Valve may restrict or cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).
+
+Bu nedenle, her Steam yazılımında olduğu gibi ASF, Valve tarafından yetkilendirilmemektedir ve Valve'in aniden ASF kullanan hesapları yasaklamaya karar vermesi durumunda askıya alınmayacağınızı garanti edemem. This is extremely unlikely considering the fact that ASF is being used on more than a few million of Steam accounts, since its first release that happened over 11 years ago - but still a possibility, regardless of actual probability.
+
+> Valve tarafından yazılmayan tüm Abonelikler, İçerikler ve Hizmetler ile ilgili olarak Valve, Steam'de veya diğer kaynaklarda mevcut olan bu tür üçüncü taraf içeriklerini taramaz. Valve assumes no responsibility or liability for such third party content, unless to the extent provided by mandatory law. Bazı üçüncü taraf uygulama yazılımları işletmeler tarafından ticari amaçlarla kullanılabilir; ancak bu tür yazılımları yalnızca özel kişisel kullanım için Steam aracılığıyla edinebilirsiniz.
 
 Ancak Valve, belirtildiği gibi "Buhar avaralarının" mevcut olduğunu açıkça kabul eder [**Burada**](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8), yani bana sorarsanız, eminim ki eğer onlarla araları iyi olmasa, VAC açısından sorun yaratabileceklerini belirtmek yerine zaten bir şeyler yaparlardı. Buradaki anahtar kelime **Buhar** avaralar, örneğin ASF ve değil **oyun** aylaklar.
 

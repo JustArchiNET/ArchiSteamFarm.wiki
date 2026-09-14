@@ -240,23 +240,17 @@ I sidste ende er det dog altid et spørgsmål om tillid til udviklerne af din an
 
 ### Kan jeg få forbudt for dette?
 
-For at besvare dette spørgsmål, bør vi tage et nærmere kig på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam forbyder ikke brug af flere konti, faktisk, **[det tillader det](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** antyder, at du kan bruge samme mobil autentificering på mere end én konto. Hvad det dog ikke tillader er at dele konti med andre mennesker, men vi gør det ikke her.
+For at besvare dette spørgsmål, bør vi tage et nærmere kig på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. På tværs af det kan vi finde primært et, stærkt argument mod ASF:
 
-Det eneste reelle punkt, der betragter ASF, er følgende:
-> Du må ikke bruge Snyd, automatisering software (bots), mods, hacks, eller nogen anden uautoriseret tredjeparts software, til at ændre eller automatisere nogen Abonnement Marketplace proces.
-
-Spørgsmålet er, hvad der i virkeligheden er Abonnementsmarkedspladsprocessen. Som vi kan læse:
-
-> Et eksempel på et abonnementsmarked er Steam-fællesskabsmarkedet
-
-Vi ændrer ikke eller automatiserer ikke abonnement marketplace proces, hvis ved abonnement marketplace vi forstår damp community marked eller damp butik. Men ...
-
-> Ventilen kan til enhver tid annullere din konto eller et bestemt abonnement i tilfælde af, at (a) Ventilen ophører med at give sådanne abonnementer til lignende beliggende Abonnenter generelt, eller (b) du bryder alle vilkår i denne aftale (herunder eventuelle Abonnementsvilkår eller regler for brug).
-
-Derfor, som for alle Steam-software, ASF er ikke godkendt af Valve, og jeg kan ikke garantere, at du ikke vil blive suspenderet, hvis Valve pludselig beslutter, at de vil forbyde konti ved hjælp af ASF nu. Dette er ekstremt usandsynligt i betragtning af det faktum, at ASF bliver brugt på mere end et par millioner af Steam-konti, siden sin første udgivelse, der skete for over 10 år siden - men stadig en mulighed, uanset den faktiske sandsynlighed.
+> Du må ikke bruge nogen form for scripts, bots, makroer, eller andre ikke-menneskelige styrede systemer (“Automation”) til at interagere med Indhold og Tjenester på Steam på nogen måde.
 
 Fordi:
-> For så vidt angår alle abonnementer, indhold og tjenester, der ikke er forfattet af ventil Ventilen viser ikke sådant tredjepartsindhold tilgængeligt på Steam eller via andre kilder. Ventilen påtager sig intet ansvar for tredjepartsindholdet. Nogle tredjeparts applikationssoftware er i stand til at blive brugt af virksomheder til forretningsformål - dog, du må kun erhverve sådan software via Steam til privat brug.
+
+> Ventilen kan til enhver tid begrænse eller annullere din konto eller et bestemt abonnement i tilfælde af, at (a) Ventilen ophører med at levere sådanne abonnementer til lignende beliggende Abonnenter generelt, eller (b) du bryder alle vilkår i denne aftale (herunder eventuelle Abonnementsvilkår eller regler for brug).
+
+Derfor, som for alle Steam-software, ASF er ikke godkendt af Valve, og jeg kan ikke garantere, at du ikke vil blive suspenderet, hvis Valve pludselig beslutter, at de vil forbyde konti ved hjælp af ASF nu. Dette er ekstremt usandsynligt i betragtning af det faktum, at ASF bliver brugt på mere end et par millioner af Steam-konti, siden sin første udgivelse, der skete for over 11 år siden - men stadig en mulighed, uanset den faktiske sandsynlighed.
+
+> For så vidt angår alle abonnementer, indhold og tjenester, der ikke er forfattet af ventil Ventilen viser ikke sådant tredjepartsindhold tilgængeligt på Steam eller via andre kilder. Ventilen påtager sig intet ansvar eller ansvar for sådan tredjepartsindhold, medmindre det er fastsat i obligatorisk lov. Nogle tredjeparts applikationssoftware er i stand til at blive brugt af virksomheder til forretningsformål - dog, du må kun erhverve sådan software via Steam til privat brug.
 
 Ventilen anerkender imidlertid tydeligt "Steam-midler", der eksisterer, som anført **[her](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, så hvis du spurgte mig, Jeg er temmelig sikker på, at hvis de ikke var fint med dem, ville de allerede gøre noget i stedet for at påpege, at de kunne forårsage problemer VAC-wise. Nøgleordet her er **Steam** pers, for eksempel ASF, og ikke **spil** pers.
 

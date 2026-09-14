@@ -153,15 +153,15 @@ ASF의 `/tmp/ASF` 디렉토리도 사용자 기기의 임시 `/tmp` 디렉토리
 
 ---
 
-## 명령줄 인자
+## 명령줄 인수
 
-ASF는 환경변수를 통해 **[명령줄 인자](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-KR)** 를 도커 컨테이너로 넘겨줄 수 있습니다. 지원하는 스위치를 위해서는 특별한 환경변수를, 그 외에는 `ASF_ARGS` 를 사용해야 합니다. `docker run` 에 `-e` 스위치를 붙이면 됩니다. 다음은 예시입니다.
+ASF는 환경변수를 통해 **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-KR)** 를 도커 컨테이너로 넘겨줄 수 있습니다. 지원하는 스위치를 위해서는 특별한 환경변수를, 그 외에는 `ASF_ARGS` 를 사용해야 합니다. `docker run` 에 `-e` 스위치를 붙이면 됩니다. 다음은 예시입니다.
 
 ```shell
 docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" --name asf --pull always justarchi/archisteamfarm
 ```
 
-이렇게 하면 `--cryptkey` 인자 뿐 아니라 다른 인자들도 도커 컨테이너 내부에서 실행되는 ASF 프로세스로 전달할 것입니다. 물론 고급 사용자라면 `ENTRYPOINT`를 수정하거나 `CMD`를 추가하여 직접 커스텀 인수를 전달할 수도 있습니다.
+이렇게 하면 `--cryptkey` 인수 뿐 아니라 다른 인수들도 도커 컨테이너 내부에서 실행되는 ASF 프로세스로 전달할 것입니다. 물론 고급 사용자라면 `ENTRYPOINT`를 수정하거나 `CMD`를 추가하여 직접 커스텀 인수를 전달할 수도 있습니다.
 
 커스텀 암호화 키나 다른 고급 옵션을 제공하고 싶은 경우가 아니라면, 일반적으로 특별한 환경 변수를 포함할 필요가 없습니다. 저희 docker 컨테이너는 이미 무난하고 기대되는 기본 옵션인 `--no-restart`로 실행되도록 구성되어 있어, 해당 플래그를 `ASF_ARGS`에 명시적으로 지정할 필요가 없기 때문입니다.
 

@@ -240,23 +240,17 @@ Uiteindelijk is het echter altijd een kwestie van vertrouwen voor de ontwikkelaa
 
 ### Kan ik hierdoor verbannen worden?
 
-Om die vraag te beantwoorden, moeten we een kijkje nemen op **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam verbiedt het gebruik van meerdere accounts niet, inderdaad, **[staat het toe](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** te suggereren dat u dezelfde mobiele authenticator kunt gebruiken op meerdere accounts. Wat het echter niet toestaat is het delen van accounts met andere mensen, maar dat doen we hier niet.
+Om die vraag te beantwoorden, moeten we een kijkje nemen op **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Over de hele linie kunnen we vooral één sterk argument tegen ASF vinden:
 
-Het enige echte punt dat ASF beschouwt is het volgende:
-> Je mag geen Cheats, Automation software (bots), mods, hacks of andere ongeoorloofde software van derden gebruiken om elk Subscription Marketplace proces aan te passen of te automatiseren.
-
-De vraag is wat eigenlijk een proces van Subscription Marketplace is. Zoals we kunnen lezen:
-
-> Een voorbeeld van een Subscription Marketplace is de Steam Community Market
-
-We wijzigen het marktproces van abonnementen niet of automatiseren, als we via de marktplaats van abonnementen de stoomgemeenschap of de stoomwinkel begrijpen. Gezond...
-
-> Radiatorkraan kan uw account of een bepaald abonnement op elk gewenst moment annuleren in het geval dat (a) Valve stopt met het verstrekken van dergelijke abonnementen aan vergelijkbare abonnementen in het algemeen of (b) u schendt alle voorwaarden van deze overeenkomst (inclusief eender welk abonnement of regels van toepassing).
-
-Daarom, zoals bij elke Steam software, ASF is niet geautoriseerd door Radiatorkraan en ik kan u niet garanderen dat u niet wordt geschorst als Valve ineens besluit dat ASF nu een account gebruikt. Dit is uiterst onwaarschijnlijk gezien het feit dat ASF wordt gebruikt op meer dan een paar miljoen Steam-accounts, sinds zijn eerste vrijlating gebeurde dat meer dan tien jaar geleden - maar nog steeds een mogelijkheid, ongeacht de reële waarschijnlijkheid.
+> Je mag geen enkele vorm van scripts, bots, macro's gebruiken of andere niet-door de mens gecontroleerde systemen (“Automation”) om op elke manier met Content en Services op Steam te communiceren.
 
 Vooral omdat:
-> Met betrekking tot alle abonnementen, inhoud en diensten die niet door Radiatorkraan worden geschreven, Radiatorkraan geeft geen scherm dat dit soort inhoud van derden beschikbaar is op Steam of via andere bronnen. Radiatorkraan neemt geen verantwoordelijkheid of aansprakelijkheid voor de inhoud van een dergelijke derde partij. Een aantal applicatiesoftware van derden kan door bedrijven voor zakelijke doeleinden worden gebruikt - echter u kunt dergelijke software alleen verkrijgen via Steam voor persoonlijk gebruik.
+
+> Radiatorkraan kan uw account of een bepaald abonnement beperken of annuleren op elk gewenst moment in het geval dat (a) Radiatorkraan stopt met het verstrekken van dergelijke abonnementen aan vergelijkbare abonnementen in het algemeen. of (b) u schendt alle voorwaarden van deze overeenkomst (inclusief eender welk abonnement of regels van toepassing).
+
+Daarom, zoals bij elke Steam software, ASF is niet geautoriseerd door Radiatorkraan en ik kan u niet garanderen dat u niet wordt geschorst als Valve ineens besluit dat ASF nu een account gebruikt. Dit is uiterst onwaarschijnlijk gezien het feit dat ASF wordt gebruikt op meer dan een paar miljoen Steam-accounts, sinds zijn eerste vrijlating gebeurde dat meer dan elf jaar geleden - maar nog steeds een mogelijkheid, ongeacht de reële waarschijnlijkheid.
+
+> Met betrekking tot alle abonnementen, inhoud en diensten die niet door Radiatorkraan worden geschreven, Radiatorkraan geeft geen scherm dat dit soort inhoud van derden beschikbaar is op Steam of via andere bronnen. Radiatorkraan neemt geen enkele verantwoordelijkheid of aansprakelijkheid voor de inhoud van een dergelijke derde partij op zich behalve in de mate waarin de wet voorschrijft. Een aantal applicatiesoftware van derden kan door bedrijven voor zakelijke doeleinden worden gebruikt - echter u kunt dergelijke software alleen verkrijgen via Steam voor persoonlijk gebruik.
 
 Echter, Radiatorkraan erkent duidelijk dat "Steam idlers" bestaat, zoals gezegd **[hier](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, dus als je mij vraagt, Ik ben er vrij zeker van dat als ze er niet goed mee waren, ze al iets zouden doen in plaats van erop te wijzen dat ze VAC-wijs problemen kunnen veroorzaken. Het sleutelwoord hier is **Steam** idlers, bijvoorbeeld ASF, en niet **game** idlers.
 

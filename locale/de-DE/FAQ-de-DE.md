@@ -240,23 +240,17 @@ Am Ende ist es jedoch immer eine Frage des Vertrauens zu den Entwicklern einer A
 
 ### Kann ich dafür gesperrt werden?
 
-Um diese Frage zu beantworten, sollten wir einen genaueren Blick auf die **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement)** werfen. Steam verbietet nicht die Verwendung mehrerer Konten, vielmehr **[erlauben sie es](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)**, da Sie denselben mobilen Authentifikator für mehr als ein Konto verwenden können. Was es jedoch nicht erlaubt, ist die gemeinsame Nutzung von Konten mit anderen Personen, aber das machen wir hier sowieso nicht.
+Um diese Frage zu beantworten, sollten wir einen genaueren Blick auf die **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement)** werfen. Auf der anderen Seite gibt es vor allem ein starkes Argument gegen ASF:
 
-Der einzige wirkliche Punkt, der ASF betrifft, ist der folgende:
-> Sie dürfen keine Mogelsoftware (Cheats), Automatisierungssoftware (Bots), Mods, Hacks oder andere nicht autorisierte Software von Drittanbietern verwenden, um einen Prozess innerhalb eines Abonnement-Marktplatzes [...].
-
-Die Frage ist, was der „Abonnenten-Marktplatz-Prozess“ eigentlich sei. Wie wir lesen können:
-
-> Ein Beispiel eines Steam-Abonnement-Marktplatzes ist der Steam Community-Markt
-
-Wir ändern oder automatisieren den Prozess des Abonnenten-Marktplatzes nicht, wenn wir unter Abonnenten-Marktplatz den Markt der Steam-Community oder den Steam-Shop verstehen. Jedoch...
-
-> Valve ist berechtigt, Ihr Benutzerkonto oder ein bestimmtes Abonnement/bestimmte Abonnements in den folgenden Fällen jederzeit zu löschen: (a) Valve stellt generell die Bereitstellung von Abonnements für Abonnenten in einer vergleichbaren Situation ein, oder (b) Sie verstoßen gegen Bedingungen der vorliegenden Vereinbarung (einschließlich etwaiger Abonnementbedingungen oder Nutzungsrichtlinien).
-
-Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. Dies ist angesichts der Tatsache, dass ASF für mehr als ein paar Millionen Steam Accounts verwendet wird, äußerst unwahrscheinlich. seit seiner ersten Veröffentlichung vor über 10 Jahren - aber immer noch eine Möglichkeit, unabhängig von der tatsächlichen Wahrscheinlichkeit.
+> Sie dürfen keine Form von Skripten, Bots, Makros verwenden oder andere nicht von Menschen kontrollierte Systeme („Automatisierung“) zur Interaktion mit Content and Services auf Steam auf jede Art und Weise.
 
 Besonders weil:
-> Hinsichtlich jeglicher Abonnements sowie vertragsgegenständlichen Inhalte und Leistungen, die nicht der Urheberschaft von Valve entstammen, nimmt Valve keine Überwachung derartiger Inhalte von Drittanbietern, die auf der Steam-Plattform oder über sonstige Quellen verfügbar sind, vor. Valve übernimmt in Bezug auf derartige Inhalte von Drittanbietern keinerlei Verantwortung oder Haftung. Bestimmte Anwendungssoftware von Drittanbietern kann von Unternehmen für geschäftliche Zwecke verwendet werden – Sie dürfen derartige Software über die Steam-Plattform jedoch ausschließlich für Ihren privaten Gebrauch erwerben.
+
+> Valve kann Ihr Konto oder ein bestimmtes Abonnement(n) jederzeit einschränken oder kündigen, wenn (a) Valve die Bereitstellung von ähnlichen Abonnements an ähnlich aufgestellte Abonnenten im Allgemeinen einstellt oder (b) Sie verletzen alle Bedingungen dieser Vereinbarung (einschließlich aller Abonnementbedingungen oder Nutzungsregeln).
+
+Daher ist ASF, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass Sie nicht gesperrt werden, wenn Valve plötzlich entscheidet, dass sie Konten mit ASF jetzt sperren. Dies ist angesichts der Tatsache, dass ASF für mehr als ein paar Millionen Steam Accounts verwendet wird, äußerst unwahrscheinlich. seit seiner ersten Veröffentlichung vor über 11 Jahren - aber immer noch eine Möglichkeit, unabhängig von der tatsächlichen Wahrscheinlichkeit.
+
+> Hinsichtlich jeglicher Abonnements sowie vertragsgegenständlichen Inhalte und Leistungen, die nicht der Urheberschaft von Valve entstammen, nimmt Valve keine Überwachung derartiger Inhalte von Drittanbietern, die auf der Steam-Plattform oder über sonstige Quellen verfügbar sind, vor. Valve übernimmt keine Verantwortung oder Haftung für solche fremden Inhalte, es sei denn, dass dies gesetzlich vorgeschrieben ist. Bestimmte Anwendungssoftware von Drittanbietern kann von Unternehmen für geschäftliche Zwecke verwendet werden – Sie dürfen derartige Software über die Steam-Plattform jedoch ausschließlich für Ihren privaten Gebrauch erwerben.
 
 Allerdings erkennt Valve klar an, dass es „Steam-Sammler“ gibt, wie **[hier](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)** angegeben; also wenn Sie mich fragen, bin ich mir ziemlich sicher, dass sie, wenn sie nicht damit einverstanden wären, bereits etwas tun würden, anstatt darauf hinzuweisen, dass sie VAC-technisch Probleme verursachen könnten. Das Schlüsselwort hier ist **Steam**-Sammler, zum Beispiel ASF, und nicht **Spiel** Sammler.
 

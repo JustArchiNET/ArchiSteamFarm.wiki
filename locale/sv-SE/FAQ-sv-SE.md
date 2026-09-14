@@ -240,23 +240,17 @@ I slutändan är det dock alltid en fråga om förtroende för utvecklarna av di
 
 ### Kan jag bli bannlyst för detta?
 
-För att besvara den frågan bör vi titta närmare på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Steam förbjuder inte användning av flera konton, faktiskt, **[den tillåter det](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)** vilket innebär att du kan använda samma mobilautentisering på fler än ett konto. Vad det däremot inte tillåter är att dela konton med andra människor, men vi gör det inte här.
+För att besvara den frågan bör vi titta närmare på **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. Tvärtom kan vi hitta huvudsakligen ett starkt argument mot ASF:
 
-Den enda verkliga punkten som anser att ASF är följande:
-> Du får inte använda fusk, automationsprogram (bots), mods, hacks eller någon annan obehörig tredjepartsprogramvara för att ändra eller automatisera prenumerationsmarknadsprocessen.
-
-Frågan är vad som egentligen är prenumerationsmarknadsprocessen. Som vi kan läsa:
-
-> Ett exempel på en prenumerationsmarknad är Steams gemenskapsmarknad
-
-Vi ändrar inte eller automatiserar prenumerationsmarknadsprocessen, om vi genom prenumerationsmarknadsplats förstår ångmarknaden eller ångbutiken. Men ...
-
-> Ventilen kan när som helst avbryta ditt konto eller någon särskild prenumeration om (a) ventilen upphör att tillhandahålla sådana prenumerationer till prenumeranter på liknande sätt i allmänhet, eller (b) du bryter mot några villkor i detta avtal (inklusive Abonnemangsvillkor eller användningsregler).
-
-Därför, som med alla Steam-program, ASF är inte auktoriserad av Valve och jag kan inte garantera att du inte kommer att stängas av om Valve plötsligt beslutar att de förbjuder konton som använder ASF nu. Detta är extremt osannolikt med tanke på att ASF används på mer än några miljoner Steam-konton, sedan dess första utgåva som hände över 10 år sedan - men fortfarande en möjlighet, oavsett faktisk sannolikhet.
+> Du får inte använda någon form av skript, botar, makron, eller andra icke-människostyrda system (”Automation”) för att interagera med innehåll och tjänster på Steam på något sätt.
 
 Speciellt eftersom:
-> När det gäller alla prenumerationer, innehåll och tjänster som inte är skrivna av Valve, Ventilen visar inte sådant innehåll från tredje part som finns tillgängligt på Steam eller via andra källor. Ventilen tar inget ansvar för sådant innehåll från tredje part. Vissa tredjepartsprogram är kapabla att användas av företag för affärsändamål - dock du får endast förvärva sådan programvara via Steam för privat bruk.
+
+> Ventilen kan när som helst begränsa eller avbryta ditt konto eller någon särskild prenumeration i händelse av att (a) Ventilen upphör att tillhandahålla sådana prenumerationer till prenumeranter på liknande sätt i allmänhet, eller (b) du bryter mot några villkor i detta avtal (inklusive Abonnemangsvillkor eller användningsregler).
+
+Därför, som med alla Steam-program, ASF är inte auktoriserad av Valve och jag kan inte garantera att du inte kommer att stängas av om Valve plötsligt beslutar att de förbjuder konton som använder ASF nu. Detta är extremt osannolikt med tanke på att ASF används på mer än några miljoner Steam-konton, sedan dess första release som hände över 11 år sedan - men fortfarande en möjlighet, oavsett faktisk sannolikhet.
+
+> När det gäller alla prenumerationer, innehåll och tjänster som inte är skrivna av Valve, Ventilen visar inte sådant innehåll från tredje part som finns tillgängligt på Steam eller via andra källor. Ventilen tar inget ansvar för sådant innehåll från tredje part, såvida det inte föreskrivs i den obligatoriska lagstiftningen. Vissa tredjepartsprogram är kapabla att användas av företag för affärsändamål - dock du får endast förvärva sådan programvara via Steam för privat bruk.
 
 Ventilen bekräftar dock tydligt att "Steam-idlers" existerar, som angivet **[här](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)**, så om du frågade mig, Jag är ganska säker på att om de inte vore bra med dem så skulle de redan göra något istället för att påpeka att de kunde orsaka problem VAC-wise. Nyckelordet här är **Steam** idlers, till exempel ASF, och inte **spel** idlers.
 

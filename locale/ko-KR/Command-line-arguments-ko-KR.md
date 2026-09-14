@@ -1,6 +1,6 @@
-# 명령줄 인자
+# 명령줄 인수
 
-ASF는 프로그램 실행에 영향을 미칠 수 있는 여러 명령줄 인자에 대한 지원을 포함합니다. 이것은 프로그램이 어떻게 동작해야하는지 특정하기위한 고급사용자가 이용할 수 있습니다. `ASF.json` 설정 파일의 기본 방식과 비교하면, 명령줄 인자는 `--path` 등 주요 초기설정, `--system-required` 등 플랫폼 특화 설정, `--cryptkey` 등 민감한 데이터에 사용합니다.
+ASF는 프로그램 실행에 영향을 미칠 수 있는 여러 명령줄 인수에 대한 지원을 포함합니다. 이것은 프로그램이 어떻게 동작해야하는지 특정하기위한 고급사용자가 이용할 수 있습니다. `ASF.json` 설정 파일의 기본 방식과 비교하면, 명령줄 인수는 `--path` 등 주요 초기설정, `--system-required` 등 플랫폼 특화 설정, `--cryptkey` 등 민감한 데이터에 사용합니다.
 
 ---
 
@@ -11,24 +11,24 @@ ASF는 프로그램 실행에 영향을 미칠 수 있는 여러 명령줄 인�
 일반:
 
 ```shell
-dotnet ArchiSteamFarm.dll --인자1 --인자2
+dotnet ArchiSteamFarm.dll --인수1 --인수2
 ```
 
 Windows:
 
 ```powershell
-.\ArchiSteamFarm.exe --인자1 --인자2
+.\ArchiSteamFarm.exe --인수1 --인수2
 ```
 
 Linux/macOS:
 
 ```shell
-./ArchiSteamFarm --인자1 --인자2
+./ArchiSteamFarm --인수1 --인수2
 ```
 
-명령줄 인자는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-kr#%EB%AA%85%EB%A0%B9%EC%A4%84-%EC%9D%B8%EC%9E%90)** 섹션에서 설명한 바와 같습니다.
+명령줄 인수는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-kr#%EB%AA%85%EB%A0%B9%EC%A4%84-%EC%9D%B8%EC%9E%90)** 섹션에서 설명한 바와 같습니다.
 
-인자에 공백이 들어간다면 따옴표로 표시하는 것을 잊지마십시오.  아래 두개는 잘못되었습니다:
+인수에 공백이 들어간다면 따옴표로 표시하는 것을 잊지마십시오.  아래 두개는 잘못되었습니다:
 
 ```shell
 ./ArchiSteamFarm --path /home/archi/My Downloads/ASF # Bad!
@@ -42,7 +42,7 @@ Linux/macOS:
 ./ArchiSteamFarm "--path=/home/archi/My Downloads/ASF" # OK
 ```
 
-## 인자
+## 인수
 
 `--cryptkey <key>` 혹은 `--cryptkey=<key>` - `<key>`값의 자체 암호화 키를 가지고 ASF를 시작합니다. 이 옵션은 **[보안](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-KR)** 에 영향을 주고 ASF가 실행파일에 하드코딩된 기본 키 대신 제공된 자체 `<key>`키를 사용하도록 합니다. 이 속성은 암호화용 기본 암호화 키뿐 아니라 해싱용 salt 값에도 영향을 미치므로, 이 키로 암호화 또는 해싱된 모든 항목은 ASF를 실행할 때마다 이 키를 다시 입력해야 한다는 점을 유의하세요.
 
@@ -50,7 +50,7 @@ Linux/macOS:
 
 참고로 이 값을 입력하는 방법에는 `--cryptkey-file`과 `--input-cryptkey`, 이렇게 두 가지 다른 방식도 있습니다.
 
-이 속성값의 특성때문에 `ASF_CRYPTKEY` 환경 변수를 선언하여 cryptkey를 설정하는 것도 가능합니다. 인자 처리 중 민감한 정보를 피하고 싶은 사람들에게 더 적절합니다.
+이 속성의 특성 때문에 `ASF_CRYPTKEY` 환경 변수를 선언하여 cryptkey를 설정하는 것도 가능합니다. 인수 처리 중 민감한 정보를 피하고 싶은 사람들에게 더 적절합니다.
 
 ---
 
@@ -100,7 +100,7 @@ Linux/macOS:
 
 `--path <path>` 혹은 `--path=<path>` - ASF는 설치시에 자체 디렉토리를 탐색합니다. 이 인수를 지정하면 ASF는 초기화 후 지정된 디렉터리로 이동합니다. 이를 통해 `config`, `logs`, `plugins`, `www` 디렉터리 및 `NLog.config` 파일 등 애플리케이션의 다양한 구성 요소에 대해 사용자 지정 경로를 사용할 수 있으며, 실행 파일을 같은 위치에 중복으로 둘 필요가 없습니다. 리눅스형태의 패키징에서 그런 것 처럼 바이너리와 실제 환경설정을 분리하고자 할때 특히 유용합니다. 이 방식으로 여러 다른 설치본을 하나의 (최신) 바이너리만으로 사용할 수 있습니다. 경로는 ASF 바이너리의 현재 위치에서 상대경로 또는 절대경로로 지정할 수 있습니다. 이 명령은 새로운 "ASF 홈" 디렉터리를 가리킨다는 점을 유의하세요. 이는 원본 ASF와 동일한 구조를 가지며, 내부에 `config` 디렉터리를 포함합니다. 자세한 설명은 아래 예시를 참고하세요.
 
-이 속성값의 특성때문에 `ASF_PATH` 환경 변수를 선언하여 예상 경로를 설정하는 것도 가능합니다. 프로세스 인자 중 민감한 정보를 피하고 싶은 사람들에게 더 적절합니다.
+이 속성의 특성상 `ASF_PATH` 환경 변수를 선언하여 예상 경로를 설정하는 것도 가능하며, 이는 프로세스 인수에서 민감한 정보를 피하고 싶은 사람들에게 더 적절할 수 있습니다.
 
 이 명령줄 인수를 사용해 여러 ASF 인스턴스를 실행하려고 하신다면, 관련 내용을 저희 **[관리 페이지](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4)** 에서 확인해 보시길 권장합니다.
 

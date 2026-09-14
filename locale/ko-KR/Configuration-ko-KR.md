@@ -162,7 +162,7 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 
 ### `DefaultBot`
 
-`string` 타입으로 기본값은 `null`입니다. 일부 시나리오에서 ASF는 특정 작업을 처리할 책임이 있는 "기본 봇(default bot)"이라는 개념으로 동작합니다 – 예를 들어 대상 봇을 지정하지 않았을 때의 IPC 명령이나 인터랙티브 콘솔의 경우가 그렇습니다. 이 속성은 이러한 시나리오를 처리할 기본 봇을 여기에 `BotName`을 입력하여 지정할 수 있게 해줍니다. 지정한 봇이 존재하지 않거나 기본값인 `null`을 사용하는 경우, ASF는 대신 알파벳순으로 정렬했을 때 가장 먼저 등록된 봇을 선택합니다. 일반적으로 이 설정 속성은 IPC 및 인터랙티브 콘솔 명령에서 `[Bots]` 인자를 생략하고, 이러한 호출에 대해 항상 동일한 봇을 기본값으로 사용하고 싶을 때 활용하게 됩니다.
+`string` 타입으로 기본값은 `null`입니다. 일부 시나리오에서 ASF는 특정 작업을 처리할 책임이 있는 "기본 봇(default bot)"이라는 개념으로 동작합니다 – 예를 들어 대상 봇을 지정하지 않았을 때의 IPC 명령이나 인터랙티브 콘솔의 경우가 그렇습니다. 이 속성은 이러한 시나리오를 처리할 기본 봇을 여기에 `BotName`을 입력하여 지정할 수 있게 해줍니다. 지정한 봇이 존재하지 않거나 기본값인 `null`을 사용하는 경우, ASF는 대신 알파벳순으로 정렬했을 때 가장 먼저 등록된 봇을 선택합니다. 일반적으로 이 설정 속성은 IPC 및 인터랙티브 콘솔 명령에서 `[Bots]` 인수를 생략하고, 이러한 호출에 대해 항상 동일한 봇을 기본값으로 사용하고 싶을 때 활용하게 됩니다.
 
 ---
 
@@ -751,7 +751,7 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 ### `PasswordFormat`
 
-기본값이 `0`(`PlainText`)인 `byte` 타입입니다. 이 속성은 `SteamPassword` 속성의 형식(format)을 정의하며, 현재 **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)** 섹션에 명시된 값들을 지원합니다. `SteamPassword` 속성이 실제로 일치하는 `PasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하므로, 해당 섹션에 명시된 안내를 따라야 합니다. 즉, `PasswordFormat`을 변경하면 `SteamPassword`는 그 후에 변경하는 것이 아니고 **이미** 그 형식으로 바뀌어있어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
+기본값이 `0`(`PlainText`)인 `byte` 타입입니다. 이 속성은 `SteamPassword` 속성의 형식(format)을 정의하며, 현재 **[security](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ko-kr)** 섹션에 명시된 값들을 지원합니다. `SteamPassword` 속성이 실제로 일치하는 `PasswordFormat`에 맞는 비밀번호를 포함하고 있는지 확인해야 하므로, 해당 섹션에 명시된 안내를 따라야 합니다. 즉, `PasswordFormat`을 변경하면 `SteamPassword`는 그 후에 변경하는 것이 아니고 **이미** 그 형식으로 바뀌어있어야 합니다. 무슨 일을 하고 있는지 알지 못한다면 기본값인 `0`을 유지하십시오.
 
 이미 최소 한 번 Steam 네트워크에 로그인한 적이 있는 봇의 `PasswordFormat`을 변경하기로 결정하면, 다음 봇 시작 시 일회성 복호화(decrypt) 오류가 발생할 수 있습니다 – 이는 `PasswordFormat`이 `Bot.db` 데이터베이스 파일 내 민감한 속성들의 자동 암호화/복호화에도 사용되기 때문입니다. 이 오류는 안전하게 무시하셔도 됩니다. ASF가 이 상황에서 자체적으로 복구할 수 있기 때문입니다. 다만 매번 재시작할 때마다 등 지속적으로 발생한다면, 원인을 조사해봐야 합니다.
 
@@ -777,13 +777,13 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 `KeepMissingGames`는 등록 중인 키가 실제로 본인의 봇이 보유한 것인지 확실하지 않은 경우 `Forwarding`을 건너뛰도록 합니다. 즉, `Forwarding`은 `DoesNotOwnRequiredApp`, `RateLimited`, `RestrictedCountry` 등 다른 경우도 함께 처리하는 대신, `AlreadyPurchased` **키만** 적용됩니다. 일반적으로 이 옵션은 주 계정에서 사용하며, 봇이 일시적으로 `RateLimited` 상태가 되더라도 해당 계정에서 등록 중인 키가 다른 곳으로 전달되지 않도록 보장하기 위한 용도입니다. 설명에서 짐작할 수 있듯이, `Forwarding`이 활성화되어 있지 않으면 이 필드는 아무런 효과가 없습니다.
 
-`AssumeWalletKeyOnBadActivationCode`는 `BadActivationCode` 키를 `CannotRedeemCodeFromClient`로 간주하도록 하여, ASF가 이를 지갑 키(wallet key)로 등록을 시도하게 만듭니다. 이는 Steam이 지갑 키를 (기존처럼 `CannotRedeemCodeFromClient`가 아니라) `BadActivationCode`로 알리는 경우가 있어서, 이로 인해 ASF가 해당 키를 아예 등록 시도조차 하지 않게 되는 것을 방지하기 위해 필요합니다. 다만, 이 설정을 사용하지 **않을 것**을 권장합니다. 모든 유효하지 않은 키를 지갑 코드로 등록 시도하게 되어, (잠재적으로 유효하지 않은) 과도한 요청이 Steam 서비스로 전송되며 그로 인한 여러 잠재적 문제가 발생할 수 있기 때문입니다. 대신, 지갑 키를 등록한다는 것을 알고 있는 경우에는 `ForceAssumeWalletKey` **[`redeem^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands#redeem-modes)** 모드를 사용할 것을 권장합니다. 이 모드는 필요한 경우에만, 필요한 만큼만 해당 우회 처리를 활성화합니다.
+`AssumeWalletKeyOnBadActivationCode`는 `BadActivationCode` 키를 `CannotRedeemCodeFromClient`로 간주하도록 하여, ASF가 이를 지갑 키(wallet key)로 등록을 시도하게 만듭니다. 이는 Steam이 지갑 키를 (기존처럼 `CannotRedeemCodeFromClient`가 아니라) `BadActivationCode`로 알리는 경우가 있어서, 이로 인해 ASF가 해당 키를 아예 등록 시도조차 하지 않게 되는 것을 방지하기 위해 필요합니다. 다만, 이 설정을 사용하지 **않을 것**을 권장합니다. 모든 유효하지 않은 키를 지갑 코드로 등록 시도하게 되어, (잠재적으로 유효하지 않은) 과도한 요청이 Steam 서비스로 전송되며 그로 인한 여러 잠재적 문제가 발생할 수 있기 때문입니다. 대신, 지갑 키를 등록한다는 것을 알고 있는 경우에는 `ForceAssumeWalletKey` **[`redeem^`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr#redeem-%EB%AA%A8%EB%93%9C)** 모드를 사용할 것을 권장합니다. 이 모드는 필요한 경우에만, 필요한 만큼만 해당 우회 처리를 활성화합니다.
 
 `Forwarding`과 `Distributing`을 둘 다 활성화하면 forwarding 기능 위에 distributing 기능이 추가되어, ASF가 하나의 키를 모든 봇에 순서대로 먼저 등록 시도한 뒤(forwarding) 다음 키로 넘어가게 됩니다(distributing). 이 옵션은 일반적으로 `Forwarding`을 사용하고 싶지만, 매번 순서대로 모든 키를 처리하는 대신(이는 `Forwarding`만 사용할 때의 동작입니다) 키가 사용될 때마다 봇을 전환하는 방식으로 동작을 변경하고 싶을 때만 사용하면 됩니다. 이 동작 방식은 대부분 혹은 모든 키가 동일한 게임에 연결되어 있다는 것을 알고 있을 때 유용합니다. 이런 경우 `Forwarding`만 사용하면 먼저 한 봇에게 모든 것을 등록 시도하게 되는데(이는 각 키가 서로 다른 게임인 경우에 적합합니다), `Forwarding` + `Distributing`을 함께 사용하면 다음 키를 처리할 때 봇을 전환하여 새 키 등록 작업을 처음 봇이 아닌 다른 봇에게 "분배"합니다(이는 키가 모두 같은 게임인 경우, 키마다 발생하는 불필요한 시도 한 번을 건너뛸 수 있어 적합합니다).
 
 모든 등록 시나리오에서 실제 봇 순서는 알파벳순이며, 사용할 수 없는 봇(연결되지 않음, 중지됨 등)은 제외됩니다. IP별 및 계정별로 시간당 등록 시도 횟수 제한이 있으며, `OK`로 끝나지 않은 모든 등록 시도는 실패한 시도로 집계된다는 점에 유의하세요. ASF는 `AlreadyPurchased` 실패 횟수를 최소화하기 위해 최선을 다합니다. 예를 들어 이미 해당 게임을 보유한 다른 봇에게 키를 전달하지 않도록 시도하지만, Steam의 라이선스 처리 방식으로 인해 항상 보장되지는 않습니다. `Forwarding`이나 `Distributing`과 같은 등록 플래그를 사용하면 `RateLimited`에 걸릴 가능성이 항상 높아집니다.
 
-또한 접근 권한이 없는 봇에게는 키를 전달하거나 배포할 수 없다는 점도 유의하세요. 당연한 이야기지만, 예를 들어 `status ASF` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 를 사용해서 등록 과정에 포함하려는 모든 봇에 대해 최소 `Operator` 권한을 가지고 있는지 확인하세요.
+또한 접근 권한이 없는 봇에게는 키를 전달하거나 배포할 수 없다는 점도 유의하세요. 당연한 이야기지만, 예를 들어 `status ASF` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 를 사용해서 등록 과정에 포함하려는 모든 봇에 대해 최소 `Operator` 권한을 가지고 있는지 확인하세요.
 
 ---
 
@@ -791,17 +791,17 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 `byte flags` 타입으로 기본값은 `3`입니다. 이 속성은 원격 제3자 서비스와의 통신에 대한 봇별 ASF 동작을 정의하며, 다음과 같이 구성됩니다:
 
-| 값 | 이름            | 설명                                                                                                                                                                                                                              |
-| - | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 | 없음(None)      | 제3자와의 통신이 전혀 허용되지 않으며, 이로 인해 일부 ASF 기능을 사용할 수 없게 됩니다.                                                                                                                                                                           |
-| 1 | SteamGroup    | **[ASF의 Steam 그룹](https://steamcommunity.com/groups/archiasf)** 과의 통신을 허용합니다                                                                                                                                                    |
-| 2 | PublicListing | 사용자가 **[`TradingPreferences`](#tradingpreferences)** 에서 `SteamTradeMatcher`도 활성화한 경우, 등록(listing)을 위해 **[ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** 과의 통신을 허용합니다 |
+| 값 | 이름            | 설명                                                                                                                                                                                                                                    |
+| - | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 | 없음(None)      | 제3자와의 통신이 전혀 허용되지 않으며, 이로 인해 일부 ASF 기능을 사용할 수 없게 됩니다.                                                                                                                                                                                 |
+| 1 | SteamGroup    | **[ASF의 Steam 그룹](https://steamcommunity.com/groups/archiasf)** 과의 통신을 허용합니다                                                                                                                                                          |
+| 2 | PublicListing | 사용자가 **[`TradingPreferences`](#tradingpreferences)** 에서 `SteamTradeMatcher`도 활성화한 경우, 등록(listing)을 위해 **[ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)** 과의 통신을 허용합니다 |
 
 이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)** 을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
 이 옵션은 ASF가 제공하는 모든 제3자 통신을 포함하지는 않으며, 다른 설정에서 암시적으로 포함되지 않는 통신만을 대상으로 합니다. 예를 들어, ASF의 자동 업데이트를 활성화한 경우, ASF는 설정에 따라 GitHub(다운로드용)와 저희 서버(체크섬 검증용) 양쪽 모두와 통신하게 됩니다. 마찬가지로, **[`TradingPreferences`](#tradingpreferences)** 에서 `MatchActively`를 활성화하면 등록된 봇 목록을 가져오기 위해 저희 서버와 통신하게 되며, 이는 해당 기능에 필수적입니다.
 
-이 주제에 대한 자세한 설명은 **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** 섹션에서 확인할 수 있습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
+이 주제에 대한 자세한 설명은 **[remote communication](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ko-kr)** 섹션에서 확인할 수 있습니다. 이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 
@@ -809,7 +809,7 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 `byte` 타입으로 기본값은 `0`입니다. 이 속성은 `FarmingPreferences`의 `SendOnFarmingFinished` 설정과 매우 유사하게 작동하지만, 한 가지 차이가 있습니다 - 파밍이 끝났을 때 거래를 보내는 대신, 남은 파밍량과 관계없이 `SendTradePeriod` 시간마다 거래를 보낼 수도 있습니다. 부계정의 농사가 끝날때까지 기다리는 대신 평소에 `루팅` 하고 싶은 경우 유용합니다. 기본값인 `0`은 이 기능을 비활성화합니다. 예를 들어 봇이 매일 거래를 보내길 원한다면 여기에 `24`를 넣으십시오.
 
-일반적으로 이 기능은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** 와 함께 사용하는 것이 권장되지만, 2FA 확인을 수동으로 제때 처리할 계획이라면 필수는 아닙니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
+일반적으로 이 기능은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)** 와 함께 사용하는 것이 권장되지만, 2FA 확인을 수동으로 제때 처리할 계획이라면 필수는 아닙니다. 이 속성값을 어떻게 설정해야 할지 모르겠다면, 기본값인 `0`으로 두십시오.
 
 ---
 
@@ -868,7 +868,7 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 ### `TradeCheckPeriod`
 
-`byte` 타입으로 기본값은 `60`입니다. 일반적으로 ASF는 거래 제안 알림을 받은 직후 이를 처리하지만, 간혹 Steam 오류로 인해 그 시점에 처리하지 못하는 경우가 있습니다. 이 경우 다음 거래 알림이나 봇 재시작이 발생할 때까지 해당 거래 제안이 처리되지 않고 방치되며, 이로 인해 거래가 취소되거나 이후 시점에 아이템을 사용할 수 없게 될 수 있습니다. 이 매개변수를 0이 아닌 값으로 설정하면, ASF는 `TradeCheckPeriod`분마다 이러한 미처리 거래를 추가로 확인합니다. 기본값은 Steam 서버에 대한 추가 요청과 들어오는 거래를 놓칠 가능성 사이의 균형을 고려하여 선택되었습니다. 다만, ASF를 단순히 카드 파밍 용도로만 사용하고 들어오는 거래를 자동으로 처리할 계획이 없다면, 이 기능을 완전히 비활성화하기 위해 `0`으로 설정해도 됩니다. 반대로, 봇이 공개 [ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)에 참여하거나 거래 봇으로서 다른 자동화 서비스를 제공하는 경우, 모든 거래를 적시에 처리할 수 있도록 이 매개변수를 `15`분 정도로 낮추는 것이 좋을 수 있습니다.
+`byte` 타입으로 기본값은 `60`입니다. 일반적으로 ASF는 거래 제안 알림을 받은 직후 이를 처리하지만, 간혹 Steam 오류로 인해 그 시점에 처리하지 못하는 경우가 있습니다. 이 경우 다음 거래 알림이나 봇 재시작이 발생할 때까지 해당 거래 제안이 처리되지 않고 방치되며, 이로 인해 거래가 취소되거나 이후 시점에 아이템을 사용할 수 없게 될 수 있습니다. 이 매개변수를 0이 아닌 값으로 설정하면, ASF는 `TradeCheckPeriod`분마다 이러한 미처리 거래를 추가로 확인합니다. 기본값은 Steam 서버에 대한 추가 요청과 들어오는 거래를 놓칠 가능성 사이의 균형을 고려하여 선택되었습니다. 다만, ASF를 단순히 카드 파밍 용도로만 사용하고 들어오는 거래를 자동으로 처리할 계획이 없다면, 이 기능을 완전히 비활성화하기 위해 `0`으로 설정해도 됩니다. 반대로, 봇이 공개 [ASF의 STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#publiclisting)에 참여하거나 거래 봇으로서 다른 자동화 서비스를 제공하는 경우, 모든 거래를 적시에 처리할 수 있도록 이 매개변수를 `15`분 정도로 낮추는 것이 좋을 수 있습니다.
 
 ---
 
@@ -876,14 +876,14 @@ ASF는 텍스트에 선택적으로 사용할 수 있는 몇 가지 특수 변�
 
 `byte flags` 타입으로 기본값은 `0`입니다. 이 속성값은 거래에서 ASF 봇의 행동을 아래와 같이 정의합니다.
 
-| 값  | 이름                           | 설명                                                                                                                                                                                                 |
-| -- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0  | 없음(None)                     | 특별한 거래 설정 없음, 기본값                                                                                                                                                                                  |
-| 1  | 기부 수락(AcceptDonations)       | 잃는 것이 없다면 거래를 수락합니다.                                                                                                                                                                               |
-| 2  | SteamTradeMatcher            | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 수동적으로 참여합니다. 자세한 사항은 **[거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR#steamtradematcher)** 를 참고하십시오.                 |
-| 4  | 전부 매칭(MatchEverything)       | `SteamTradeMatcher` 가 설정되어 있어야 합니다. 좋음, 중립, 나쁨 거래를 수락합니다.                                                                                                                                          |
-| 8  | 봇거래수락안함(DontAcceptBotTrades) | 다른 봇의 `loot` 거래를 자동으로 수락하지 않습니다.                                                                                                                                                                   |
-| 16 | 능동적 매칭(MatchActively)        | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 능동적으로 참여합니다. 자세한 내용은 **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#matchactively)** 을 참고하세요. |
+| 값  | 이름                           | 설명                                                                                                                                                                                                                                                     |
+| -- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0  | 없음(None)                     | 특별한 거래 설정 없음, 기본값                                                                                                                                                                                                                                      |
+| 1  | 기부 수락(AcceptDonations)       | 잃는 것이 없다면 거래를 수락합니다.                                                                                                                                                                                                                                   |
+| 2  | SteamTradeMatcher            | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 수동적으로 참여합니다. 자세한 사항은 **[거래](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ko-KR#steamtradematcher)** 를 참고하십시오.                                                                     |
+| 4  | 전부 매칭(MatchEverything)       | `SteamTradeMatcher` 가 설정되어 있어야 합니다. 좋음, 중립, 나쁨 거래를 수락합니다.                                                                                                                                                                                              |
+| 8  | 봇거래수락안함(DontAcceptBotTrades) | 다른 봇의 `loot` 거래를 자동으로 수락하지 않습니다.                                                                                                                                                                                                                       |
+| 16 | 능동적 매칭(MatchActively)        | **[STM](https://www.steamtradematcher.com)** 과 같은 거래에 능동적으로 참여합니다. 자세한 내용은 **[ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ko-kr#%EB%8A%A5%EB%8F%99%EC%A0%81-%EB%A7%A4%EC%B9%ADmatchactively)** 을 참고하세요. |
 
 이 속성값은 `flags` 항목이므로, 가능한 여러 값을 조합할 수 있습니다. 더 자세히 알고 싶다면 **[json mapping](#json-mapping)** 을 참고하세요. 플래그를 활성화 하지 않으면 `없음(None)`과 같습니다.
 
@@ -893,7 +893,7 @@ ASF의 거래 논리, 가능한 모든 플래그의 설명 등에 대한 자세�
 
 ### `TransferableTypes`
 
-`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 `transfer` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** 실행 시 봇 간 전송 대상으로 고려할 Steam 아이템 타입을 정의합니다. ASF는 `TransferableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신의 봇 중 하나에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
+`ImmutableHashSet<byte>` 타입으로 기본값은 `1, 3, 5` Steam 아이템 타입입니다. 이 속성은 `transfer` **[명령어](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ko-kr)** 실행 시 봇 간 전송 대상으로 고려할 Steam 아이템 타입을 정의합니다. ASF는 `TransferableTypes`에 있는 아이템만 거래 제안에 포함할 것이므로, 이 속성값은 당신의 봇 중 하나에게 보내진 거래 제안에서 무엇을 받을지 결정할 수 있게 해줍니다.
 
 | 값  | 이름                               | 설명                                |
 | -- | -------------------------------- | --------------------------------- |
@@ -925,7 +925,7 @@ ASF의 기본 설정은 봇의 가장 일반적인 사용 방식을 기준으로
 
 `bool` 타입으로 기본값은 `true`입니다. 이 속성은 해당 Steam 계정에 대해 ASF가 로그인 키(login key) 메커니즘을 사용할지 여부를 정의합니다. 로그인 키 메커니즘은 공식 Steam 클라이언트의 "로그인 정보 저장" 옵션과 매우 유사하게 작동합니다. 이를 통해 ASF는 다음 로그인 시도를 위해 일회용 임시 로그인 키를 저장하고 사용할 수 있으며, 해당 로그인 키가 유효한 동안에는 비밀번호, Steam Guard, 또는 2FA 코드를 입력할 필요가 사실상 없어집니다. 로그인 키는 `BotName.db` 파일에 저장되며 자동으로 업데이트됩니다. 이 때문에 ASF로 한 번만 성공적으로 로그인하면 그 이후에는 비밀번호/SteamGuard/2FA 코드를 다시 입력할 필요가 없습니다.
 
-편의를 위해 로그인 키는 기본적으로 사용되며, 이를 통해 로그인할 때마다 `SteamPassword`, SteamGuard, 또는 (**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** 를 사용하지 않는 경우) 2FA 코드를 입력할 필요가 없습니다. 로그인 키는 단 한 번만 사용할 수 있고 원래 비밀번호를 어떤 방식으로도 노출하지 않기 때문에 더 우수한 대안이기도 합니다. 이는 원래 Steam 클라이언트가 사용하는 방식과 정확히 동일합니다. Steam 클라이언트는 다음 로그인 시도를 위해 계정 이름과 로그인 키를 저장하며, 이는 ASF에서 `UseLoginKeys`와 함께 `SteamLogin`을 사용하고 `SteamPassword`를 비워두는 것과 사실상 동일합니다.
+편의를 위해 로그인 키는 기본적으로 사용되며, 이를 통해 로그인할 때마다 `SteamPassword`, SteamGuard, 또는 (**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)** 를 사용하지 않는 경우) 2FA 코드를 입력할 필요가 없습니다. 로그인 키는 단 한 번만 사용할 수 있고 원래 비밀번호를 어떤 방식으로도 노출하지 않기 때문에 더 우수한 대안이기도 합니다. 이는 원래 Steam 클라이언트가 사용하는 방식과 정확히 동일합니다. Steam 클라이언트는 다음 로그인 시도를 위해 계정 이름과 로그인 키를 저장하며, 이는 ASF에서 `UseLoginKeys`와 함께 `SteamLogin`을 사용하고 `SteamPassword`를 비워두는 것과 사실상 동일합니다.
 
 다만, 이런 사소한 부분까지 우려하는 사용자도 있을 수 있어, 이전 세션 종료 후 재개를 허용하는 어떠한 종류의 토큰도 ASF가 저장하지 않도록 보장하고 싶은 경우를 위해 이 옵션을 제공합니다. 이 경우 로그인을 시도할 때마다 전체 인증 절차가 필수가 됩니다. 이 옵션을 비활성화하면 공식 Steam 클라이언트에서 "로그인 정보 저장"을 체크하지 않은 것과 정확히 동일하게 작동합니다. 정확히 무엇을 하는지 알고 있는 경우가 아니라면, 기본값인 `true`를 그대로 유지해야 합니다.
 
@@ -1001,7 +1001,7 @@ ASF는 꽤 간단한 파일구조를 사용합니다.
 
 ASF를 다른 PC 등 새로운 위치로 옮기려면 `config` 디렉토리 하나만을 이동/복사하는 것으로 충분합니다. 그리고 이것이 "ASF 백업"으로 권장되는 방법입니다. 잘못된 백업 등으로 ASF 내부파일을 오염시킬 위험을 감수하지 않고 프로그램 등 다른 부분은 GitHub에서 항상 다운받을 수 있기 때문입니다.
 
-`log.txt` 파일은 마지막 ASF 실행으로 생성된 로그를 담고 있습니다. 이 파일은 어떠한 민감한 정보도 포함하고 있지 않으며, 이슈나 충돌, 혹은 지난번 ASF 실행에서 무슨일이 있었는지 정보로써도 굉장히 가치가 있습니다. 이슈나 버그가 발생하면 우리는 이 파일을 자주 요청하게 될 것입니다. ASF는 이 파일을 자동으로 관리해주지만, 고급 사용자라면 ASF **[로깅](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)** 모듈을 추가로 조정할 수 있습니다.
+`log.txt` 파일은 마지막 ASF 실행으로 생성된 로그를 담고 있습니다. 이 파일은 어떠한 민감한 정보도 포함하고 있지 않으며, 이슈나 충돌, 혹은 지난번 ASF 실행에서 무슨일이 있었는지 정보로써도 굉장히 가치가 있습니다. 이슈나 버그가 발생하면 우리는 이 파일을 자주 요청하게 될 것입니다. ASF는 이 파일을 자동으로 관리해주지만, 고급 사용자라면 ASF **[로깅](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-ko-kr)** 모듈을 추가로 조정할 수 있습니다.
 
 `config` 디렉토리는 ASF와 모든 봇의 환경설정을 담고있는 곳입니다.
 
@@ -1015,9 +1015,9 @@ ASF를 다른 PC 등 새로운 위치로 옮기려면 `config` 디렉토리 하�
 
 `봇이름.db`는 봇 인스턴스의 데이터베이스입니다. 이 파일은 봇 인스턴스와 관련된 로그인 키나 ASF 2단계 인증과 같은 영구 저장소의 중요한 데이터를 저장하는데 사용됩니다. **이 파일을 수정해서는 안됩니다**.
 
-`BotName.keys`는 **[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)** 에 키를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 않지만 ASF가 인식은 합니다. 이 파일은 키를 성공적으로 불러온 다음 자동으로 삭제됩니다.
+`BotName.keys`는 **[백그라운드 게임 등록기(background games redeemer)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ko-kr)** 에 키를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 않지만 ASF가 인식은 합니다. 이 파일은 키를 성공적으로 불러온 다음 자동으로 삭제됩니다.
 
-`BotName.maFile`은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** 를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 안지만 `봇이름`이 ASF 2단계 인증을 사용하지 않는경우 ASF가 인식합니다. 이 파일은 ASF 2단계 인증을 성공적으로 불러온 다음 자동으로 삭제됩니다.
+`BotName.maFile`은 **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ko-kr)** 를 가져오는 데 사용할 수 있는 특수 파일입니다. 이 파일은 필수사항도 아니고 생성되지도 안지만 `봇이름`이 ASF 2단계 인증을 사용하지 않는경우 ASF가 인식합니다. 이 파일은 ASF 2단계 인증을 성공적으로 불러온 다음 자동으로 삭제됩니다.
 
 ---
 
@@ -1133,7 +1133,7 @@ ASF가 사용하는 타입은 네이티브 C# 타입으로, 아래에 설명되�
 
 정의된 환경설정 속성값을 변경하기를 원하는 것으로만 제한하는 것을 권장합니다. 이렇게 해서 자동으로 다른 모든 속성값을 기본값으로 상속받을 수 있고, 환경설정을 깨끗하게 유지하고 당신이 스스로 명시적으로 설정하고 싶지 않은 속성값을 우리가 기본값으로 변경하길 원하는 경우에 호환성을 증가시킬 수 있습니다(예: `WebLimiterDelay`).
 
-이로 인해 ASF는 config를 다시 포맷하고 기본값을 가진 필드를 제거함으로써 자동으로 마이그레이션/최적화합니다. 특정한 이유가 있는 경우, 예를 들어 읽기 전용 config 파일을 사용 중이라 ASF가 이를 수정하지 않기를 원하는 경우, `--no-config-migrate` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** 로 이 동작을 비활성화할 수 있습니다.
+이로 인해 ASF는 config를 다시 포맷하고 기본값을 가진 필드를 제거함으로써 자동으로 마이그레이션/최적화합니다. 특정한 이유가 있는 경우, 예를 들어 읽기 전용 config 파일을 사용 중이라 ASF가 이를 수정하지 않기를 원하는 경우, `--no-config-migrate` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 로 이 동작을 비활성화할 수 있습니다.
 
 ---
 
@@ -1149,4 +1149,4 @@ ASF는 config가 "실시간으로(on-the-fly)" 수정되는 것을 감지할 수
 
 또한, ASF의 핵심 config인 `ASF.json`을 수정하면 (`AutoRestart`가 허용하는 경우) ASF가 자동으로 재시작됩니다. 마찬가지로, 파일을 삭제하거나 이름을 변경하면 프로그램이 종료됩니다.
 
-특정한 이유가 있는 경우, 예를 들어 `config` 폴더 내 파일 변경에 ASF가 반응하지 않기를 원하는 경우, `--no-config-watch` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)** 로 이 동작을 비활성화할 수 있습니다.
+특정한 이유가 있는 경우, 예를 들어 `config` 폴더 내 파일 변경에 ASF가 반응하지 않기를 원하는 경우, `--no-config-watch` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 로 이 동작을 비활성화할 수 있습니다.

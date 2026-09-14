@@ -240,23 +240,17 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。 
 
 ### 我會因為這個被封鎖嗎？
 
-要回答這個問題，我們首先需要詳閱&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;。 Steam並不禁止玩家開小號，且實際上，還&#8203;**[允許](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)**&#8203;您的多個帳號使用同一個行動驗證器。 但是，它不允許共用帳號，而我們也並未這樣做。
+要回答這個問題，我們首先需要詳閱&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;。 Across it we can find mainly one, strong argument against ASF:
 
-ASF真正需要考慮的重點如下：
-> You may not use Cheats, automation software (bots), mods, hacks, or any other unauthorized third-party software, to modify or automate any Subscription Marketplace process.<br>（參考翻譯：您不得使用作弊軟體、自動化軟體（機器人）、模組、破解檔案，或其餘任何未經授權的第三方軟體，來修改或自動執行訂閱市集的任何交易過程。）
-
-問題是，我們需要知道Subscription Marketplace（訂閱市集）確切代表什麼。 我們可以得知：
-
-> An example of a Subscription Marketplace is the Steam Community Market<br>（參考翻譯：訂閱市集的其中一個範例是 Steam 社群市集）
-
-如果訂閱市集指的就是Steam社群市集或Steam商店，那麼我們不會修改或自動化訂閱市集的交易過程。 然而……
-
-> Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).<br>（參考翻譯：Valve 隨時能夠在下列情形發生時，停用您的帳號或取消特定訂閱：(a) Valve 不再向此類訂閱者提供訂閱服務，或 (b) 您違反了本協議的任一條款（包含任意訂閱條款，及使用規章））
-
-因此，與每款Steam軟體相同，ASF未經Valve授權。如果Valve突然決定要封鎖使用ASF的帳號，我無法像您保證不被終止使用合約。 考慮到從發布以來持續了超過10年，目前已有超百萬個Steam帳號使用過ASF，這種情形幾乎不會發生，但不論機率有多低，仍不能排除發生的可能性。
+> You may not use any form of scripts, bots, macros, or other non-human-controlled systems (“Automation”) to interact with Content and Services on Steam in any manner.
 
 特別是因為：
-> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.<br>（參考翻譯：對於不是由 Valve 創作的訂閱、內容及服務，Valve 不會篩選由 Steam 或其他來源提供的此類第三方內容。Valve 對此類第三方內容不承擔任何責任。某些第三方應用程式可供企業應用於商業行為⸺但是，您透過 Steam 獲得的這類軟體，僅供個人使用。）
+
+> Valve may restrict or cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).
+
+因此，與每款Steam軟體相同，ASF未經Valve授權。如果Valve突然決定要封鎖使用ASF的帳號，我無法像您保證不被終止使用合約。 考慮到從發布以來持續了超過11年，目前已有超百萬個Steam帳號使用過ASF，這種情形幾乎不會發生，但不論機率有多低，仍不能排除發生的可能性。
+
+> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content, unless to the extent provided by mandatory law. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.<br>（參考翻譯：對於不是由 Valve 創作的訂閱、內容及服務，Valve 不會篩選由 Steam 或其他來源提供的此類第三方內容。Valve 對此類第三方內容不承擔任何責任。某些第三方應用程式可供企業應用於商業行為⸺但是，您透過 Steam 獲得的這類軟體，僅供個人使用。）
 
 但如&#8203;**[此處](https://help.steampowered.com/zh-tw/faqs/view/22C0-03D0-AE4B-04E8)**&#8203;所述，Valve早已知曉「Steam掛機程式」的存在，因此，假設您問我，我很確定他們如果認為這些行為不妥，早就會採取相應措施，而不是只說出這種行為會造成有關VAC的問題了。 這裡的關鍵字是&#8203;**Steam**&#8203;掛機程式，例如ASF，而不是&#8203;**遊戲**&#8203;掛機程式。
 

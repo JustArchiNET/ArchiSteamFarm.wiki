@@ -240,23 +240,17 @@ ASF 根本不需要您运行，甚至都不需要安装 Steam 客户端。 根�
 
 ### 我会因此受到封禁吗？
 
-要回答这个问题，我们首先应该仔细阅读 **[Steam 订户协议](https://store.steampowered.com/subscriber_agreement)**。 Steam 不禁止用户使用多个帐户，事实上，Steam [**允许**](https://help.steampowered.com/faqs/view/7EFD-3CAE-64D3-1C31#share)您为多个帐户使用同一个手机验证器。 但他们不允许与其他人共享帐户，而我们并没有这样做。
+要回答这个问题，我们首先应该仔细阅读 **[Steam 订户协议](https://store.steampowered.com/subscriber_agreement)**。 在这种情况下，我们可以发现主要是一个反对ASF的有力论点：
 
-ASF 真正需要关注的重点是：
-> You may not use Cheats, automation software (bots), mods, hacks, or any other unauthorized third-party software, to modify or automate any Subscription Marketplace process.（参考译文：您不得使用作弊软件、自动化软件、机器人、模组、破解或任何其他未经授权的第三方软件来修改或自动执行任何订购市场流程。）
-
-问题是，Subscription Marketplace（参考译文：订购市场）究竟是什么。 我们可以读到：
-
-> An example of a Subscription Marketplace is the Steam Community Market（参考译文：订购市场的一个示例是 Steam 社区市场）
-
-如果订购市场指的就是 Steam 社区市场或 Steam 商店，则我们不会修改或自动化订购市场流程。 然而……
-
-> Valve may cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).（参考译文：Valve 随时可以在以下情况停止您的帐户或者中止订阅：(a) Valve 不再向此类订阅者提供订阅服务，或 (b) 您违反了本协议中的条款，包括任何订阅条款和使用规则。）
-
-因此，与每款 Steam 软件一样，ASF 未经 Valve 授权，如果 Valve 突然决定封禁使用 ASF 的用户，我无法保证您不会被中止服务。 考虑到目前已有上百万个 Steam 帐户正在使用 ASF，自发布以来已经持续了超过十年，这是极不可能的，但无论其概率多低，都仍有此可能。
+> 您不能使用任何形式的脚本、机器人、宏， • 以任何方式与Steam上的内容和服务互动的其他非人控制系统（“自动”）。
 
 特别是因为：
-> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources.（参考译文：对于不是由 Valve 创作的订阅、内容和服务，Valve 不会在 Steam 或其他来源上屏蔽此类第三方内容。） Valve assumes no responsibility or liability for such third party content.（参考译文：Valve 对此类第三方内容不承担任何责任。） Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.（参考译文：某些第三方应用软件能够被企业用于商业目的——但是，您通过 Steam 购买的此类软件仅供私人个人使用。）
+
+> 阀门可以在任何时候限制或取消您的帐户或任何特定的订阅，如果(a) 阀门停止向处境类似的订阅者普遍提供这种订阅。 或(b) 违反本协定的任何条款(包括任何使用的订阅条款或规则)。
+
+因此，与每款 Steam 软件一样，ASF 未经 Valve 授权，如果 Valve 突然决定封禁使用 ASF 的用户，我无法保证您不会被中止服务。 考虑到ASF被用于几百多万Steam账户，这种情况极不可能发生。 自从11年前首次释放以来，仍然有可能发生这种情况，无论实际可能性如何。
+
+> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources.（参考译文：对于不是由 Valve 创作的订阅、内容和服务，Valve 不会在 Steam 或其他来源上屏蔽此类第三方内容。） 阀门不对这类第三方内容承担任何责任或赔偿责任，除非在强制性法律规定的范围内。 Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.（参考译文：某些第三方应用软件能够被企业用于商业目的——但是，您通过 Steam 购买的此类软件仅供私人个人使用。）
 
 然而，如[**此文章**](https://help.steampowered.com/faqs/view/22C0-03D0-AE4B-04E8)所述，Valve 明确知晓“Steam 挂机工具”的存在，因此，如果您问我，我很确定如果他们认为这种行为不妥，就早已采取措施来阻止，而不是指出这种行为会造成 VAC 的故障了。 这里的关键词是 **Steam** 挂机工具，例如 ASF，而不是**游戏**挂机工具。
 

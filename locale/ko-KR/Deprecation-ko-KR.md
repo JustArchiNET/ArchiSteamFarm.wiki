@@ -38,12 +38,12 @@ ASF는 사용 중단을 2단계로 하여 이전을 더욱 쉽게하고 문제�
 
 ## 예시
 
-우리는 pre-V3.1.2.2 버전의 `--server` **[명령줄 인자](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr)** 를 `IPC` **[전역 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 으로 옮겼습니다.
+우리는 pre-V3.1.2.2 버전의 `--server` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr)** 를 `IPC` **[전역 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#%EC%9D%BC%EB%B0%98-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)** 으로 옮겼습니다.
 
 ### 1단계
 
-`--server`의 사용에 적절한 경고를 추가한 V3.1.2.2 버전에서 1단계가 일어납니다. 구식이 된 `--server` 인자는 자동으로 일반 환경설정 값 `IPC: true`으로 매핑되어, 일정 시간동안 예전의 `--server` 스위치와 정확하게 동일하게 동작합니다. 이렇게 해서 모든 사람들이 ASF가 오래된 인자를 받아들이는 것을 멈추기 전에 적절하게 전환할 수 있습니다.
+`--server`의 사용에 적절한 경고를 추가한 V3.1.2.2 버전에서 1단계가 일어납니다. 구식이 된 `--server` 인수는 자동으로 일반 환경설정 값 `IPC: true`으로 매핑되어, 일정 시간동안 예전의 `--server` 스위치와 정확하게 동일하게 동작합니다. 이렇게 해서 모든 사람들이 ASF가 오래된 인수를 받아들이는 것을 멈추기 전에 적절하게 전환할 수 있습니다.
 
 ### 2단계
 
-위에서 설명한 1단계가 있던 V3.1.2.9 버전의 바로 다음인 V3.1.3.0 버전에서 2단계가 일어납니다. 2단계에서는 `--server` 인자를 인식하는 것을 완전히 중지합니다. 이는 다른 모든 잘못된 인수들처럼 다루어지고, 더이상 프로그램에 어떠한 영향도 줄 수 없습니다. 아직 `--server`의 사용을 `IPC: true`로 변경하지 않은 사람들은 IPC가 기능을 멈춥니다. ASF가 더 이상 적절한 매핑을 하지 않기 때문입니다.
+위에서 설명한 1단계가 있던 V3.1.2.9 버전의 바로 다음인 V3.1.3.0 버전에서 2단계가 일어납니다. 2단계에서는 `--server` 인수를 인식하는 것을 완전히 중지합니다. 이는 다른 모든 잘못된 인수들처럼 다루어지고, 더이상 프로그램에 어떠한 영향도 줄 수 없습니다. 아직 `--server`의 사용을 `IPC: true`로 변경하지 않은 사람들은 IPC가 기능을 멈춥니다. ASF가 더 이상 적절한 매핑을 하지 않기 때문입니다.
