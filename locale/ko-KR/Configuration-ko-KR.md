@@ -1133,7 +1133,7 @@ ASF가 사용하는 타입은 네이티브 C# 타입으로, 아래에 설명되�
 
 정의된 환경설정 속성값을 변경하기를 원하는 것으로만 제한하는 것을 권장합니다. 이렇게 해서 자동으로 다른 모든 속성값을 기본값으로 상속받을 수 있고, 환경설정을 깨끗하게 유지하고 당신이 스스로 명시적으로 설정하고 싶지 않은 속성값을 우리가 기본값으로 변경하길 원하는 경우에 호환성을 증가시킬 수 있습니다(예: `WebLimiterDelay`).
 
-이로 인해 ASF는 config를 다시 포맷하고 기본값을 가진 필드를 제거함으로써 자동으로 마이그레이션/최적화합니다. 특정한 이유가 있는 경우, 예를 들어 읽기 전용 config 파일을 사용 중이라 ASF가 이를 수정하지 않기를 원하는 경우, `--no-config-migrate` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 로 이 동작을 비활성화할 수 있습니다.
+이로 인해 ASF는 config를 다시 포맷하고 기본값을 가진 필드를 제거함으로써 자동으로 마이그레이션/최적화합니다. 특정한 이유가 있는 경우, 예를 들어 읽기 전용 config 파일을 사용 중이라 ASF가 이를 수정하지 않기를 원하는 경우, `--no-config-migrate` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%88%98)** 로 이 동작을 비활성화할 수 있습니다.
 
 ---
 
@@ -1149,4 +1149,4 @@ ASF는 config가 "실시간으로(on-the-fly)" 수정되는 것을 감지할 수
 
 또한, ASF의 핵심 config인 `ASF.json`을 수정하면 (`AutoRestart`가 허용하는 경우) ASF가 자동으로 재시작됩니다. 마찬가지로, 파일을 삭제하거나 이름을 변경하면 프로그램이 종료됩니다.
 
-특정한 이유가 있는 경우, 예를 들어 `config` 폴더 내 파일 변경에 ASF가 반응하지 않기를 원하는 경우, `--no-config-watch` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 로 이 동작을 비활성화할 수 있습니다.
+특정한 이유가 있는 경우, 예를 들어 `config` 폴더 내 파일 변경에 ASF가 반응하지 않기를 원하는 경우, `--no-config-watch` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%88%98)** 로 이 동작을 비활성화할 수 있습니다.

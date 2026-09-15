@@ -240,17 +240,17 @@ Al final, sin embargo, siempre es una cuestión de confianza en el desarrollador
 
 ### ¿Puedo ser baneado por esto?
 
-Para responder esta pregunta, debemos examinar de cerca el **[acuerdo de suscriptor a Steam](https://store.steampowered.com/subscriber_agreement/spanish/)**. A lo largo de todo podemos encontrar principalmente un argumento fuerte en contra de ASF:
+Para responder esta pregunta, debemos examinar de cerca el **[acuerdo de suscriptor a Steam](https://store.steampowered.com/subscriber_agreement/spanish/)**. En él podemos encontrar principalmente un argumento sólido en contra de ASF:
 
-> No puedes usar ningún tipo de scripts, bots, macros, u otros sistemas no controlados por el hombre (“Automación”) para interactuar con Contenido y Servicios en Steam de cualquier manera.
+> No podrá utilizar ningún tipo de scripts, bots, macros u otros sistemas no controlados por humanos («automatización») para interactuar con los contenidos y servicios de Steam de ninguna manera, incluidos, entre otros:
 
 Especialmente porque:
 
-> Valve puede restringir o cancelar su Cuenta o cualquier Suscripción(es) en particular en cualquier momento en el caso de que (a) Valve cese proporcionando tales Suscripciones a suscriptores ubicados de forma similar, o (b) usted infringe cualquiera de los términos de este Contrato (incluyendo cualquier Términos o Reglas de Uso de la Suscripción).
+> Valve puede restringir o cancelar su cuenta o cualquier suscripción en cualquier momento en caso de que (a) Valve deje de proporcionar ese tipo de suscripción en general a suscriptores en situaciones similares, o (b) usted incumpla cualquiera de los términos del presente acuerdo (incluidos los términos de suscripción y las normas de uso)
 
 Por lo tanto, como con cada software de Steam, ASF no está autorizado por Valve y no puedo garantizar que no serás suspendido si Valve de repente decide banear las cuentas que usen ASF. Esto es extremadamente improbable considerando el hecho de que ASF está siendo usado en más de varios millones de cuentas de Steam, desde su primera versión hace más de 11 años - pero aún es una posibilidad, independientemente de la probabilidad real.
 
-> En cuanto a las suscripciones y los contenidos y servicios ajenos a Valve, Valve no filtra ese contenido de terceros disponible en Steam o a través de otras fuentes. Valve no asume ninguna responsabilidad o responsabilidad por dicho contenido de terceros, a menos que en la medida proporcionada por la ley obligatoria. Algunas aplicaciones de software de terceros pueden utilizarse con fines comerciales; no obstante, si usted adquiere ese software a través de Steam, solo puede utilizarlo con fines privados.
+> En cuanto a las suscripciones y los contenidos y servicios ajenos a Valve, Valve no filtra ese contenido de terceros disponible en Steam o a través de otras fuentes. Valve no acepta responsabilidad ni obligación alguna por el contenido de terceros, excepto en el grado indicado por la legislación de obligado cumplimiento. Algunas aplicaciones de software de terceros pueden utilizarse con fines comerciales; no obstante, si usted adquiere ese software a través de Steam, solo puede utilizarlo con fines privados.
 
 Sin embargo, Valve claramente admite la existencia de los "recolectores de Steam", como se indica **[aquí](https://help.steampowered.com/es/faqs/view/22C0-03D0-AE4B-04E8)**, si me preguntas, estoy bastante seguro de que si no estuvieran de acuerdo con ellos, ya hubieran hecho algo en lugar de señalar que podrían causar problemas relacionados con VAC. La palabra clave aquí es recolectores de **Steam**, por ejemplo ASF, y no recolectores de **juegos**.
 

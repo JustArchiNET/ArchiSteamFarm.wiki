@@ -59,7 +59,7 @@ systemctl status ArchiSteamFarm@asf
 
 ### 환경 변수
 
-저희 `systemd` 서비스에 추가 환경 변수를 제공할 수 있습니다. 예를 들어 사용자 지정 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 를 사용하고 싶은 경우, 즉 `ASF_CRYPTKEY` 환경 변수를 지정하고 싶은 경우 유용합니다.
+저희 `systemd` 서비스에 추가 환경 변수를 제공할 수 있습니다. 예를 들어 사용자 지정 `--cryptkey` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%88%98)** 를 사용하고 싶은 경우, 즉 `ASF_CRYPTKEY` 환경 변수를 지정하고 싶은 경우 유용합니다.
 
 사용자 지정 환경 변수를 제공하려면, `/etc/asf` 폴더를 생성하세요(없는 경우), `mkdir -p /etc/asf`. `ASF_CRYPTKEY`와 같은 민감한 속성이 포함될 수 있으므로, `root` 사용자만 해당 파일을 읽을 수 있도록 `chown -hR root:root /etc/asf && chmod 700 /etc/asf`를 실행하는 것을 권장합니다. 이후, `/etc/asf/<user>` 파일을 작성하세요. 여기서 `<user>`은 서비스를 실행 중인 사용자입니다(위 예시에서는 `asf`이므로 `/etc/asf/asf`가 됩니다).
 

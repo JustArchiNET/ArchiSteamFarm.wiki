@@ -26,7 +26,7 @@ Linux/macOS:
 ./ArchiSteamFarm --인수1 --인수2
 ```
 
-명령줄 인수는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-kr#%EB%AA%85%EB%A0%B9%EC%A4%84-%EC%9D%B8%EC%9E%90)** 섹션에서 설명한 바와 같습니다.
+명령줄 인수는 `ArchiSteamFarm.cmd`나 `ArchiSteamFarm.sh` 같은 일반 도우미 스크립트에서도 지원합니다. 또한 `ASF_ARGS` 환경 속성을 사용할 수도 있으며, 이는 저희 **[관리](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ko-kr#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98)** 및 **[도커](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ko-kr#%EB%AA%85%EB%A0%B9%EC%A4%84-%EC%9D%B8%EC%88%98)** 섹션에서 설명한 바와 같습니다.
 
 인수에 공백이 들어간다면 따옴표로 표시하는 것을 잊지마십시오.  아래 두개는 잘못되었습니다:
 

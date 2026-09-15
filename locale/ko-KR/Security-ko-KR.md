@@ -56,7 +56,7 @@ ASF 프로세스의 환경 변수가 권한 없는 사용자에게 노출되지 
 
 ### `파일`
 
-(ASF 설정 디렉터리 외부일 수도 있는) 파일 기반 저장 방식은 `ECryptoMethod`의 `4`로 정의됩니다. ASF는 비밀번호 필드에 지정된 파일 경로(예: `SteamPassword`)에서 비밀번호를 읽어옵니다. 지정된 경로는 절대 경로일 수도 있고, ASF의 "홈" 위치(`config` 디렉터리가 있는 폴더) 기준의 상대 경로일 수도 있습니다. 이때 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%9E%90)** 를 고려합니다. 이 방식은 예를 들어 이런 파일을 사용할 수 있도록 생성해주는 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** 와 함께 사용할 수 있지만, Docker 외부에서도 사용자가 직접 적절한 파일을 생성하기만 하면 사용할 수 있습니다. 예를 들어, `SteamPassword`를 `/etc/secrets/MyAccount.pass`로, `PasswordFormat`을 `4`로 설정하면, ASF는 `/etc/secrets/MyAccount.pass` 파일에 기록된 내용을 읽어 계정 비밀번호로 사용하게 됩니다.
+(ASF 설정 디렉터리 외부일 수도 있는) 파일 기반 저장 방식은 `ECryptoMethod`의 `4`로 정의됩니다. ASF는 비밀번호 필드에 지정된 파일 경로(예: `SteamPassword`)에서 비밀번호를 읽어옵니다. 지정된 경로는 절대 경로일 수도 있고, ASF의 "홈" 위치(`config` 디렉터리가 있는 폴더) 기준의 상대 경로일 수도 있습니다. 이때 `--path` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr#%EC%9D%B8%EC%88%98)** 를 고려합니다. 이 방식은 예를 들어 이런 파일을 사용할 수 있도록 생성해주는 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** 와 함께 사용할 수 있지만, Docker 외부에서도 사용자가 직접 적절한 파일을 생성하기만 하면 사용할 수 있습니다. 예를 들어, `SteamPassword`를 `/etc/secrets/MyAccount.pass`로, `PasswordFormat`을 `4`로 설정하면, ASF는 `/etc/secrets/MyAccount.pass` 파일에 기록된 내용을 읽어 계정 비밀번호로 사용하게 됩니다.
 
 비밀번호가 담긴 파일이 권한 없는 사용자에게 읽히지 않도록 반드시 확인하세요. 그렇지 않으면 이 방식을 사용하는 목적 자체가 무의미해집니다.
 
