@@ -23,9 +23,9 @@
 
 ## プラグインを有効にする
 
-ASFにはデフォルトでバンドルされている`MonitoringPlugin`は付属していませんが、すべてのASFリリースでオプションの追加として含まれています。 あなたのASFバージョンに一致する公式\*\*[release]（https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest）\*\*からプラグインをダウンロードし、専用の\`plugins/ArchiSteamFarmを作成します。 プラグインの fficialPlugins.Monitoring\` ディレクトリを作成し、最後にアーカイブを抽出します。
+ASFにはデフォルトでバンドルされている`MonitoringPlugin`は付属していませんが、すべてのASFリリースでオプションの追加として含まれています。あなたのASFバージョンに一致する公式\*\*[release]（https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest）\*\*からプラグインをダウンロードし、専用の\`plugins/ArchiSteamFarmを作成します。 プラグインの fficialPlugins.Monitoring\` ディレクトリを作成し、最後にアーカイブを抽出します。
 
-次回のASF起動時に、ログはプラグインが標準のASFロギングメカニズムを介して正常にロードされたことを示します。 IPCインターフェースで`/Api/metrics` URLに移動して確認することもできます。 IPCパスワードを使用している場合は、`/Api/metrics`のURLに`?password=<YourIPCPassword>`を追加するなど、適切な認証が必要です。 表示されるコンテンツは以下のようになります:
+次回のASF起動時に、ログはプラグインが標準のASFロギングメカニズムを介して正常にロードされたことを示します。 IPCインターフェースで`/Api/metrics` URLに移動して確認することもできます。 IPCパスワードを使用している場合は、`/Api/metrics`のURLに`?password=<YourIPCPassword>`を追加するなど、適切な認証が必要です。表示されるコンテンツは以下のようになります:
 
 ```text
 # TYPE asf_build_info gauge
@@ -59,13 +59,13 @@ scrape_configs:
           - 127.0.0.1:1242
 ```
 
-もちろん、ホストされている\*\*[Prometheus](https://prometheus.io)\*\*インスタンスがASFのIPCインターフェースに到達できるようにする必要があります。 あなたの使用に応じて、`password` と `targets` を適応させます。 IPCパスワードが設定されていない場合 (これは推奨されません)、`params` セクションの追加は省略できます。 異なるIPCパスワードを持つ複数のASFインスタンスを実行している場合は、追加のスクレイプ構成を追加できます。 クエリパラメータをターゲットごとに設定することはできません。 そうでなければ、同じパスワードを共有している場合は、複数の `targets` を宣言できます。
+もちろん、ホストされている\*\*[Prometheus](https://prometheus.io)\*\*インスタンスがASFのIPCインターフェースに到達できるようにする必要があります。 あなたの使用に応じて、`password` と `targets` を適応させます。 IPCパスワードが設定されていない場合 (これは推奨されません)、`params` セクションの追加は省略できます。異なるIPCパスワードを持つ複数のASFインスタンスを実行している場合は、追加のスクレイプ構成を追加できます。 クエリパラメータをターゲットごとに設定することはできません。そうでなければ、同じパスワードを共有している場合は、複数の `targets` を宣言できます。
 
 ---
 
 ## Grafana ダッシュボード
 
-プロメテウスによってメトリックが収集されると、**[Grafana](https://grafana.com)** を視覚化することができます。 プラグインには `/grafana-ダッシュボードが付属しています。 標準的なIPCメカニズムによって提供されるson`ファイルなので、デフォルト設定でASFインスタンスを実行していると仮定します。 **[here](http://127.0.0.1:1242/grafana-dashboard.json)** をダウンロードできます。 あるいは、**[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** から JSON ファイルを取得することもできます。
+プロメテウスによってメトリックが収集されると、**[Grafana](https://grafana.com)** を視覚化することができます。プラグインには `/grafana-ダッシュボードが付属しています。 標準的なIPCメカニズムによって提供されるson`ファイルなので、デフォルト設定でASFインスタンスを実行していると仮定します。 **[here](http://127.0.0.1:1242/grafana-dashboard.json)** をダウンロードできます。あるいは、**[repository](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/ArchiSteamFarm.OfficialPlugins.Monitoring/overlay/all/www/grafana-dashboard.json)** から JSON ファイルを取得することもできます。
 
 ---
 
@@ -73,7 +73,7 @@ scrape_configs:
 
 ASFは、`V6.3.8.4`以降のさまざまなメトリックエスケープスキームをサポートし、\*\*[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)\*\*の一部として、`V6.3.9.4`から始まる完全なソリューションを備えています。
 
-残念ながら、Grafana ダッシュボードに関しては問題が発生します。 プロメテウスが解析するように正確なメトリック名が必要だからです ソフトウェアは`V2を使うかどうかに応じてデフォルトで2つの方法で動作します ` または `V3.x` バージョン。 詳細は **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** を参照してください。
+残念ながら、Grafana ダッシュボードに関しては問題が発生します。 プロメテウスが解析するように正確なメトリック名が必要だからです ソフトウェアは`V2を使うかどうかに応じてデフォルトで2つの方法で動作します ` または `V3.x` バージョン。詳細は **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** を参照してください。
 
 Prometheus `V3.x`が広く採用されるのを待っている間(現在のガイドラインとしてdebian stable があります)、レガシーアプローチをお勧めします。
 
@@ -82,6 +82,6 @@ Prometheus `V3.x`が広く採用されるのを待っている間(現在のガ�
 
 なぜなら、Prometheus `V3.x`は従来のアプローチを使うように簡単に設定できますが、Prometheus \`V2。 ' は、新しいものを強制的に使用するジョブ固有のオプションがありません。
 
-将来的には、Grafana ダッシュボードをリファクタリングして、新しい推奨されるデフォルトを使用するようにし、設定は不要になります。 今日、それを行うことは、保証されていない古いPrometheusユーザーにとって問題を引き起こすでしょう。
+将来的には、Grafana ダッシュボードをリファクタリングして、新しい推奨されるデフォルトを使用するようにし、設定は不要になります。今日、それを行うことは、保証されていない古いPrometheusユーザーにとって問題を引き起こすでしょう。
 
 もちろん、ASF自体のプラグインは、すべての異なるフォーマットオプションをサポートしています。 好きなものをいつでも選んで、Grafanaダッシュボードを自分で調整することができます。シンプルなワンライン設定変更のおすすめで簡単になります。

@@ -1,10 +1,10 @@
 # ライセンス
 
-特に明記されていない限り、ASFは **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** の下でライセンスされています。 できることとできないことの概要については、 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))** を使用できます。
+特に明記されていない限り、ASFは **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** の下でライセンスされています。できることとできないことの概要については、 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))** を使用できます。
 
-ASFライセンスは非常に許容されており、あなたは標準のGPLライセンスよりもはるかに多くのことを行うことができます。 コードをオープンソースにする必要がない商用プロジェクトでASFを使用することも含まれます。 一言で言えば、tl;dr法によって述べられているように:
+ASFライセンスは非常に許容されており、あなたは標準のGPLライセンスよりもはるかに多くのことを行うことができます。 コードをオープンソースにする必要がない商用プロジェクトでASFを使用することも含まれます。一言で言えば、tl;dr法によって述べられているように:
 
-> 必要な通知を含める限り、ソフトウェアで好きなことを行うことができます。 この許容ライセンスには、コードの貢献者からの特許ライセンスが含まれています。
+> 必要な通知を含める限り、ソフトウェアで好きなことを行うことができます。この許容ライセンスには、コードの貢献者からの特許ライセンスが含まれています。
 
 ASF が **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)** の下でライセンスされていると述べる場合、それはソースコードを含むメインプロジェクト**のみ**を指しています。ASF が利用している他のプロジェクト（特にライブラリ、ツール、フレームワーク、**[ASF-ui](https://github.com/JustArchiNET/ASF-ui)** のようなフロントエンド）について何らかの表明をするものではありません。これらは通常、異なる条件でライセンスされています。
 
@@ -14,7 +14,7 @@ ASF が **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/Ar
 
 ASFまたはコードの一部に基づいて独自のソフトウェア/サービスを作成する場合は、ライセンスのポイント6を確認してください。
 
-> 商標です。 このライセンスは、ライセンサーの商号、商標、サービスマーク、または製品名を使用する権限を付与しません。 本作業の原点を記述し、NOTEICEファイルの内容を複製する際に合理的かつ慣習的に使用するために必要な場合を除きます。
+> 商標です。このライセンスは、ライセンサーの商号、商標、サービスマーク、または製品名を使用する権限を付与しません。 本作業の原点を記述し、NOTEICEファイルの内容を複製する際に合理的かつ慣習的に使用するために必要な場合を除きます。
 
 ASF/ArchiSteamFarm製品名をお客様ご自身のソフトウェアで使用することを直接許可するものではありませんが、いくつかの一般的なシナリオで使用することができます:
 

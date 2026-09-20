@@ -1,8 +1,8 @@
 # 第三方项目
 
-本章节包括专门或主要与 ASF 搭配使用的各种第三方项目。 其中有 ASF 插件、简单的 Web 应用程序、用于集成的内部库还有适用于各种平台的全功能机器人。 如果您希望向这个列表添加一些项目，请在 Discord 或 Steam 群组上联系我们。
+本章节包括专门或主要与 ASF 搭配使用的各种第三方项目。其中有 ASF 插件、简单的 Web 应用程序、用于集成的内部库还有适用于各种平台的全功能机器人。如果您希望向这个列表添加一些项目，请在 Discord 或 Steam 群组上联系我们。
 
-请注意，这些程序**并非**由 ASF 开发者维护，因此**我们不会对此作出任何保证**，特别是在安全性和 Steam 服务条款方面。 此列表仅供参考。 您应始终确保您要使用的第三方工具对您来说足够安全与合法，因为您需要自行承担使用它们的风险。
+请注意，这些程序**并非**由 ASF 开发者维护，因此**我们不会对此作出任何保证**，特别是在安全性和 Steam 服务条款方面。此列表仅供参考。您应始终确保您要使用的第三方工具对您来说足够安全与合法，因为您需要自行承担使用它们的风险。
 
 ---
 
@@ -67,11 +67,11 @@
 ## 工具
 
 - **[CS2Script](https://github.com/Citrinate/CS2Script)**，使您可以在 **[CS2Interface](https://github.com/Citrinate/CS2Interface)** 插件的帮助下管理 Counter-Strike 2 库存。
-- **[Keys extractor](https://umaim.github.io/SKE)**，能够从您复制的带有游戏序列号的各种文本中提取序列号，并为您生成 ASF 的 `redeem` 命令。 前往 **[GitHub 仓库](https://github.com/PixvIO/SKE)**&#8203;了解更多。
+- **[Keys extractor](https://umaim.github.io/SKE)**，能够从您复制的带有游戏序列号的各种文本中提取序列号，并为您生成 ASF 的 `redeem` 命令。前往 **[GitHub 仓库](https://github.com/PixvIO/SKE)**&#8203;了解更多。
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**，使您能够方便地管理多份 ASF 配置文件。
 
 ---
 
 ## 了解更多?
 
-我们建议您在 GitHub 上搜索 **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** 主题来寻找关于 ASF 的项目。 请注意，一些与 ASF 无关的项目也可能使用此标签，通常是用于自我宣传，所以您总是应该仔细分辨。
+我们建议您在 GitHub 上搜索 **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** 主题来寻找关于 ASF 的项目。请注意，一些与 ASF 无关的项目也可能使用此标签，通常是用于自我宣传，所以您总是应该仔细分辨。
