@@ -1,8 +1,8 @@
 # 第三方工具
 
-本章節包含專門（或主要）與ASF配合使用的各種第三方工具的內容。 它們包括ASF外掛程式、簡單的網路應用程式、用於一體化的內部函式庫，以及適用於各種平台的全能Bot。 若您想在此清單中新增內容，請在Discord或我們的Steam群組上聯絡我們。
+本章節包含專門（或主要）與ASF配合使用的各種第三方工具的內容。它們包括ASF外掛程式、簡單的網路應用程式、用於一體化的內部函式庫，以及適用於各種平台的全能Bot。若您想在此清單中新增內容，請在Discord或我們的Steam群組上聯絡我們。
 
-請注意，以下程式&#8203;**並非**&#8203;由ASF開發人員所維護，因此&#8203;**我們不提供任何保證**&#8203;，特別是它們的安全性及是否符合Steam服務條款。 此清單僅供參考。 您應始終保證您欲使用的第三方工具對您來說足夠安全與合規，因為您需自行承擔使用它們的風險。
+請注意，以下程式&#8203;**並非**&#8203;由ASF開發人員所維護，因此&#8203;**我們不提供任何保證**&#8203;，特別是它們的安全性及是否符合Steam服務條款。此清單僅供參考。您應始終保證您欲使用的第三方工具對您來說足夠安全與合規，因為您需自行承擔使用它們的風險。
 
 ---
 
@@ -67,11 +67,11 @@
 ## 工具
 
 - **[CS2Script](https://github.com/Citrinate/CS2Script)**&#8203;，讓您能在&#8203;**[CS2Interface](https://github.com/Citrinate/CS2Interface)**&#8203;外掛程式的協助下管理《絕對武力2》的物品庫。
-- **[Keys extractor](https://umaim.github.io/SKE)**&#8203;：讓您能複製貼上含有各種格式的序號，並使ASF建立&#8203;`redeem`&#8203;指令。 前往&#8203;**[GitHub repo](https://github.com/PixvIO/SKE)**&#8203;以了解更多。
+- **[Keys extractor](https://umaim.github.io/SKE)**&#8203;：讓您能複製貼上含有各種格式的序號，並使ASF建立&#8203;`redeem`&#8203;指令。前往&#8203;**[GitHub repo](https://github.com/PixvIO/SKE)**&#8203;以了解更多。
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**&#8203;：讓您能更方便地管理多個ASF設定檔。
 
 ---
 
 ## 想要發現更多嗎？
 
-我們建議您在GitHub上搜尋&#8203;**[ArchiSteamFarm](https://github.com/topics/archisteamfarm)**&#8203;主題，來尋找關於ASF的所有專案。 但請注意，無關ASF的專案也可能使用相關的標籤，通常用於提高曝光度，所以最好二次確認一下。
+我們建議您在GitHub上搜尋&#8203;**[ArchiSteamFarm](https://github.com/topics/archisteamfarm)**&#8203;主題，來尋找關於ASF的所有專案。但請注意，無關ASF的專案也可能使用相關的標籤，通常用於提高曝光度，所以最好二次確認一下。

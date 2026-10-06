@@ -33,7 +33,7 @@ ASF je v současné době k dispozici v následujících variantách specifický
 - `linux-arm` pracuje na 32bitovém ARM (ARMv7+) GNU/Linux OSes s glibc 2.35/musl 1.2.3 a novější. Tato varianta zahrnuje platformy, jako je Raspberry Pi 2 (a novější), **nebude** pracovat se staršími architekturami ARM, jako ARMv6 nalezeno v Raspberry Pi 0 & 1, nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
 - `linux-arm64` funguje na 64bitových ARM (ARMv8+) GNU/Linux OSes s glibc 2.27/musl 1.2.3 a novější. Tato varianta zahrnuje platformy jako Raspberry Pi 3 (a novější), **nebude** pracovat s 32bitovými OSes, které nemají k dispozici 64-bitové knihovny (např. 32bitové Raspberry Pi OS), nebude také fungovat s OS, které neimplementují požadované prostředí GNU/Linuxu (např. Android).
 - `linux-x64` funguje na 64bitovém GNU/Linuxu s glibc 2.27/musl 1.2.3 a novějším.
-- `osx-arm64` funguje na 64bitových ARM (Apple silicon) macOS ve verzi 13 a novější.
+- `osx-arm64` funguje na 64bitových ARM (Apple silicon) macOS ve verzi 15 a novější.
 - `osx-x64` funguje na 64bitových macOS ve verzi 15 a novější.
 - `win-arm64` funguje na **aktuálním** 64bitovém ARM (ARMv8+) Windows OSes ve verzi 10, 11 a novější.
 - `win-x64` funguje na **aktuálním** 64bitovém Windows OSes ve verzi 10, 11, Server 2016+ a novější.

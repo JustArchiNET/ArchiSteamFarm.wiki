@@ -33,7 +33,7 @@ OS별(OS-specific) 패키지는 generic 패키지에 포함된 managed 코드 �
 - `linux-arm`은 glibc 2.35/musl 1.2.3 이상을 사용하는 32비트 ARM 기반(ARMv7+) GNU/Linux OS에서 작동합니다. 이 버전은 Raspberry Pi 2(및 이후 모델)와 같은 플랫폼을 지원하며, Raspberry Pi 0 & 1에 탑재된 ARMv6와 같은 구형 ARM 아키텍처에서는 **작동하지 않습니다**. 또한 필요한 GNU/Linux 환경을 구현하지 않은 OS(예: Android)에서도 작동하지 않습니다.
 - `linux-arm64`는 glibc 2.27/musl 1.2.3 이상을 사용하는 64비트 ARM 기반(ARMv8+) GNU/Linux OS에서 작동합니다. 이 버전은 Raspberry Pi 3(및 이후 모델)와 같은 플랫폼을 지원하며, 필요한 64비트 라이브러리를 사용할 수 없는 32비트 OS(예: 32비트 Raspberry Pi OS)에서는 **작동하지 않습니다**. 또한 필요한 GNU/Linux 환경을 구현하지 않은 OS(예: Android)에서도 작동하지 않습니다.
 - `linux-x64`는 glibc 2.27/musl 1.2.3 이상을 사용하는 64비트 GNU/Linux OS에서 작동합니다.
-- `osx-arm64`는 macOS 버전 13 이상의 64비트 ARM 기반(Apple silicon) OS에서 작동합니다.
+- `osx-arm64`는 macOS 버전 15 이상의 64비트 ARM 기반(Apple silicon) OS에서 작동합니다.
 - `osx-x64`는 macOS 버전 15 이상의 64비트 OS에서 작동합니다.
 - `win-arm64`는 **최신 상태의** 버전 10, 11 이상의 64비트 ARM 기반(ARMv8+) Windows OS에서 작동합니다.
 - `win-x64`는 **최신 상태의** 버전 10, 11, Server 2016 이상의 64비트 Windows OS에서 작동합니다.

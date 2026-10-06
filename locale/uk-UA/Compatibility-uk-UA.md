@@ -33,7 +33,7 @@ ASF наразі доступний в наступних варіаціях д�
 - `linux-arm` працює на 32-розрядному базі ARMS (ARMv7+) GNU/Linux ОС з glibc 2.35/musl 1.2.3 і новішими. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-arm64` працює на базі 64-бітних ARMS (ARMv8+) GNU/Linux OSes з glibc 2.27/musl 1.2.2.3 і новіше. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-x64` працює на 64-bit GNU/Linux OSes з glibc 2.27/musl 1.2.2.3 і новіше.
-- `osx-arm64` працює на базі 64-бітних ARMA (Apple silicon) macOS OSes у версії 13 і новішій версії.
+- `osx-arm64` працює на базі 64-бітних ARM (Apple silicon) macOS OSes у версії 15 і новішій версії.
 - `osx-x64` працює на 64-розрядній macOS ОС у версії 15 та новішій версії.
 - `win-arm64` працює **найновішою версією** 64-розрядною ARM (ARMv8+) ОС Windows у версії 10, 11 і новіше.
 - `win-x64` працює **найсучаснішою** 64-розрядною ОС Windows у версії 10, 11, Server 2016+ і новіше.

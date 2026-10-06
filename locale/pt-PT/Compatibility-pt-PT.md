@@ -33,7 +33,7 @@ O ASF está atualmente disponível nas seguintes variantes específicas de Siste
 - `linux-arm` funciona com ARM baseado em 32-bit (ARMv7+) GNU/Linux OSes com glibc 2.35/musl 1.2.3 e mais recente. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-arm64` funciona com ARM baseado em 64-bit (ARMv8+) GNU/Linux OS com glibc 2.27/musl 1.2.3 e mais recente. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-x64` funciona em sistemas operacionais GNU/Linux de 64 bits com glibc 2.27/musl 1.2.3 e mais recentes.
-- `osx-arm64` funciona com sistemas operacionais macOS baseados em ARM 64-bit ((Apple silicon) na versão 13 e mais recente.
+- `osx-arm64` funciona com sistemas operacionais macOS baseados em ARM 64-bit ((Apple silicon) na versão 15 e mais recente.
 - `osx-x64` funciona em Sistemas Operacionais macOS 64-bit na versão 15 e mais recente.
 - `win-arm64` funciona com **atualizado para ARMs** 64 bits baseado em ARM (ARMv8+) na versão 10, 11 e mais recente.
 - `win-x64` funciona no **atualizado** Sistemas Operacionais Windows 64-bit na versão 10, 11, Server 2016+ e mais recente.

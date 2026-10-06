@@ -33,7 +33,7 @@ ASF şu anda aşağıdaki işletim sistemine özgü türlerde mevcuttur:
 - `linux-arm`, glibc 2.35/musl 1.2.3 ve daha yeni sürümlerine sahip 32 bit ARM tabanlı (ARMv7+) GNU/Linux işletim sistemlerinde çalışır. Bu tür, Raspberry Pi 2 (ve daha yenisi) gibi platformları kapsar. Raspberry Pi 0 ve 1'de bulunan ARMv6 gibi daha eski ARM mimarileriyle **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
 - `linux-arm64`, glibc 2.27/musl 1.2.3 ve daha yeni sürümlerine sahip 64 bit ARM tabanlı (ARMv8+) GNU/Linux işletim sistemlerinde çalışır. Bu tür, Raspberry Pi 3 (ve daha yenisi) gibi platformları kapsar. Gerekli 64-bit kütüphanelerine sahip olmayan 32-bit işletim sistemleriyle (örneğin 32-bit Raspberry Pi OS) **çalışmaz**. Ayrıca, gerekli GNU/Linux ortamını sağlamayan işletim sistemleriyle de (Android gibi) çalışmaz.
 - `linux-x64`, glibc 2.27/musl 1.2.3 ve daha yeni sürümlerine sahip 64 bit GNU/Linux işletim sistemlerinde çalışır.
-- `osx-arm64`, 13 ve daha yeni sürümlerdeki 64-bit ARM tabanlı (Apple Silicon) macOS işletim sistemlerinde çalışır.
+- `osx-arm64`, 15 ve daha yeni sürümlerdeki 64-bit ARM tabanlı (Apple Silicon) macOS işletim sistemlerinde çalışır.
 - `osx-x64`, 15 ve daha yeni sürümlerdeki 64-bit macOS işletim sistemlerinde çalışır.
 - `win-arm64` works on **up-to-date** 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
 - `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2016+ and newer.

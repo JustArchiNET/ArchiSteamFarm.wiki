@@ -33,7 +33,7 @@ ASF está atualmente disponível nas seguintes variantes específicas de Sistema
 - `linux-arm` funciona com ARM baseado em 32-bit (ARMv7+) GNU/Linux OSes com glibc 2.35/musl 1.2.3 e mais recente. Esta variante cobre plataformas como o Raspberry Pi 2 (e mais novos), ela **não** funcionará com arquiteturas ARM antigas, como ARMv6 do Raspberry Pi 0 & 1, e também é incompatível com sistemas que não implementem o ambiente GNU/Linux exigido (como o sistema Android).
 - `linux-arm64` funciona com ARM baseado em 64-bit (ARMv8+) GNU/Linux OS com glibc 2.27/musl 1.2.3 e mais recente. Esta variante cobre plataformas como o Raspberry Pi 3 (e mais novos), ela **não** funcionará com sistemas de 32 bits que não tenham as bibliotecas de 64 bits exigidas (como o Raspberry Pi OS 32-bit), e não funcionará com sistemas que não implementem o ambiente GNU/Linux exigido (como o sistema Android).
 - `linux-x64` funciona em sistemas operacionais GNU/Linux de 64 bits com glibc 2.27/musl 1.2.3 e mais recentes.
-- `osx-arm64` compatível com o OS X de 64 bits baseados em ARM (Apple silicon) na versão 13 e posteriores.
+- `osx-arm64` compatível com o OS X de 64 bits baseados em ARM (Apple silicon) na versão 15 e posteriores.
 - `osx-x64` compatível com o OS X 64-bit na versão 15 e posteriores.
 - `win-arm64` funciona com **atualizado para ARMs** 64 bits baseado em ARM (ARMv8+) na versão 10, 11 e mais recente.
 - `win-x64` funciona no **atualizado** Sistemas Operacionais Windows 64-bit na versão 10, 11, Server 2016+ e mais recente.

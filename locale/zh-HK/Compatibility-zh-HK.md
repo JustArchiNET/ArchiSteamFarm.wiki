@@ -6,13 +6,13 @@ This approach has gigantic amount of advantages, as CIL is platform-independent,
 
 這也意味著運行 ASF **沒有特定的操作系統要求**，因為它需要的只是系統上的**運行環境**而非系統本身。 As long as that runtime is executing ASF code properly, it does not matter whether underlying OS is Windows, Linux, macOS, BSD, Sony Playstation 4, Nintendo Wii or your toaster - as long as there is **[.NET for it](https://dotnet.microsoft.com/download/dotnet)**, there is **[ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** for it (in `generic` variant).
 
-However, regardless of where you run ASF, you must ensure that your target platform has **[.NET prerequisites](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installed. 這些都是確保運行環境功能正常的底層庫，也是確保 ASF 能夠第一時間工作的絕對核心。 很有可能您已經安裝了其中的一些 (甚至全部)。
+However, regardless of where you run ASF, you must ensure that your target platform has **[.NET prerequisites](https://github.com/dotnet/core/blob/main/Documentation/prereqs.md)** installed. 這些都是確保運行環境功能正常的底層庫，也是確保 ASF 能夠第一時間工作的絕對核心。很有可能您已經安裝了其中的一些 (甚至全部)。
 
 ---
 
 ## ASF 包
 
-ASF 有兩種主要的打包方式──Generic包以及 OS-specific 包（針對特定操作系統的包）。 從功能上來講，這兩種包是完全一樣的，都能夠自動進行更新。 唯一的區別就是 **Generic包**中不包含** OS-specific **包內附帶的能使 ASF 運行的環境。
+ASF 有兩種主要的打包方式──Generic包以及 OS-specific 包（針對特定操作系統的包）。從功能上來講，這兩種包是完全一樣的，都能夠自動進行更新。唯一的區別就是 **Generic包**中不包含** OS-specific **包內附帶的能使 ASF 運行的環境。
 
 ---
 
@@ -26,14 +26,14 @@ It's not recommended to use generic flavour if you're casual or even advanced us
 
 ### OS-specific
 
-除了 Generic 包中包含的託管代碼之外，OS-specific 包還包括指定平台的本機代碼。 In other words, OS-specific package **already includes proper .NET runtime inside**, which allows you to entirely skip the whole installation mess and just launch ASF directly. OS-specific 包，顧名思義，是針對不同操作系統的，每種操作系統都需要其特定的版本——例如 Windows 需要 PE32+ `ArchiSteamFarm.exe`二進位檔案，而 Linux 則需要 Unix ELF `ArchiSteamFarm`二進位檔案。 您可能已經知道，這兩種類型之間是完全不相容的。
+除了 Generic 包中包含的託管代碼之外，OS-specific 包還包括指定平台的本機代碼。 In other words, OS-specific package **already includes proper .NET runtime inside**, which allows you to entirely skip the whole installation mess and just launch ASF directly. OS-specific 包，顧名思義，是針對不同操作系統的，每種操作系統都需要其特定的版本——例如 Windows 需要 PE32+ `ArchiSteamFarm.exe`二進位檔案，而 Linux 則需要 Unix ELF `ArchiSteamFarm`二進位檔案。您可能已經知道，這兩種類型之間是完全不相容的。
 
 ASF當前可用於以下操作系統 ：
 
 - `linux-arm` works on 32-bit ARM-based (ARMv7+) GNU/Linux OSes with glibc 2.35/musl 1.2.3 and newer. This variant covers platforms such as Raspberry Pi 2 (and newer), it will **not** work with older ARM architectures, such as ARMv6 found in Raspberry Pi 0 & 1, it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-arm64` works on 64-bit ARM-based (ARMv8+) GNU/Linux OSes with glibc 2.27/musl 1.2.3 and newer. This variant covers platforms such as Raspberry Pi 3 (and newer), it will **not** work with 32-bit OSes that do not have required 64-bit libraries available (such as 32-bit Raspberry Pi OS), it will also not work with OSes that do not implement required GNU/Linux environment (such as Android).
 - `linux-x64` works on 64-bit GNU/Linux OSes with glibc 2.27/musl 1.2.3 and newer.
-- `osx-arm64` works on 64-bit ARM-based (Apple silicon) macOS OSes in version 13 and newer.
+- `osx-arm64` works on 64-bit ARM-based (Apple silicon) macOS OSes in version 15 and newer.
 - `osx-x64` works on 64-bit macOS OSes in version 15 and newer.
 - `win-arm64` works on **up-to-date** 64-bit ARM-based (ARMv8+) Windows OSes in version 10, 11 and newer.
 - `win-x64` works on **up-to-date** 64-bit Windows OSes in version 10, 11, Server 2016+ and newer.

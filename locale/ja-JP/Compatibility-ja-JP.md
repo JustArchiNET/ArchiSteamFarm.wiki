@@ -33,7 +33,7 @@ ASF は現在、以下の OS 専用バリアントで利用できます：
 - `linux-arm` は、glibc 2.35/musl 1.2.3 以降を備えた 32 ビット ARM ベース（ARMv7+）の GNU/Linux OS で動作します。このバリアントは Raspberry Pi 2（およびそれ以降）などのプラットフォームを対象としています。Raspberry Pi 0 & 1 に見られる ARMv6 など、より古い ARM アーキテクチャでは動作**しません**。また、必要な GNU/Linux 環境を実装していない OS（Android など）でも動作しません。
 - `linux-arm64` は 64-bit ARMベース(ARMv8+) GNU/Linux OS glibc 2.27/musl 1.2.3 以降で動作します。このバリアントは Raspberry Pi 3（およびそれ以降）などのプラットフォームを対象としています。必要な 64 ビットライブラリを利用できない 32 ビット OS（32 ビット Raspberry Pi OS など）では動作**しません**。また、必要な GNU/Linux 環境を実装していない OS（Android など）でも動作しません。
 - `linux-x64` は、glibc 2.27/musl 1.2.3 以降を備えた 64 ビット GNU/Linux OS で動作します。
-- `osx-arm64` は 64 ビット ARMベース(Apple シリコン) macOS OS バージョン 13 以降で動作します。
+- `osx-arm64` は 64 ビット ARM ベース(Apple silicon) macOS OS バージョン 15 以降で動作します。
 - `osx-x64` は、macOS 15 以降の 64 ビット OS で動作します。
 - `win-arm64` は、バージョン 10、11 以降の**最新状態に更新された** 64 ビット ARM ベース（ARMv8+）の Windows OS で動作します。
 - `win-x64` は、**最新状態に更新された** Windows 10、11、Server 2016+ 以降の 64 ビット OS で動作します。
