@@ -189,7 +189,7 @@ Lass uns das erst ein wenig analysieren. Wenn du ASF ausführst und Landwirtscha
 
 ![Steam](https://i.imgur.com/1VCDrGC.png)
 
-Das macht Sinn, nachdem alle ASF gerade der Steam-Plattform mitgeteilt hat, dass wir das Spiel spielen, wir brauchen Karten von ihm, oder? Aber hey, wir können das anpassen! Erweiterte Einstellungen umschalten, wenn du noch nicht fertig bist, dann findest du `CustomGamePlayWhileFarming`. Lege einfach einen benutzerdefinierten Text ein, den du dort anzeigen möchtest, wie zum Beispiel "Idling-Karten":
+Das ergibt Sinn, nachdem alle ASF gerade der Steam-Plattform mitgeteilt hat, dass wir das Spiel spielen, wir brauchen Karten von ihm, oder? Aber hey, wir können das anpassen! Erweiterte Einstellungen umschalten, wenn du noch nicht fertig bist, dann findest du `CustomGamePlayWhileFarming`. Lege einfach einen benutzerdefinierten Text ein, den du dort anzeigen möchtest, wie zum Beispiel "Idling-Karten":
 
 ![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
 

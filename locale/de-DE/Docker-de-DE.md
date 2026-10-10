@@ -15,7 +15,7 @@ ASF ist über verschiedene **[Tags](https://hub.docker.com/r/justarchi/archistea
 
 ### `main`
 
-Generisches ASF-Build, das vom letzten Commit im `Hauptbereich` erstellt wurde, das gleiche funktioniert wie das Erfassen neuester Artefakte direkt aus unserer **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** Pipeline. Es ist die höchste Stufe von Bug-Software, die Entwicklern und fortgeschrittenen Benutzern für Entwicklungszwecke gewidmet ist. Das Bild wird mit jedem Commit im `Hauptzweig` GitHub aktualisiert, daher können Sie sehr oft Änderungen erwarten (und Dinge gebrochen werden). Es ist hier, um den aktuellen Status des ASF-Projekts zu markieren , die nicht unbedingt garantiert ist, stabil oder getestet zu sein, genau wie in unserem Release-Zyklus. **Dieses Tag sollte in keiner Produktionsumgebung** verwendet werden. Nützlich zur Überprüfung, ob bestimmte Commit das aufgetretene Problem behoben hat, ohne auf eine Vorabversion mit diesem Commit zu warten.
+Generisches ASF-Build, das vom letzten Commit im `Hauptbereich` erstellt wurde, das ebenso funktioniert wie das Erfassen neuester Artefakte direkt aus unserer **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** Pipeline. Es ist die höchste Stufe von Bug-Software, die Entwicklern und fortgeschrittenen Benutzern für Entwicklungszwecke gewidmet ist. Das Bild wird mit jedem Commit im `Hauptzweig` GitHub aktualisiert, daher können Sie sehr oft Änderungen erwarten (und Dinge gebrochen werden). Es ist hier, um den aktuellen Status des ASF-Projekts zu markieren , die nicht unbedingt garantiert ist, stabil oder getestet zu sein, genau wie in unserem Release-Zyklus. **Dieses Tag sollte in keiner Produktionsumgebung** verwendet werden. Nützlich zur Überprüfung, ob bestimmte Commit das aufgetretene Problem behoben hat, ohne auf eine Vorabversion mit diesem Commit zu warten.
 
 
 ### `released`
@@ -24,7 +24,7 @@ Generische Version von ASF, die immer auf die neueste **[verweist, die](https://
 
 ### `stabil`
 
-Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Verglichen mit dem `freigegebenen` Tag wird das Bild hier aktualisiert, sobald eine neue stabile ASF Version verfügbar ist. Empfohlen für Leute, die nach einer stabilen Variante von `suchen, das` Tag oben erwähnt wurde.
+Generischer Build von ASF, der immer auf die jüngste **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF Version verweist. Verglichen mit dem `freigegebenen` Tag wird das Bild hier aktualisiert, sobald eine neue stabile ASF Version verfügbar ist. Empfohlen für Leute, die nach einer stabilen Variante von `suchen, das` Tag oben erwähnt wurde.
 
 ### `latest`
 
@@ -36,7 +36,7 @@ Aufgrund der Tatsache, dass die Version `latest` automatisch aktualisiert werden
 
 ### `A.B.C.D`
 
-Generisches ASF-Build, das auf die feste ASF-Version verweist, die dem Tag entspricht. Im Vergleich zu obigen Tags ist dieser Tag vollständig eingefroren, was bedeutet, dass das Bild hier nicht aktualisiert wird, sobald es veröffentlicht wurde. Dies funktioniert ähnlich wie bei unseren GitHub-Versionen, die nach der ersten Version nie wieder berührt werden, was Ihnen eine stabile und gefrorene Umgebung garantiert. Normalerweise sollten Sie diesen Tag verwenden, wenn Sie ein bestimmtes ASF-Release verwenden wollen und deterministisches Ergebnis des Builds erwarten (e. . Sie können ASF-Versionen selbst verwalten).
+Generisches ASF-Build, das auf die feste ASF-Version verweist, die dem Tag entspricht. Im Vergleich zu obigen Tags ist dieser Tag vollständig eingefroren, was bedeutet, dass das Bild hier nicht aktualisiert wird, sobald es veröffentlicht wurde. Dies funktioniert ähnlich wie bei unseren GitHub-Versionen, die nach der ersten Version nie wieder berührt werden, was Ihnen eine stabile und gefrorene Umgebung garantiert. Normalerweise sollten Sie diesen Tag verwenden, wenn Sie ein bestimmtes ASF-Release verwenden wollen und deterministisches Ergebnis des Builds erwarten (z.B. Sie können ASF-Versionen selbst verwalten).
 
 ---
 
