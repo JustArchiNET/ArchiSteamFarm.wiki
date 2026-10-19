@@ -1,20 +1,20 @@
 # Yüksek performans kurulum
 
-This is exact opposite of **[low-memory setup](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** and typically you want to follow those tips if you want to further increase ASF performance (in terms of CPU speed), for potential cost of increased memory usage.
+Bu, **[düşük bellek kullanımı yapılandırmasının](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)** tam tersidir. ASF'nin performansını (CPU hızı açısından) daha da artırmak istiyorsanız, bellek kullanımını artırma pahasına da olsa genellikle bu ipuçlarını uygulamak istersiniz.
 
 ---
 
-ASF already tries to prefer performance when it comes to general balanced tuning, therefore there is not a lot you can do to further increase its performance, although you're not completely out of options either. However, keep in mind that those options are not enabled by default, which means that they're not good enough to consider them balanced for majority of usages, therefore you should decide yourself if memory increase brought by them is acceptable for you.
+ASF, genel dengeli ayarlamada zaten performansa öncelik vermeye çalışır. Bu nedenle performansı daha da artırmak için yapabileceğiniz pek bir şey yoktur; yine de seçenekleriniz tamamen tükenmiş değildir. Ancak bu seçeneklerin varsayılan olarak etkin olmadığını unutmayın. Bu, çoğu kullanım için dengeli sayılacak kadar uygun olmadıkları anlamına gelir; bu nedenle, getirdikleri bellek artışının sizin için kabul edilebilir olup olmadığına kendiniz karar vermelisiniz.
 
 ---
 
 ## Çalışma zaman ayarı (gelişmiş)
 
-Below tricks **involve serious memory increase** and should therefore be used with caution.
+Aşağıdaki yöntemler **belirgin bellek artışına yol açar**; bu nedenle dikkatli kullanılmalıdır.
 
-The recommended way of applying those settings is through `DOTNET_` environment properties. Of course, you could also use other methods, e.g. `runtimeconfig.json`, but some settings are impossible to be set this way, and on top of that ASF will replace your custom `runtimeconfig.json` with its own on the next update, therefore we recommend environment properties that you can set easily prior to launching the process.
+Bu ayarları uygulamanın önerilen yolu, `DOTNET_` ortam değişkenlerini kullanmaktır. Elbette `runtimeconfig.json` gibi başka yöntemler de kullanabilirsiniz; ancak bazı ayarlar bu yöntemle yapılandırılamaz. Ayrıca ASF, özel `runtimeconfig.json` dosyanızın üzerine bir sonraki güncellemede kendi dosyasını yazar. Bu nedenle, işlemi başlatmadan önce kolayca ayarlayabileceğiniz ortam değişkenlerini kullanmanızı tavsiye ederiz.
 
-.NET runtime allows you to **[tweak garbage collector](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** in a lot of ways, effectively fine-tuning the GC process according to your needs. We've documented below properties that are especially important in our opinion.
+.NET çalışma zamanı, **[çöp toplayıcıda ince ayar yapma](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector)** işlemini birçok farklı şekilde gerçekleştirmenize ve GC sürecini ihtiyaçlarınıza göre hassas biçimde ayarlamanıza olanak tanır. We've documented below properties that are especially important in our opinion.
 
 ### [`gcServer`](https://docs.microsoft.com/dotnet/core/run-time-config/garbage-collector#flavors-of-garbage-collection)
 

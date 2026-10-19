@@ -10,13 +10,13 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 
 ### **[CatPoweredPlugins](https://github.com/CatPoweredPlugins)** (**[Rudokhvist](https://github.com/Rudokhvist)**)
 
-- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, plugin for ASF that allows you to manage Steam achievements.
-- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, plugin for ASF to receive birthday congratulations.
-- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, plugin for ASF to make bot names case-insensitive.
-- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, plugin for ASF to setup custom command aliases for ASF commands.
-- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, plugin for ASF to re-implement key redeeming without a command.
-- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, plugin for ASF to automatically accept trade request for certain type(s) of items.
-- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, plugin for ASF providing advanced `transfer` command for transferring Steam items.
+- **[ASFAchievementManager](https://github.com/CatPoweredPlugins/ASFAchievementManager)**, Steam başarımlarını yönetmenizi sağlayan ASF eklentisi.
+- **[BirthdayPlugin](https://github.com/CatPoweredPlugins/BirthdayPlugin)**, doğum günü tebrikleri almak için ASF eklentisi.
+- **[CaseInsensitiveASF](https://github.com/CatPoweredPlugins/CaseInsensitiveASF)**, ASF bot adlarında büyük/küçük harf duyarlılığını kaldıran eklenti.
+- **[CommandAliasPlugin](https://github.com/CatPoweredPlugins/CommandAliasPlugin)**, ASF komutları için özel komut takma adları ayarlamanızı sağlayan eklenti.
+- **[CommandlessRedeem](https://github.com/CatPoweredPlugins/CommandlessRedeem)**, ASF'de komut kullanmadan anahtar etkinleştirme işlevini yeniden uygulayan eklenti.
+- **[ItemDispenser](https://github.com/CatPoweredPlugins/ItemDispenser)**, belirli tür(ler)deki öğeler için takas isteklerini otomatik kabul eden ASF eklentisi.
+- **[SelectiveLootAndTransferPlugin](https://github.com/CatPoweredPlugins/SelectiveLootAndTransferPlugin)**, Steam öğelerini aktarmak için gelişmiş `transfer` komutunu sunan ASF eklentisi.
 
 ### **[Citrinate](https://github.com/Citrinate)**
 
@@ -42,7 +42,7 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 
 - **[ASFBot](https://github.com/dmcallejo/ASFBot)**, ASF entegrasyonu için Python programlama dili ile yazılmış Telegram botudur.
 - **[ASF STM userscript](https://greasyfork.org/en/scripts/404754-asf-stm)**, ASF tarafından sağlanan ` MatchActively` özelliğini kullanmadan **[ASF STM listing](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin#publiclisting)** listesindeki botlara web tarayıcısı üzerinden otomatik takas teklifleri göndermek isteyenler için hazırlanmış userscript.
-- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, another (minimal) telegram bot written in python featuring ASF integration.
+- **[simple-asf-bot](https://github.com/deluxghost/simple-asf-bot)**, ASF entegrasyonu sunan, Python ile yazılmış başka bir (minimal) Telegram botu.
 
 ---
 
@@ -59,14 +59,14 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, ASF'yi macOS'a kolayca yüklemenizi sağlar.
 - **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, ASF'yi Nix içeren dağıtımlara kolayca yüklemenizi sağlar.
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, ASF'yi NixOS ile yapılandırmanıza ve yüklemenize olanak tanır.
-- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**, allowing you to easily install ASF on windows.
-- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, allowing you to easily install ASF on windows.
+- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**, ASF'yi Windows'a kolayca yüklemenizi sağlar.
+- **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, ASF'yi Windows'a kolayca yüklemenizi sağlar.
 
 ---
 
 ## Araçlar
 
-- **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
+- **[CS2Script](https://github.com/Citrinate/CS2Script)**, **[CS2Interface](https://github.com/Citrinate/CS2Interface)** eklentisinin yardımıyla Counter-Strike 2 depolama birimlerinizi yönetmenizi sağlar.
 - **[Keys extractor](https://umaim.github.io/SKE)**, anahtarları çeşitli biçimlerde kopyalayıp yapıştırmanızı sağlayan ve `ürün kodunu aktifleştir` komutunu oluşturan ASF aracı. Daha fazla bilgi için **[GitHub repo](https://github.com/PixvIO/SKE)**'sunu ziyaret edin.
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, birden çok ASF yapılandırmasını daha kolay yönetmenizi sağlayan ASF aracı.
 
@@ -74,4 +74,4 @@ Lütfen aşağıdaki programların ASF geliştiricileri tarafından **sağlanmad
 
 ## Daha Fazlasını Öğrenmek İster misiniz?
 
-We recommend **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** topic on GitHub for all projects that integrate with ASF. Keep in mind however that unrelated to ASF projects may also attempt to use the tag, usually for self-promotion, so it's always a good idea to double-check.
+ASF ile entegre olan tüm projeler için GitHub'daki **[ArchiSteamFarm](https://github.com/topics/archisteamfarm)** konusunu tavsiye ederiz. Ancak ASF ile ilgisi olmayan projelerin de genellikle kendilerini tanıtmak için bu etiketi kullanmaya çalışabileceğini unutmayın. Bu nedenle bilgileri mutlaka kontrol etmeniz iyi olur.
