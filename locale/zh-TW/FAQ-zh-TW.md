@@ -240,17 +240,17 @@ ASF並非基於Steam用戶端，而是使用自身的Steam用戶端來實作。�
 
 ### 我會因為這個被封鎖嗎？
 
-要回答這個問題，我們首先需要詳閱&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;。 Across it we can find mainly one, strong argument against ASF:
+要回答這個問題，我們首先需要詳閱&#8203;**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**&#8203;。在其中，我們主要能找到一項反對 ASF 的有力論點：
 
-> You may not use any form of scripts, bots, macros, or other non-human-controlled systems (“Automation”) to interact with Content and Services on Steam in any manner.
+> 您不得使用任何形式的腳本、Bot、巨集或其他非人工控制的系統（「自動化」）以任何方式與 Steam 上的內容及服務互動。
 
 特別是因為：
 
-> Valve may restrict or cancel your Account or any particular Subscription(s) at any time in the event that (a) Valve ceases providing such Subscriptions to similarly situated Subscribers generally, or (b) you breach any terms of this Agreement (including any Subscription Terms or Rules of Use).
+> 若 (a) Valve 全面停止向處境相似的訂閱者提供此類訂閱，或 (b) 您違反本協議的任何條款（包括任何訂閱條款或使用規則），Valve 可隨時限制或取消您的帳號或任何特定訂閱。
 
 因此，與每款Steam軟體相同，ASF未經Valve授權。如果Valve突然決定要封鎖使用ASF的帳號，我無法像您保證不被終止使用合約。考慮到從發布以來持續了超過11年，目前已有超百萬個Steam帳號使用過ASF，這種情形幾乎不會發生，但不論機率有多低，仍不能排除發生的可能性。
 
-> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. Valve assumes no responsibility or liability for such third party content, unless to the extent provided by mandatory law. Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.<br>（參考翻譯：對於不是由 Valve 創作的訂閱、內容及服務，Valve 不會篩選由 Steam 或其他來源提供的此類第三方內容。Valve 對此類第三方內容不承擔任何責任。某些第三方應用程式可供企業應用於商業行為⸺但是，您透過 Steam 獲得的這類軟體，僅供個人使用。）
+> In regard to all Subscriptions, Content and Services that are not authored by Valve, Valve does not screen such third-party content available on Steam or through other sources. 除強制性法律規定的範圍外，Valve 對此類第三方內容不承擔任何責任或義務。 Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.<br>（參考翻譯：對於不是由 Valve 創作的訂閱、內容及服務，Valve 不會篩選由 Steam 或其他來源提供的此類第三方內容。Valve 對此類第三方內容不承擔任何責任。某些第三方應用程式可供企業應用於商業行為⸺但是，您透過 Steam 獲得的這類軟體，僅供個人使用。）
 
 但如&#8203;**[此處](https://help.steampowered.com/zh-tw/faqs/view/22C0-03D0-AE4B-04E8)**&#8203;所述，Valve早已知曉「Steam掛機程式」的存在，因此，假設您問我，我很確定他們如果認為這些行為不妥，早就會採取相應措施，而不是只說出這種行為會造成有關VAC的問題了。這裡的關鍵字是&#8203;**Steam**&#8203;掛機程式，例如ASF，而不是&#8203;**遊戲**&#8203;掛機程式。
 
@@ -386,7 +386,7 @@ ASF是個控制台應用程式，沒有可被最小化的圖形化視窗，而�
 
 ASF程式並沒有Bot實例數量的硬性上限，所以只要您的設備具有足夠的記憶體，就能夠執行無限多的Bot，但是，您仍然會受到Steam網路及其他Steam的限制。目前，您可以在單一IP中以單一ASF實例執行最多100-200個Bot。透過解決IP限制，您可以使用更多IP及更多ASF實例來執行更多的Bot。請注意，若您使用過多的Bot，則應該要自行控制它們的數量，來確保它們能夠同時正常登入及運作。 ASF並未對大數量的Bot做出相應調整，並適用一般法則：&#8203;**您擁有的Bot越多，就越容易遇到問題**&#8203;。並請注意，上述限制通常還會取決於許多內部因素，因此這只是一個參考值，而非準確的數量限制⸺您可能可以執行比上述更多／更少的Bot。
 
-ASF團隊建議，&#8203;**最多擁有10個Steam帳號就好**&#8203;，也&#8203;**最多同時執行10個Bot**&#8203;。不建議超過上述數量，否則您需自行承擔風險。這項建議依據Valve的內部指南，以及我們自己的建議。您有權決定是否要遵守這個規定，即使您的行為會導致Steam帳號被封鎖，ASF也不會阻止您，因為它只是一個工具。因此，如果您忽視我們的建議，ASF將會對您顯示警告，但您仍可以自由使用並自行承擔風險，我們對此不會提供支援。
+ASF團隊建議，**最多擁有10個Steam帳號就好**，也**最多同時執行10個Bot**。不建議超過上述數量，否則您需自行承擔風險。這項建議依據Valve的內部指南，以及我們自己的建議。您有權決定是否要遵守這個規定，即使您的行為會導致Steam帳號被封鎖，ASF也不會阻止您，因為它只是一個工具。因此，如果您忽視我們的建議，ASF將會對您顯示警告，但您仍可以自由使用並自行承擔風險，我們對此不會提供支援。
 
 ---
 
@@ -419,17 +419,17 @@ ASF團隊建議，&#8203;**最多擁有10個Steam帳號就好**&#8203;，也&#82
 
 ### 你是否附屬於任何掛卡／掛機服務？
 
-**不能**&#8203;。 ASF並不屬於任何服務，任何類似的聲明都是假的。 Your Steam account is your property and you can use your account in whatever way you wish, but Valve clearly stated in **[official ToS](https://store.steampowered.com/subscriber_agreement)** that:
+**不能**&#8203;。 ASF並不屬於任何服務，任何類似的聲明都是假的。您的 Steam 帳號是您的個人財產，您可以隨意以任何方式使用您的帳號，但 Valve 在**[官方服務條款](https://store.steampowered.com/subscriber_agreement)**中明確說明了：
 
 > You are responsible for the confidentiality of your login and password and for the security of your computer system. Valve is not responsible for the use of your password and Account or for all of the communication and activity on Steam that results from use of your login name and password by you, or by any person to whom you may have intentionally or by negligence disclosed your login and/or password in violation of this confidentiality provision.<br>（參考翻譯：您有責任保護您的帳號、密碼，與您電腦系統的安全。Valve 不對您帳號密碼的使用負責，也不對因您、或您有意或無意間違反此保密條款，向他人洩漏您的帳號密碼所導致的 Steam 上的所有通訊及行為負責。）
 
-ASF是依據自由的Apache 2.0授權條款所授權，允許其他開發人員合法地將ASF整合進他們自己的專案或服務中。 However, such third-party projects utilizing ASF are not guaranteed to be secure, reviewed, appropriate or legal according to **[Steam ToS](https://store.steampowered.com/subscriber_agreement)**. 如果您想知道我們的看法，&#8203;**我們強烈建議您不要與任何第三方服務共用任何您帳號的詳細資料**&#8203;。若該服務&#8203;**是個經典的詐騙**&#8203;，您很可能會遇到各種問題，通常會是Steam帳號被盜，而ASF並不對任何第三方服務的安全聲明負責，因為ASF團隊從未授權或審查這些服務。也就是說，&#8203;**若您忽視我們上面的建議，您必須在使用這些服務時自行承擔風險**&#8203;。
+ASF是依據自由的Apache 2.0授權條款所授權，允許其他開發人員合法地將ASF整合進他們自己的專案或服務中。然而，此類使用 ASF 的第三方專案並不保證安全、經過審查、適當，或符合**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**的規定。如果您想知道我們的看法，&#8203;**我們強烈建議您不要與任何第三方服務共用任何您帳號的詳細資料**&#8203;。若該服務&#8203;**是個經典的詐騙**&#8203;，您很可能會遇到各種問題，通常會是Steam帳號被盜，而ASF並不對任何第三方服務的安全聲明負責，因為ASF團隊從未授權或審查這些服務。也就是說，&#8203;**若您忽視我們上面的建議，您必須在使用這些服務時自行承擔風險**&#8203;。
 
-In addition to that, official **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** clearly states that:
+除此之外，官方的**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**也明確指出：
 
 > You may not reveal, share or otherwise allow others to use your password or Account except as otherwise specifically authorized by Valve.<br>（參考翻譯：除 Valve 另有授權，否則您不得透漏、共用，或以其他方式允許他人使用您的密碼或帳號。）
 
-這是您的帳號，也是您的選擇。不要說沒人警告過您。 ASF是個遵守上述所有規章的程式，因為您並未將您的帳號詳細資料共用給任何人，且您以個人用途使用本程式；但其他的「掛卡服務」都會需要您提供您的帳號憑證，因此它們將違反上述規章（實際上違反了數條）。 Like with **[Steam ToS](https://store.steampowered.com/subscriber_agreement)** evaluation, we're not offering any legal advice, and you should decide yourself if you want to use those services, or not - according to us **it directly violates [Steam ToS](https://store.steampowered.com/subscriber_agreement)** and may result in suspension if Valve finds out. 如上文所述，&#8203;**我們強烈建議不要使用這類服務**&#8203;。
+這是您的帳號，也是您的選擇。不要說沒人警告過您。 ASF是個遵守上述所有規章的程式，因為您並未將您的帳號詳細資料共用給任何人，且您以個人用途使用本程式；但其他的「掛卡服務」都會需要您提供您的帳號憑證，因此它們將違反上述規章（實際上違反了數條）。如同**[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**的評估，我們不提供任何法律諮詢，您應自行決定是否要使用這些服務——依我們的看法，**這直接違反了[Steam服務條款](https://store.steampowered.com/subscriber_agreement)**，若被 Valve 發現，可能會導致帳號被停權。如上文所述，&#8203;**我們強烈建議不要使用這類服務**&#8203;。
 
 ---
 
@@ -441,17 +441,17 @@ In addition to that, official **[Steam ToS](https://store.steampowered.com/subsc
 
 這個問題的原因可能與Steam的一個已知問題相關，當您同時擁有同一款遊戲的兩份授權，但其中一份具有掉卡限制時，就有可能會發生。造成這個問題的原因，通常是因為您在Steam上先領取了限時免費遊戲，而後又為同一款遊戲啟用了（不具限制的）產品序號，例如經由付費的組合包啟用。若發生了這種情形，Steam會在徽章頁面上顯示該遊戲仍可掉落卡片，但由於您的帳號擁有免費版授權，不論您玩了多久，卡片都無法掉落。因為這是Steam的問題而非ASF的，我們無法在ASF中繞過這項問題，您必須自行解決。
 
-有兩種方式能夠解決這項問題。 Firstly, you can blacklist this game in ASF, either with `fbadd` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**. 這將阻止ASF嘗試為此款遊戲掛卡，但這種方式治標不治本，並不能幫您解決無法從該遊戲中獲得卡片的問題。第二種，您可以使用Steam客服中心的自助服務工具來移除免費版授權，並只保留能夠掉卡的完整版授權。 In order to do so, firstly visit your **[licenses and product key activations](https://store.steampowered.com/account/licenses)** page and locate both free and paid license for the affected game. 這通常很簡單⸺兩者會有相似的名稱，但免費版會包含「Limited Free Promotional Package」或類似「Promo」的名稱，且「取得方式」的欄位應會顯示為「贈品」。但也可能稍加麻煩，例如免費版授權被包含在組合包中，或是擁有完全不同的名稱。若您找到了上述的兩份授權⸺那麼問題的根源確實在此，您可以安全移除免費版授權，並仍保有遊戲。
+有兩種方式能夠解決這項問題。首先，您可以在 ASF 中將此遊戲列入黑名單，可使用 `fbadd` **[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**，或使用 `Blacklist` **[設定屬性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**。這將阻止ASF嘗試為此款遊戲掛卡，但這種方式治標不治本，並不能幫您解決無法從該遊戲中獲得卡片的問題。第二種，您可以使用Steam客服中心的自助服務工具來移除免費版授權，並只保留能夠掉卡的完整版授權。如要這麼做，請先造訪您的**[授權與產品序號啟用](https://store.steampowered.com/account/licenses)**頁面，並找出受影響遊戲的免費版及付費版授權。這通常很簡單⸺兩者會有相似的名稱，但免費版會包含「Limited Free Promotional Package」或類似「Promo」的名稱，且「取得方式」的欄位應會顯示為「贈品」。但也可能稍加麻煩，例如免費版授權被包含在組合包中，或是擁有完全不同的名稱。若您找到了上述的兩份授權⸺那麼問題的根源確實在此，您可以安全移除免費版授權，並仍保有遊戲。
 
-In order to remove the free license from your account, visit **[Steam support page](https://help.steampowered.com/wizard/HelpWithGame)** and put the affected game name into the search field, the game should be available in "products" section, click on it. 或者，您也可以直接前往&#8203;`https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>`&#8203;連結，將其中的&#8203;`<appID>`&#8203;取代成受影響遊戲的AppID。然後，點擊「我想從帳戶中移除這款遊戲」，選擇您在剛才所找到的免費版授權，就是通常在名稱中含有「Limited Free Promotional Package」（或類似文字）的那個。在移除免費版授權後，ASF應該就能從受影響的遊戲中正常掉卡，您需要在移除授權後重新啟動掛卡操作，以確保Steam這次提供了正確的授權。
+若要從您的帳號中移除免費授權，請造訪**[Steam 客服頁面](https://help.steampowered.com/wizard/HelpWithGame)**，並在搜尋欄位中輸入受影響的遊戲名稱，該遊戲應會出現在「產品」區塊中，點擊它即可。或者，您也可以直接前往&#8203;`https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>`&#8203;連結，將其中的&#8203;`<appID>`&#8203;取代成受影響遊戲的AppID。然後，點擊「我想從帳戶中移除這款遊戲」，選擇您在剛才所找到的免費版授權，就是通常在名稱中含有「Limited Free Promotional Package」（或類似文字）的那個。在移除免費版授權後，ASF應該就能從受影響的遊戲中正常掉卡，您需要在移除授權後重新啟動掛卡操作，以確保Steam這次提供了正確的授權。
 
 ---
 
 ### 我知道有&#8203;`某款`&#8203;遊戲能夠掉落 Steam 交換卡片，但 ASF 並未偵測到！
 
-這有兩個主要的原因。第一個也是最明顯的原因，您所指的是，這款遊戲的&#8203;**Steam商店**&#8203;頁面中，說明了該款遊戲含有交換卡片。 This is **wrong** assumption, as it simply states that the game **has** card drops included, but not necessarily this function for that game is **enabled** right away. You can read more about this in **[official announcement](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**.
+這有兩個主要的原因。第一個也是最明顯的原因，您所指的是，這款遊戲的&#8203;**Steam商店**&#8203;頁面中，說明了該款遊戲含有交換卡片。這是**錯誤的**假設，因為它只表示該遊戲**包含**卡片掉落，但不代表該遊戲的此功能已立即**啟用**。您可以在**[官方公告](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)**中閱讀更多相關資訊。
 
-In short, card drops icon in Steam store doesn't mean anything, check your **[badge pages](https://steamcommunity.com/my/badges)** for confirmation whether a game has card drops enabled or not - this is also what ASF is doing. 若您的遊戲沒有出現在可掉卡的清單中，那不論何種原因，這款遊戲都&#8203;**無法**&#8203;掛卡。
+簡而言之，Steam 商店中的卡片掉落圖示不代表任何意義，請查看您的**[徽章頁面](https://steamcommunity.com/my/badges)**以確認遊戲是否已啟用卡片掉落——這也正是 ASF 的做法。若您的遊戲沒有出現在可掉卡的清單中，那不論何種原因，這款遊戲都&#8203;**無法**&#8203;掛卡。
 
 第二個原因並不那麼顯而易見，有時，您的徽章頁面確實顯示了該遊戲可供掉卡，但ASF並未馬上為它掛卡。除非您是遇到其他錯誤，例如ASF無法檢查徽頁面（詳見下述），否則這只是個快取效應，就是Steam讓ASF取得了舊的徽章頁面。等快取過期後，這個問題很快就會自行解決。在我們這邊沒有任何方式能解決。
 
@@ -461,7 +461,7 @@ In short, card drops icon in Steam store doesn't mean anything, check your **[ba
 
 ### 為什麼透過 ASF 掛的遊玩時數並未增加？
 
-It does, but **not in real-time**. Steam以固定的時間間隔來記錄您的遊玩時數，並排程更新，這無法保證您在退出遊戲時能立即更新，更不用說在遊玩時了。遊玩時數非實時更新不代表沒有被記錄，通常它每隔30分鐘左右會更新一次。
+會，但**並非即時**。 Steam以固定的時間間隔來記錄您的遊玩時數，並排程更新，這無法保證您在退出遊戲時能立即更新，更不用說在遊玩時了。遊玩時數非實時更新不代表沒有被記錄，通常它每隔30分鐘左右會更新一次。
 
 ---
 
@@ -469,7 +469,7 @@ It does, but **not in real-time**. Steam以固定的時間間隔來記錄您的�
 
 ASF會以不同的記錄層級向紀錄中寫入大量資訊。我們的目標是&#8203;**精確的**&#8203;解釋ASF正在做什麼，包含它必須處理的Steam或其他方面的問題。大多數的時候，並非所有東西都相關，這也是為什麼我們要在ASF中主要使用兩個不同的層級⸺警告與錯誤。
 
-General ASF rule is that warnings are **not** errors, therefore they should **not** be reported. 警告是向您說明可能發生了預料外的事件。不論是Steam沒有回應、API擲回錯誤，或是您的網路連線中斷⸺都會產生警告，這代表我們已預期到這種情形會發生，您也不需要為此來打擾ASF開發人員。當然，您也可以透過我們的支援站來詢問或取得協助，但請不要把它們當作值得回報的錯誤（除非我們另有確認）。
+ASF 的一般規則是，警告**不是**錯誤，因此**不**應該回報。警告是向您說明可能發生了預料外的事件。不論是Steam沒有回應、API擲回錯誤，或是您的網路連線中斷⸺都會產生警告，這代表我們已預期到這種情形會發生，您也不需要為此來打擾ASF開發人員。當然，您也可以透過我們的支援站來詢問或取得協助，但請不要把它們當作值得回報的錯誤（除非我們另有確認）。
 
 反之，錯誤代表著不該發生的情形，因此只要您確定錯誤並非因你而生，您就應該要回報它們。如果這是我們可以預期到的情形，那它們就會被轉換成一個警告。否則，如果它並非是因為您的技術問題所產生，它就很可能是一個待修正的、無法忽略的錯誤。舉例來說，在&#8203;`ASF.json`&#8203;檔案中放置了無效的內容會擲回一個錯誤，因ASF無法剖析它，但這是您自己所存放的，所以您不該向我們回報這個錯誤（除非您確定您的結構是完全正確的，是ASF發生了錯誤）。
 
@@ -481,9 +481,9 @@ General ASF rule is that warnings are **not** errors, therefore they should **no
 
 在正常的情形下，任何ASF的崩潰或退出，都會在程式資料夾中生成一份&#8203;`log.txt`&#8203;以供您查看，這可以用來查詢錯誤發生的原因。除此之外，一些較舊的紀錄檔會被歸檔至&#8203;`logs`&#8203;資料夾中，因為每次ASF執行時都會覆寫&#8203;`log.txt`&#8203;檔案。
 
-但是，如果連.NET執行環境都無法在您的設備上啟動時，就無法生成&#8203;`log.txt`&#8203;。 If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)** guide. 其他常見問題，包含您嘗試啟動與作業系統不合的ASF版本，或缺少原生的.NET執行環境相依套件。如果控制台視窗關閉過快，使您無法看到訊息，您可以開啟一個獨立的控制台，然後從中啟動ASF二進制檔案。舉例來說在Windows上，開啟ASF資料夾，按住&#8203;`Shift`&#8203;，右鍵點擊資料夾空白處，選擇「&#8203;*在此處開啟命令視窗*&#8203;」（或&#8203;*Powershell*&#8203;），在控制台中輸入&#8203;`.\ArchiSteamFarm.exe`&#8203;，然後按下Enter確認。這樣，您就能獲得ASF無法正常啟動的原因。
+但是，如果連.NET執行環境都無法在您的設備上啟動時，就無法生成&#8203;`log.txt`&#8203;。若您遇到這種情況，很可能是您忘記安裝 .NET 先決條件，如**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up#os-specific-setup)**指南中所述。其他常見問題，包含您嘗試啟動與作業系統不合的ASF版本，或缺少原生的.NET執行環境相依套件。如果控制台視窗關閉過快，使您無法看到訊息，您可以開啟一個獨立的控制台，然後從中啟動ASF二進制檔案。舉例來說在Windows上，開啟ASF資料夾，按住&#8203;`Shift`&#8203;，右鍵點擊資料夾空白處，選擇「&#8203;*在此處開啟命令視窗*&#8203;」（或&#8203;*Powershell*&#8203;），在控制台中輸入&#8203;`.\ArchiSteamFarm.exe`&#8203;，然後按下Enter確認。這樣，您就能獲得ASF無法正常啟動的原因。
 
-If there's no output, and you're on Windows, the usual cause for that is not having all available Windows updates installed - ensure you're using up-to-date OS, as we don't support running ASF on Windows without meeting that condition either way.
+若沒有任何輸出，且您使用的是 Windows，通常的原因是未安裝所有可用的 Windows 更新——請確保您使用的是最新的作業系統，因為無論如何，我們都不支援在不符合此條件的 Windows 上執行 ASF。
 
 ---
 
@@ -521,7 +521,7 @@ ASF會盡力去建立連線，這不只包含了嘗試獲取最新的伺服器�
 
 ### `無法取得徽章頁資訊，我們將稍後再試！`
 
-通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。 Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
+通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。請前往**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**頁面以了解更多關於 `SteamParentalCode` 的資訊。
 
 其他原因包含了暫時性的Steam問題、網路問題等。如果在幾個小時後問題仍沒有解決，且您確認您的ASF設定是對的，請聯絡我們。
 
@@ -529,17 +529,17 @@ ASF會盡力去建立連線，這不只包含了嘗試獲取最新的伺服器�
 
 ### ASF 發生&#8203;`在嘗試 5 次請求後失敗`&#8203;的錯誤！
 
-通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。 Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
+通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。請前往**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**頁面以了解更多關於 `SteamParentalCode` 的資訊。
 
 如果家庭監護PIN碼並不是造成的原因，那麼這是一個常見的錯誤，您應該要熟悉這一點，它只是代表ASF連續5次向Steam網路傳送請求，但從未得到回應。通常這代表Steam服務當機、出現問題或在維護中⸺ASF已得知這個問題，您不必為此擔心，除非這個情形已經持續了數個小時，且其他使用者並未遇到相同的問題。
 
-如何檢查Steam服務是否當機？ **[Steam Status](https://steamstat.us)** is an excellent source of checking if Steam **should be** up, if you notice errors, especially related to Community or Web API, then Steam is having difficulties. 您可以無視ASF，並讓它在閒置後自行重新運作，或是退出程序並在等待服務恢復後自行重新開啟。
+如何檢查Steam服務是否當機？ **[Steam Status](https://steamstat.us)**是檢查 Steam 是否**理應**正常運作的絕佳來源，若您發現錯誤，尤其是與社群或 Web API 相關的錯誤，就代表 Steam 正遇到問題。您可以無視ASF，並讓它在閒置後自行重新運作，或是退出程序並在等待服務恢復後自行重新開啟。
 
-That's however not always the case, as in some situations Steam issues may not be detected by Steam Status, for example such case happened when Valve broke HTTPS support for Steam Community 7th June 2016 - accessing **[SteamCommunity](https://steamcommunity.com)** through HTTPS was throwing an error. 因此，也不要去盲目相信Steam Status，您最好自行檢查是否一切正常。
+但是，情況並非總是如此，在某些狀況下，Steam Status 可能無法偵測到 Steam 的問題，例如 2016 年 6 月 7 日 Valve 弄壞了 Steam 社群的 HTTPS 支援時——當時透過 HTTPS 存取**[SteamCommunity](https://steamcommunity.com)**會出現錯誤。因此，也不要去盲目相信Steam Status，您最好自行檢查是否一切正常。
 
 除此之外，Steam還有各式各樣的限速措施，如果您一次提出大量的請求，您的IP將會被暫時封鎖。 ASF十分清楚這項限制，並已在設定中為您提供了不同的限制屬性。預設設定已使用&#8203;**合理**&#8203;數量的Bot來調整了，如果您擁有過多的Bot，導致連Steam都向您發出警告，您就需要調整這些屬性直到不再受到警告；您也可以置之不理。我想您不會選擇第二個選項，因此請詳閱有關該限制的相關資訊，並請特別注意&#8203;`WebLimiterDelay`&#8203;，這是套用於所有網路請求的通用限制器。
 
-此處沒有適合所有人的「通用法則」，因為封鎖在很大程度上是受到第三方因素的影響的，這也是為什麼您需要自己實驗，並找到適合您自己的數值。您也可以忽略任何我所說的內容，並使用&#8203;`10000`&#8203;之類的值來保證必定能運作，但這樣的話，請不要抱怨為什麼ASF每個操作都需要花上10秒，或是只是剖析徽章頁面就花了5分鐘。 In addition to that, it's entirely possible that no limiter will do anything because you have so huge amount of bots that you're hitting **[hard limit](#how-many-bots-can-i-run-with-asf)** that was mentioned above. 沒錯，您有可能在登入Steam網路（用戶端）時沒有遇到任何問題，但Steam網站（網頁）會在您一次建立100個連線階段後，拒絕您的連線。 ASF同時需要Steam網路及Steam網站來運作，其中一個當機都會使您遇到無法解決的問題。
+此處沒有適合所有人的「通用法則」，因為封鎖在很大程度上是受到第三方因素的影響的，這也是為什麼您需要自己實驗，並找到適合您自己的數值。您也可以忽略任何我所說的內容，並使用&#8203;`10000`&#8203;之類的值來保證必定能運作，但這樣的話，請不要抱怨為什麼ASF每個操作都需要花上10秒，或是只是剖析徽章頁面就花了5分鐘。除此之外，也很有可能任何限制器都起不了作用，因為您的 Bot 數量過多，已達到上述的**[硬性限制](#how-many-bots-can-i-run-with-asf)**。沒錯，您有可能在登入Steam網路（用戶端）時沒有遇到任何問題，但Steam網站（網頁）會在您一次建立100個連線階段後，拒絕您的連線。 ASF同時需要Steam網路及Steam網站來運作，其中一個當機都會使您遇到無法解決的問題。
 
 如果上述說明都無法幫您解決問題，且您不知道是哪邊出現的錯誤，您隨時都能使用&#8203;`Debug`&#8203;模式來自行檢視ASF紀錄，以了解失敗的原因。舉例來說：
 
@@ -556,7 +556,7 @@ InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 
 ### ASF 似乎卡住了，如果我不按下任意鍵，控制台就不會輸出任何東西！
 
-似乎您正使用Windows，且您的控制台啟用了QuickEdit模式。 Refer to **[this](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** question on StackOverflow for technical explanation. 您應該要右鍵點擊ASF控制台視窗，打開屬性設定，並取消勾選QuickEdit的核取方塊來停用該模式。
+似乎您正使用Windows，且您的控制台啟用了QuickEdit模式。請參考 StackOverflow 上的**[這個](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)**問題以了解技術性的說明。您應該要右鍵點擊ASF控制台視窗，打開屬性設定，並取消勾選QuickEdit的核取方塊來停用該模式。
 
 ---
 
@@ -564,11 +564,11 @@ InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
 
 首先說明最明顯的原因：新帳號擁有交易限制。 ASF無法使用新帳號來接受或提出交易提案，直到您在商店中儲值或消費達$5美元，來解除帳號限制。在這種情形下，ASF會認為物品庫是空的，因為裡面的每一張交換卡片都不可交易。
 
-Next, if you do not use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**, it's possible that ASF in fact accepted/sent trade, but you need to confirm it via your e-mail. 同理，若您使用傳統的雙重驗證，您也需要在行動驗證器中確認交易。目前交易確認是&#8203;**強制性的**&#8203;，所以要是您不想要手動確認它們，就需要將您的驗證器匯入成ASF雙重驗證。
+接下來，若您未使用**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**，可能 ASF 實際上已接受／發送了交易，但您需要透過電子郵件進行確認。同理，若您使用傳統的雙重驗證，您也需要在行動驗證器中確認交易。目前交易確認是&#8203;**強制性的**&#8203;，所以要是您不想要手動確認它們，就需要將您的驗證器匯入成ASF雙重驗證。
 
 也請注意，您只能與您的好友，或知道交易連結的人交易。若您嘗試發起&#8203;*Bot -> Master*&#8203;交易，例如&#8203;`loot`&#8203;，那麼您需要將該Bot加入至您的好友名單中，或是在Bot設定檔中設定&#8203;`SteamTradeToken`&#8203;。需要確保權杖有效⸺否則，您仍無法發送交易提案。
 
-然後，請記得，新裝置有7天的交易鎖定，因此如果您才剛將帳號加進ASF，請等待7天，之後就能正常運作了。 That limitation includes **both** accepting **and** sending trades. 限制不一定會被觸發，有的人就能立刻提出及接受交易。不過大多數人都會受到影響，&#8203;**會遇到**&#8203;交易鎖定，即使您可以在同一台設備上的Steam用戶端發送或接受交易提案。請耐心等待，您無法減少等待期間。同樣，如果您移除／更改了各種Steam安全性設定，例如雙重驗證、Steam Guard、密碼、電子郵件等，也有可能遇到類似的鎖定。一般來說，您需要檢查是否能自行從該帳號發送交易提案，如果可以，那麼這很可能就是常見的新設備7天鎖定。
+然後，請記得，新裝置有7天的交易鎖定，因此如果您才剛將帳號加進ASF，請等待7天，之後就能正常運作了。該限制**同時**包含接受**及**發送交易。限制不一定會被觸發，有的人就能立刻提出及接受交易。不過大多數人都會受到影響，&#8203;**會遇到**&#8203;交易鎖定，即使您可以在同一台設備上的Steam用戶端發送或接受交易提案。請耐心等待，您無法減少等待期間。同樣，如果您移除／更改了各種Steam安全性設定，例如雙重驗證、Steam Guard、密碼、電子郵件等，也有可能遇到類似的鎖定。一般來說，您需要檢查是否能自行從該帳號發送交易提案，如果可以，那麼這很可能就是常見的新設備7天鎖定。
 
 最後請注意，一個帳號只能向另一個帳號發送5筆待處理的交易提案，所以如果您擁有來自某個Bot的5筆（或更多）待處理的交易提案，ASF將會無法發送更多交易。這不是個常見問題，但仍值得說明一下，特別是您在未使用ASF雙重驗證的情形下，讓ASF自動發送交易提案，又忘記去手動確認它們。
 
@@ -582,7 +582,7 @@ Next, if you do not use **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFa
 
 ASF使用登入金鑰來維持憑證有效（如果您啟用了&#8203;`UseLoginKeys`&#8203;），這與Steam本身所使用的機制相同⸺只需要輸入一次雙重驗證／Steam Guard代碼即可。但是，由於Steam網路的問題，有可能登入金鑰沒有被儲存在網路中。這個問題不只有ASF會有，Steam用戶端也有（即使您勾選了「記住我」，也需在每次登入時輸入帳號密碼）。
 
-您可以刪除受影響帳號的&#8203;`BotName.db`&#8203;與&#8203;`BotName.bin`&#8203;（如果存在），然後再次將您的帳號連結至ASF，但這個方式通常不管用。 Some users have reported that **[deauthorizing all devices](https://store.steampowered.com/twofactor/manage)** on Steam side should help, changing password will do the same. However, those are only workarounds that are not even guaranteed to work, the real ASF-based solution is to import your authenticator as **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)** - this way ASF can generate tokens automatically when they're needed, and you don't have to input them manually. 通常在一段時間後，該問題會自動消失，所以您也可以等它復原就好。當然您也可以向Valve尋求解決方式，因為我無法強制要求Steam網路接受我們的登入金鑰。
+您可以刪除受影響帳號的&#8203;`BotName.db`&#8203;與&#8203;`BotName.bin`&#8203;（如果存在），然後再次將您的帳號連結至ASF，但這個方式通常不管用。有些使用者回報，在 Steam 端**[取消所有裝置的授權](https://store.steampowered.com/twofactor/manage)**應該會有幫助，變更密碼也有同樣的效果。但是，這些只是權宜之計，甚至不保證有效，真正基於 ASF 的解決方案是將您的驗證器匯入為**[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**——如此一來，ASF 就能在需要時自動產生權杖，您也不必手動輸入。通常在一段時間後，該問題會自動消失，所以您也可以等它復原就好。當然您也可以向Valve尋求解決方式，因為我無法強制要求Steam網路接受我們的登入金鑰。
 
 順道一提，您也可以將&#8203;`UseLoginKeys`&#8203;設定屬性設定成&#8203;`false`&#8203;來關閉登入金鑰的功能，但這無法解決問題，只能跳過登入金鑰報錯。 ASF知曉這個問題，如果它能自行獲得所有需要的登入憑證，就會盡量不去使用登入金鑰。如果您能使用ASF雙重驗證提供所有的登入資訊，就不需要去手動調整&#8203;`UseLoginKeys`&#8203;了。
 
@@ -601,7 +601,7 @@ ASF使用登入金鑰來維持憑證有效（如果您啟用了&#8203;`UseLoginK
 
 如果是屬於防暴力破解或達到頻率限制的情形，這個問題在過一段時間之後就會解除，所以請您耐心等待就好，且在此期間不要嘗試去登入。若您經常遇到這種狀況，或許增加ASF的&#8203;`LoginLimiterDelay`&#8203;設定屬性是明智的選擇。多次重新啟動程式，或多次有意／無意的登入請求，絕對無法幫忙解決問題，請避免這樣做。
 
-如果是登入金鑰過期的情形⸺ASF將會刪除舊的金鑰，並在下次登入時請求一個新的（若您的帳號使用了雙重驗證保護，會需要您提供雙重驗證代碼。若您的帳號使用ASF雙重驗證，就能自動產生並使用權杖）。 This can naturally happen over time, but if you get this issue on each login, it's possible that Steam for some reason decided to ignore our login key save requests, as mentioned in the issue **[above](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**. 您當然可以完全停用&#8203;`UseLoginKeys`&#8203;，但這並不會解決問題，只會避免每次都提示移除過期的登入金鑰。依上述說明，真正的解決方式是使用ASF雙重驗證。
+如果是登入金鑰過期的情形⸺ASF將會刪除舊的金鑰，並在下次登入時請求一個新的（若您的帳號使用了雙重驗證保護，會需要您提供雙重驗證代碼。若您的帳號使用ASF雙重驗證，就能自動產生並使用權杖）。這種情況隨著時間自然可能發生，但若您每次登入都遇到此問題，可能是 Steam 因某些原因決定忽略我們儲存登入金鑰的請求，如**[上方](#why-do-i-have-to-put-2fasteamguard-code-on-each-login--removed-expired-login-key)**問題中所述。您當然可以完全停用&#8203;`UseLoginKeys`&#8203;，但這並不會解決問題，只會避免每次都提示移除過期的登入金鑰。依上述說明，真正的解決方式是使用ASF雙重驗證。
 
 最後，如果您使用了錯誤的帳號或密碼，那麼想當然，您需要修正這個問題，或停用使用了這份錯誤憑證的Bot。 ASF無法自行猜測&#8203;`InvalidPassword`&#8203;是代表了錯誤的憑證，或是上述其餘原因，因此它只能繼續嘗試直到登入成功。
 
@@ -626,7 +626,7 @@ ASF使用登入金鑰來維持憑證有效（如果您啟用了&#8203;`UseLoginK
 
 在ASF無法與指定的伺服器建立安全連線時，就會發生這個錯誤，通常都是因為不受信任的SSL憑證。
 
-在大多數情況下，這個錯誤的原因是&#8203;**您設備擁有錯誤的日期／時間**&#8203;。每個SSL憑證都有頒發日期及到期日期。 If your date is invalid and out of those two bounds then the certificate can't be trusted due to a potential **[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)** attack and ASF refuses to make a connection.
+在大多數情況下，這個錯誤的原因是&#8203;**您設備擁有錯誤的日期／時間**&#8203;。每個SSL憑證都有頒發日期及到期日期。若您的日期無效且超出這兩個界限，則由於可能遭受**[MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)**攻擊，憑證將無法被信任，ASF 也會拒絕建立連線。
 
 很明顯，解決方式是為您的設備設定正確的日期。強烈建議您使用日期自動同步的功能，例如Windows原生的日期同步，或Linux上的&#8203;`ntpd`&#8203;。
 
@@ -648,8 +648,8 @@ ASF使用登入金鑰來維持憑證有效（如果您啟用了&#8203;`UseLoginK
 
 ### ASF 被我的防毒軟體偵測成惡意程式！這是怎麼回事？
 
-**Ensure that you downloaded ASF from trusted source**. 唯一可信的官方來源是GitHub上的&#8203;**[ASF發布頁面](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;（這也是ASF自動更新的檔案來源）⸺&#8203;**其他的任何來源都不可信任，並可能會含有其他人加入的惡意程式**&#8203;⸺您不應信任其他位置的載點，並確保您的ASF始終來自於我們。
+**請確保您是從可信任的來源下載 ASF**。唯一可信的官方來源是GitHub上的&#8203;**[ASF發布頁面](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**&#8203;（這也是ASF自動更新的檔案來源）⸺&#8203;**其他的任何來源都不可信任，並可能會含有其他人加入的惡意程式**&#8203;⸺您不應信任其他位置的載點，並確保您的ASF始終來自於我們。
 
-若您確認您的ASF是由可信來源下載，那麼這很有可能只是個誤判。 This **happened in the past**, **is happening right now**, and **will happen in the future**. 若您擔心使用ASF的安全性，那麼我建議您使用不同的防毒軟體來掃描ASF，以獲得實際的檢測結果，例如使用&#8203;**[VirusTotal](https://www.virustotal.com)**&#8203;（或任何類似的線上服務）。
+若您確認您的ASF是由可信來源下載，那麼這很有可能只是個誤判。這種情況**過去曾發生過**、**現在正在發生**，而且**未來也會發生**。若您擔心使用ASF的安全性，那麼我建議您使用不同的防毒軟體來掃描ASF，以獲得實際的檢測結果，例如使用&#8203;**[VirusTotal](https://www.virustotal.com)**&#8203;（或任何類似的線上服務）。
 
-若防毒軟體將ASF錯誤偵測成惡意程式，那麼&#8203;**您應該將這份檔案樣品回傳給您所使用的防毒軟體的開發人員，這樣他們就能分析ASF並改進他們的偵測引擎**&#8203;，因為很明顯，它並不如您想像中的那樣優良。 ASF的程式碼並沒有問題，也沒有需要我們修正的地方，因為我們並不是在轉發惡意程式，向我們回報這些誤判是沒有任何意義的。我們強烈建議您依上述說明，傳送ASF樣品來做進一步的分析，但如果您不想這麼麻煩，也可以將ASF加入防毒軟體的白名單中、停用您的防毒軟體，或是直接換一款使用就好。 Sadly, we're used to AVs being stupid, as every once in a while some AV detects ASF as a virus, which usually lasts very short and is being patched up quickly by the devs, but like we pointed out above - **it happened**, **happens** and **will happen** all the time. ASF並沒有任何惡意程式碼，您可以審閱ASF的程式碼，甚至自行從原始碼編譯。我們並非駭客，不會為了從防毒軟體的掃描及誤判中隱藏自己而混淆ASF的程式碼，所以不要指望我們修正不存在的錯誤⸺我們沒有「病毒」能被修正。
+若防毒軟體將ASF錯誤偵測成惡意程式，那麼&#8203;**您應該將這份檔案樣品回傳給您所使用的防毒軟體的開發人員，這樣他們就能分析ASF並改進他們的偵測引擎**&#8203;，因為很明顯，它並不如您想像中的那樣優良。 ASF的程式碼並沒有問題，也沒有需要我們修正的地方，因為我們並不是在轉發惡意程式，向我們回報這些誤判是沒有任何意義的。我們強烈建議您依上述說明，傳送ASF樣品來做進一步的分析，但如果您不想這麼麻煩，也可以將ASF加入防毒軟體的白名單中、停用您的防毒軟體，或是直接換一款使用就好。可惜的是，我們早已習慣防毒軟體的愚蠢了，因為每隔一段時間就會有某些防毒軟體將 ASF 偵測為病毒，這通常持續時間很短，且很快就會被開發人員修正，但就如我們上面所指出的——這種情況**發生過**、**正在發生**，而且**將會一直發生**。 ASF並沒有任何惡意程式碼，您可以審閱ASF的程式碼，甚至自行從原始碼編譯。我們並非駭客，不會為了從防毒軟體的掃描及誤判中隱藏自己而混淆ASF的程式碼，所以不要指望我們修正不存在的錯誤⸺我們沒有「病毒」能被修正。

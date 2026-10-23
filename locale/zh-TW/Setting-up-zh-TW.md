@@ -254,7 +254,7 @@ ASF足夠聰明，它應當會注意到您修改了設定，然後自動讀取�
 - **[設定ASF](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**&#8203;，方式與上述內容完全相同。
 - 透過輔助腳本或是手動在Shell中執行&#8203;`dotnet /路徑/至/ArchiSteamFarm.dll`&#8203;指令來啟動ASF。
 
-Generic variant of ASF does not have machine-specific binary, after all it's called `generic` for a reason - it's platform-agnostic build that can work everywhere, so don't expect `exe` file there.
+ASF 的通用（Generic）版本沒有特定於平台的執行檔，畢竟它被稱為 `generic` 是有原因的——它是不受平台限制、可在任何地方運作的建置版本，所以別期望在裡面找到 `exe` 檔案。
 
 這也是為什麼我們要將輔助腳本（例如用於Windows的&#8203;`ArchiSteamFarm.cmd`&#8203;，以及用於Linux／macOS的&#8203;`ArchiSteamFarm.sh`&#8203;），附隨至&#8203;`ArchiSteamFarm.dll`&#8203;二進制檔案旁。若您不想手動執行&#8203;`dotnet`&#8203;指令，就可以使用輔助腳本。
 

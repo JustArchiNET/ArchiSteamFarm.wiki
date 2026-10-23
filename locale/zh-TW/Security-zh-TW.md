@@ -32,15 +32,15 @@ ASF目前支援以下加密方式，作為&#8203;`ECryptoMethod`&#8203;的定義
 
 上述方法保證了安全性，只要攻擊者不知道用於加密及解密的ASF加密鍵。 ASF使您能夠透過&#8203;`--cryptkey`&#8203;**[命令列引數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-TW)**&#8203;來獲得最大的安全性。若您決定省略它，ASF將會使用自己&#8203;**已知**&#8203;硬編碼至應用程式中的金鑰，這代表任何人都可以逆轉ASF的加密，並獲得解密的密碼。雖然這需要一些時間且不容易做到，但它還是有可能的。這就是為什麼您總應一起使用&#8203;`AES`&#8203;及您自己的&#8203;`--cryptkey`&#8203;來加密。 ASF使用的AES方法提供了令人滿意的安全性，它在簡單的&#8203;`PlainText`&#8203;及複雜的&#8203;`ProtectedDataForCurrentUser`&#8203;間取得了平衡，並強烈建議您與自訂的&#8203;`--cryptkey`&#8203;一起使用。
 
-If used properly (long, custom `--cryptkey`), guarantees very high security for safe storage.
+若使用得當（長且自訂的 `--cryptkey`），可保證安全儲存的極高安全性。
 
 ---
 
 ### `ProtectedDataForCurrentUser`
 
-Considered secure by today standards, **[DPAPI](https://en.wikipedia.org/wiki/Data_Protection_API)** way of storing the password is defined as `ECryptoMethod` of `2`. The major advantage of this method is at the same time the major disadvantage - instead of using encryption key (like in `AES`), data is encrypted using login credentials of currently logged in user, which means that it's possible to decrypt the data **only** on the machine it was encrypted on, and in addition to that, **only** by the user who issued the encryption.
+以現今標準被視為安全，**[DPAPI](https://en.wikipedia.org/wiki/Data_Protection_API)** 的密碼儲存方式在 `ECryptoMethod` 中定義為 `2`。此方法的主要優點同時也是主要缺點——它不使用加密金鑰（如 `AES`），而是使用目前登入使用者的登入憑證來加密資料，這代表資料**只能**在加密時所使用的電腦上解密，此外，也**只能**由執行加密的使用者解密。
 
-This ensures that even if you send your entire `Bot.json` with encrypted `SteamPassword` using this method to somebody else, they will not be able to decrypt the password without direct access to your PC. 這是一種非常優秀的安全措施，但同時也有一個巨大的缺點，那就是幾乎沒有相容性可言，因為使用這種方法加密的密碼會與其他使用者或設備不相容：假設您打算重新安裝作業系統，這也將包含&#8203;**您自己的**&#8203;設備。 This is the recommended method if you don't have to access your configs from any other machine than your own, and that you also don't require cross-machine compatibility.
+這確保了即使您將使用此方法加密 `SteamPassword` 的整個 `Bot.json` 傳送給他人，對方在無法直接存取您電腦的情況下也無法解密密碼。這是一種非常優秀的安全措施，但同時也有一個巨大的缺點，那就是幾乎沒有相容性可言，因為使用這種方法加密的密碼會與其他使用者或設備不相容：假設您打算重新安裝作業系統，這也將包含&#8203;**您自己的**&#8203;設備。若您不需要從自己電腦以外的其他電腦存取設定檔，也不需要跨電腦相容性，這是推薦使用的方法。
 
 **請注意，這個選項目前只適用於執行Windows作業系統的設備。**
 
@@ -56,7 +56,7 @@ This ensures that even if you send your entire `Bot.json` with encrypted `SteamP
 
 ### `File（文字檔）`
 
-基於檔案的儲存方法（可在ASF設定資料夾外），&#8203;`ECryptoMethod`&#8203;為&#8203;`4`&#8203;。 ASF會從密碼欄位（例如&#8203;`SteamPassword`&#8203;）指定的路徑中讀取密碼。 The specified path can be either absolute, or relative to ASF's "home" location (the folder with `config` directory inside, taking into account `--path` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**). This method can be used for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**, which create such files for usage, but can also be used outside of Docker if you create appropriate file yourself. 舉例來說，把&#8203;`SteamPassword`&#8203;設定成&#8203;`/etc/secrets/MyAccount.pass`&#8203;、&#8203;`PasswordFormat`&#8203;設定成&#8203;`4`&#8203;，就能讓ASF讀取&#8203;`/etc/secrets/MyAccount.pass`&#8203;檔案內容作為帳號的密碼。
+基於檔案的儲存方法（可在ASF設定資料夾外），&#8203;`ECryptoMethod`&#8203;為&#8203;`4`&#8203;。 ASF會從密碼欄位（例如&#8203;`SteamPassword`&#8203;）指定的路徑中讀取密碼。指定的路徑可以是絕對路徑，或相對於 ASF 的「主」位置（即內含 `config` 資料夾的資料夾，並會考慮 `--path` **[命令列引數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**）的相對路徑。此方法可搭配例如 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** 使用，它會建立此類檔案供使用，但若您自行建立適當的檔案，也可以在 Docker 以外使用。舉例來說，把&#8203;`SteamPassword`&#8203;設定成&#8203;`/etc/secrets/MyAccount.pass`&#8203;、&#8203;`PasswordFormat`&#8203;設定成&#8203;`4`&#8203;，就能讓ASF讀取&#8203;`/etc/secrets/MyAccount.pass`&#8203;檔案內容作為帳號的密碼。
 
 記住，請確保未授權的使用者無法讀取含有密碼的檔案，因為這樣就違背了使用本方法的目的。
 
@@ -64,13 +64,13 @@ This ensures that even if you send your entire `Bot.json` with encrypted `SteamP
 
 ## 加密建議
 
-If compatibility is not an issue for you, and you're fine with the way how `ProtectedDataForCurrentUser` method works, it is the **recommended** option of storing the password in ASF, as it provides the best security and convenience. `AES`&#8203;方法對於那些想要在其他設備上使用設定的使用者來說是個不錯的選擇，而若您不介意其他人都可以查閱JSON設定檔，那&#8203;`PlainText`是最簡單儲存密碼的方法。
+若相容性對您來說不是問題，且您能接受 `ProtectedDataForCurrentUser` 方法的運作方式，這就是在 ASF 中儲存密碼的**推薦**選項，因為它提供了最佳的安全性與便利性。 `AES`&#8203;方法對於那些想要在其他設備上使用設定的使用者來說是個不錯的選擇，而若您不介意其他人都可以查閱JSON設定檔，那&#8203;`PlainText`是最簡單儲存密碼的方法。
 
-Please keep in mind that all encryption methods are considered **insecure** if attacker has access to your PC. ASF必須能解密被加密的密碼，但若您設備上執行的程式能解密，那麼在相同設備上執行的其他程式亦能解密您的密碼。 `ProtectedDataForCurrentUser`&#8203;是最安全的方式，因為&#8203;**即使使用同一台PC的其他使用者，也無法解密密碼**&#8203;，但若有人能夠竊取您的登入憑證、設備資訊及ASF設定檔，則仍能解密這些資料。
+請記住，若攻擊者能存取您的電腦，所有加密方法都會被視為**不安全**。 ASF必須能解密被加密的密碼，但若您設備上執行的程式能解密，那麼在相同設備上執行的其他程式亦能解密您的密碼。 `ProtectedDataForCurrentUser`&#8203;是最安全的方式，因為&#8203;**即使使用同一台PC的其他使用者，也無法解密密碼**&#8203;，但若有人能夠竊取您的登入憑證、設備資訊及ASF設定檔，則仍能解密這些資料。
 
-對於進階的設定，您可以使用&#8203;`EnvironmentVariable`&#8203;與&#8203;`File`。 They have limited usability, the `EnvironmentVariable` will be a good idea if you'd prefer to obtain password through some kind of custom solution and store it in memory exclusively, while `File` is good for example with **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**. 不過，它們都並未加密，因此基本上是將風險從ASF設定檔轉移到您選擇的這兩個方法的位置上。
+對於進階的設定，您可以使用&#8203;`EnvironmentVariable`&#8203;與&#8203;`File`。它們的用途有限，若您希望透過某種自訂方案取得密碼並僅將其儲存在記憶體中，`EnvironmentVariable` 會是個好選擇，而 `File` 則適合搭配例如 **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** 使用。不過，它們都並未加密，因此基本上是將風險從ASF設定檔轉移到您選擇的這兩個方法的位置上。
 
-除了上述指定的加密方法外，也可以完全不指定密碼，例如在&#8203;`SteamPassword`&#8203;設定成空字串，或&#8203;`null`&#8203;值。 ASF會在需要時向您詢問密碼，且不會儲存於任何地方，而是儲存於當前執行程序的記憶體中，直到您關閉它。雖然這是儲存密碼最安全的方式（密碼並未儲存於任何地方），但也是最麻煩的，因為您需要在每次執行ASF時手動輸入密碼（若需要）。 If that's not a problem for you, this is your best bet security-wise, as you can't leak something that does not exist.
+除了上述指定的加密方法外，也可以完全不指定密碼，例如在&#8203;`SteamPassword`&#8203;設定成空字串，或&#8203;`null`&#8203;值。 ASF會在需要時向您詢問密碼，且不會儲存於任何地方，而是儲存於當前執行程序的記憶體中，直到您關閉它。雖然這是儲存密碼最安全的方式（密碼並未儲存於任何地方），但也是最麻煩的，因為您需要在每次執行ASF時手動輸入密碼（若需要）。若這對您來說不是問題，就安全性而言這是您的最佳選擇，因為不存在的東西是不可能洩漏的。
 
 ---
 
@@ -94,7 +94,7 @@ ASF目前支援的雜湊方法&#8203;`EHashingMethod`&#8203;定義如下：
 
 ### 設定
 
-In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `hash` **[command](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)** with the appropriate hashing method that you chose and your original plain-text password. 之後將雜湊字串放入&#8203;`IPCPassword`&#8203; ASF設定屬性，最後修改&#8203;`IPCPasswordFormat`&#8203;對應至您選擇的雜湊方法。
+若要產生雜湊值，例如用於 `IPCPassword`，您應該使用您所選擇的雜湊方法及原始的明文密碼來執行 `hash` **[指令](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**。之後將雜湊字串放入&#8203;`IPCPassword`&#8203; ASF設定屬性，最後修改&#8203;`IPCPasswordFormat`&#8203;對應至您選擇的雜湊方法。
 
 ---
 
@@ -106,19 +106,19 @@ In order to generate a hash, e.g. for `IPCPassword` usage, you should execute `h
 
 ### `SCrypt`
 
-Considered secure by today standards, **[SCrypt](https://en.wikipedia.org/wiki/Scrypt)** way of hashing the password is defined as `EHashingMethod` of `1`. ASF以&#8203;`8`&#8203;個區塊、&#8203;`8192`&#8203;次迭代、&#8203;`32`&#8203;位雜湊長度，並使用加密鍵作為鹽的&#8203;`SCrypt`&#8203;，來生成字元組陣列。生成的位元組字串以&#8203;**[Base64](https://zh.wikipedia.org/zh-tw/Base64)**&#8203;編碼。
+以現今標準被視為安全，**[SCrypt](https://en.wikipedia.org/wiki/Scrypt)** 的密碼雜湊方式在 `EHashingMethod` 中定義為 `1`。 ASF以&#8203;`8`&#8203;個區塊、&#8203;`8192`&#8203;次迭代、&#8203;`32`&#8203;位雜湊長度，並使用加密鍵作為鹽的&#8203;`SCrypt`&#8203;，來生成字元組陣列。生成的位元組字串以&#8203;**[Base64](https://zh.wikipedia.org/zh-tw/Base64)**&#8203;編碼。
 
 ASF使您能夠透過&#8203;`--cryptkey`&#8203;**[命令列引數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments-zh-TW)**&#8203;指定鹽來增加此方法的安全性。若您決定省略它，ASF將會使用自己&#8203;**已知**&#8203;硬編碼至應用程式中的金鑰，這代表雜湊將會較不安全。
 
-If used properly (custom salt, long password), guarantees very high security for safe storage.
+若使用得當（自訂 salt、長密碼），可保證安全儲存的極高安全性。
 
 ---
 
 ### `Pbkdf2`
 
-Considered weak by today standards, **[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** way of hashing the password is defined as `EHashingMethod` of `2`. ASF will use the `Pbkdf2` implementation using `10000` iterations, `32` hash length and encryption key as a salt, with `SHA-256` as a hmac algorithm. The resulting bytes will then be encoded as **[base64](https://en.wikipedia.org/wiki/Base64)** string.
+以現今標準被視為較弱，**[Pbkdf2](https://en.wikipedia.org/wiki/PBKDF2)** 的密碼雜湊方式在 `EHashingMethod` 中定義為 `2`。 ASF 將使用 `Pbkdf2` 實作，採用 `10000` 次迭代、`32` 的雜湊長度，並以加密金鑰作為 salt，以 `SHA-256` 作為 HMAC 演算法。產生的位元組接著會被編碼為 **[base64](https://en.wikipedia.org/wiki/Base64)** 字串。
 
-ASF allows you to specify salt for this method via `--cryptkey` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**, which you should use for maximum security. 若您決定省略它，ASF將會使用自己&#8203;**已知**&#8203;硬編碼至應用程式中的金鑰，這代表雜湊將會較不安全。
+ASF 允許您透過 `--cryptkey` **[命令列引數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-Line-Arguments)**為此方法指定 salt，為了達到最高安全性，您應該使用它。若您決定省略它，ASF將會使用自己&#8203;**已知**&#8203;硬編碼至應用程式中的金鑰，這代表雜湊將會較不安全。
 
 ---
 
