@@ -22,13 +22,15 @@ ASF programı başlatıldığında, eklenti başarılı bir şekilde etkinleşti
 
 Eklenti etkinleştirildiğinde, eklenti botlarınızı, paket token'ları, uygulama token'ları ve botlarınızın erişim sağladığı depo anahtarlarını toplamak için kullanacaktır. Veri toplama modülü, veri toplama işlemi sırasında ek yükü en aza indirmek için pasif ve aktif rutinler içerir.
 
-Planlanan kullanım senaryosunu gerçekleştirmek için, yukarıda açıklanan veri toplama rutinine ek olarak, belirli aralıklarla SteamDB'ye hangi verilerin gönderilmesi gerektiğini belirlemekle sorumlu bir gönderim rutini başlatılır. Bu rutin, ASF başlatıldığından itibaren en fazla `1` saat içinde çalışacak ve her `24` saatte bir kendini tekrar edecektir. Eklenti, gönderilmesi gereken veri miktarını en aza indirmek için elinden geleni yapacaktır, bu nedenle eklentinin topladığı bazı veriler gönderilmesi gereksiz olarak değerlendirilebilir ve dolayısıyla atlanabilir (örneğin, erişim token'ını değiştirmeyen bir uygulama güncellemesi).
+Planlanan kullanım senaryosunu gerçekleştirmek için, yukarıda açıklanan veri toplama rutinine ek olarak, belirli aralıklarla SteamDB'ye hangi verilerin gönderilmesi gerektiğini belirlemekle sorumlu bir gönderim rutini başlatılır. Bu rutin, ASF başlatıldığından itibaren en fazla `1` saat içinde çalışacak ve her `24` saatte bir kendini tekrar edecektir. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin collects will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
 
 Eklenti, `config/SteamTokenDumper.cache` konumunda kaydedilen kalıcı bir önbellek veritabanı kullanır. Bu dosya, ASF için `config/ASF.db` dosyasına benzer bir amaç taşır. Dosya, toplanan ve gönderilen verileri kaydetmek ve farklı ASF çalıştırmaları arasında yapılması gereken iş miktarını en aza indirmek için kullanılır. Dosyanın kaldırılması, sürecin sıfırdan başlamasına neden olur ve bu, mümkünse kaçınılmalıdır.
 
 ---
 
 ## Veri
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** applies to the data that was submitted. ASF has no way to undo the submission or otherwise influence it once SteamDB server registers it, so for any concerns in regards to storage and processing you should reach to SteamDB directly.
 
 ASF, istekte bulunan katkıda bulunan `steamID`'yi içerir. Bu `SteamOwnerID` olarak belirlediğiniz veya belirlemediyseniz, en fazla lisansa sahip botun Steam ID'sidir. İlan edilen katkıda bulunan, sürekli yardım için SteamDB'den ek avantajlar alabilir (örneğin, web sitesinde bağışçı rütbesi), ancak bu tamamen SteamDB'nin takdirine bağlıdır.
 

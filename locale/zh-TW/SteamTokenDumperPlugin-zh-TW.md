@@ -22,13 +22,15 @@ ASF在釋出時即附隨&#8203;`SteamTokenDumperPlugin`&#8203;外掛程式，但
 
 啟用後，本外掛程式將會收集您在ASF中執行的Bot有權存取的組合包權杖、應用程式權杖及Depot金鑰。資料收集模組包含被動與主動常式，它們應盡可能減少資料收集所造成的額外負擔。
 
-為了完成預期的使用場景，除了上述的資料收集常式以外，提交常式負責確定哪些資料需要定期提交至SteamDB。這個常式將在您啟動ASF最多&#8203;`1`&#8203;個小時後啟動，之後每&#8203;`24`&#8203;小時重複一次。本外掛程式會盡量減少需要傳送的資料量，因此某些外掛程式收集到的資訊會被認為是無用提交而被略過（例如應用程式更新但並未更改存取權杖）。
+為了完成預期的使用場景，除了上述的資料收集常式以外，提交常式負責確定哪些資料需要定期提交至SteamDB。這個常式將在您啟動ASF最多&#8203;`1`&#8203;個小時後啟動，之後每&#8203;`24`&#8203;小時重複一次。 The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin collects will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
 
 本外掛程式使用了儲存於&#8203;`config/SteamTokenDumper.cache`&#8203;的持續快取資料庫，其用途類似於ASF的&#8203;`config/ASF.db`&#8203;。這個檔案用於記錄收集到及要提交的資料，並盡可能減少下次ASF執行時必須完成的工作量。刪除此檔案會使程序從頭開始，如果可以，應避免這種情形。
 
 ---
 
 ## 資料
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** applies to the data that was submitted. ASF has no way to undo the submission or otherwise influence it once SteamDB server registers it, so for any concerns in regards to storage and processing you should reach to SteamDB directly.
 
 ASF會在請求中包含貢獻者的&#8203;`steamID`&#8203;，即您在ASF中設定的&#8203;`SteamOwnerID`&#8203;。若您並未設定它，則會選擇擁有最多許可的Bot的Steam ID。被宣告的貢獻者可能會因持續貢獻而從SteamDB獲得一些額外的好處（例如網站上的貢獻排名），但這完全是由SteamDB所決定。
 

@@ -22,13 +22,15 @@ Tokom pokretanja vašeg ASF programa, dodatak će vam kazati da li je pravilno o
 
 Nakon omogućavanja, dodatak će koristiti botove koje su pokrenuti u ASF-u za prikupljanje podataka u formi paket tokena, aplikacionih tokena i depot ključeva kojima vaš bot ima pristup. Modul za prikupljanje podataka sadrži pasivnu i aktivnu rutinu koja bi trebala da smanji dodatne smetnje izazvane prikupljanjem podataka.
 
-Da bi se ispunila planirana funkcionalnost, u sklopu sa prikupljanjem podataka objašnjenih iznad, rutina slanja određuje koji podaci nedostaju na SteamDB-u i šalje ih periodično. Ova rutina će se upaliti najkasnije `1` sat nakoš što upalite ASF, i ponavljaće se svakih `24` sata. Ovaj dodatak radi što najbolje može da bi odredio količinu podataka koju treba poslati, pa je zbog toga moguće da neke prikupljene podatke, koje dodatak prikupi, označi nepotrebnim, i zbog toga ih ne pošalje (kao što je ažuriranje aplikacija koje ne mijenja pristupni token).
+Da bi se ispunila planirana funkcionalnost, u sklopu sa prikupljanjem podataka objašnjenih iznad, rutina slanja određuje koji podaci nedostaju na SteamDB-u i šalje ih periodično. Ova rutina će se upaliti najkasnije `1` sat nakoš što upalite ASF, i ponavljaće se svakih `24` sata. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin collects will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
 
 Dodatak koristi trajnu keš bazu podataka koja se nalazi u `config/SteamTokenDumper.cache` lokaciji, koja služi sličnu funkciju kao `config/ASF.db` ASF-u. Fajl se koristi radi bilježenja prikupljenih podataka i poslatih podataka da bi smanjila količinu posla koji treba da uradi tokom raznim ASF pokretanja. Brisanje ovog fajla daje posledicu da se od ponovo napravi u sledećem pokretanju, a to treba izbjegavati, ako je moguće.
 
 ---
 
 ## Podaci
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** applies to the data that was submitted. ASF has no way to undo the submission or otherwise influence it once SteamDB server registers it, so for any concerns in regards to storage and processing you should reach to SteamDB directly.
 
 ASF uključuje `steamID` doprinosioca tokom slanja, koji je određen kao `SteamOwnerID` koji ste postavili u ASF, a ako niste koristiće se Steam ID bota koji sadrži najviše licenci. Navedeni dopinosioc će možda dobiti neke dodatne koristi od strane SteamDB-a za kontinuiranu pomoć (npr. donator rank na njihovom sajtu), ali to zavisi od strane SteamDB kompletno.
 

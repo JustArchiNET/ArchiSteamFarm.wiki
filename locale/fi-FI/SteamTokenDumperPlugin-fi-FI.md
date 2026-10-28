@@ -30,6 +30,8 @@ Liitännäinen käyttää pysyvää välimuistitietokantaa, joka on tallennettu 
 
 ## Tiedot
 
+SteamDB:n **[tietosuojakäytäntö](https://steamdb.info/privacy)** koskee lähetettyjä tietoja. ASF:llä ei ole mitään keinoa peruuttaa lähetystä tai muutoin vaikuttaa siihen, kun SteamDB-palvelin rekisteröi sen, niin kaikki huolet liittyvät varastointi ja käsittely sinun pitäisi tavoittaa SteamDB suoraan.
+
 ASF sisältää tietolähteen `steamID` pyynnössä, joka on määritetty `SteamOwnerID` jonka asetit ASF:ään, tai jos et ole tehnyt, botin Steam-tunnus, joka omistaa useimmat lisenssit. Ilmoitettu rahoittaja saattaa saada SteamDB:ltä joitakin lisäetuja jatkuvaan apuun (e. . lahjoittaja listalla verkkosivuilla), mutta se on täysin SteamDB:n harkinnan mukaista.
 
 Joka tapauksessa SteamDB henkilökunta haluaisi kiittää sinua etukäteen avustasi. Toimitettujen tietojen avulla SteamDB voi käyttää erityisesti seuratakseen paketteja koskevia tietoja, sovellukset ja varikot, jotka eivät enää olisi mahdollisia ilman apuasi.

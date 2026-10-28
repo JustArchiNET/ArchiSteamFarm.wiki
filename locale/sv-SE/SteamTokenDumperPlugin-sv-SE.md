@@ -22,13 +22,15 @@ Vid lanseringen av ASF-programmet, plugin kommer att låta dig veta om det var a
 
 Vid aktivering, plugin kommer att använda robotar som du kör i ASF för datainsamling i form av pakettokens, app tokens och depånycklar som dina robotar har tillgång till. Modulen för datainsamling innehåller passiva och aktiva rutiner som ska minimera den extra overhead som orsakas av insamling av data.
 
-För att uppfylla det planerade användningsfallet, förutom datainsamling rutin som förklaras ovan, inlämning rutin initieras som ansvarig för att bestämma vilka data som måste lämnas till SteamDB på periodisk basis. Denna rutin kommer att skjuta i upp till `1` timme sedan din ASF startar, och kommer att upprepa sig varje `24` timmar. Pluginen kommer att göra sitt bästa för att minimera mängden data som måste skickas, därför är det möjligt att vissa uppgifter som insticksprogrammet kommer att samla in kommer att bestämmas som värdelös att lämna in, och hoppade därför över (till exempel appuppdatering som inte ändrar åtkomsttoken).
+För att uppfylla det planerade användningsfallet, förutom datainsamling rutin som förklaras ovan, inlämning rutin initieras som ansvarig för att bestämma vilka data som måste lämnas till SteamDB på periodisk basis. Denna rutin kommer att skjuta i upp till `1` timme sedan din ASF startar, och kommer att upprepa sig varje `24` timmar. Pluginen kommer att göra sitt bästa för att minimera mängden data som måste skickas, därför är det möjligt att vissa data som insticksprogrammet samlar in kommer att fastställas som värdelös att lämna in, och hoppade därför över (till exempel appuppdatering som inte ändrar åtkomsttoken).
 
 Pluginen använder en ihållande cache-databas sparad i `config/SteamTokenDumper.cache` plats, som tjänar ett liknande syfte till `config/ASF.db` för ASF. Filen används för att registrera insamlade och inlämnade data och minimera den mängd arbete som måste göras över olika ASF-körningar. Att ta bort filen gör att processen startas om från grunden, vilket bör undvikas om möjligt.
 
 ---
 
 ## Data
+
+SteamDB's **[integritetspolicy](https://steamdb.info/privacy)** gäller för de data som lämnades in. ASF har inget sätt att ångra inlämningen eller på annat sätt påverka det när SteamDB-servern registrerar det, så för eventuella problem med lagring och bearbetning bör du nå SteamDB direkt.
 
 ASF inkluderar bidragsgivaren `steamID` i begäran, som bestäms som `SteamOwnerID` som du anger i ASF, eller om du inte gjorde det, Steam-ID för boten som äger flest licenser. Den aviserade bidragsgivaren kan få ytterligare förmåner från SteamDB för kontinuerlig hjälp (e. . donator rankas på webbplatsen), men det är helt upp till SteamDB's diskretion.
 

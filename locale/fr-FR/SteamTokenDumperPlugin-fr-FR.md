@@ -22,13 +22,15 @@ Lors du lancement du programme ASF, le plugin vous informera s'il a été activ�
 
 Lors de l'activation, le plugin utilisera les bots que vous exécutez dans ASF pour la collecte de données sous forme de jetons de paquet, jetons d'application et clés de dépôt auxquels vos bots ont accès. Le module de collecte de données comprend des routines passives et actives qui sont censées minimiser les frais supplémentaires occasionnés par la collecte de données.
 
-Afin de remplir le cas d'utilisation prévu, en plus de la routine de collecte de données expliquée ci-dessus, la routine de soumission est initialisée comme étant responsable de déterminer quelles données doivent être soumises à SteamDB sur une base périodique. Cette routine va déclencher jusqu'à `1` heure depuis le démarrage de votre ASF, et se répétera toutes les `24` heures. Le plugin fera de son mieux pour minimiser la quantité de données à envoyer, donc il est possible que certaines données que le plugin va collecter soient déterminées comme inutiles à soumettre, et donc ignoré (par exemple mise à jour de l'application qui ne modifie pas le jeton d'accès).
+Afin de remplir le cas d'utilisation prévu, en plus de la routine de collecte de données expliquée ci-dessus, la routine de soumission est initialisée comme étant responsable de déterminer quelles données doivent être soumises à SteamDB sur une base périodique. Cette routine va déclencher jusqu'à `1` heure depuis le démarrage de votre ASF, et se répétera toutes les `24` heures. Le plugin fera de son mieux pour minimiser la quantité de données à envoyer, donc il est possible que certaines données que le plugin collecte soient déterminées comme inutiles à soumettre, et donc ignoré (par exemple mise à jour de l'application qui ne modifie pas le jeton d'accès).
 
 Le plugin utilise une base de données de cache persistante enregistrée dans un emplacement `config/SteamTokenDumper.cache` qui sert un but similaire à `config/ASF.db` pour ASF. Le fichier est utilisé pour enregistrer les données collectées et soumises et minimiser la quantité de travail qui doit être faite sur différentes exécutions ASF. La suppression du fichier provoque le redémarrage du processus à partir de zéro, ce qui devrait être évité si possible.
 
 ---
 
 ## Données
+
+La politique de confidentialité **[de SteamDB](https://steamdb.info/privacy)** s'applique aux données qui ont été envoyées. ASF n'a aucun moyen d'annuler la soumission ou de l'influencer autrement une fois que le serveur SteamDB l'a enregistré, donc pour toute préoccupation concernant le stockage et le traitement, vous devriez atteindre directement SteamDB.
 
 ASF inclut le contributeur `steamID` dans la requête, qui est déterminé comme `SteamOwnerID` que vous avez défini dans ASF, ou au cas où vous ne l'auriez pas fait, l'ID Steam du bot qui possède le plus de licences. Le contributeur annoncé pourrait recevoir quelques avantages supplémentaires de la part de SteamDB pour une aide continue (e. . rang de donateur sur le site Web), mais cela dépend entièrement de la discrétion de SteamDB.
 

@@ -22,13 +22,15 @@ Po uruchomieniu programu ASF wtyczka poinformuje Cię, czy została włączona z
 
 Po włączeniu wtyczka użyje botów, które używasz w ASF do gromadzenia danych w formie tokenów pakietów, tokeny aplikacji i klucze depotów, do których mają dostęp. Moduł gromadzenia danych obejmuje pasywne i aktywne rutyny, które mają minimalizować dodatkowe koszty ogólne spowodowane gromadzeniem danych.
 
-W celu spełnienia planowanego przypadku użycia oprócz opisanej powyżej rutynowej procedury gromadzenia danych, rutynowe przedłożenie jest inicjalizowane jako odpowiedzialne za określanie, jakie dane muszą być przesyłane do SteamDB okresowo. Ta rutynowa wystrzeli do `1` godziny od rozpoczęcia ASF i będzie powtarzać się co `24` godziny. Wtyczka zrobi wszystko, co w jej mocy, aby zminimalizować ilość danych, które muszą być wysłane, dlatego istnieje możliwość, że niektóre dane, które zechce zebrać wtyczka, zostaną określone jako bezużyteczne do przesłania, i dlatego pominięto (na przykład aktualizację aplikacji, która nie zmienia tokenu dostępu).
+W celu spełnienia planowanego przypadku użycia oprócz opisanej powyżej rutynowej procedury gromadzenia danych, rutynowe przedłożenie jest inicjalizowane jako odpowiedzialne za określanie, jakie dane muszą być przesyłane do SteamDB okresowo. Ta rutynowa wystrzeli do `1` godziny od rozpoczęcia ASF i będzie powtarzać się co `24` godziny. Wtyczka zrobi wszystko, co w jej mocy, aby zminimalizować ilość danych, które muszą być wysłane, dlatego istnieje możliwość, że niektóre dane zbierane przez wtyczkę zostaną określone jako bezużyteczne do przesłania, i dlatego pominięto (na przykład aktualizację aplikacji, która nie zmienia tokenu dostępu).
 
 Wtyczka używa trwałej bazy pamięci podręcznej zapisanej w `config/SteamTokenDumper.cache` lokalizacji, która służy podobnemu celowi jak `config/ASF.db` dla ASF. Plik jest używany do zapisywania zgromadzonych i przesłanych danych oraz minimalizowania pracy, którą należy wykonać w różnych operacjach ASF. Usunięcie pliku powoduje ponowne uruchomienie procesu od zera, czego w miarę możliwości należy uniknąć.
 
 ---
 
 ## Dane
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** applies to the data that was submitted. ASF nie może cofnąć zgłoszenia lub w inny sposób wpłynąć na niego po zarejestrowaniu serwera SteamDB, więc w przypadku jakichkolwiek obaw dotyczących przechowywania i przetwarzania należy dotrzeć bezpośrednio do SteamDB.
 
 ASF zawiera współtwórcę `steamID` we wniosku, który jest określony jako `SteamOwnerID` ustawiony w ASF, lub w przypadku braku identyfikatora Steam bota, który posiada najwięcej licencji. Zapowiedziany współtwórca może otrzymać dodatkowe umiejętności od SteamDB dla ciągłej pomocy (e. . ranga darczyńcy na stronie internetowej), ale to całkowicie zależy od decyzji SteamDB.
 

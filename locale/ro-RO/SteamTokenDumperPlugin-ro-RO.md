@@ -22,13 +22,15 @@ La lansarea programului ASF, plugin-ul vă va anunța dacă a fost activat cu su
 
 După activare, plugin-ul va utiliza roboții pe care îi rulați în ASF pentru colectarea de date sub formă de token-uri, token-urile aplicației și cheile de depozit la care roboții tăi au acces. Modulul de colectare a datelor include rutine pasive și active care ar trebui să minimizeze cheltuielile suplimentare cauzate de colectarea datelor.
 
-Pentru a îndeplini criteriile de utilizare prevăzute, pe lângă rutina de colectare a datelor explicată mai sus, rutina de transmitere este inițializată ca fiind responsabilă pentru determinarea datelor care trebuie prezentate periodic la SteamDB. Această rutină se va activa până la `1` oră de la începutul ASF și se va repeta la fiecare `24` ore. Plugin-ul va face tot posibilul pentru a minimiza cantitatea de date care trebuie trimisă, prin urmare este posibil ca unele date pe care plugin-ul le va colecta să fie determinate ca inutile de trimis, și, prin urmare, omis (de exemplu actualizare a aplicației care nu modifică token-ul de acces).
+Pentru a îndeplini criteriile de utilizare prevăzute, pe lângă rutina de colectare a datelor explicată mai sus, rutina de transmitere este inițializată ca fiind responsabilă pentru determinarea datelor care trebuie prezentate periodic la SteamDB. Această rutină se va activa până la `1` oră de la începutul ASF și se va repeta la fiecare `24` ore. Plugin-ul va face tot posibilul pentru a minimiza cantitatea de date care trebuie trimisă, prin urmare este posibil ca unele date pe care plugin-ul le colectează să fie determinate ca inutil de trimis, și, prin urmare, omis (de exemplu actualizare a aplicației care nu modifică token-ul de acces).
 
 Plugin-ul folosește o bază de date persistentă salvată în locația `config/SteamTokenDumper.cache` , care servește un scop similar cu `config/ASF.db` pentru ASF. Fișierul este utilizat pentru a înregistra datele colectate și trimise și pentru a reduce la minimum volumul de muncă care trebuie să fie efectuată pentru diferite rulări ASF. Eliminarea fișierului face ca procesul să fie repornit de la zero, ceea ce ar trebui evitat dacă este posibil.
 
 ---
 
 ## Date
+
+Politica de confidențialitate SteamDB **[](https://steamdb.info/privacy)** se aplică datelor care au fost transmise. ASF nu are nicio modalitate de a anula depunerea sau de a o influența altfel odată ce serverul SteamDB o înregistrează, astfel încât în ceea ce privește păstrarea și procesarea, ar trebui să ajungeți direct la SteamDB.
 
 ASF include contributorul `steamID` în cerere, care este determinat ca `SteamOwnerID` pe care l-ați setat în ASF, sau în cazul în care nu ați făcut, ID-ul de Steam al bot-ului care deține cele mai multe licențe. Colaboratorul anunțat ar putea primi câteva avantaje suplimentare de la SteamDB pentru ajutor continuu (e. . se clasează pe site-ul web), dar acest lucru depinde în totalitate de puterea de apreciere a SteamDB.
 

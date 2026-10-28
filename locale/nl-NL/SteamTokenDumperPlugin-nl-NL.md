@@ -22,13 +22,15 @@ Bij het opstarten van het ASF-programma zal de plugin je laten weten of het succ
 
 Na het inschakelen zal de plugin de bots gebruiken die je in ASF gebruikt voor het verzamelen van gegevens in de vorm van package tokens, App tokens en depot keys waar je bots toegang toe hebben. De dataverzamelingsmodule omvat passieve en actieve routines die geacht worden de extra overhead veroorzaakt door het verzamelen van gegevens te minimaliseren.
 
-Om te voldoen aan de geplande gebruikskiste, bovenop bovenstaande routine voor het verzamelen van gegevens, indieningroutine wordt geïnitialiseerd als verantwoordelijk voor het bepalen van de gegevens die periodiek naar SteamDB moeten worden verzonden. Deze routine vuurt tot `1` uur sinds je ASF start, en zal zichzelf elke `24` uur herhalen. De plugin zal zijn best doen om het aantal gegevens dat verzonden moet worden te minimaliseren, Het is dus mogelijk dat sommige gegevens die de plugin zal verzamelen zullen worden bepaald als nutteloos om te verzenden, en daarom overgeslagen (bijvoorbeeld app update, die de toegangstoken niet verandert).
+Om te voldoen aan de geplande gebruikskiste, bovenop bovenstaande routine voor het verzamelen van gegevens, indieningroutine wordt geïnitialiseerd als verantwoordelijk voor het bepalen van de gegevens die periodiek naar SteamDB moeten worden verzonden. Deze routine vuurt tot `1` uur sinds je ASF start, en zal zichzelf elke `24` uur herhalen. De plugin zal zijn best doen om het aantal gegevens dat verzonden moet worden te minimaliseren, Het is dus mogelijk dat sommige gegevens die de plugin verzamelt worden bepaald als nutteloos om te verzenden, en daarom overgeslagen (bijvoorbeeld app update, die de toegangstoken niet verandert).
 
 De plugin gebruikt een persistente cache database opgeslagen in `config/SteamTokenDumper.cache` locatie, die vergelijkbaar is met `config/ASF.db` voor ASF. Het bestand wordt gebruikt om de verzamelde en ingediende gegevens te registreren en de hoeveelheid werk die moet worden gedaan met verschillende ASF te minimaliseren. Het verwijderen van het bestand zorgt ervoor dat het proces weer vanaf nul wordt opgestart, wat indien mogelijk moet worden vermeden.
 
 ---
 
 ## Gegevens
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** is van toepassing op de gegevens die zijn ingediend. ASF heeft geen manier om het indienen ongedaan te maken of om het te beïnvloeden zodra de SteamDB server zich registreert, dus voor alle problemen met betrekking tot opslag en verwerking moet je rechtstreeks naar SteamDB bereiken.
 
 ASF bevat de bijdrager `steamID` in het verzoek. welke is bepaald als `SteamOwnerID` dat je in ASF hebt ingesteld of in het geval dat je dit niet hebt gedaan, de Steam ID van de bot die de meeste licenties bezit. De aangekondigde bijdrager kan enkele extra voordelen ontvangen van SteamDB voor continue hulp (bv. . donator staat op de website), maar dat is volledig aan SteamDB's discretie.
 

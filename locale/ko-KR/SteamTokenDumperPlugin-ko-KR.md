@@ -22,13 +22,15 @@ ASF 프로그램이 실행되면, 표준 ASF 로깅 메커니즘을 통해 플�
 
 활성화되면, 이 플러그인은 여러분이 ASF에서 실행 중인 봇들을 활용해 해당 봇들이 접근 가능한 패키지 토큰, 앱 토큰, 디포 키 형태로 데이터를 수집합니다. 데이터 수집 모듈에는 데이터 수집으로 인해 발생하는 추가 부하를 최소화하기 위한 수동(passive) 및 능동(active) 루틴이 포함되어 있습니다.
 
-위에서 설명한 데이터 수집 루틴에 더해, 계획된 사용 사례를 완수하기 위해 주기적으로 어떤 데이터를 SteamDB에 제출해야 하는지 결정하는 역할을 담당하는 제출 루틴도 초기화됩니다. 이 루틴은 ASF 시작 후 최대 `1`시간 이내에 실행되며, 이후 `24`시간마다 반복됩니다. 이 플러그인은 전송해야 할 데이터의 양을 최소화하기 위해 최선을 다합니다. 따라서 일부 수집된 데이터가 제출할 필요가 없는 것으로 판단되어 건너뛰어질 수 있습니다(예: 접근 토큰을 변경하지 않는 앱 업데이트).
+위에서 설명한 데이터 수집 루틴에 더해, 계획된 사용 사례를 완수하기 위해 주기적으로 어떤 데이터를 SteamDB에 제출해야 하는지 결정하는 역할을 담당하는 제출 루틴도 초기화됩니다. 이 루틴은 ASF 시작 후 최대 `1`시간 이내에 실행되며, 이후 `24`시간마다 반복됩니다. The plugin will do its best to minimize the amount of data that needs to be sent, therefore it's possible that some data which the plugin collects will be determined as useless to submit, and therefore skipped (for example app update which doesn't change the access token).
 
 이 플러그인은 `config/SteamTokenDumper.cache` 위치에 저장되는 영속적인 캐시 데이터베이스를 사용하며, 이는 ASF에서 `config/ASF.db`가 하는 것과 유사한 역할을 합니다. 이 파일은 수집 및 제출된 데이터를 기록하고, 서로 다른 ASF 실행 간에 수행해야 할 작업량을 최소화하기 위해 사용됩니다. 이 파일을 삭제하면 프로세스가 처음부터 다시 시작되므로, 가능하다면 삭제를 피하는 것이 좋습니다.
 
 ---
 
 ## 데이터
+
+SteamDB's **[privacy policy](https://steamdb.info/privacy)** applies to the data that was submitted. ASF has no way to undo the submission or otherwise influence it once SteamDB server registers it, so for any concerns in regards to storage and processing you should reach to SteamDB directly.
 
 ASF는 요청에 기여자(contributor)의 `steamID`를 포함시키며, 이는 여러분이 ASF에서 설정한 `SteamOwnerID` 값이나, 설정하지 않았다면 가장 많은 라이선스를 보유한 봇의 Steam ID로 결정됩니다. 등록된 기여자는 지속적인 도움에 대한 보상으로 SteamDB로부터 추가 혜택(예: 웹사이트 후원자 등급)을 받을 수도 있지만, 이는 전적으로 SteamDB의 재량에 달려 있습니다.
 

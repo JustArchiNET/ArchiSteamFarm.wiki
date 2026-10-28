@@ -22,13 +22,15 @@ Při spuštění ASF programu vám plugin dá vědět, zda byl úspěšně povol
 
 Po zapnutí bude plugin používat boty, které používáte v ASF pro sběr dat ve formě tokenů balíčků, tokeny aplikací a depot klíče, k nimž mají vaši boti přístup. Modul Shromažďování dat obsahuje pasivní a aktivní rutiny, které mají minimalizovat dodatečné režijní náklady způsobené shromažďováním dat.
 
-Aby byl splněn plánovaný případ použití, kromě toho, že se shromažďují rutinní údaje vysvětlené výše, je inicializována rutina zodpovědná za určení toho, jaká data je třeba pravidelně zasílat SteamDB. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. Plugin udělá vše pro minimalizaci množství dat, která je třeba odeslat, je proto možné, že některé údaje, které bude plugin shromažďovat, budou určeny jako zbytečné k odeslání, a proto přeskočeno (například aktualizace aplikace, která nemění přístupový token).
+Aby byl splněn plánovaný případ použití, kromě toho, že se shromažďují rutinní údaje vysvětlené výše, je inicializována rutina zodpovědná za určení toho, jaká data je třeba pravidelně zasílat SteamDB. This routine will fire in up to `1` hour since your ASF start, and will repeat itself every `24` hours. Plugin udělá vše pro minimalizaci množství dat, která je třeba odeslat, je proto možné, že některé údaje, které plugin shromažďuje, budou určeny jako zbytečné k odeslání, a proto přeskočeno (například aktualizace aplikace, která nemění přístupový token).
 
 Plugin používá trvalou databázi cache uloženou v `config/SteamTokenDumper.cache` , která slouží k podobnému účelu jako `config/ASF.db` pro ASF. Soubor se používá k zaznamenávání shromážděných a odeslaných dat a minimalizaci množství práce, kterou je třeba vykonat v rámci různých běhů aplikace ASF. Odstranění souboru způsobí, že se proces restartuje od nuly, což by se mělo pokud možno vyhnout.
 
 ---
 
 ## Údaje
+
+Zásady ochrany osobních údajů **[SteamDB](https://steamdb.info/privacy)** se vztahují na data, která byla odeslána. ASF nemá žádný způsob, jak zrušit submit nebo jej jinak ovlivnit, jakmile ho server SteamDB registruje, tak v případě jakýchkoli obav týkajících se skladování a zpracování byste se měli obrátit přímo na SteamDB.
 
 ASF zahrnuje do žádosti přispěvatele `steamID` , která je určena jako `SteamOwnerID` , kterou jste nastavili v ASF, nebo v případě, že jste neudělali, Steam ID bota, který vlastní nejvíce licencí. Oznámený přispěvatel by mohl obdržet další výhody od SteamDB pro trvalou pomoc (např. . darovací hodnost na webových stránkách), ale to je zcela podle uvážení SteamDB.
 
