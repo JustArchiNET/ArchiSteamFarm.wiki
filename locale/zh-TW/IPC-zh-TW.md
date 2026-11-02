@@ -106,7 +106,7 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 }
 ```
 
-`Endpoints`&#8203;：這是端點的集合，每個端點都有自己的唯一名稱（像是&#8203;`example-http4`&#8203;）與&#8203;`Protocol://Host:Port`&#8203;指定監聽地址的&#8203;`Url`&#8203;屬性。預設情形下，ASF監聽IPv4與IPv6的HTTP位址，但如果需要，我們加入了HTTP範例以供您使用。 You should declare only those endpoints that you need, we've included several example ones above so you can edit them easier.
+`Endpoints`&#8203;：這是端點的集合，每個端點都有自己的唯一名稱（像是&#8203;`example-http4`&#8203;）與&#8203;`Protocol://Host:Port`&#8203;指定監聽地址的&#8203;`Url`&#8203;屬性。預設情形下，ASF監聽IPv4與IPv6的HTTP位址，但如果需要，我們加入了HTTP範例以供您使用。您只需要宣告實際會用到的端點即可；上方已附上數個範例，方便您直接修改。
 
 `Host`&#8203;接受&#8203;`localhost`&#8203;、監聽介面的固定IP位址（IPv4/IPv6），或將ASF的HTTP伺服器綁定至所有可用介面的&#8203;`*`&#8203;值。使用其他值，像是&#8203;`mydomain.com`&#8203;或&#8203;`192.168.0.*`&#8203;的作用與&#8203;`*`&#8203;相同，沒有實現IP篩選，因此當您使用允許遠端存取的&#8203;`Host`&#8203;值時應格外小心。這樣將會允許其他設備存取ASF的IPC介面，並可能會帶來安全風險。在這種情形下，我們強烈建議您&#8203;**至少**&#8203;使用&#8203;`IPCPassword`&#8203;（最好也使用您自己的防火牆）。
 
@@ -160,9 +160,9 @@ ASF-ui是一個社群專案，旨在為最終使用者建立使用者友善的�
 
 ---
 
-### Using unix socket instead of TCP
+### 使用 Unix socket 取代 TCP
 
-Unix sockets are supported on non-windows platforms. The below will work out of the box if you're using our **[systemd service](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)** under `asf` user. Otherwise, adapt the path to your requirements.
+Unix socket 僅在非 Windows 平台上受支援。若您使用我們的 **[systemd 服務](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#systemd-service-for-linux)**，並以 `asf` 使用者執行，下方設定即可直接運作。否則請依您的需求調整路徑。
 
 ```json
 {
@@ -176,9 +176,9 @@ Unix sockets are supported on non-windows platforms. The below will work out of 
 }
 ```
 
-ASF has custom logic that will automatically `chmod` the unix socket to `0666` upon creation. If by any chance this is unwanted, we recommend to modify permission of the socket's underlying folder instead, e.g. by using `RuntimeDirectoryMode=0700` in **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** under `[Service]`.
+ASF 具有自訂邏輯，會在建立 Unix socket 時自動將其 `chmod` 為 `0666`。若您不希望如此，建議改調整 socket 所在資料夾的權限，例如使用 `RuntimeDirectoryMode=0700`，在 **[systemd 覆寫](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** 的 `[Service]` 中設定。
 
-Unix sockets can be used as an alternative to standard TCP sockets in selected software that supports this type of communication, e.g. as upstream server for various **[reverse proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mechanisms.
+在支援此類通訊的軟體中，Unix socket 可作為標準 TCP socket 的替代方案，例如作為各種 **[反向代理](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** 機制的上游伺服器。
 
 ---
 
@@ -233,7 +233,7 @@ Unix sockets can be used as an alternative to standard TCP sockets in selected s
 
 **可以**&#8203;，我們的IPC與這類方法完全相容，因此如果您願意，您也可以在自己的工具前自由代管它，以獲得額外的安全性與相容性。在一般情形下，ASF的Kestrel HTTP伺服器非常安全，即使直接連線至網際網路也沒有什麼風險，但將其部署在例如Apache或Nginx的反向代理後面，能夠提供一些其他方式無法達成的功能，例如使用&#8203;**[HTTP基本認證](https://zh.wikipedia.org/zh-tw/HTTP基本认证)**&#8203;來保護ASF的介面。
 
-下列是Nginx的設定範例。 We've included full, complete, yet minimalistic definition. 若您需要進一步說明，請參閱&#8203;**[Nginx文件](https://nginx.org/en/docs)**&#8203;。
+下列是Nginx的設定範例。我們已附上完整、齊備且精簡的定義。若您需要進一步說明，請參閱&#8203;**[Nginx文件](https://nginx.org/en/docs)**&#8203;。
 
 ```nginx
 map $http_upgrade $connection_upgrade {

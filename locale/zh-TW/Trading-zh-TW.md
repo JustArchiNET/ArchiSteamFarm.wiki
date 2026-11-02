@@ -6,9 +6,9 @@ ASF支援Steam的非互動式（離線）交易。您可以直接接收（接受
 
 ## 邏輯
 
-首先，可以透過使用&#8203;`BotBehaviour`&#8203;中的&#8203;`DisableIncomingTradesParsing`&#8203;旗標，來停用&#8203;**所有**&#8203;接收到的交易提案。 Using that, as the name implies, will disable all functionality related to incoming trades parsing, which includes below default logic, as well as all extra features available which depend on reacting to the incoming trade offer. 因為預設已為非侵入性設定，您應僅在ASF不對接收到的交易提案做出任何反應時，才考慮使用本選項。
+首先，可以透過使用&#8203;`BotBehaviour`&#8203;中的&#8203;`DisableIncomingTradesParsing`&#8203;旗標，來停用&#8203;**所有**&#8203;接收到的交易提案。顧名思義，啟用該選項會停用所有與剖析傳入交易相關的功能，包含下方預設邏輯，以及所有依賴回應傳入交易提案的額外功能。因為預設已為非侵入性設定，您應僅在ASF不對接收到的交易提案做出任何反應時，才考慮使用本選項。
 
-The below explains logic when incoming trade offers parsing is enabled, which is the default option.
+下方說明在啟用傳入交易提案剖析時的邏輯，此為預設選項。
 
 ASF始終會接受來自具有&#8203;`Master`&#8203;（或更高）存取權限的使用者發送的所有交易提案，無論交易物品為何。這不只可以輕鬆收集Bot實例掛出的Steam交換卡片，還能簡單管理Bot存放在物品庫中的Steam物品⸺包含來自其他遊戲（例如CS:GO）的物品。
 

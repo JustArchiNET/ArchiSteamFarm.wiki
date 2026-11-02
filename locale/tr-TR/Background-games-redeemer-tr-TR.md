@@ -30,7 +30,7 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-Hangi biçime bağlı kalmaya karar vermiş olursanız olun, ASF, bot başlangıcında veya daha sonra yürütme sırasında `keys` dosyanızı içe aktarır. Dosyanız başarıyla çözümlendikten ve olası geçersiz girişler atlandıktan sonra, doğru şekilde algılanan tüm oyunlar arka plan sırasına eklenecek ve `BotName.keys` dosyası `config` dizininden kaldırılacaktır. If any invalid lines are found, they'll be written into `BotName.keys.invalid` file, in case you'd like to correct them and import again.
+Hangi biçime bağlı kalmaya karar vermiş olursanız olun, ASF, bot başlangıcında veya daha sonra yürütme sırasında `keys` dosyanızı içe aktarır. Dosyanız başarıyla çözümlendikten ve olası geçersiz girişler atlandıktan sonra, doğru şekilde algılanan tüm oyunlar arka plan sırasına eklenecek ve `BotName.keys` dosyası `config` dizininden kaldırılacaktır. Geçersiz satırlar bulunursa, bunları düzeltip yeniden içe aktarmak isterseniz diye `BotName.keys.invalid` dosyasına kaydedilecektir.
 
 ### IPC
 

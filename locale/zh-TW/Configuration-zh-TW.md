@@ -228,7 +228,7 @@ ASF包含兩個預設的黑名單：&#8203;`SalesBlacklist`&#8203;硬編碼於AS
 
 雖然我們建議您使用GitHub，因為它提供了每月續訂及一次性的階級，並能完全自動化使您享有立即解鎖權限的功能，我們&#8203;**也**&#8203;支援所有其他可供使用的&#8203;**[贊助管道](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**&#8203;。閱讀&#8203;**[這則貼文](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)**&#8203;來了解如何透過其他方式贊助，並手動獲得相應時長的授權。
 
-Regardless of the method used, if you're ASF sponsor, you can obtain your license **[here](https://asf.justarchi.net/User)**. 您會需要以GitHub登入來確認您的身分，我們只會請求您的公開唯讀資訊，也就是您的使用者名稱。 `LicenseID`&#8203;由32個十六進制字元組成，例如&#8203;`f6a0529813f74d119982eb4fe43a9a24`&#8203;。
+無論使用何種方法，若您是 ASF 贊助者，可在 **[此處](https://asf.justarchi.net/User)** 取得授權。您會需要以GitHub登入來確認您的身分，我們只會請求您的公開唯讀資訊，也就是您的使用者名稱。 `LicenseID`&#8203;由32個十六進制字元組成，例如&#8203;`f6a0529813f74d119982eb4fe43a9a24`&#8203;。
 
 **請確保您沒有與其他人共用您的&#8203;`LicenseID`**&#8203;。因為它是給個人使用的，如果洩漏出去就有可能被撤銷。如果不幸您意外洩漏了授權碼，您可以在相同地方生成一個新的。
 
@@ -939,7 +939,7 @@ ASF的預設設定是依據最常見的Bot用法，即只交易擴充包及交�
 | --- | ------------------ | ---------------- |
 | `0` | VGUI               | 預設的Steam用戶端模式    |
 | `1` | Tenfoot            | Big Picture 模式   |
-| `2` | Mobile（行動裝置）       | Steam 行動裝置應用程式   |
+| `2` | Mobile（行動裝置）       | Steam 行動應用程式     |
 | `3` | Web（網頁）            | 網頁瀏覽器連線階段        |
 | `5` | MobileChat（行動裝置聊天） | Steam 行動裝置聊天應用程式 |
 

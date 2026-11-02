@@ -68,19 +68,19 @@ scrape_configs:
 
 ---
 
-## Prometheus, Grafana dashboard and metrics escaping scheme
+## Prometheus、Grafana 儀表板與指標跳脫機制
 
-ASF supports various metrics escaping schemes since `V6.3.8.4`, with unified, complete solution starting from `V6.3.9.4` (as part of **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**).
+ASF 自 `V6.3.8.4` 起支援多種指標跳脫機制，並自 `V6.3.9.4` 起提供統一且完整的解決方案（見 **[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)**）。
 
-This unfortunately causes a slight issue in regards to our Grafana dashboard, since for that to work you need precise metric names as parsed by Prometheus, and that software behaves in two different ways by default depending on whether you use `V2.x` or `V3.x` version of it. See **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** for more info.
+這會對我們的 Grafana 儀表板造成一點問題，因為儀表板需要 Prometheus 解析後的精確指標名稱，而該軟體在 `V2.x` 與 `V3.x` 版本上的預設行為並不相同。詳情請參閱 **[UTF-8 Prometheus 文件](https://prometheus.io/docs/guides/utf8)**。
 
-While waiting for Prometheus `V3.x` to get widely adopted (with debian stable as current guideline), we recommend legacy approach, that is:
+在等待 Prometheus `V3.x` 廣泛採用之前（目前以 Debian stable 為準），我們建議使用舊有做法，也就是：
 
-- Our Grafana dashboard comes with underscore names by default, that are recognized by Prometheus `V2.x`
-- Use `metric_name_escaping_scheme: underscores` as part of ASF scrape config (as in example above), if using Prometheus `V3.x`
+- 我們的 Grafana 儀表板預設使用底線命名，可被 Prometheus `V2.x` 辨識
+- 若使用 Prometheus `V3.x`，請在 ASF scrape 設定中加入 `metric_name_escaping_scheme: underscores`（如上例）
 
-This is because, while Prometheus `V3.x` can be easily configured to use the legacy approach, Prometheus `V2.x` has no such job-specific option to force the new one to be used.
+這是因為雖然 Prometheus `V3.x` 可以輕易設定為使用舊有做法，但 Prometheus `V2.x` 並沒有可強制改用新做法的工作層級選項。
 
-In the future, we'll likely refactor our Grafana dashboard to use the new recommended defaults, and the setting will no longer be required. Today doing that would cause issues for older Prometheus users, which is not warranted.
+未來我們很可能會重構 Grafana 儀表板以採用新的建議預設值，屆時就不再需要此設定。若現在就這麼做，會對仍使用舊版 Prometheus 的使用者造成問題，目前並不值得。
 
-Of course, the plugin in ASF itself supports all different formatting options, so you can always pick the one you like and adapt the Grafana dashboard to it yourself - we're just making it easier for you with a simple one-line config change recommendation.
+當然，ASF 本身的外掛支援各種格式選項，您可以自行選擇喜歡的方式並調整 Grafana 儀表板；我們只是用一行設定變更的建議，讓這件事更簡單。

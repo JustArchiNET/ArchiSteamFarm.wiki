@@ -59,17 +59,17 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 ### 聯合驗證器
 
-若您想要在ASF及官方的Steam行動裝置應用程式中使用相同的驗證器，那麼您現在需要執行下列更複雜的步驟：
+若您想要在ASF及官方的Steam行動應用程式中使用相同的驗證器，那麼您現在需要執行下列更複雜的步驟：
 
 5. **忽略**&#8203;您在前一個步驟中所收到的簡訊或電子郵件。
-6. 若您還未安裝Steam行動裝置應用程式，請安裝，然後打開它。前往Steam Guard頁面，並遵循應用程式的指示，建立一個新的驗證器。
+6. 若您還未安裝Steam行動應用程式，請安裝，然後打開它。前往Steam Guard頁面，並遵循應用程式的指示，建立一個新的驗證器。
 7. 在您於行動裝置應用程式中建立驗證器，並確認能夠使用後，回到ASF。現在，我們還沒有完成，需要告知ASF行動裝置應用程式已啟用了我們之前產生的資訊：
- - 等待Steam行動裝置應用程式顯示一個新的雙重驗證代碼，然後使用&#8203;`2fafinalized [Bot] <2FACodeFromApp>`&#8203;指令，並將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱；&#8203;`<2FACodeFromApp>`&#8203;取代成您現在正於Steam行動裝置應用程式中所看到的代碼（與您登入Steam的那個相同，&#8203;**不是**&#8203;您已在啟用時使用過的那個）。如果ASF生成的代碼與您所提供的代碼相同，ASF會認為驗證器已被成功加入，並繼續匯入您新建立的驗證器。
+ - 等待Steam行動應用程式顯示一個新的雙重驗證代碼，然後使用&#8203;`2fafinalized [Bot] <2FACodeFromApp>`&#8203;指令，並將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱；&#8203;`<2FACodeFromApp>`&#8203;取代成您現在正於Steam行動裝置應用程式中所看到的代碼（與您登入Steam的那個相同，&#8203;**不是**&#8203;您已在啟用時使用過的那個）。如果ASF生成的代碼與您所提供的代碼相同，ASF會認為驗證器已被成功加入，並繼續匯入您新建立的驗證器。
  - 我們強烈建議您使用上述方式，來確保您的憑證是有效的。但是，若您不想（或無法）檢查兩者的代碼是否相同，且您也十分清楚您正在做什麼，您可以改用&#8203;`2fafinalizedforce [Bot]`&#8203;指令，並將&#8203;`[Bot]`&#8203;取代成您的Bot的名稱。 ASF將會認為驗證器已被成功加入，並繼續匯入您新建立的驗證器。請注意，在此模式下，ASF無法驗證代碼是否相符，這代表您可能會匯入無效（未啟動）的憑證。
 
 ### 在完成之後
 
-假設一切運作正常，先前生成的&#8203;`<Bot>.maFile.PENDING`&#8203;檔案會被重新命名成&#8203;`<Bot>.maFile.NEW`&#8203;。這代表您的雙重驗證憑證現在是有效且正確的了。我們建議您將該檔案從&#8203;`config`&#8203;資料夾移出，並&#8203;**存放至安全的地方**&#8203;。除此之外，若您決定使用獨立驗證器，我們建議您在偏好的文字編輯器中打開它，並記下&#8203;`revocation_code`&#8203;。顧名思義，這能使您可以在遺失驗證器時把它撤銷。在聯合驗證器的方法中，您應該已在Steam行動裝置應用程式中做了這件事，但若您需要可以再做一次。
+假設一切運作正常，先前生成的&#8203;`<Bot>.maFile.PENDING`&#8203;檔案會被重新命名成&#8203;`<Bot>.maFile.NEW`&#8203;。這代表您的雙重驗證憑證現在是有效且正確的了。我們建議您將該檔案從&#8203;`config`&#8203;資料夾移出，並&#8203;**存放至安全的地方**&#8203;。除此之外，若您決定使用獨立驗證器，我們建議您在偏好的文字編輯器中打開它，並記下&#8203;`revocation_code`&#8203;。顧名思義，這能使您可以在遺失驗證器時把它撤銷。在聯合驗證器的方法中，您應該已在Steam行動應用程式中做了這件事，但若您需要可以再一次。
 
 關於其中的技術細節，生成的&#8203;`maFile`&#8203;包含了我們在連結驗證器時從Steam伺服器接收到的所有資料，以及其他（第三方）驗證器可能需要使用的&#8203;`device_id`&#8203;欄位，以防哪天您決定將&#8203;`maFile`&#8203;匯入它們時，會需要這些資訊。
 
@@ -94,17 +94,17 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 在一般情形下，若要從您的Android手機匯入驗證器，您需要擁有&#8203;**[Root](https://zh.wikipedia.org/zh-tw/Root_(Android))**&#8203;權限。下列說明需要您擁有對Android修改的大量知識，我們無法在這邊詳細解釋每個步驟，請造訪&#8203;**[XDA](https://xdaforums.com)**&#8203;或查詢其他網站，以獲得下列說明的額外資訊及幫助。
 
-**As of today, there is no known, confirmed extraction method that continues to work. You may try to follow below steps anyway, e.g. with outdated app version, but we don't guarantee that it'll work properly. Consider using joint-authenticator method instead.**
+**截至目前，尚無已知且經確認、仍可持續運作的擷取方法。您仍可嘗試依下方步驟操作，例如使用過時的應用程式版本，但我們不保證能正常運作。建議改用聯合驗證器方法。**
 
 <details>
-  <summary>Archival instructions</summary>
+  <summary>封存說明</summary>
 
 假設您擁有能夠正常使用的官方&#8203;**[Steam應用程式](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community)**&#8203;（下列步驟需要您的設備已有Root權限）：
 
 - 安裝&#8203;**[Magisk](https://topjohnwu.github.io/Magisk/install.html)**&#8203;，並在設定中啟用Zygisk。
 - 安裝&#8203;**[LSPosed](https://github.com/LSPosed/LSPosed?tab=readme-ov-file#install)**&#8203;（為Zygisk安裝），並確保它能夠運作。
-- Install **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** or **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed module and enable it in LSPosed settings.
-- Force kill Steam app, then open it, steam guard details should now be available for copying to clipboard.
+- 安裝 **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** 或 **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** LSPosed 模組，並在 LSPosed 設定中啟用。
+- 強制結束 Steam 應用程式後再開啟，Steam Guard 詳細資料應可供複製到剪貼簿。
 
 現在您已成功擷取出所需的詳細資訊了，可以將模組停用以防之後每次執行時都會自動複製，然後複製您想要使用ASF雙重驗證帳號的&#8203;`shared_secret`&#8203;及&#8203;`identity_secret`&#8203;的值，並貼到一個擁有下列結構的新的文字檔中：
 
@@ -172,7 +172,7 @@ ASF提供了官方&#8203;`MobileAuthenticator`&#8203;**[外掛程式](https://gi
 
 ### 我將驗證器綁定到第三方應用程式中，然後匯入 ASF。我可以重新綁定到我的手機上嗎？
 
-**不能**&#8203;。這樣做會使先前匯入的憑證失效，且您的ASF雙重驗證將會停止運作（因為其產生的代碼不再會被Steam接受）。您應該要先決定在哪邊使用，原本的還是第三方的驗證器，然後再匯入至ASF雙重驗證中。
+**否**。這樣做會使先前匯入的憑證失效，且您的ASF雙重驗證將會停止運作（因為其產生的代碼不再會被Steam接受）。您應該要先決定在哪邊使用，原本的還是第三方的驗證器，然後再匯入至ASF雙重驗證中。
 
 ### 我使用著聯合驗證器，我可以將應用程式移動到另一部手機上嗎？
 

@@ -15,34 +15,34 @@ ASF擁有數種不同的&#8203;**[標籤](https://hub.docker.com/r/justarchi/arc
 
 ### `main`
 
-Generic build of ASF that is built from the very latest commit in `main` branch, which works the same as grabbing latest artifact directly from our **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pipeline. It's the highest level of bugged software dedicated to developers and advanced users for development purposes. The image is being updated with each commit in the `main` GitHub branch, therefore you can expect very often changes (and stuff being broken). It's here to mark current state of the ASF project, which is not necessarily guaranteed to be stable or tested, just like pointed out in our release cycle. **This tag should not be used in any production environment**. Useful for verification whether particular commit fixed the issue you're encountering, without waiting even for a pre-release with that commit.
+以 `main` 分支最新提交建置的一般 ASF 組建，效果等同直接從我們的 **[CI](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** 管線取得最新成品。這是最高等級、專屬給開發人員與進階使用者開發用途的可能不穩定軟體。此映像檔會隨 GitHub `main` 分支的每次提交更新，因此您可預期變更非常頻繁（也容易損毀）。此處用來標示 ASF 專案的目前狀態，不保證穩定或經過測試，正如我們的發行週期所說明。**此標籤不應用於任何正式環境**。適合用來驗證特定提交是否修正您遇到的問題，而無需等待包含該提交的預覽版。
 
 
 ### `released`
 
-Generic build of ASF that always points to the latest **[released](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF version, including pre-releases. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. 為喜歡冒險、敢於嘗試新事物但又可能考慮相對穩定的進階使用者所準備。實際上，它的運作方式與滾動標籤在拉取時指向最新&#8203;`A.B.C.D`&#8203;版本的方式相同。 Please note that using this tag is equal to using our **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+一般 ASF 組建，永遠指向最新的 **[已發行](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** ASF 版本，包含預覽版。與 `main` 標籤相比，此映像檔會在每次推送新的 GitHub 標籤時更新。為喜歡冒險、敢於嘗試新事物但又可能考慮相對穩定的進階使用者所準備。實際上，它的運作方式與滾動標籤在拉取時指向最新 `A.B.C.D` 版本的方式相同。請注意，使用此標籤等同於使用我們的 **[預覽版](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**。
 
 ### `穩定版`
 
-Generic build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. Compared to `released` tag, image here is being updated once new stable version of ASF is made available. Recommended for people that are looking for stable variant of `released` tag mentioned above.
+一般 ASF 組建，永遠指向最新的 **[穩定](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF 版本。與 `released` 標籤相比，此映像檔會在新的 ASF 穩定版發布時更新。建議給想要使用上述 `released` 標籤之穩定變體版本的使用者。
 
 ### `latest`
 
-OS-specific build of ASF that always points to the latest **[stable](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF version. In comparison with others, this is the **only tag** that includes ASF auto-updates. 此標籤的目的是提供一個預設的合理Docker容器，能執行適用於特定作業系統的ASF組建版本的自動更新。因此，此映像檔不需要經常更新，因為所包含的ASF版本將會在需要時進行自動更新。
+適用於特定作業系統的 ASF 組建，永遠指向最新的 **[穩定](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** ASF 版本。與其他標籤相比，這是**唯一**包含 ASF 自動更新的標籤。此標籤的目的是提供一個預設的合理Docker容器，能執行適用於特定作業系統的ASF組建版本的自動更新。因此，此映像檔不需要經常更新，因為所包含的ASF版本將會在需要時進行自動更新。
 
-Of course, `UpdatePeriod` can be safely turned off (set to `0`), but in this case you should probably use `stable` release instead. Likewise, you can modify default `UpdateChannel` in order to track pre-releases instead if you'd like to.
+當然，您可以安全地關閉 `UpdatePeriod`（設為 `0`），但在這種情形下，您大概應該改用 `stable` 穩定發行版。同樣地，若需要，您也可以修改預設的 `UpdateChannel`，改為追蹤預先發行版。
 
 由於&#8203;`latest`&#8203;映像檔具有自動更新功能，它具有&#8203;`linux`&#8203;作業系統特定的裸作業系統ASF版本，與所有其他標籤相反，包含含有.NET作業系統執行環境及&#8203;`generic`&#8203;的ASF版本。這是因為較新（更新後）的ASF版本可能會需要比映像檔內建還要新的執行環境，這將需要從頭開始重新組建映像檔，並使使用計畫無效。
 
 ### `A.B.C.D`
 
-Generic build of ASF that points to the fixed ASF version matching the tag. In comparison with above tags, this tag is completely frozen, which means that the image here won't be updated once published. 這個運作方式與我們GitHub發布版本相似，在最初的版本發布後就不會變動，這將保證您的環境穩定。 Typically you should use this tag when you want to use some specific ASF release and expect deterministic outcome of the build (e.g. managing ASF versions yourself instead).
+通用 ASF 建置，指向與該標籤相符的固定 ASF 版本。與上述標籤相比，此標籤完全凍結，也就是說映像一經發布就不會再更新。這個運作方式與我們GitHub發布版本相似，在最初的版本發布後就不會變動，這將保證您的環境穩定。通常當您想使用特定 ASF 發行版，並期望建置結果可重現時（例如自行管理 ASF 版本），應使用此標籤。
 
 ---
 
 ## 哪個標籤最適合我？
 
-這取決於您的需求。對於大多數使用者來說，&#8203;`latest`&#8203;標籤應該是最好的，因為它提供了桌面執行ASF時所有的一切，區別只是作為服務執行在特殊的Docker容器中。 However, this is not necessarily how docker should be used - normally you're expected to rebuild your containers and not run them forever, and in this case you should consider `stable` or `released` tag, which follow docker guidelines. Lastly, if you want to run some fixed ASF version instead, then naturally `A.B.C.D` releases are what you're looking for.
+這取決於您的需求。對於大多數使用者來說，&#8203;`latest`&#8203;標籤應該是最好的，因為它提供了桌面執行ASF時所有的一切，區別只是作為服務執行在特殊的Docker容器中。不過，這不一定符合 Docker 的使用方式——一般預期您會重建容器而非永遠執行同一容器；在此情況下，建議考慮符合 Docker 指引的 `stable` 或 `released` 標籤。最後，若您想執行某個固定的 ASF 版本，那麼 `A.B.C.D` 發行版正是您要找的。
 
 一般來說我們不建議使用&#8203;`main`&#8203;組建版本，因為這只是用來標示ASF專案當前狀態的。這種狀態無法保證能正常運作，但是如果您對ASF的開發感興趣，非常歡迎您去嘗試。
 
