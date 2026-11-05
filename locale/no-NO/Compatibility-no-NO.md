@@ -40,7 +40,7 @@ ASF er for tiden tilgjengelig i følgende OS-spesifikke varianter:
 
 Selvsagt selv om du ikke har OS-spesifikk pakke tilgjengelig for din OS-arkitektur kombinasjon, kan du alltid installere riktig. ET løpe selv og kjør generisk ASF-smak, som også er hovedårsaken til at det finnes på første plass. Generisk ASF-bygg er plattform-agnostisk og skal gå på alle plattformer som har en arbeidstid. Dette er viktig for å notere - ASF krever .NET kjøretid, ikke noen bestemt OS eller arkitektur. For eksempel, hvis du kjører 32-bit Windows, til tross for ingen dedikert `win-x86` ASF-versjon, kan du fortsatt installere . ET SDK i `win-x86` versjon og kjøre generisk ASF helt fint. Vi kan rett og slett ikke mål noen OS-arkitektur kombinasjon som finnes og brukes av noen andre, så vi må avgrense et sted. x86 er et godt eksempel på den linjen, siden den er foreldet arkitektur siden minst 2004.
 
-For en fullstendig liste over alle støttede plattformer og OSer ved hjelp av .NET 10.0, besøk **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+For en fullstendig liste over alle støttede plattformer og OSer av .NET 11.0, besøk **[release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Hvis du bruker OS-spesifikk pakke, er det ikke nødvendig å bekymre deg for gje
 
 Hvis du derimot prøver å kjøre **generisk** ASF-pakke, må du forsikre deg om at din .NET kjøretid støtter plattformen som kreves av ASF.
 
-ASF som program retter seg mot **.NET 10.0** (`net10.`) akkurat nå, men det kan i fremtiden bli rettet mot nyere plattform. `net10.0` støttes siden 10.0.100 SDK (10.0. kjøringstid), selv om ASF kan foretrekke **siste løpetid ved kompilering**, så du bør sikre at du har **[siste SDK](https://dotnet.microsoft.com/download)** (eller i det minste kjøretid) som er tilgjengelig for maskinen. Generisk ASF-variant kan nekte å starte hvis runtiden din er eldre enn det angitte minstestøtten som er støttet under kompilering.
+ASF som program retter seg mot **.NET 11.0** (`net11.`) akkurat nå, men det kan i fremtiden bli rettet mot nyere plattform. `net11.0` støttes siden 11.0.100 SDK (11.0. kjøringstid), selv om ASF kan foretrekke **siste løpetid ved kompilering**, så du bør sikre at du har **[siste SDK](https://dotnet.microsoft.com/download)** (eller i det minste kjøretid) som er tilgjengelig for maskinen. Generisk ASF-variant kan nekte å starte hvis runtiden din er eldre enn det angitte minstestøtten som er støttet under kompilering.
 
 Hvis i tvil, sjekk hva vår **[kontinuerlig integrasjon bruker](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** for kompilering og distribusjon av ASF-utgivelser på GitHub. Du kan finne `dotnet --info` utgang i alle versjoner som en del av .NET verifiseringstrinn.

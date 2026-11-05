@@ -25,13 +25,13 @@ If you did everything properly, your `csproj` will be similar to below:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Since you're loading plugin into the ASF process, which already includes those dependencies, IncludeAssets="compile" allows you to omit them from the final output -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,7 +67,7 @@ public sealed class YourPluginName : IPlugin {
 }
 ```
 
-為了使用您的外掛程式，您必須首先編譯它。 您可以通過命令從IDE或項目的根目錄中執行此操作：
+為了使用您的外掛程式，您必須首先編譯它。您可以通過命令從IDE或項目的根目錄中執行此操作：
 
 ```shell
 # If your project is standalone (no need to define its name since it's the only one)
@@ -87,7 +87,7 @@ If instead of example plugin you'd want to learn from real projects, there are s
 
 ### API可用性
 
-除了您在接口本身中訪問的內容之外，ASF還向您展示了許多可以使用的內部API，以便擴展功能。 例如，如果您想向Steam網站發送某種新請求，那麼您不需要從頭開始實施所有內容，尤其是處理我們在此之前已經處理的所有問題。 Simply use our `Bot.ArchiWebHandler` which already exposes a lot of `UrlWithSession()` methods for you to use, handling all the lower-level stuff such as authentication, session refresh or web limiting for you. Likewise, for sending web requests outside of Steam platform, you could use standard .NET `HttpClient` class, but it's much better idea to use `Bot.ArchiWebHandler.WebBrowser` that is available for you, which once again offers you a helpful hand, for example in regards to retrying failed requests.
+除了您在接口本身中訪問的內容之外，ASF還向您展示了許多可以使用的內部API，以便擴展功能。例如，如果您想向Steam網站發送某種新請求，那麼您不需要從頭開始實施所有內容，尤其是處理我們在此之前已經處理的所有問題。 Simply use our `Bot.ArchiWebHandler` which already exposes a lot of `UrlWithSession()` methods for you to use, handling all the lower-level stuff such as authentication, session refresh or web limiting for you. Likewise, for sending web requests outside of Steam platform, you could use standard .NET `HttpClient` class, but it's much better idea to use `Bot.ArchiWebHandler.WebBrowser` that is available for you, which once again offers you a helpful hand, for example in regards to retrying failed requests.
 
 We have a very open policy in terms of our API availability, so if you'd like to make use of something that ASF code already includes, simply **[open an issue](https://github.com/JustArchiNET/ArchiSteamFarm/issues)** and explain in it your planned use case of our ASF's internal API. We most likely won't have anything against, as long as your use case makes sense. This also includes all suggestions in regards to new `IPlugin` interfaces that could make sense to be added in order to extend existing functionality.
 

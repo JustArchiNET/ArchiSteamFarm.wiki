@@ -25,13 +25,13 @@
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.</TargetFramework>
+    <TargetFramework>net11.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Από τη στιγμή που φορτώνετε plugin στη διαδικασία ASF, η οποία περιλαμβάνει ήδη αυτές τις εξαρτήσεις, ΣυμπεριλήψειςAssets="compile" σας επιτρέπει να τα παραλείψετε από την τελική έξοδο -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>

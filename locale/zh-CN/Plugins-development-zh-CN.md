@@ -25,13 +25,13 @@ ASF 支持在运行时加载自定义插件。插件允许您自定义 ASF 行�
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- 由于您将插件加载到 ASF 进程中，而 ASF 进程已经包含此依赖项，因此使用 IncludeAssets="compile" 从最终输出中省略它 -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>

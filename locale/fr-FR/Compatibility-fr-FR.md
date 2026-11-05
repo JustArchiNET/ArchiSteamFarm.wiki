@@ -41,7 +41,7 @@ Le package spécifique au système d'exploitation, outre le code géré inclus d
 
 Bien sûr, même si vous n'avez pas de paquet spécifique au système d'exploitation disponible pour votre combinaison d'architecture d'exploitation, vous pouvez toujours installer le paquet approprié . ET exécutez vous-même et exécutez une saveur ASF générique, ce qui est également la principale raison pour laquelle elle existe en premier lieu. La version générique d'ASF est agnostique de la plate-forme et fonctionnera sur toute plate-forme ayant un runtime .NET fonctionnel. Ceci est important à noter - ASF nécessite .NET runtime, pas un OS ou une architecture spécifique. Par exemple, si vous utilisez Windows 32 bits alors malgré aucune version `dédiée` version ASF, vous pouvez quand même l'installer. ET SDK en `version win-x86` et exécutez ASF générique très bien. Nous ne pouvons simplement pas cibler toutes les combinaisons architecture-système existantes qui sont utilisées par quelqu'un, nous devons donc tracer une ligne quelque part. x86 est un bon exemple de cette ligne car son architecture est obsolète depuis au moins 2004.
 
-Pour une liste complète de toutes les plates-formes et systèmes d'exploitation pris en charge par .NET 10.0, visitez **[notes de publication](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+Pour une liste complète de toutes les plates-formes et systèmes d'exploitation pris en charge par .NET 11.0, visitez **[notes de publication](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -51,6 +51,6 @@ Si vous utilisez des paquets spécifiques au système d'exploitation, vous n'ave
 
 Cependant, si vous essayez d’exécuter un package ASF **générique** alors vous devez vous assurer que votre environnement d’exécution .NET prend en charge la plateforme requise par ASF.
 
-ASF en tant que programme cible **.NET 10.0** (`net10.`) pour l'instant, mais il peut cibler une nouvelle plate-forme dans le futur. `net10.0` is supported since 10.0.100 SDK (10.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. La variante générique ASF peut refuser de se lancer si votre runtime est plus ancien que la version minimale spécifiée prise en charge pendant la compilation.
+ASF en tant que programme cible **.NET 11.0** (`net11.`) pour l'instant, mais il peut cibler une nouvelle plate-forme dans le futur. `net11.0` is supported since 11.0.100 SDK (11.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. La variante générique ASF peut refuser de se lancer si votre runtime est plus ancien que la version minimale spécifiée prise en charge pendant la compilation.
 
 En cas de doute, vérifiez  ce que notre **[intégration continue utilise](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pour compiler et déployer les versions ASF sur GitHub. Vous pouvez trouver une sortie `dotnet --info` dans chaque build dans le cadre de l'étape de vérification du .NET.

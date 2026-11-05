@@ -40,7 +40,7 @@ ASF şu anda aşağıdaki işletim sistemine özgü türlerde mevcuttur:
 
 Elbette, işletim sistemi-mimari kombinasyonunuz için işletim sistemine özgü bir paket mevcut olmasa bile, her zaman uygun .NET çalışma zamanını kendiniz yükleyebilir ve genel ASF türünü çalıştırabilirsiniz. Zaten genel türün var olmasının ana nedeni de budur. Genel ASF sürümü platformdan bağımsızdır ve çalışan bir .NET çalışma zamanına sahip herhangi bir platformda çalışır. Şunu belirtmek önemlidir: ASF, belirli bir işletim sistemi veya mimari değil, bir .NET çalışma zamanı gerektirir. Örneğin, 32-bit Windows kullanıyorsanız, özel bir `win-x86` ASF sürümü olmamasına rağmen, .NET SDK'nın `win-x86` sürümünü yükleyebilir ve genel ASF türünü sorunsuzca çalıştırabilirsiniz. Mevcut olan ve birileri tarafından kullanılan her işletim sistemi-mimari kombinasyonunu hedeflememiz mümkün değil, bu yüzden bir yerde bir sınır çizmek zorundayız. En az 2004'ten beri modası geçmiş bir mimari olan x86, bu sınıra iyi bir örnektir.
 
-.NET 10.0 tarafından desteklenen tüm platformların ve işletim sistemlerinin tam listesi için **[sürüm notlarını](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)** ziyaret edebilirsiniz.
+.NET 11.0 tarafından desteklenen tüm platformların ve işletim sistemlerinin tam listesi için **[sürüm notlarını](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)** ziyaret edebilirsiniz.
 
 ---
 
@@ -50,6 +50,6 @@ Eğer işletim sistemine özgü bir paket kullanıyorsanız, çalışma zamanı 
 
 Ancak, **genel** ASF paketini çalıştırmaya çalışıyorsanız, .NET çalışma zamanınızın ASF'nin gerektirdiği platformu desteklediğinden emin olmalısınız.
 
-ASF programı şu anda **.NET 10.0** (`net10.0`) platformunu hedefliyor, ancak gelecekte daha yeni platformları da hedefleyebilir. `net10.0`, 10.0.100 SDK (10.0.0 runtime) sürümünden itibaren desteklenmektedir. Ancak ASF, **derleme sırasında en güncel runtime**’ı tercih edebilir. Bu nedenle, sisteminizde **[en güncel SDK](https://dotnet.microsoft.com/download)**’nın (ya da en azından runtime’ın) kurulu olduğundan emin olmalısınız. Eğer çalışma zamanınız, derleme sırasında belirtilen minimum desteklenen sürümden daha eskiyse, genel ASF türü başlamayı reddedebilir.
+ASF as a program is targeting **.NET 11.0** (`net11.0`) right now, but it may target newer platform in the future. `net11.0` is supported since 11.0.100 SDK (11.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Eğer çalışma zamanınız, derleme sırasında belirtilen minimum desteklenen sürümden daha eskiyse, genel ASF türü başlamayı reddedebilir.
 
 Şüpheye düşerseniz, GitHub'daki ASF sürümlerini derlemek ve dağıtmak için **[sürekli entegrasyon (CI) sistemimizin](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** ne kullandığını kontrol edin. Her derlemenin .NET doğrulama adımının bir parçası olarak `dotnet --info` çıktısını bulabilirsiniz.

@@ -40,7 +40,7 @@ ASF je v současné době k dispozici v následujících variantách specifický
 
 Samozřejmě, i když nemáte k dispozici balíky specifické pro operační architekturu, můžete vždy nainstalovat odpovídající . ET runtime sám sebe a spustit generickou chuť ASF, což je také hlavní důvod, proč existuje. Obecné ASF sestavení je platforma agnostická a běží na všech platformách, které mají fungující běh .NET. To je důležité vzít na vědomí - ASF vyžaduje běh .NET, ne nějaký konkrétní operační systém nebo architektura. Například pokud používáte 32bitové Windows, tak i přes žádnou speciální verzi `win-x86` , můžete stále nainstalovat . ET SDK ve verzi `win-x86` a spustit generické ASF jen v pořádku. Jednoduše se nemůžeme zaměřovat na každou kombinaci OS-architektury, která existuje a je používána někým člověkem, takže musíme někde nakreslit čáru. x86 je dobrým příkladem této linie, protože je zastaralá architektura alespoň od roku 2004.
 
-Pro kompletní seznam všech podporovaných platforem a OSS od .NET 10.0 navštivte **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+Pro kompletní seznam všech podporovaných platforem a OSS od .NET 11.0 navštivte **[release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Pokud používáte balíček specifický pro OS, nemusíte se obávat požadavk�
 
 Pokud se však pokoušíte spustit **generický** ASF, musíte se ujistit, že váš .NET runtime podporuje platformu vyžadovanou aplikací ASF.
 
-ASF jako program se zaměřuje na **.NET 10.0** (`net10.`) právě teď, ale může se zaměřit na novější platformu v budoucnosti. `net10.0` je podporována od 10.0.100 SDK (10.0. runtime), ačkoliv ASF by mohl preferovat **poslední běh v okamžiku kompilace**, abyste se ujistili, že máte poslední SDK **[](https://dotnet.microsoft.com/download)** (nebo alespoň běh času) k dispozici pro váš počítač. Obecná varianta ASF může odmítnout spustit, pokud je vaše běh starší než stanovená minimální podporovaná varianta během kompilace.
+ASF jako program se zaměřuje na **.NET 11.0** (`net11.`) právě teď, ale může se zaměřit na novější platformu v budoucnosti. `net11.0` je podporována od 11.0.100 SDK (11.0. runtime), ačkoliv ASF by mohl preferovat **poslední běh v okamžiku kompilace**, abyste se ujistili, že máte poslední SDK **[](https://dotnet.microsoft.com/download)** (nebo alespoň běh času) k dispozici pro váš počítač. Obecná varianta ASF může odmítnout spustit, pokud je vaše běh starší než stanovená minimální podporovaná varianta během kompilace.
 
 Pokud máte pochybnosti, podívejte se, co naše **[nepřetržitá integrace používá](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pro kompilaci a nasazení ASF verze na GitHub. Můžete najít `dotnet --info` výstup v každém sestavení jako součást ověřovacího kroku .NET.

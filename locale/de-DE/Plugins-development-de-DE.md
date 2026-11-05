@@ -30,8 +30,8 @@ Wenn Sie alles richtig gemacht haben, wird Ihr `csproj` ähnlich wie unten ausse
 
   <ItemGroup>
     <! - Da Sie das Plugin in den ASF-Prozess laden, der diese Abhängigkeiten bereits beinhaltet, IncludeAssets="compile" erlaubt es Ihnen, sie von der endgültigen Ausgabe wegzulassen -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup></ItemGroup>
 
   <ItemGroup>

@@ -40,7 +40,7 @@ ASF наразі доступний в наступних варіаціях д�
 
 Звичайно, навіть якщо у вас немає пакетів для конкретної ОС-архітектури, ви завжди можете встановити відповідний пункт. Завдяки ET вона працює самостійно і запускає смак ASF, а також головна причина того, чому вона існує в першу чергу. Звичайний збірка ASF це платформа агностика і буде виконуватися на будь-якій платформі, яка має робочий .NET час. Важливо зазначити. ASF потребує .NET runtime, не якась конкретна ОС чи архітектура. For example, if you're running 32-bit Windows then despite of no dedicated `win-x86` ASF version, you can still install .NET SDK in `win-x86` version and run generic ASF just fine. Ми просто не можемо націлити кожну комбінацію OS-архітектуру, яка існує і використовується чимось, тому ми маємо десь провести лінію. x86 - це хороший приклад цієї лінії, оскільки вона застаріла архітектура, щонайменше з 2004 року.
 
-For a complete list of all supported platforms and OSes by .NET 10.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+For a complete list of all supported platforms and OSes by .NET 11.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ For a complete list of all supported platforms and OSes by .NET 10.0, visit **[r
 
 Проте, якщо ви намагаєтеся запустити **загальний пакет** ASF ви повинні переконатися, що ваш .NET runtime підтримує платформу, необхідну ASF.
 
-ASF як програма націлена на **.NET 10.0** (`net10.`) прямо зараз, але він може націлити на нову платформу в майбутньому. `net10.0` is supported since 10.0.100 SDK (10.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Звичайний варіант ASF може відмовитись від запуску, якщо ваш runtime старший за вказаний мінімально підтримуваний під час компіляції.
+ASF as a program is targeting **.NET 11.0** (`net11.0`) right now, but it may target newer platform in the future. `net11.0` is supported since 11.0.100 SDK (11.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. Звичайний варіант ASF може відмовитись від запуску, якщо ваш runtime старший за вказаний мінімально підтримуваний під час компіляції.
 
 Якщо ви сумніваєтеся, що таке **[безперервна інтеграція використовує](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** для компіляції та розгортання релізів ASF на GitHub. Ви можете знайти `dotnet --info` на кожній збірці цього кроку перевірки .NET.

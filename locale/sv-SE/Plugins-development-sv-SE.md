@@ -25,13 +25,13 @@ Om du gjorde allt på rätt sätt kommer din `csproj` att likna nedan:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.</TargetFramework>
+    <TargetFramework>net11.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Eftersom du laddar plugin in i ASF-processen, som redan innehåller dessa beroenden, IncludeAssets="compile" låter dig utelämna dem från den slutliga utmatningen -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>

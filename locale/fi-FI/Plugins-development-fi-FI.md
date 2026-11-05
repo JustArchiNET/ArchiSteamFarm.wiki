@@ -25,13 +25,13 @@ Jos teit kaiken kunnolla, `csproj` on samanlainen kuin alla:
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>verkko10.</TargetFramework>
+    <TargetFramework>verkko11.</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <! - Koska lataat liitännäisen ASF-prosessiin, joka sisältää jo nämä riippuvuudet, IncludeAssets="compile" avulla voit jättää ne lopullisesta tulostuksesta -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="10.0.0" />
-    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>

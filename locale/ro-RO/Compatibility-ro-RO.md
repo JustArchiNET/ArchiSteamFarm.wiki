@@ -40,7 +40,7 @@ ASF este disponibil în prezent în următoarele variante specifice OS:
 
 Bineînțeles, chiar dacă nu ai un pachet specific OS-ului disponibil pentru combinația de arhitectură OS, poți instala întotdeauna corespunzător. ET vă desfăşoară în timp util şi are aromă ASF generică, acesta fiind şi principalul motiv pentru care există în primul rând. Construirea Generică ASF este de tip platform-agnostic și va rula pe orice platformă care are un .NET runtime funcțional. Acest lucru este important de menționat - ASF necesită .NET runtime, nu un anumit OS sau arhitectură. De exemplu, dacă rulezi Windows cu 32 biți în ciuda faptului că nu ai o versiune `win-x86` dedicată, încă poți instala . ET SDK în versiunea `win-x86` și rulează ASF generic doar bine. Pur şi simplu nu putem ţinti fiecare combinaţie de arhitectură de sistem care există şi este folosită de cineva, aşa că trebuie să desenăm undeva o linie. x86 este un bun exemplu pentru acea linie, deoarece arhitectura este învechită cel puțin din 2004.
 
-Pentru o listă completă a tuturor platformelor suportate și a OS-urilor de către .NET 10.0, vizitează **[notele de lansare](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+Pentru o listă completă a tuturor platformelor suportate și a OS-urilor de către .NET 11.0, vizitează **[notele de lansare](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Dacă utilizați un pachet specific OS, nu trebuie să vă faceți griji cu priv
 
 Cu toate acestea, dacă încercați să executați pachetul **generic** ASF, atunci trebuie să vă asigurați că platforma dvs. .NET runtime acceptă platforma de suport ASF.
 
-ASF ca program țintește **.NET 10.0** (`net10.`) în prezent, dar poate viza o platformă mai nouă în viitor. `net10.0` este suportat de 10.0.100 SDK (10.0. alergat), deși ASF ar putea prefera **ultimul termen din momentul compilării**, astfel încât să vă asiguraţi că aveţi **[cea mai recentă SDK](https://dotnet.microsoft.com/download)** (sau cel puţin runtime) disponibilă pentru maşina dumneavoastră. Varianta generică ASF poate refuza lansarea dacă timpul tău de execuție este mai mare decât cel minim acceptat în timpul compilării.
+ASF ca program țintește **.NET 11.0** (`net11.`) în prezent, dar poate viza o platformă mai nouă în viitor. `net11.0` este suportat de 11.0.100 SDK (11.0. alergat), deși ASF ar putea prefera **ultimul termen din momentul compilării**, astfel încât să vă asiguraţi că aveţi **[cea mai recentă SDK](https://dotnet.microsoft.com/download)** (sau cel puţin runtime) disponibilă pentru maşina dumneavoastră. Varianta generică ASF poate refuza lansarea dacă timpul tău de execuție este mai mare decât cel minim acceptat în timpul compilării.
 
 Dacă aveți dubii, verificați ce **[integrare continuă folosește](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** pentru compilarea și implementarea versiunilor ASF pe GitHub. Poți găsi `dotnet --info` în fiecare construcție ca parte a pasului de verificare .NET.

@@ -40,7 +40,7 @@ OS별(OS-specific) 패키지는 generic 패키지에 포함된 managed 코드 �
 
 물론, 사용 중인 OS-아키텍처 조합에 맞는 OS별 패키지가 없더라도, 직접 적절한 .NET 런타임을 설치하고 generic ASF 버전을 실행하실 수 있습니다. 이것이 바로 generic 버전이 존재하는 주된 이유이기도 합니다. Generic ASF 빌드는 플랫폼에 구애받지 않으며, 정상 작동하는 .NET 런타임이 있는 모든 플랫폼에서 실행됩니다. 여기서 중요한 점은, ASF가 필요로 하는 것은 특정 OS나 아키텍처가 아니라 .NET 런타임이라는 것입니다. 예를 들어 32비트 Windows를 사용 중이라면, 전용 `win-x86` ASF 버전이 없더라도 `win-x86` 버전의 .NET SDK를 설치하고 generic ASF를 문제없이 실행할 수 있습니다. 존재하는 모든 OS-아키텍처 조합을 전부 지원할 수는 없기 때문에, 어딘가에는 선을 그을 수밖에 없습니다. x86이 바로 그 대표적인 예시로, 최소 2004년부터 이미 구식(obsolete) 아키텍처가 되었습니다.
 
-.NET 10.0이 지원하는 전체 플랫폼 및 OS 목록은 **[릴리스 노트](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)** 를 참고하세요.
+.NET 11.0이 지원하는 전체 플랫폼 및 OS 목록은 **[릴리스 노트](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)** 를 참고하세요.
 
 ---
 
@@ -50,6 +50,6 @@ OS별(OS-specific) 패키지를 사용 중이라면 런타임 요구사항을 �
 
 하지만 **generic** ASF 패키지를 실행하려는 경우에는, 사용 중인 .NET 런타임이 ASF가 요구하는 플랫폼을 지원하는지 반드시 확인해야 합니다.
 
-ASF는 프로그램으로서 현재 **.NET 10.0**(`net10.0`)을 타겟으로 하고 있지만, 향후 더 최신 플랫폼을 타겟으로 할 수도 있습니다. `net10.0`은 10.0.100 SDK(10.0.0 런타임)부터 지원되지만, ASF는 **컴파일 시점의 최신 런타임**을 선호할 수 있으므로, 사용 중인 컴퓨터에 **[최신 SDK](https://dotnet.microsoft.com/download)**(또는 최소한 최신 런타임)가 준비되어 있는지 확인하시는 것이 좋습니다. 컴파일 당시 명시된 최소 지원 버전보다 런타임이 낮을 경우, generic ASF 버전은 실행을 거부할 수 있습니다.
+ASF는 프로그램으로서 현재 **.NET 11.0** (`net11.0`)을 대상으로 하지만, 향후 더 새로운 플랫폼을 대상으로 할 수 있습니다. `net11.0`은 11.0.100 SDK(11.0.0 런타임)부터 지원되지만, ASF는 컴파일 시점의 **최신 런타임** 을 선호할 수 있으므로, 사용 중인 기기에 **[최신 SDK](https://dotnet.microsoft.com/download)** (또는 최소한 런타임)가 설치되어 있는지 확인해야 합니다. 컴파일 당시 명시된 최소 지원 버전보다 런타임이 낮을 경우, generic ASF 버전은 실행을 거부할 수 있습니다.
 
 확실하지 않다면, GitHub에서 ASF 릴리스를 컴파일하고 배포할 때 **[저희 continuous integration이 사용하는](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** 것을 확인해보세요. 모든 빌드에서 .NET 검증 단계의 일부로 `dotnet --info` 출력을 확인할 수 있습니다.

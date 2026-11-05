@@ -40,7 +40,7 @@ ASF on tällä hetkellä saatavilla seuraavissa OS-spesifisissä varianteissa:
 
 Tietenkin, vaikka sinulla ei olisi OS-spesifistä pakettia OS-arkkitehtuuriyhdistelmää varten, voit aina asentaa sopivan paketin. ET juoksee itseäsi ja ajaa yleistä ASF-makua, mikä on myös tärkein syy siihen, miksi se on alun perin olemassa. Generic ASF build is platform-agnostic and will run on any platform that has a working .NET runtime. Tämä on tärkeää huomata - ASF vaatii .NET ajoaika, ei mitään tiettyä käyttöjärjestelmää tai arkkitehtuuria. Esimerkiksi, jos käytät 32-bittinen Windows sitten huolimatta ei omistettu `win-x86` ASF versio, voit silti asentaa . ET SDK in `win-x86` versio ja suorita yleinen ASF vain hienosti. Emme yksinkertaisesti voi kohdistaa jokaista OS-arkkitehtuuriyhdistelmää, joka on olemassa ja jota joku käyttää, joten meidän on piirrettävä jonnekin. x86 on hyvä esimerkki tästä linjasta, koska se on vanhentunut arkkitehtuuri ainakin vuodesta 2004.
 
-Jos haluat täydellisen listan kaikista tuetuista alustaista ja käyttöoikeuksista .NET 10.0, vieraile **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+Jos haluat täydellisen listan kaikista tuetuista alustaista ja käyttöoikeuksista .NET 11.0, vieraile **[release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Jos käytät OS-pakettia, sinun ei tarvitse huolehtia ajoaikaa koskevista vaatim
 
 Kuitenkin, jos yrität ajaa **geneerinen** ASF paketti, sinun täytyy varmistaa, että .NET ajoaika tukee alustan vaaditaan ASF.
 
-ASF ohjelmana kohdennetaan **.NET 10.0** (`verkko10.`) juuri nyt, mutta se voi kohdistaa uudemman alustan tulevaisuudessa. `verkko10,0` on tuettu 10.0.100 SDK:sta (10.0. ajo), vaikka ASF voisi mieluummin **viimeisin ajoaika koontihetkellä**, joten sinun tulee varmistaa, että sinulla on koneellasi saatavilla **[uusin SDK](https://dotnet.microsoft.com/download)** (tai ainakin suoritettava). Tavallinen ASF-variantti voi kieltäytyä käynnistämästä, jos ajoaikasi on vanhempi kuin määritelty minimi tuettu versio koosteen aikana.
+ASF ohjelmana kohdennetaan **.NET 11.0** (`verkko11.`) juuri nyt, mutta se voi kohdistaa uudemman alustan tulevaisuudessa. `netti11,0` on tuettu 11.0.100 SDK:sta (11,0. ajo), vaikka ASF voisi mieluummin **viimeisin ajoaika koontihetkellä**, joten sinun tulee varmistaa, että sinulla on koneellasi saatavilla **[uusin SDK](https://dotnet.microsoft.com/download)** (tai ainakin suoritettava). Tavallinen ASF-variantti voi kieltäytyä käynnistämästä, jos ajoaikasi on vanhempi kuin määritelty minimi tuettu versio koosteen aikana.
 
 Jos olet epävarma, tarkista, mitä **[jatkuva integrointi käyttää](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** GitHubin ASF-julkaisujen kokoamiseen ja käyttöönottoon. Löydät `dotnet --info` ulostulon jokaisesta rakennuksesta osana .NET vahvistusvaihetta.

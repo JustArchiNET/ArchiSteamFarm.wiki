@@ -40,7 +40,7 @@ ASF jest obecnie dostępny w następujących wariantach specyficznych dla system
 
 Oczywiście, nawet jeśli nie masz pakietu specyficznego dla systemu OS, zawsze możesz zainstalować odpowiedni. ET runtime sam i uruchom ogólny aromat ASF, co jest również głównym powodem jego istnienia w pierwszej kolejności. Ogólna konstrukcja ASF jest agnostyczna i będzie działała na każdej platformie o pracującym czasie pracy .NET. Jest to ważne - ASF wymaga czasu pracy, a nie konkretnego systemu operacyjnego lub architektury. Na przykład, jeśli używasz 32-bitowych Windows, to pomimo braku dedykowanej wersji `win-x86` ASF nadal możesz zainstalować. ET SDK w wersji `win-x86` i uruchom generyczne ASF właśnie w porządku. Po prostu nie możemy wycelować każdej kombinacji architektury OS, która istnieje i jest używana przez kogoś, więc musimy gdzieś narysować linię. x86 jest dobrym przykładem tej linii, ponieważ jest ona przestarzała od co najmniej 2004 r.
 
-For a complete list of all supported platforms and OSes by .NET 10.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)**.
+For a complete list of all supported platforms and OSes by .NET 11.0, visit **[release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)**.
 
 ---
 
@@ -50,6 +50,6 @@ Jeśli używasz pakietu specyficznego dla OS, nie musisz się martwić o wymagan
 
 Jeśli jednak próbujesz uruchomić **generic** ASF, musisz upewnić się, że twój .NET runtime obsługuje platformę wymaganą przez ASF.
 
-ASF jako program jest ukierunkowany na **.NET 10.0** (`net10.`) teraz, ale w przyszłości może być ukierunkowana na nowszą platformę. `net10.0` jest obsługiwany od 10.0.100 SDK (10.0. czas uruchomienia), chociaż ASF może preferować **najnowszy czas pracy w momencie kompilacji**, więc powinieneś upewnić się, że masz **[najnowsze SDK](https://dotnet.microsoft.com/download)** (lub przynajmniej czas uruchomienia) dostępne dla Twojego komputera. Generalny wariant ASF może odmówić uruchomienia, jeśli czas pracy jest starszy od określonego minimum obsługiwanego podczas kompilacji.
+ASF jako program jest ukierunkowany na **.NET 11.0** (`net11.`) teraz, ale w przyszłości może być ukierunkowana na nowszą platformę. `net11.0` jest obsługiwany od 11.0.100 SDK (11.0. czas uruchomienia), chociaż ASF może preferować **najnowszy czas pracy w momencie kompilacji**, więc powinieneś upewnić się, że masz **[najnowsze SDK](https://dotnet.microsoft.com/download)** (lub przynajmniej czas uruchomienia) dostępne dla Twojego komputera. Generalny wariant ASF może odmówić uruchomienia, jeśli czas pracy jest starszy od określonego minimum obsługiwanego podczas kompilacji.
 
 If in doubt, check what our **[continuous integration uses](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** for compiling and deploying ASF releases on GitHub. Możesz znaleźć `dotnet --info` wyjście w każdej kompilacji jako część kroku weryfikacji .NET.
