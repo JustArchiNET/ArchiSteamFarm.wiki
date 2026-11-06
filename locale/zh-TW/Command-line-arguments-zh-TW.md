@@ -135,6 +135,6 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # 或使用環�
 
 `--system-required`&#8203;⸺使用這個開關，將使ASF嘗試通知作業系統，表明本程序需要在系統執行期間，保持啟動與正常執行狀態。當您在晚上使用PC或筆電掛卡時，這將會特別有用，因為ASF會在執行時維持系統在甦醒狀態。 Linux與Windows系統目前支援這項功能。
 
-在Linux上，您需要正確運作的&#8203;**[dbus](https://zh.wikipedia.org/zh-tw/D-Bus)**&#8203;，以及支援&#8203;**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)**&#8203;函數的登入常駐程式。最常被使用的兩種常駐程式，&#8203;`systemd`&#8203;與&#8203;`elogind`&#8203;，都已被確認有支援。您可以使用例如 `systemd-inhibit --list` 或 `elogind-inhibit --list` 等指令，確認 ASF 啟動後是否正確持有抑制鎖定。絕大多數桌面環境（例如 GNOME 或 KDE）應該可以開箱即用並正常運作，因為它們本身就已依賴此功能；其他桌面環境若因故尚未安裝 `dbus`，則可能需要另行安裝到您的設備上。
+在Linux上，您需要正確運作的&#8203;**[dbus](https://zh.wikipedia.org/zh-tw/D-Bus)**&#8203;，以及支援&#8203;**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)**&#8203;函數的登入常駐程式。最常被使用的兩種常駐程式，&#8203;`systemd`&#8203;與&#8203;`elogind`&#8203;，都已被確認有支援。您可以使用例如&#8203;`systemd-inhibit --list`&#8203;或&#8203;`elogind-inhibit --list`&#8203;等指令，確認ASF啟動後是否正確持有抑制鎖定。絕大多數桌面環境（例如GNOME或KDE）應該可以直接被使用，因為它們本身就已相依這項功能；其他的桌面環境若因故尚未安裝&#8203;`dbus`&#8203;，則可能需要另行安裝到您的設備上。
 
 在Windows無特殊需求，應該直接可以使用。
