@@ -529,6 +529,14 @@ As per above, but this time the server you've connected with is explicitly unava
 
 ---
 
+### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indicates that some other logged in session has kicked you out. You can observe this naturally e.g. when trying to launch a game in your Steam client and accepting the prompt about forcefully killing the other playing session, such error is then expected, happens a single time and will not cause you issues. However, if you rather see a reconnection loop in your logs with constant `LoggedInElsewhere`, this usually indicates that either another ASF instance or some other tool is fighting for that playing session - running the same account in more than one ASF instance is not supported, and if you're using other tools that play the game in your name, you need to synchronize them with ASF usage yourself.
+
+Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually.
+
+---
+
 ### `Could not get badges information, will try again later!`
 
 Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.
