@@ -535,6 +535,8 @@ As per above, but this time the server you've connected with is explicitly unava
 
 Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Doing that potentially helps to avoid the problem on ASF side, but doesn't guarantee anything - stopping conflicting instance, tool or other session playing games will do that for you.
 
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
 ---
 
 ### `Could not get badges information, will try again later!`
