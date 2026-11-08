@@ -20,7 +20,7 @@ Compilação genérica do ASF que é compilada a partir do último commit no ram
 
 ### `released`
 
-Compilação genérica do ASF que sempre aponta para a versão **[lançada pelo](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** do ASF, incluindo pré-lançamentos. Compared to `main` tag, image here is being updated each time a new GitHub tag is pushed. Dedicado a usuários avançados que gostam de viver no limite do que pode ser considerado estável e mais novo ao mesmo tempo. Na prática, esta versão é equivalente àquela que aponta para a versão `A.B.C.D` mais recente no momento da solicitação. Note que usar esta tag é igual ao usar a nossa **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
+Compilação genérica do ASF que sempre aponta para a versão **[lançada pelo](https://github.com/JustArchiNET/ArchiSteamFarm/releases)** do ASF, incluindo pré-lançamentos. Em comparação com a tag `main`, a imagem aqui é atualizada sempre que uma nova tag do GitHub é enviada. Dedicado a usuários avançados que gostam de viver no limite do que pode ser considerado estável e mais novo ao mesmo tempo. Na prática, esta versão é equivalente àquela que aponta para a versão `A.B.C.D` mais recente no momento da solicitação. Note que usar esta tag é igual ao usar a nossa **[pre-releases](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**.
 
 ### `estável`
 

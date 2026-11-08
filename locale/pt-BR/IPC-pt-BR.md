@@ -178,7 +178,7 @@ Soquetes Unix são suportados em plataformas não-janelas. O abaixo funcionará 
 
 O ASF tem uma lógica personalizada que automaticamente `chmod` o soquete unix para `0666` após a criação. Se por acaso isso for indesejado, recomendamos modificar a permissão da pasta subjacente do socket, por exemplo usando `RuntimeDirectoryMode=0700` em **[systemd override](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management#overriding-part-of-the-service-unit)** em `[Service]`.
 
-Unix sockets can be used as an alternative to standard TCP sockets in selected software that supports this type of communication, e.g. as upstream server for various **[reverse proxy](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)** mechanisms.
+Sockets Unix podem ser usados como alternativa aos sockets TCP padrão em softwares selecionados que oferecem suporte a esse tipo de comunicação, por exemplo, como servidor upstream para diversos mecanismos de **[proxy reverso](#can-i-use-asfs-ipc-behind-a-reverse-proxy-such-as-apache-or-nginx)**.
 
 ---
 
@@ -242,7 +242,7 @@ map $http_upgrade $connection_upgrade {
 }
 
 upstream asf-server {
-    # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock
+    # Você também pode usar um unix socket, se estiver habilitado, por exemplo unix:/run/asf-asf/asf.sock
     server 127.0.0.1:1242;
 }
 
@@ -258,17 +258,17 @@ server {
     location ~* /Api/NLog {
         proxy_pass http://asf-server;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # Os cabeçalhos X devem sempre ser especificados ao encaminhar requisições para o ASF
+        # Eles são essenciais para identificar corretamente o IP original, permitindo que o ASF, por exemplo, bloqueie os verdadeiros infratores em vez do seu servidor nginx
+        # Especificá-los permite que o ASF resolva corretamente os endereços IP dos usuários que fazem as requisições, fazendo o nginx funcionar como um proxy reverso
+        # Não especificá-los fará o ASF tratar o seu nginx como o cliente, e o nginx atuará como um proxy tradicional nesse caso
+        # Se você não puder hospedar o serviço nginx na mesma máquina do ASF, provavelmente vai querer definir KnownNetworks de forma adequada além desses cabeçalhos
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
 
-        # We add those 3 extra options for websockets proxying, see https://nginx.org/en/docs/http/websocket.html
+        # Adicionamos essas 3 opções extras para o proxy de websockets, veja https://nginx.org/en/docs/http/websocket.html
         proxy_http_version 1.1;
         proxy_set_header Connection $connection_upgrade;
         proxy_set_header Upgrade $http_upgrade;
@@ -277,11 +277,11 @@ server {
     location / {
         proxy_pass http://asf-server;
 
-        # X-headers should always be specified when proxying requests to ASF
-        # They're crucial for proper identification of original IP, allowing ASF to e.g. ban the actual offenders instead of your nginx server
-        # Specifying them allows ASF to properly resolve IP addresses of users making requests - making nginx work as a reverse proxy
-        # Not specifying them will cause ASF to treat your nginx as the client - nginx will act as a traditional proxy in this case
-        # If you're unable to host nginx service on the same machine as ASF, you most likely want to set KnownNetworks appropriately in addition to those
+        # Os cabeçalhos X devem sempre ser especificados ao encaminhar requisições para o ASF
+        # Eles são essenciais para identificar corretamente o IP original, permitindo que o ASF, por exemplo, bloqueie os verdadeiros infratores em vez do seu servidor nginx
+        # Especificá-los permite que o ASF resolva corretamente os endereços IP dos usuários que fazem as requisições, fazendo o nginx funcionar como um proxy reverso
+        # Não especificá-los fará o ASF tratar o seu nginx como o cliente, e o nginx atuará como um proxy tradicional nesse caso
+        # Se você não puder hospedar o serviço nginx na mesma máquina do ASF, provavelmente vai querer definir KnownNetworks de forma adequada além desses cabeçalhos
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $http_host;
@@ -301,12 +301,12 @@ Segue abaixo um exemplo de configuração Apache. Consulte a **[documentação](
 
         ServerName asf.mydomain.com
 
-        # TODO: Apache can't do case-insensitive matching properly, so we hardcode two most commonly used cases
-        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|ws://localhost/
+        # TODO: O Apache não consegue fazer correspondência sem diferenciar maiúsculas de minúsculas corretamente, então deixamos fixos os dois casos mais usados
+        # Você também pode usar um unix socket, se estiver habilitado, por exemplo unix:/run/asf-asf/asf.sock|ws://localhost/
         ProxyPass "/api/nlog" "ws://127.0.0.1:1242/api/nlog"
         ProxyPass "/Api/NLog" "ws://127.0.0.1:1242/Api/NLog"
 
-        # You can also use unix socket if you've enabled it, e.g. unix:/run/asf-asf/asf.sock|http://localhost/
+        # Você também pode usar um unix socket, se estiver habilitado, por exemplo unix:/run/asf-asf/asf.sock|http://localhost/
         ProxyPass "/" "http://127.0.0.1:1242/"
     </VirtualHost>
 </IfModule>

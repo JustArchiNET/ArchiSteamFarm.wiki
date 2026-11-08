@@ -29,7 +29,7 @@ Se você fez tudo certo, seu `csproj` será semelhante ao exemplo abaixo:
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Since you're loading plugin into the ASF process, which already includes those dependencies, IncludeAssets="compile" allows you to omit them from the final output -->
+    <!-- Como você está carregando o plugin dentro do processo do ASF, que já inclui essas dependências, IncludeAssets="compile" permite omiti-las da saída final -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
@@ -37,7 +37,7 @@ Se você fez tudo certo, seu `csproj` será semelhante ao exemplo abaixo:
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
+    <!-- Se estiver compilando com o binário DLL baixado, use isto em vez de <ProjectReference> acima -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>
