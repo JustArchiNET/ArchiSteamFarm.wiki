@@ -228,11 +228,11 @@ Typ `Guid?` mit dem Standardwert `null`. Diese Variable ermöglicht unseren **[S
 
 Während wir Ihnen empfehlen, GitHub zu verwenden, da es monatliche und einmalige Bezahloptionen bietet, sowie volle Automatisierung ermöglicht und Ihnen sofortigen Zugriff gewährt; unterstützen wir **auch** alle derzeit verfügbaren **[Spendenoptionen](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Weitere Informationen gibt es in **[in diesem Beitrag](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** (für Anweisungen, wie man mit anderen Methoden spenden kann, um eine manuelle Lizenz für einen bestimmten Zeitraum zu erhalten).
 
-Unabhängig von der verwendeten Methode, wenn Sie ASF Sponsoren sind, können Sie Ihre Lizenz **[hier](https://asf.justarchi.net/User)** erwerben. Sie müssen sich bei GitHub anmelden, um Ihre Identität zu bestätigen. Wir fragen nur nach öffentlichen einsehbaren Informationen, also Ihrem Benutzernamen. `LicenseID` besteht aus 32 Hexadezimalzeichen, z. B. `f6a0529813f74d119982eb4fe43a9a24`.
+Unabhängig von der verwendeten Methode: Wenn Sie ASF‑Sponsor sind, können Sie Ihre Lizenz **[hier](https://asf.justarchi.net/User)** erwerben. Sie müssen sich bei GitHub anmelden, um Ihre Identität zu bestätigen. Wir fragen nur nach öffentlichen einsehbaren Informationen, also Ihrem Benutzernamen. `LicenseID` besteht aus 32 Hexadezimalzeichen, z. B. `f6a0529813f74d119982eb4fe43a9a24`.
 
 **Stellen Sie sicher, dass Sie Ihre `LicenseID` nicht an andere Personen** teilen. Da es auf persönlicher Basis ausgegeben wird, könnte es widerrufen werden, wenn dieses durchgesickert. Wenn Ihnen dies zufällig passiert ist, können Sie eine neue von demselben Ort aus generieren.
 
-Sofern Sie keine zusätzlichen ASF-Funktionen aktivieren möchten, ist es nicht notwendig, die Lizenz zu erwerben/zur Verfügung zu stellen.
+Sofern Sie keine zusätzlichen ASF-Funktionen aktivieren möchten, ist es nicht notwendig, die Lizenz zu erwerben/anzugeben.
 
 ---
 
@@ -548,8 +548,8 @@ Typ `ImmutableList<byte>` mit einem leeren Standardwert. Diese Eigenschaft defin
 | 11   | BadgeLevelsDescending     | Versuche Spiele mit dem höchsten Abzeichen-Level zuerst zu sammeln                                                      |
 | 12   | RedeemDateTimesAscending  | Versuche die ältenen Spiele auf unserem Konto zuerst zu sammeln                                                         |
 | 13   | RedeemDateTimesDescending | Versuche die neuesten Spiele auf unserem Konto zuerst zu sammeln                                                        |
-| 14   | MarketableAscending       | Versuche zuerst Spiele mit nicht vermarktbaren Karten zu bewirtschaften (Warnung: teuer zu berechnen)                   |
-| 15   | MarketableDescending      | Versuche zuerst Spiele mit markierbaren Kartenabfällen zu bewirtschaften (Warnung: teuer zu berechnen)                  |
+| 14   | MarketableAscending       | Versucht, Spiele mit nicht marktfähigen Karten zuerst zu sammeln (Warnung: Berechnung ist ressourcen-/zeitintensiv)     |
+| 15   | MarketableDescending      | Versucht, Spiele mit marktfähigen Karten zuerst zu sammeln (Warnung: Berechnung ist ressourcen-/zeitintensiv)           |
 
 Da es sich bei dieser Variable um ein Array (Anordnung) (Anordnung) handelt, können mehrere verschiedene Einstellungen in einer festen Reihenfolge kombiniert werden. Beispielsweise indem Sie Werte von `15`, `11` und `7` einbeziehen; um zuerst nach marktfähigen Spielen, dann nach denen mit dem höchsten Abzeichen-Level, und schließlich alphabetisch zu sortieren. Wie Sie erraten können, dass Ihr die Reihenfolge ist tatsächlich entscheidend; umgekehrt (`7`, `11` und `15`) erzielt ein komplett anderes Ergebnis. Wenn zuerst Spiele alphabetisch sortiert werden, dann macht dies die anderen beiden praktisch nutzlos (Spielnamen sind einzigartig). Die Mehrheit der Benutzer wird wahrscheinlich nur eine Reihenfolge aus den Möglichen wählen, aber falls gewünscht, können Sie auch weiter nach zusätzlichen Parametern sortieren.
 

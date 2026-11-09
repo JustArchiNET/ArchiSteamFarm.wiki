@@ -521,6 +521,16 @@ Podle výše uvedeného, ale tentokrát je připojený server explicitně nedost
 
 ---
 
+### `Odhlášen ze Steamu: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` znamená, že vás jiné přihlášení v relaci vykopnulo. To můžete pozorovat přirozeně, např. při pokusu o spuštění hry ve vašem Steam klientovi a přijetí výzvy k nucenému zabití ostatních relací, taková chyba se pak očekává, stane se jediným okamžikem a nezpůsobí vám problémy. Pokud však raději vidíte opakovací smyčku ve vašich záznamech s konstantním `LoggedInElsewhere`, obvykle naznačuje, že buď jiná instance ASF nebo jiný nástroj bojuje za tuto relaci - běh stejného účtu ve více instancích ASF není podporován, a pokud používáte jiné nástroje, které hrají hru pod vaším jménem, budete je muset synchronizovat s využitím ASF.
+
+Protože je tento problém přímo spojen s běžícími hrami, je možné se jí vyhnout na straně ASF tím, že se zajistí, že ASF nikdy nebude muset hrát žádné hry. Jeden z nich by povolil **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** spolu s prázdným **[`CustomGameedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** a **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**pak nikdy nepokračujte v modulu, ani `hrát` hry ručně. To potenciálně pomáhá vyhnout se problému na straně ASF, ale nezaručuje nic - zastavení protichůdných instancí, nástroj nebo jiné sezení hry to pro vás.
+
+Je také vhodné zmínit, že to může být znamením **[další problém](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** , pokud se opakovací smyčka odehrává výhradně s vaším Steam klientem a ASF.
+
+---
+
 ### `Nelze získat informace o odznakech, zkuste to později!`
 
 Obvykle to znamená, že používáte PIN pro přístup k vašemu účtu, ale zapomněli jste ho vložit do ASF konfigurace. Musíte vložit platný PIN do vlastnosti `SteamParentalCode` , jinak ASF nebude mít přístup k většině webového obsahu, proto nebude moci správně fungovat. Přejděte na **[konfiguraci](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** , abyste se dozvěděli více o `SteamParentalCode`.

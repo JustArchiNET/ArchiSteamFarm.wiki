@@ -521,6 +521,16 @@ Wie oben, aber diesmal ist der Server, mit dem Sie verbunden sind, explizit nich
 
 ---
 
+### `Abgemeldet von Steam: Abgemeldet InElsewhere`, `LogonSessionErsetzung`
+
+`LoggedInElsewhere`/`LogonSessionErsetzte` zeigt an, dass Sie von einer anderen angemeldeten Sitzung abgeworfen wurden. Sie können dies natürlich beobachten, z.B. wenn du versuchst, ein Spiel in deinem Steam-Client zu starten und den Prompt über das gewaltsame Töten der anderen Spielsitzung zu akzeptieren, ein solcher Fehler wird dann erwartet, passiert ein einziges Mal und wird keine Probleme verursachen. Wenn Sie jedoch lieber eine Reconnect Schleife in Ihren Protokollen mit konstanter `LoggedInElsewhere`sehen, , dies zeigt in der Regel an, dass entweder eine andere ASF-Instanz oder ein anderes Werkzeug für diese Sitzung kämpft. Das Ausführen des gleichen Kontos in mehr als einer ASF-Instanz wird nicht unterstützt, und wenn Sie andere Tools verwenden, die das Spiel in Ihrem Namen spielen, müssen Sie sie selbst mit ASF-Nutzung synchronisieren.
+
+Da dieses Problem direkt mit laufenden Spielen verknüpft ist Es ist möglich, es auf der ASF-Seite zu vermeiden, indem sichergestellt wird, dass ASF nie irgendwelche Spiele spielen muss. Wer daran interessiert ist, würde **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** zusammen mit leeren **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** und **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)</a>**, dann niemals das Modul fortsetzen, noch `spielen` die Spiele manuell. Dies könnte dazu beitragen, das Problem auf ASF-Seite zu vermeiden aber garantiert nichts - das Stoppen von widersprüchlichen Instanzen, Tools oder anderen Session-Spielen wird das für Sie tun.
+
+Erwähnenswert ist auch, dass dies ein Zeichen für **[ein weiteres Problem](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** sein kann, wenn die Verbindungsschleife ausschließlich mit deinem Steam Client und ASF stattfindet.
+
+---
+
 ### `Konnte Abzeicheninformation nicht abfragen, wir versuchen es später erneut!`
 
 Normalerweise bedeutet dies, dass Sie die Steam-Familienansicht (PIN) verwenden, um auf das Konto zuzugreifen, aber Sie haben trotzdem vergessen, es in der ASF-Konfiguration anzugeben. Sie müssen eine gültige PIN in die Bot-Konfigurationsvariable `SteamParentalCode` eingeben, sonst kann ASF nicht auf die meisten Webinhalte zugreifen und somit nicht richtig funktionieren. Gehen Sie zu **[Konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** um mehr über `SteamParentalCode` zu erfahren.

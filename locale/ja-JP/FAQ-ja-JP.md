@@ -519,6 +519,16 @@ ASFでデフォルトプロトコルを使用してSteamサーバーとの接続
 
 ---
 
+### `Steamからログオフしました: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` は、他のログインしたセッションがあなたを追い出したことを示します。これは自然に観察できます。例: あなたのSteamクライアントでゲームを起動しようとし、他のプレイ中のセッションを強制的に終了することについてのプロンプトを受け入れるとき。 そのようなエラーは期待されています単一の時間を発生し、あなたの問題を引き起こすことはありませんただし、 `LoggedInElsewhere`を持つログに再接続ループが表示される場合があります。 これは通常、別のASFインスタンスまたは他のツールのいずれかが、そのプレイセッションのために戦っていることを示しています。複数のASFインスタンスで同じアカウントを実行することはサポートされていません。 名前でゲームをプレイする他のツールを使用している場合は、ASFの使用状況と同期する必要があります。
+
+この問題はゲームの実行に関連付けられているため、 ASFがゲームをプレイする必要がないことを保証することで、ASF側でそれを避けることができます。 One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. ASF側の問題を回避するのに役立つ可能性があります。 しかし、何も保証しません - 競合するインスタンス、ツールや他のセッションを停止することはあなたのためにそれを行います。
+
+また、再接続ループがSteamクライアントとASFだけで起こっている場合、 **[別の問題](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** の兆候になることも言えます。
+
+---
+
 ### `バッジ情報を取得できませんでした。後でもう一度お試しください！`
 
 通常、SteamペアレンタルPINを使用してアカウントにアクセスしていることを意味しますが、ASFの設定に入れるのを忘れています。有効なPINを `SteamParentalCode` botの設定プロパティに入力してください。 そうでなければ、ASFはほとんどのWebコンテンツにアクセスできないため、正常に動作することはできません。詳しくは、**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP)** で `SteamParentalCode` について確認してください。

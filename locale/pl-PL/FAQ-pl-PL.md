@@ -521,6 +521,16 @@ Jak wyżej, ale tym razem połączony serwer jest wyraźnie niedostępny. Zwykle
 
 ---
 
+### `Wylogowano z Steam: LoggedInElsewhere`, `LogonSessionRereplacement`
+
+`LoggedInElsewhere`/`LogonSessionRereplacement` wskazuje, że inna sesja zalogowana została Cię wyrzucona. Możesz to obserwować naturalnie, np. podczas próby uruchomienia gry w Twoim kliencie Steam i akceptacji protokółu o przymusowym zabijaniu drugiej sesji odtwarzania, taki błąd jest wtedy oczekiwany, zdarza się jednorazowo i nie spowoduje problemów. Jeśli jednak widzisz pętlę ponownego połączenia w swoich logach ze stałą `LoggedInElsewhere`, zazwyczaj wskazuje, że inna instancja ASF lub inne narzędzie walczy o tę sesję - uruchomienie tego samego konta w więcej niż jednej instancji ASF nie jest obsługiwane, i jeśli używasz innych narzędzi, które grają w grę na twoim imieniu, będziesz musiał zsynchronizować je z użyciem ASF.
+
+Ponieważ ten problem jest bezpośrednio powiązany z uruchomionymi grami, możliwe jest uniknięcie tego po stronie ASF poprzez zagwarantowanie, że ASF nigdy nie musi grać w żadne gry. Interesujące jest włączenie **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** wraz z pustym **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** i **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**następnie nigdy nie wznawiaj modułu ani `grać w` gry ręcznie. Działanie to potencjalnie pomaga uniknąć problemu po stronie ASF, ale nie gwarantuje niczego - zatrzymanie sprzecznych przykładów, narzędzia lub innych gier sesyjnych zrobi to dla Ciebie.
+
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
+---
+
 ### `Nie można uzyskać informacji o odznakach, spróbuje ponownie później!`
 
 Zazwyczaj oznacza to, że używasz kodu PIN rodzicielskiego Steam, aby uzyskać dostęp do swojego konta, ale zapomniałeś umieścić go w konfiguracji ASF. Musisz wprowadzić poprawny PIN w konfiguracji bota `SteamParentalCode` , w przeciwnym razie ASF nie będzie miał dostępu do większości treści internetowych, w związku z czym nie będzie w stanie działać prawidłowo. Przejdź do **[konfiguracja](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** aby dowiedzieć się więcej o `SteamParentalCode`.

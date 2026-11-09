@@ -521,6 +521,16 @@ In a very unlikely situation of having incorrect servers being cached, for examp
 
 ---
 
+### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` вказує на те, що деякі інші сеанси вигнали вас. Ви можете спостерігати цей природний прийом, напр. коли намагаюся запустити гру на вашому клієнті Steam, і прийняти запит про примусове вбивство іншої сесії, тоді така помилка очікується, відбуваються один раз і не викличе ваших питань. Однак, якщо ви швидше побачите цикл повторного з'єднання у своїх журналах з константою `LoggedInElsewhere`, це зазвичай вказує на те, що або інший екземпляр ASF або інший інструмент бореться за цю сесію - він запустить цей же обліковий запис більш ніж за підтримуваний екземпляр ASF, і якщо ви користуєтесь іншими інструментами, що грають у гру у вашому імені, то вам доведеться синхронізувати їх із самим використанням ASF.
+
+Так як ця проблема безпосередньо пов'язана з іграми, це можливо уникнути цього на стороні ASF, бо ASF ніколи не має грати ні ігри. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Робити це потенційно допоможе уникнути проблеми на стороні ASF, але нічого не гарантує - зупинка конфліктуючого наприклад, інструменту чи інших сесійних ігор зробить це для вас.
+
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
+---
+
 ### `Не вдалося отримати інформацію про значки, спробуйте ще раз пізніше!`
 
 Зазвичай це означає, що ви користуєтесь PIN-кодом батьків, щоб отримати доступ до облікового запису, але ви забули покласти його до ASF config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise ASF will not be able to access most of web content, therefore will not be able to work properly. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.

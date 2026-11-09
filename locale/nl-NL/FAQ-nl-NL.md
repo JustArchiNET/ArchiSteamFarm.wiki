@@ -521,6 +521,16 @@ Zoals per hierboven, maar deze keer is de server waarmee je verbinding hebt gema
 
 ---
 
+### `Uitgelogd van Steam: InElsewhere`, `LogonSessioned`
+
+`InElsewhere`/`LogonSessionVervanging` geeft aan dat een andere ingelogde sessie je eruit heeft geschopt Je kan dit natuurlijk waarnemen b.v. wanneer je probeert een spel te starten in je Steam client en wanneer je de vraag accepteert over het forceren van het afsluiten van de andere speelsessie, Men verwacht dan dat er één keer een dergelijke fout gebeurt en dat zal u geen problemen opleveren. Echter, als je een nieuwe verbindingslus ziet in je logs met een constante `LoggedInElsewhere`, dit geeft meestal aan dat een andere ASF-instantie of een andere tool vecht voor die sessie - hetzelfde account draaien in meer dan één ASF-instantie wordt niet ondersteund, en als je andere tools gebruikt die het spel in je naam spelen, moet je ze zelf synchroniseren met ASF-gebruik.
+
+Omdat deze kwestie direct verbonden is met lopende spellen, het is mogelijk om het aan de ASF-kant te voorkomen door ervoor te zorgen dat ASF nooit een spel hoeft te spelen. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Dit doen helpt mogelijk om het probleem aan de ASF-kant te vermijden. maar geen enkele garantie - het stoppen van conflicterende instanties, tool of andere sessie spelen zullen dat voor je doen.
+
+Het is ook de moeite waard om te vermelden dat dit een teken kan zijn van **[een ander probleem](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** als de verbinding lus plaatsvindt met je Steam-client en ASF.
+
+---
+
 ### `Kon badges informatie niet ophalen, zal het later opnieuw proberen!`
 
 Meestal betekent dit dat je een Steam ouderlijk PIN-code gebruikt om toegang te krijgen tot je account, maar dat je het bent vergeten om het in ASF-configuratie te zetten. U moet een geldige pincode invoeren `SteamParentalCode` bot configuratie eigenschap, Anders kan ASF geen toegang krijgen tot de meeste webinhoud, waardoor het niet goed kan werken. Ga naar **[configuratie](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** om meer te leren over `SteamParentalCode`.

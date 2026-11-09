@@ -640,6 +640,20 @@ The only proper solution to this problem is manually pausing your bot with `paus
 
 
 
+### `Αποσυνδέθηκε από το Steam: LoggedInElsewhere`, `LogonSessionΑντικαταστάθηκε`
+
+`LoggedInElsewhere`/`LogonSessionΑντικαταστάθηκε` δείχνει ότι κάποια άλλη συνδεδεμένη συνεδρία σας έχει διώξει. Μπορείτε να παρατηρήσετε αυτό φυσικά π.χ. όταν προσπαθείτε να εκκινήσετε ένα παιχνίδι στον πελάτη Steam σας και αποδεχτείτε την προτροπή για τη βίαιη δολοφονία της άλλης συνεδρίας παιχνιδιού, τέτοιο σφάλμα είναι τότε αναμενόμενο, συμβαίνει μια φορά και δεν θα σας προκαλέσει προβλήματα. Ωστόσο, αν προτιμάτε να δείτε έναν βρόχο επανασύνδεσης στα αρχεία καταγραφής σας με σταθερή `LoggedInElsewhere`, αυτό συνήθως δείχνει ότι είτε μια άλλη περίπτωση ASF είτε κάποιο άλλο εργαλείο αγωνίζεται για την συγκεκριμένη συνεδρία αναπαραγωγής - η εκτέλεση του ίδιου λογαριασμού σε περισσότερες από μία περιπτώσεις ASF δεν υποστηρίζεται, και αν χρησιμοποιείτε άλλα εργαλεία που παίζουν το παιχνίδι στο όνομά σας, θα πρέπει να τα συγχρονίσετε με τη χρήση ASF μόνοι σας.
+
+Δεδομένου ότι αυτό το ζήτημα συνδέεται άμεσα με την εκτέλεση παιχνιδιών, είναι δυνατό να το αποφύγετε από την πλευρά του ASF εξασφαλίζοντας ότι το ASF δεν χρειάζεται ποτέ να παίξει κανένα παιχνίδι. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Με αυτόν τον τρόπο μπορεί να βοηθήσει στην αποφυγή του προβλήματος από την πλευρά της ASF, αλλά δεν εγγυάται τίποτα - η διακοπή της σύγκρουσης παράδειγμα, εργαλείο ή άλλα παιχνίδια περιόδου λειτουργίας θα το κάνει αυτό για εσάς.
+
+Αξίζει επίσης να αναφέρουμε ότι αυτό μπορεί να είναι ένα σημάδι του **[ένα άλλο ζήτημα](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** αν ο βρόχος επανασύνδεσης συμβαίνει με τον πελάτη Steam και το ASF αποκλειστικά.
+
+
+
+---
+
+
+
 ### `Αδυναμία λήψης πληροφοριών εμβλημάτων, θα προσπαθήσετε ξανά αργότερα!`
 
 Συνήθως σημαίνει ότι χρησιμοποιείτε γονικό PIN Steam για να αποκτήσετε πρόσβαση στο λογαριασμό σας, ωστόσο ξέχασες να το τοποθετήσεις στο αρχείο ASF config. Πρέπει να βάλετε έγκυρο PIN στην ιδιοκτησία του bot `SteamParentalCode` , Διαφορετικά, η ASF δεν θα μπορεί να έχει πρόσβαση στο μεγαλύτερο μέρος του περιεχομένου του ιστού, επομένως δεν θα είναι σε θέση να λειτουργήσει σωστά. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.

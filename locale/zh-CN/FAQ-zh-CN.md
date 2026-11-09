@@ -523,6 +523,16 @@ ASF 将尽最大努力建立连接，不仅包括拉取最新的服务器列表�
 
 ---
 
+### `从 Steam 退出登录：LoggedInElsewhere`、`LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` 表示另外一个已登录会话将您踢掉线。在常规情况下，您也可能看到这条信息，比如尝试在 Steam 客户端上运行游戏，并且选择强制断开另一个会话，就会出现这个报错，这只会触发一次，并且不会引起任何问题。然而，如果您在日志中看到持续的 `LoggedInElsewhere` 重连循环，这通常表示另外一个 ASF 实例或者其他工具正在竞争游戏会话——在多个 ASF 实例中托管同一个帐户是不支持的，如果您正在使用其他工具玩游戏，则必须自行设法与 ASF 同步状态。
+
+因为这个问题与运行游戏直接相关，如果让 ASF 永远不游玩任何游戏，就可能在 ASF 这一侧避免问题。如果您愿意，可以启用 **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#farmingpreferences)**，并保持 **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#customgameplayedwhileidle)** 和 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN#gamesplayedwhileidle)** 为空，然后既不要恢复此模块，也不要手动 `play` 游戏。这样应该可以避免 ASF 引起此问题，但无法严格保证——必须停止冲突的实例、工具或其他在玩游戏的会话才行。
+
+值得一提的是，如果重连循环只在您的 Steam 客户端与 ASF 之间发生，则可能是[**另外一个问题**](#在我玩游戏的时候asf-将我的-steam-客户端踢掉线--this-account-is-logged-on-another-pc这个帐户在另一台电脑登录)的迹象。
+
+---
+
 ### `无法获取徽章信息，将稍后再试 ！`
 
 通常情况下，这意味着您需要通过 Steam 家庭监护 PIN 码来访问帐户，但您忘了将其写在 ASF 配置中。您必须把正确的 PIN 码写在 `SteamParentalCode` 机器人配置属性中，否则 ASF 就无法访问大多数 Web 内容，因而无法正常工作。您可以阅读[**配置**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-zh-CN)进一步了解 `SteamParentalCode`。

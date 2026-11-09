@@ -691,6 +691,20 @@ Ca în cele de mai sus, dar de data aceasta serverul cu care te-ai conectat este
 
 
 
+### `Deconectat de Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indică faptul că alte câteva logate în sesiune te-a dat afară. Puteți observa acest lucru în mod natural, de ex. când încerci să lansezi un joc în clientul tău Steam și să accepți prompt despre uciderea forțată a celeilalte sesiuni de joc, astfel de erori sunt așteptate, se întâmplă o singură dată și nu vă vor cauza probleme. Cu toate acestea, dacă preferi să vezi o buclă de reconectare în jurnalele tale cu constanta `LoggedInElsewhere`, acest lucru indică de obicei că fie o altă instanță ASF, fie un alt instrument se luptă pentru acea sesiune de joc - gestionarea aceluiași cont în mai multe instanțe ASF nu este acceptată, și dacă folosești alte instrumente care joacă jocul în numele tău, va trebui să le sincronizezi cu utilizarea ASF.
+
+Deoarece această problemă este direct asociată cu jocuri în desfășurare, este posibil să o evităm în partea ASF asigurându-se că ASF nu trebuie să joace niciodată. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Acest lucru poate ajuta la evitarea problemei în ceea ce privește ASF, dar nu garantează nimic - oprirea unei instanțe conflictuale, a unei unelte sau a altor sesiuni care joacă jocuri vor face asta pentru tine.
+
+De asemenea, merită să menționez că acesta poate fi un semn de **[o altă problemă](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** dacă bucla de reconectare se întâmplă cu clientul tău Steam și ASF exclusiv.
+
+
+
+---
+
+
+
 ### `Nu s-a putut obține informații despre insigne, va încerca din nou mai târziu!`
 
 De obicei, înseamnă că folosești PIN parental Steam pentru a-ți accesa contul, dar ai uitat să îl pui în configurație ASF. Trebuie să introduceți un PIN valid în proprietatea de configurare a botului `SteamParentalCode` , În caz contrar, ASF nu va putea accesa cea mai mare parte a conținutului web, prin urmare nu va putea funcționa corespunzător. Mergeți la **[configurația](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pentru a afla mai multe despre `SteamParentalCode`.

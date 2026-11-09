@@ -521,6 +521,16 @@ Comme indiqué ci-dessus, mais cette fois le serveur avec lequel vous vous êtes
 
 ---
 
+### `Déconnecté de Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indique qu'une autre session connectée vous a expulsé. Vous pouvez observer cela naturellement par ex. en essayant de lancer une partie dans votre client Steam et en acceptant l'invite sur la suppression forcée de l'autre session de jeu, une telle erreur est alors attendue, se produit une seule fois et ne vous causera pas de problèmes. Cependant, si vous préférez voir une boucle de reconnexion dans vos logs avec une constante `LoggedInElsewhere`, cela indique généralement que soit une autre instance ASF ou un autre outil se bat pour cette session de lecture - exécuter le même compte dans plusieurs instances ASF n'est pas pris en charge, et si vous utilisez d'autres outils qui jouent au jeu en votre nom, vous devrez les synchroniser avec l'utilisation d'ASF vous-même.
+
+Étant donné que ce problème est directement associé à des jeux en cours, il est possible de l'éviter du côté ASF en veillant à ce qu'ASF n'ait jamais à jouer à des jeux. Une personne intéressée pourrait activer **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** avec **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** et **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, puis ne reprenez jamais le module, ni `jouer à` les jeux manuellement. Cela aide potentiellement à éviter le problème du côté ASF, mais ne garantit rien - stopper l'instance en conflit, outil ou autre jeu de session le fera pour vous.
+
+Il convient également de mentionner que cela peut être un signe de **[un autre problème](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** si la boucle de reconnexion se produit exclusivement avec votre client Steam et ASF.
+
+---
+
 ### `Impossible d'obtenir des informations sur les badges, j'essaierai plus tard!`
 
 Généralement, cela signifie que vous utilisez le code PIN parent Steam pour accéder à votre compte, mais vous avez oublié de le mettre dans la configuration ASF. Vous devez mettre un code PIN valide dans la propriété de configuration de bot `SteamParentalCode` Dans le cas contraire, ASF ne pourra pas accéder à la plupart du contenu web, donc ne pourra pas fonctionner correctement. Rendez-vous vers la configuration **[](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** pour en savoir plus sur `SteamParentalCode`.

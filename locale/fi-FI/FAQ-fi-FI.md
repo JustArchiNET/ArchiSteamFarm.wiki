@@ -521,6 +521,16 @@ Kuten edellä, mutta tällä kertaa palvelin, johon olet yhdistänyt, ei ole nim
 
 ---
 
+### `Kirjautunut pois Steamista: LoggedInElsewhere`, `LogonSessionKorvattu`
+
+`LoggedInElsewhere`/`LogonSessionKorvattu` osoittaa, että jokin muu istunto on potkinut sinut ulos. Voit tarkkailla tätä luonnollisesti, esim. kun yrität käynnistää pelin Steam-asiakkaallasi ja hyväksyä kehotuksen siitä, että toinen soittoistunto tappaa voimakkaasti, tällainen virhe on sitten odotettavissa, tapahtuu yksi kerta eikä aiheuta sinulle ongelmia. Kuitenkin, jos mieluummin nähdä reconnection loop in your lokit vakio `LoggedInElsewhere`, tämä yleensä osoittaa, että joko toinen ASF instanssi tai jokin muu työkalu taistelee että pelaaminen istunto - käynnissä sama tili useammassa kuin yhdessä ASF instanssi ei ole tuettu, ja jos käytät muita työkaluja, jotka pelaavat peliä nimessäsi, sinun täytyy synkronoida ne ASF käyttö itse.
+
+Koska tämä kysymys liittyy suoraan käynnissä pelejä, on mahdollista välttää sitä ASF puolella varmistamalla, että ASF ei koskaan tarvitse pelata mitään pelejä. Yksi kiinnostunut tekemään, joka mahdollistaisi **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** yhdessä tyhjän **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** ja **[`PelitPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**sitten koskaan jatkaa moduulia, tai `pelata` pelejä manuaalisesti. Tämä saattaa auttaa välttämään ongelman ASF:n puolella, mutta ei takaa mitään - ristiriitaisen esimerkin, työkalun tai muun istunnon pelaamisen estäminen tekee sen sinulle.
+
+On myös syytä mainita, että tämä voi olla merkki **[toisesta numerosta](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** jos uudelleenyhteyssilmukka tapahtuu Steam-asiakkaan ja ASF:n kanssa.
+
+---
+
 ### `Merkkejä ei voitu saada, yritä myöhemmin uudelleen!`
 
 Yleensä se tarkoittaa, että käytät Steam vanhempien PIN-koodia päästäksesi tiliisi, mutta unohdit laittaa sen ASF asetukseen. Sinun täytyy asettaa kelvollinen PIN `SteamParentalCode` bot config ominaisuus, muuten ASF ei voi käyttää suurinta osaa verkkosisältöä, joten se ei voi toimia kunnolla. Head over to **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** in order to learn more about `SteamParentalCode`.

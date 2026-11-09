@@ -521,6 +521,16 @@ Som pr ovenfor, men denne gang den server, du har forbundet med, er eksplicit ut
 
 ---
 
+### `Logget af Steam: LoggedInElsewhere`, `LogonSessionErstattet`
+
+`LoggedInElsewhere`/`LogonSessionErstattet` angiver, at en anden indlogget session har sparket dig ud. Du kan observere dette naturligt f.eks når du forsøger at starte et spil i din Steam-klient og accepterer prompten om kraftigt at dræbe den anden spilsession, sådan fejl forventes derefter, sker en enkelt gang og vil ikke forårsage dig problemer. Men hvis du hellere ser en genforbindelses-loop i dine logs med konstant `LoggedInElsewhere`, Dette indikerer normalt, at enten en anden ASF instans eller et andet værktøj kæmper for at spille session - kører den samme konto i mere end én ASF instans er ikke understøttet, og hvis du bruger andre værktøjer, der spiller spillet i dit navn, er du nødt til at synkronisere dem med ASF brug selv.
+
+Da dette problem er direkte forbundet med kørende spil Det er muligt at undgå det på ASF side ved at sikre, at ASF aldrig behøver at spille nogen spil. En interesseret i at gøre det vil aktivere **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** sammen med tom **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** og **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, genoptag derefter aldrig modulet, ej heller `afspil` spillene manuelt. Gør det potentielt hjælper med at undgå problemet på ASF side, men garanterer ikke noget - stoppe modstridende eksempel, værktøj eller andre session spille spil vil gøre det for dig.
+
+Det er også værd at nævne, at dette kan være et tegn på **[et andet problem](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** hvis genforbindelses-løkken sker udelukkende med din Steam-klient og ASF.
+
+---
+
 ### `Kunne ikke hente badges information, vil prøve igen senere!`
 
 Normalt betyder det, at du bruger Steam-forældrepinkode til at få adgang til din konto, men du har glemt at sætte den i ASF-konfiguration. Du skal sætte gyldig pinkode i `SteamParentalCode` bot config egenskab, ellers vil ASF ikke være i stand til at få adgang til det meste af webindhold, vil derfor ikke være i stand til at fungere korrekt. Gå over til **[konfiguration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** for at lære mere om `SteamParentalCode`.

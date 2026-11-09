@@ -521,6 +521,16 @@ AS PER ABOOV, BUT DIS TIEM TEH SERVR UVE CONNECTD WIF IZ EXPLICITLY UNAVAILABLE.
 
 ---
 
+### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indicates that some other logged in session has kicked you out. You can observe this naturally e.g. when trying to launch a game in your Steam client and accepting the prompt about forcefully killing the other playing session, such error is then expected, happens a single time and will not cause you issues. However, if you rather see a reconnection loop in your logs with constant `LoggedInElsewhere`, this usually indicates that either another ASF instance or some other tool is fighting for that playing session - running the same account in more than one ASF instance is not supported, and if you're using other tools that play the game in your name, you'll have to synchronize them with ASF usage yourself.
+
+Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Doing that potentially helps to avoid the problem on ASF side, but doesn't guarantee anything - stopping conflicting instance, tool or other session playing games will do that for you.
+
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
+---
+
 ### `CUD NOT GIT BADGEZ INFORMASHUN, WE WILL TRY AGAIN LATR!`
 
 USUALLY IT MEANZ DAT URE USIN STEAM PARENTAL PIN 2 ACCES UR AKOWNT, YET U FORGOT 2 PUT IT IN ASF CONFIG. U MUST PUT VALID PIN IN `SteamParentalCode` BOT CONFIG PROPERTY, OTHERWIZE ASF WILL NOT BE ABLE 2 ACCES MOST OV WEB CONTENT, THEREFORE WILL NOT BE ABLE 2 WERK PROPERLY. HEAD OVAR 2 **[CONFIGURASHUN](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)** IN ORDR 2 LERN MOAR BOUT `SteamParentalCode`.

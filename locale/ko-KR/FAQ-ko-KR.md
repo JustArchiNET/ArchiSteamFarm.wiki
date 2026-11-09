@@ -519,6 +519,16 @@ ASF는 업데이트된 서버 목록을 요청하는 것뿐만 아니라, 마지
 
 ---
 
+### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indicates that some other logged in session has kicked you out. You can observe this naturally e.g. when trying to launch a game in your Steam client and accepting the prompt about forcefully killing the other playing session, such error is then expected, happens a single time and will not cause you issues. However, if you rather see a reconnection loop in your logs with constant `LoggedInElsewhere`, this usually indicates that either another ASF instance or some other tool is fighting for that playing session - running the same account in more than one ASF instance is not supported, and if you're using other tools that play the game in your name, you'll have to synchronize them with ASF usage yourself.
+
+Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Doing that potentially helps to avoid the problem on ASF side, but doesn't guarantee anything - stopping conflicting instance, tool or other session playing games will do that for you.
+
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
+---
+
 ### `배지 정보를 가져올 수 없습니다. 나중에 다시 시도합니다!`
 
 보통 Steam 자녀 보호 PIN을 사용하여 계정에 접근하고 있는데, ASF 설정에 이를 입력하지 않은 경우 발생합니다. 올바른 PIN을 `SteamParentalCode` 봇 설정 속성에 입력해야 하며, 그렇지 않으면 ASF가 대부분의 웹 콘텐츠에 접근할 수 없어 정상적으로 작동하지 못하게 됩니다. `SteamParentalCode`에 대해 더 자세히 알아보려면 **[configuration](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 을 참고하세요.

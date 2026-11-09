@@ -519,6 +519,16 @@ ASF會盡力去建立連線，這不只包含了嘗試獲取最新的伺服器�
 
 ---
 
+### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
+
+`LoggedInElsewhere`/`LogonSessionReplaced` indicates that some other logged in session has kicked you out. You can observe this naturally e.g. when trying to launch a game in your Steam client and accepting the prompt about forcefully killing the other playing session, such error is then expected, happens a single time and will not cause you issues. However, if you rather see a reconnection loop in your logs with constant `LoggedInElsewhere`, this usually indicates that either another ASF instance or some other tool is fighting for that playing session - running the same account in more than one ASF instance is not supported, and if you're using other tools that play the game in your name, you'll have to synchronize them with ASF usage yourself.
+
+Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Doing that potentially helps to avoid the problem on ASF side, but doesn't guarantee anything - stopping conflicting instance, tool or other session playing games will do that for you.
+
+It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+
+---
+
 ### `無法取得徽章頁資訊，我們將稍後再試！`
 
 通常這代表您需要使用Steam家庭監護PIN碼來存取您的帳號，但您忘了把它放在ASF設定檔中。您必須將正確的PIN碼填入&#8203;`SteamParentalCode`&#8203; Bot設定屬性，否則ASF會無法存取大部分的網頁內容，因此無法正確運作。請前往**[設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**頁面以了解更多關於 `SteamParentalCode` 的資訊。
