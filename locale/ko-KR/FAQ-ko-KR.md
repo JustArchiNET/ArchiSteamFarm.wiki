@@ -501,7 +501,7 @@ ASF 쪽에서 발생하는 두 원인 모두 실질적으로 우회하기 매우
 
 ---
 
-### `Steam 연결이 끊어졌습니다!` - Steam 서버와 연결을 설정할 수 없습니다.
+### `Disconnected from Steam!` - Steam 서버와 연결을 설정할 수 없습니다.
 
 ASF는 Steam 서버와의 연결을 **시도** 할 수만 있으며, 인터넷 연결 부족, Steam 서버 다운, 방화벽에 의한 연결 차단, 제3자 도구, 잘못 설정된 라우팅 경로, 일시적인 장애 등 다양한 이유로 실패할 수 있습니다. 좀 더 자세한 실패 원인을 확인하려면 `Debug` 모드를 활성화할 수 있는데, 대부분의 경우 이는 본인의 설정으로 인한 문제입니다. 예를 들어 다수의 Steam IP를 블랙리스트로 등록하는 "CS:GO MM Server Picker"와 같은 도구를 사용하면 Steam 네트워크에 접속하기가 매우 어려워질 수 있습니다.
 
@@ -521,11 +521,11 @@ ASF는 업데이트된 서버 목록을 요청하는 것뿐만 아니라, 마지
 
 ### `Logged off of Steam: LoggedInElsewhere`, `LogonSessionReplaced`
 
-`LoggedInElsewhere`/`LogonSessionReplaced` indicates that some other logged in session has kicked you out. You can observe this naturally e.g. when trying to launch a game in your Steam client and accepting the prompt about forcefully killing the other playing session, such error is then expected, happens a single time and will not cause you issues. However, if you rather see a reconnection loop in your logs with constant `LoggedInElsewhere`, this usually indicates that either another ASF instance or some other tool is fighting for that playing session - running the same account in more than one ASF instance is not supported, and if you're using other tools that play the game in your name, you'll have to synchronize them with ASF usage yourself.
+`LoggedInElsewhere`/`LogonSessionReplaced` 는 로그인된 다른 세션에 의해 접속이 끊겼음을 나타냅니다. 예를 들어 Steam 클라이언트에서 게임을 실행하려 할 때 다른 세션의 연결을 강제로 끊게 된다는 안내에 동의하면 이 현상을 자연스럽게 볼 수 있습니다. 이 경우 해당 오류는 예상된 동작이고 한 번만 발생하므로 문제를 일으키지 않습니다. 하지만 로그에서 `LoggedInElsewhere`가 계속 반복되는 재연결 루프가 보인다면, 보통 다른 ASF 인스턴스나 다른 도구가 해당 플레이 세션을 두고 다투고 있다는 뜻입니다. 같은 계정을 둘 이상의 ASF 인스턴스에서 실행하는 것은 지원되지 않으며, 사용자 대신 게임을 실행하는 다른 도구를 사용 중이라면 해당 도구와 ASF의 사용을 직접 조율해야 합니다.
 
-Since this issue is directly associated with running games, it's possible to avoid it on the ASF side by ensuring that ASF never has to play any games. One interested in doing that would enable **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#farmingpreferences)** together with empty **[`CustomGamePlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#customgameplayedwhileidle)** and **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#gamesplayedwhileidle)**, then never resume the module, nor `play` the games manually. Doing that potentially helps to avoid the problem on ASF side, but doesn't guarantee anything - stopping conflicting instance, tool or other session playing games will do that for you.
+이 문제는 게임 실행과 직접 관련되어 있으므로, ASF가 게임을 아예 실행하지 않도록 하면 ASF 쪽에서는 문제를 피할 수 있습니다. 이렇게 하려면 **[`FarmingPausedByDefault`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#farmingpreferences)** 를 활성화하고, **[`CustomGamePlayedWhileIdle`](...)**과 **[`GamesPlayedWhileIdle`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr#customgameplayedwhileidle)** 을 비워 둔 다음, 모듈을 재개하지도, 게임을 수동으로 `play`하지도 않으면 됩니다. 이렇게 하면 ASF 쪽에서 문제를 피하는 데 도움이 될 수 있지만 아무것도 보장하지는 않습니다. 게임을 실행 중인 충돌 상대(인스턴스, 도구 또는 다른 세션)를 멈추는 것이 근본적인 해결책입니다.
 
-It's also worthy to mention that this can be a sign of **[another issue](#asf-is-kicking-my-steam-client-session-while-im-playing--this-account-is-logged-on-another-pc)** if the reconnection loop is happening with your Steam client and ASF exclusively.
+재접속 루프가 Steam 클라이언트와 ASF 사이에서만 발생한다면, 이는 **[또 다른 문제](#%ED%94%8C%EB%A0%88%EC%9D%B4-%EC%A4%91%EC%9D%B8%EB%8D%B0-asf%EA%B0%80-%EC%A0%9C-steam-%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%84%B8%EC%85%98%EC%9D%84-%EA%B0%95%EC%A0%9C%EB%A1%9C-%EC%A2%85%EB%A3%8C%EC%8B%9C%EC%BC%9C%EC%9A%94--%EC%9D%B4-%EA%B3%84%EC%A0%95%EC%9D%80-%EB%8B%A4%EB%A5%B8-pc%EC%97%90%EC%84%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EB%90%98%EC%96%B4-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4)** 의 신호일 수도 있다는 점도 언급할 만합니다.
 
 ---
 
