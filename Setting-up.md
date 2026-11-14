@@ -47,7 +47,7 @@ Package names depend on the Linux distribution that you're using, we've listed t
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, in version `5.0` or higher)
 - `tzdata` (`timezone`)
 
