@@ -12,7 +12,7 @@
 
 * **[:house_with_jardin: Casa](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-pt-BR)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-pt-BR)**
-* **[⚙️ Configurar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(comece aqui)**
+* **[⚙️ Configurar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-pt-PT)** **(comece aqui)**
 
 
 ## 👨‍🎓 Principal

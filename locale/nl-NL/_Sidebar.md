@@ -12,7 +12,7 @@
 
 * **[🏡 Start](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-nl-NL)**
 * **[💬 FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-nl-NL)**
-* **[⚙️ instellen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start hier)**
+* **[⚙️ instellen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-nl-NL)** **(start hier)**
 
 
 ## 👨‍🎓 Algemeen

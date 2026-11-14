@@ -12,7 +12,7 @@
 
 * **[🏡 Koti](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-fi-FI)**
 * **[💬 UKK](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-fi-FI)**
-* **[⚙️ Käytön aloittaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(aloita tästä)**
+* **[⚙️ Käytön aloittaminen](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-fi-FI)** **(aloita tästä)**
 
 
 ## 👨‍🎓️ Pääasiat

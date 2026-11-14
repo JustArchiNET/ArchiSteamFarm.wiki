@@ -12,7 +12,7 @@
 
 * **[🏡 Domovská stránka](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-cs-CZ)**
 * **[💬 Často kladené otázky](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-cs-CZ)**
-* **[⚙️ Nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(začněte zde)**
+* **[⚙️ Nastavení](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-cs-CZ)** **(začněte zde)**
 
 
 ## Hlavní

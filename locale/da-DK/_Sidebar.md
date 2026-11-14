@@ -12,7 +12,7 @@
 
 * **[🏡 Hjem](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-da-DK)**
 * **[:speech_ballon: FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-da-DK)**
-* **[⚙️ Opsætning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(start her)**
+* **[⚙️ Opsætning](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-da-DK)** **(start her)**
 
 
 ## 👨‍🎓 Main

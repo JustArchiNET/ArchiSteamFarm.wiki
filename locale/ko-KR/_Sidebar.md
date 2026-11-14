@@ -12,7 +12,7 @@
 
 * **[🏡 홈](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ko-KR)**
 * **[💬 자주 묻는 질문](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ko-KR)**
-* **[⚙️ 시작하기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-kr)** **(여기서부터)**
+* **[⚙️ 시작하기](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ko-KR)** **(여기서부터)**
 
 
 ## 👨‍🎓️ 메인

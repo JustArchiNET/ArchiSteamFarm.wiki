@@ -10,48 +10,48 @@
 
 ## 👨‍🏫 Bază
 
-* **[🏡 Pagina principală](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home)**
-* **[💬 Întrebări frecvente (FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**
-* **[⚙️ Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** **(începeți aici)**
+* **[🏡 Pagina principală](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-ro-RO)**
+* **[💬 Întrebări frecvente (FAQ)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ro-RO)**
+* **[⚙️ Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up-ro-RO)** **(începeți aici)**
 
 
 ## 👨‍🎓 Principal
 
-* **[👥 Activatorul de coduri în plan secundar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer)**
-* **[📢 Comenzi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands)**
-* **[🛠️ Compatibilitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility)**
-* **[🔧 Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration)**
-* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin)**
-* **[📋 Gestionare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management)**
-* **[⏱️ Performanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance)**
-* **[📡 Comunicare la distanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)**
-* **[👪 Împărtășire în familie Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing)**
-* **[🔄 Schimburi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading)**
+* **[👥 Activatorul de coduri în plan secundar](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer-ro-RO)**
+* **[📢 Comenzi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ro-RO)**
+* **[🛠️ Compatibilitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ro-RO)**
+* **[🔧 Configurare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ro-RO)**
+* **[🎴 ItemsMatcherPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-ro-RO)**
+* **[📋 Gestionare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ro-RO)**
+* **[⏱️ Performanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Performance-ro-RO)**
+* **[📡 Comunicare la distanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-ro-RO)**
+* **[👪 Împărtășire în familie Steam](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Steam-Family-Sharing-ro-RO)**
+* **[🔄 Schimburi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Trading-ro-RO)**
 
 
 ## 🧙 Avansat
 
-* **[⌨️ Argumente din linie comandă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**
-* **[🚧 Versiuni vechi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation)**
-* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker)**
-* **[🤔 Întrebări frecvente extinse](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ)**
-* **[🚀 Configurare de înaltă performanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup)**
-* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)**
-* **[🌐 Localizare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization)**
-* **[📝 Logare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging)**
-* **[💾 Configurare memorie redusă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup)**
-* **[:man_detective_medium light_skin_tone: MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin)**
-* **[🔌 Pluginuri](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins)**
-* **[🔐 Securitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security)**
-* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin)**
-* **[📦 Părți terțe](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party)**
-* **[📵 Autentificare în doi pași](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication)**
+* **[⌨️ Argumente din linie comandă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ro-RO)**
+* **[🚧 Versiuni vechi](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Deprecation-ro-RO)**
+* **[🐳 Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ro-RO)**
+* **[🤔 Întrebări frecvente extinse](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Extended-FAQ-ro-RO)**
+* **[🚀 Configurare de înaltă performanță](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/High-performance-setup-ro-RO)**
+* **[🔗 IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ro-RO)**
+* **[🌐 Localizare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Localization-ro-RO)**
+* **[📝 Logare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Logging-ro-RO)**
+* **[💾 Configurare memorie redusă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Low-memory-setup-ro-RO)**
+* **[:man_detective_medium light_skin_tone: MonitoringPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/MonitoringPlugin-ro-RO)**
+* **[🔌 Pluginuri](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-ro-RO)**
+* **[🔐 Securitate](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ro-RO)**
+* **[⬆️ SteamTokenDumperPlugin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/SteamTokenDumperPlugin-ro-RO)**
+* **[📦 Părți terțe](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Third-party-ro-RO)**
+* **[📵 Autentificare în doi pași](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ro-RO)**
 
 
 ## 👷 Dezvoltatori
 
-* **[🏗️ Compilare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation)**
+* **[🏗️ Compilare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compilation-ro-RO)**
 * **[🤝 Ghid pentru contributii](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**
-* **[⚖️ Licenţă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License)**
-* **[🥷 Dezvoltarea plugin-urilor](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development)**
-* **[🏭 Ciclu de lansare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle)**
+* **[⚖️ Licenţă](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/License-ro-RO)**
+* **[🥷 Dezvoltarea plugin-urilor](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Plugins-development-ro-RO)**
+* **[🏭 Ciclu de lansare](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Release-cycle-ro-RO)**
