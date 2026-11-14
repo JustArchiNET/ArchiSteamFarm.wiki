@@ -54,7 +54,7 @@ Package names depend on the Linux distribution that you're using, we've listed t
 At least a majority of those should be already natively available on your system. For example, the minimal installation of Debian stable usually requires only `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- You don't need anything specifically, but you should have latest version of macOS installed, at least 12.0+
+- You don't need anything specifically, but you should have latest version of macOS installed, at least 15+
 
 ---
 
