@@ -47,14 +47,14 @@
 - `libgcc-s1`&#8203;（&#8203;`libgcc1`&#8203;、&#8203;`libgcc`&#8203;）
 - `libgssapi-krb5-2`&#8203;（&#8203;`libkrb5-3`&#8203;、&#8203;`krb5-libs`&#8203;）
 - `libicu`&#8203;（&#8203;`icu-libs`&#8203;，您的發行版本的最新版，例如&#8203;`libicu76`&#8203;）
-- `libssl3`&#8203;（&#8203;`libssl`&#8203;、&#8203;`openssl-libs`&#8203;，您的發行版本的最新版，且至少為&#8203;`1.1.X`&#8203;版本）
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6`&#8203;（&#8203;`libstdc++`&#8203;，&#8203;`5.0`&#8203;版本或更高）
 - `tzdata` (`timezone`)
 
 上述大多數套件應早已安裝於您的系統中。舉例來說，Debian穩定版的最小安裝通常也只需再安裝&#8203;`libicu76`&#8203;即可。
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**&#8203;：
-- 您不必做額外的事情，但您仍應安裝最新版本的macOS，至少為12.0+版本
+- 您不必做額外的事情，但您仍應安裝最新版本的macOS，至少為15+版本
 
 ---
 

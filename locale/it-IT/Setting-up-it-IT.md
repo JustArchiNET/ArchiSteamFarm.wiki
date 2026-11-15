@@ -47,14 +47,14 @@ Il nome del pacchetto varia in base alla distribuzione di Linux che stai usando,
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, ultima versione per la tua distribuzione, ad esempio `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, ultima versione per la tua distribuzione, almeno `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, ultima versione per la tua distribuzione, almeno `1. .X`)
 - `libstdc++6` (`libstdc++`, nella versione `5.0` o superiore)
 - `tzdata` (`timezone`)
 
 Almeno una maggioranza di questi dovrebbe essere già nativamente disponibile sul vostro sistema. Ad esempio, l'installazione minima di Debian stable di solito richiede solo `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Non hai bisogno di nulla in particolare, ma dovresti avere l'ultima versione di macOS installata, almeno 12.0+
+- Non hai bisogno di nulla in particolare, ma dovresti avere l'ultima versione di macOS installata, almeno 15+
 
 ---
 

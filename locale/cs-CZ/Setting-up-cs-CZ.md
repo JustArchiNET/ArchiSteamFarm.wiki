@@ -47,14 +47,14 @@ Názvy balíčků závisí na distribuci Linuxu, kterou používáte, jsme vyjme
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, nejnovější verze pro vaši distribuci, například `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, nejnovější verze pro vaši distribuci, alespoň `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, nejnovější verze pro vaši distribuci, alespoň `1. .X`)
 - `libstdc++6` (`libstdc++`, ve verzi `5.0` nebo vyšší)
 - `tzdata` (`timezone`)
 
 Alespoň většina z nich by měla být již ve vašem systému k dispozici. Například minimální instalace Debian stable obvykle vyžaduje pouze `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Nepotřebujete nic konkrétního, ale měli byste mít nainstalovanou nejnovější verzi macOS alespoň 12.0+
+- Nepotřebujete nic konkrétního, ale měli byste mít nainstalovanou nejnovější verzi macOS alespoň 15+
 
 ---
 

@@ -47,14 +47,14 @@
 - `libgc-s1` (`libgc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, остання версія для вашого дистрибутиву, наприклад `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl` `openssl-libs`, остання версія для вашого розподілу, принаймні, `1. .X`)
 - `libstdc+6` (`libstdc++`, у версії `5.0` або вище)
 - `tzdata` (`timezone`)
 
 Принаймні більшість з них мають бути вже нативно доступні у вашій системі. Наприклад, мінімальна установка Debian стабільна зазвичай вимагає лише `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Вам не потрібно нічого конкретно, але вам потрібно встановити останню версію macOS, принаймні 12.0+
+- Вам не потрібні нічого конкретно, але вам потрібно встановити останню версію macOS, принаймні 15+
 
 ---
 

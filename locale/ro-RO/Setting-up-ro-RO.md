@@ -47,14 +47,14 @@ Numele pachetelor depind de distributia Linux pe care o folositi, am listat cele
 - `libgcc-s1` (`libgc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, ultima versiune pentru distribuția dvs., de exemplu `libicu76`)
-- `libssl3` (`libssl`, `openssl-lib-libs`, cea mai recentă versiune pentru distribuția dvs., cel puțin `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, ultima versiune pentru distribuție, cel puțin `1. .X`)
 - `libstdc+6` (`libstdc++`, în versiunea `5.0` sau mai mare)
 - `tzdata` (`timezone`)
 
 Cel puţin majoritatea acestora ar trebui să fie deja disponibile pe sistemul dumneavoastră. De exemplu, instalarea minimă a Debian stable necesită de obicei doar `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Nu aveți nevoie de nimic specific, dar ar trebui să aveți instalată cea mai recentă versiune de macOS, cel puțin 12.0+
+- Nu aveți nevoie de nimic specific, dar ar trebui să aveți instalată cea mai recentă versiune de macOS, cel puțin 15 +
 
 ---
 

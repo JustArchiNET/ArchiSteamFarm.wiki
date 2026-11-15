@@ -47,14 +47,14 @@ Pakkenavne afhænger af Linux-distributionen, som du bruger, vi har listet de me
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, seneste version til din distribution, for eksempel `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, seneste version til din distribution, mindst `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, seneste version til din distribution, mindst `1. .X`)
 - `libstdc++6` (`libstdc++`, i version `5.0` eller højere)
 - `tzdata` (`timezone`)
 
 Mindst et flertal af dem bør allerede indbygget tilgængelig på dit system. For eksempel kræver den minimale installation af Debians stabil normalt kun `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Du behøver ikke noget specifikt, men du bør have den nyeste version af macOS installeret, mindst 12.0+
+- Du behøver ikke noget specifikt, men du skal have den nyeste version af macOS installeret, mindst 15 +
 
 ---
 

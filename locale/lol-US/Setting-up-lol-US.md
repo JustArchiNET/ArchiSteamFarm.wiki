@@ -47,14 +47,14 @@ PACKAGE NAMEZ DEPEND ON TEH LINUX DISTRIBUSHUN DAT URE USIN, WEVE LISTD TEH MOST
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, 4 EXAMPLE `libicu76`)
-- code>libssl3</code> (`libssl`, `openssl-libs`, LATEST VERSHUN 4 UR DISTRIBUSHUN, AT LEAST `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, IN VERSHUN `5.0` OR HIGHR)
 - `tzdata` (`timezone`)
 
 AT LEAST MAJORITY OV DOSE SHUD BE ALREADY NATIVELY AVAILABLE ON UR SISTEM. 4 EXAMPLE, TEH MINIMAL INSTALLASHUN OV DEBIAN STABLE USUALLY REQUIREZ ONLY `libicu76`.
 
 #### **[MACOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- U DOAN NED ANYTHIN SPECIFICALLY, BUT U SHUD HAS LATEST VERSHUN OV MACOS INSTALLD, AT LEAST 12.0+
+- U DOAN NED ANYTHIN SPECIFICALLY, BUT U SHUD HAS LATEST VERSHUN OV MACOS INSTALLD, AT LEAST 15+
 
 ---
 

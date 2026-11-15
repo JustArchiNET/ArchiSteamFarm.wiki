@@ -47,14 +47,14 @@ Paketin nimet riippuvat käyttämästäsi Linux-jakelusta, olemme lisänneet kai
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, uusin versio jakelustasi, esimerkiksi `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, uusin versio jakelustasi, vähintään `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, uusin versio jakelustasi, vähintään `1. .X`)
 - `libstdc++6` (`libstdc++`, versiossa `5.0` tai uudempi)
 - `tzdata` (`timezone`)
 
 Ainakin suurimman osan näistä pitäisi olla jo syntyperäisesti saatavilla järjestelmässäsi. Esimerkiksi, minimaalinen asennus Debian-stabiili vaatii yleensä vain `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Et tarvitse mitään erityisesti, mutta sinulla pitäisi olla uusin versio macOS, vähintään 12.0+
+- Et tarvitse mitään erityisesti, mutta sinun pitäisi olla uusin versio macOS asennettuna, vähintään 15+
 
 ---
 

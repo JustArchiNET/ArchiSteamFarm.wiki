@@ -47,14 +47,14 @@ OS固有ビルドの場合、.NET SDKやランタイムのインストールな�
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, あなたのディストリビューションの最新バージョン, 例えば `libicu76`)
-- `libssl3`（`libssl`、`openssl-libs`、ディストリビューション用の最新バージョン、少なくとも`1.1.X`）
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6`（`libstdc++`、バージョン`5.0`以上）
 - `tzdata` (`timezone`)
 
 これらの大部分は、すでにシステム上でネイティブに利用可能であるはずです。例えば、Debian stable の最小インストールは通常、 `libicu76` のみを必要とします。
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**
-- 具体的には何も必要ありませんが、最新バージョンの macOS がインストールされている必要があります。少なくとも 12.0+
+- 具体的には何も必要ありませんが、最新バージョンの macOS をインストールする必要があります。少なくとも 15+
 
 ---
 

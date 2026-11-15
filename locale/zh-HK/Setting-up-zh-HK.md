@@ -40,27 +40,27 @@ Keep in mind that you don't need to do anything else for OS-specific builds, esp
 - 強烈建議您確保已安裝所有 Windows 更新。 If you don't have them enabled, then at the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)** and **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. You don't need to worry about that if your Windows is up-to-date, or at least recent enough.
 
 #### **[Linux](https://docs.microsoft.com/dotnet/core/install/linux)**:
-套裝名稱因您使用的 Linux 版本而異，我們列出了最常見的套裝軟件名稱。 您可以獲得所有這些適用於您操作系統的本機套件管理器（如適用於 Debian 的`apt`或適用於 CentOS 的 `yum`）。 Those are pretty standard libraries that should be available regardless of what distribution you're using, it's only a matter of finding out how they're called in your environment of choice.
+套裝名稱因您使用的 Linux 版本而異，我們列出了最常見的套裝軟件名稱。您可以獲得所有這些適用於您操作系統的本機套件管理器（如適用於 Debian 的`apt`或適用於 CentOS 的 `yum`）。 Those are pretty standard libraries that should be available regardless of what distribution you're using, it's only a matter of finding out how they're called in your environment of choice.
 
 - `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
 - `libc6` (`libc`)
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, in version `5.0` or higher)
 - `tzdata` (`timezone`)
 
 At least a majority of those should be already natively available on your system. For example, the minimal installation of Debian stable usually requires only `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- You don't need anything specifically, but you should have latest version of macOS installed, at least 12.0+
+- You don't need anything specifically, but you should have latest version of macOS installed, at least 15+
 
 ---
 
 ### 下載
 
-由於我們已經有了所有必需的依賴項，下一步是下載 **[最新發佈的ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**。 ASF有多種型號可供選擇，您盡可選擇與您的操作系統和架構相匹配的軟件包。 例如，如果您使用` 64 `位` Windows `，那麼您需要` ASF-win-x64 `包。 有關可用變體的更多信息，請訪問** [兼容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility) **部分。 ASF is also able to run in the environments that we're not building OS-specific package for, such as **32-bit Windows**, but you'll need **[generic setup](#generic-setup)** for that.
+由於我們已經有了所有必需的依賴項，下一步是下載 **[最新發佈的ASF](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)**。 ASF有多種型號可供選擇，您盡可選擇與您的操作系統和架構相匹配的軟件包。例如，如果您使用` 64 `位` Windows `，那麼您需要` ASF-win-x64 `包。有關可用變體的更多信息，請訪問** [兼容性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility) **部分。 ASF is also able to run in the environments that we're not building OS-specific package for, such as **32-bit Windows**, but you'll need **[generic setup](#generic-setup)** for that.
 
 ![資產](https://i.imgur.com/Ym2xPE5.png)
 
@@ -96,13 +96,13 @@ ASF configuration can be done in several ways - through our built-in ASF-ui fron
 
 Navigate to our **[web config generator](https://justarchinet.github.io/ASF-WebConfigGenerator)** page with your favourite browser. We recommend Chrome or Firefox, but it should not matter as long as your browser works for everything else.
 
-打開頁面後，切換到「機械人」選項卡。 現在，您應該會看到類似于下面的頁面：
+打開頁面後，切換到「機械人」選項卡。現在，您應該會看到類似于下面的頁面：
 
 ![Bot tab](https://i.imgur.com/aF3k8Rg.png)
 
 如果您剛剛下載的 ASF 版本比網頁設定檔產生器的預設版本更舊，從下拉菜單中選擇您的 ASF 版本即可。 This can (rarely) happen, as the config generator can be used for generating configs to newer (pre-release) ASF versions that weren't marked as stable yet. You've downloaded latest stable release of ASF that is verified to work reliably, so it might be a bit older than the absolute cutting edge version, which is totally not suitable for the first-time use.
 
-Start from **putting name for your bot** into the field highlighted as red, called `Name`. 這可以是您想要使用的任何名稱，例如您的昵稱、帳戶名、號碼或任何其他名稱。 只有一個詞不能使用，`ASF`，因為該關鍵字是為全域設定檔保留的。 除此之外，您的機械人名稱不能以點開頭（ASF會忽略這些檔）。 We also recommend that you avoid using spaces, you can use `_` as a word separator if needed - not a strict requirement, but you'll have hard time using ASF commands otherwise.
+Start from **putting name for your bot** into the field highlighted as red, called `Name`. 這可以是您想要使用的任何名稱，例如您的昵稱、帳戶名、號碼或任何其他名稱。只有一個詞不能使用，`ASF`，因為該關鍵字是為全域設定檔保留的。除此之外，您的機械人名稱不能以點開頭（ASF會忽略這些檔）。 We also recommend that you avoid using spaces, you can use `_` as a word separator if needed - not a strict requirement, but you'll have hard time using ASF commands otherwise.
 
 Bot name decided? Great, in the next step, **change `Enabled` switch to be on**, that one defines whether your bot is supposed to be started by ASF automatically after launch (of the program). Not doing that will cause ASF to state that your bot is disabled in the configuration file, and it'll wait for your input to start it, which is not what we want to be doing in this example.
 
@@ -120,7 +120,7 @@ After following with everything above, so once again, **bot name**, **enabled sw
 
 You can now hit "download" button and our web config generator will generate new `json` file based on your chosen name. Save that file into `config` directory which is located in the folder inside which you've extracted the zip file in the previous step.
 
-恭喜！ 您剛剛完成了 ASF 機械人的基礎配置。 There's a lot more to discover, but for now this is everything that you need.
+恭喜！您剛剛完成了 ASF 機械人的基礎配置。 There's a lot more to discover, but for now this is everything that you need.
 
 ---
 

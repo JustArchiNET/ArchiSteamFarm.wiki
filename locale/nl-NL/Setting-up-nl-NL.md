@@ -47,14 +47,14 @@ Pakket namen hangen af van de Linux distributie die u gebruikt, we hebben de mee
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, nieuwste versie voor je distributie, bijvoorbeeld `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, laatste versie voor jouw distributie, minstens `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, laatste versie voor je distributie, minstens `1. .X`)
 - `libstdc++6` (`libstdc++`, in versie `5.0` of hoger)
 - `tzdata` (`timezone`)
 
 Ten minste een meerderheid daarvan zou al beschikbaar moeten zijn op uw systeem. Bijvoorbeeld, de minimale installatie van Debian stal vereist meestal alleen `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- Je hebt niets specifieks nodig, maar je moet de nieuwste versie van macOS geïnstalleerd hebben, ten minste 12.0+
+- Je hebt niets specifieks nodig, maar je moet de nieuwste versie van macOS geïnstalleerd hebben, ten minste 15+
 
 ---
 

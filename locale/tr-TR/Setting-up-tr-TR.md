@@ -47,14 +47,14 @@ Paket adları, kullandığınız Linux dağıtımına bağlıdır, en yaygın ol
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, latest version for your distribution, for example `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, `5.0` veya daha yüksek bir versiyon)
 - `tzdata` (`timezone`)
 
 Bunların en azından çoğunluğu sisteminizde yerel olarak mevcut olmalıdır. For example, the minimal installation of Debian stable usually requires only `libicu76`.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- You don't need anything specifically, but you should have latest version of macOS installed, at least 12.0+
+- You don't need anything specifically, but you should have latest version of macOS installed, at least 15+
 
 ---
 

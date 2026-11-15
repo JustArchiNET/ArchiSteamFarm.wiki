@@ -47,14 +47,14 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, 사용 중인 배포판의 최신 버전, 예: `libicu76`)
-- `libssl3` (`libssl`, `openssl-libs`, 사용 중인 배포판의 최신 버전, 최소 `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
 - `libstdc++6` (`libstdc++`, `5.0` 이상 버전)
 - `tzdata` (`timezone`)
 
 적어도 이들 중 대부분은 시스템에 이미 기본으로 제공되고 있을 것입니다. 예를 들어 Debian stable의 최소 설치 환경에서는 보통 `libicu76`만 필요합니다.
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**:
-- 특별히 필요한 것은 없지만, 최소 12.0 이상의 최신 버전 macOS가 설치되어 있어야 합니다
+- 특별히 필요한 것은 없지만, 최소 15 이상의 최신 버전 macOS가 설치되어 있어야 합니다
 
 ---
 

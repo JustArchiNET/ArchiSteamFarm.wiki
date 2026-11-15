@@ -47,14 +47,14 @@
 - `libgcc-s1`（`libgcc1`、`libgcc`）
 - `libgssapi-krb5-2`（`libkrb5-3`、`krb5-libs`）
 - `libicu`（`icu-libs`，您的发行版上的最新版，例如 `libicu76`）
-- `libssl3`（`libssl`、`openssl-libs`，您的发行版上的最新版本，并最低为 `1.1.X`）
+- `libssl3`（`libssl3t64`、`libssl`、`openssl-libs`，您的发行版上的最新版本，并最低为 `1.1.X`）
 - `libstdc++6`（`libstdc++`，`5.0` 或更高版本）
 - `tzdata`（`timezone`）
 
 其中的大多数项目应该已经安装在您的系统中了。例如，Debian 稳定版的最小化安装流程通常仅需要您再手动安装 `libicu76`。
 
 #### **[macOS](https://docs.microsoft.com/dotnet/core/install/macos)**：
-- 您不需要安装任何东西，但您应该安装最新版本的 macOS，至少应为 12.0+
+- 您不需要安装任何东西，但您应该安装最新版本的 macOS，至少应为 15+
 
 ---
 
