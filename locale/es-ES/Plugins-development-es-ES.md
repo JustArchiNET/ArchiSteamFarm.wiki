@@ -52,15 +52,15 @@ using System.Threading.Tasks;
 using ArchiSteamFarm;
 using ArchiSteamFarm.Plugins;
 
-namespace YourNamespace.YourPluginName;
+namespace YourNamespace. ourPluginName;
 
 [Export(typeof(IPlugin))]
-public sealed class YourPluginName : IPlugin {
+public sellado clase YourPluginName : IPlugin {
 	public string Name => nameof(YourPluginName);
-	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
+	public Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Hello World!");
+	public Task OnLoaded(CancellationToken cancellationToken = default) {
+		ASF.ArchiLogger.LogGenericInfo("Hola Mundo!");
 
 		return Task.CompletedTask;
 	}

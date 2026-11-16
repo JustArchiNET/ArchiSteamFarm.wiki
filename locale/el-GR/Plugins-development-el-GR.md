@@ -59,11 +59,11 @@ namespace YourNamespace. ourPluginName;
 	"δημόσιο string Όνομα => nameof(YourPluginName);
 	"public Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	"Η Δημόσια Εργασία OnLoaded() {
-		"ASF.ArchiLogger.LogGenericInfo("Γεια Σου Κόσμος!");
+	"public Task OnLoaded(CancellationToken cancellationToken = προεπιλογή") {
+		"ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
-		"Επιστρέφει Task.CompletedTask;
-	"}
+		"return Task.CompletedTask;
+	}
 }
 ```
 

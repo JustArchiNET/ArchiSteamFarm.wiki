@@ -46,21 +46,21 @@ Wenn Sie alles richtig gemacht haben, wird Ihr `csproj` ähnlich wie unten ausse
 Codeseitig muss Ihre Plugin-Klasse von der Schnittstelle `IPlugin` (entweder explizit oder implizit durch Erben einer spezielleren Schnittstelle wie `IASF`) und `[Export(typeof(IPlugin))]` erben, um von ASF zur Laufzeit erkannt zu werden. Das einfachste Beispiel, das dies ermöglicht, ist das folgende:
 
 ```csharp
-using System;
-using System.Composition;
-using System.Threading.Tasks;
-using ArchiSteamFarm;
-using ArchiSteamFarm.Plugins;
+mit System;
+mit System.Composition;
+mit System.Threading.Tasks;
+mit ArchiSteamFarm;
+mit ArchiSteamFarm.Plugins;
 
-namespace YourNamespace.YourPluginName;
+Namensraum YourNamespace. ourPluginName;
 
 [Export(typeof(IPlugin))]
 public sealed class YourPluginName : IPlugin {
 	public string Name => nameof(YourPluginName);
-	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
+	public version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Hello World!");
+	public Task OnLoaded(CancellationToken cancellationToken = default) {
+		ASF.ArchiLogger.LogGenericInfo("Hallo World!");
 
 		return Task.CompletedTask;
 	}

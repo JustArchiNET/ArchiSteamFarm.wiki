@@ -59,11 +59,11 @@ offentlige forseglede klassen YourPluginName : IPlugin {
 	intramufler navn => nameof(YourPluginName);
 	VFpublic Version => typeof(YourPluginName). ssembly.GetName().Versjon;
 
-	intramubel offentlig oppgave OnLoaded() {
-		τ ASF.ArchiLogger.LogGenericInfo("Hallo World!");
+	εoffentlig oppgave OnLoaded(CancellationToken cancellationToken = default) {
+		githubASF.ArchiLogger.LogGenericInfo("Hallo World!");
 
-		ART retur T.CompletedaskTask;
-	Aer}
+		UltiUltire-return Task.CompletedTask;
+	ared. }
 }
 ```
 

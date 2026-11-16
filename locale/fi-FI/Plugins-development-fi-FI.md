@@ -59,11 +59,11 @@ julkinen sinetöity luokka YourPluginName : IPlugin {
 	¶ public string Name => nameof(YourPluginName);
 	¶ public Version Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	"unnamed@@0public Task OnLoaded() {
-		"unnamed@@0ASF.ArchiLogger.LogGenericInfo("Hei World!");
+	¶ public Task OnLoaded(CancellationToken cancellationToken = default) {
+		¶ ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
-		− return Tehtävä.CompletedTehtävä;
-	"unnamed@@0}
+		- return Tehtävä.ValmiitTehtävä;
+	¶
 }
 ```
 

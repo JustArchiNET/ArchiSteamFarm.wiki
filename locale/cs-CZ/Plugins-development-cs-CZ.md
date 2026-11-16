@@ -57,12 +57,12 @@ namespace YourNamespace. ourPluginName;
 [Export(typeof(IPlugin))]
 veřejná zaplombovaná třída YourPluginName : IPlugin {
 	veřejný řetězec Jméno => nameof(YourPluginName);
-	veřejná verze => typeof(YourPluginName). ssembly.GetName().Verzee;
+	veřejná verze => typeof(YourPluginName). ssembly.GetName().Verze;
 
-	veřejný úkol OnLoaded() {
+	veřejný úkol OnLoaded(CancellationToken StorationToken = default) {
 		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
-		vrátí Task.CompletedTask;
+		return Task.CompletedTask;
 	}
 }
 ```

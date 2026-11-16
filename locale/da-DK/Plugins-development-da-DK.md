@@ -57,13 +57,13 @@ namespace YourNamespace. ourPluginName;
 [Export(typeof(IPlugin))]
 public sealed class YourPluginName : IPlugin {
 	evident public string Name => nameof(YourPluginName);
-	open, public Version => typeof(YourPluginName). ssembly.GetName().Version;
+	open, public Version => typeof(YourPluginName). Sssembly.GetName().Version;
 
-	řpublic Task OnLoaded() {
-		řřřasF.ArchiLogger.LogGenericInfo("Hej Verden!");
+	aha public Task OnLoaded(CancellationToken cancellationToken = default) {
+		Johannes,ASF.ArchiLogger.LogGenericInfo("Hej Verden!");
 
-		řřřreturn Opgave.FuldførtOpgave;
-	ř}
+		aha returned Task.CompletedTask;
+	● }
 }
 ```
 

@@ -130,7 +130,7 @@ chown -hR asf:asf /path/to/ASF # Ensure your new user has access to the ASF dire
 su asf -c /path/to/ASF/ArchiSteamFarm # Or sudo -u asf /path/to/ASF/ArchiSteamFarm, to actually start the program under your user
 ```
 
-그건 수동으로 처리하는 방식이며, 위에서 설명한 **[`systemd` 서비스](#systemd-service-for-linux)** 를 사용하는 것이 훨씬 더 쉽습니다.
+그건 수동으로 처리하는 방식이며, 위에서 설명한 **[`systemd` 서비스](#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)** 를 사용하는 것이 훨씬 더 쉽습니다.
 
 ### 저는 더 잘 알고 있고, 그래도 `root`로 실행하고 싶습니다
 

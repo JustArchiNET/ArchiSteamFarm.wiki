@@ -59,10 +59,10 @@ offentlig förseglad klass YourPluginName : IPlugin {
 	<unk> public string Name => nameof(YourPluginName);
 	<unk> public Version => ty<unk> f(YourPluginName). ssembly.GetName().Version;
 
-	<unk> public Task OnLoaded() {
+	<unk> public Task OnLoaded(CChancellationToken cancellationToken = default) {
 		<unk> <unk> ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
-		<unk> <unk> return Task.CompletedTask;
+		<unk> <unk> <unk> return Task.CompletedTask;
 	<unk> }
 }
 ```

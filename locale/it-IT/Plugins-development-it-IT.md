@@ -59,7 +59,7 @@ public sealed class YourPluginName : IPlugin {
 	<unk> public string Name => nameof(YourPluginName);
 	<unk> public Version Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	<unk> public Task OnLoaded() {
+	<unk> public Task OnLoaded(CancellationToken cancellationToken = default) {
 		<unk> <unk> ASF.ArchiLogger.LogGenericInfo("Ciao Mondo!");
 
 		<unk> <unk> return Task.CompletedTask;

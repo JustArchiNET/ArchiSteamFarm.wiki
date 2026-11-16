@@ -59,11 +59,12 @@ openbare klasse YourPluginName : IPlugin {
 	Ø openbare string Name => nameof(YourPluginName);
 	zuelpublic Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	ľpublic Task OnLoaded() {
-		→ASF.ArchiLogger.LogGenericInfo("Hello World!");
+	rtbotschaft openbare Task OnLoaded(CancellationToken annulering ationToken = default) {
+		{ 
+ ľLogger.LogGenericInfo("Hello World!");
 
-		gevallend return Task.CompletedTask;
-	ns. }
+		ľreturn Task.CompletedTask;
+	config}
  } }
 ```
 

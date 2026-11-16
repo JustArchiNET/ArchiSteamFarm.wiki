@@ -46,24 +46,24 @@ Se você fez tudo certo, seu `csproj` será semelhante ao exemplo abaixo:
 Do lado do código, a classe do seu plugin deve herdar da interface `IPlugin` (seja explicitamente ou implicitamente, herdando de uma interface mais especializada, como `IASF`) e incluir o atributo `[Export(typeof(IPlugin))]` para ser reconhecida pelo ASF durante a execução. O exemplo mais simples que alcança isso seria o seguinte:
 
 ```csharp
-using System;
-using System.Composition;
-using System.Threading.Tasks;
-using ArchiSteamFarm;
-using ArchiSteamFarm.Plugins;
+usando System;
+usando System.Composition;
+usando System.Threading.Task;
+usando ArchiSteamFarm;
+usando ArchiSteamFarm.Plugins;
 
-namespace YourNamespace.YourPluginName;
+namespace YourNamespace. ourPluginName;
 
 [Export(typeof(IPlugin))]
-public sealed class YourPluginName : IPlugin {
-	public string Name => nameof(YourPluginName);
-	public Version Version => typeof(YourPluginName).Assembly.GetName().Version;
+classe pública selada YourPluginName : IPlugin {
+	► public string Name => nameof(NomeDoSeuPluginName);
+	Magic public version => typeof(NomeDoSeuPlugin). ssembly.GetName().Version;
 
-	public Task OnLoaded() {
-		ASF.ArchiLogger.LogGenericInfo("Hello World!");
+	ahead public Task OnLoaded(CancellationToken cancellationToken = default) {
+		➲ ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
-		return Task.CompletedTask;
-	}
+		.htmreturn Task.CompletedTask;
+	├}
 }
 ```
 

@@ -59,7 +59,7 @@ ASF включает в себя поддержку пользовательск
 	public string Name => nameof(YourPluginName);
 	public Version => typeof(YourPluginName). ssembly.GetName().Version;
 
-	public Task OnLoaded() {
+	public Task OnLoaded(CancellationToken cancellationToken = default) {
 		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		return Task.CompletedTask;

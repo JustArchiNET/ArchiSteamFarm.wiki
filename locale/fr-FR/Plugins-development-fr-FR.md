@@ -59,7 +59,7 @@ classe publique scellée VotrePluginName : IPlugin {
 	chaîne publique Name => nameof(VotrePluginName);
 	version publique Version => typeof(VotrePluginName). ssembly.GetName().Version;
 
-	tâche publique OnLoaded() {
+	tâche publique OnLoaded(CancellationToken cancellationToken = default) {
 		ASF.ArchiLogger.LogGenericInfo("Hello World!");
 
 		retour Task.CompletedTask;
