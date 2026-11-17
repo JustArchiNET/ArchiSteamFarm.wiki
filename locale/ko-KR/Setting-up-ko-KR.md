@@ -15,7 +15,7 @@ ASF 바이너리 파일을 받고 나면, 프로그램은 ASF가 정확히 무�
 ## 특정 OS에 설치하기
 
 일반적으로 다음 몇분동안 할 일의 목록입니다:
-- **[.NET 사전 요구 사항](#net-prerequisites)** 을 설치합니다.
+- **[.NET 사전 요구 사항](#net-%EC%82%AC%EC%A0%84-%EC%9A%94%EA%B5%AC-%EC%82%AC%ED%95%AD)** 을 설치합니다.
 - 그런 다음 사용 중인 OS에 맞는 변형으로 **[최신 ASF 릴리스](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 내려받습니다.
 - 다음으로 압축 파일을 새 위치에 풉니다.
 - 그런 다음 **[ASF를 설정](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ko-kr)** 합니다.
@@ -47,7 +47,7 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, 사용 중인 배포판의 최신 버전, 예: `libicu76`)
-- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, 사용 중인 배포판의 최신 버전, 최소 `1.1.X` 이상)
 - `libstdc++6` (`libstdc++`, `5.0` 이상 버전)
 - `tzdata` (`timezone`)
 
@@ -60,7 +60,7 @@ OS별 빌드의 경우 그 외에 다른 작업은 할 필요가 없다는 점�
 
 ### 다운로드
 
-모든 필요한 종속 프로그램을 다 가지고 있으므로, 다음 단계는 **[최신 ASF 릴리즈](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 다운로드 받는 것입니다. ASF는 다양한 변종이 있지만 당신은 OS와 아키텍쳐에 맞는 패키지를 원할 것입니다. 예를들어 `64`-비트 `윈도우`를 사용한다면, `ASF-win-x64` 패키지를 사용하면 됩니다. 사용가능한 변종에 대한 더 많은 정보를 원하시면 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)** 항목을 참고하십시오. ASF는 **32비트 Windows** 처럼 저희가 OS별 패키지를 빌드하지 않는 환경에서도 실행할 수 있지만, 그러려면 **[범용(generic) 설정](#generic-setup)** 이 필요합니다.
+모든 필요한 종속 프로그램을 다 가지고 있으므로, 다음 단계는 **[최신 ASF 릴리즈](https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)** 를 다운로드 받는 것입니다. ASF는 다양한 변종이 있지만 당신은 OS와 아키텍쳐에 맞는 패키지를 원할 것입니다. 예를들어 `64`-비트 `윈도우`를 사용한다면, `ASF-win-x64` 패키지를 사용하면 됩니다. 사용가능한 변종에 대한 더 많은 정보를 원하시면 **[호환성](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ko-KR)** 항목을 참고하십시오. ASF는 **32비트 Windows** 처럼 저희가 OS별 패키지를 빌드하지 않는 환경에서도 실행할 수 있지만, 그러려면 **[범용(generic) 설정](#%EC%9D%BC%EB%B0%98-%EC%84%A4%EC%B9%98)** 이 필요합니다.
 
 ![에셋](https://i.imgur.com/Ym2xPE5.png)
 
