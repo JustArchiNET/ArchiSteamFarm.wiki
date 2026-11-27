@@ -47,7 +47,7 @@ OS固有ビルドの場合、.NET SDKやランタイムのインストールな�
 - `libgcc-s1` (`libgcc1`, `libgcc`)
 - `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
 - `libicu` (`icu-libs`, あなたのディストリビューションの最新バージョン, 例えば `libicu76`)
-- `libssl3` (`libssl3t64`, `libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X`)
+- `libssl3` (`libssl3t64`、`libssl`、`openssl-libs`、お使いのディストリビューション向けの最新バージョン、最低でも `1.1.X`)
 - `libstdc++6`（`libstdc++`、バージョン`5.0`以上）
 - `tzdata` (`timezone`)
 

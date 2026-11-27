@@ -29,7 +29,7 @@ ASFには、ランタイム中にロードできるカスタムプラグイン�
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Since you're loading plugin into the ASF process, which already includes those dependencies, IncludeAssets="compile" allows you to omit them from the final output -->
+    <!-- これらの依存関係をすでに含む ASF プロセスにプラグインを読み込むため、IncludeAssets="compile" を指定することで、最終的な出力からこれらの依存関係を除外できます -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" IncludeAssets="compile" Version="11.0.0" />
     <PackageReference Include="System.Composition.AttributedModel" IncludeAssets="compile" Version="11.0.0" />
   </ItemGroup>
@@ -37,7 +37,7 @@ ASFには、ランタイム中にロードできるカスタムプラグイン�
   <ItemGroup>
     <ProjectReference Include="C:\\Path\To\ArchiSteamFarm\ArchiSteamFarm.csproj" ExcludeAssets="all" Private="false" />
 
-    <!-- If building with downloaded DLL binary, use this instead of <ProjectReference> above -->
+    <!-- ダウンロードした DLL バイナリを使用してビルドする場合は、上記の <ProjectReference> の代わりにこちらを使用してください -->
     <!-- <Reference Include="ArchiSteamFarm" HintPath="C:\\Path\To\Downloaded\ArchiSteamFarm.dll" /> -->
   </ItemGroup>
 </Project>

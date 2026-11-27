@@ -50,6 +50,6 @@ OS 専用パッケージを使用している場合、ランタイム要件に�
 
 ただし、**generic** ASF パッケージを実行しようとしている場合は、お使いの .NET ランタイムが ASF に必要なプラットフォームをサポートしていることを確認する必要があります。
 
-ASF as a program is targeting **.NET 11.0** (`net11.0`) right now, but it may target newer platform in the future. `net11.0` is supported since 11.0.100 SDK (11.0.0 runtime), although ASF might prefer **latest runtime at the moment of compilation**, so you should ensure that you have **[latest SDK](https://dotnet.microsoft.com/download)** (or at least runtime) available for your machine. お使いのランタイムが、コンパイル時に指定された最小サポートバージョンより古い場合、Generic ASF バリアントは起動を拒否することがあります。
+現在、ASF は **.NET 11.0** (`net11.0`) を対象としていますが、将来的にはより新しいプラットフォームを対象とする可能性があります。 `net11.0` は SDK 11.0.100 (ランタイム 11.0.0) 以降でサポートされています。ただし、ASF は **コンパイル時点での最新のランタイム** を優先する場合があるため、お使いのマシンで **[最新の SDK](https://dotnet.microsoft.com/download)** (または少なくともランタイム) を利用できるようにしてください。お使いのランタイムが、コンパイル時に指定された最小サポートバージョンより古い場合、Generic ASF バリアントは起動を拒否することがあります。
 
 迷った場合は、GitHub 上で ASF リリースをコンパイルおよびデプロイするために、私たちの **[継続的インテグレーション](https://github.com/JustArchiNET/ArchiSteamFarm/actions/workflows/publish.yml?query=branch%3Amain)** が何を使用しているか確認してください。 .NET 検証ステップの一部として、各ビルドで `dotnet --info` の出力を確認できます。
