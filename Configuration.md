@@ -303,7 +303,7 @@ Since the expectation of majority of the users is to have the process running at
 
 ### `SteamAllowedPorts`
 
-`ImmutableHashSet<uint>` type with default value of being empty. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of firewall or your ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+`ImmutableHashSet<uint>` type with default value of being empty. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of your firewall or ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
 
 Unless you have a reason to edit this property, you should keep it at default.
 
