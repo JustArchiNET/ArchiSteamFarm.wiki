@@ -151,3 +151,25 @@ It's not required for running ASF instances to share the same `*LimiterDelay` pr
 ASF takes into account `WebProxy` setting when deciding about shared scope, which means that two ASF instances using different `WebProxy` configurations will not share their limiters with each other. This is implemented in order to allow `WebProxy` setups to operate without excessive delays, as expected from different network interfaces. This should be good enough for majority of use cases, however, if you have a specific custom setup in which you're e.g. routing requests yourself in a different way, you can specify network group yourself through `--network-group` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, which will allow you to declare ASF group that will be synchronized with this instance. Keep in mind that custom network groups are used exclusively, which means that ASF will no longer use `WebProxy` for determining the right group, as you're in charge of grouping in this case.
 
 If you'd like to utilize our **[`systemd` service](#systemd-service-for-linux)** explained above for multiple ASF instances, it's very simple, just use another user for our `ArchiSteamFarm@` service declaration and follow with the rest of the steps. This will be equivalent of running multiple ASF instances with distinct binaries, so they can also auto-update and operate independently of each other.
+
+---
+
+## Process inhibition
+
+When using ASF through the provided system-wide `systemd` service, the service process does not belong to an interactive logind session. With the default systemd policy, acquiring a block sleep inhibitor therefore requires polkit authorization. This will cause ASF to print a warning that `dbus` is required for `--system-required` functionality to work, even if you already have it available.
+
+If you're running ASF on your server or other machine when sleep prevention is not a problem, then you can safely ignore the above warning, since you do not depend on that functionality to work.
+
+Otherwise, in order to enable the inhibitor for the dedicated ASF account, create `/etc/polkit-1/rules.d/50-asf-inhibit.rules` as `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Replace `asf` with the account you decided to use in above code, then `systemctl restart ArchiSteamFarm@asf`, also specifying the same account.
+
+This rule authorizes every process running as the selected account to block system sleep. Therefore, we recommend to use it only with a dedicated ASF user, as recommended for the provided systemd service.
