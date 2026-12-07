@@ -158,7 +158,7 @@ If you'd like to utilize our **[`systemd` service](#systemd-service-for-linux)**
 
 When using ASF through the provided system-wide `systemd` service, the service process does not belong to an interactive logind session. With the default systemd policy, acquiring a block sleep inhibitor therefore requires polkit authorization. This will cause ASF to print a warning that `dbus` is required for `--system-required` functionality to work, even if you already have it available.
 
-If you're running ASF on your server or other machine when sleep prevention is not a problem, then you can safely ignore the above warning, since you do not depend on that functionality to work.
+If you're running ASF on your server or other machine where sleep prevention is not a problem, then you can safely ignore the above warning, since you don't really require `--system-requried` at all, even if it comes with our unit by default.
 
 Otherwise, in order to enable the inhibitor for the dedicated ASF account, create `/etc/polkit-1/rules.d/50-asf-inhibit.rules` as `root`:
 
