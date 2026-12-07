@@ -86,6 +86,7 @@ Global config is located in `ASF.json` file and has following structure:
 	"PluginsUpdateList": [],
 	"PluginsUpdateMode": 0,
 	"ShutdownIfPossible": false,
+	"SteamAllowedPorts": [],
 	"SteamMessagePrefix": "/me ",
 	"SteamOwnerID": 0,
 	"SteamProtocols": 7,
@@ -297,6 +298,14 @@ Unless you have a reason to edit this property, you should keep it at default.
 `bool` type with default value of `false`. When enabled, ASF will try to shutdown the process if possible, that is, when all of your registered bots are stopped. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
 
 Since the expectation of majority of the users is to have the process running at all times, e.g. for `IPC` usage, this option is disabled by default.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` type with default value of being empty. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of firewall or your ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+
+Unless you have a reason to edit this property, you should keep it at default.
 
 ---
 
