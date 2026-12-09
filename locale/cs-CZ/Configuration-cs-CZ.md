@@ -86,13 +86,14 @@ Global config se nachází v `ASF.json` souboru a má následující strukturu:
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
     "UpdateChannel": 1,
     "UpdatePeriod": 24,
-    "WebLimiterDelay": 300,
-    "WebProxy": null,
+    „WebLimiterDelay“ : 300,
+    „WebProxy“: null,
     "WebProxyPassword": null,
     "WebProxyUsername": null
 }
@@ -297,6 +298,14 @@ Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve vých
 `bool` type with default value of `false`. Pokud je povoleno, ASF se pokusí vypnout proces, pokud je to možné, tedy když jsou zastaveni všichni vaši registrovaní roboti. To může být užitečné zejména v kombinaci s `ShutdownOnFarmingFinished` na všech instancích bota, protože tímto způsobem bude možné ASF automaticky vypnout, až poslední z vašich botů dokončí farmování.
 
 Vzhledem k tomu, že většina uživatelů očekává, že proces bude vždy běžet, např. . pro použití `IPC` je tato možnost ve výchozím nastavení zakázána.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` type with default value of be prázdný. V případě, že se vám nepodařilo dostat na Steam CM servery přes některé z portů, které používají, např. z důvodu vašeho firewallu nebo ISP, tato vlastnost umožňuje specifikovat porty, ke kterým se může váš počítač připojit. Výchozí hodnota (bez specifikovaných portů) znamená, že všechny porty jsou povoleny pro navázání připojení.
+
+Pokud nemáte důvod k úpravě této vlastnosti, měli byste ji držet ve výchozím nastavení.
 
 ---
 

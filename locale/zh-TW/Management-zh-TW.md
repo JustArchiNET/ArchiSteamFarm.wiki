@@ -151,3 +151,25 @@ ASF會盡量減少與其他ASF實例產生作業系統層面的跨程序通訊�
 ASF在決定共用範圍時會考慮&#8203;`WebProxy`&#8203;設定，這代表使用不同&#8203;`WebProxy`&#8203;設定的兩個ASF實例，不會互相共用它們的限制器。這是為了使&#8203;`WebProxy`&#8203;設定可以在沒有過多延遲的情形下運作，就像使用不同網路介面所期望的那樣。對於大多數情形來說這就應該夠了，但是，若您有特殊的自訂設定，例如經由其他方式的路由請求，您可以使用&#8203;`--network-group`&#8203;**[命令列引數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-zh-TW)**&#8203;指定網路群組，使您能夠宣告要與此實例同步的ASF群組。請注意，自訂網路群組是專用的，也就是說ASF不再依據&#8203;`WebProxy`&#8203;來判斷群組，因為此時已經是由您自己所管理。
 
 若您想使用我們上述的&#8203;**[`systemd`&#8203;服務](#linux-的-systemd-服務)**&#8203;使用多個實例，這也非常簡單，只需在服務聲明&#8203;`ArchiSteamFarm@`&#8203;裡面使用另外一個使用者，然後再次進行其餘步驟即可。這等同於使用不同的二進制檔案執行多個ASF實例，因此它們也能夠自動更新，並彼此獨立運作。
+
+---
+
+## Process inhibition
+
+When using ASF through the provided `systemd` service, the service process does not belong to an interactive `logind` session. With the default systemd policy, acquiring a block sleep inhibitor therefore requires polkit authorization. This will cause ASF to print a warning that `dbus` is required for `--system-required` functionality to work, even if you already have it available.
+
+If you're running ASF on your server or other machine where sleep prevention is not a problem, then you can safely ignore the above warning, since you don't really require `--system-required` at all, even if it comes with our unit by default.
+
+Otherwise, in order to enable the inhibitor for the dedicated ASF account, create `/etc/polkit-1/rules.d/50-asf-inhibit.rules` as `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Replace `asf` with the account you decided to use in above code, then `systemctl restart ArchiSteamFarm@asf`, also specifying the same account.
+
+This rule authorizes every process running as the selected account to block system sleep. Therefore, we recommend to use it only with a dedicated ASF user, as recommended for the provided systemd service.

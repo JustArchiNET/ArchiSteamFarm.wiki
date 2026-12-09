@@ -86,6 +86,7 @@ Configurarea globală este localizată în fișierul `ASF.json` și are următoa
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ Dacă nu aveți un motiv pentru a edita această proprietate, trebuie să o păs
 `bool` tip cu valoarea implicită de `false`. Când este activată, ASF va încerca să închidă procesul dacă este posibil, adică atunci când toți roboții înregistrați sunt opriți. Acest lucru poate fi util în special când este combinat cu `ShutdownOnFarmingFined` în toate cazurile botului tău, din acest motiv, ASF va fi permis să închidă automat atunci când ultimul bot termină agricultura.
 
 Deoarece aşteptarea majorităţii utilizatorilor este ca procesul să fie rulat în orice moment, e aşa. . pentru utilizarea `IPC` , această opțiune este dezactivată în mod implicit.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` tip cu valoarea implicită a fi goală. În cazul în care nu poți accesa serverele Steam CM prin porturile pe care le folosesc, de ex. datorită firewall-ului sau ISP-ului, această proprietate vă permite să specificați porturile la care aparatul se poate conecta. Valoarea implicită (fără porturi specificate) înseamnă că toate porturile sunt permise pentru stabilirea conexiunii.
+
+Dacă nu aveți un motiv pentru a edita această proprietate, trebuie să o păstrați implicit.
 
 ---
 

@@ -86,6 +86,7 @@ ASF使用&#8203;**[JSON](https://zh.wikipedia.org/zh-tw/JSON)**&#8203;格式來�
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ MaxTradeHoldDuration（交易託管最大期間）本屬性定義了我們願意
 `bool`&#8203;型別，預設值為&#8203;`false`&#8203;。啟用時，ASF將會在能夠的時候，也就是所有登錄的Bot都停止時，嘗試關閉程序。這在與您所有Bot實例的&#8203;`ShutdownOnFarmingFinished`&#8203;相結合使用時會特別有用，這樣在您的最後一個Bot完成掛卡時，ASF將被允許自動關閉。
 
 因為大多數使用者都會期望程序始終處於執行狀態，例如在使用&#8203;`IPC`&#8203;時，所以本選項預設為停用。
+
+---
+
+### `SteamAllowedPorts`
+
+<`ImmutableHashSet<uint>`&#8203;型別，預設值為空。 In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of your firewall or ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+
+除非您有理由編輯此屬性，否則您應維持它為預設值。
 
 ---
 

@@ -86,6 +86,7 @@ Global config er lokalisert i `ASF.json` -filen og har følgende struktur:
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ Med mindre du har en grunn til å redigere denne egenskapen, bør du beholde den
 `bool` type with default value of `false`. Når aktivert vil ASF forsøke å stenge prosessen om mulig, det vil si når alle dine registrerte botter er stoppet. Dette kan være spesielt nyttig når det kombineres med `ShutdownOnFarmingended` på alle dine botthendelser, Siden dette vil ASF bli lov til å automatisk slå av når den siste av dine botter er bøndende.
 
 Siden det til enhver tid er forventninger til de fleste brukere, skal prosessen være i gang. . For `IPC` bruk er dette alternativet deaktivert som standard.
+
+---
+
+### `DampTillatte Porter`
+
+`ImmutableHashSet<uint>` typen med standardverdien for å være tom. Hvis du ikke klarer å nå Steam CM servere over noen av havnene de bruker, for eksempel på grunn av brannmur eller Internett-leverandør, kan du angi de portene maskinen din kan koble til. Standardverdi (ingen porter angitt) betyr at alle porter er tillatt for å opprette forbindelse.
+
+Med mindre du har en grunn til å redigere denne egenskapen, bør du beholde den til standard.
 
 ---
 

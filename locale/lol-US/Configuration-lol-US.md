@@ -86,6 +86,7 @@ GLOBAL CONFIG IZ LOCATD IN `ASF.json` FILE AN HAS FOLLOWIN STRUCCHUR:
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 `bool` TYPE WIF DEFAULT VALUE OV `false`. WHEN ENABLD, ASF WILL TRY 2 SHUTDOWN TEH PROCES IF POSIBLE, DAT IZ, WHEN ALL OV UR REGISTERD BOTS R STOPPD. DIS CAN BE ESPECIALLY USEFUL WHEN COMBIND WIF `ShutdownOnFarmingFinished` ON ALL OV UR BOT INSTANCEZ, SINCE DIS WAI ASF WILL BE ALLOWD 2 AUTOMATICALLY SHUTDOWN WHEN TEH LAST WAN OV UR BOTS FINISHEZ FARMIN.
 
 SINCE TEH EXPECTASHUN OV MAJORITY OV TEH USERS IZ 2 HAS TEH PROCES RUNNIN AT ALL TIEMS, E.G. 4 `IPC` USAGE, DIS OPSHUN IZ DISABLD BY DEFAULT.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` TYPE WIF DEFAULT VALUE OV BEAN EMPTY. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of your firewall or ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+
+UNLES U HAS REASON 2 EDIT DIS PROPERTY, U SHUD KEEP IT AT DEFAULT.
 
 ---
 

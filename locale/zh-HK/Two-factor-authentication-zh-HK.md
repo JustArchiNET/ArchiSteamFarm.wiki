@@ -83,7 +83,7 @@ Import process requires already linked and operational authenticator that is sup
 
 In general, import process involves dropping `maFile` in appropriate format to ASF's `config` directory, upon which ASF will pick up that file and automatically remove it for security reasons.
 
-以下所有指南都要求您已擁有在上述工具/應用程式中 **可運行的**身份驗證器。 如果導入無效資料，ASF 2FA將無法正常運行，因此在嘗試導入資料之前，請確保您的身份驗證器運行正常。 這包括測試和驗證以下身份驗證器功能能否正常運行：
+以下所有指南都要求您已擁有在上述工具/應用程式中 **可運行的**身份驗證器。如果導入無效資料，ASF 2FA將無法正常運行，因此在嘗試導入資料之前，請確保您的身份驗證器運行正常。這包括測試和驗證以下身份驗證器功能能否正常運行：
 - You can generate tokens and those tokens are accepted by Steam network (you can log in with them)
 - 您可以由流動身份驗證器獲取交易確認
 - You can react to those confirmations, and they're properly recognized by Steam network as confirmed/rejected
@@ -133,7 +133,7 @@ Launch ASF, which should notice your file and import it. Assuming that you've im
 
 Firstly create new empty `BotName.maFile` in ASF config directory, where `BotName` is the name of your bot you're adding ASF 2FA to. 如果您提供的名稱不正確，ASF將不會識別它。
 
-現在像往常一樣啟動WinAuth。 右鍵單擊Steam圖標，然後選擇“顯示SteamGuard和恢復代碼”。 然後選擇“允許複製”。 You should notice familiar to you JSON structure on the bottom of the window, starting with `{`. Copy whole text into a `BotName.maFile` file created by you in previous step.
+現在像往常一樣啟動WinAuth。右鍵單擊Steam圖標，然後選擇“顯示SteamGuard和恢復代碼”。然後選擇“允許複製”。 You should notice familiar to you JSON structure on the bottom of the window, starting with `{`. Copy whole text into a `BotName.maFile` file created by you in previous step.
 
 Launch ASF, which should notice your file and import it. Assuming that you've imported the correct file with valid secrets, everything should work properly, which you can verify by using `2fa` commands. If you made a mistake, you can always remove `Bot.db` and start over if needed.
 
@@ -156,7 +156,7 @@ Launch ASF, which should notice your file and import it. Assuming that you've im
 
 ### ASF如何使用2FA模組？
 
-如果ASF 2FA可用，ASF將使用它自動確認由ASF發送/接受的交易。 它還可以根據需要自動生成2FA代碼，例如為了登錄。 除此之外，還可以執行` 2fa `命令以使用ASF 2FA。
+如果ASF 2FA可用，ASF將使用它自動確認由ASF發送/接受的交易。它還可以根據需要自動生成2FA代碼，例如為了登錄。除此之外，還可以執行` 2fa `命令以使用ASF 2FA。
 
 ### How can I obtain 2FA token?
 

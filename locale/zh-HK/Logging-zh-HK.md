@@ -1,6 +1,6 @@
 # 日誌
 
-ASF允許您自訂將在運行時使用的自定義日誌記錄模組。 您可以通過在應用程序的目錄中放入名為` NLog.config `的特殊檔案來完成此操作。 您可以在** [ NLog wiki ](https://github.com/NLog/NLog/wiki/Configuration-file) **上閱讀NLog的完整文檔，除此之外，您也可以在這裡找到一些有用的例子。
+ASF允許您自訂將在運行時使用的自定義日誌記錄模組。您可以通過在應用程序的目錄中放入名為` NLog.config `的特殊檔案來完成此操作。您可以在** [ NLog wiki ](https://github.com/NLog/NLog/wiki/Configuration-file) **上閱讀NLog的完整文檔，除此之外，您也可以在這裡找到一些有用的例子。
 
 ---
 
@@ -10,7 +10,7 @@ By default, ASF is logging to `ColoredConsole` (standard output) and `File`. `Fi
 
 Using custom NLog config automatically disables default ASF config, your config overrides **completely** default ASF logging, which means that if you want to keep e.g. our `ColoredConsole` target, then you must define it **yourself**. 這不僅允許您添加**額外**日誌記錄對象，而且還可以禁用或修改**預設值**。
 
-如果您要在不進行任何修改的情況下使用預設 ASF 日誌記錄，則無需執行任何操——您也不需要在自訂 `NLog.config`中定義它。 但是，作為參考，相當於硬編碼的ASF默認日誌記錄將是：
+如果您要在不進行任何修改的情況下使用預設 ASF 日誌記錄，則無需執行任何操——您也不需要在自訂 `NLog.config`中定義它。但是，作為參考，相當於硬編碼的ASF默認日誌記錄將是：
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -59,9 +59,9 @@ NLog-specific `${logger}` variable will always distinguish the source of the mes
 
 ASF tries to mark messages appropriately based on NLog-provided logging levels, which makes it possible for you to catch only specific messages from specific log levels instead of all of them. 當然，特定消息的日誌記錄級別無法自訂，因為它是ASF硬編碼決定給定消息的嚴重程度，但您確實可以出於個人喜好使ASF捕獲更少/更多消息。
 
-ASF在` Trace `日誌級別上記錄額外信息，例如用戶/聊天消息。 ASF日誌預設僅記錄` Debug `級別及以上信息，它隱藏了額外信息，因為大多數用戶不需要這些信息，以及包含可能更重要的消息的雜亂輸出。 但是，您可以通過重新啟用` Trace `日誌記錄級別來使用該信息，特別是結合僅記錄您選擇的一個特定機械人，以及您感興趣的特定事件。
+ASF在` Trace `日誌級別上記錄額外信息，例如用戶/聊天消息。 ASF日誌預設僅記錄` Debug `級別及以上信息，它隱藏了額外信息，因為大多數用戶不需要這些信息，以及包含可能更重要的消息的雜亂輸出。但是，您可以通過重新啟用` Trace `日誌記錄級別來使用該信息，特別是結合僅記錄您選擇的一個特定機械人，以及您感興趣的特定事件。
 
-通常，ASF會盡可能簡單方便地記錄您想要的消息，而不是強迫您通過第三方工具（如` grep `等）手動過濾它。 只需按照下面的說明正確配置NLog，您就可以使用自訂目標（如整個數據庫）指定非常複雜的日誌記錄規則。
+通常，ASF會盡可能簡單方便地記錄您想要的消息，而不是強迫您通過第三方工具（如` grep `等）手動過濾它。只需按照下面的說明正確配置NLog，您就可以使用自訂目標（如整個數據庫）指定非常複雜的日誌記錄規則。
 
 關於版本控制——在ASF發佈時，ASF嘗試始終附帶最新版本的NLog，可在** [ NuGet ](https://www.nuget.org/packages/NLog)**上找到 。 It should not be a problem to use any feature you can find on NLog wiki in ASF - just make sure you're also using up-to-date ASF.
 

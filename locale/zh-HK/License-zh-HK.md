@@ -1,10 +1,10 @@
 # 許可證
 
-除非另有說明，ASF的許可證基於**[Apache許可證 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**。 您可以查閱 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**以快速了解您可以做什麼和不能做什麼。
+除非另有說明，ASF的許可證基於**[Apache許可證 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**。您可以查閱 **[tl;dr Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))**以快速了解您可以做什麼和不能做什麼。
 
-ASF許可證是非常寬鬆的，它允許的範圍比標準GPL許可證更大，包括允許您在商業項目中使用ASF，而不需要開源代碼。 總之，正如 tl;dr Legal 所述：
+ASF許可證是非常寬鬆的，它允許的範圍比標準GPL許可證更大，包括允許您在商業項目中使用ASF，而不需要開源代碼。總之，正如 tl;dr Legal 所述：
 
-> 只要您在項目中遵循開發人員的要求作出相關聲明，便可將此軟件作任意用途。 此許可證包含來自代碼貢獻者的專利許可。
+> 只要您在項目中遵循開發人員的要求作出相關聲明，便可將此軟件作任意用途。此許可證包含來自代碼貢獻者的專利許可。
 
 By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubusercontent.com/JustArchiNET/ArchiSteamFarm/main/LICENSE.txt)**, we refer to the main project **only**, including its source code, without making any statements about other projects that ASF makes use of (especially libraries, tools, frameworks and frontends, such as **[ASF-ui](https://github.com/JustArchiNET/ASF-ui)**), which are typically licensed under different terms.
 
@@ -14,7 +14,7 @@ By stating that ASF is licensed under **[Apache License 2.0](https://raw.githubu
 
 如果您正基於 ASF 或其代碼的一部分創建自己的軟件服務，請查看許可證的第6點：
 
-> 商標。 本許可證不允許使用許可方的商品名稱、商標、服務標記或產品名稱，除非在描述作品的來源和複製 NOTICE 檔的內容時才可以合理使用。
+> 商標。本許可證不允許使用許可方的商品名稱、商標、服務標記或產品名稱，除非在描述作品的來源和複製 NOTICE 檔的內容時才可以合理使用。
 
 我們不允許您在自己的軟件中直接使用 ASF/ArchiSteamFarm 產品名稱，但我們允許在某些常識性場景中使用它：
 

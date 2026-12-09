@@ -1,6 +1,6 @@
 # 第三方工具
 
-本節包括專門（或主要）與 ASF 配合使用的各種第三方工具內容。 它們包括 ASF 外掛程式, 簡單的 Web 應用程式，用於集成的內部庫, 以及適用于各種平台的全能機械人。 如果您想在此清單中添加一些內容, 請在Discord 或我們的 Steam 群組上聯絡我們。
+本節包括專門（或主要）與 ASF 配合使用的各種第三方工具內容。它們包括 ASF 外掛程式, 簡單的 Web 應用程式，用於集成的內部庫, 以及適用于各種平台的全能機械人。如果您想在此清單中添加一些內容, 請在Discord 或我們的 Steam 群組上聯絡我們。
 
 Please note that below programs are **not** maintained by ASF developers and therefore **we give no guarantee about any of them**, especially in terms of security, safety or Steam ToS compliance. 此清單僅供參考。 You should always ensure that the third-party utility you're about to use is safe and legit enough for you, as you're using all of them at your own risk.
 
@@ -69,7 +69,7 @@ Please note that below programs are **not** maintained by ASF developers and the
 - **[CS2Script](https://github.com/Citrinate/CS2Script)**, allows you to manage your Counter-Strike 2 storage units with help of **[CS2Interface](https://github.com/Citrinate/CS2Interface)** plugin.
 - **
 
-Keys extractor</0 >, 允許您從各種格式的文本中複製/粘貼金鑰，並為 ASF創建 `redeem` 命令。 有關詳細資訊, 請查看 **[GitHub repo](https://github.com/PixvIO/SKE)**。</li> 
+Keys extractor</0 >, 允許您從各種格式的文本中複製/粘貼金鑰，並為 ASF創建 `redeem` 命令。有關詳細資訊, 請查看 **[GitHub repo](https://github.com/PixvIO/SKE)**。</li> 
   
   - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, 使您更輕鬆地管理多個ASF配置。</ul> 
 

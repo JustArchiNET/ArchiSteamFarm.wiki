@@ -86,6 +86,7 @@ A configuração global esta localizada no arquivo `ASF.json` e tem a seguinte e
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -300,6 +301,14 @@ Uma vez que a expectativa da maioria dos usuários é de que o processo funcione
 
 ---
 
+### `Portas SteamPermitidas`
+
+Tipo `ImmutableHashSet<uint>` com valor padrão vazio. Caso você não consiga alcançar os servidores da Steam CM em algumas das portas que usa, por exemplo, porque seu firewall ou ISP, esta propriedade permite que você especifique as portas com as quais seu computador pode se conectar. Valor padrão (nenhuma porta especificada) significa que todas as portas são permitidas para estabelecer uma conexão.
+
+A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+
+---
+
 ### `SteamMessagePrefix`
 
 Tipo `string` com o valor padrão `"/me"`. Esta propriedade define um prefixo que será anexado a todas as mensagens da Steam sendo enviadas pelo ASF. Por padrão o ASF usa o prefixo `"/ me"` para distinguir as mensagens do bot mais facilmente, mostrando-os em cores diferentes no chat da Steam. Outro prefixo digno de menção é `"/ pre"` que alcança resultados semelhantes, mas usa uma formatação diferente. Você também pode definir essa propriedade como vazia ou `null` para desativar inteiramente o uso do prefixo e deixar todas as mensagens do ASF de forma tradicional. É bom notar que esta propriedade afeta apenas mensagens da Steam - as respostas retornadas através de outros canais (como IPC) não são afetadas. A menos que você deseja personalizar o comportamento padrão do ASF, é uma boa ideia deixá-lo assim.
@@ -357,7 +366,7 @@ O valor padrão foi definido com base no pressuposto de que o ASF é a única fe
 
 Em geral, reduzir o `WebLimiterDelay` para um valor abaixo do padrão é **fortemente desencorajado**, pois poderia levar a vários bloqueios relacionados ao IP, alguns passíveis de serem permanentes. O valor padrão é bom o suficiente para rodar uma instância única do ASF no servidor, bem como usar o ASF em um cenário normal juntamente com o cliente Steam original. Isso deve ser correto para a maioria dos usos, e você só deve aumentá-lo (nunca diminuí-lo). Em suma, o número global de todas as solicitações enviadas a partir de um único IP para um único domínio da Steam nunca deve exceder mais de 1 pedido a cada `300` ms.
 
-A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+Caso não tenha um motivo para editar esta propriedade, você deve mantê-la no padrão.
 
 ---
 
@@ -373,7 +382,7 @@ Se seu proxy requer autenticação de usuário, você também precisará configu
 
 Caso você também precise fazer proxy da comunicação interna com a rede do Steam (CMs), então deve garantir a configuração da propriedade **[`SteamProtocols`](#steamprotocols)** do bot para um valor que permita apenas o transporte via websocket, ou seja, um valor `4`, já que apenas websockets são compatíveis com proxy.
 
-Caso não tenha um motivo para editar esta propriedade, você deve mantê-la no padrão.
+A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
 
 ---
 
@@ -603,7 +612,7 @@ Essa opção é chamada de "arriscada" por uma boa razão - ela é extremamente 
 
 ### `GamesPlayedWhileIdle`
 
-Tipo `ImmutableHashSet<uint>` com valor padrão vazio. Se o ASF não tem nada para coletar ele pode jogar seus jogos Steam (`appIDs`). Jogar os jogos de tal forma aumenta suas horas "jogadas" nesses jogos, mas nada mais além disso. Para que esse recurso funcione corretamente, sua conta Steam **deve** possuir uma licença válida para todos os `appIDs` que você especificar aqui, incluindo jogos gratuitos. Esse recurso pode ser habilitado juntamente com `CustomGamePlayedWhileIdle` para poder jogar seus jogos selecionados e, ao mesmo tempo, mostrar um status personalizado na rede Steam, mas neste caso, como no caso de `CustomGamePlayedWhileFarming`, a ordem de exibição real não é garantida. Note que o Steam só permite que o ASF rode até `32` `appIDs` no total, portanto esse é o máximo de AppIDs que você pode inserir nesta propriedade.
+Tipo `ImmutableHashSet<uint>` com o valor padrão vazio. Se o ASF não tem nada para coletar ele pode jogar seus jogos Steam (`appIDs`). Jogar os jogos de tal forma aumenta suas horas "jogadas" nesses jogos, mas nada mais além disso. Para que esse recurso funcione corretamente, sua conta Steam **deve** possuir uma licença válida para todos os `appIDs` que você especificar aqui, incluindo jogos gratuitos. Esse recurso pode ser habilitado juntamente com `CustomGamePlayedWhileIdle` para poder jogar seus jogos selecionados e, ao mesmo tempo, mostrar um status personalizado na rede Steam, mas neste caso, como no caso de `CustomGamePlayedWhileFarming`, a ordem de exibição real não é garantida. Note que o Steam só permite que o ASF rode até `32` `appIDs` no total, portanto esse é o máximo de AppIDs que você pode inserir nesta propriedade.
 
 ---
 
@@ -977,7 +986,7 @@ A menos que você tenha uma razão para editar essa propriedade, você deve mant
 
 Tipo `string` com o valor padrão `null`. Esta propriedade define o usuário usado em autenticações basic, digest, NTLM e Kerberos que sejam suportadas pela máquina de `WebProxy` alvo, fornecendo a funcionalidade proxy. Se o seu proxy não requer credenciais de usuário, não há nenhuma necessidade de você colocar qualquer coisa. Usar esta opção só faz sentido se `WebProxy` também for definido, já que ela não tem efeito caso contrário.
 
-A menos que você tenha uma razão para editar essa propriedade, você deve mantê-la padrão.
+Caso não tenha um motivo para editar esta propriedade, você deve mantê-la no padrão.
 
 ---
 

@@ -151,3 +151,25 @@ ASF 会尽全力减少操作系统层面的与其他 ASF 实例的跨进程通�
 ASF 在决定共享范围时会考虑到 `WebProxy` 设置，即使用不同 `WebProxy` 的 ASF 实例之间不会采用同一个限制。实现此功能是为了让 `WebProxy` 设置不会导致过大的操作延迟，符合使用不同网络接口的预期。对于大多数情况，这应该足够了，然而，如果您的方案使用自定义的机制，例如使用其他方式手动路由请求，您可以通过 `--network-group` [**命令行参数**](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-zh-CN)指定网络组，使您指定 ASF 需要与同一个组内的实例同步。请注意，设置自定义网络组选项后，ASF 就不再根据 `WebProxy` 判断所需的组，因为此时由您自己管理分组。
 
 如果您希望利用上文所述的 [**`systemd 服务`**](#linux-的-systemd-服务) 实现 ASF 多实例，也非常简单，只需要在我们声明 `ArchiSteamFarm@` 服务时使用另一个用户，随后的步骤都完全相同。这与分别运行多个不同 ASF 二进制文件是等价的，所以它们也可以正常自动更新，而操作互不干扰。
+
+---
+
+## 进程休眠抑制
+
+当通过提供的 `systemd` 服务使用 ASF 时，该服务进程并不属于交互式 `logind` 会话。因此，在默认的 systemd 策略下，获取阻止休眠抑制器需要 polkit 授权。这会导致 ASF 输出一条警告，提示 `--system-required` 功能需要 `dbus` 才能正常工作，即使您已经拥有可用的 `dbus`。
+
+如果您在服务器上运行ASF或其他防止睡眠不存在问题的机器，那么您可以安全地忽略上述警告。 因为您真的不需要 `--system-required` ，即使它默认带有我们的设备。
+
+否则，要给专用的 ASF 账户启用该抑制器，请以 `root` 身份创建 `/etc/polkit-1/rules.d/50-asf-inhibit.rules`：
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+将上述代码中的 `asf` 替换为您决定使用的账户，然后执行 `systemctl restart ArchiSteamFarm@asf`，并同样指定相同的账户。
+
+此规则会授权以所选账户运行的每个进程阻止系统休眠。因此，我们建议仅将其用于专用的 ASF 用户，正如所提供的 systemd 服务所建议的那样。

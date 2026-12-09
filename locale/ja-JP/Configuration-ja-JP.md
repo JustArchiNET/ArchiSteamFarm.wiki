@@ -86,6 +86,7 @@ ASF-ui を使用するには、私たちの**[IPC](https://github.com/JustArchiN
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ ASFの追加機能を有効にしない限り、ライセンスを取得/提供�
 `bool` type, デフォルト値 `false`. 有効にすると、ASFはプロセスをシャットダウンしようとします。つまり、登録済みのボットがすべて停止した場合です。これは、すべてのボットインスタンスで `シャットダウンOnFarmingFinished` と組み合わせると特に便利です。 この方法により、最後の1つのボットが農業を終了すると、ASFは自動的にシャットダウンされます。
 
 ユーザーの大多数の期待は、常にプロセスを実行することですので、 e. を選択します。 `IPC` の場合、このオプションはデフォルトで無効になります。
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` 型はデフォルト値が空です。使用する一部のポート上で Steam CMサーバに接続できない場合など。 ファイアウォールや ISP のために、このプロパティを使用すると、マシンが接続できるポートを指定できます。デフォルト値 (ポートが指定されていません) は、接続を確立するためにすべてのポートが許可されていることを意味します。
+
+このプロパティを編集する理由がない限り、デフォルトのままにしておく必要があります。
 
 ---
 

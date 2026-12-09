@@ -151,3 +151,25 @@ It's not required for running ASF instances to share the same `*LimiterDelay` pr
 ASF запам'ятовує налаштування `WebProxy` під час вирішення спільної області, це означає, що два екземпляри ASF з використанням різних конфігурацій `WebProxy` не будуть ділитися своїми обмеженнями між собою. Це реалізовано для того, щоб дозволити встановити `WebProxy` без надмірних затримок, як це очікувалося з різних мережевих інтерфейсів. This should be good enough for majority of use cases, however, if you have a specific custom setup in which you're e.g. routing requests yourself in a different way, you can specify network group yourself through `--network-group` **[command-line argument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, which will allow you to declare ASF group that will be synchronized with this instance. Майте на увазі, що власні мережеві групи використовуються виключно так, що це означає, що ASF більше не буде використовувати `WebProxy` для визначення правої групи, як ви і в цьому випадку заряджаєтесь.
 
 If you'd like to utilize our **[`systemd` service](#systemd-service-for-linux)** explained above for multiple ASF instances, it's very simple, just use another user for our `ArchiSteamFarm@` service declaration and follow with the rest of the steps. Це буде еквівалентно запуску декількох екземплярів ASF з різними двійковими можливостями, а також вони можуть автооновлювати та самостійно працювати між собою.
+
+---
+
+## Інгібування процесу
+
+When using ASF through the provided `systemd` service, the service process does not belong to an interactive `logind` session. За допомогою системної політики за замовчуванням, отримання негібітора блока вимагає авторизацію запису. This will cause ASF to print a warning that `dbus` is required for `--system-required` functionality to work, even if you already have it available.
+
+Якщо ви запускаєте ASF на вашому сервері або на іншій машині, де запобігання сну не є проблемою, тоді ви можете спокійно проігнорувати наведені вище попередження оскільки вам не потрібна `--system-required` , навіть якщо ви користуєтеся нашою одиницею за замовчуванням.
+
+Otherwise, in order to enable the inhibitor for the dedicated ASF account, create `/etc/polkit-1/rules.d/50-asf-inhibit.rules` as `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Замінити `asf` обліковим записом який ви вирішили використовувати в наведеному вище коді, тоді `restart ArchiSteamFarm@asf`, також уточнюючи той самий обліковий запис.
+
+Це правило дозволяє проводити усі процеси під час обраного облікового запису, щоб заблокувати системний режим. Тому ми рекомендуємо використовувати його лише за допомогою спеціального користувача ASF, як це рекомендується для служби системної системи.

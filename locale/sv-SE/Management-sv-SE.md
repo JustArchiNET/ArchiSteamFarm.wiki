@@ -151,3 +151,25 @@ Det krävs inte för att köra ASF-instanser för att dela samma `*LimiterDelay`
 ASF tar hänsyn till `WebProxy` inställningen när man beslutar om delad omfattning, vilket innebär att två ASF-instanser med olika `WebProxy` -konfigurationer inte kommer att dela sina begränsare med varandra. Detta är implementerat för att tillåta `WebProxy` att fungera utan överdrivna förseningar, som förväntats från olika nätverksgränssnitt. Detta bör vara tillräckligt bra för de flesta användningsfall, men om du har en specifik anpassad inställning där du t.ex. routing begär dig själv på ett annat sätt, du kan ange nätverksgrupp själv genom `--network-group` **[kommandoradsargumentet](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, som gör att du kan deklarera ASF grupp som kommer att synkroniseras med denna instans. Tänk på att anpassade nätverksgrupper används exklusivt, vilket innebär att ASF inte längre kommer att använda `WebProxy` för att bestämma rätt grupp, som du är ansvarig för gruppering i detta fall.
 
 Om du vill använda vår **[`-systemd` -tjänst](#systemd-service-for-linux)** förklaras ovan för flera ASF-instanser, det är mycket enkelt, bara använda en annan användare för vår `ArchiSteamFarm@` tjänst deklaration och följa med resten av stegen. Detta kommer att motsvara att köra flera ASF-instanser med distinkta binärer, så de kan också auto-uppdatera och fungera oberoende av varandra.
+
+---
+
+## Behandla hämning
+
+Vid användning av ASF via tjänsten `systemd` tillhör inte serviceprocessen en interaktiv `inloggning`. Med standardsystempolicyn kräver att man skaffar en blockerande sömnhämmare därför tillstånd för polkit. Detta kommer att orsaka ASF att skriva ut en varning om att `dbus` krävs för `--system-krävs` -funktionalitet för att fungera, även om du redan har den tillgänglig.
+
+Om du kör ASF på din server eller annan maskin där sömn förebyggande inte är ett problem, då kan du säkert ignorera ovanstående varning, eftersom du egentligen inte behöver `--system-required` alls, även om det kommer med vår enhet som standard.
+
+Annars, för att aktivera hämmare för dedikerade ASF-konto, skapa `/etc/polkit-1/rules.d/50-asf-inhibit.rules` som `root`:
+
+```javascript
+polkit.addRule(funktion(åtgärd, ämne) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        returnera polkit.Result.J
+    }
+});
+```
+
+Ersätt `asf` med det konto du valt att använda i ovanstående kod, sedan `systemctl starta om ArchiSteamFarm@asf`, även ange samma konto.
+
+Denna regel tillåter varje process som körs som det valda kontot för att blockera systemvila. Därför rekommenderar vi att endast använda det med en dedikerad ASF-användare, som rekommenderas för den tillhandahållna systemd-tjänsten.

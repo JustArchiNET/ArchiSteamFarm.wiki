@@ -7,9 +7,9 @@ ASF支援各種命令，這些命令可用於控制進程和機械人實例的�
 - 通過 Steam 私人聊天/群組聊天
 - 通過我們的 **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC)** 介面
 
-請注意，與 ASF 交互需要您擁有相關命令的許可權。 查看 `SteamUserPermissions` 和 `SteamOwnerID` 配置屬性了解更多。
+請注意，與 ASF 交互需要您擁有相關命令的許可權。查看 `SteamUserPermissions` 和 `SteamOwnerID` 配置屬性了解更多。
 
-所有通過 Steam 聊天發送的命令都受 `CommandPrefix`**[ 全域配置屬性​影響](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)**，該屬性的預設值為`!`。 這意味著，當您要執行 `status` 命令時，實際應該發送 `!status`（或者使用您自訂的 `CommandPrefix`）。 `CommandPrefix` 不是強制性的，當您使用主控台或 IPC 時可以省略。
+所有通過 Steam 聊天發送的命令都受 `CommandPrefix`**[ 全域配置屬性​影響](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#commandprefix)**，該屬性的預設值為`!`。這意味著，當您要執行 `status` 命令時，實際應該發送 `!status`（或者使用您自訂的 `CommandPrefix`）。 `CommandPrefix` 不是強制性的，當您使用主控台或 IPC 時可以省略。
 
 ---
 
@@ -23,13 +23,13 @@ ASF has support for interactive console, as long as you're not running ASF in [*
 
 ### Steam 聊天
 
-您也可以通過 Steam 聊天向給定的 ASF 機械人發送命令。 顯然，您不能自言自語，因此，如果您想執行針對自己的命令，您至少需要另一個機械人帳戶。
+您也可以通過 Steam 聊天向給定的 ASF 機械人發送命令。顯然，您不能自言自語，因此，如果您想執行針對自己的命令，您至少需要另一個機械人帳戶。
 
 ![截圖](https://i.imgur.com/IvFRJ5S.png)
 
-同樣，您也可以使用給定Steam組的群聊。 請注意，此選項需要您正確設置 `SteamMasterClanID` 屬性，使機械人同樣監聽（並加入）指定的群組聊天。 這也可以用於「與自己交談」，因為它與私人聊天相反，不需要專用的機械人帳戶。 您只需將` SteamMasterClanID `屬性設置為新創建的群組，然後通過機械人的` SteamOwnerID `或` SteamUserPermissions `為您自己授予訪問權限。 這樣，ASF 機械人（即您自己的帳戶）將會加入這個群組和群組聊天室，並且開始監聽您發送的命令。 您可以加入同一個群組聊天室，以便向自己發送命令（因為在您向聊天室發送命令時，同樣在聊天室內的 ASF 實例將會收到命令，即使界面上顯示只有您自己在聊天室內）。
+同樣，您也可以使用給定Steam組的群聊。請注意，此選項需要您正確設置 `SteamMasterClanID` 屬性，使機械人同樣監聽（並加入）指定的群組聊天。這也可以用於「與自己交談」，因為它與私人聊天相反，不需要專用的機械人帳戶。您只需將` SteamMasterClanID `屬性設置為新創建的群組，然後通過機械人的` SteamOwnerID `或` SteamUserPermissions `為您自己授予訪問權限。這樣，ASF 機械人（即您自己的帳戶）將會加入這個群組和群組聊天室，並且開始監聽您發送的命令。您可以加入同一個群組聊天室，以便向自己發送命令（因為在您向聊天室發送命令時，同樣在聊天室內的 ASF 實例將會收到命令，即使界面上顯示只有您自己在聊天室內）。
 
-請注意，向群聊發送命令的行為類似于中繼。 如果您向一個含有 3 個機械人的群組聊天發送 `redeem X` ，其效果等同於分別在私人聊天中向每個機械人發送 `redeem X`。 在大多數情況下，**這不是您想要的效果**，您應該像之前與**單個機械人交談**時一樣，向`特定機械人`發送命令。 ASF 支持群組聊天，當且僅當您有唯一的機械人時，它是一種有效的通信方式，但如果您的群組中有多個 ASF 機械人，就最好不要在這裏執行命令，除非您完全理解 ASF 的相關行為，並且您確實想要讓所有的機械人執行相同的命令。
+請注意，向群聊發送命令的行為類似于中繼。如果您向一個含有 3 個機械人的群組聊天發送 `redeem X` ，其效果等同於分別在私人聊天中向每個機械人發送 `redeem X`。在大多數情況下，**這不是您想要的效果**，您應該像之前與**單個機械人交談**時一樣，向`特定機械人`發送命令。 ASF 支持群組聊天，當且僅當您有唯一的機械人時，它是一種有效的通信方式，但如果您的群組中有多個 ASF 機械人，就最好不要在這裏執行命令，除非您完全理解 ASF 的相關行為，並且您確實想要讓所有的機械人執行相同的命令。
 
 *And even in this case you should use private chat with `[Bots]` syntax instead.*
 
@@ -84,8 +84,8 @@ ASF has support for interactive console, as long as you're not running ASF in [*
 | `nickname [Bots] <Nickname>`                                                        | `Master`        | 將指定機械人的Steam`nickname`更改為自訂昵稱。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `owns [Bots] <Games>`                                                               | `Operator`      | Checks if given bot instances already own given `games`, explained **[below](#owns-games)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `暫停 [Bots]`                                                                               | `Operator`      | 停止指定機械人的自動掛卡模組。 ASF 在本次會話中將不會再嘗試對當前帳戶進行掛卡，除非您手動 `resume`或者重啟 ASF。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `pause~ [Bots]`                                                                           | `FamilySharing` | 暫停指定機械人的自動掛卡模組。 掛卡進程將會在下次遊戲事件被觸發時或機械人斷開連接時自動恢復。 您可以使用`resume`命令以恢復掛卡。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `pause& [Bots] <Seconds>`                                                       | `Operator`      | 暂停指定機械人的自动挂卡模块 `seconds` 秒。 之後，掛卡模組將自動恢復。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `pause~ [Bots]`                                                                           | `FamilySharing` | 暫停指定機械人的自動掛卡模組。掛卡進程將會在下次遊戲事件被觸發時或機械人斷開連接時自動恢復。您可以使用`resume`命令以恢復掛卡。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `pause& [Bots] <Seconds>`                                                       | `Operator`      | 暂停指定機械人的自动挂卡模块 `seconds` 秒。之後，掛卡模組將自動恢復。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `play [Bots] <AppIDs,GameName>`                                                     | `Master`        | 切換至手動掛卡模式──使指定機械人運行特定的`AppIDs`，並且可選自訂 `GameName` 為當前遊戲名稱。 In order for this feature to work properly, your Steam account **must** own a valid license to all the `AppIDs` that you specify here, this includes F2P games as well. Use `reset` or `resume` for returning.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `points [Bots]`                                                                           | `Master`        | Displays number of points in **[Steam points shop](https://store.steampowered.com/points/shop)**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `privacy [Bots] <Settings>`                                                         | `Master`        | 更改指定機械人的 **[Steam 隱私設置](https://steamcommunity.com/my/edit/settings)**，可用選項將於**[​下文](#privacy-settings)**詳述。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -130,11 +130,11 @@ As an example, `status A` sent to bot `B` is the same as sending `status` to bot
 
 Plural arguments, such as `[Bots]`, `<Keys>` or `<AppIDs>` mean that command supports multiple arguments of given type, separated by a comma. For example, `status [Bots]` can be used as `status MyBot,MyOtherBot,Primary`. 這樣，該命令會在**所有目標機械人**上執行，效果等同分別向所有機械人單獨發送 `status`命令。 Please note that there is no space after the comma `,`.
 
-ASF 使用所有空白字元作為命令的分隔符號，例如空格和換行符。 這意味著您不僅可以使用空格來分隔參數，還可以使用任何其他空白字元（如選項卡或換行符號）。
+ASF 使用所有空白字元作為命令的分隔符號，例如空格和換行符。這意味著您不僅可以使用空格來分隔參數，還可以使用任何其他空白字元（如選項卡或換行符號）。
 
 ASF 會將命令末尾超出規定範圍的多餘參數「聯接」到符合語法規定的最後一個參數上。 This means that `redeem bot key1 key2 key3` for `redeem [Bots] <Keys>` will work exactly the same as `redeem bot key1,key2,key3`. 當您同時使用換行作為命令分隔符號，就可編寫`redeem bot`，然後粘貼由任何可接受的分隔符號 (如分行符號) 或標準 `，` ASF分隔符號分隔的序號清單。 Keep in mind that this trick can be used only for command variant that uses the most amount of arguments (so specifying `[Bots]` is mandatory in this case, otherwise your first key would be interpreted as the target bot to execute command on).
 
-如上所述，空白字元被用作命令的分隔符號，因此它不能在參數中使用。 但是，如上所述，ASF可以聯接超出範圍的參數, 這意味著您實際上能夠在參數中使用空白字元，該字元被定義為給定命令的最後一個字元。 例如，`nickname bob Great Bob` 將正確地將機械人 `bob` 的昵稱設置為「Great Bob」。 與此類似，您可以使用`owns` 命令檢查含有空格的名稱。
+如上所述，空白字元被用作命令的分隔符號，因此它不能在參數中使用。但是，如上所述，ASF可以聯接超出範圍的參數, 這意味著您實際上能夠在參數中使用空白字元，該字元被定義為給定命令的最後一個字元。例如，`nickname bob Great Bob` 將正確地將機械人 `bob` 的昵稱設置為「Great Bob」。與此類似，您可以使用`owns` 命令檢查含有空格的名稱。
 
 Commands expecting `AppID` or `SubID` are also smart enough to extract that information out of `store.steampowered.com` links.
 
@@ -171,7 +171,7 @@ First and foremost, `[Bots]` argument supports predefined "bot groups", which ar
 
 For example, `status ASF` command is equal to `status all,your,bots,listed,here`. 這也可用於輕鬆識別您有權訪問的機械人，因為儘管 `ASF` 關鍵字的目標是所有機械人，但只有您能夠實際發送指令的機械人才會作出響應。 Other groups are also available in order to more easily execute given command only on specific bots meeting the condition.
 
-`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，如果您有名為 `A, B, C, D, E, F`的機械人，在這種情況下，执行 `status B..E`的效果等於执行 `status B,C,D,E` 。 使用此語法時，ASF將使用字母排序，以决定哪些機械人在指定的範圍內。 Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
+`[Bots]` argument also supports special "range" syntax, which allows you to choose a range of bots more easily. The general syntax for `[Bots]` in this case is `[FirstBot]..[LastBot]`. At least one of the arguments must be defined. When using `<FirstBot>..`, all bots starting from `FirstBot` are affected. When using `..<LastBot>`, all bots until `LastBot` are affected. When using `<FirstBot>..<LastBot>`, all bots within range from `FirstBot` until `LastBot` are affected. 例如，如果您有名為 `A, B, C, D, E, F`的機械人，在這種情況下，执行 `status B..E`的效果等於执行 `status B,C,D,E` 。使用此語法時，ASF將使用字母排序，以决定哪些機械人在指定的範圍內。 Arguments must be valid bot names recognized by ASF, otherwise range syntax is entirely skipped.
 
 In addition to range syntax above, `[Bots]` argument also supports **[regex](https://en.wikipedia.org/wiki/Regular_expression)** matching. You can activate regex pattern by using `r!<Pattern>` as a bot name, where `r!` is ASF activator for regex matching, and `<Pattern>` is your regex pattern. An example of a regex-based bot command would be `status r!^\d{3}` which will send `status` command to bots that have a name made out of 3 digits (e.g. `123` and `981`). Feel free to take a look at the **[docs](https://docs.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)** for further explanation and more examples of available regex patterns.
 
@@ -179,7 +179,7 @@ In addition to range syntax above, `[Bots]` argument also supports **[regex](htt
 
 ## `privacy` 設置
 
-`<Settings>`參數擁有**多至 7 個**不同的選項，使用逗號分隔。 這些選項，按順序分別是：
+`<Settings>`參數擁有**多至 7 個**不同的選項，使用逗號分隔。這些選項，按順序分別是：
 
 | 參數 | 名稱             | Depends on |
 | -- | -------------- | ---------- |
@@ -201,7 +201,7 @@ For description of above fields, please visit **[Steam privacy settings](https:/
 | 2 | `FriendsOnly` |
 | 3 | `Public`      |
 
-您可以使用它們的名稱（不區分大小寫）或者數值。 省略的參數將會被設置為預設值 `Private`。 It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have.
+您可以使用它們的名稱（不區分大小寫）或者數值。省略的參數將會被設置為預設值 `Private`。 It's important to note dependencies specified above, as the property given entry depends on specifies the most open permission that entry can have.
 
 For example, you **can't** have `Public` playtime setting while having `Private` owned games setting, but you can totally have `Private` owned games setting while having `Public` profile.
 
@@ -214,7 +214,7 @@ privacy Main 1
 privacy Main Private
 ```
 
-這是因為 ASF 會預設所有未賦值選項為 `Private`，所以您不需要全部寫出它們。 另一方面，如果您希望設置所有選項為 `Public`，可以使用以下任一命令：
+這是因為 ASF 會預設所有未賦值選項為 `Private`，所以您不需要全部寫出它們。另一方面，如果您希望設置所有選項為 `Public`，可以使用以下任一命令：
 
 ```text
 privacy Main 3,3,3,3,3,3,3
@@ -227,7 +227,7 @@ privacy Main Public,Public,Public,Public,Public,Public,Public
 privacy Main Public,FriendsOnly,Private,Public,Public,Private,Public
 ```
 
-上述命令將會設置個人資料為公開、遊戲詳情為僅限好友、遊戲時間為私密、好友列表為公開、物品庫為公開、物品庫禮物為私密、留言為公開。 若有需要，您也可以使用數字值來實現相同效果。
+上述命令將會設置個人資料為公開、遊戲詳情為僅限好友、遊戲時間為私密、好友列表為公開、物品庫為公開、物品庫禮物為私密、留言為公開。若有需要，您也可以使用數字值來實現相同效果。
 
 ---
 
@@ -283,7 +283,7 @@ owns ASF app/292030,name/Witcher
 
 `redeem^` 命令允許您微調用於單個兌換場景的模式。 This works as temporary override of `RedeemingPreferences` **[bot config property](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config)**.
 
-`<Modes>` 參數接受多個模式值，通常用逗號分隔。 可用的模式值如下所示：
+`<Modes>` 參數接受多個模式值，通常用逗號分隔。可用的模式值如下所示：
 
 | 值    | 名稱                    | 描述                                                                              |
 | ---- | --------------------- | ------------------------------------------------------------------------------- |
@@ -298,11 +298,11 @@ owns ASF app/292030,name/Witcher
 | SKMG | SkipKeepMissingGames  | 強制禁用 `KeepMissingGames` 激活偏好設置                                                  |
 | V    | Validate              | 檢查金鑰格式是否正確，並自動跳過無效金鑰                                                            |
 
-例如，我們打算為尚未擁有遊戲的機械人兌換 3 個金鑰，但不包括 `primary` 機械人。 為此我們需要執行命令：
+例如，我們打算為尚未擁有遊戲的機械人兌換 3 個金鑰，但不包括 `primary` 機械人。為此我們需要執行命令：
 
 `redeem^ primary FF,SI key1,key2,key3`
 
-需要注意的是，進階激活模式只會覆蓋您**在命令中使用**的`RedeemingPreferences`選項。 舉例來說，如果您在 `RedeemingPreferences` 中啟用了 `Distributing`，則無論是否使用 `FD` 模式，都不會有任何區別，因為您已激活了`RedeemingPreferences`。 這就是為什麼每個可強制啟用的重寫也有一個可強制禁用的選項，若有需要，您可以決定在啟用的情況下強制覆蓋，反之亦然。
+需要注意的是，進階激活模式只會覆蓋您**在命令中使用**的`RedeemingPreferences`選項。舉例來說，如果您在 `RedeemingPreferences` 中啟用了 `Distributing`，則無論是否使用 `FD` 模式，都不會有任何區別，因為您已激活了`RedeemingPreferences`。這就是為什麼每個可強制啟用的重寫也有一個可強制禁用的選項，若有需要，您可以決定在啟用的情況下強制覆蓋，反之亦然。
 
 ---
 
@@ -324,7 +324,7 @@ owns ASF app/292030,name/Witcher
 
 General syntax is `input [Bots] <Type> <Value>`.
 
-`<Type>` 不區分大小寫，並定義由ASF識別的輸入類型。 當前，ASF可識別以下類型：
+`<Type>` 不區分大小寫，並定義由ASF識別的輸入類型。當前，ASF可識別以下類型：
 
 | 類型                      | 描述                                        |
 | ----------------------- | ----------------------------------------- |

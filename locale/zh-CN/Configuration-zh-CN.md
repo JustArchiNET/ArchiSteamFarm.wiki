@@ -86,6 +86,7 @@ ASF 采用 **[JSON](https://en.wikipedia.org/wiki/JSON)** 格式存储其配置�
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 这是一个默认值为 `false` 的 `bool` 类型属性。启用时，ASF 会在可能的情况下——也就是当所有已注册的机器人停止时——尝试关闭进程。此选项的主要使用方式是与所有机器人实例的 `ShutdownOnFarmingFinished` 配置相结合，这样，当最后一个机器人完成挂卡时，ASF 将被允许自动关闭。
 
 因为大多数用户都期望进程始终运行，例如在使用 `IPC` 时，所以此选项默认禁用。
+
+---
+
+### `SteamAllowedPorts`
+
+这是一个默认值为空的 `ImmutableHashSet<uint>` 类型属性。如果出于某些原因，例如您的防火墙或网络运营商，您无法通过某些端口连接到 Steam CM 服务器，此属性允许您指定这台设备可以连接的端口。默认值（不指定端口）允许所有端口建立连接。
+
+除非您有理由编辑此属性，否则应将其保留为默认值。
 
 ---
 

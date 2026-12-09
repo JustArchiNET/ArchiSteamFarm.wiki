@@ -151,3 +151,25 @@ Es ist nicht erforderlich die gleiche `*LimiterDelay` Eigenschaft zu teilen, um 
 ASF berücksichtigt die `WebProxy` Einstellung bei der Entscheidung über den gemeinsamen Anwendungsbereich, was bedeutet, dass zwei ASF-Instanzen, die verschiedene `WebProxy` Konfigurationen verwenden, Ihre Begrenzungen nicht untereinander teilen werden. Dies wird implementiert, um `WebProxy`-Einrichtungen eine möglichst latenzarme Arbeitsumgebung zu bieten – wie von verschiedenen Netzwerkschnittstellen erwartet. Dies sollte für die Mehrzahl der Anwendungsfälle gut genug sein. Wenn Sie jedoch eine spezifische Benutzerkonfiguration haben, in der Sie z. B. Anfragen über eine bestimmte Netzwerkgruppe weiterleiten, können Sie das **[Kommandozeilenargument](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-de-DE)**`--network-group` angeben, welches Ihnen erlaubt, eine ASF-Gruppe zu deklarieren, die mit dieser Instanz synchronisiert wird. Beachten Sie, dass ausschließlich benutzerdefinierte Netzwerkgruppen verwendet werden. Das bedeutet, dass ASF `WebProxy` nicht mehr zur Bestimmung der richtigen Gruppe verwenden wird, da Sie für die Gruppierung in diesem Fall verantwortlich sind.
 
 Wenn Sie unseren **[`systemd`-Dienst](#systemd-Dienst-f%C3%BCr-linux)** wie oben erläutert für mehrere ASF-Instanzen verwenden möchten, ist dies sehr einfach. Verwenden Sie einfach einen anderen Benutzer für unsere `ArchiSteamFarm@` Dienst-Deklaration und folgen Sie mit den verbleibenden Schritten. Dies entspricht dem Ausführen mehrerer ASF-Instanzen mit unterschiedlichen Binärdateien, sodass diese auch unabhängig voneinander funktionieren und sich aktualisieren können.
+
+---
+
+## Prozesshemmung
+
+Wenn ASF über den zur Verfügung gestellten `systemd` Dienst verwendet wird, gehört der Service Prozess nicht zu einer interaktiven `Logind` Sitzung. Bei der Standard-Systemd-Richtlinie erfordert der Erwerb eines Blockschlafhemmers daher eine Polkit-Genehmigung. Dies führt dazu, dass ASF eine Warnung ausgibt, dass `dbus` für `--system-required` Funktionalität benötigt wird auch wenn Sie es bereits zur Verfügung haben.
+
+Wenn Sie ASF auf Ihrem Server oder einem anderen Rechner verwenden, wo Schlafstörung kein Problem ist, können Sie die obige Warnung sicher ignorieren, da Sie nicht wirklich `--system-required` benötigen, auch wenn es standardmäßig mit unserer Einheit kommt.
+
+Ansonsten erstellen Sie `/etc/polkit-1/rules.d/50-asf-inhibit.rules` als `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.Freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Ersetzen Sie `asf` mit dem Konto, das Sie in obenem Code verwenden möchten dann `systemctl starten Sie ArchiSteamFarm@asf`neu, die ebenfalls den gleichen Account angeben.
+
+Diese Regel erlaubt jedem Prozess, der als das ausgewählte Konto ausgeführt wird, den Ruhezustand des Systems zu sperren. Daher empfehlen wir, es nur mit einem dedizierten ASF-Benutzer zu verwenden, wie es für den bereitgestellten Systemd-Service empfohlen wird.

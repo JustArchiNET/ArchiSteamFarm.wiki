@@ -151,3 +151,25 @@ Není vyžadováno pro spuštění instancí ASF sdílet stejné `*LimiterDelay`
 ASF bere při rozhodování o sdíleném rozsahu v úvahu nastavení `WebProxy` , což znamená, že dvě ASF instance používající různé konfigurace `WebProxy` nebudou sdílet své omezovače mezi sebou. Toto je implementováno, aby `WebProxy` nastavení mohla fungovat bez nadměrných zpoždění, jak se očekává z různých síťových rozhraní. Toto by mělo být dostatečně dobré pro většinu případů používání, ale pokud máte konkrétní vlastní nastavení, ve kterém jste např. požadavky na směrování se sami jiným způsobem, můžete specifikovat síťovou skupinu pomocí `--network-group` **[parametru](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, která vám umožní vyhlásit skupinu ASF, která bude synchronizována s touto instancí. Mějte na paměti, že vlastní síťové skupiny jsou využívány výhradně což znamená, že ASF již nebude používat `WebProxy` pro určení správné skupiny, jak jste v tomto případě zodpovědní za seskupování.
 
 Pokud chcete použít naši službu **[`systemd`](#systemd-service-for-linux)** pro více instancí ASF, je to velmi jednoduché, stačí použít jiného uživatele pro naše servisní deklarace `ArchiSteamFarm@` a sledovat zbývající kroky. Bude to ekvivalent používání více instancí ASF s odlišnými binárními soubory, takže mohou také automaticky aktualizovat a fungovat nezávisle na sobě.
+
+---
+
+## inhibice procesu
+
+Pokud používáte ASF prostřednictvím poskytované služby `systemd` , proces služby nepatří do interaktivní `logind`. S výchozím systémovým pravidlem proto získání blokového inhibitoru spánku vyžaduje povolení polkit. Toto způsobí, že ASF vytiskne varování, které `dbus` vyžaduje pro fungování funkce `--system-required` , i když ho již máte k dispozici.
+
+Pokud používáte ASF na vašem serveru nebo jiném zařízení, kde prevence spánku není problém, můžete bezpečně ignorovat výše uvedené upozornění, protože vůbec nepotřebujete `--system-required` , i když to přichází s naší jednotkou.
+
+Pro povolení inhibitoru pro vyhrazený účet ASF vytvořte `/etc/polkit-1/rules.d/50-asf-inhibit.rules` jako `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.Ă esktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Nahradit `asf` účtem, který jste se rozhodli použít ve výše uvedeném kódu, pak `systemctl restart ArchiSteamFarm@asf`, také specifikuje stejný účet.
+
+Toto pravidlo opravňuje každý proces běžící jako vybraný účet k blokování systémového spánku. Proto doporučujeme používat pouze s vyhrazeným uživatelem ASF, jak je doporučeno pro poskytovanou systémovou službu.

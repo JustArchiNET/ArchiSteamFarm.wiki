@@ -86,6 +86,7 @@ Genel yapılandırma, `ASF.json` dosyasında bulunur ve aşağıdaki yapıya sah
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -300,6 +301,14 @@ Kullanıcıların çoğunluğunun beklentisi, sürecin (örneğin `IPC` kullanı
 
 ---
 
+### `SteamAllowedPorts`
+
+Varsayılan değeri boş olan `ImmutableHashSet<uint>` türü. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of your firewall or ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+
+Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
+
+---
+
 ### `SteamMessagePrefix`
 
 Varsayılan değeri `"/me "` olan `string` (metin) türü. Bu özellik, ASF tarafından gönderilen tüm Steam mesajlarının başına eklenecek bir ön ek tanımlar. Varsayılan olarak ASF, bot mesajlarını Steam sohbetinde farklı renkte göstererek daha kolay ayırt etmek için `"/me "` ön ekini kullanır. Bahsetmeye değer bir diğer ön ek ise, benzer bir sonuç elde eden ancak farklı bir biçimlendirme kullanan `"/pre "` ön ekidir. Ön ek kullanımını tamamen devre dışı bırakmak ve tüm ASF mesajlarını geleneksel bir şekilde yazdırmak için bu özelliği boş bir dizeye veya `null` değerine de ayarlayabilirsiniz. Bu özelliğin yalnızca Steam mesajlarını etkilediğini, diğer kanallar (IPC gibi) aracılığıyla döndürülen yanıtların etkilenmediğini belirtmekte fayda var. Standart ASF davranışını özelleştirmek istemiyorsanız, varsayılan ayarında bırakmak iyi bir fikirdir.
@@ -399,7 +408,7 @@ Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında
 
 Varsayılan değeri `null` olan `string` (metin) türü. Bu özellik, proxy işlevselliği sağlayan bir hedef `WebProxy` makinesi tarafından desteklenen temel, digest, NTLM ve Kerberos kimlik doğrulaması için kullanılan kullanıcı adı alanını tanımlar. Proxy'niz kullanıcı kimlik bilgileri gerektirmiyorsa, buraya herhangi bir şey girmenize gerek yoktur. Bu seçeneği kullanmak, yalnızca `WebProxy` de kullanılıyorsa anlamlıdır, aksi takdirde bir etkisi olmaz.
 
-Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
+Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
 
 
 
@@ -660,7 +669,7 @@ Bu seçeneğin "riskli" olarak adlandırılmasının çok iyi bir nedeni var: ç
 
 ### `GamesPlayedWhileIdle`
 
-Varsayılan değeri boş olan `ImmutableHashSet<uint>` türü. Eğer ASF'nin düşürecek bir kartı yoksa, bunun yerine sizin belirlediğiniz Steam oyunlarını (`appID`'ler) oynayabilir. Oyunları bu şekilde oynamak, o oyunlardaki "oynanan saat" sayınızı artırır, ancak bunun dışında bir işlevi yoktur. Bu özelliğin düzgün çalışması için Steam hesabınızın, burada belirttiğiniz tüm `appID`'ler için geçerli bir lisansa sahip olması **gerekir**; buna oynaması ücretsiz oyunlar da dahildir. Bu özellik, Steam ağında özel bir durum gösterirken seçtiğiniz oyunları oynamak için `CustomGamePlayedWhileIdle` ile aynı anda etkinleştirilebilir. Ancak bu durumda, `CustomGamePlayedWhileFarming` örneğinde olduğu gibi, gerçek görüntüleme sırası garanti edilmez. Lütfen Steam'in ASF'nin toplamda en fazla `32` `appID` oynamasına izin verdiğini, bu nedenle bu özelliğe yalnızca bu kadar oyun ekleyebileceğinizi unutmayın.
+Varsayılan değeri boş olan `ImmutableHashSet<uint>` türünde bir özellik. Eğer ASF'nin düşürecek bir kartı yoksa, bunun yerine sizin belirlediğiniz Steam oyunlarını (`appID`'ler) oynayabilir. Oyunları bu şekilde oynamak, o oyunlardaki "oynanan saat" sayınızı artırır, ancak bunun dışında bir işlevi yoktur. Bu özelliğin düzgün çalışması için Steam hesabınızın, burada belirttiğiniz tüm `appID`'ler için geçerli bir lisansa sahip olması **gerekir**; buna oynaması ücretsiz oyunlar da dahildir. Bu özellik, Steam ağında özel bir durum gösterirken seçtiğiniz oyunları oynamak için `CustomGamePlayedWhileIdle` ile aynı anda etkinleştirilebilir. Ancak bu durumda, `CustomGamePlayedWhileFarming` örneğinde olduğu gibi, gerçek görüntüleme sırası garanti edilmez. Lütfen Steam'in ASF'nin toplamda en fazla `32` `appID` oynamasına izin verdiğini, bu nedenle bu özelliğe yalnızca bu kadar oyun ekleyebileceğinizi unutmayın.
 
 
 
@@ -905,7 +914,7 @@ Lütfen bu özelliğin `flags` alanı olduğuna dikkat edin, bu nedenle mevcut d
 
 Bu seçenek, ASF tarafından sunulan her üçüncü taraf iletişimini değil, yalnızca diğer ayarlar tarafından ima edilmeyenleri içerir. Örneğin, ASF'nin otomatik güncellemelerini etkinleştirdiyseniz, ASF, yapılandırmanıza göre hem GitHub (indirmeler için) hem de sunucumuzla (sağlama toplamı doğrulaması için) iletişim kuracaktır. Aynı şekilde, **[`TradingPreferences`](#tradingpreferences)** içinde `MatchActively` öğesini etkinleştirmek, bu işlevsellik için gerekli olan listelenen botları getirmek için sunucumuzla iletişim kurmayı gerektirir.
 
-Bu konu hakkında daha fazla açıklama **[uzak iletişim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** bölümünde mevcuttur. Bu özelliği düzenlemek için bir nedeniniz yoksa, varsayılan değerde tutmalısınız.
+Bu konu hakkında daha fazla açıklama **[uzak iletişim](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication)** bölümünde mevcuttur. Bu özelliği düzenlemek için özel bir nedeniniz yoksa, varsayılan ayarında bırakmalısınız.
 
 
 

@@ -151,3 +151,25 @@ Nie jest wymagane dla uruchamiania instancji ASF aby dzielić te same właściwo
 ASF bierze pod uwagę ustawienie `WebProxy` przy podejmowaniu decyzji o wspólnym zakresie, co oznacza, że dwa instancje ASF używające różnych konfiguracji `WebProxy` nie będą współdzielić swoich ograniczników. Jest to zaimplementowane w celu umożliwienia `WebProxy` konfiguracji do działania bez nadmiernych opóźnień, zgodnie z oczekiwaniami z różnych interfejsów sieciowych. Powinno to być wystarczająco dobre dla większości przypadków użycia, jednak jeśli masz określoną konfigurację niestandardową, w której jesteś np. routing żąda siebie w inny sposób, możesz samodzielnie określić grupę sieciową poprzez argument `--network-group` **[wiersza poleceń](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**, co pozwoli zadeklarować grupę ASF, która będzie zsynchronizowana z tą instancją. Pamiętaj, że niestandardowe grupy sieciowe są wykorzystywane wyłącznie, co oznacza, że ASF nie będzie już używał `WebProxy` do określania właściwej grupy, jako osoba odpowiedzialna za grupowanie w tym przypadku.
 
 Jeśli chcesz wykorzystać nasze **[`systemd` usługę](#systemd-service-for-linux)** objaśnioną powyżej dla wielu instancji ASF, jest bardzo proste, po prostu użyj innego użytkownika dla naszej deklaracji usługi `ArchiSteamFarm@` i podążaj za pozostałymi krokami. Będzie to równoznaczne z uruchomieniem wielu instancji ASF z różnymi binarami, dzięki czemu mogą one również automatycznie aktualizować i działać niezależnie od siebie.
+
+---
+
+## Hamowanie procesu
+
+Podczas korzystania z ASF za pośrednictwem usługi `systemd` proces serwisowy nie należy do interaktywnej sesji `logind`. W związku z tym nabycie blokującego inhibitora snu wymaga autoryzacji polkit. Spowoduje to wydrukowanie przez ASF ostrzeżenia, że `dbus` jest wymagany dla funkcji `--system-required` do pracy, nawet jeśli masz już dostępny.
+
+Jeśli używasz ASF na serwerze lub innym urządzeniu, gdzie zapobieganie uśpieniu nie jest problemem, możesz bezpiecznie zignorować powyższe ostrzeżenie, ponieważ naprawdę nie wymagasz `--system-required` w ogóle, nawet jeśli domyślnie ma to miejsce w naszej jednostki.
+
+W przeciwnym razie, aby włączyć inhibitor dla dedykowanego konta ASF, utwórz `/etc/polkit-1/rules.d/50-asf-inhibit.rules` jako `root`:
+
+```javascript
+polkit.addRule(function(action, subject ) {
+    if (action.id == "org.free esktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Zastąp `asf` kontem, którego użyłeś powyżej kodu, następnie `systemctl zrestartuj ArchiSteamFarm@asf`, również określając to samo konto.
+
+Ta reguła upoważnia każdy proces działający jako wybrane konto do blokowania uśpienia systemu. W związku z tym zalecamy korzystanie z niej tylko z dedykowanym użytkownikiem ASF, zgodnie z zaleceniami dla dostarczonej usługi systemowej.

@@ -86,6 +86,7 @@ Global konfiguration finns i filen `ASF.json` och har följande struktur:
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "AvstängningIfMöjligt": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ Om du inte har en anledning att redigera denna egenskap, bör du behålla det so
 `Bool` skriv med standardvärdet `false`. När det är aktiverat, ASF kommer att försöka stänga processen om möjligt, det vill säga när alla dina registrerade robotar stoppas. Detta kan vara särskilt användbart när den kombineras med `ShutdownOnFarmingFinished` på alla dina bot-instanser, eftersom detta sätt ASF kommer att tillåtas att automatiskt stänga när den sista av dina robotar avslutar jordbruk.
 
 Eftersom förväntningarna hos majoriteten av användarna är att ha processen igång hela tiden, e. . för `IPC` -användning, detta alternativ är inaktiverat som standard.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` -typ med standardvärdet för att vara tomt. Om du inte kan nå Steam CM-servrar över några av de portar de använder, t.ex. På grund av din brandvägg eller ISP kan du ange de portar som din maskin kan ansluta till. Standardvärde (inga angivna portar) innebär att alla portar är tillåtna för att upprätta en anslutning.
+
+Om du inte har en anledning att redigera denna egenskap, bör du behålla det som standard.
 
 ---
 

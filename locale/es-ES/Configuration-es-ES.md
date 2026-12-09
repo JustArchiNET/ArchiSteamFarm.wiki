@@ -86,6 +86,7 @@ La configuración global se encuentra en el archivo `ASF.json` y tiene la siguie
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ A menos que tengas una razón para editar esta propiedad, deberías dejarla en s
 Tipo `bool` con valor predeterminado de `false`. Cuando esta opción se encuentra habilitada, ASF intentará terminar el proceso si es posible, es decir, cuando todos tus bots registrados se detengan. Esto puede ser especialmente útil cuando se combina con `ShutdownOnFarmingFinished` en todas tus instancias de bot, ya que así ASF tendrá permitido cerrarse automáticamente cuando el último de tus bots termine de recolectar.
 
 Ya que la expectativa para la mayoría de usuarios es tener el proceso en ejecución en todo momento, por ejemplo, para usar `IPC`, esta opción está deshabilitada por defecto.
+
+---
+
+### `SteamAllowedPorts`
+
+Tipo `ImmutableHashSet<uint>` con valor predeterminado estando vacío. En caso de que no puedas acceder a los servidores CM de Steam en algunos de los puertos que usan, por ejemplo, por tu cortafuegos o tu ISP, esta propiedad permite especificar los puertos a los que se puede conectar tu máquina. El valor predeterminado (sin puertos especificados) significa que todos los puertos están permitidos para establecer una conexión.
+
+A menos que tengas una razón para editar esta propiedad, deberías dejarla en su valor predeterminado.
 
 ---
 
@@ -603,7 +612,7 @@ Esta opción se llama "riesgosa" (risky) por una buena razón - es extremadament
 
 ### `GamesPlayedWhileIdle`
 
-Tipo `ImmutableHashSet<uint>` con valor predeterminado estando vacío. Si ASF no tiene nada para recolectar, en su lugar puede jugar los juegos (`appIDs`) que especifiques. Jugar juegos de este modo incrementa tus "horas jugadas" para esos juegos, pero nada más aparte de eso. Para que esta característica funcione correctamente, tu cuenta de Steam **debe** poseer una licencia válida para todas las `appIDs` que especifiques aquí, esto también incluye juegos F2P. Esta característica puede ser habilitada al mismo tiempo con `CustomGamePlayedWhileIdle` para jugar tus juegos seleccionados mientras se muestra un estado personalizado en la red de Steam, pero en este caso, como en el de `CustomGamePlayedWhileFarming`, el orden de visualización real no está garantizado. Ten en cuenta que Steam solo le permite a ASF jugar hasta un total de `32` `appIDs`, por lo tanto solo puedes poner esa cantidad de juegos en esta propiedad.
+Tipo `ImmutableHashSet<uint>` con valor predeterminado vacío. Si ASF no tiene nada para recolectar, en su lugar puede jugar los juegos (`appIDs`) que especifiques. Jugar juegos de este modo incrementa tus "horas jugadas" para esos juegos, pero nada más aparte de eso. Para que esta característica funcione correctamente, tu cuenta de Steam **debe** poseer una licencia válida para todas las `appIDs` que especifiques aquí, esto también incluye juegos F2P. Esta característica puede ser habilitada al mismo tiempo con `CustomGamePlayedWhileIdle` para jugar tus juegos seleccionados mientras se muestra un estado personalizado en la red de Steam, pero en este caso, como en el de `CustomGamePlayedWhileFarming`, el orden de visualización real no está garantizado. Ten en cuenta que Steam solo le permite a ASF jugar hasta un total de `32` `appIDs`, por lo tanto solo puedes poner esa cantidad de juegos en esta propiedad.
 
 ---
 

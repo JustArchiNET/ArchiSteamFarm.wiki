@@ -86,6 +86,7 @@ ASF-ui를 사용하려면 저희 **[IPC](https://github.com/JustArchiNET/ArchiSt
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ ASF는 기본적으로 두 가지 블랙리스트를 포함합니다 – ASF 코
 `bool` 타입으로 기본값은 `false`입니다. 활성화하면, ASF는 가능한 경우 – 즉 등록된 모든 봇이 정지된 경우 – 프로세스를 종료하려고 시도합니다. 모든 봇 인스턴스에 `ShutdownOnFarmingFinished`를 함께 적용하면 특히 유용할 수 있습니다. 마지막 봇의 파밍이 끝났을 때 ASF가 자동으로 종료될 수 있기 때문입니다.
 
 대다수의 사용자는 예를 들어 `IPC` 사용 등을 위해 프로세스가 항상 실행 중이길 기대하므로, 이 옵션은 기본적으로 비활성화되어 있습니다.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` 타입으로 기본값은 비어있습니다. In case you're unable to reach Steam CM servers over some of the ports they use, e.g. because of your firewall or ISP, this property allows you to specify the ports that your machine can connect to. Default value (no ports specified) means that all ports are allowed for establishing a connection.
+
+이 속성값을 변경해야 할 이유가 있지 않다면 기본값을 그대로 유지해야 합니다.
 
 ---
 

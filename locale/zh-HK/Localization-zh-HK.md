@@ -1,6 +1,6 @@
 # 當地語系化:
 
-ASF 由 Crowdin 服務提供支援，這使得每個人都可以幫助將 ASF 翻譯成世界各地的語言。 有關 Crowdin 工作原理的詳細說明，請查看 **[Crowdin 介紹](https://support.crowdin.com/crowdin-intro)**。
+ASF 由 Crowdin 服務提供支援，這使得每個人都可以幫助將 ASF 翻譯成世界各地的語言。有關 Crowdin 工作原理的詳細說明，請查看 **[Crowdin 介紹](https://support.crowdin.com/crowdin-intro)**。
 
 如果您想了解當前本土化工作的進程，可以關注 **[ASF Crowdin 動態](https://crowdin.com/project/archisteamfarm/activity_stream)**。
 
@@ -8,19 +8,19 @@ ASF 由 Crowdin 服務提供支援，這使得每個人都可以幫助將 ASF �
 
 ## 範圍
 
-我們的平臺支援我們的主要 ASF項目的當地語系化，以及我們與之一起提供的完整的可當地語系化內容。 這主要包括我們的ASF網頁設置檔生成器、ASF-ui 以及我們的wiki。 所有這些都可以輕鬆地通過Crowdin介面進行轉換。
+我們的平臺支援我們的主要 ASF項目的當地語系化，以及我們與之一起提供的完整的可當地語系化內容。這主要包括我們的ASF網頁設置檔生成器、ASF-ui 以及我們的wiki。所有這些都可以輕鬆地通過Crowdin介面進行轉換。
 
 ---
 
 ## 註冊
 
-如果您想幫助對ASF的翻譯、審閱或批准翻譯，請註冊我們的 **[Crowdin 項目](https://crowdin.com/project/archisteamfarm)**。 註冊是簡單和完全免費的！ 登錄後，您可以選擇您想參與翻譯的語言，然後開始翻譯 ASF 字串，並協助其他社區成員將 ASF 翻譯成所有當下最流行的語言！
+如果您想幫助對ASF的翻譯、審閱或批准翻譯，請註冊我們的 **[Crowdin 項目](https://crowdin.com/project/archisteamfarm)**。註冊是簡單和完全免費的！登錄後，您可以選擇您想參與翻譯的語言，然後開始翻譯 ASF 字串，並協助其他社區成員將 ASF 翻譯成所有當下最流行的語言！
 
 ---
 
 ### 翻譯
 
-如果您選擇的語言仍然缺少一些字串，您可以選取它們並開始翻譯。 We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. 這樣，您就可以更改ASF中字串的預設格式，例如將ASF提供的變數移動到更符合您的語法和翻譯習慣的位置，而不是被迫嚴格di w沿用原文格式。 這在 RTL 語言（如希伯來文）中尤其重要。
+如果您選擇的語言仍然缺少一些字串，您可以選取它們並開始翻譯。 We tried to do our best in terms of flexibility of the translations, therefore many strings include extra variables that ASF will provide during runtime - those are enclosed in brackets with a number, such as `{0}`. 這樣，您就可以更改ASF中字串的預設格式，例如將ASF提供的變數移動到更符合您的語法和翻譯習慣的位置，而不是被迫嚴格di w沿用原文格式。這在 RTL 語言（如希伯來文）中尤其重要。
 
 例如，您可以有一個這樣的字串：
 
@@ -40,9 +40,9 @@ The flexibility is provided specially for you, so you can slightly reword ASF se
 
 ### 審查
 
-如果您選取的字串已由其他人翻譯，您可以投票以贊成或反對。 投票可以選擇最佳的翻譯，而不是堅持最初的建議──這進一步提高了整體翻譯品質。 你可以為已經可以提交的翻譯建議投票，也可以提交自己的翻譯建議，這將經歷同樣的過程。 Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
+如果您選取的字串已由其他人翻譯，您可以投票以贊成或反對。投票可以選擇最佳的翻譯，而不是堅持最初的建議──這進一步提高了整體翻譯品質。你可以為已經可以提交的翻譯建議投票，也可以提交自己的翻譯建議，這將經歷同樣的過程。 Eventually, final string will be chosen either based on most voted suggestion, or as a choice of proofreader selected for that language who personally approves given translation (based on your votes as well).
 
-**您已翻譯的字串不需批准即可在ASF中查看**。 批准只是意味著有值得我們信任的人士審查了翻譯內容，並選擇了翻譯的最終版本。 It's totally fine to have not-approved community-driven translations, where you vote for the best one. 只要翻譯完成，萬事大吉！ 如果您認為現在的翻譯不好，您總是可以為您更欣賞的翻譯投票，或者自己提交一個。
+**您已翻譯的字串不需批准即可在ASF中查看**。批准只是意味著有值得我們信任的人士審查了翻譯內容，並選擇了翻譯的最終版本。 It's totally fine to have not-approved community-driven translations, where you vote for the best one. 只要翻譯完成，萬事大吉！如果您認為現在的翻譯不好，您總是可以為您更欣賞的翻譯投票，或者自己提交一個。
 
 ---
 

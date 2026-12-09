@@ -60,32 +60,33 @@ Die globale Konfiguration befindet sich in der Datei `ASF.json` und hat folgende
 
 ```json
 {
-    "AutoRestart": true,
+    "AutoNeustart": true
     "Blacklist": [],
-    "CommandPrefix": "!",
+    "CommandPrefix": "! ,
     "ConfirmationsLimiterDelay": 10,
     "ConnectionTimeout": 90,
     "CurrentCulture": null,
-    "Debug": false,
+    "Debug": falsch,
     "DefaultBot": null,
     "FarmingDelay": 15,
-    "FilterBadBots": true,
+    "FilterBadBots": true
     "GiftsLimiterDelay": 1,
-    "Headless": false,
+    "Headless": falsch,
     "IdleFarmingPeriod": 8,
     "InventoryLimiterDelay": 4,
-    "IPC": true,
-    "IPCPassword": null,
+    "IPC": true
+    "IPCPasswort": null,
     "IPCPasswordFormat": 0,
     "LicenseID": null,
     "LoginLimiterDelay": 10,
     "MaxFarmingTime": 10,
     "MaxTradeHoldDuration": 15,
     "MinFarmingDelayAfterBlock": 60,
-    "OptimizationMode": 0,
+    "Optimierungsmodus": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
-    "ShutdownIfPossible": false,
+    "ShutdownIfPossible": falsch,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -300,6 +301,14 @@ Da die Erwartung der meisten Nutzer ist, dass der Prozess jederzeit läuft - zum
 
 ---
 
+### `SteamAllowedPorts`
+
+Typ `ImmutableHashSet<uint>` mit einem leeren Standardwert. Falls du die Steam CM Server nicht über einige der von ihnen verwendeten Ports erreichen kannst, z. aufgrund Ihrer Firewall oder Ihres Providers können Sie mit dieser Eigenschaft die Ports angeben, mit denen sich Ihr Rechner verbinden kann. Standardwert (keine Ports angegeben) bedeutet, dass alle Ports zum Herstellen einer Verbindung erlaubt sind.
+
+Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+
+---
+
 ### `SteamMessagePrefix`
 
 Typ `string` mit einem Standardwert `"/me "`. Diese Variable definiert ein Präfix, das allen Steam-Nachrichten, die von ASF gesendet werden, vorangestellt wird. Standardmäßig verwendet ASF das Präfix `"/me "`, um Bot-Nachrichten leichter zu unterscheiden, da sie im Steam-Chat in verschiedenen Farben angezeigt werden. Eine weitere erwähnenswerte Variable ist das Präfix `"/pre "`, das ein ähnliches Ergebnis mit einer anderen Formatierung erzielt. Sie können diese Variable auch auf eine leere Zeichenkette oder `null` setzen, um die Verwendung des Präfixes vollständig zu deaktivieren und alle Nachrichten von ASF auf traditionelle Weise auszugeben. Es ist gut zu wissen, dass diese Variable nur Steam-Nachrichten betrifft – Antworten, die über andere Kanäle (z. B. IPC) zurückgegeben werden, sind nicht betroffen. Wenn Sie das normale ASF-Verhalten nicht anpassen möchten, ist es eine gute Idee, es bei den Standardeinstellungen zu belassen.
@@ -373,7 +382,7 @@ Wenn ein Proxy eine Benutzer-Authentifizierung erfordert, müssen auch `WebProxy
 
 Wenn Sie auch interne Steam-Netzwerk-Kommunikation (CMs) benötigen, dann sollten Sie sicherstellen, **[`SteamProtocols`](#steamprotocols)** Bot zu einem Wert zu konfigurieren, der nur Websocket-Transport zulässt, etwa ein Wert von `4`, da nur Websockets für Proxying unterstützt werden.
 
-Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
+Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, sollte der Standardwert belassen werden.
 
 ---
 
@@ -801,7 +810,7 @@ Bitte bedenken Sie, dass diese Variable das Feld `flags` ist, daher ist es mögl
 
 Diese Option beinhaltet keine Kommunikation von Drittanbietern, die von ASF angeboten wird, sondern nur solche, die nicht von anderen Einstellungen impliziert werden. Wenn Sie zum Beispiel die automatischen Updates von ASF aktiviert haben, kommuniziert ASF gemäß Ihrer Konfiguration sowohl mit GitHub (für Downloads) , als auch mit unserem Server (zur Prüfsummenüberprüfung). Gleichermaßen die Aktivierung von `MatchActively` in den **[`Handelseinstellungen`](#tradingpreferences)** impliziert Kommunikation mit unserem Server, um gelistete Bots abzurufen, die für diese Funktionalität benötigt wird.
 
-Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)**. Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, sollte der Standardwert belassen werden.
+Weitere Erläuterungen zu diesem Thema finden Sie im Abschnitt **[Telekommunikation](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Remote-communication-de-DE)**. Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
 
 ---
 
@@ -977,7 +986,7 @@ Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standa
 
 Typ `string` mit dem Standardwert `null`. Diese Variable definiert das Feld (für den Benutzernamen), das bei der Basis-, Digest-, NTLM- und Kerberos-Authentifizierung verwendet wird und von einem `WebProxy`-Rechner (Ziel) mit Proxy-Funktionalität unterstützt wird. Wenn der Proxy keine Benutzer-Anmeldeinformationen benötigt, ist es nicht notwendig, hier etwas einzutragen. Die Verwendung dieser Option ist nur sinnvoll, wenn auch `WebProxy` verwendet wird, da sie sonst keine Wirkung hat.
 
-Wenn Sie keinen Grund haben diese Eigenschaft zu bearbeiten, solltest der Standardwert belassen werden.
+Wenn Sie keinen Grund haben diese Variable zu bearbeiten, sollte der Standardwert belassen werden.
 
 ---
 

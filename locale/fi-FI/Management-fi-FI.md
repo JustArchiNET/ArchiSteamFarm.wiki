@@ -151,3 +151,25 @@ ASF-ilmentymiä ei tarvitse käyttää samojen `*LimiterDelay` -ominaisuuksien j
 ASF ottaa huomioon `WebProxy` -asetuksen, kun päätetään jaetusta laajuudesta, mikä tarkoittaa, että kaksi ASF tapausta, joissa käytetään eri `WebProxy` -konfiguraatiota, eivät jaa rajoittimiaan keskenään. Tämä on toteutettu, jotta `WebProxy` -asetukset voivat toimia ilman liiallisia viivästyksiä, kuten eri verkkoliitynnät odottavat. Tämän pitäisi olla tarpeeksi hyvä useimmissa käyttötapauksissa kuitenkin, jos sinulla on erityinen mukautettu asetus, jossa olet esim. reititys pyytää itseäsi eri tavalla, voit määrittää verkkoryhmän itse `--network-group` **[komentoriviargumentin](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments)**kautta, jonka avulla voit ilmoittaa ASF ryhmä, joka synkronoidaan tämän instanssin. Muista, että mukautettuja verkkoryhmiä käytetään yksinomaisesti, mikä tarkoittaa, että ASF ei enää käytä `WebProxy` oikean ryhmän määrittämiseen, kuten olet vastuussa ryhmittely tässä tapauksessa.
 
 Jos haluat käyttää meidän **[`järjestelmä` -palvelua](#systemd-service-for-linux)** selitetty yllä useita ASF instansseja, se on hyvin yksinkertainen, käytä vain toista käyttäjää meidän `ArchiSteamFarm @` palveluilmoitus ja seuraa muita ohjeita. Tämä vastaa useita ASF instansseja eri binääreillä, joten ne voivat myös päivittää automaattisesti ja toimia toisistaan riippumatta.
+
+---
+
+## Prosessin inhibitio
+
+Kun käytät ASF:ää tarjotun `-järjestelmän` -palvelun kautta, palveluprosessi ei kuulu interaktiiviseen `logind` -istuntoon. Oletusjärjestelmäkäytännön avulla kuution unen estäjän hankkiminen vaatii siksi polkit valtuutuksen. Tämä aiheuttaa sen, että ASF tulostaa varoituksen, että `dbus` vaaditaan `--system-vaadittu` -toiminto toimii. vaikka sinulla olisi se jo käytettävissä.
+
+Jos käytät ASF:ää palvelimellasi tai muulla koneella, jossa unen ehkäisy ei ole ongelma, voit turvallisesti jättää huomiotta yllä olevan varoituksen, koska et oikeastaan vaadi `--system-required` ollenkaan, vaikka se tulee oletuksena meidän yksikkömme.
+
+Muussa tapauksessa luotaisiin ASF-tilin estäjä, jotta luotaisiin `/etc/polkit-1/rules.d/50-asf-inhibit.rules` nimellä `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.ľesktop.login1.inhibit-block-sleep" && subject.user == "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Korvaa `asf` tilillä, jonka päätit käyttää yllä olevassa koodissa, sitten `systemctl restart ArchiSteamFarm@asf`, myös määrittää saman tilin.
+
+Tämä sääntö sallii jokaisen valitun tilin käynnissä olevan prosessin järjestelmän nukkumisen estämiseksi. Siksi suosittelemme käyttämään sitä vain erityisen ASF käyttäjän, kuten suositellaan tarjotun järjestelmän palvelu.

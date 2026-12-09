@@ -85,8 +85,9 @@ De globale configuratie staat in het `ASF.json` bestand en heeft de volgende str
     "OptimalisatieModus": 0,
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
-    "ShutdownIfPossible": false,
-    "SteamMessagePrefix": "/me ",
+    "ShutdownIfPossiel": onwaar,
+    "SteamAllowedPorts": [],
+    "SteamMessagePrefix": "/me",
     "SteamOwnerID": 0,
     "SteamProtocollen": 7,
     "UpdateChannel": 1,
@@ -297,6 +298,14 @@ Tenzij u een reden heeft om deze eigenschap te bewerken, dient u deze op standaa
 `bool` type met standaard waarde van `false`. Indien ingeschakeld, zal ASF het proces proberen af te sluiten indien mogelijk, dat wil zeggen wanneer alle geregistreerde bots zijn gestopt. Dit kan vooral handig zijn wanneer gecombineerd met `Afgerond met AhutdownOnFarmingAfgerond` op alle bot instanties, omdat ASF op deze manier automatisch kan stoppen als de laatste bots klaar zijn met het kweken.
 
 Omdat de verwachting van de meerderheid van de gebruikers is dat het proces te allen tijde draait. . voor `IPC` gebruik is deze optie standaard uitgeschakeld.
+
+---
+
+### `Toegestane SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` type met de standaard waarde van leeg zijn. In het geval dat je de Steam CM servers niet kan bereiken over sommige poorten die ze gebruiken, bijvoorbeeld vanwege je firewall of ISP, staat deze eigenschap je toe om havens aan te geven waarmee je machine verbinding kan maken. Standaardwaarde (geen poorten opgegeven) betekent dat alle poorten zijn toegestaan voor het opzetten van een verbinding.
+
+Tenzij u een reden heeft om deze eigenschap te bewerken, dient u deze op standaard te houden.
 
 ---
 

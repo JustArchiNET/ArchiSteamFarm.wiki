@@ -151,3 +151,25 @@ ASF는 다른 ASF 인스턴스와의 OS 전역 프로세스 간 통신을 최소
 ASF는 공유 범위를 결정할 때 `WebProxy` 설정도 고려합니다. 즉, 서로 다른 `WebProxy` 설정을 사용하는 두 ASF 인스턴스는 제한 장치(limiter)를 서로 공유하지 않습니다. 이는 서로 다른 네트워크 인터페이스에서 예상되는 대로, `WebProxy` 설정이 과도한 지연 없이 동작할 수 있도록 하기 위함입니다. 이는 대부분의 사용 사례에는 충분하지만, 예를 들어 요청을 직접 다른 방식으로 라우팅하는 등 특정한 사용자 지정 설정을 사용 중이라면, `--network-group` **[명령줄 인수](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ko-kr)** 를 통해 네트워크 그룹을 직접 지정할 수 있습니다. 이를 통해 해당 인스턴스와 동기화될 ASF 그룹을 직접 선언할 수 있습니다. 사용자 지정 네트워크 그룹은 배타적으로 사용된다는 점을 유의하세요. 즉, 이 경우 ASF는 더 이상 올바른 그룹을 판별하기 위해 `WebProxy`를 사용하지 않으며, 그룹 지정은 전적으로 사용자의 몫이 됩니다.
 
 위에서 설명한 **[`systemd` 서비스](#linux%EC%9A%A9-systemd-%EC%84%9C%EB%B9%84%EC%8A%A4)** 를 여러 ASF 인스턴스에 활용하고 싶다면 매우 간단합니다. 그저 `ArchiSteamFarm@` 서비스 선언에 다른 사용자를 지정하고, 나머지 단계를 그대로 따르면 됩니다. 이는 서로 다른 바이너리로 여러 ASF 인스턴스를 실행하는 것과 동일한 효과를 가지므로, 각각 독립적으로 자동 업데이트되고 동작할 수 있습니다.
+
+---
+
+## Process inhibition
+
+When using ASF through the provided `systemd` service, the service process does not belong to an interactive `logind` session. With the default systemd policy, acquiring a block sleep inhibitor therefore requires polkit authorization. This will cause ASF to print a warning that `dbus` is required for `--system-required` functionality to work, even if you already have it available.
+
+If you're running ASF on your server or other machine where sleep prevention is not a problem, then you can safely ignore the above warning, since you don't really require `--system-required` at all, even if it comes with our unit by default.
+
+Otherwise, in order to enable the inhibitor for the dedicated ASF account, create `/etc/polkit-1/rules.d/50-asf-inhibit.rules` as `root`:
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.login1.inhibit-block-sleep" && subject.user === "asf") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+Replace `asf` with the account you decided to use in above code, then `systemctl restart ArchiSteamFarm@asf`, also specifying the same account.
+
+This rule authorizes every process running as the selected account to block system sleep. Therefore, we recommend to use it only with a dedicated ASF user, as recommended for the provided systemd service.

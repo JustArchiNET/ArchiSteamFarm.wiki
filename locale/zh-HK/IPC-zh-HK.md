@@ -2,7 +2,7 @@
 
 ASF 包含自己獨特的 IPC 接口，可用於與流程進一步交互。 IPC stands for **[inter-process communication](https://en.wikipedia.org/wiki/Inter-process_communication)** and in the most simple definition this is "ASF web interface" based on **[Kestrel HTTP server](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)** that can be used for further integration with the process, both as a frontend for end-user (ASF-ui), and backend for third-party integrations (ASF API).
 
-根據您的需求和技能，IPC 可用於諸多不同的事情。 例如，您可以使用它來獲取 ASF 和所有機械人的狀態，發送 ASF 命令，獲取和編輯全域/機械人配置，添加新機械人，刪除現有機械人，提交** <a href =“https：/ /github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer">BGR </a> **或訪問 ASF 的日誌檔案。 所有這些操作都由我們的 API 公開，這意味著您可以編輯自己的工具和腳本，以其與 ASF 通信並在運行時對其產生影響。 除此之外，我們的 ASF-ui 還實現了選定的操作（例如發送命令），您可以通過友好的 Web 界面輕鬆訪問它們。
+根據您的需求和技能，IPC 可用於諸多不同的事情。例如，您可以使用它來獲取 ASF 和所有機械人的狀態，發送 ASF 命令，獲取和編輯全域/機械人配置，添加新機械人，刪除現有機械人，提交** <a href =“https：/ /github.com/JustArchiNET/ArchiSteamFarm/wiki/Background-games-redeemer">BGR </a> **或訪問 ASF 的日誌檔案。所有這些操作都由我們的 API 公開，這意味著您可以編輯自己的工具和腳本，以其與 ASF 通信並在運行時對其產生影響。除此之外，我們的 ASF-ui 還實現了選定的操作（例如發送命令），您可以通過友好的 Web 界面輕鬆訪問它們。
 
 ---
 
@@ -19,19 +19,19 @@ ASF 的 http 伺服器現在正在偵聽選定的端點。 If you didn't provide
 
 ASF 的 IPC 接口提供了三種不同的訪問方式，具體取決於您的計劃用法。
 
-在最低級別，** [ ASF API ](#asf-api) **是我們 IP C接口的核心，並允許其他所有操作。 這是您希望在自己的工具，實用程序和項目中使用的，以便直接與 ASF 進行通信。
+在最低級別，** [ ASF API ](#asf-api) **是我們 IP C接口的核心，並允許其他所有操作。這是您希望在自己的工具，實用程序和項目中使用的，以便直接與 ASF 進行通信。
 
-在中等級別，我們的** [Swagger 文件編製 ](#swagger-documentation) **充當了 ASF API 的前端。 它具有 ASF API 的完整文件編製，還允許您更輕鬆地訪問它。 如果您計劃編寫通過其 API 與 ASF 通信的工具、實用程序或其他項目，那麼您可以檢查這一點。
+在中等級別，我們的** [Swagger 文件編製 ](#swagger-documentation) **充當了 ASF API 的前端。它具有 ASF API 的完整文件編製，還允許您更輕鬆地訪問它。如果您計劃編寫通過其 API 與 ASF 通信的工具、實用程序或其他項目，那麼您可以檢查這一點。
 
-在最高級別，** [ ASF-ui ](#asf-ui) **基於我們的 ASF API，並提供對用戶友好的方式來執行各種 ASF 操作。 這是我們為最終用戶設計的默認 IPC 接口，也是您使用 ASF API 構建的完美示例。 如果您願意，可以使用自訂 Web UI 與 ASF 一起使用，方法是指定 `--path ` **[命令列參數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**，並使用位於那裡的自定義` www `目錄。
+在最高級別，** [ ASF-ui ](#asf-ui) **基於我們的 ASF API，並提供對用戶友好的方式來執行各種 ASF 操作。這是我們為最終用戶設計的默認 IPC 接口，也是您使用 ASF API 構建的完美示例。如果您願意，可以使用自訂 Web UI 與 ASF 一起使用，方法是指定 `--path ` **[命令列參數](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments#arguments)**，並使用位於那裡的自定義` www `目錄。
 
 ---
 
 # ASF-ui
 
-ASF-ui 是一個社區項目，旨在創建用戶友好的圖形 Web 界面。 為了實現這一目標，它作為我們** [ ASF API ](#asf-api) **的前端，讓您輕鬆地執行各種操作。 這是 ASF 附帶的默認 UI。
+ASF-ui 是一個社區項目，旨在創建用戶友好的圖形 Web 界面。為了實現這一目標，它作為我們** [ ASF API ](#asf-api) **的前端，讓您輕鬆地執行各種操作。這是 ASF 附帶的默認 UI。
 
-如上所述，ASF-ui 是一個社區項目，不由 ASF 核心開發人員維護。 它的所有相關問題、錯誤，漏洞報告和建議應遵循自己的流程** [ ASF-ui repo ](https://github.com/JustArchiNET/ASF-ui) **。
+如上所述，ASF-ui 是一個社區項目，不由 ASF 核心開發人員維護。它的所有相關問題、錯誤，漏洞報告和建議應遵循自己的流程** [ ASF-ui repo ](https://github.com/JustArchiNET/ASF-ui) **。
 
 You can use ASF-ui for general management of ASF process. It allows for example to manage bots, modify settings, send commands, and achieve selected other functionality normally available through ASF.
 
@@ -41,9 +41,9 @@ You can use ASF-ui for general management of ASF process. It allows for example 
 
 # ASF API
 
-我們的ASF API是典型的** [ RESTful ](https://en.wikipedia.org/wiki/Representational_state_transfer) ** Web API，它的主要數據格式基於JSON。 我們正在盡力使用HTTP狀態代碼（在適當的情況下）精確描述響應，以及您可以自己解析的響應，以便了解請求是否成功，以及可能的失敗原因。
+我們的ASF API是典型的** [ RESTful ](https://en.wikipedia.org/wiki/Representational_state_transfer) ** Web API，它的主要數據格式基於JSON。我們正在盡力使用HTTP狀態代碼（在適當的情況下）精確描述響應，以及您可以自己解析的響應，以便了解請求是否成功，以及可能的失敗原因。
 
-可以通過向` /Api `端點發送請求來訪問我們的 ASF API。 您可以使用這些 API 端點來創建自己的幫助程序腳本、工具、GUI 等。 This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
+可以通過向` /Api `端點發送請求來訪問我們的 ASF API。您可以使用這些 API 端點來創建自己的幫助程序腳本、工具、GUI 等。 This is exactly what our ASF-ui achieves under the hood, and every other tool can achieve the same. ASF API is officially supported and maintained by core ASF team.
 
 有關可用端點、描述、請求、響應、http 狀態代碼以及相關 ASF API 所有其他內容的完整文件編製 ，請參閱我們的** [ swagger文件編製 ](#swagger-documentation) **。
 
@@ -184,7 +184,7 @@ Unix sockets can be used as an alternative to standard TCP sockets in selected s
 
 # 身份驗證
 
-ASF IPC 接口不需要任何類型的身份驗證，因為預設情況下` IPCPassword `為` null `。 但是，如果通過設置為任何非空值來啟用` IPCPassword `，則每次調用 ASF 的 API 都需要與` IPCPassword `匹配的密碼。 如果省略身份驗證或輸入錯誤的密碼，您將收到`401 - Unauthorized`錯誤。 After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
+ASF IPC 接口不需要任何類型的身份驗證，因為預設情況下` IPCPassword `為` null `。但是，如果通過設置為任何非空值來啟用` IPCPassword `，則每次調用 ASF 的 API 都需要與` IPCPassword `匹配的密碼。如果省略身份驗證或輸入錯誤的密碼，您將收到`401 - Unauthorized`錯誤。 After 5 failed authentication attempts (wrong password), you'll get temporarily blocked with `403 - Forbidden` error.
 
 身份驗證可以通過兩種不同的方式完成。
 

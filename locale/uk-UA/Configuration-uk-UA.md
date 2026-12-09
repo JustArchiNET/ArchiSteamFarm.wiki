@@ -86,6 +86,7 @@ After launching the program, simply navigate to ASF's **[IPC address](http://loc
     "PluginsUpdateList": [],
     "PluginsUpdateMode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ Updates of plugins are performed by default along with ASF update routine - **[`
 параметр типу `bool` зі значенням за замовчуванням `false`. Коли увімкнено, ASF спробує завершити процес за можливим, тобто коли усі ваші зареєстровані боти будуть зупинені. This can be especially useful when combined with `ShutdownOnFarmingFinished` on all of your bot instances, since this way ASF will be allowed to automatically shutdown when the last one of your bots finishes farming.
 
 Оскільки, очікування більшості користувачів в тому, що процес запускається постійно. . для `використання IPC` , цей параметр вимкнено за замовчуванням.
+
+---
+
+### `SteamДозволені Порти`
+
+параметр типу `ImmutableHashSet<uint>` з пустим значенням за замовчуванням. Якщо ви не можете зв’язатися зі Steam CM серверами над деякими портами, наприклад через ваш брандмауер або провайдер, ця властивість дозволяє вказати порти, до яких може підключатися ваш комп’ютер. Значення за замовчуванням (без портів) означає, що всі порти дозволені для встановлення з'єднання.
+
+Якщо у вас немає підстав змінювати цей параметр, вам варто залишити йому значення за замовчуванням.
 
 ---
 

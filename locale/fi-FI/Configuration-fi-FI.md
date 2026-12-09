@@ -84,8 +84,9 @@ Global config sijaitsee `ASF.json` tiedostossa ja sillä on seuraava rakenne:
     "MinFarmingDelayAfterBlock": 60,
     "Optimointitila": 0,
     "PluginsUpdateList": [],
-    "PluginsUpdateMode": 0,
+    "PluginsUpdatemode": 0,
     "ShutdownIfPossible": false,
+    "SteamAllowedPorts": [],
     "SteamMessagePrefix": "/me ",
     "SteamOwnerID": 0,
     "SteamProtocols": 7,
@@ -297,6 +298,14 @@ Ellei sinulla ole syytä muokata tätä ominaisuutta, sinun pitäisi pitää se 
 `bool` tyyppi oletusarvo `false`. Kun asetus on käytössä, ASF yrittää pysäyttää prosessin mikäli mahdollista, eli kun kaikki rekisteröidyt botit on pysäytetty. Tämä voi olla erityisen hyödyllistä, kun yhdistettynä `ShutdownOnFarmingFinished` -toimintoon kaikissa bottiesiintymisissäsi, koska näin ASF voi automaattisesti sammuttaa kun viimeinen botteja päättyy maanviljely.
 
 Koska odotus valtaosa käyttäjistä on oltava prosessi käynnissä kaikkina aikoina, e. . `IPC` käytölle, tämä asetus on oletuksena pois päältä.
+
+---
+
+### `SteamAllowedPorts`
+
+`ImmutableHashSet<uint>` tyyppi, jonka oletusarvo on tyhjä. Jos et pysty saavuttamaan Steam CM:n palvelimia joidenkin käyttämiensä porttien päällä, esim. koska palomuuri tai ISP, tämä ominaisuus voit määrittää portit, joihin kone voi muodostaa. Oletusarvo (ei portteja määritetty) tarkoittaa sitä, että kaikki portit voivat muodostaa yhteyden.
+
+Ellei sinulla ole syytä muokata tätä ominaisuutta, sinun pitäisi pitää se oletusarvoisena.
 
 ---
 
