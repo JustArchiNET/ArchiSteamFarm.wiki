@@ -158,7 +158,7 @@ ASF 在决定共享范围时会考虑到 `WebProxy` 设置，即使用不同 `We
 
 当通过提供的 `systemd` 服务使用 ASF 时，该服务进程并不属于交互式 `logind` 会话。因此，在默认的 systemd 策略下，获取阻止休眠抑制器需要 polkit 授权。这会导致 ASF 输出一条警告，提示 `--system-required` 功能需要 `dbus` 才能正常工作，即使您已经拥有可用的 `dbus`。
 
-如果您在服务器上运行ASF或其他防止睡眠不存在问题的机器，那么您可以安全地忽略上述警告。 因为您真的不需要 `--system-required` ，即使它默认带有我们的设备。
+如果您在服务器或其他无需担心休眠问题的机器上运行 ASF，则可以安全地忽略上述警告，因为您实际上根本不需要 `--system-required`，即使我们的单元文件默认包含它。
 
 否则，要给专用的 ASF 账户启用该抑制器，请以 `root` 身份创建 `/etc/polkit-1/rules.d/50-asf-inhibit.rules`：
 

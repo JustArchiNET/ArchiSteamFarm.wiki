@@ -23,7 +23,7 @@
 
 ## プラグインを有効にする
 
-ASFにはデフォルトでバンドルされている`MonitoringPlugin`は付属していませんが、すべてのASFリリースでオプションの追加として含まれています。あなたのASFバージョンに一致する公式\*\*[release]（https://github.com/JustArchiNET/ArchiSteamFarm/releases/latest）\*\*からプラグインをダウンロードし、専用の\`plugins/ArchiSteamFarmを作成します。 プラグインの fficialPlugins.Monitoring\` ディレクトリを作成し、最後にアーカイブを抽出します。
+ASFにはデフォルトでバンドルされている`MonitoringPlugin`は付属していませんが、すべてのASFリリースでオプションの追加として含まれています。使用している ASF のバージョンに対応する公式の \*\*[リリース]\(https\://github.com/JustArchiNET/ArchiSteamFarm/releases/latest)\*\* からプラグインをダウンロードし、プラグイン専用の \`plugins/ArchiSteamFarm.OfficialPlugins.Monitoring\` ディレクトリを作成して、最後にそこへアーカイブを展開してください。
 
 次回のASF起動時に、ログはプラグインが標準のASFロギングメカニズムを介して正常にロードされたことを示します。 IPCインターフェースで`/Api/metrics` URLに移動して確認することもできます。 IPCパスワードを使用している場合は、`/Api/metrics`のURLに`?password=<YourIPCPassword>`を追加するなど、適切な認証が必要です。表示されるコンテンツは以下のようになります:
 
@@ -59,7 +59,7 @@ scrape_configs:
           - 127.0.0.1:1242
 ```
 
-もちろん、ホストされている\*\*[Prometheus](https://prometheus.io)\*\*インスタンスがASFのIPCインターフェースに到達できるようにする必要があります。 あなたの使用に応じて、`password` と `targets` を適応させます。 IPCパスワードが設定されていない場合 (これは推奨されません)、`params` セクションの追加は省略できます。異なるIPCパスワードを持つ複数のASFインスタンスを実行している場合は、追加のスクレイプ構成を追加できます。 クエリパラメータをターゲットごとに設定することはできません。そうでなければ、同じパスワードを共有している場合は、複数の `targets` を宣言できます。
+もちろん、ホストしている **[Prometheus](https://prometheus.io)** インスタンスが ASF の IPCインターフェースにアクセスできることを確認し、使用環境に合わせて `password` と `targets` を調整する必要があります。 IPCパスワードが設定されていない場合 (これは推奨されません)、`params` セクションの追加は省略できます。異なるIPCパスワードを持つ複数のASFインスタンスを実行している場合は、追加のスクレイプ構成を追加できます。 クエリパラメータをターゲットごとに設定することはできません。そうでなければ、同じパスワードを共有している場合は、複数の `targets` を宣言できます。
 
 ---
 
@@ -71,7 +71,7 @@ scrape_configs:
 
 ## Prometheus、Grafanaダッシュボードとメトリックエスケープスキーム
 
-ASFは、`V6.3.8.4`以降のさまざまなメトリックエスケープスキームをサポートし、\*\*[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)\*\*の一部として、`V6.3.9.4`から始まる完全なソリューションを備えています。
+ASF は `V6.3.8.4` 以降、さまざまなメトリックエスケープ方式をサポートしており、`V6.3.9.4` 以降は統合された完全なソリューションを備えています (**[#3607](https://github.com/JustArchiNET/ArchiSteamFarm/issues/3607)** の一環として)。
 
 残念ながら、Grafana ダッシュボードに関しては問題が発生します。 プロメテウスが解析するように正確なメトリック名が必要だからです ソフトウェアは`V2を使うかどうかに応じてデフォルトで2つの方法で動作します ` または `V3.x` バージョン。詳細は **[UTF-8 Prometheus docs](https://prometheus.io/docs/guides/utf8)** を参照してください。
 

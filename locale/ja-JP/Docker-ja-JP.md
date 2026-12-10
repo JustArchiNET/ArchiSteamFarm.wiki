@@ -50,7 +50,7 @@ ASFは、いくつかのタイプの **[タグ](https://hub.docker.com/r/justarc
 
 ## アーキテクチャ
 
-ASF Docker イメージは現在、`linux` プラットフォームを対象として、`x64`、`arm`、`arm64` の 3 つのアーキテクチャ向けにビルドされています。これらについて詳しくは、**[互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ja-JP)**セクションで確認できます。
+ASF Docker イメージは現在、`linux` プラットフォームを対象として、`x64`、`arm`、`arm64` の 3 つのアーキテクチャ向けにビルドされています。これらについて詳しくは、 **[互換性](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility-ja-JP)** セクションで確認できます。
 
 私たちのタグはマルチプラットフォームマニフェストを使用しています。 つまり、マシンにインストールされている Docker は、イメージをプルする際にプラットフォームに適したイメージを自動的に選択します。特定のプラットフォームイメージを引き出したい場合は、現在実行しているものと一致しません。 `--platform` スイッチを介して適切な docker コマンド ( `docker run` など) を切り替えることができます。詳細については、 **[イメージ manifest](https://docs.docker.com/registry/spec/manifest-v2-2)** の docker documentation を参照してください。
 
@@ -58,7 +58,7 @@ ASF Docker イメージは現在、`linux` プラットフォームを対象と�
 
 ## 使用法
 
-完全な参照のためには、 **[公式docker docker](https://docs.docker.com/engine/reference/commandline/docker)**を使用する必要があります。 このガイドでは基本的な使い方だけをカバーしますあなたはもっと深く掘り下げるのを歓迎します。
+詳しい情報については、 **[Docker の公式ドキュメント](https://docs.docker.com/engine/reference/commandline/docker)** を参照してください。このガイドでは基本的な使い方のみを説明しますが、さらに詳しく学ぶことも歓迎します。
 
 ### Hello ASF!
 
@@ -98,7 +98,7 @@ docker run -it -v /home/archi/ASF/config:/app/config --name asf --pull always ju
 
 ASF コンテナはデフォルトで `root` ユーザーとして初期化されます。これにより内部の権限関連処理を行い、その後、最終的にメインプロセスの残りの部分を `asf`（UID `1000`）ユーザーに切り替えて実行できます。これは大多数のユーザーにとって満足すべきですが。 新しく生成されたファイルは通常、 `asf` ユーザーが所有するため、共有ボリュームに影響します。 共有ボリュームの他のユーザーを望んでいる場合は望ましくないかもしれません。
 
-ASFが実行しているユーザーを変更するには、2つの方法があります。 1 つ目の推奨される方法は、実行したい対象 UID を指定して `ASF_UID` 環境変数を宣言することです。第二に、代替案として、 `--user` **[フラグ](https://docs.docker.com/engine/reference/run/#user)**を渡します。これはdockerが直接サポートしています。
+ASFが実行しているユーザーを変更するには、2つの方法があります。 1 つ目の推奨される方法は、実行したい対象 UID を指定して `ASF_UID` 環境変数を宣言することです。 2つ目の代替方法は、Docker が直接サポートしている `--user` **[フラグ](https://docs.docker.com/engine/reference/run/#user)** を渡すことです。
 
 例えば、 `uid` コマンドを `id -u` コマンドでチェックし、上記で指定したように宣言することができます。例えば、ターゲットユーザーが 1001 の `uid` を持っている場合:
 
@@ -171,7 +171,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" -n
 
 `IPC` の **[グローバル設定プロパティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#global-config)** の既定値を変更していない場合、これはすでに有効になっています。ただし、IPCがDockerコンテナで動作するようにするには、さらに2つのことを行う必要があります。まず、外部から接続できるようにするには、`IPCPassword` を使用するか、カスタム `IPC.config` でデフォルトの `KnownNetworks` を変更する必要があります。実際に何をしているのかわからない限り、 `IPCPassword` を使ってください。第二に、docker が外部トラフィックを loopback インターフェイスにルーティングできないため、 `localhost`のデフォルトのリスニングアドレスを変更する必要があります。すべてのインターフェイスでリッスンする設定の例は、 `http://*:1242` です。もちろん、ローカルLANやVPNネットワークなどの制限付きバインディングを使用することもできます。 しかし、外部からアクセス可能なルートである必要があります - `localhost` は行いません。 ルートは完全にゲストマシンの中にある
 
-上記を行うには、以下のような**[カスタム IPC 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#custom-configuration)**を使用する必要があります：
+上記を行うには、以下のような **[カスタム IPC 設定](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#custom-configuration)** を使用する必要があります：
 
 ```json
 {
@@ -193,7 +193,7 @@ docker run -it -e "ASF_CRYPTKEY=MyPassword" -e "ASF_ARGS=--no-config-migrate" -n
 docker run -it -p 127.0.0.1:1242:1242 -p [::1]:1242:1242 -name asf --pull always justarchi/archisteamfarm
 ```
 
-すべてを適切に設定していれば、上記の `docker run` コマンドにより、ホストマシンから**[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP)**インターフェースを標準の `localhost:1242` ルートで利用できるようになります。このルートは現在、ゲストマシンへ適切にリダイレクトされています。このルートをさらに公開しないことにも注意してください。 接続はドッカーホスト内でのみ行えるので安全に保つことができますもちろん、あなたが何をしているかを知っていて、適切なセキュリティ対策を確保すれば、ルートをさらに公開することができます。
+すべてを適切に設定していれば、上記の `docker run` コマンドにより、ホストマシンから **[IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP)** インターフェースを標準の `localhost:1242` ルートで利用できるようになります。このルートはゲストマシンへ適切にリダイレクトされています。このルートをさらに公開しないことにも注意してください。 接続はドッカーホスト内でのみ行えるので安全に保つことができますもちろん、あなたが何をしているかを知っていて、適切なセキュリティ対策を確保すれば、ルートをさらに公開することができます。
 
 ---
 
@@ -246,4 +246,4 @@ ASFドッカーコンテナの準備ができている場合は、毎回 `docker
 
 上記で示したように、`latest` 以外のタグの ASF は自動更新されません。つまり、**あなた**が最新の `justarchi/archisteamfarm` リポジトリを使用する責任を負うことになります。これは通常、アプリケーションが実行されるときに独自のコードに触れるべきではないので、多くの利点があります。 しかし、我々はまた、便利を理解していますあなたのドッカーコンテナ内のASFバージョンを心配する必要がないからです。適切な慣行や正しい Docker の使い方を重視するなら、`released` タグを `latest` の代わりに使用することをおすすめします。ただし、そこまで気にせず、ASF を動作させつつ自動更新もさせたいだけであれば、`latest` で十分です。
 
-通常、 `ヘッドレス: true` グローバル設定で、docker containerでASFを実行する必要があります。これは明らかにあなたが欠けている詳細を提供するためにここにいるのではなく、それらを求めるべきではないことをASFに伝えます。もちろん、初期セットアップでは簡単に設定できるよう、このオプションを `false` のままにしておくことを検討するべきです。ただし、長期的には通常 ASF コンソールに接続したままにはしないため、そのことを ASF に知らせておき、必要が生じた場合は `input` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)**を使用するのが理にかなっています。このようにしてASFは発生しないユーザー入力を無限に待つ必要はありません(そしてそうすることでリソースを無駄にします)。また、コンテナ内の非対話モードでASFを実行することもできます。これは例えば重要です。 転送信号に関しては、ASFが `docker asf` リクエストを正常に閉じることが可能になります。
+通常、 `ヘッドレス: true` グローバル設定で、docker containerでASFを実行する必要があります。これは明らかにあなたが欠けている詳細を提供するためにここにいるのではなく、それらを求めるべきではないことをASFに伝えます。もちろん、初期セットアップでは簡単に設定できるよう、このオプションを `false` のままにしておくことを検討してください。ただし、長期的な運用では通常 ASF コンソールに接続したままにはしないため、そのことを ASF に知らせておき、必要に応じて `input` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** を使用するのが合理的です。このようにしてASFは発生しないユーザー入力を無限に待つ必要はありません(そしてそうすることでリソースを無駄にします)。また、コンテナ内の非対話モードでASFを実行することもできます。これは例えば重要です。 転送信号に関しては、ASFが `docker asf` リクエストを正常に閉じることが可能になります。

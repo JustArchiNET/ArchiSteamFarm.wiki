@@ -1,8 +1,8 @@
-# バックグラウンドゲーム有効化
+# ゲームのバックグラウンド引き換え
 
 バックグラウンドゲーム有効化は、指定された Steam CD キーのセット（名前も含む）をインポートし、バックグラウンドで有効化できるようにする、ASF の特別な組み込み機能です。有効化したいキーが大量にあり、バッチ全体を処理し終える前に `RateLimited` **[ステータス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ-ja-JP#what-is-the-meaning-of-status-when-redeeming-a-key)** に到達することが確実な場合に、特に便利です。
 
-バックグラウンドゲーム有効化は単一のボットを対象とするように作られているため、`RedeemingPreferences` を利用しません。この機能は、必要に応じて `redeem` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)**と併用して（または代わりに）使用できます。
+バックグラウンドゲーム有効化は単一のボットを対象とするように作られているため、`RedeemingPreferences` を利用しません。この機能は、必要に応じて `redeem` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** と併用して (またはその代わりに) 使用できます。
 
 ---
 
@@ -30,11 +30,11 @@ POIUY-KJHGD-QWERT
 ZXCVB-ASDFG-QWERT
 ```
 
-どちらの形式を選択したかに関わらず、ASFはボット起動時または実行中に`keys`ファイルをインポートします。ファイルの正常な解析と無効なエントリの除外の後、正しく検出されたゲームはすべてバックグラウンドキューに追加され、`BotName.keys`ファイル自体は`config`ディレクトリから削除されます。無効な行が見つかった場合は、 `BotName.keys.invalid` ファイルに書き込まれます。
+どちらの形式を選択したかに関わらず、ASFはボット起動時または実行中に`keys`ファイルをインポートします。ファイルの正常な解析と無効なエントリの除外の後、正しく検出されたゲームはすべてバックグラウンドキューに追加され、`BotName.keys`ファイル自体は`config`ディレクトリから削除されます。無効な行が見つかった場合は、修正して再度インポートできるように、`BotName.keys.invalid` ファイルに書き込まれます。
 
-### プロセス間通信
+### IPC
 
-上記のキーファイルの使用に加えて、ASF は `GamesToRedeemInBackground` **[ASF API エンドポイント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#asf-api)**も公開しており、ASF-ui を含む任意の IPC ツールで実行できます。 IPCを使用する方が強力な場合があります。 タブ文字に強制されることなくカスタム区切り文字を使用するなど、適切な解析を自分で行ったり、完全に独自のカスタマイズされたキー構造を導入したりできるためです。
+上記のキーファイルの使用に加えて、ASF は `GamesToRedeemInBackground` **[ASF API エンドポイント](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC-ja-JP#asf-api)** も公開しており、ASF-ui を含む任意の IPC ツールで実行できます。 IPCを使用する方が強力な場合があります。 タブ文字に強制されることなくカスタム区切り文字を使用するなど、適切な解析を自分で行ったり、完全に独自のカスタマイズされたキー構造を導入したりできるためです。
 
 ---
 

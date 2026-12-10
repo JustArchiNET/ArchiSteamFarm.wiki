@@ -57,17 +57,17 @@
 - **[AUR repo #1](https://aur.archlinux.org/packages/asf)**, arch linux に簡単にASFをインストールできます。
 - **[AUR repo #2](https://aur.archlinux.org/packages/archisteamfarm-bin)**, arch linux に簡単にASFをインストールできます。
 - **[Homebrew](https://formulae.brew.sh/formula/archi-steam-farm)**, macOSに簡単にASFをインストールできます。
-- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**を使用すると、Nixのdistrosに簡単にASFをインストールできます。
+- **[Nix](https://search.nixos.org/packages?channel=unstable&show=ArchiSteamFarm&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)** を使用すると、Nix に対応したディストリビューションに ASF を簡単にインストールできます。
 - **[NixOS](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ArchiSteamFarm)**, NixOS でASFを設定してインストールすることができます。
-- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)**を使用すると、Windowsに簡単にASFをインストールできます。
+- **[Scoop](https://scoop.sh/#/apps?q=ArchiSteamFarm)** を使用すると、Windows に ASF を簡単にインストールできます。
 - **[Winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JustArchiNET/ArchiSteamFarm)**, Windows に ASF を簡単にインストールできます。
 
 ---
 
 ## ツール
 
-- **[CS2Script](https://github.com/Citrinate/CS2Script)**を使用すると、 **[CS2Interface](https://github.com/Citrinate/CS2Interface)** プラグインを使用してカウンターストライク2ストレージユニットを管理できます。
-- **[キー抽出器](https://umaim.github.io/SKE)**を使用すると、さまざまな形式のキーをコピー&ペーストし、ASF用の `` コマンドを作成できます。詳細については、 **[GitHubリポジトリ](https://github.com/PixvIO/SKE)** を確認してください。
+- **[CS2Script](https://github.com/Citrinate/CS2Script)** を使用すると、 **[CS2Interface](https://github.com/Citrinate/CS2Interface)** プラグインを利用して Counter-Strike 2 のストレージユニットを管理できます。
+- **[Steam Key Extension](https://umaim.github.io/SKE)** を使用すると、さまざまな形式のキーをコピー＆ペーストし、ASF 用の `redeem` コマンドを作成できます。詳細については、 **[GitHubリポジトリ](https://github.com/PixvIO/SKE)** を確認してください。
 - **[ASF Mass Config Editor](https://github.com/genesix-eu/ASF_MCE)**, 複数のASF設定をより簡単に管理できます.
 
 ---

@@ -4,7 +4,7 @@ ASF Wiki へようこそ。適切な旗アイコンをクリックするか、�
 
 ASF は Steam のパワーツールであり、特定の作業を自動化したり、複数の Steam アカウントを同時に管理したりできます。
 
-主な目的は今も昔も Steam トレーディングカードのファーミングですが、現在では次のように、さらに多くのことができるようになっています：
+主な目的は以前も現在も Steam トレーディングカードの収集ですが、現在では以下のように、さらに多くのことができるようになっています：
 - `addlicense` および `redeempoints` **[コマンド](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Commands-ja-JP)** を通じて、無料ライセンスや Steam ポイントショップアイテムを取得できます。
 - **[ASF 2FA](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Two-factor-authentication-ja-JP)** モジュールを使って、2FA 確認を承認したり、コードを生成したりできます。
 - **[`SteamTradeMatcher`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#tradingpreferences)** および **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#tradingpreferences)** 設定プロパティを通じて、Steam セット（バッジ）を完成させるための 1:1 STM トレードに、受動的または能動的に参加できます。

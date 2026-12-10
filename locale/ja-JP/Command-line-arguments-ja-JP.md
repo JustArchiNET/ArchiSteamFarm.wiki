@@ -26,7 +26,7 @@ Linux/macOS：
 ./ArchiSteamFarm --引数 --別の引数
 ```
 
-コマンドライン引数は、 `ArchiSteamFarm.cmd` や `ArchiSteamFarm.sh` などの一般的なヘルパースクリプトでもサポートされています。それに加えて、`ASF_ARGS` 環境プロパティも使用できます。これは、**[管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#environment-variables)**セクションおよび**[Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ja-JP#command-line-arguments)**セクションで述べているとおりです。
+コマンドライン引数は、 `ArchiSteamFarm.cmd` や `ArchiSteamFarm.sh` などの一般的なヘルパースクリプトでもサポートされています。それに加えて、`ASF_ARGS` 環境変数も使用できます。これは、 **[管理](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#environment-variables)** セクションおよび **[Docker](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Docker-ja-JP#command-line-arguments)** セクションで説明されているとおりです。
 
 もしコマンドライン引数にスペースが含まれる場合は、その引数を引用符（クォーテーションマーク）で囲む必要があります。この二つは間違っています：
 
@@ -44,7 +44,7 @@ Linux/macOS：
 
 ## 引数
 
-`--cryptkey <key>` または `--cryptkey=<key>` - `<key>` の値のカスタム暗号鍵でASFを開始します。このオプションは**[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ja-JP)**に影響し、ASF が実行ファイルにハードコードされたデフォルトのキーではなく、指定されたカスタムの `<key>` キーを使用するようになります。このプロパティはデフォルトの暗号化キー(目的の暗号化)とソルト(目的のハッシュ化)に影響を与えるため、 このキーで暗号化された/ハッシュされたすべてのものは、ASF実行ごとにそれを渡す必要があることに注意してください。
+`--cryptkey <key>` または `--cryptkey=<key>` - `<key>` の値のカスタム暗号鍵でASFを開始します。このオプションは **[セキュリティ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Security-ja-JP)** に影響し、ASF が実行ファイルにハードコードされたデフォルトのキーではなく、指定されたカスタムの `<key>` キーを使用するようになります。このプロパティはデフォルトの暗号化キー(目的の暗号化)とソルト(目的のハッシュ化)に影響を与えるため、 このキーで暗号化された/ハッシュされたすべてのものは、ASF実行ごとにそれを渡す必要があることに注意してください。
 
 `<key>` の長さや文字に要件はありませんが、セキュリティ上の理由から、例えばランダムな32文字からなる十分に長いパスフレーズを選ぶことをお勧めします。例えば、Linuxで `tr -dc A-Za-z0-9 < /dev/urandom | head -c 32; echo` コマンドを使用することで生成できます。
 
@@ -72,7 +72,7 @@ Linux/macOS：
 
 ---
 
-`--network-group <group>` または `--network-group=<group>` - カスタムネットワークグループ `<group>` の値でリミッターを初期化します。このオプションは、指定されたインスタンスが同じネットワークグループを共有するインスタンスのみに依存し、それ以外からは独立していることを示すことで、ASF を**[複数インスタンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)**で実行する場合に影響します。通常、このプロパティはカスタムメカニズムを介してASFリクエストをルーティングしている場合にのみ使用します。 異なるIPアドレス）ネットワークグループを ASFに自動的に実行させることなく（現在、 `WebProxy` のみを考慮しています）自分で設定します。カスタムネットワークグループを使用する場合、これはローカルマシン内でユニークな識別子であり、ASFは ` WebProxy`値のような他の詳細を 考慮しないことに 注意してください。
+`--network-group <group>` または `--network-group=<group>` - カスタムネットワークグループ `<group>` の値でリミッターを初期化します。このオプションは、ASF を **[複数インスタンス](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)** で実行する場合に影響し、指定されたインスタンスが同じネットワークグループを共有するインスタンスのみに依存し、それ以外のインスタンスからは独立していることを示します。通常、このプロパティはカスタムメカニズムを介してASFリクエストをルーティングしている場合にのみ使用します。 異なるIPアドレス）ネットワークグループを ASFに自動的に実行させることなく（現在、 `WebProxy` のみを考慮しています）自分で設定します。カスタムネットワークグループを使用する場合、これはローカルマシン内でユニークな識別子であり、ASFは ` WebProxy`値のような他の詳細を 考慮しないことに 注意してください。
 
 このプロパティの性質上、 `ASF_CRYPTKEY` 環境変数を宣言することで cryptkey を設定することもできます。 プロセスの議論で機密性の高い詳細を避けたい人には適しているかもしれません。
 
@@ -86,11 +86,11 @@ Linux/macOS：
 
 ---
 
-`--no-restart` - デフォルトでは、ASF は**[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#autorestart)**設定プロパティに従います。このプロパティを使用すると、必要な場合に再起動を許可するかどうかを指定できます。当社が提供する一部のソリューションは、プロセス管理を担当し、ASFの自動再起動機能と明示的に互換性がありません。 例えば、 `docker` または `systemd`でASFを実行するなど。 終了するにはプロセスが必要だから適切と判断された場合は 後で再起動するのが彼らの責任だからです任意の設定編集はユーザーエクスペリエンスからは不要ですので。 このスイッチは `AutoRestart` config プロパティを明示的に `false`に初期化するだけです。 たとえ設定で指定したとしてもですそのおかげで、ASFはそのような環境での実行について事前に通知することができます。 互換性のある `AutoRestart: false` 設定ファイルを提供する必要はありません。
+`--no-restart` - デフォルトでは、ASF は **[`AutoRestart`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration-ja-JP#autorestart)** 設定プロパティに従います。このプロパティでは、必要に応じた再起動を許可するかどうかを指定できます。私たちが提供する一部のソリューションは、プロセス管理を担っているため、ASF の自動再起動機能とは明確に互換性がありません。例えば、`docker` や `systemd` で ASF を実行する場合が該当します。これらのソリューションでは、プロセスは再起動せずに終了するだけでよく、その後、必要と判断された場合の再起動はソリューション側が担うためです。ユーザーエクスペリエンスの観点から設定ファイルを勝手に変更することは望ましくないため、このスイッチは、設定ファイルで別の値が指定されていても、`AutoRestart` 設定プロパティを明示的に `false` で初期化することで上書きします。これにより、`AutoRestart: false` を指定した互換性のある設定ファイルを用意しなくても、そのような環境で実行されることを ASF に事前に通知できます。
 
 上記に加えて、`--no-restart` は `AutoRestart: false` とは異なり、`restart` コマンドの使用、またはその他の方法による ASF プロセスの再起動指示も禁止します。これは、このスイッチがそのような構成と互換性がないことを明示している一方で、`AutoRestart` プロパティは既定の動作を指定するだけであるためです。
 
-通常は、ここで説明されている動作を制御することができます(また、設定ファイルで説明されている動作を制御する必要があります)。 カスタムスクリプトやその他の同様の環境でASFを実行している場合は、 ASFの再起動を禁止するこのスイッチを使用することもできます。
+通常は、ここで説明されている動作を設定ファイルで制御できます (また、そうするべきです)。ただし、カスタムスクリプトやその他の同様の環境で ASF を実行している場合は、ASF 自体による再起動を禁止するこのスイッチを使用することもできます。
 
 ---
 
@@ -102,7 +102,7 @@ Linux/macOS：
 
 このプロパティの性質上、 `ASF_CRYPTKEY` 環境変数を宣言することで cryptkey を設定することもできます。 プロセスの議論で機密性の高い詳細を避けたい人には適しているかもしれません。
 
-ASF の複数インスタンスを実行するためにこのコマンドライン引数の使用を検討している場合は、この件について説明している**[管理ページ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)**を読むことをおすすめします。
+ASF の複数インスタンスを実行するためにこのコマンドライン引数の使用を検討している場合は、この件について説明している **[管理ページ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Management-ja-JP#multiple-instances)** を読むことをおすすめします。
 
 例：
 
@@ -133,8 +133,8 @@ ASF_PATH=/opt/TargetDirectory dotnet /opt/ASF/ArchiSteamFarm.dll # env 変数と
 
 ---
 
-`--system-required` - このスイッチを宣言すると、ASFはプロセスがシステムを起動し、その寿命全体にわたって実行する必要があるというOSをシグナルしようとします。これは、夜間にPCやラップトップでファーミングをするときに特に有用であることが証明できます ASFは起動中にシステムをスリープ状態に保つことができます。この機能は現在 Linux と Windows でサポートされています。
+`--system-required` - このスイッチを宣言すると、ASFはプロセスがシステムを起動し、その寿命全体にわたって実行する必要があるというOSをシグナルしようとします。 ASF は実行中にシステムがスリープ状態になるのを防ぐことができるため、夜間に PC やノート PC でカード収集を行う場合に特に役立ちます。この機能は現在 Linux と Windows でサポートされています。
 
-Linux では、**[dbus](https://en.wikipedia.org/wiki/D-Bus)** が正しく動作しており、**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数をサポートするログインデーモンが必要です。 2つの最も人気のあるデーモン、 `systemd` と `elogind`がそれをサポートすることを確認しています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASFが開始後に阻害ロックを正しく保持しているかどうかを確認することができます。デスクトップ環境(GnomeやKDEなど)の大部分は、ボックス外で動作するはずです。 すでにこの機能に依存しているため、他のDEは `dbus`をインストールする必要があります。 何らかの理由でマシンにはまだ搭載されていません。
+Linux では、正常に動作する **[dbus](https://en.wikipedia.org/wiki/D-Bus)** と、**[`Inhibit()`](https://systemd.io/INHIBITOR_LOCKS/)** 関数をサポートするログインデーモンが必要です。最も広く使われている2つのデーモンである `systemd` と `elogind` が、この機能をサポートしていることが確認されています。 `systemd-inhibit --list` や `elogind-inhibit --list` などのコマンドを使用して、ASF が起動後にスリープ抑制ロックを正しく保持しているかどうかを確認できます。大半のデスクトップ環境 (Gnome や KDE など) は、自身の動作にすでにこの機能を利用しているため、追加設定なしで動作するはずです - その他のデスクトップ環境では、何らかの理由で `dbus` がまだインストールされていない場合、そのインストールが必要になることがあります。
 
-Windows上で特別な要件はありません、それは箱の外で動作するはずです。
+Windows では特別な要件はなく、追加設定なしで動作するはずです。

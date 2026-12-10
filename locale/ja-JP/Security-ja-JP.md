@@ -56,7 +56,7 @@ ASFプロセスの環境変数に権限のないユーザーがアクセスで�
 
 ### `ファイル`
 
-`4` の `ECryptoMethod` として定義されたファイルベースのストレージ (おそらくASF設定ディレクトリの外側)。 ASFは、パスワードフィールドで指定されたファイルパスからパスワードを読み込みます(例: `SteamPassword`)。指定するパスは絶対パス、または ASF の「home」の場所（内部に `config` ディレクトリがあるフォルダー。`--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP#arguments)** を考慮します）からの相対パスのどちらでもかまいません。このメソッドは、例えば **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)**で使用できます。 このようなファイルを使用するために作成しますが、適切なファイルを作成する場合はDockerの外でも使用できます。たとえば、`SteamPassword` を `/etc/secrets/MyAccount.pass` に、`PasswordFormat` を `4` に設定すると、ASF は `/etc/secrets/MyAccount.pass` を読み取り、そのファイルに書かれている内容をアカウントのパスワードとして使用します。
+`4` の `ECryptoMethod` として定義されたファイルベースのストレージ (おそらくASF設定ディレクトリの外側)。 ASFは、パスワードフィールドで指定されたファイルパスからパスワードを読み込みます(例: `SteamPassword`)。指定するパスは絶対パス、または ASF の「home」の場所（内部に `config` ディレクトリがあるフォルダー。`--path` **[コマンドライン引数](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Command-line-arguments-ja-JP#arguments)** を考慮します）からの相対パスのどちらでもかまいません。この方法は、たとえば必要なファイルを生成する **[Docker secrets](https://docs.docker.com/engine/swarm/secrets)** と組み合わせて使用できますが、適切なファイルを自分で作成すれば、Docker 以外の環境でも使用できます。たとえば、`SteamPassword` を `/etc/secrets/MyAccount.pass` に、`PasswordFormat` を `4` に設定すると、ASF は `/etc/secrets/MyAccount.pass` を読み取り、そのファイルに書かれている内容をアカウントのパスワードとして使用します。
 
 パスワードを含むファイルが許可されていないユーザーによって読み取れないことを確認してください, この方法の全体の目的を打ち負かすように.
 

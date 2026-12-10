@@ -158,7 +158,7 @@ Si deseas usar nuestro **[servicio `systemd`](#servicio-systemd-para-linux)** ex
 
 Al usar ASF a través del servicio `systemd`, el proceso del servicio no pertenece a una sesión interactiva `logind`. Con la política predeterminada de systemd, obtener un inhibidor de bloqueo de suspensión requiere autorización de polkit. Esto causará que ASF muestre una advertencia de que se requiere `dbus` para que `--system-required` funcione, incluso si ya lo tienes disponible.
 
-Si estás ejecutando ASF en tu servidor u otra máquina donde la prevención del sueño no es un problema, entonces puedes ignorar la advertencia anterior, ya que realmente no requiere `--system-required` en absoluto, incluso si viene con nuestra unidad por defecto.
+Si estás ejecutando ASF en tu servidor u otra máquina donde prevenir la suspensión no es problema, entonces puedes ignorar la advertencia mencionada anteriormente, ya que realmente no requieres `--system-requiried`, incluso si está incluido por defecto en nuestra unidad.
 
 De lo contrario, para habilitar el inhibidor para la cuenta de ASF, crea `/etc/polkit-1/rules.d/50-asf-inhibit.rules` como `root`:
 
