@@ -106,7 +106,7 @@ Unter der Voraussetzung, dass die offizielle **[Steam-App](https://play.google.c
 - Installieren Sie das LSPosed-Modul **[SteamGuardDump](https://github.com/YifePlayte/SteamGuardDump/releases/latest)** oder **[SteamGuardExtractor](https://github.com/hax0r31337/SteamGuardExtractor?tab=readme-ov-file#usage)** und aktivieren Sie es in den LSPosed-Einstellungen.
 - Erzwingen Sie das Beenden der Steam-App und öffnen Sie sie anschließend erneut – die Steam-Guard-Details sollten nun zum Kopieren in die Zwischenablage verfügbar sein.
 
-Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktivieren Sie das Modul, um die automatische Kopie jedes Mal zu verhindern kopiere dann den Wert von `shared_secret` und `identity_secret` des Kontos das du zu ASF 2FA hinzufügen möchtest in eine neue Textdatei mit untenstehender Struktur:
+Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktivieren Sie das Modul, um das automatische Kopieren bei jedem Start zu verhindern, und kopieren Sie anschließend die Werte von `shared_secret` und `identity_secret` des Accounts, den Sie zu ASF-2FA hinzufügen möchten, in eine neue Textdatei mit der folgenden Struktur:
 
 ```json
 {
@@ -117,7 +117,7 @@ Nachdem Sie die erforderlichen Details erfolgreich extrahiert haben, deaktiviere
 
 Ersetzen Sie jeden `STRING` Wert durch einen passenden privaten Schlüssel aus den extrahierten Details. Benennen Sie die Datei in `BotName.maFile` um, wobei `BotName` der Name Ihres Bots ist, zu dem Sie ASF-2FA hinzufügen und legen Sie es in ASF’s Verzeichnis `config` ab, wenn Sie es bislang nicht getan haben.
 
-Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
+Starten Sie ASF, wodurch Ihre Datei erkannt und importiert werden sollte. Unter der Voraussetzung, dass Sie die richtige Datei mit gültigen geheimen Schlüsseln importiert haben, sollte alles ordnungsgemäß funktionieren – was Sie mithilfe der `2fa`-Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
 
 </details>
 
@@ -127,7 +127,7 @@ Wenn Sie Ihren Authentifikator bereits in SDA nutzen, dann sollten Sie die Datei
 
 Sie sollten nun `steamID.maFile` in `BotName.maFile` im ASF-Konfigurationsverzeichnis umbenennen, wobei `BotName` der Name Ihres Bots darstellt, den Sie ASF-2FA hinzufügen. Alternativ können Sie es so lassen wie es ist; ASF wird es dann nach dem Einloggen automatisch auswählen. Die Umbenennung der Datei erlaubt ASF die Verwendung der ASF-2FA vor dem Einloggen. Falls Sie dies unterlassen, dann kann die Datei erst ausgewählt werden, sobald ASF sich erfolgreich einloggt hat (da ASF `steamID` Ihres Kontos nicht kennt, bevor Sie sich tatsächlich anmelden).
 
-Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
+Starten Sie ASF, wodurch Ihre Datei erkannt und importiert werden sollte. Unter der Voraussetzung, dass Sie die richtige Datei mit gültigen geheimen Schlüsseln importiert haben, sollte alles ordnungsgemäß funktionieren – was Sie mithilfe der `2fa`-Befehle überprüfen können. Falls Ihnen ein Fehler unterlaufen ist, können Sie `Bot.db` jederzeit entfernen und bei Bedarf von vorne beginnen.
 
 ### WinAuth
 
@@ -135,7 +135,7 @@ Erstellen Sie zunächst eine neue, leere `BotName.maFile`-Datei im ASF-Konfigura
 
 Nun starten Sie WinAuth wie gewohnt. Nach einem Rechtsklick auf das Steam-Symbol wählen Sie *»Show SteamGuard and Recovery Code«*. Dann setzen Sie einen Haken bei *»Allow copy«*. Ihnen sollte die JSON-Struktur am unteren Rand des Fensters vertraut vorkommen – beginnend mit `{`. Kopieren Sie den gesamten Text in die Datei `BotName.maFile`, die Sie im vorherigen Schritt erstellt haben.
 
-Starten Sie ASF, der Ihre Datei auffordern und importieren soll. Unter der Annahme, dass Sie die richtige Datei mit gültigen Geheimnissen importiert haben, sollte alles ordnungsgemäß funktionieren, die Sie über `2fa` Befehle überprüfen können. Falls Sie einen Fehler gemacht haben, können Sie `Bot.db` jederzeit entfernen und bei Bedarf neu beginnen.
+Starten Sie ASF, wodurch Ihre Datei erkannt und importiert werden sollte. Unter der Voraussetzung, dass Sie die richtige Datei mit gültigen geheimen Schlüsseln importiert haben, sollte alles ordnungsgemäß funktionieren – was Sie mithilfe der `2fa`-Befehle überprüfen können. Falls Ihnen ein Fehler unterlaufen ist, können Sie `Bot.db` jederzeit entfernen und bei Bedarf von vorne beginnen.
 
 ### Manuell
 
@@ -148,7 +148,7 @@ Wenn Sie ein fortgeschrittener Benutzer sind, können Sie die maFile-Datei auch 
 }
 ```
 
-Standard-Authentifikatordaten beinhalten mehr Felder – sie werden von ASF beim Import völlig ignoriert, da sie nicht benötigt werden. Sie müssen sie nicht entfernen - ASF benötigt nur gültige JSON mit 2 oben beschriebenen Pflichtfeldern und ignoriert weitere Felder (falls vorhanden). Natürlich müssen Sie im obigen Beispiel `STRING` Platzhalter durch gültige Werte für Ihr Konto ersetzen. Jede `STRING` sollte eine base64 kodierte Darstellung von Bytes sein, aus denen der entsprechende private Schlüssel besteht.
+Standard-Authentifikatordaten beinhalten mehr Felder – sie werden von ASF beim Import völlig ignoriert, da sie nicht benötigt werden. Sie müssen diese nicht entfernen – ASF erfordert lediglich gültiges JSON mit den 2 oben beschriebenen Pflichtfeldern und ignoriert zusätzliche Felder (falls vorhanden). Natürlich müssen Sie im obigen Beispiel `STRING` Platzhalter durch gültige Werte für Ihr Konto ersetzen. Jede `STRING` sollte eine base64 kodierte Darstellung von Bytes sein, aus denen der entsprechende private Schlüssel besteht.
 
 ---
 
@@ -158,28 +158,28 @@ Standard-Authentifikatordaten beinhalten mehr Felder – sie werden von ASF beim
 
 Wenn ASF-2FA verfügbar ist, wird ASF es für die automatische Bestätigung von Handelsangeboten verwenden, die von ASF gesendet oder akzeptiert werden. Es wird auch in der Lage sein, automatisch 2FA-Codes zu generieren, z. B. um sich anzumelden. Überdies ermöglicht ASF-2FA auch die Verwendung von `2fa`-Befehlen.
 
-### Wie kann ich 2FA-Token erhalten?
+### Wie kann ich einen 2FA-Code erhalten?
 
-Sie benötigen einen 2FA-Code, um auf das 2FA-geschützte Konto zuzugreifen, das auch jedes Konto mit ASF-2FA einbezieht. Wenn Sie sich entschieden haben, einen eigenständigen Authentifikator zu verwenden, sollten Sie den Befehl `2fa <BotNames>` verwenden, um temporäre Token für bestimmte Bot-Instanzen zu generieren. In allen anderen Szenarien empfehlen wir Ihnen, den ursprünglichen Authentifikator zu verwenden, den Sie verwendet haben obwohl Sie auch den Befehl verwenden können, wenn es für Sie bequemer ist.
+Sie benötigen einen 2FA-Code, um auf das 2FA-geschützte Konto zuzugreifen, das auch jedes Konto mit ASF-2FA einbezieht. Wenn Sie sich für den eigenständigen Authentifikator entschieden haben, sollten Sie den Befehl `2fa <BotNames>` verwenden, um einen temporären Code für die angegebenen Bot-Instanzen zu generieren. In allen anderen Szenarien empfehlen wir, den ursprünglichen Authentifikator zu verwenden, den Sie bereits genutzt haben, obwohl Sie auch den Befehl verwenden können, falls dies für Sie bequemer ist.
 
 ### Kann ich nach dem Import zu ASF-2FA meinen Original-Authentifikator verwenden?
 
-Ja, Ihr Original-Authentifikator bleibt funktionsfähig und Sie können ihn zusammen mit ASF-2FA verwenden. Beachten Sie jedoch, dass, wenn Sie es durch eine Methode ungültig machen, verknüpfte ASF 2FA Anmeldedaten ebenfalls nicht mehr gültig sind.
+Ja, Ihr Original-Authentifikator bleibt funktionsfähig und Sie können ihn zusammen mit ASF-2FA verwenden. Bedenken Sie jedoch, dass wenn Sie ihn auf irgendeine Weise ungültig machen, die verknüpften ASF-2FA-Anmeldedaten ebenfalls nicht mehr gültig sind.
 
 ### Wie entferne ich ASF-2FA?
 
-Stoppen Sie einfach ASF und entfernen Sie die zugehörige Datei `BotName.db` des Bots mit der verlinkten ASF-2FA, die Sie entfernen möchten. Diese Option wird die zugeordnete 2FA mit ASF entfernen, wird aber Ihren Authentifikator NICHT außer Kraft setzen (unlink). Wenn Sie stattdessen Ihren Authentifikator außer der Entfernung von ASF (zuerst) löschen möchten, sollten Sie ihn im ursprünglichen Authentifikator Ihrer Wahl aufheben. Wenn Sie dies aus irgendeinem Grund nicht tun können, zum Beispiel weil Sie ASF 2FA im Standalone-Modus verwenden, dann verwenden Sie den Widerrufscode, den Sie während der Einrichtung auf der Steam Website erhalten haben. Es ist nicht möglich, den Authentifikator über ASF zu ungültigen.
+Stoppen Sie einfach ASF und entfernen Sie die zugehörige Datei `BotName.db` des Bots mit der verlinkten ASF-2FA, die Sie entfernen möchten. Diese Option entfernt die mit ASF verknüpfte importierte 2FA, macht Ihren Authentifikator jedoch NICHT ungültig (hebt die Verknüpfung nicht auf). Wenn Sie stattdessen Ihren Authentifikator ungültig machen möchten, sollten Sie ihn (zuerst) aus ASF entfernen und anschließend in dem ursprünglichen Authentifikator Ihrer Wahl entkoppeln. Wenn Sie das aus irgendeinem Grund nicht tun können, zum Beispiel weil Sie ASF-2FA im eigenständigen Modus verwenden, nutzen Sie stattdessen den Widerrufscode, den Sie während der Einrichtung erhalten haben, auf der Steam-Website. Es ist nicht möglich, Ihren Authentifikator über ASF ungültig zu machen.
 
-### Ich habe den Authentifikator in der Drittanbieter-App verlinkt und dann in ASF importiert. Kann ich es nun erneut auf meinem Telefon verlinken?
+### Ich habe den Authentifikator in einer Drittanbieter-App verknüpft und ihn anschließend in ASF importiert. Kann ich ihn jetzt wieder auf meinem Telefon verknüpfen?
 
-**Nein**. Dadurch werden die zuvor importierten Anmeldeinformationen ungültig gemacht und deine ASF 2FA wird nicht mehr funktionieren (indem du Codes generierst, die von Steam nicht mehr akzeptiert werden). Entscheiden Sie zuerst, wo Sie Ihren Original-Authentifikator oder den Authentifikator finden möchten, und importieren Sie ihn dann als ASF 2FA.
+**Nein**. Dadurch werden die zuvor importierten Anmeldedaten ungültig und Ihre ASF-2FA funktioniert nicht mehr (da Codes generiert werden, die Steam nicht mehr akzeptiert). Entscheiden Sie zunächst, wo sich Ihr ursprünglicher oder Drittanbieter-Authentifikator befinden soll, und importieren Sie ihn anschließend als ASF-2FA.
 
-### Ich benutze Gemeinschaftsauthentifikator, kann ich meine App auf ein anderes Telefon verschieben?
+### Ich verwende den gemeinsamen Authentifikator – kann ich meine App auf ein anderes Telefon übertragen?
 
-**Nein**. Was Dampf als "bewegen" oder "Transfer"-Authentifikator bezeichnet, ist tatsächlich gleichbedeutend mit der Aufhebung des alten und der Zuweisung eines neuen in einem Schritt. Dadurch können Sie z.B. überspringen. einige übermäßige Abklingzeit im Vergleich zu den beiden unabhängigen Schritten, was ASF betrifft. Dadurch werden die Anmeldeinformationen ungültig, die Sie zuvor in ASF generiert haben, wodurch das gesamte ASF 2FA Modul nicht operativ ist.
+**Nein**. Was Steam als „Verschieben“ oder „Übertragen“ des Authentifikators bezeichnet, entspricht in Wirklichkeit dem Deaktivieren des alten und dem Zuweisen eines neuen Authentifikators in einem Schritt. Dadurch können Sie beispielsweise eine übermäßig lange Wartezeit umgehen, verglichen mit der getrennten Durchführung dieser beiden Schritte. Für ASF werden dadurch jedoch die zuvor generierten Anmeldedaten ungültig, wodurch das gesamte ASF-2FA-Modul funktionsunfähig wird.
 
-Der empfohlene Weg besteht darin, Ihren Authentifikator vollständig auf dem alten Telefon zu entfernen und die gemeinsame Authentifizierungsmethode erneut auf dem neuen Telefon zu verwenden. Wenn Sie Ihren Authentifikator bereits verschoben haben, sind die alten ASF 2FA Anmeldedaten bereits ungültig, das Einzige, was jetzt noch übrig ist, Ihren "verschobenen" Authentifikator zu entfernen und einen neuen mittels der Methode des gemeinsamen Authentifikators erneut zu verknüpfen.
+Der empfohlene Weg besteht darin, den Authentifikator auf dem alten Telefon vollständig zu entfernen und auf dem neuen Telefon erneut die Methode für den gemeinsamen Authentifikator zu verwenden. Wenn Sie Ihren Authentifikator bereits verschoben haben, sind die alten ASF-2FA-Anmeldedaten bereits ungültig – Sie müssen jetzt also nur noch den „verschobenen“ Authentifikator entfernen und erneut über die Methode für den gemeinsamen Authentifikator einen neuen verknüpfen.
 
-### Ist die Verwendung von ASF 2FA besser als der Authentifikator von Drittanbietern gesetzt, um alle Bestätigungen zu akzeptieren?
+### Ist die Verwendung von ASF-2FA besser als ein Drittanbieter-Authentifikator, der auf das Annehmen aller Bestätigungen eingestellt ist?
 
-**Ja**, auf unterschiedlicher Weise. Die erste und wichtigste – die Verwendung von ASF-2FA erhöht **erheblich** Ihre Sicherheit, da das ASF-2FA-Modul sicherstellt, dass ASF nur automatisch seine eigenen Bestätigungen akzeptiert; sodass, wenngleich der Angreifer ein schädliches Handelsangebot sendet, ASF-2FA dieses Handelsangebot **nicht** akzeptiert, da er nicht von ASF generiert wurde. Zusätzlich zum Sicherheitsteil bringt der Einsatz von ASF 2FA auch Performance/Optimierungsvorteile, da ASF 2FA sofort nach der Erstellung Bestätigungen abruft und annimmt. und nur dann, im Gegensatz zu ineffizienten Umfragen zur Bestätigung jeder X-Minuten, die durch andere Lösungen erreicht wird. Es gibt keinen Grund, den Authentifikator von Drittanbietern über ASF 2FA zu verwenden wenn Sie die Automatisierung von von ASF generierten Bestätigungen planen - das ist genau das, wofür ASF 2FA ist und die Verwendung steht nicht im Widerspruch zu der Bestätigung, dass Sie alles andere im Authentifikator Ihrer Wahl bestätigen. Wir empfehlen dringend, ASF 2FA für die gesamte ASF-Aktivität zu verwenden.
+**Ja**, auf unterschiedlicher Weise. Die erste und wichtigste – die Verwendung von ASF-2FA erhöht **erheblich** Ihre Sicherheit, da das ASF-2FA-Modul sicherstellt, dass ASF nur automatisch seine eigenen Bestätigungen akzeptiert; sodass, wenngleich der Angreifer ein schädliches Handelsangebot sendet, ASF-2FA dieses Handelsangebot **nicht** akzeptiert, da er nicht von ASF generiert wurde. Zusätzlich zum Sicherheitsaspekt bringt die Verwendung von ASF-2FA auch Leistungs-/Optimierungsvorteile, da ASF-2FA Bestätigungen sofort nach ihrer Generierung abruft und annimmt – und nur dann –, im Gegensatz zum ineffizienten Polling von Bestätigungen alle X Minuten, wie es andere Lösungen machen. Es gibt keinen Grund, gegenüber ASF-2FA einen Drittanbieter-Authentifikator zu verwenden, wenn Sie planen, von ASF generierte Bestätigungen zu automatisieren – genau dafür ist ASF-2FA da, und die Verwendung steht nicht im Konflikt damit, dass Sie alles andere in einem Authentifikator Ihrer Wahl bestätigen. Wir empfehlen dringend, ASF-2FA für die gesamte ASF-Aktivität zu verwenden.
