@@ -227,7 +227,9 @@ ASF包含兩個預設的黑名單：&#8203;`SalesBlacklist`&#8203;硬編碼於AS
 
 `Guid?`&#8203;型別，預設值為&#8203;`null`&#8203;。本屬性允許我們的&#8203;**[贊助者](https://github.com/sponsors/JustArchi)**&#8203;使用付費的選擇性功能來增強ASF的運作能力。在目前，這允許您使用&#8203;`ItemsMatcher`&#8203;外掛程式中的&#8203;**[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-TW#matchactively)**&#8203;功能。
 
-雖然我們建議您使用GitHub，因為它提供了每月續訂及一次性的階級，並能完全自動化使您享有立即解鎖權限的功能，我們&#8203;**也**&#8203;支援所有其他可供使用的&#8203;**[贊助管道](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**&#8203;。閱讀&#8203;**[這則貼文](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)**&#8203;來了解如何透過其他方式贊助，並手動獲得相應時長的授權。
+While we recommend you to utilize GitHub since it offers monthly and one-time tiers, as well as allows full automation and gives you immediate access, we **also** support all other currently-available **[donation options](https://github.com/JustArchiNET/ArchiSteamFarm#donate)** on manual basis. If you're interested in those, decide which tier you're interested in from those offered on GitHub, and as part of donation with such value, simply include your GitHub's username in the message (e.g. in the Steam trade offer message). When donating for several months in advance, include it in the details so we know that's the option you're after - by default it's assumed that you're interested in receiving sponsorship goodies for 1 month equal to your donation amount. Speaking of donation amounts, for Steam donations specifically, 3 TF2 keys are equal to $5 of value. For prolonging your existing license, simply do the same, one month (or whatever other time period you specified) will be added on top of your existing validity.
+
+Please note that for manual licenses, it can take up to 48 hours for receiving one - if you don't have one assigned after that time, or in case of any other issues/problems, send us an e-mail on ASF[at]JustArchi[dot]net.
 
 無論使用何種方法，若您是 ASF 贊助者，可在 **[此處](https://asf.justarchi.net/User)** 取得授權。您會需要以GitHub登入來確認您的身分，我們只會請求您的公開唯讀資訊，也就是您的使用者名稱。 `LicenseID`&#8203;由32個十六進制字元組成，例如&#8203;`f6a0529813f74d119982eb4fe43a9a24`&#8203;。
 

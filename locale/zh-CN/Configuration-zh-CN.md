@@ -227,7 +227,9 @@ ASF 默认有两个黑名单——`SalesBlacklist` 是内置黑名单，无法�
 
 这是一个默认值为 `null` 的 `Guid?` 类型属性。该属性允许我们的[**赞助者**](https://github.com/sponsors/JustArchi)启用需要付费资源的 ASF 可选功能，来增强其能力。目前，您可以启用 `ItemsMatcher` 插件中的 **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-zh-CN#matchactively主动匹配)** 特性。
 
-我们推荐您通过 GitHub 捐赠，因为它提供了月度和一次性等级，并且支持自动即时解锁访问权限，但我们**也同样**支持所有其他可用的[**捐赠方式**](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)。阅读[**这篇帖子**](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)，了解如何通过其他方式捐赠并获得一定时长的手动许可。
+我们推荐您通过 GitHub 捐赠，因为它提供了月度和一次性等级，并且支持自动即时解锁访问权限，但我们**也同样**支持所有其他可用的手动[**捐赠方式**](https://github.com/JustArchiNET/ArchiSteamFarm#donate)。如果您对这些感兴趣，请从 GitHub 提供的赞助档位中选择您感兴趣的，然后按该档位的金额捐赠，并在留言中（例如 Steam 交易报价的附言）注明您的 GitHub 用户名。如果打算一次性预付多个月的捐款，请在捐赠备注中注明，让我们知道您希望采用这种方式——默认情况下，我们会认为您希望享受一个月捐赠金额对应档位的赞助福利。至于捐赠金额，对于通过 Steam 进行的捐赠，每 3 把 TF2 钥匙折合 5 美元。如果您想延长现有许可证的有效期，只需进行相同的操作，我们会在当前有效期的基础上延长一个月（或您指定的其他时长）。
+
+请注意，手动发放的许可证可能需要最多 48 小时才能收到——如果超过该时间后您仍未获发许可证，或遇到任何其他问题，请发送电子邮件至 ASF[at]JustArchi[dot]net。
 
 无论通过哪种渠道，只要您是 ASF 赞助者，就可以在[**这里**](https://asf.justarchi.net/User)获取许可证。您需要以 GitHub 登录来确认身份，我们只请求只读的公开信息，也就是您的用户名。 `LicenseID` 是 32 位的十六进制字符串，形如 `f6a0529813f74d119982eb4fe43a9a24`。
 

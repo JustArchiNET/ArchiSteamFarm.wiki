@@ -227,7 +227,9 @@ Typ `byte` mit einem Standardwert `0`. Diese Variable legt das Format der Variab
 
 Typ `Guid?` mit dem Standardwert `null`. Diese Variable ermöglicht unseren **[Sponsoren](https://github.com/sponsors/JustArchi)** um ASF mit optionalen Funktionen zu verbessern, die bezahlte Ressourcen erfordern. Im Moment können Sie die Funktion **[`MatchActively`](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/ItemsMatcherPlugin-de-DE#matchactively)** im `ItemsMatcher`-Plugin verwenden.
 
-Während wir Ihnen empfehlen, GitHub zu verwenden, da es monatliche und einmalige Bezahloptionen bietet, sowie volle Automatisierung ermöglicht und Ihnen sofortigen Zugriff gewährt; unterstützen wir **auch** alle derzeit verfügbaren **[Spendenoptionen](https://github.com/JustArchiNET/ArchiSteamFarm#archisteamfarm)**. Weitere Informationen gibt es in **[in diesem Beitrag](https://github.com/JustArchiNET/ArchiSteamFarm/discussions/2780#discussioncomment-4486091)** (für Anweisungen, wie man mit anderen Methoden spenden kann, um eine manuelle Lizenz für einen bestimmten Zeitraum zu erhalten).
+Während wir Ihnen empfehlen, GitHub zu nutzen, da es monatliche und einmalige Ebenen bietet, sowie volle Automatisierung ermöglicht und Ihnen sofortigen Zugriff gewährt wir **auch** unterstützen alle anderen derzeit verfügbaren **[Spendenoptionen](https://github.com/JustArchiNET/ArchiSteamFarm#donate)** manuell. Wenn du an diesen interessiert bist, entscheide dich für welche Stufe du dich für die auf GitHub angebotenen Stufe interessierst, und als Teil der Spende mit einem solchen Wert einfach den Benutzernamen deines GitHub in die Nachricht einfügen (e. . in der Botschaft des Steam-Handelsangebots). Wenn Sie mehrere Monate im Voraus spenden, fügen Sie es in die Details ein, so dass wir wissen, dass es die Option ist, die Sie haben - standardmäßig wird davon ausgegangen, dass Sie Interesse daran haben, Sponsoring-Goodies für einen Monat in Höhe Ihres Spendenbetrages zu erhalten. Apropos Spenden Beträge, speziell für Steam-Spenden, 3 TF2-Schlüssel sind gleich $5 von Wert. Um Ihre bestehende Lizenz zu verlängern, machen Sie das Gleiche, ein Monat (oder welcher andere Zeitraum, den Sie angegeben haben) wird zusätzlich zu Ihrer bestehenden Gültigkeit hinzugefügt.
+
+Bitte beachten Sie, dass für manuelle Lizenzen, es kann bis zu 48 Stunden dauern, um eine zu erhalten - wenn Sie nach dieser Zeit keine zugewiesen haben oder bei anderen Problemen/Problemen senden Sie uns eine E-Mail an ASF[at]JustArchi[dot]netto.
 
 Unabhängig von der verwendeten Methode: Wenn Sie ASF‑Sponsor sind, können Sie Ihre Lizenz **[hier](https://asf.justarchi.net/User)** erwerben. Sie müssen sich bei GitHub anmelden, um Ihre Identität zu bestätigen. Wir fragen nur nach öffentlichen einsehbaren Informationen, also Ihrem Benutzernamen. `LicenseID` besteht aus 32 Hexadezimalzeichen, z. B. `f6a0529813f74d119982eb4fe43a9a24`.
 
@@ -1080,7 +1082,7 @@ Beispiele: `"LicenseID": null`, `"LicenseID": "f6a0529813f74d119982eb4fe43a9a24"
 
 ---
 
-`Immutable List<valueType>` - Unveränderliche Sammlung (Liste) von Werten in der angegebenen `valueType`. In JSON ist es definiert als Array von Elementen in gegebenem `valueType`. ASF verwendet `list` um anzugeben, dass die angegebene Variable mehrere Werte unterstützt und deren Reihenfolge relevant sein kann.
+`Immutable List<valueType>` - Unveränderliche Sammlung (Liste) von Werten in der angegebenen `valueType`. In JSON ist es definiert als Array (Anordnung) von Elementen im gegebene `valueType`. ASF verwendet `list` um anzugeben, dass die angegebene Variable mehrere Werte unterstützt und deren Reihenfolge relevant sein kann.
 
 Beispiel für `ImmutableList<byte>`: `"Bauernbestellungen": [15, 11, 7]`
 
